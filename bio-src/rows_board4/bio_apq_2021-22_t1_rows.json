@@ -1,0 +1,1778 @@
+[
+ {
+  "id": "C12B-APQ-2021-22-T1-01",
+  "source": "cbse-practice",
+  "qNo": "Q1",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of male and female gametophytes",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which of the following represent the male gametophyte in flowering plants?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "stamen",
+   "anther",
+   "pollen sac",
+   "pollen grain"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] The pollen grain is the male gametophyte. (authored)"
+  ],
+  "finalAnswer": "pollen grain"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-02",
+  "source": "cbse-practice",
+  "qNo": "Q2",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Outbreeding devices",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Viola plants represent the largest genus of cleistogamous flowers. Which of the following is NOT a requirement for Viola plants to assure propagation?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies cleistogamy to a named plant",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "flowering",
+   "fertilisation",
+   "bisexual flowers",
+   "external pollinators"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] Cleistogamous flowers are self-pollinated and need no external pollinator. (authored)"
+  ],
+  "finalAnswer": "external pollinators"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-03",
+  "source": "cbse-practice",
+  "qNo": "Q3",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Apomixis, parthenocarpy and polyembryony",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "In some species of flowering plants, fruits develop without the process of fertilisation. Which of these can be an identifying factor of such fruits?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "They are not developed from the ovary.",
+   "They are always composite.",
+   "They are always seedless.",
+   "They are not juicy."
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] Parthenocarpic fruits form without fertilisation and are seedless. (authored)"
+  ],
+  "finalAnswer": "They are always seedless."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-04",
+  "source": "cbse-practice",
+  "qNo": "Q4",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of seed and formation of fruit",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of these statements about food storage in seeds is/ are TRUE 1: It is stored in the endosperm in albuminous seeds. 2: It is stored in the cotyledons in albuminous seeds. 3: It is stored in the cotyledons in ex-albuminous seeds. 4: It is stored in the endosperm in the ex-albuminous seeds.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only 1",
+   "only 2",
+   "only 1 and 3",
+   "only 2 and 4"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] Albuminous seeds keep food in the endosperm and ex-albuminous seeds in the cotyledons. (authored)"
+  ],
+  "finalAnswer": "only 1 and 3"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-05",
+  "source": "cbse-practice",
+  "qNo": "Q5",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Male and female reproductive systems",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Look at the labelled diagram of the male reproductive system. Identify the correct route of passage of sperm in the male reproductive tract.",
+  "isCompetencyBased": true,
+  "competencyReason": "Traces a route on a labelled figure",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "P-Q-R-S",
+   "S-Q-R-P",
+   "P-S-R-Q",
+   "Q-R-S-P"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Sperm pass from the testis (S) through the vas deferens (Q) and the urethra (R) to the exterior (P). (authored)"
+  ],
+  "finalAnswer": "S-Q-R-P",
+  "figure": "Diagram of the male reproductive system labelled P, Q, R, S",
+  "figurePage": 2
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-06",
+  "source": "cbse-practice",
+  "qNo": "Q6",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex determination in humans, birds and honey bee",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Pick the correct combination of sperm cell and egg cell that can lead to the formation of a male offspring.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "sperm cell having X chromosome + egg cell having Y chromosome",
+   "sperm cell having X chromosome + egg cell having X chromosome",
+   "sperm cell having Y chromosome + egg cell having X chromosome",
+   "sperm cell having Y chromosome + egg cell having Y chromosome"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] A Y-bearing sperm fertilising the X-bearing egg gives a male. (authored)"
+  ],
+  "finalAnswer": "sperm cell having Y chromosome + egg cell having X chromosome"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-07",
+  "source": "cbse-practice",
+  "qNo": "Q7",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Shown here is how the levels of hormones Estrogen and Progesterone change during the menstrual cycle. Which of these correctly shows how the levels of Luteinizing hormone (LH) and Follicle-stimulating hormone (FSH) change during the same cycle?",
+  "isCompetencyBased": true,
+  "competencyReason": "Chooses the graph matching a cycle",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "Graph A",
+   "Graph B",
+   "Graph C",
+   "Graph D"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] LH and FSH peak in the middle of the cycle, around ovulation. (authored)"
+  ],
+  "finalAnswer": "Graph A",
+  "figure": "Graph of oestrogen and progesterone over the cycle, then four option graphs A to D with LH and FSH",
+  "figurePage": 3
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-08",
+  "source": "cbse-practice",
+  "qNo": "Q8",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Genetic disorders are sometimes classified into two broad types - Mendelian disorders and chromosomal disorders. Which among the following is a chromosomal disorder?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "sickle cell anemia",
+   "Down's syndrome",
+   "color blindness",
+   "thalassemia"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Down's syndrome is due to trisomy of chromosome 21. (authored)"
+  ],
+  "finalAnswer": "Down's syndrome"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-09",
+  "source": "cbse-practice",
+  "qNo": "Q9",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "Cystic fibrosis is an autosomal recessive disorder. Consider a cross between two carrier parents, each with genotype Ff. What will be the genotype of the AFFECTED offspring in the F1 generation?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies a cross to a named disorder",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "ff",
+   "FF",
+   "ffff",
+   "FfFf"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] An autosomal recessive disorder appears only in ff offspring. (authored)"
+  ],
+  "finalAnswer": "ff"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-10",
+  "source": "cbse-practice",
+  "qNo": "Q10",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Chromosome theory of inheritance, chromosomes and genes",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Sutton and Boveri conducted experiments to understand the pattern of inheritance of traits in organisms. Which among the following statements was /were understood as result of experiments by Sutton and Boveri? 1: Genes are located on homologous chromosomes. 2: All genes on the same chromosome are linked. 3: Genes on homologous chromosomes get separated during anaphase of meiotic division. 4: Frequency of gene pairs on the same chromosome is a measure of the distance between the genes.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only 1",
+   "only 1 and 3",
+   "only 2,3 and 4",
+   "only 1,3 and 4"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Sutton and Boveri placed genes on homologous chromosomes that separate at anaphase of meiosis. (authored)"
+  ],
+  "finalAnswer": "only 1 and 3"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-11",
+  "source": "cbse-practice",
+  "qNo": "Q11",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollen-pistil interaction and artificial hybridisation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "If a wrong type of pollen or pollen from a different species lands on the stigma, which of these in NOT formed?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "egg cell",
+   "embryo",
+   "embryo sac",
+   "(all of the above will be formed)"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Without compatible pollen there is no fertilisation, so no embryo forms; egg and embryo sac form before pollination. (authored)"
+  ],
+  "finalAnswer": "embryo"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-12",
+  "source": "cbse-practice",
+  "qNo": "Q12",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Flower structure",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "An anther is made up of the following major parts: lobes, theca and sporangia. The theca are cavities in which the sporangia develop. Which of the following types of anther structure can develop into a tetrasporangiate anther?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "filamentous",
+   "monothecous",
+   "dithecous",
+   "unlobed"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] A dithecous anther with two sporangia in each lobe is tetrasporangiate. (authored)"
+  ],
+  "finalAnswer": "dithecous"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-13",
+  "source": "cbse-practice",
+  "qNo": "Q13",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of the following statements about genes responsible for X-linked disease inheritance is/are TRUE? 1: They are located on the X chromosome. 2: They are passed on from mother to female child only. 3: They are passed to all male offsprings from male parent. 4: They are passed to all male offsprings from affected mother.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only 1",
+   "only 1 and 4",
+   "only 2, 3 and 4",
+   "only 1, 2 and 3"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] X-linked genes lie on the X chromosome and an affected mother passes the allele to all her sons. (authored)"
+  ],
+  "finalAnswer": "only 1 and 4"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-14",
+  "source": "cbse-practice",
+  "qNo": "Q14",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Pleiotropy",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "A single gene is usually seen to exhibit a single phenotypic expression. Pleiotropic genes, however, can impact multiple phenotypic expressions. Which of these genetic disorders have multiple phenotypic expressions being impacted by a change in a single gene?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "thalassemia",
+   "haemophilia",
+   "phenylketonuria",
+   "Down’s syndrome"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] Phenylketonuria shows several effects of one gene. (authored)"
+  ],
+  "finalAnswer": "phenylketonuria"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-15",
+  "source": "cbse-practice",
+  "qNo": "Q15",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Consider the pedigree chart given below. Since only males and offsprings from the affected males are getting affected, the gene responsible for the genetic disease is likely to be located on which of the following?",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a given pedigree",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "Y chromosome",
+   "X chromosome",
+   "autosomal chromosomes",
+   "(both sex chromosomes and autosomes)"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] Only males descended from affected males are affected: Y-linked. (authored)"
+  ],
+  "finalAnswer": "Y chromosome",
+  "figure": "Pedigree over three generations, affected shaded",
+  "figurePage": 5
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-16",
+  "source": "cbse-practice",
+  "qNo": "Q16",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Pregnancy and placenta formation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of these is/are function(s) of placenta?\ni. production of hormones\nii. exchange of respiratory gases\niii. production of antibodies\niv. removal of nitrogenous waste from foetus to mother",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only ii and iii",
+   "only i, ii and iii",
+   "only i, ii and iv",
+   "all – i, ii, iii and iv"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] The placenta makes hormones, exchanges gases and removes wastes; it does not produce antibodies. (authored)"
+  ],
+  "finalAnswer": "only i, ii and iv",
+  "keyNote": "Official CBSE key differs: D (all, including antibodies); the placenta does not produce antibodies."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-17",
+  "source": "cbse-practice",
+  "qNo": "Q17",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Consider a test cross between a homozygous recessive yellow seeded plant with a plant having an unknown seed. 50% of the offsprings in F1 generation have yellow seeds and 50% have green seeds. Which of the following statements is/are TRUE about the cross? 1: The unknown seed is homozygous recessive for green. 2: The unknown seed is heterozygous for green. 3: All the offsprings in F2 generation will have green seeds. 4: All the offsprings in F2 generation will have yellow seeds.",
+  "isCompetencyBased": true,
+  "competencyReason": "Infers a genotype from a test cross",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only 1",
+   "only 2",
+   "only 1 and 4",
+   "only 2 and 3"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] A 1 : 1 test cross ratio means the unknown plant is heterozygous. (authored)"
+  ],
+  "finalAnswer": "only 2"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-18",
+  "source": "cbse-practice",
+  "qNo": "Q18",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Given below are some statements about chromosomal disorders. 1: They can be caused due to failure in process completion during chromatid separation. 2: They can be caused due to failure in process completion during cytokinesis. 3: They arise only in sex chromosomes. 4: They can be inherited. Which of the above-mentioned statements/s is/are TRUE?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only 1",
+   "only 2",
+   "only 3 and 4",
+   "only 1, 2 and 4"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] They arise from failure of chromatid segregation or cytokinesis, can involve autosomes, and can be inherited. (authored)"
+  ],
+  "finalAnswer": "only 1, 2 and 4"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-19",
+  "source": "cbse-practice",
+  "qNo": "Q19",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA packaging",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In the image depicting a level of the packaging of the DNA helix, identify P and Q.",
+  "isCompetencyBased": true,
+  "competencyReason": "Labels a drawn level of packaging",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "P: Base pairs; Q: DNA",
+   "P: nucleosome; Q: DNA",
+   "P: nucleosome; Q: chromatin",
+   "P: histone; Q: chromosome"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] P is a nucleosome and Q the DNA. (authored)"
+  ],
+  "finalAnswer": "P: nucleosome; Q: DNA",
+  "figure": "Beads-on-string DNA packaging with P and Q labelled",
+  "figurePage": 7
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-20",
+  "source": "cbse-practice",
+  "qNo": "Q20",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of seed and formation of fruit",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of these statements about seed dormancy are TRUE? 1: Seeds do not respire during dormancy. 2: Seeds lose a lot of water before dormancy. 3: Seeds have low metabolic rate during dormancy. 4: Seeds have no metabolic activity during dormancy.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only 1 and 3",
+   "only 2 and 3",
+   "only 1 and 4",
+   "only 1, 2 and 3"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] A dormant seed loses water and has a low metabolic rate. (authored)"
+  ],
+  "finalAnswer": "only 2 and 3"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-21",
+  "source": "cbse-practice",
+  "qNo": "Q21",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genetic code and mutations",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Consider the following genetic code: Which among the following would cause a frameshift mutation?",
+  "isCompetencyBased": true,
+  "competencyReason": "Judges changes to a given sequence",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "substitution of A by C in codon 2",
+   "insertion of G after C in codon 4",
+   "insertion of GCU after C in codon 6",
+   "deletion of codon 3, GAG"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Inserting a single base shifts the reading frame. (authored)"
+  ],
+  "finalAnswer": "insertion of G after C in codon 4",
+  "figure": "An RNA of seven codons with their amino acids",
+  "figurePage": 7
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-22",
+  "source": "cbse-practice",
+  "qNo": "Q22",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genetic code and mutations",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Codons UCA, UCG, UCU, UCC, AGC, and AGU code for the amino acid serine. What do these codons indicate?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "that the genetic code is universal",
+   "that the genetic code is degenerate",
+   "that UCA is the initiator codon",
+   "that all amino acids are coded by six codons"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Several codons for one amino acid show the code is degenerate. (authored)"
+  ],
+  "finalAnswer": "that the genetic code is degenerate"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-23",
+  "source": "cbse-practice",
+  "qNo": "Q23",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Structure of DNA and RNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The average Guanine content in yeast is found to be 18%. Which of the following represents the nitrogenous base content percentages correctly from the above data?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies Chargaff's rule to base data",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "A: 18%; T: 18%; C: 36%",
+   "A: 36%; T: 32%; C: 32%",
+   "A: 32%; T: 32%; C: 18%",
+   "A:18%; T: 18%; C:18%"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] G = C = 18%, so A = T = 32%. (authored)"
+  ],
+  "finalAnswer": "A: 32%; T: 32%; C: 18%"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-24",
+  "source": "cbse-practice",
+  "qNo": "Q24",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Polygenic inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "If dark skin colour is controlled by dominant genes MNO and its recessive allele is mno, what can be DEFINITELY said about the offsprings that are dark-skinned?",
+  "isCompetencyBased": true,
+  "competencyReason": "Reasons about a given polygenic case",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "They all have two copies of the dominant alleles.",
+   "They have at least one copy of the dominant allele.",
+   "They all have very high exposure to sunlight.",
+   "They do not have any exposure to sunlight."
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] A dark-skinned offspring carries at least one dominant allele. (authored)"
+  ],
+  "finalAnswer": "They have at least one copy of the dominant allele."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-25",
+  "source": "cbse-practice",
+  "qNo": "Q25",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Two statements are given - one labelled Assertion (A) and the other labelled Reason (R). Read the statements carefully and choose the option that correctly describes statements A and R.\nAssertion (A): All genetic disorders, Mendelian or chromosomal, are transmitted from one generation to the other.\nReason (R): Genes are located on chromosomes.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "Both A and R are true and R is the correct explanation for A.",
+   "Both A and R are true but R is not the correct explanation for A.",
+   "A is true but R is false.",
+   "A is false but R is true."
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] Not all genetic disorders are inherited, but genes are on chromosomes. (authored)"
+  ],
+  "finalAnswer": "A is false but R is true."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-26",
+  "source": "cbse-practice",
+  "qNo": "Q26",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Two statements are given - one labeled Assertion (A) and the other labeled Reason (R).\nAssertion: RNA polymerases are able to catalyse all three steps of translation.\nReason: RNA polymerases contain an initiation factor and a termination factor in them. Which of the following is correct?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "Both A and R are true, and R is the correct explanation of the assertion.",
+   "Both A and R are true, but R is not the correct explanation of the assertion.",
+   "A is true, but R is false.",
+   "A is false, but R is true."
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] The official key: A true, R false. (authored)"
+  ],
+  "finalAnswer": "A is true, but R is false.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "The assertion says 'translation' where 'transcription' seems meant."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-27",
+  "source": "cbse-practice",
+  "qNo": "Q27",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Infertility and assisted reproductive technologies",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Two statements are given - one labeled Assertion (A) and the other labeled Reason (R).\nAssertion: INVO cell is a new cost-effective technology for in vitro fertilisation (IVF) in which the sperm and the egg are mixed in a lab, put in a small capsule which is inserted into the vagina for a five days incubation period, post which the capsule is removed, and the embryos are implanted inside the uterus as usual.\nReason: Instead of growing the embryo in an incubator, allowing it to develop in the natural environment in woman’s vagina reduces the cost in case of INVO cell as compared to regular IVF technology. Which of the following is correct?",
+  "isCompetencyBased": true,
+  "competencyReason": "Judges statements about a new technology",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "Both A and R are true, and R is the correct explanation of the assertion.",
+   "Both A and R are true, but R is not the correct explanation of the assertion.",
+   "A is true, but R is false.",
+   "A is false, but R is true."
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] Culturing in the vagina replaces the incubator, which lowers the cost. (authored)"
+  ],
+  "finalAnswer": "Both A and R are true, and R is the correct explanation of the assertion."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-28",
+  "source": "cbse-practice",
+  "qNo": "Q28",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Apomixis, parthenocarpy and polyembryony",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Two statements are given - one labeled Assertion (A) and the other labeled Reason (R).\nAssertion: Apomictic fruits are seedless.\nReason: Apomictic fruits are formed without fertilisation. Which of the following is correct?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "Both A and R are true, and R is the correct explanation of the assertion.",
+   "Both A and R are true, but R is not the correct explanation of the assertion.",
+   "A is true, but R is false.",
+   "A is false, but R is true."
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] Apomixis forms seeds without fertilisation; the fruits are not seedless. (authored)"
+  ],
+  "finalAnswer": "A is false, but R is true."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-29",
+  "source": "cbse-practice",
+  "qNo": "Q29",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Fertilisation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Globozoospermia is a rare condition that affects only males. It is characterized by sperm cells having a round head and no acrosome. What would this condition lead to?",
+  "isCompetencyBased": true,
+  "competencyReason": "Predicts the effect of a described condition",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "inability of the sperms to fertilise the egg",
+   "inability of the male to produce enough sperms",
+   "formation of zygote that is haploid instead of diploid",
+   "formation of zygotes with a missing sex chromosome"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] Without an acrosome the sperm cannot penetrate the egg. (authored)"
+  ],
+  "finalAnswer": "inability of the sperms to fertilise the egg"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-30",
+  "source": "cbse-practice",
+  "qNo": "Q30",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Fertilisation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Identify the correct sequence of processes that happen in an adult female leading to child birth.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "fertilisation → implantation → development of foetus → ovulation → birth",
+   "ovulation → fertilisation → implantation → development of foetus → birth",
+   "implantation → ovulation → development of foetus → fertilisation → birth",
+   "menstruation → fertilisation → ovulation → development of foetus→ birth"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Ovulation, fertilisation, implantation, foetal development, birth. (authored)"
+  ],
+  "finalAnswer": "ovulation → fertilisation → implantation → development of foetus → birth"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-31",
+  "source": "cbse-practice",
+  "qNo": "Q31",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Study the human karyotype given below. Which among the following does the karyotype represent?",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a karyotype",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "a normal human female.",
+   "a normal human male.",
+   "a sterile human female.",
+   "a sterile human male."
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] XXY is Klinefelter's syndrome: a sterile male. (authored)"
+  ],
+  "finalAnswer": "a sterile human male.",
+  "figure": "Human karyotype showing XXY",
+  "figurePage": 10
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-32",
+  "source": "cbse-practice",
+  "qNo": "Q32",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Linkage and crossing over",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The following statements were noted by a student of grade 12 after studying about Morgan's dihybrid cross experiments with Drosophila. 1. Two genes chosen in a dihybrid cross are always located on the same chromosome. 2. Genes on the same chromosome are often linked. 3. Linked genes segregate independently during gamete formation. 4. Linked genes do not always obey the law of independent assortment. Which of these statement(s) is/are TRUE?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only 1",
+   "only 1 and 2",
+   "only 2 and 4",
+   "all- 1, 2, 3 and 4"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] Linked genes are on one chromosome and need not assort independently; genes in a dihybrid cross need not be linked. (authored)"
+  ],
+  "finalAnswer": "only 2 and 4"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-33",
+  "source": "cbse-practice",
+  "qNo": "Q33",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Co-dominance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In an experiment involving three types of crosses, the following results were observed in F1 progeny: Cross 1: Only one parental character is expressed. Cross 2: Both the parental characters are partially expressed. Cross 3: Both the parental characters are expressed. Which of the following conclusions is most likely to be correct?",
+  "isCompetencyBased": true,
+  "competencyReason": "Classifies three described results",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "Cross 1 represents codominance; cross 2 represents incomplete dominance and cross 3 represents complete dominance.",
+   "Cross 1 represents codominance; cross 2 represents complete dominance and cross 3 represents incomplete dominance.",
+   "Cross 1 represents complete dominance; cross 2 represents incomplete dominance and cross 3 represents codominance.",
+   "Cross 1 represents incomplete dominance; cross 2 represents codominance and cross 3 represents complete dominance."
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] One parent's character: complete dominance; blend: incomplete dominance; both: codominance. (authored)"
+  ],
+  "finalAnswer": "Cross 1 represents complete dominance; cross 2 represents incomplete dominance and cross 3 represents codominance."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-34",
+  "source": "cbse-practice",
+  "qNo": "Q34",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "In a cross between full green pods (FFGG) and constricted yellow pods (ffgg), the percentage of heterozygous dominant offsprings in F1 is:",
+  "isCompetencyBased": true,
+  "competencyReason": "Works out a given cross",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "25%",
+   "50%",
+   "75%",
+   "100%"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] All F₁ plants are FfGg. (authored)"
+  ],
+  "finalAnswer": "100%"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-35",
+  "source": "cbse-practice",
+  "qNo": "Q35",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of seed and formation of fruit",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Enlisted are some events during fruit formation. 1: The egg cell is fertilised by a male gamete. 2. The thalamus withers away. 3. The ovules form seeds. 4. The ovary develops into the fleshy fruit. Which of these events is/are NOT TRUE for an apple fruit?",
+  "isCompetencyBased": false,
+  "competencyReason": "Judges events for a named fruit",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only 1",
+   "only 2",
+   "only 2 and 4",
+   "only 2,3 and 4"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] In apple the thalamus forms the fleshy part: it does not wither and the fleshy part is not the ovary. (authored)"
+  ],
+  "finalAnswer": "only 2 and 4",
+  "keyNote": "Official CBSE key differs: B (only 2); statement 4 is also not true of apple."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-36",
+  "source": "cbse-practice",
+  "qNo": "Q36",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Double fertilisation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Why is the endosperm in flowering plants 3n?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "because it is formed from 3 antipodal cells",
+   "because it is formed from 2 male gametes and an egg cell",
+   "because it is formed from 2 male gametes and a polar nucleus",
+   "because it is formed from 1 male gamete and 2 polar nuclei"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] One male gamete fuses with two polar nuclei. (authored)"
+  ],
+  "finalAnswer": "because it is formed from 1 male gamete and 2 polar nuclei"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-37",
+  "source": "cbse-practice",
+  "qNo": "Q37",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Search for genetic material and DNA as genetic material",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "When McLeod, Avery and McCarty experimented to establish the chemical nature of the 'Transforming Principle', which of the following statement/s helped them reach their conclusion? 1: Proteases did not affect transformation 2: DNases did not affect transformation. 3: RNases did not affect transformation. 4: The R strain could synthesise the polysaccharide coat.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only 1 and 2",
+   "only 1 and 3",
+   "only 1, 3 and 4",
+   "only 2,3 and 4"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Proteases and RNases did not affect transformation. (authored)"
+  ],
+  "finalAnswer": "only 1 and 3"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-38",
+  "source": "cbse-practice",
+  "qNo": "Q38",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genetic code and mutations",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Consider the following statements about the genetic code and identify which of them is/ are INCORRECT. 1: AUG is an initiator codon. 2: Codons in bacteria and animals usually are different. 3: All codons are triplets of amino acids and code for base pairs. 4: All codons are triplets of base pairs and code for amino acids.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only 3",
+   "only 2 and 3",
+   "only 1 and 4",
+   "only 1, 2 and 3"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] The code is nearly universal, and codons are triplets of bases that code for amino acids. (authored)"
+  ],
+  "finalAnswer": "only 2 and 3"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-39",
+  "source": "cbse-practice",
+  "qNo": "Q39",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Structure of DNA and RNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Given below are statements on the structure of the DNA double helix. 1: The helix generally is wound clockwise. 2: Purines and pyrimidines are paired by different number of hydrogen bonds. 3: The two strands run in parallel polarity. 4: The sugar in DNA backbone is a pentose sugar. Which of the above statement/s is/are NOT TRUE?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "only 1",
+   "only 2",
+   "only 3",
+   "only 2 and 4"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] The two strands are antiparallel, not parallel. (authored)"
+  ],
+  "finalAnswer": "only 3"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-40",
+  "source": "cbse-practice",
+  "qNo": "Q40",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA replication",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The diagram below represents Meselson and Stahl's experiment on DNA replication. For several generations, E. coli was grown in a medium containing an isotope of nitrogen, N15. DNA was extracted periodically, at successive generations, and it was subjected to ultracentrifugation to check the percentage of the isotope that was transmitted across generations. How did the centrifugation process help in providing evidence of the nature of DNA replication?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "It mixed the medium well.",
+   "It destroyed the heavy isotope.",
+   "It allowed the DNA with N14 to settle down.",
+   "It separated the DNA with nitrogen isotopes based on densities."
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] Density gradient centrifugation separates DNA containing the nitrogen isotopes by density. (authored)"
+  ],
+  "finalAnswer": "It separated the DNA with nitrogen isotopes based on densities.",
+  "figure": "Meselson and Stahl experiment with ultracentrifuge bands",
+  "figurePage": 12
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-41",
+  "source": "cbse-practice",
+  "qNo": "Q41",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Fertilisation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Which of the following correctly represents the path taken by the sperm (indicated by the arrows) inside the female reproductive system till the point it may meet an egg cell (indicated by the point)?",
+  "isCompetencyBased": true,
+  "competencyReason": "Chooses the correct drawn path",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "Drawing A",
+   "Drawing B",
+   "Drawing C",
+   "Drawing D"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Sperm travel through cervix and uterus to the ampulla of the fallopian tube. (authored)"
+  ],
+  "finalAnswer": "Drawing B",
+  "figure": "Four drawings A to D of sperm paths in the female reproductive system",
+  "figurePage": 13
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-42",
+  "source": "cbse-practice",
+  "qNo": "Q42",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Spermatogenesis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Recent studies have indicated that one of the possible reasons behind male infertility is certain mutations in the mitochondrial DNA of the sperms that affect the way mitochondria in the sperms function. What could be a possible effect of such a mutation on the sperm?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies cell function to a new finding",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "It lowers the sperm count.",
+   "It lowers the sperm motility.",
+   "It lowers the ability to penetrate the egg.",
+   "It lowers the ability to produce hormones."
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Mitochondria supply energy for movement, so motility falls. (authored)"
+  ],
+  "finalAnswer": "It lowers the sperm motility."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-43",
+  "source": "cbse-practice",
+  "qNo": "Q43",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Translation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of the following is paired correctly with respect to their functions?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "mRNA: catalyses translation",
+   "rRNA: initiates transcription",
+   "tRNA: reads genetic code",
+   "rRNA: provides template"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] tRNA reads the genetic code. (authored)"
+  ],
+  "finalAnswer": "tRNA: reads genetic code"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-44",
+  "source": "cbse-practice",
+  "qNo": "Q44",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Gene expression and regulation: lac operon",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "When glucose is substituted by lactose in the growth medium of the E. coli bacteria, lactose enters the cells and acts as an inducer of the lac operon. It then leads to transcription of enzymes that enable effective digestion of lactose. Instead of lactose an unknown sugar medium is used and there is no glucose in the medium. How would the unknown sugar affect the lac operon?",
+  "isCompetencyBased": true,
+  "competencyReason": "Predicts operon behaviour with a new sugar",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "It will induce the lac operon.",
+   "It will have no effect on the lac operon.",
+   "It will enable its conversion to lactose which will then induce the lac operon.",
+   "It may or may not induce the lac operon depending on whether the repressor is being produced or not."
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] An unknown sugar is not the inducer, so the repressor stays bound. (authored)"
+  ],
+  "finalAnswer": "It will have no effect on the lac operon."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-45",
+  "source": "cbse-practice",
+  "qNo": "Q45",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA fingerprinting",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "The image below shows the DNA fingerprinting evidence obtained from a crime scene by the forensic department. Who is most likely guilty of the crime?",
+  "isCompetencyBased": true,
+  "competencyReason": "Matches DNA fingerprints",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "Suspect 1",
+   "Suspect 2",
+   "Suspect 3",
+   "(The DNA fingerprint of the criminal is not there.)"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Suspect 2 matches every band from the crime scene. (authored)"
+  ],
+  "finalAnswer": "Suspect 2",
+  "figure": "DNA fingerprints of the crime scene and three suspects",
+  "figurePage": 14
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-46",
+  "source": "cbse-practice",
+  "qNo": "Q46",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Translation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "How does an anticodon on a tRNA molecule help?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "It signals the stop of translation.",
+   "It helps to initiate a 5' -> 3' translation.",
+   "It ensures accurate reading of the code on the mRNA.",
+   "It enables translation in the opposite polarity to the mRNA."
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] The anticodon pairs with the codon, so the code is read accurately. (authored)"
+  ],
+  "finalAnswer": "It ensures accurate reading of the code on the mRNA."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-47",
+  "source": "cbse-practice",
+  "qNo": "Q47",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA replication",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Which one of the images of the replicating fork given below represent the process correctly?",
+  "isCompetencyBased": true,
+  "competencyReason": "Judges drawn replication forks",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "Image A",
+   "Image B",
+   "Image C",
+   "Image D"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] One strand is made continuously towards the fork and the other in fragments, both 5′ → 3′. (authored)"
+  ],
+  "finalAnswer": "Image C",
+  "figure": "Four drawings A to D of a replication fork with strands P and Q",
+  "figurePage": 15
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-48",
+  "source": "cbse-practice",
+  "qNo": "Q48",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Central Dogma",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "In the representation of the Central Dogma of Molecular Biology given below, identify P, Q and R.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "P: ligase; Q: histone; R: polymerase",
+   "P: translation; Q: mRNA; R: transcription",
+   "P: splicing; Q: mRNA; R: capping",
+   "P: transcription; Q: mRNA; R: translation"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] DNA is transcribed to mRNA, which is translated. (authored)"
+  ],
+  "finalAnswer": "P: transcription; Q: mRNA; R: translation",
+  "figure": "Central dogma flow with P, Q, R",
+  "figurePage": 15
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-49",
+  "source": "cbse-practice",
+  "qNo": "Q49",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Birth control: need and methods, contraception",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A new birth control method for men known as RISUG (Reversible Inhibition of Sperm Under Guidance) is under testing. The procedure involves injection of a nontoxic polymer inside of the vas deferens. The polymer forms a coating on the inner lining of vas deferens. As sperms pass through, they are chemically disabled by the polymer. Hence, there is ejaculation but the sperms are incapable of fertilising the egg. At any stage if needed, the polymer film can be dissolved and removed using specific injections.\nAt which of these points would the polymer be injected?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies a new method to a figure",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "P",
+   "Q",
+   "R",
+   "S"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Q marks the vas deferens. (authored)"
+  ],
+  "finalAnswer": "Q",
+  "figure": "Male reproductive system labelled P, Q, R, S",
+  "figurePage": 16
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-50",
+  "source": "cbse-practice",
+  "qNo": "Q50",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Birth control: need and methods, contraception",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A new birth control method for men known as RISUG (Reversible Inhibition of Sperm Under Guidance) is under testing. The procedure involves injection of a nontoxic polymer inside of the vas deferens. The polymer forms a coating on the inner lining of vas deferens. As sperms pass through, they are chemically disabled by the polymer. Hence, there is ejaculation but the sperms are incapable of fertilising the egg. At any stage if needed, the polymer film can be dissolved and removed using specific injections.\nWhat effect would the polymer have on the sperms?",
+  "isCompetencyBased": true,
+  "competencyReason": "Infers the action of a new method",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "It may be preventing the sperms from moving ahead.",
+   "It may be damaging the membrane or the tail of the sperms.",
+   "It may be reversing the direction of movement of the sperms.",
+   "It may be controlling the frequency at which sperms are released."
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] A coating that disables sperm damages their membrane or tail. (authored)"
+  ],
+  "finalAnswer": "It may be damaging the membrane or the tail of the sperms."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-51",
+  "source": "cbse-practice",
+  "qNo": "Q51",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Birth control: need and methods, contraception",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A new birth control method for men known as RISUG (Reversible Inhibition of Sperm Under Guidance) is under testing. The procedure involves injection of a nontoxic polymer inside of the vas deferens. The polymer forms a coating on the inner lining of vas deferens. As sperms pass through, they are chemically disabled by the polymer. Hence, there is ejaculation but the sperms are incapable of fertilising the egg. At any stage if needed, the polymer film can be dissolved and removed using specific injections.\nIn another birth control method vasectomy, a small part of the vas deferens is removed or tied up. What advantage does RISUG give over vasectomy?",
+  "isCompetencyBased": true,
+  "competencyReason": "Compares a new method with vasectomy",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "It can be performed on males of any age.",
+   "It does not involve the female partner of the male.",
+   "It is being tested currently and hence more reliable.",
+   "It allows the male to go back to the fertile state whenever needed."
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] The polymer can be dissolved to restore fertility. (authored)"
+  ],
+  "finalAnswer": "It allows the male to go back to the fertile state whenever needed."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-52",
+  "source": "cbse-practice",
+  "qNo": "Q52",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Birth control: need and methods, contraception",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A new birth control method for men known as RISUG (Reversible Inhibition of Sperm Under Guidance) is under testing. The procedure involves injection of a nontoxic polymer inside of the vas deferens. The polymer forms a coating on the inner lining of vas deferens. As sperms pass through, they are chemically disabled by the polymer. Hence, there is ejaculation but the sperms are incapable of fertilising the egg. At any stage if needed, the polymer film can be dissolved and removed using specific injections.\nIn one of the trials that was being conducted to check the effectiveness of the method, one of the conditions was for males to have had two children in the past. What could be the reason for having such a condition?",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains a trial condition",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "to ensure that they could not produce more children in future",
+   "to ensure that the procedure didn’t have any side effects on their children",
+   "to ensure that the males were fertile and their partners had conceived in the past",
+   "to ensure that they were educated enough to understand how the method worked"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] Proven fertility shows that any failure to conceive is due to the method. (authored)"
+  ],
+  "finalAnswer": "to ensure that the males were fertile and their partners had conceived in the past"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-53",
+  "source": "cbse-practice",
+  "qNo": "Q53",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollen-pistil interaction and artificial hybridisation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A student researching on an artificial crop improvement project in wheat growing in a certain field saw that wheat plants were covered with bags made up of butter paper.\nWhat is the purpose of covering these plants with butter paper bags?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies bagging to a field study",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "to reduce transpiration",
+   "to reduce photosynthesis",
+   "to hide the identity of the plants",
+   "to prevent unwanted pollination"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] Bagging prevents unwanted pollen from reaching the stigma. (authored)"
+  ],
+  "finalAnswer": "to prevent unwanted pollination"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-54",
+  "source": "cbse-practice",
+  "qNo": "Q54",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollen-pistil interaction and artificial hybridisation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A student researching on an artificial crop improvement project in wheat growing in a certain field saw that wheat plants were covered with bags made up of butter paper.\nA process called emasculation is carried out before bagging. In which of these cases can the process of emasculation be avoided?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies emasculation to cases",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "when the flowers are very large",
+   "when the flowers are very small",
+   "when the flowers are pistillate",
+   "when the flowers are staminate"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] Pistillate flowers have no anthers to remove. (authored)"
+  ],
+  "finalAnswer": "when the flowers are pistillate"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-55",
+  "source": "cbse-practice",
+  "qNo": "Q55",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollen-pistil interaction and artificial hybridisation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "A student researching on an artificial crop improvement project in wheat growing in a certain field saw that wheat plants were covered with bags made up of butter paper.\nWhich of the following is NOT a desired outcome of such crop improvement techniques?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "to create disease-free varieties",
+   "to create high-yielding varieties",
+   "to conserve desired characters",
+   "to increase female flowers"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] Crop improvement aims at disease resistance, yield and desired characters, not more female flowers. (authored)"
+  ],
+  "finalAnswer": "to increase female flowers",
+  "keyNote": "Official CBSE key differs: C (to conserve desired characters)."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-56",
+  "source": "cbse-practice",
+  "qNo": "Q56",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which among the following statements about the exons is TRUE?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "They are stop codons.",
+   "They are start codons.",
+   "They are coding sequences.",
+   "They are intervening sequences."
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] Exons are the coding sequences. (authored)"
+  ],
+  "finalAnswer": "They are coding sequences."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-58",
+  "source": "cbse-practice",
+  "qNo": "Q58",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "hnRNA is converted to mRNA after which of the following in transcription?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "initiation",
+   "capping",
+   "splicing",
+   "tailing"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] hnRNA is fully processed to mRNA once introns are removed by splicing. (authored)"
+  ],
+  "finalAnswer": "splicing",
+  "keyNote": "Official CBSE key differs: D (tailing)."
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-59",
+  "source": "cbse-practice",
+  "qNo": "Q59",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Consider a cross where some offsprings in a generation have genotype ppqqrr. Which of these CAN be a genotype of either parent?",
+  "isCompetencyBased": true,
+  "competencyReason": "Infers parental genotypes",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "PPQQRR",
+   "PPQqRr",
+   "PpQqRr",
+   "PpQQRr"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] A ppqqrr offspring needs p, q and r from each parent: PpQqRr. (authored)"
+  ],
+  "finalAnswer": "PpQqRr"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-60",
+  "source": "cbse-practice",
+  "qNo": "Q60",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Male and female reproductive systems",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Shown here is a representation of the male reproductive system. One of its important parts is missing. Which one?",
+  "isCompetencyBased": true,
+  "competencyReason": "Spots a missing organ in a figure",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "urinary bladder",
+   "seminal vesicles",
+   "prostrate gland",
+   "vas deferens"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] The prostate gland is missing from the drawing. (authored)"
+  ],
+  "finalAnswer": "prostrate gland",
+  "figure": "Side view of the male reproductive system with a part missing",
+  "figurePage": 18
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-57",
+  "source": "cbse-practice",
+  "qNo": "Q57",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genome, Human and Rice Genome Projects",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "It is found that 99.9 percent of the base sequences in humans are identical. Given below are number of base pairs that match with a sample from a human male individual. Which of them is definitely from a different individual?",
+  "isCompetencyBased": true,
+  "competencyReason": "Reasons from a genome similarity figure",
+  "session": "2021-22",
+  "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
+  "options": [
+   "3 × 10⁹",
+   "3 × 10⁶",
+   "3 × 10³",
+   "3 × 10⁸"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] 99.9% of 3 × 10⁹ bases are identical between humans; the key takes 3 × 10⁶ matching pairs to be a different individual's sample. (authored)"
+  ],
+  "finalAnswer": "3 × 10⁶",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "More than one option is far below 99.9% of the genome; the question is loosely worded."
+ }
+]

@@ -1,0 +1,296 @@
+## 1 | 1:Development of male and female gametophytes | E R n
+@Q An angiosperm embryo sac is located within the :
+@O Placenta ;; Megasporangium ;; Nucellus ;; Ovary
+@K C
+@S 1 The embryo sac (female gametophyte) develops inside the nucellus of the ovule.
+@T The ovule (megasporangium), which contains the nucellus, would also enclose the embryo sac; the intended and official answer is the nucellus.
+## 2 | 4:Mendelian inheritance | E U n
+@Q Match the items in Column I with those in Column II and select the correctly matched option from those given below :
+Column I (Cross) | Column II (Phenotypic Ratio)
+1. Mendelian monohybrid | (i) 1 : 2 : 1 (F₂)
+2. Mendelian dihybrid | (ii) 1 : 1
+3. Incomplete dominance | (iii) 3 : 1 (F₂)
+4. Test cross (monohybrid) | (iv) 9 : 3 : 3 : 1 (F₂)
+@O 1–(ii), 2–(iv), 3–(i), 4–(iii) ;; 1–(iii), 2–(i), 3–(iv), 4–(ii) ;; 1–(iii), 2–(iv), 3–(i), 4–(ii) ;; 1–(ii), 2–(i), 3–(iv), 4–(iii)
+@K C
+@S 1 Monohybrid F₂ is 3 : 1, dihybrid F₂ is 9 : 3 : 3 : 1, incomplete dominance F₂ is 1 : 2 : 1 and a monohybrid test cross gives 1 : 1.
+## 3 | 2:Oogenesis | M R n
+@Q In humans, the secondary oocyte completes meiotic division when :
+@O it gets implanted in the uterine endometrium. ;; it is released from the matured Graafian follicle. ;; it is penetrated by the sperm cell. ;; acrosomal enzymes break down the zona pellucida.
+@K C
+@S 1 The secondary oocyte completes meiosis II only when a sperm enters it.
+## 4 | 6:Biological evolution | E U n
+@Q Which one of the following statements is not true ?
+@O Flippers of whales and dolphins are homologous organs. ;; Homologous organs have similar anatomical structure, but perform different functions. ;; Homology indicates common ancestry. ;; Homologous structures are a result of convergent evolution.
+@K D
+@S 1 Homologous structures result from divergent evolution; convergent evolution gives analogous structures.
+## 5 | 6:Hardy-Weinberg | M P y | Calculates a genotype frequency from an allele frequency
+@Q A population is in genetic equilibrium/Hardy-Weinberg equilibrium for a gene with 2 alleles (dominant allele is ‘A’ and recessive allele ‘a’). If the frequency of allele ‘A’ is 0·6, then the frequency of genotype ‘Aa’ is :
+@O 0·21 ;; 0·42 ;; 0·48 ;; 0·32
+@K C
+@S 1 p = 0.6, q = 0.4; frequency of Aa = 2pq = 2 × 0.6 × 0.4 = 0.48.
+## 6 | 5:Structure of DNA | E R n
+@Q In the double helical structure of DNA molecule, the strands are :
+@O identical and complementary ;; identical and non-complementary ;; anti-parallel and complementary ;; anti-parallel and non-complementary
+@K C
+@S 1 The two polynucleotide chains run anti-parallel and their bases pair complementarily.
+## 7 | 5:Transcription | M U n
+@Q In a ‘transcription unit’, the ‘terminator’ is located towards the :
+@O 3′ end of the template strand ;; 5′ end of the template strand ;; 5′ end of the coding strand ;; 3′ end of the coding strand
+@K D
+@S 1 The terminator lies towards the 3′ end (downstream) of the coding strand.
+## 8 | 4:Sex linked | M P y | Works out colour blindness risk from a family history
+@Q A woman with normal vision has a colour blind father. She marries a man with normal vision. The percentage chance of their progeny being colour blind is :
+@O 25% ;; 50% ;; 75% ;; 100%
+@K A
+@S 1 The woman is a carrier (XᶜX); XᶜX × XY gives XᶜX, XX, XᶜY, XY, so 25% of the progeny (half the sons) are colour blind.
+## 9 | 7:Pathogens | E R n
+@Q The vector for dengue fever is :
+@O Female Aedes mosquito ;; Female Anopheles mosquito ;; Male Aedes mosquito ;; Female Culex mosquito
+@K A
+@S 1 Dengue is transmitted by the female Aedes mosquito.
+## 10 | 8:Microbes in industrial | M R n
+@Q Which one of the following pairs is not correctly matched ?
+@O Clostridium butylicum – Butyric acid ;; Trichoderma polysporum – Cyclosporin A ;; Monascus purpureus – Citric Acid ;; Streptococcus – Streptokinase
+@K C
+@S 1 Monascus purpureus (a yeast) produces statins; citric acid is produced by Aspergillus niger.
+## 11 | 9:Cloning vectors | E U n
+@Q Which one of the following is not a feature of plasmids ?
+@O Circular ;; Self-replicating ;; Single stranded ;; Extra-chromosomal
+@K C
+@S 1 Plasmids are double-stranded, circular, self-replicating extra-chromosomal DNA.
+## 12 | 12:Ecological pyramids | M U n
+@Q The pyramid of biomass in sea is generally inverted because in sea :
+@O Biomass of fishes exceeds that of phytoplankton. ;; Number of phytoplanktons is more. ;; Number of phytoplanktons is less. ;; Large fishes feed on small fishes.
+@K A
+@S 1 In the sea the biomass of fishes far exceeds that of phytoplankton, so the pyramid of biomass is inverted.
+## 13 | 5:Structure of DNA | M U n
+@AR RNA is unstable and can mutate at a faster rate. || The presence of 2′ – OH group in every nucleotide of RNA makes it labile and easily degradable.
+@K A
+@S 1 Both are true: the reactive 2′-OH group makes RNA labile, catalytic and easily degradable, which explains its instability.
+## 14 | 7:Basic concepts | M U n
+@AR Virus-infected cells produce interferons. || Interferons can cause inflammation of virus-infected cells.
+@K C
+@S 1 A is true; R is false: interferons protect non-infected cells from further viral infection.
+## 15 | 9:Separation and isolation | E U n
+@AR Specific enzymes are used to degrade the cell wall in organisms to isolate the DNA from the cell. || Fungal cell wall is degraded by the enzyme cellulase.
+@K C
+@S 1 A is true; R is false: fungal cell walls are degraded by chitinase (cellulase is used for plant cells).
+## 16 | 13:Loss of biodiversity | M U n
+@AR Loss of biodiversity can occur due to overexploitation of resources. || Introduction of Clarias gariepinus in Indian rivers has led to a decline in native Indian fishes.
+@K B
+@S 1 Both are true, but R is an example of alien species invasion, not of overexploitation.
+## 17 | 3:Birth control | E U n
+@Q Name any two copper releasing intra-uterine devices. State two reasons that make them effective contraceptives.
+@S ½ Any one of CuT / Cu7 / Multiload 375.
+@S ½ A second from the same list.
+@S ½ Cu ions released from the IUD suppress sperm motility / reduce the fertilising capacity of sperms / increase phagocytosis of sperms (first reason).
+@S ½ A second reason from the same list.
+@F CuT and Multiload 375; Cu ions suppress sperm motility and fertilising capacity, and phagocytosis of sperms increases
+## 17B | 1:Outbreeding | E U n
+@Q Name any two outbreeding devices that flowering plants have developed and explain how they help in encouraging cross-pollination.
+@S 2 Any two with explanation (1 mark each): unisexuality (unisexual flowers) prevents self-pollination / pollen release and stigma receptivity are not synchronised / anther and stigma at different positions, so pollen cannot reach the stigma / self-incompatibility, a genetic mechanism that stops self-pollen from germinating or the pollen tube growing in the pistil.
+@F Unsynchronised pollen release and stigma receptivity; self-incompatibility
+## 18 | 4:Mendelian disorders | E U n
+@Q Although Haemophilia and sickle cell anemia are two blood related Mendelian disorders, yet, they differ in their pattern of inheritance. State any two differences.
+@S 1 Haemophilia is a sex-linked (X-linked) recessive disorder; sickle cell anaemia is an autosomal recessive disorder.
+@S 1 Haemophilia affects more males than females / an unaffected carrier female transmits it to some sons; sickle cell anaemia affects males and females equally / is transmitted when both parents are carriers.
+@F X-linked recessive, mostly males affected, versus autosomal recessive, both sexes equally
+## 19 | 7:Adolescence | M R n
+@Q Identify A, B, C and D in the following table :
+Scientific name of the plant | Drug | Effect on the human body/human system
+(a) Papaver somniferum | A | Depressant/slows down body function
+(b) Cannabis sativa | Cannabinoids | B
+(c) Erythroxylum coca | C | D
+@S ½ A: heroin / smack / diacetylmorphine / opioid.
+@S ½ B: affects the cardiovascular system.
+@S ½ C: cocaine / coca alkaloid / coke / crack.
+@S ½ D: stimulates the central nervous system / produces a sense of euphoria and increased energy / hallucination.
+@F A heroin (opioid); B cardiovascular effects; C cocaine; D CNS stimulation and euphoria
+## 20 | 9:Cloning vectors | E U n
+@Q Write the role of ‘ori’ and restriction site in the cloning vector pBR322.
+@S 1 ori: the sequence where replication starts; it also controls the copy number of the linked DNA.
+@S 1 Restriction site: the site where the alien (foreign / desired) DNA is ligated into the vector.
+@F ori starts replication and controls copy number; restriction sites receive the foreign DNA
+## 21 | 12:Decomposition | E U n
+@Q How is the rate of decomposition affected by the nature of detritus and temperature ?
+@S ½ Detritus rich in lignin and chitin decomposes slowly.
+@S ½ Detritus rich in nitrogen and water-soluble substances like sugars decomposes faster.
+@S ½ A warm environment favours decomposition.
+@S ½ Low temperature inhibits decomposition.
+@F Lignin/chitin slow it, nitrogen and sugars speed it; warmth favours and cold inhibits it
+## 22 | 3:Infertility | M U n
+@Q (a) Why is “in vitro fertilization (IVF)” so named ? State its importance.
+(b) Distinguish between GIFT and ZIFT.
+@S 1 (a) IVF is fertilisation outside the body in almost similar conditions as that in the body.
+@S 1 (a) It helps infertile couples to enjoy parenthood.
+@S 1 (b) GIFT: transfer of an ovum collected from a donor into the fallopian tube of another female who cannot produce one but can provide a suitable environment for fertilisation. ZIFT: transfer of the zygote or early embryo (up to 8 blastomeres) into the fallopian tube.
+@F Fertilisation outside the body, helping childless couples; GIFT transfers a gamete (ovum), ZIFT a zygote or early embryo into the fallopian tube
+## 23 | 4:Chromosomal | M P y | Deduces the karyotype and disorder from the gametes
+@Q (i) Write the karyotype and the genetic disorder of an individual who has developed from a zygote formed from an ‘XX’ egg fertilised by a ‘Y’ sperm.
+(ii) Mention any two symptoms of this genetic disorder.
+(iii) Write the possible reason that leads to the formation of this ‘XX’ egg.
+@S ½ (i) Karyotype: 44 + XXY (47, XXY).
+@S ½ (i) Disorder: Klinefelter’s syndrome.
+@S ½ (ii) Any two symptoms: gynaecomastia (development of breast) / sterile / overall masculine development.
+@S ½ (ii) A second symptom from the list above.
+@S 1 (iii) Failure of segregation (non-disjunction) of chromatids or chromosomes during cell division / gametogenesis.
+@F 47, XXY, Klinefelter’s syndrome; gynaecomastia and sterility; non-disjunction
+## 23B | 5:DNA fingerprinting | M U n
+@Q In case of any dispute, a very small sample of tissue or even a drop of blood can help us to determine the paternity of a child. Provide a scientific explanation to substantiate the statement.
+@S 3 DNA fingerprinting is the basis of paternity testing; DNA shows a high degree of polymorphism and these polymorphisms are inheritable (1 mark each). Alternative (½ each): isolation of DNA and amplification by PCR, digestion of DNA, separation of fragments by electrophoresis, blotting and hybridisation, detection of hybridised fragments by autoradiography, matching the bands of father and child.
+@F PCR amplifies DNA from a tiny sample; inherited polymorphisms in the DNA fingerprint of the child are matched with the father's
+## 24 | 5:Translation | M U n
+@Q (a) Explain the process by which amino acid gets attached to the tRNA molecule during translation process.
+(b) How does the translation process get terminated ?
+(c) Expand ‘UTR’. Where are they located ?
+@S ½ (a) Amino acids are activated in the presence of ATP.
+@S ½ (a) They are linked to their cognate tRNA: charging (aminoacylation) of tRNA.
+@S 1 (b) When the ribosome reaches a stop codon (UAA/UAG/UGA), a release factor binds to it, terminating translation.
+@S ½ (c) UTR: untranslated regions.
+@S ½ (c) Present at both the 5′ end (before the start codon AUG) and the 3′ end (after the stop codon) of mRNA.
+@F Aminoacylation using ATP; a release factor binds the stop codon; untranslated regions at both ends of mRNA
+## 25 | 7:Basic concepts | M U n
+@Q (a) Differentiate between humoral immune response and cell-mediated immune response.
+(b) Draw a schematic diagram of an antibody molecule and label any four parts.
+@S 1 (a) Any two corresponding differences: humoral is mediated by B-lymphocytes, cell-mediated by T-lymphocytes / B-cells produce antibodies in the blood, T-cells do not secrete antibodies but help B-cells to produce them / the cell-mediated response, not the humoral one, is responsible for graft rejection.
+@S 2 (b) Diagram: antibody molecule with any four of antigen binding site, light chain, heavy chain and disulphide bond labelled (½ each).
+@F B-cells and antibodies versus T-cells (graft rejection); Y-shaped H₂L₂ antibody
+@X Structure of an antibody molecule (NCERT Class 12 Biology, Ch 7 Human Health and Disease): two heavy and two light chains in a Y shape, antigen binding sites at the two arm tips, disulphide bonds, N and C termini.
+## 26 | 10:Genetically modified | M U y | Explains RNAi protection from a photograph of roots
+@Q The picture given below shows :
+(a) Roots of a typical control tobacco crop plant (infected).
+(b) Transgenic tobacco plant showing healthy roots even after deliberate infection by nematode.
+Explain how this transformation was achieved in the tobacco plant.
+@S ½ Nematode-specific genes were introduced into the host plant using Agrobacterium vectors.
+@S ½ Both sense and anti-sense RNA were produced in the host cells.
+@S ½ The two formed double-stranded RNA.
+@S ½ This initiated RNA interference (RNAi).
+@S ½ The specific mRNA of the nematode was silenced.
+@S ½ The parasite could not survive in the transgenic host, so the plant was protected.
+@F Agrobacterium-delivered nematode genes make dsRNA; RNAi silences the parasite's mRNA
+@G two photographs of tobacco roots, labelled (a) and (b), with insets and arrows
+@B 15 86,352,648,632
+## 27 | 13:Patterns of biodiversity | M U y | Completes a pie chart of vertebrate diversity
+@Q Given below is a pie chart representing global diversity of vertebrates.
+(a) Redraw the pie chart identifying the groups ‘A’, ‘B’, ‘C’ and ‘D’ in their respective positions.
+(b) Mention two examples of recently extinct animals.
+@S 2 (a) Diagram: pie chart redrawn with A mammals, B birds, C reptiles, D amphibians beside fishes (½ each).
+@S ½ (b) Any one of dodo / quagga / thylacine / Steller’s sea cow / Bali, Javan or Caspian tiger.
+@S ½ (b) A second example from the list.
+@F A mammals, B birds, C reptiles, D amphibians; e.g. dodo and quagga
+@X Pie chart of global biodiversity of vertebrates (NCERT Class 12 Biology, Ch 13 Biodiversity and Conservation): Mammals, Birds, Reptiles, Amphibians and Fishes, fishes the largest.
+@G pie chart of global diversity of vertebrates with one half labelled Fishes and four smaller sectors labelled A, B, C and D
+@B 15 250,728,445,912
+## 28 | 11:Population interactions: predation | M U n
+@Q Predation is referred to as a detrimental interaction. Explain any three positive roles, supported by an example each, that a predator plays in an ecosystem.
+@S 1 Predators are conduits for energy transfer across trophic levels, e.g. in grass → goat → lion the lion transfers the energy fixed by plants.
+@S 1 Predators keep prey populations under control, e.g. a cactus-feeding moth controlled the spread of the prickly pear cactus.
+@S 1 Predators maintain species diversity by reducing competition among prey species, e.g. removal of the starfish Pisaster led to extinction of more than 10 invertebrate species.
+@F Energy transfer, control of prey populations (prickly pear moth), maintenance of diversity (Pisaster)
+## 29 | 2:Spermatogenesis | M U y | Passage-based questions on the control of spermatogenesis
+@Q Read the following passage and answer the questions that follow.
+Spermatogenesis is an important primary sex characteristic in humans and all other vertebrates. The process is coordinated and controlled under the influence of hormones. It starts with the onset of puberty in humans and thereafter continues. The primordial cells within the embryonic testis which differentiate into spermatogonia are the precursors of the sperms. These are located at the outer walls of the seminiferous tubules where the process of spermatogenesis proceeds.
+(a) State the site of action of FSH in the testes and describe its action thereafter.
+OR
+(a) Describe the role of LH in the process of spermatogenesis.
+(b) Name the cells and their products which undergo :
+(i) Mitosis and Differentiation
+(ii) Meiosis I and Meiosis II
+during the process of spermatogenesis.
+(c) Name the accessory ducts that the sperms travel through from seminiferous tubules to reach the epididymis.
+@S 1 (a) FSH acts on the Sertoli cells of the seminiferous tubules. OR (a) LH acts on the Leydig cells.
+@S 1 (a) It induces the Sertoli cells to secrete factors which help spermiogenesis. OR (a) It stimulates synthesis and secretion of androgens, needed for spermatogenesis.
+@S ½ (b)(i) Spermatogonia undergo mitosis and differentiation to give primary spermatocytes.
+@S ½ (b)(ii) Primary spermatocytes undergo meiosis I to give secondary spermatocytes, which undergo meiosis II to give spermatids.
+@S ½ (c) Rete testis.
+@S ½ (c) Vasa efferentia.
+@F FSH on Sertoli cells (or LH on Leydig cells for androgens); spermatogonia → primary spermatocytes → secondary spermatocytes → spermatids; rete testis and vasa efferentia
+## 30 | 7:HIV | E U y | Passage-based questions on HIV and AIDS
+@Q Read the following passage and answer the questions that follow.
+In 1981, the health workers of United States of America had become aware of the increased frequency of Kaposi’s sarcoma, cancer of the skin and blood vessels and another disease pneumocystis pneumonia, a respiratory infection caused by a protozoan. Both these diseases were very rare in the general population, but occurred frequently in more severely “immunosuppressed” individuals. This led to the recognition of the immune system disorder that was named Acquired Immune Deficiency Syndrome (AIDS).
+In 1983, virologists working in the USA and France had identified a causative agent for ‘AIDS’, now known as Human Immunodeficiency Virus (HIV). ‘HIV’ follows a set path to attack the human body to cause the disease.
+(a) Name the group of cells the HIV attacks after gaining entry into the human body and write the various events that occur within this cell.
+(b) Write the expanded form of the diagnostic test used for detecting AIDS. Write the possible treatment available for the disease at present.
+(c) Mention any two steps suggested by WHO for preventing the spread of this disease.
+OR
+(c) “A patient suffering from AIDS does not die of this disease but from some other infection.” Justify the statement.
+@S ½ (a) Macrophages.
+@S ½ (a) The virus replicates inside: its RNA genome is copied to viral DNA, incorporated into host DNA and directs production of virus particles.
+@S ½ (b) Enzyme-linked immunosorbent assay (ELISA) / polymerase chain reaction (PCR).
+@S ½ (b) Antiretroviral drugs, which are only partially effective as they only prolong the life of the patient.
+@S 2 (c) Any two (1 mark each): making blood in blood banks HIV safe / only disposable needles and syringes in hospitals / free distribution of condoms / controlling drug abuse / advocating safe sex / regular check-ups for HIV in susceptible populations. OR (c) There is a drastic reduction of helper T-lymphocytes that fight infections; the person becomes immune-deficient and cannot protect himself from other bacterial, viral, fungal or parasitic infections.
+@F Macrophages, where the virus replicates; ELISA; antiretroviral drugs; safe blood and needles (or loss of helper T cells lets other infections kill)
+@T The passage is the paper's own; the step (a) detail on replication expands the scheme's "virus replication (RNA genome)".
+## 31 | 1:Double fertilisation | M U n
+@Q (i) Explain the process of double fertilization in an angiosperm starting from the germination of pollen grains on the stigma, mentioning the ploidy of the end products formed at the end. State the role of synergids during the course of the process.
+(ii) Why does the development of endosperm precede that of the embryo ?
+@S ½ (i) The pollen tube passes down the style.
+@S ½ (i) The generative cell divides mitotically into two male gametes.
+@S ½ (i) The male gametes are discharged into the embryo sac through the micropyle.
+@S ½ (i) One male gamete + egg → zygote (2n); this is syngamy.
+@S ½ (i) The other male gamete + secondary nucleus (2n) → primary endosperm nucleus (3n); this is triple fusion.
+@S ½ (i) The zygote is diploid and the PEN triploid.
+@S ½ (i) Two types of fusion (syngamy and triple fusion) in one embryo sac are called double fertilisation.
+@S ½ (i) The filiform apparatus of the synergids guides the entry of the pollen tube at the micropylar end.
+@S 1 (ii) To provide assured nutrition to the developing embryo.
+@F Two male gametes perform syngamy (2n zygote) and triple fusion (3n PEN); synergids guide the pollen tube; endosperm first secures nutrition for the embryo
+## 31B | 2:Fertilisation | M U n
+@Q (i) Mention the site where fertilisation of the ovum occurs in a human female. Explain the process of fertilization and mention how polyspermy is prevented.
+(ii) Name the embryonic stage that gets implanted in the uterus. Explain the process of implantation in a human female.
+@S ½ (i) Ampullary-isthmic junction / ampulla of the fallopian tube.
+@S ½ (i) A sperm comes in contact with the zona pellucida of the ovum.
+@S ½ (i) Secretions of the acrosome help the sperm enter the cytoplasm of the ovum.
+@S ½ (i) This induces completion of meiosis II, forming the haploid ovum (ootid).
+@S ½ (i) The haploid nuclei of sperm and ovum fuse to form the diploid zygote.
+@S ½ (i) Contact of the sperm with the zona pellucida induces changes in the membrane that block entry of additional sperms.
+@S ½ (ii) Blastocyst.
+@S ½ (ii) The trophoblast layer of the blastocyst attaches to the endometrium.
+@S ½ (ii) The inner cell mass differentiates into the embryo.
+@S ½ (ii) Uterine cells divide rapidly and the blastocyst gets embedded in the endometrium.
+@F Ampulla; acrosomal secretions, fusion of nuclei, zona pellucida block; blastocyst implants by its trophoblast
+## 32 | 4:Incomplete dominance | M N y | Compares two crosses to draw a conclusion about dominance
+@Q (i) Compare the pattern of inheritance of flower colour in garden pea plant (violet/white) with snapdragon plant (red/white) on the basis of the following :
+(1) F₁ phenotypic expression;
+(2) expected phenotypic and genotypic expression of F₂ generation;
+(3) the conclusion you reached at the end of the comparison made.
+(ii) List any two characteristics of pattern of inheritance of human blood group ABO.
+@S ½ (i)(1) Pea: all F₁ violet.
+@S ½ (i)(1) Snapdragon: all F₁ pink.
+@S 1 (i)(2) Pea F₂: violet : white = 3 : 1; genotypes VV : Vv : vv = 1 : 2 : 1.
+@S 1 (i)(2) Snapdragon F₂: red : pink : white = 1 : 2 : 1; genotypes RR : Rr : rr = 1 : 2 : 1.
+@S ½ (i)(3) In pea the violet allele is completely dominant over white (dominance).
+@S ½ (i)(3) In snapdragon the red allele shows incomplete dominance over white in the heterozygote.
+@S 1 (ii) Any two (½ each): multiple allelism (Iᴬ, Iᴮ, i) / Iᴬ and Iᴮ are co-dominant (blood group AB) / Iᴬ and Iᴮ are completely dominant over i.
+@F Pea: violet F₁, 3 : 1 (dominance); snapdragon: pink F₁, 1 : 2 : 1 (incomplete dominance); ABO shows multiple alleles and co-dominance
+## 32B | 5:Gene expression | M U n
+@Q (i) Draw a schematic, self-explanatory labelled diagram of lac operon in a ‘switched on condition’.
+(ii) Why is regulation of lac operon referred to as negative regulation ?
+@S 4 (i) Diagram: lac operon in the presence of inducer, ½ mark each for: gene sequence p, i, p, o, z, y, a; repressor mRNA; transcription (lac mRNA); translation; β-galactosidase; permease; transacetylase; inducer bound to the inactive repressor.
+@S 1 (ii) The repressor binds to the operator and inhibits gene expression.
+@F Inducer inactivates the repressor so z, y and a are expressed; negative because the repressor switches the operon off
+@X The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance), lower half "in presence of inducer": p i p o z y a, repressor mRNA, repressor bound by inducer (inactive), lac mRNA, β-galactosidase, permease, transacetylase, labels transcription and translation.
+## 33 | 9:Genetic engineering | M U n
+@Q (i) Why should a cell be made competent to take up an alien DNA ? How can a bacterial cell be made competent using calcium ions ? Explain.
+(ii) (1) State the importance of gel electrophoresis in biotechnology.
+(2) Explain the principle on which this technique works.
+(3) Mention why ethidium bromide is used in this technique.
+@S 1 (i) DNA is a hydrophilic molecule and cannot pass through the cell membrane.
+@S 1 (i) Treating the bacterial cell with a specific concentration of a divalent cation such as calcium creates transient pores in its cell wall, increasing the efficiency with which DNA enters.
+@S 1 (ii)(1) It separates DNA fragments.
+@S 1 (ii)(2) DNA fragments are negatively charged and are separated according to size by forcing them to move towards the anode under an electric field through agarose gel.
+@S 1 (ii)(3) Ethidium bromide stains the DNA so that it can be seen on exposure to UV radiation.
+@F DNA is hydrophilic, so Ca²⁺ treatment is used; electrophoresis separates negatively charged DNA by size; EtBr makes bands visible under UV
+## 33B | 10:Genetically modified | M U n
+@Q ‘Bt cotton’, the genetically modified crop, has greatly helped the cotton farmers to increase their crop yield.
+(i) How was Bt cotton plant made resistant to bollworm ? Explain.
+(ii) Describe the mechanism that leads to the death of bollworms feeding on Bt cotton plants.
+@S 1 (i) A specific Bt toxin gene, cryIAc / cryIIAb, was isolated from Bacillus thuringiensis.
+@S 1 (i) It was incorporated into the cotton plant to give resistance to bollworm.
+@S ½ (ii) Bacillus thuringiensis forms a toxic insecticidal protein during a particular growth phase.
+@S ½ (ii) The Bt toxin exists as an inactive protoxin.
+@S ½ (ii) On ingestion by the bollworm it is converted to the active form due to the alkaline pH of the gut.
+@S ½ (ii) The activated toxin binds to the surface of midgut epithelial cells.
+@S ½ (ii) It creates pores.
+@S ½ (ii) This causes cell swelling, lysis and death of the insect.
+@F cry genes from Bt transferred to cotton; protoxin activated by alkaline gut pH makes pores in midgut cells

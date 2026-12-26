@@ -1,5 +1,61 @@
 [
  {
+  "id": "C12B-PYQ-2024-57-2-2-01",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q1",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Homologous organs indicate :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Convergent Evolution",
+   "Divergent Evolution",
+   "Adaptive Radiation",
+   "Natural Selection"
+  ],
+  "answer": "B",
+  "finalAnswer": "Divergent Evolution",
+  "solutionSteps": [
+   "[1 mark] Homologous organs arise by divergent evolution. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-02",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q2",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Hardy-Weinberg's principle",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A population is in genetic equilibrium/Hardy-Weinberg equilibrium for a gene with 2 alleles (dominant allele is ‘A’ and recessive allele ‘a’). If the frequency of allele ‘A’ is 0·6, then the frequency of genotype ‘Aa’ is :",
+  "isCompetencyBased": true,
+  "competencyReason": "Calculates a genotype frequency from allele frequency",
+  "options": [
+   "0·21",
+   "0·42",
+   "0·48",
+   "0·32"
+  ],
+  "answer": "C",
+  "finalAnswer": "0·48",
+  "solutionSteps": [
+   "[1 mark] 2pq = 2 × 0·6 × 0·4 = 0·48. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-2-2-03",
   "source": "board",
   "session": "2024",
@@ -58,6 +114,36 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-07; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-2-2-05",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q5",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Which one of the following option denotes mating between relatives in human pedigree analysis ?\n(Options are pedigree symbols.)",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "circle and square joined by a single line",
+   "circle and square joined by a single line with a shaded offspring below",
+   "circle and shaded square joined by a single line",
+   "circle and square joined by a double line"
+  ],
+  "answer": "D",
+  "finalAnswer": "circle and square joined by a double line",
+  "solutionSteps": [
+   "[1 mark] A double horizontal line denotes consanguineous mating. (authored)"
+  ],
+  "figure": "four pedigree symbol options A to D showing different mating lines",
+  "figurePage": 5
+ },
+ {
   "id": "C12B-PYQ-2024-57-2-2-06",
   "source": "board",
   "session": "2024",
@@ -114,6 +200,34 @@
    "[1 mark] Monascus purpureus (a yeast) produces statins; citric acid is produced by Aspergillus niger. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-10; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-08",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q8",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Polymerase chain reaction (PCR)",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of the following is not required for PCR ? (A) Restriction endonuclease (B) Taq Polymerase (C) Primer (D) DNA segment",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Restriction endonuclease",
+   "Taq Polymerase",
+   "Primer",
+   "DNA segment"
+  ],
+  "answer": "A",
+  "finalAnswer": "Restriction endonuclease",
+  "solutionSteps": [
+   "[1 mark] PCR needs primers, Taq polymerase and template DNA, not a restriction enzyme. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-2-2-09",
@@ -203,6 +317,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-02; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-2-2-12",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q12",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of male and female gametophytes",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The functional megaspore of an angiosperm develops into : (A) Embryo sac (B) Endosperm (C) Embryo (D) Ovule",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Embryo sac",
+   "Endosperm",
+   "Embryo",
+   "Ovule"
+  ],
+  "answer": "A",
+  "finalAnswer": "Embryo sac",
+  "solutionSteps": [
+   "[1 mark] The functional megaspore forms the embryo sac. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-2-2-13",
   "source": "board",
   "session": "2024",
@@ -230,6 +372,34 @@
    "[1 mark] Both are true, but R is an example of alien species invasion, not of overexploitation. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-16; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-14",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q14",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Selection of recombinants",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : In genetic engineering, antibiotic genes are used as selectable markers.\nReason (R) : Selectable markers help us to identify transformants from non-transformants.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true and R explains A. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-2-2-15",
@@ -313,6 +483,30 @@
    "[½ mark] Low temperature inhibits decomposition."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-21; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-18",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q18",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Restriction enzymes",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "How is a restriction endonuclease named ? Explain with the help of a suitable example.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "EcoRI: E (genus), co (species), R (strain), I (order of isolation).",
+  "solutionSteps": [
+   "[½ mark] In EcoRI the first letter ‘E’ comes from the genus,",
+   "[½ mark] the next two letters ‘co’ from the species,",
+   "[½ mark] the letter ‘R’ from the name of the strain,",
+   "[½ mark] and the Roman number ‘I’ indicates the order in which the enzyme was isolated."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-2-2-19",
@@ -485,6 +679,128 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-25; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-2-2-25",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q25",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex determination in humans, birds and honey bee",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain the mechanism of haplo-diploid pattern of sex determination with the help of a suitable example. Why is this pattern so called ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Fertilised eggs give diploid females (32); unfertilised give haploid males (16).",
+  "solutionSteps": [
+   "[½ mark] Honey bee shows the haplo-diploid mechanism of sex determination.",
+   "[½ mark] The female (queen or worker) develops from a fertilised egg",
+   "[½ mark] and so is diploid.",
+   "[½ mark] The male (drone) develops from an unfertilised egg by parthenogenesis, so is haploid.",
+   "[½ mark] Females have 32 chromosomes.",
+   "[½ mark] Males have 16 chromosomes; hence the name haplo-diploid."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-25B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q25 OR",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Linkage and crossing over",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "T.S. Morgan and his colleagues worked with Drosophila melanogaster for their experiments. State the findings they arrived at and explain how.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Linked genes give mostly parental types; recombination rises with distance.",
+  "solutionSteps": [
+   "[1 mark] In dihybrid crosses the F2 phenotypic ratio deviated very significantly from 9 : 3 : 3 : 1, with parental gene combinations much higher than non-parental types.",
+   "[1 mark] Parental combinations were due to linkage (physical association of genes on a chromosome).",
+   "[1 mark] Non-parental types were due to genes further apart, recombining by crossing over. (An explanation through a cross is also accepted.)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-26",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q26",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Multiple alleles and inheritance of blood groups",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "“Human blood group (ABO group) inheritance is a good example of multiple allelism and co-dominance.” Justify the statement.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Three alleles (multiple allelism); Iᴬ and Iᴮ both expressed in AB (co-dominance).",
+  "solutionSteps": [
+   "[1 mark] Blood group is controlled by gene I with more than two alleles, Iᴬ, Iᴮ and i: multiple allelism.",
+   "[1 mark] When Iᴬ and Iᴮ are present together (group AB), Iᴬ expresses its own type of sugar,",
+   "[1 mark] and Iᴮ also expresses its sugar, since both are dominant: co-dominance."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-27",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q27",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Infertility and assisted reproductive technologies",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Why is “in vitro fertilization (IVF)” so named ? State its importance.\n(b) Distinguish between GIFT and ZIFT.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "IVF is fertilisation outside the body; GIFT moves a gamete, ZIFT a zygote.",
+  "solutionSteps": [
+   "[1 mark] (a) It is fertilisation outside the body, in conditions almost like those in the body.",
+   "[1 mark] It helps infertile couples to enjoy parenthood.",
+   "[1 mark] (b) GIFT transfers an ovum from a donor into the fallopian tube of a female who cannot produce one but can provide a suitable environment; ZIFT transfers the zygote or early embryo (up to 8 blastomeres) into the fallopian tube."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-28",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q28",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Human insulin and vaccine production",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The diagram given below is a biomolecule needed for sugar metabolism in human beings.\n(a) Name this biomolecule and mention whether it is in active state or inactive state.\n(b) Identify the parts marked as ‘A’, ‘B’, ‘C’ and ‘D’.",
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies a molecule and its parts from a diagram",
+  "finalAnswer": "Inactive pro-insulin; A, B, C peptides and disulphide bonds.",
+  "solutionSteps": [
+   "[1 mark] (a) Pro-insulin (½), in an inactive state (½).",
+   "[½ mark] (b) A: A-peptide.",
+   "[½ mark] B: B-peptide.",
+   "[½ mark] C: C-peptide.",
+   "[½ mark] D: disulphide bonds."
+  ],
+  "figure": "schematic of pro-insulin: two chains and a connecting loop labelled A, B, C, with dots labelled D",
+  "figurePage": 15
+ },
+ {
   "id": "C12B-PYQ-2024-57-2-2-29",
   "source": "board",
   "session": "2024",
@@ -652,5 +968,58 @@
    "[½ mark] (ii) Uterine cells divide rapidly and the blastocyst gets embedded in the endometrium."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-31B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-33",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q33",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) (i) State Mendel’s law of independent assortment.\n(ii) Explain this law by taking the example of a cross between two heterozygous parents of pea plants with respect to flower colour and flower position using Punnett Square.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the law to a new pair of characters",
+  "finalAnswer": "9:3:3:1 with recombinants shows independent assortment.",
+  "solutionSteps": [
+   "[1 mark] (a)(i) When two pairs of traits are combined in a hybrid, segregation of one pair of characters is independent of the other pair.",
+   "[½ mark] (ii) Parents’ phenotype: axial violet flower × axial violet flower.",
+   "[½ mark] Genotype: AaVv × AaVv.",
+   "[1½ marks] Gametes and Punnett square.",
+   "[1 mark] Progeny: axial violet 9, axial white 3, terminal violet 3, terminal white 1 (ratio ½, phenotypes ½).",
+   "[½ mark] The non-parental recombinations in F2 show independent assortment."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-33B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q33 OR",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Search for genetic material and DNA as genetic material",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) Explain Griffith’s experiment conducted in search of genetic material and write the conclusion he arrived at. How did Avery, MacLeod and McCarty establish the biochemical nature of the “Genetic Material” identified by Griffith ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Transformation by heat-killed S cells; DNA identified as the transforming principle.",
+  "solutionSteps": [
+   "[½ mark] (b) Griffith used S strain (virulent, causes pneumonia) and R strain (non-virulent) of Streptococcus pneumoniae.",
+   "[1 mark] S strain injected into mice: mice die; R strain: mice live.",
+   "[1 mark] Heat-killed S strain: mice live; heat-killed S + live R: mice die.",
+   "[½ mark] He concluded that R bacteria had been transformed by the heat-killed S bacteria.",
+   "[1 mark] Avery, MacLeod and McCarty purified biochemicals (proteins, DNA, RNA) from heat-killed S cells and added the fractions individually to live R cells.",
+   "[½ mark] Only DNA transformed R cells into S; proteases and RNases did not affect transformation, DNase inhibited it.",
+   "[½ mark] So DNA is the genetic material."
+  ]
  }
 ]

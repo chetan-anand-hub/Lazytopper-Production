@@ -1,0 +1,52 @@
+[
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-3-07",
+  "source": "comptt",
+  "qNo": "Q7",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) How are primary and secondary immune responses carried out by B-lymphocytes and T-lymphocytes respectively in our body?\n(b) Enlist two differences between primary response and secondary response produced by our body in response to a pathogen.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] (a) B-lymphocytes produce antibodies in response to the pathogen.",
+   "[½ mark] T-lymphocytes do not secrete antibodies but help B-cells to produce them.",
+   "[1 mark] (b) The primary response occurs at the first encounter and is slow and of low intensity.",
+   "[1 mark] The secondary response occurs on later encounters and is fast and highly intensified, because of memory."
+  ],
+  "finalAnswer": "(a) B-lymphocytes produce antibodies in response to the pathogen. T-lymphocytes do not secrete antibodies but help B-cells to produce them. (b) The primary response occurs at the first encounter and is slow and of low intensity. The secondary response occurs on later encounters and is fast and highly intensified, because of memory."
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-3-10",
+  "source": "comptt",
+  "qNo": "Q10",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "How has the use of Bacillus thuringiensis by biotechnologists helped in protecting cotton plants against the attack of cotton bollworm, thus increasing the cotton yield? Explain.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] The Bt toxin gene of Bacillus thuringiensis is cloned from the bacterium and expressed in the cotton plant.",
+   "[½ mark] In the bacterium the toxin is an inactive protoxin.",
+   "[½ mark] When the bollworm ingests it, the alkaline pH of its gut activates it.",
+   "[½ mark] The active toxin binds to the midgut wall and creates pores in the epithelium.",
+   "[½ mark] This causes swelling and lysis and the insect dies.",
+   "[½ mark] The cotton is protected, so the yield rises."
+  ],
+  "finalAnswer": "The Bt toxin gene of Bacillus thuringiensis is cloned from the bacterium and expressed in the cotton plant. In the bacterium the toxin is an inactive protoxin. When the bollworm ingests it, the alkaline pH of its gut activates it. The active toxin binds to the midgut wall and creates pores in the epithelium. This causes swelling and lysis and the insect dies. The cotton is protected, so the yield rises."
+ }
+]

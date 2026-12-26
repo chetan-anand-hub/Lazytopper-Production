@@ -1,5 +1,33 @@
 [
  {
+  "id": "C12B-PYQ-2023-57-5-2-01",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q1",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Interferons are proteins. In humans they are secreted by :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Thymus gland",
+   "B-lymphocytes",
+   "Viral infected cells",
+   "Tonsils"
+  ],
+  "answer": "C",
+  "finalAnswer": "Viral infected cells",
+  "solutionSteps": [
+   "[1 mark] Virus-infected cells secrete interferons. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-5-2-02",
   "source": "board",
   "session": "2023",
@@ -29,6 +57,38 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-5-1-06; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-5-2-03",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q3",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Productivity",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The primary productivity in an ecosystem is expressed as :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "gm⁻² yr⁻¹",
+   "gm⁻² yr",
+   "K cal m⁻² yr⁻¹",
+   "K cal m⁻²"
+  ],
+  "answer": "A",
+  "finalAnswer": "gm⁻² yr⁻¹",
+  "solutionSteps": [
+   "[1 mark] Official key: g m⁻² yr⁻¹. (authored)"
+  ],
+  "keyNote": "Official CBSE key differs: the scheme keys only (a); NCERT also expresses productivity in kcal m⁻² yr⁻¹, option (c).",
+  "pinEligible": false,
+  "pinNote": "two-correct-options",
+  "notes": "Two correct options."
+ },
+ {
   "id": "C12B-PYQ-2023-57-5-2-04",
   "source": "board",
   "session": "2023",
@@ -56,8 +116,35 @@
    "[1 mark] X is the suspensor, Y a cotyledon, Z the radicle and U the plumule; all are diploid. (authored)"
   ],
   "figure": "a developing dicot embryo with parts labelled U, X, Y and Z",
-  "figurePage": 5,
-  "notes": "Same printed question as C12B-PYQ-2023-57-5-1-12; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-5-1-12; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-5-1-12."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-05",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q5",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Need for reproductive health and prevention of sexually transmitted diseases",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Given below are four aspects of Reproductive Health in Column A and their related information in Column B :\nColumn A (Terms used in Reproductive Health) | Column B (Significant information)\n(A) MTP | (i) Analysing fetal cells from amniotic fluid of the foetus\n(B) Amniocentesis | (ii) Legalised in 1971\n(C) Saheli | (iii) Programme initiated in 1951\n(D) Family Planning | (iv) Non-steroidal oral contraceptive\nSelect the correct match from the following options :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(A)-(iv), (B)-(ii), (C)-(iii), (D)-(i)",
+   "(A)-(ii), (B)-(i), (C)-(iv), (D)-(iii)",
+   "(A)-(i), (B)-(iii), (C)-(ii), (D)-(iv)",
+   "(A)-(ii), (B)-(i), (C)-(iii), (D)-(iv)"
+  ],
+  "answer": "B",
+  "finalAnswer": "(A)-(ii), (B)-(i), (C)-(iv), (D)-(iii)",
+  "solutionSteps": [
+   "[1 mark] MTP legalised 1971, amniocentesis analyses foetal cells, Saheli is non-steroidal, family planning began 1951. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2023-57-5-2-06",
@@ -89,6 +176,35 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-5-1-01; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-5-2-08",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q8",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: mutualism",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Interaction between clown fish living among the stinging tentacles of sea anemone is an example of –",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Amensalism",
+   "Parasitism",
+   "Mutualism",
+   "Commensalism"
+  ],
+  "answer": "D",
+  "finalAnswer": "Commensalism",
+  "solutionSteps": [
+   "[1 mark] The fish is protected and the anemone is unaffected: commensalism. (authored)"
+  ],
+  "notes": "Commensalism has no sub-topic label of its own; filed under the mutualism label."
+ },
+ {
   "id": "C12B-PYQ-2023-57-5-2-09",
   "source": "board",
   "session": "2023",
@@ -116,6 +232,34 @@
    "[1 mark] An individual is born, dies and is male or female; only a population has birth and death rates and a sex ratio. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2023-57-5-1-11; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-10",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q10",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Loss of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which one of the following groups faces maximum threat of extinction ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Gymnosperms",
+   "Birds",
+   "Amphibian",
+   "Mammals"
+  ],
+  "answer": "C",
+  "finalAnswer": "Amphibian",
+  "solutionSteps": [
+   "[1 mark] About 32% of amphibians face extinction, the highest of these groups. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2023-57-5-2-11",
@@ -147,6 +291,34 @@
   "notes": "In each option the two fragments are written with \"…\" marking the gap printed between them, and \"/\" separating the two strands. Same printed question as C12B-PYQ-2023-57-5-1-08; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-5-2-12",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q12",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Given below are the list of the commercially important products and their source organisms. Select the option that gives the correct matches.\nList A (Bioactive Products) | List B (Source Organism)\n(A) Cyclosporin A | (i) Streptococcus\n(B) Statins | (ii) Trichoderma polysporum\n(C) Streptokinase | (iii) Penicillium notatum\n(D) Penicillin | (iv) Monascus purpureus",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(A)-(i), (B)-(ii), (C)-(iii), (D)-(iv)",
+   "(A)-(iii), (B)-(iv), (C)-(ii), (D)-(i)",
+   "(A)-(iv), (B)-(iii), (C)-(ii), (D)-(i)",
+   "(A)-(ii), (B)-(iv), (C)-(i), (D)-(iii)"
+  ],
+  "answer": "D",
+  "finalAnswer": "(A)-(ii), (B)-(iv), (C)-(i), (D)-(iii)",
+  "solutionSteps": [
+   "[1 mark] A-ii, B-iv, C-i, D-iii. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-5-2-13",
   "source": "board",
   "session": "2023",
@@ -176,6 +348,560 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-5-1-15; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-5-2-14",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q14",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Amniocentesis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Determining the sex of an unborn child followed by MTP is an illegal practice.\nReason (R) : Amniocentesis is a practice to test the presence of genetic disorders also.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "B",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true, but R does not explain why sex determination followed by MTP is illegal. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-15",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q15",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : In Thalassemia an abnormal myoglobin chain is synthesized due to a gene defect.\nReason (R) : α-Thalassemia is controlled by genes HBA1 and HBA2 on chromosome 16.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "D",
+  "finalAnswer": "Assertion (A) is false, but Reason (R) is true.",
+  "solutionSteps": [
+   "[1 mark] A is false (the globin chains of haemoglobin are affected); R is true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-16",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q16",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Polymerase chain reaction (PCR)",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Synthetic oligonucleotide polymers are used during Annealing in a PCR.\nReason (R) : The primers bind to the double stranded DNA at their complementary regions.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false because primers bind to the separated single strands. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-17",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q17",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Separation and isolation of DNA",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(a) State the principle involved in separation of DNA fragments using gel electrophoresis.\n(b) How are DNA fragments visualised once they are separated by gel electrophoresis ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Separation by size through agarose towards the anode; ethidium bromide stain under UV.",
+  "solutionSteps": [
+   "[½ mark] (a) Negatively charged DNA fragments move towards the anode under an electric field.",
+   "[½ mark] The fragments separate (resolve) according to size by the sieving effect of agarose gel.",
+   "[½ mark] (b) The gel is stained with ethidium bromide and exposed to UV light.",
+   "[½ mark] The DNA fragments are seen as orange coloured bands."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-18",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q18",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes as bio-fertilisers",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(a) (i) Give an example of a genus of fungi that forms mycorrhizial association with plants.\n(ii) How does the plant derive benefits from this association ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Glomus; phosphorus uptake and resistance to root pathogens.",
+  "solutionSteps": [
+   "[1 mark] (a)(i) Glomus (or any other correct example).",
+   "[1 mark] (ii) Any two (½ + ½): the fungus absorbs phosphorus from soil and passes it to the plant / tolerance to salinity or drought / resistance to root-borne pathogens / increase in plant growth and development."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-18B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q18 OR",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Cancer",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(b) Name any two techniques used to detect the cancer of internal organs and write about any one of them.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Biopsy, radiography, CT or MRI.",
+  "solutionSteps": [
+   "[1 mark] (b) Any two (½ + ½): biopsy / histopathological studies, radiography, computed tomography (CT), magnetic resonance imaging (MRI).",
+   "[1 mark] Explanation of any one: biopsy (a thin section of suspect tissue is stained and examined by a pathologist) / radiography (X-rays) / CT (X-rays give a 3-D image of internal parts) / MRI (strong magnetic fields and non-ionising radiation detect pathological and physiological changes)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-19",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q19",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The graph given below shows the number of primordial follicles per ovary in women at different ages. Study the graph and answer the questions that follow.\n(a) What is the average age of the women at the onset of menopause ?\n(b) At what age are maximum primordial follicles present in the ovary, according to the given graph ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads values from a follicle-age graph",
+  "finalAnswer": "(a) About 47 ± 2 years. (b) About 6–8 years.",
+  "solutionSteps": [
+   "[1 mark] (a) Accept all values within 47 ± 2 years.",
+   "[1 mark] (b) Accept all values from 6 to 8 years of age."
+  ],
+  "figure": "graph of primordial follicles per ovary against age for premenopausal, perimenopausal and postmenopausal women",
+  "figurePage": 15
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-20",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q20",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: competition",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "“Abingdon tortoise in Galapagos islands became extinct within a decade on introduction of goats in the island.” Explain giving reason.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Competitive exclusion by the goats' greater browsing efficiency.",
+  "solutionSteps": [
+   "[1 mark] The goats had greater browsing efficiency and were competitively superior to the Abingdon tortoise.",
+   "[1 mark] With limited resources this led to competitive exclusion of the inferior tortoise."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-21",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q21",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "By using Punnett square depict the genotypes and phenotypes of test crosses (where green pod colour (G) is dominant over yellow pod colour (g)) in Garden pea with unknown genotype.",
+  "isCompetencyBased": true,
+  "competencyReason": "Constructs test crosses for an unknown genotype",
+  "finalAnswer": "GG gives all green; Gg gives 1 green : 1 yellow.",
+  "solutionSteps": [
+   "[½ mark] Case I, homozygous dominant: GG × gg, Punnett square with all progeny Gg.",
+   "[½ mark] Phenotype: all green pods.",
+   "[½ mark] Case II, heterozygous dominant: Gg × gg, Punnett square giving Gg, Gg, gg, gg.",
+   "[½ mark] Phenotype: 50% green and 50% yellow pods."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-22",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q22",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Origin of life",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Explain how did the experiment conducted by S.L. Miller substantiate that life evolved from pre-existing non-living organic molecules.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Electric discharge in CH₄, NH₃, H₂ and water vapour at 800°C produced amino acids.",
+  "solutionSteps": [
+   "[½ mark] S.L. Miller created an electric discharge",
+   "[½ mark] in a closed flask",
+   "[½ mark] containing NH₃, CH₄, H₂ and water vapour",
+   "[½ mark] at 800°C,",
+   "[½ mark] which led to the production of amino acids,",
+   "[½ mark] that is, organic molecules formed from non-living inorganic ones."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-23",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q23",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) “Plasmodium protozoan needs both a mosquito and a human host for its continuity.” Explain.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Asexual phase in humans, sexual phase and sporozoite formation in the mosquito.",
+  "solutionSteps": [
+   "[½ mark] Sporozoites (the infective form) enter human blood through the bite of a female Anopheles mosquito.",
+   "[½ mark] They multiply asexually in the liver,",
+   "[½ mark] then in red blood cells, and form gametocytes in the human host (asexual phase).",
+   "[½ mark] Gametocytes are taken up by a female Anopheles with a blood meal.",
+   "[½ mark] Fertilisation and further development occur in the mosquito gut, forming sporozoites (sexual phase).",
+   "[½ mark] Sporozoites are stored in its salivary glands, so both hosts are needed."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-23B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q23 OR",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(b) We all must work towards maintaining good health because ‘health is wealth’. Enlist any six ways of achieving good health.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Balanced diet, hygiene, exercise, vaccination, waste disposal, vector control.",
+  "solutionSteps": [
+   "[3 marks] (b) Any six (½ each): balanced diet / personal hygiene / regular exercise or yoga / vaccination / proper disposal of waste / control of vectors / maintenance of hygienic food and water / any other relevant point."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-24",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q24",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Birth control: need and methods, contraception",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Name and explain a surgical contraceptive method that can be adopted by the male partner of a couple.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Vasectomy: the vas deferens is cut and tied, blocking sperm transport.",
+  "solutionSteps": [
+   "[1 mark] Vasectomy.",
+   "[1 mark] A small part of the vas deferens is cut / removed",
+   "[1 mark] and tied up, to block sperm transport."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-25",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q25",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Importance of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "“Biodiversity plays a major role in many ecosystem services that nature provides.”\n(a) Describe any two broadly utilatarian arguments to justify the given statement.\n(b) State one ethical reason of conserving biodiversity.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Pollination and oxygen; every species has intrinsic value.",
+  "solutionSteps": [
+   "[2 marks] (a) Any two (1 + 1): oxygen production / pollination / aesthetic pleasure of woods and flowers / bird watching / mitigating droughts and floods / nutrient cycling / generating fertile soils / wildlife habitat / maintaining biodiversity / carbon storage / cultural or spiritual value / any other relevant point.",
+   "[1 mark] (b) Every species has an intrinsic value and we have a moral duty to care for its well-being / to pass on our biological legacy in good order to future generations."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-26",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q26",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Outbreeding devices",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "One of the major approaches of crop improvement programme is Artificial Hybridisation. Explain the steps involved in making sure that only the desired pollen grain pollinate the stigma of a bisexual flower by a plant breeder.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Emasculation, bagging, dusting desired pollen and re-bagging.",
+  "solutionSteps": [
+   "[1 mark] Emasculation: removal of the anthers from the flower bud before they dehisce.",
+   "[1 mark] Bagging: covering the emasculated flower with a bag of suitable size to prevent contamination of the stigma with unwanted pollen.",
+   "[1 mark] Dusting the desired pollen on the stigma and re-bagging. (½ each if emasculation and bagging are only named.)"
+  ],
+  "notes": "Filed under the artificial hybridisation topic."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-27",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q27",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Human insulin and vaccine production",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Eli Lilly’s contribution for diabetic patients through r-DNA technology has been overwhelmingly accepted. Explain how ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Safe, non-allergenic human insulin produced in bulk without slaughtering animals.",
+  "solutionSteps": [
+   "[3 marks] Any three (1 × 3): insulin from animal sources caused allergy or reaction to the foreign protein in some people, and was replaced / the Eli Lilly insulin is safe with the least side effects / bulk production meets the demand / it reduces slaughter of animals / mature insulin was assembled for the first time / it addresses ethical issues of using animal products."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-28",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q28",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genome, Human and Rice Genome Projects",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Human Genome Project (HGP) was a mega project launched in the year 1990 with some important goals.\n(a) Enlist any four prime goals of HGP.\n(b) Name any one common non-human animal model organism which has also been sequenced thereafter.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Identify genes, sequence, database, tools; C. elegans.",
+  "solutionSteps": [
+   "[2 marks] (a) Any four (½ each): identify all the approximately 20,000–25,000 genes in human DNA / determine the sequences of the 3 billion base pairs / store this information in databases / improve tools for data analysis / transfer related technologies to other sectors such as industries / address the ethical, legal and social issues (ELSI).",
+   "[1 mark] (b) Caenorhabditis elegans / Drosophila (or any other correct example)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-29",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q29",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The chromosome number is fixed for all normal organisms leading to species specification whereas any abnormality in the chromosome number of an organism results into abnormal individuals. For example, in humans 46 is the fixed number of chromosomes both in male and female. In male it is ‘44 + XY’ and in female it is ‘44 + XX’. Thus the human male is heterogametic, in other words produces two different types of gametes one with ‘22 + X’ chromosomes and the other with ‘22 + Y’ chromosomes respectively. Human female, on the other hand is homogametic i.e. produces only one type of gamete with ‘22 + X’ chromosomes only.\nSometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate called nondisjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilisation such gametes develop into abnormal individuals.\n(a) State what is aneuploidy.\n(b) If during spermatogenesis, the chromatids of sex chromosomes fail to segregate during meiosis, write only the different types of gametes with altered chromosome number that could possibly be produced.\n(c) A normal human sperm (22 + Y) fertilises an ovum with karyotype ‘22 + XX’. Name the disorder the offspring thus produced would suffer from and write any two symptoms of the disorder.\nOR\n(c) Name a best known and most common autosomal aneuploid abnormality in human and write any two symptoms.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies nondisjunction to a case passage",
+  "finalAnswer": "Aneuploidy; 22+XY and 22+0; Klinefelter’s OR Down’s syndrome.",
+  "solutionSteps": [
+   "[1 mark] (a) Gain or loss of a chromosome due to failure of segregation of chromatids during cell division.",
+   "[½ mark] (b) 22 + XY",
+   "[½ mark] and 22 + 0.",
+   "[2 marks] (c) Klinefelter’s syndrome (1); any two (½ + ½): gynaecomastia / feminine development, sterility, tall stature, overall masculine development. OR Down’s syndrome (1); any two (½ + ½): short stature with small round head, furrowed tongue, partially open mouth, broad palm with palm crease, physical, psychomotor or mental retardation, flat back of head, loops on finger tips, congenital heart disease, broad flat face."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-30",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "When a microorganism invades a host, a definite sequence of events usually occur leading to infection and disease, causing suffering to the host. This process is called pathogenesis. Once a microorganism overcomes the defense system of the host, development of the disease follows a certain sequence of events as shown in the graph. Study the graph given below for the sequence of events leading to appearance of a disease and answer the questions that follow :\n(a) In which period, according to the graph there are maximum chances of a person transmitting a disease / infection and why ?\n(b) Study the graph and write what is an incubation period. Name a sexually transmitted disease that can be easily transmitted during this period. Name the specific type of lymphocytes that are attacked by the pathogen of this disease.\nOR\n(b) Draw a schematic labelled diagram of an antibody.\n(c) In which period, the number of immune cells forming antibodies will be the highest in a person suffering from pneumonia ? Name the immune cells that produce antibodies.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a graph of disease progression",
+  "finalAnswer": "Incubation or illness period; AIDS attacks T lymphocytes; OR antibody diagram and B cells in period of illness.",
+  "solutionSteps": [
+   "[1 mark] (a) Incubation period (½): the person has no symptoms and may not take precautions (½). OR period of illness (½): the number of microorganisms is high and can be transmitted by droplets (½).",
+   "[2 marks] (b) Incubation period: time between infection and appearance of symptoms (1); AIDS or other correct example (½); T lymphocytes (½). OR (b) Labelled antibody diagram (½ × 4).",
+   "[1 mark] (c, with the OR part) Period of illness (½); B lymphocytes (½)."
+  ],
+  "figure": "graph of microorganism number against time showing incubation period, period of illness and period of decline",
+  "figurePage": 19
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-31",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q31",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Obtaining the foreign gene product: bioreactors and downstream processing",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Bioreactors are the containment vehicles of any biotechnology-based production process. For large scale production and for economic reasons the final success of biotechnological process depends on the efficiency of the bioreactor. Answer the following questions w.r.t. the given paragraph :\n(i) List the operational guidelines that must be adhered to so as to achieve optimisation of the bioreactor system. Enlist any four.\n(ii) Mention the phase of the growth we refer to in the statement “Optimisation of growth and metabolic activity of the cells”.\n(iii) Is the biological product formed in the bioreactor suitable for the intended use immediate ? Give reason in support of your answer.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Temperature, pH, substrate, oxygen; log phase; no, downstream processing is needed.",
+  "solutionSteps": [
+   "[2 marks] (i) Optimum growth conditions, any four (½ each): temperature / pH / substrate / salts / vitamins / oxygen.",
+   "[1 mark] (ii) Log (exponential) phase.",
+   "[1 mark] (iii) No.",
+   "[1 mark] It needs separation and purification (downstream processing) and quality control testing / formulation with suitable preservatives / clinical trials."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-31B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Restriction enzymes",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) (i) ‘EcoRI’ has played very significant role in r-DNA technology.\n(I) Explain the convention for naming EcoRI.\n(II) Write the recognition site and the cleavage sites of this restriction endonuclease.\n(ii) What are the protruding and hanging stretches of DNA produced by these restriction enzymes called ? Describe their role in formation of r-DNA.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "E. coli strain R, first enzyme; GAATTC cut between G and A; sticky ends aid ligation.",
+  "solutionSteps": [
+   "[2 marks] (b)(i)(I) Four points, ½ each: E from the genus (Escherichia) / co from the species (coli) / R from the strain / I for the order of isolation of the enzyme.",
+   "[1 mark] (II) Recognition site 5′ GAATTC 3′ / 3′ CTTAAG 5′ (½); cleavage between G and A on both strands (½).",
+   "[1 mark] (ii) Sticky ends.",
+   "[1 mark] They form hydrogen bonds with their complementary cut counterparts, which helps DNA ligase join them."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-32",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q32",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Co-dominance",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "“It is sometimes observed that the F1 progeny shows a phenotype that resembles both the parents.” Explain this type of inheritance using the example of A, B, O blood groups in human.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Co-dominance: IᴬIᴮ expresses both A and B sugars.",
+  "solutionSteps": [
+   "[1 mark] Type of inheritance: co-dominance.",
+   "[1 mark] Allele Iᴬ (IᴬIᴬ / Iᴬi) produces the A type of sugar in blood group A;",
+   "[1 mark] allele Iᴮ (IᴮIᴮ / Iᴮi) produces the B type of sugar in blood group B.",
+   "[1 mark] Gametes of the A parent carry Iᴬ or i and of the B parent Iᴮ or i.",
+   "[1 mark] Fusion of Iᴬ and Iᴮ gives IᴬIᴮ progeny expressing both sugars (blood group AB), resembling both parents. (A cross showing this earns the same marks.)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-32B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q32 OR",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Translation",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) (i) Explain the process of aminoacylation of tRNA and its role in the process of translation.\n(ii) How does initiation of the translation process occur in prokaryotes ? Explain.\n(iii) Where are the untranslated regions located on mRNA and why ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Charging of tRNA with ATP; small subunit binds at AUG with initiator tRNA; UTRs at both ends for efficiency.",
+  "solutionSteps": [
+   "[1 mark] (b)(i) Amino acids are activated in the presence of ATP and linked to their cognate tRNA.",
+   "[1 mark] When two charged tRNAs are brought close together a peptide bond forms.",
+   "[2 marks] (ii) For initiation the small subunit of the ribosome binds to mRNA at the start codon AUG (1), which is recognised only by the initiator tRNA (1).",
+   "[½ mark] (iii) At the 5′ end before the start codon and at the 3′ end after the stop codon (UAA / UAG / UGA).",
+   "[½ mark] They are required for an efficient translation process."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-5-2-33",
   "source": "board",
   "session": "2023",
@@ -188,21 +914,14 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "(i) Explain the monosporic development of embryo sac in the ovule of an angiosperm.\n(ii) Draw a diagram of the mature embryo sac of an angiospermic ovule and label any four parts in it.",
+  "questionText": "(a) (i) Explain the monosporic development of embryo sac in the ovule of an angiosperm.\n(ii) Draw a diagram of the mature embryo sac of an angiospermic ovule and label any four parts in it.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
-  "finalAnswer": "Meiosis, one functional megaspore, three free nuclear mitoses, 7-celled 8-nucleate embryo sac",
+  "finalAnswer": "One functional megaspore divides mitotically thrice into a 7-celled 8-nucleate embryo sac.",
   "solutionSteps": [
-   "[½ mark] (i) The diploid megaspore mother cell undergoes meiosis.",
-   "[½ mark] (i) A tetrad of four haploid megaspores is formed.",
-   "[½ mark] (i) Three degenerate and one remains functional.",
-   "[½ mark] (i) Its nucleus divides by mitosis three times as free nuclear divisions, giving the 8-nucleate stage.",
-   "[½ mark] (i) Cell walls are then laid down.",
-   "[½ mark] (i) The mature embryo sac is 7-celled and 8-nucleate.",
-   "[2 marks] (ii) Diagram: mature embryo sac, any four labels of antipodals, polar nuclei, central cell, egg, synergids, chalazal end, micropylar end (½ each)."
-  ],
-  "solutionFigure": "Mature embryo sac (NCERT Class 12 Biology, Ch 1): antipodals at the chalazal end, central cell with two polar nuclei, egg and synergids at the micropylar end.",
-  "notes": "Same printed question as C12B-PYQ-2023-57-5-1-31; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+   "[3 marks] (a)(i) Flow of stages, ½ each: megaspore mother cell (2n) / meiosis giving a tetrad (n) / three cells degenerate, one functional megaspore remains / mitosis without cell wall formation (free nuclear divisions) / 8-nucleate stage / cell wall formation giving the 7-celled, 8-nucleate embryo sac.",
+   "[2 marks] (ii) Diagram of the mature embryo sac with any four parts labelled (½ each)."
+  ]
  },
  {
   "id": "C12B-PYQ-2023-57-5-2-33B",
@@ -217,17 +936,15 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "(i) Explain the formation of placenta after the implantation in a human female.\n(ii) Draw a diagram showing human foetus within the uterus and label any four parts in it.",
+  "questionText": "(b) (i) Explain the formation of placenta after the implantation in a human female.\n(ii) Draw a diagram showing human foetus within the uterus and label any four parts in it.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
-  "finalAnswer": "Chorionic villi interdigitate with uterine tissue to form the placenta",
+  "finalAnswer": "Chorionic villi interdigitate with uterine tissue to form the placenta.",
   "solutionSteps": [
-   "[1 mark] (i) After implantation, finger-like projections, the chorionic villi, appear on the trophoblast.",
-   "[1 mark] (i) The villi are surrounded by uterine tissue and maternal blood.",
-   "[1 mark] (i) The villi and uterine tissue interdigitate to form the placenta, a structural and functional unit between the embryo and the mother.",
-   "[2 marks] (ii) Diagram: foetus within the uterus, any four labels of placental villi, cavity of uterus, umbilical cord with its vessels, yolk sac, embryo, plug of mucus in cervix (½ each)."
-  ],
-  "solutionFigure": "The human foetus within the uterus (NCERT Class 12 Biology, Ch 2): placental villi, cavity of uterus, umbilical cord, yolk sac, embryo, plug of mucus in cervix.",
-  "notes": "Same printed question as C12B-PYQ-2023-57-5-1-31B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+   "[1 mark] (b)(i) After implantation, finger-like chorionic villi appear on the trophoblast, surrounded by uterine tissue and maternal blood.",
+   "[1 mark] The villi and uterine tissue become interdigitated with each other.",
+   "[1 mark] Together they form the placenta, the structural and functional unit between the embryo and the mother.",
+   "[2 marks] (ii) Diagram of the foetus in the uterus with any four parts labelled (½ each)."
+  ]
  }
 ]

@@ -1,5 +1,33 @@
 [
  {
+  "id": "C12B-PYQ-2023-57-1-3-01",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q1",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Fertilisation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "A human ovum completes its second meiosis :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "at the time of fertilisation",
+   "when the sperm touches the zona pellucida",
+   "when the sperm gains entry into the cytoplasm of the ovum",
+   "when the acrosome of the sperm releases its enzymes on corona radiata"
+  ],
+  "answer": "C",
+  "finalAnswer": "when the sperm gains entry into the cytoplasm of the ovum",
+  "solutionSteps": [
+   "[1 mark] The secondary oocyte completes meiosis II when the sperm enters its cytoplasm. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-1-3-02",
   "source": "board",
   "session": "2023",
@@ -60,6 +88,34 @@
   "notes": "NCERT gives \"cervix hostile to sperms\" to hormone-releasing IUDs, not Multiload 375. Same printed question as C12B-PYQ-2023-57-1-1-09; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-1-3-04",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q4",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genome, Human and Rice Genome Projects",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The first gene-sequenced crop is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Wheat",
+   "Tobacco",
+   "Rice",
+   "Cotton"
+  ],
+  "answer": "C",
+  "finalAnswer": "Rice",
+  "solutionSteps": [
+   "[1 mark] Rice. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-1-3-05",
   "source": "board",
   "session": "2023",
@@ -87,8 +143,37 @@
    "[1 mark] X is the promoter, where RNA polymerase (Z) binds with the initiation factor sigma (Y). (authored)"
   ],
   "figure": "schematic of a DNA duplex, opened at one place, with a region ‘X’, a factor ‘Y’ and an enzyme ‘Z’ marked",
-  "figurePage": 5,
-  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-02; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-02; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-1-1-02."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-06",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q6",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA fingerprinting",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the DNA profiles obtained as a result of DNA fingerprinting of a child ‘X’ and three individuals 1, 2 and 3. Which one of the following options shows the possible parents of the child ‘X’ ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Compares band patterns in given DNA profiles",
+  "options": [
+   "1 and 2",
+   "2 and 3",
+   "1 and 3",
+   "Only individual 3"
+  ],
+  "answer": "C",
+  "finalAnswer": "1 and 3",
+  "solutionSteps": [
+   "[1 mark] Every band of the child is found in individual 1 or individual 3. (authored)"
+  ],
+  "figure": "DNA band profiles of child X and individuals 1, 2 and 3",
+  "figurePage": 7
  },
  {
   "id": "C12B-PYQ-2023-57-1-3-07",
@@ -125,6 +210,90 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-07; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-1-3-08",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q8",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Polymerase chain reaction (PCR)",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Which of the following samples of DNA in the table given below will give the desired result during polymerase chain reaction ?\nSample | Temperature used for Denaturation | Enzyme used for extension",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies PCR conditions to tabulated samples",
+  "options": [
+   "I – High temp. / 90°C, heat stable",
+   "II – Low temp. / 50°C, heat stable",
+   "III – Low temp. / 50°C, heat resistant",
+   "IV – High temp. / 90°C, heat unstable"
+  ],
+  "answer": "A",
+  "finalAnswer": "I – High temp. / 90°C, heat stable",
+  "solutionSteps": [
+   "[1 mark] Denaturation needs about 90°C and extension needs a heat-stable polymerase. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-09",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q9",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Which one of the following is used during ‘RNA i’ process, to silence the desired gene ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "dsDNA",
+   "dsRNA",
+   "rDNA",
+   "DNA polymerase"
+  ],
+  "answer": "B",
+  "finalAnswer": "dsRNA",
+  "solutionSteps": [
+   "[1 mark] A complementary double-stranded RNA silences the target mRNA. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-10",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q10",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes as bio-fertilisers",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which one among the following biofertilizers does not fix atmospheric nitrogen ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Oscillatoria",
+   "Rhizobium",
+   "Azospirillum",
+   "Glomus"
+  ],
+  "answer": "D",
+  "finalAnswer": "Glomus",
+  "solutionSteps": [
+   "[1 mark] Glomus is a mycorrhizal fungus that helps absorb phosphorus; it does not fix nitrogen. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-1-3-11",
   "source": "board",
   "session": "2023",
@@ -154,6 +323,148 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-05; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-1-3-12",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q12",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: mutualism",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Examples that show commensalism are :\n(i) An orchid growing on mango tree\n(ii) Cuckoo bird and crow\n(iii) Cuscuta growing on Nerium tree\n(iv) Barnacles growing on a whale",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i) and\n(ii)",
+   "(i) and\n(iv)",
+   "(ii) and\n(iii)",
+   "(ii) and (iv)"
+  ],
+  "answer": "B",
+  "finalAnswer": "(i) and\n(iv)",
+  "solutionSteps": [
+   "[1 mark] An orchid on a mango tree and barnacles on a whale: one benefits, the other is unaffected. (authored)"
+  ],
+  "notes": "Commensalism has no sub-topic label of its own; filed under the mutualism label."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-13",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q13",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: mutualism",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : A species of wasp and a fig species cannot complete their life cycle without each other.\nReason (R) : While visiting wasps come to lay eggs in the fig inflorescence, the flower of wasp gets pollinated in return.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true and R explains A: the wasp lays eggs in the fig and pollinates it in return. (authored)"
+  ],
+  "notes": "The printed Reason reads 'flower of wasp'; kept as printed (fig flower is meant)."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-14",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q14",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genome, Human and Rice Genome Projects",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : For sequencing, the total DNA from a cell is isolated and converted into random fragments.\nReason (R) : DNA is a very long polymer.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] DNA is very long and there are technical limits in sequencing long pieces, so it is fragmented. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-15",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q15",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Separation and isolation of DNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : In order to cut the DNA with a restriction enzyme, it needs to be released from the membrane which encloses it.\nReason (R) : A plant cell was treated with chitinase to achieve this.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false because plant cells are treated with cellulase (chitinase is for fungi). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-16",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q16",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population growth",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Darwin showed how even a slow growing animal like an elephant could reach enormous numbers.\nReason (R) : When resources in the habitat are unlimited, each species has the ability to realise its innate potential fully.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] With unlimited resources growth is exponential, so even slow breeders reach huge numbers. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-1-3-17",
   "source": "board",
   "session": "2023",
@@ -179,6 +490,50 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-18; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-1-3-18",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q18",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(a) Mention the main objective of the Ramsar Convention.\n(b) Name any two sites in India that are important in the Ramsar Convention.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Conserve wetlands; e.g. Ashtamudi Wetland and Bhoj Wetland.",
+  "solutionSteps": [
+   "[1 mark] (a) It aims to check the worldwide loss of wetlands (conservation of wetlands).",
+   "[1 mark] (b) Any two (½ + ½): Ashtamudi Wetland (Kerala) / Bhitarkanika Mangroves (Odisha) / Bhoj Wetland (M.P.) / Chandra Taal (H.P.) or any other correct site."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-19",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q19",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Antibiotics: production and judicious use",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Why should antibiotics not be taken indiscriminately ? Give any two reasons.\n(b) “It is advisable to complete the course of antibiotics as prescribed by the doctor.” Justify.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Indiscriminate use and incomplete courses both select resistant bacteria.",
+  "solutionSteps": [
+   "[1 mark] (a) Bacteria are becoming resistant to antibacterial medicines; resistant bacteria increase faster than susceptible ones and can pass to humans through food chains (or any other correct reason).",
+   "[1 mark] (b) An incomplete course may wipe out only some of the bacteria; survivors multiply and become resistant, raising the risk of complications and cost of illness (or any other correct reason)."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-1-3-20",
   "source": "board",
   "session": "2023",
@@ -202,8 +557,7 @@
    "[½ mark] (ii) Bacteriophage: cloning vector that replicates in bacterial cells independently of chromosomal DNA / high copy number per cell."
   ],
   "figure": "two drawn structures labelled (A) and (B): a circular double-stranded molecule and a particle with a head, tail and fibres",
-  "figurePage": 15,
-  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-19; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-19; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-1-1-19."
  },
  {
   "id": "C12B-PYQ-2023-57-1-3-20B",
@@ -254,8 +608,7 @@
    "[½ mark] (c) Y (inner cell mass): differentiates into the embryo."
   ],
   "figure": "diagram of a human embryonic stage with two parts labelled X and Y",
-  "figurePage": 15,
-  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-17; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-17; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-1-1-17."
  },
  {
   "id": "C12B-PYQ-2023-57-1-3-22",
@@ -431,6 +784,34 @@
    "[½ mark] (c) A second application from the list above."
   ],
   "notes": "Stem cell technology is not in the NCERT chapter text; kept under the listed sub-topic. Same printed question as C12B-PYQ-2023-57-1-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-28",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q28",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the pedigree chart of a family given below and answer the questions that follow :\n(a) Is the disease in this pedigree chart a recessive or dominant disorder ? Give reason.\n(b) Identify the female individual in this family, who for sure is homozygous.\n(c) Genotype of which one individual cannot be identified in this pedigree chart ?\n(d) Identify a male who is definitely heterozygous.\n(e) Is this disease a sex-linked or an autosomal disorder ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a pedigree chart",
+  "finalAnswer": "Autosomal recessive; 3 homozygous; 7/8 uncertain; 2 or 5 heterozygous male.",
+  "solutionSteps": [
+   "[½ mark] (a) Recessive.",
+   "[½ mark] Individuals 1 and 2 do not have the disease but their offspring 3 shows it.",
+   "[½ mark] (b) Individual 3 is homozygous.",
+   "[½ mark] (c) Individual 7 / 8.",
+   "[½ mark] (d) Individual 2 / 5.",
+   "[½ mark] (e) Autosomal disorder."
+  ],
+  "figure": "pedigree of a family, individuals 1 to 8, with individuals 3 and 6 shaded",
+  "figurePage": 19
  },
  {
   "id": "C12B-PYQ-2023-57-1-3-29",
@@ -612,5 +993,53 @@
   "figure": "circular chart numbered 1 to 28 for the days of the cycle",
   "figurePage": 29,
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-33B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-33",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q33",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Adaptive radiation",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) (i) Describe the phenomenon of adaptive radiation as explained by Darwin.\n(ii) Is human evolution an example of adaptive radiation ? Give reason in support of your answer.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Finches radiated from a seed-eating ancestor; human evolution is progressive, not adaptive radiation.",
+  "solutionSteps": [
+   "[3 marks] (a)(i) Six points, ½ each: many varieties of finches were found on the Galapagos Islands / originally all were seed eaters / gradually they moved to other geographical areas / beak structure changed according to the food available and many altered beaks arose / some became insectivorous and others remained vegetarian / evolution starting from a point and radiating to other habitats is called adaptive radiation.",
+   "[1 mark] (ii) No.",
+   "[1 mark] Human evolution is progressive evolution, not adaptive radiation: Homo sapiens evolved from the Homo habilis to Homo erectus lineage (½ + ½)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-33B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q33 OR",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "(b) You are given a tall pea plant and asked to determine its genotype. Name and explain the cross that you will carry out to find the possible genotype of the given tall pea plant.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies a test cross to find an unknown genotype",
+  "finalAnswer": "Test cross with tt: all tall means TT; 1 tall : 1 dwarf means Tt.",
+  "solutionSteps": [
+   "[1 mark] Test cross.",
+   "[1 mark] The tall plant may be TT or Tt; it is crossed with a pure dwarf plant (tt).",
+   "[1 mark] Case I: if it is TT, all progeny of the cross are tall (100%).",
+   "[1 mark] Case II: if it is Tt, the progeny are 50% tall.",
+   "[1 mark] and 50% dwarf."
+  ]
  }
 ]

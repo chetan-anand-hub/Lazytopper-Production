@@ -1,0 +1,58 @@
+@e1 2 E U 6
+a1 Populations have birth rate and death rate, sex ratio and age distribution (age pyramid).
+a1 They also have population density and a growth rate; an individual has only birth, death, a sex and an age.
+ref sex ratio
+@e2 2 M P 5
+a½ Exponential growth: Nₜ = N₀eʳᵗ.
+a½ Doubling means Nₜ/N₀ = 2 = e³ʳ.
+a½ r = ln 2 ÷ 3 = 0.693 ÷ 3.
+a½ r ≈ 0.231 per year.
+ref intrinsic rate
+c Numerical application of the growth equation
+@e3 2 E R 3
+a1 Morphological: thorns, as in Acacia and Cactus.
+a1 Chemical: toxins such as cardiac glycosides in Calotropis, and nicotine, caffeine, quinine, strychnine and opium.
+ref calotropis
+@e4 2 E P 1
+a1 It is commensalism.
+a1 The orchid, an epiphyte, gets support and benefit, while the mango tree is neither harmed nor benefited.
+ref epiphyte
+note commensalism is filed under mutualism, the nearest subtopic label
+@e5 2 E U 3
+a1 Biological control rests on the predator's ability to regulate the prey (pest) population.
+a1 A natural predator keeps the pest numbers in check without chemical insecticides.
+ref biological control
+@e6 2 E R 6
+a1 A population is a group of individuals of a species living in a well defined area, sharing or competing for similar resources and potentially interbreeding.
+a1 A community is an assemblage of populations of different species living and interacting in the same area.
+ref population
+@e7 5 E R 1
+t Define the following terms and give one example for each: (a) Commensalism (b) Parasitism (c) Camouflage (d) Mutualism (e) Interspecific competition
+a1 (a) Commensalism: one species benefits and the other is unaffected, for example an orchid on a mango branch.
+a1 (b) Parasitism: the parasite benefits and the host is harmed, for example Cuscuta on hedge plants.
+a1 (c) Camouflage: blending with the surroundings to avoid detection, for example some frogs and insects.
+a1 (d) Mutualism: both species benefit, for example the fungus and alga in a lichen.
+a1 (e) Interspecific competition: species compete for the same limited resources, for example flamingoes and fishes for zooplankton.
+ref camouflaged
+ref cuscuta
+@e8 5 E U 5
+fig Logistic population growth curve
+draw NCERT Class 12 Biology Ch 11, Figure 11.3 (population growth curve), curve b: S-shaped logistic growth with carrying capacity K.
+a1 Diagram: population density (N) against time (t), an S-shaped curve levelling at K.
+a1 Labels: N, t, lag phase, acceleration and deceleration phases, asymptote, carrying capacity K.
+a1 In a habitat with limited resources a population shows a lag phase, then acceleration, deceleration and finally an asymptote when N reaches K.
+a1 This is Verhulst-Pearl logistic growth.
+a1 dN/dt = rN((K − N)/K), where r is the intrinsic rate of natural increase.
+ref verhulst
+ref carrying capacity
+@e9 1 E U 4
+t Select the statement which explains best parasitism.
+o One organism is benefited. | Both the organisms are benefited. | One organism is benefited, other is not affected. | One organism is benefited, other is affected.
+= d
+w In parasitism the parasite benefits and the host is harmed (affected).
+ref parasit
+@e10 3 E U 6
+a1 Population density: number (or biomass) of individuals per unit area or volume.
+a1 Birth rate and death rate: per capita births and deaths in a given period, which change the size.
+a1 Sex ratio and age distribution: the proportion of males and females and of pre-reproductive, reproductive and post-reproductive individuals, which show the likely future growth.
+ref age pyramid

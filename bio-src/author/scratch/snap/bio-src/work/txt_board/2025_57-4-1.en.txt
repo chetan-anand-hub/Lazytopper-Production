@@ -1,0 +1,335 @@
+== p3
+1 General Instructions :
+2 Read the following instructions carefully and follow them :
+3 (i) This question paper contains 33 questions. All questions are compulsory.
+4 (ii) Question paper is divided into five sections Sections A, B, C, D and E.
+5 (iii) Section A questions number 1 to 16 are multiple choice type questions. Each
+6 question carries 1 mark.
+7 (iv) Section B questions number 17 to 21 are very short answer type questions.
+8 Each question carries 2 marks.
+9 (v) Section C questions number 22 to 28 are short answer type questions. Each
+10 question carries 3 marks.
+11 (vi) Section D questions number 29 and 30 are case-based questions. Each
+12 question carries 4 marks. Each question has subparts with internal choice in
+13 one of the subparts.
+14 (vii) Section E questions number 31 to 33 are long answer type questions. Each
+15 question carries 5 marks.
+16 (viii) There is no overall choice. However, an internal choice has been provided in
+17 Sections B, D and E of the question paper. A candidate has to write answer for
+18 only one of the alternatives in such questions.
+19 (ix) Kindly note that there is a separate question paper for Visually Impaired
+20 candidates.
+21 (x) Wherever necessary, neat and properly labelled diagrams should be drawn.
+22 SECTION A
+23 Questions no. 1 to 16 are Multiple Choice Type Questions, carrying 1 mark
+24 each. Choose the best option. 16 1=16
+25 1. -on-
+26 string represent :
+27 (A) Linker DNA
+28 (B) Histone proteins
+29 (C) Nucleosomes
+30 (D) NHC proteins
+== p5
+31 2. Given below are a few statements with reference to the accessory ducts of
+32 the human male reproductive system :
+33 (i) The seminiferous tubules of the testes open into rete testis then
+34 into the vas deferens.
+35 (ii) The vasa efferentia leave the testes and open into the epididymis.
+36 (iii) The epididymis leads to vas deferens that ascends into the
+37 abdomen.
+38 (iv) The vas deferens receives a duct from the prostrate gland and
+39 opens into the urethra as ejaculatory duct.
+40 (v) The urethra originates from the urinary bladder and extends
+41 through the penis to its external opening, urethral meatus.
+42 Choose the option with all true statements from the given options :
+43 (A) (i), (ii), (iv)
+44 (B) (ii), (iii), (v)
+45 (C) (ii), (iv), (v)
+46 (D) (i), (iii), (iv)
+47 3. The substrate used during DNA replication by the enzyme
+48 DNA-dependent DNA polymerase is :
+49 (A) Deoxyribonucleotide triphosphate
+50 (B) Deoxyribonucleoside triphosphate
+51 (C) Ribonucleotide triphosphate
+52 (D) Ribonucleoside triphosphate
+== p7
+53 4. In the given pedigree chart, a cross between a normal couple resulted in a
+54 son who was haemophilic and a normal daughter. In course of time, when
+55 the daughter was married to a normal man, to their surprise the
+56 grandson was also haemophilic.
+57 Choose the option that indicates the correct inheritance of trait in the
+58 above pedigree chart :
+59 (A) Autosome linked dominant trait
+60 (B) Sex-linked dominant trait
+61 (C) Autosomal recessive trait
+62 (D) Sex-linked recessive trait
+63 5. In which of the following human diseases does -defence
+64 mechanism attack self-cells ?
+65 (A) Thalassemia
+66 (B) Phenylketonuria
+67 (C) Filariasis
+68 (D) Rheumatoid arthritis
+== p9
+69 6. Select the statements that are true for a typical dicotyledonous embryo
+70 from the given options.
+71 (i) It consists of an embryonal axis and scutellum.
+72 (ii) The portion of embryonal axis above the level of cotyledon is
+73 epicotyl.
+74 (iii) The portion of embryonal axis below the level of cotyledon is
+75 coleorhiza.
+76 (iv) The lower end of the embryo has radicle covered with a root cap.
+77 Choose the correct answer :
+78 (A) (i) and (ii)
+79 (B) (i) and (iii)
+80 (C) (iii) and (iv)
+81 (D) (ii) and (iv)
+82 7. About 15 mya during human evolution, the primates which used to walk
+83 like gorillas and chimpanzees were :
+84 (A) Australopithecine and Neanderthal
+85 (B) Dryopithecus and Ramapithecus
+86 (C) Homo erectus and Homo sapiens
+87 (D) Homo habilis and Homo erectus
+88 8. Use the given information to select the amino acid attached to the 3 end
+89 of tRNA during the process of translation, if the coding strand of the
+90 structural gene being transcribed has the nucleotide sequence TAC.
+91 Codons for the amino acids :
+92 AUC Isoleucine
+93 AUG Methionine
+94 UAC Tyrosine
+95 GUA Valine
+96 Options :
+97 (A) Isoleucine
+98 (B) Methionine
+99 (C) Tyrosine
+100 (D) Valine
+== p11
+101 9. The technique for the early detection of a disease based on the principle
+102 of antigen-antibody interaction is :
+103 (A) RNAi
+104 (B) EST
+105 (C) PCR
+106 (D) ELISA
+107 10. The correct depiction of the experiment performed by Matthew Meselson
+108 and Franklin Stahl to prove that DNA replicates semi-conservatively on
+109 separation of DNA by centrifugation after 40 minutes is :
+110 11. Bioactive molecule Cyclosporin A used for human welfare is derived from :
+111 (A) Propionibacterium sharmanii
+112 (B) Monascus purpureus
+113 (C) Trichoderma polysporum
+114 (D) Aspergillus niger
+115 12. In a pea plant (Pisum sativum) inflated pod shape is dominant over
+116 constricted pod shape. The expected ratio of phenotypes of the offspring
+117 in a cross between both the parents with heterozygous inflated pod shape
+118 will be :
+119 (A) 1 : 0
+120 (B) 1 : 1
+121 (C) 2 : 1
+122 (D) 3 : 1
+== p13
+123 For Questions number 13 to 16, two statements are given one labelled as
+124 Assertion (A) and the other labelled as Reason (R). Select the correct answer to
+125 these questions from the codes (A), (B), (C) and (D) as given below.
+126 (A) Both Assertion (A) and Reason (R) are true and Reason (R) is the
+127 correct explanation of the Assertion (A).
+128 (B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not
+129 the correct explanation of the Assertion (A).
+130 (C) Assertion (A) is true, but Reason (R) is false.
+131 (D) Assertion (A) is false, but Reason (R) is true.
+132 13. Assertion (A) : in vitro -free
+133 plants from an infected plant.
+134 Reason (R) : If the plant is infected with a virus, the roots and the
+135 stems are free of virus.
+136 14. Assertion (A) : A person infected with malaria suffers from chill and high
+137 fever, recurring every three or four days.
+138 Reason (R) : The parasite attacks the RBC resulting in their rupture
+139 and release of haemozoin.
+140 15. Assertion (A) :
+141 increases phagocytosis of sperms.
+142 Reason (R) : It is a non-steroidal preparation.
+143 16. Assertion (A) : ABO blood grouping in humans is an example of multiple
+144 allelism.
+145 Reason (R) : More than two genes in a population govern the same
+146 character in ABO blood grouping in humans.
+== p15
+147 SECTION B
+148 17. (a) Explain how the immunity of a person is affected if there is
+149 atrophy (degeneration) of the thymus gland at an early stage of
+150 life.
+151 OR
+152 (b) (i) What are interferons ? Explain their role in providing
+153 immunity to a person.
+154 (ii) Which category of innate immunity defence barrier can
+155 interferons be classified into ?
+156 18. Assume that the given mRNA (start site is not depicted) is theoretically
+157 translated in two reading frames.
+158 (a) Translation starting from the first nucleotide (Reading frame 1)
+159 (b) Translation starting from the second nucleotide (Reading frame 2)
+160 Frame 1
+161 5 CUCGCUUGCCGAUCAAGGGUUA
+162 Frame 2
+163 5 GUGGCACUCAGUCCUUAAUGGCG
+164 Answer the following question :
+165 How many amino acids will be specified in case (a) and
+166 case (b) on translation ? Justify your answer.
+167 19. (a) Explain what is meant by the term MTP. What was the main
+168 reason to legalize MTP by the Government of India ?
+169 OR
+170 (b) Name any two STIs which might occur in a human female. State
+171 its two early symptoms.
+== p17
+172 20. The basic scheme of the essential steps involved in the process of
+173 recombinant DNA technology is summarized below in the form of a flow
+174 diagram. Study the given flow diagram and answer the questions that
+175 follow.
+176 Step-1 Vector DNA (cut using + Alien DNA (cut using
+177 Restriction Enzyme EcoR I) Restriction Enzyme EcoR I)
+178 Enzyme A
+179 Step-2 Recombinant DNA molecule
+180 Step-3 Transfer of recombinant DNA molecule in E. coli (Host)
+181 Step-4 Replication of recombinant DNA molecule in E. coli
+182 Name the enzyme used in Step-1 to join the cut plasmid and alien
+183 (a)
+184 DNA.
+185 State the technical term used for Step-3.
+186 (b)
+187 Justify the use of same Restriction Enzyme EcoR I to cut both the
+188 (c)
+189 vector DNA and the alien DNA.
+190 21. (a) Explain how the interaction between sea anemone and clownfish is
+191 one of the best examples of commensalism in nature.
+192 OR
+193 (b) Correctly depict (also indicate the trophic level) and describe the
+194 ecological pyramid of biomass in sea with 40 standing crop of
+195 phytoplankton supporting 90 standing crop of zooplankton which
+196 further supports 120 small fishes.
+== p19
+197 SECTION C
+198 22. Explain the process of formation of placenta in a human female after the
+199 implantation of the blastocyst in the endometrium of the uterus.
+200 23. Gregor Mendel conducted hybridisation experiments in garden pea for
+201 seven years and proposed the law of inheritance.
+202 (a) Why was he successful in his hybridisation experiments ? Give two
+203 reasons.
+204 (b) State the law of independent assortment as proposed by Mendel
+205 after his dihybrid crosses.
+206 24. Study the given below single strand of deoxyribonucleic acid depicted in
+207 3 end directionality, sugars as
+208 vertical lines and bases as single letter abbreviations and answer the
+209 questions that follow.
+210 (a) Name the covalent bonds depicted as (a) and (b) in the form of
+211 slanting lines in the diagram.
+212 (b)
+213 (c) Draw the chemical structure of the given polynucleotide chain of
+214 DNA.
+215 25. Explain the biological treatment of primary effluent when passed into the
+216 large aeration tanks in a sewage treatment plant (STP).
+== p21
+217 26. Given below is a flower with its characteristic features specialised for the
+218 most common type of abiotic pollination.
+219 Versatile
+220 Anther
+221 Feathery Ovary
+222 stigma Petals
+223 Answer the following questions based on the above diagram :
+224 (a) Name the mode of abiotic pollination that will be adopted by the
+225 given plant species in the above picture.
+226 (b) State the need of exposed large feathery stigmas for the flower.
+227 (c) What will be the two important adaptations in the pollen grains of
+228 the flowers pollinated by the above mode of pollination ?
+229 (d) What could be the probable reason for the petals being small and
+230 non-green ?
+231 27.
+232 survival in Mudumalai Tiger Reserve (MTR) was found to be a small,
+233 beautiful flower, Lantana camara, a tropical American shrub, that
+234 Lantana
+235 weed eradication drive helped to restore the dying MTR thereby also
+236 reducing human-wildlife conflicts. MTR is home to 25 species of grasses
+237 and legumes.
+238 Answer the given questions based on the information given above.
+239 (a) Explain how did the removal of Lantana help in restoring the
+240 dying Mudumalai Tiger Reserve.
+241 (b) Why is the invasion of Lantana camara a cause of concern in MTR.
+242 28. Enlist one advantage and two disadvantages of green revolution.
+== p23
+243 SECTION D
+244 Questions No. 29 and 30 are case-based questions. Each question has
+245 3 sub-questions with internal choice in one sub-question.
+246 29. Read the following passage and answer the questions that follow.
+247 The most convincing evidence to trace evolutionary relationships
+248 between humans and different groups of animals come from the basic
+249 similarities seen at the molecular level. Study the table given below that
+250 depicts the number of amino acid differences between the haemoglobin
+251 polypeptide of few animals with that of humans and answer the
+252 questions that follow.
+253 S.No. Animal No. of amino acid differences in
+254 haemoglobin with that of humans
+255 1. Macaque 08
+256 2. Dog 32
+257 3. Bird 45
+258 4. Frog 67
+259 5. Lamprey 125
+260 (a) To which category of evolution (Divergent or Convergent) do the
+261 following evolutionary relationships belong to :
+262 (i) Humans and Macaque
+263 (ii) Humans and Frog
+264 (b) What do the biochemical similarities in haemoglobin suggest about
+265 the evolutionary relationship between humans, frog and lamprey ?
+266 (c) (i) Which one of the two
+267 closely related to humans and why ?
+268 OR
+269 (c) (ii) Which one of the two
+270 related to humans and why ?
+== p25
+271 30. Read the following passage and answer the questions that follow.
+272 Deaths related to the use of drugs were estimated at about 5,00,000 in
+273 2019, 17 5 percent more than in 2009. Liver diseases attributed to
+274 Hepatitis B are a major cause of drug-related deaths, according to
+275 UNODC, accounting for more than half of the total number of deaths
+276 attributed to the use of drugs. Drug overdoses account for a quarter of
+277 drug-related deaths.
+278 Opioids contribute to account for the most severe drug-related harm,
+279 including fatal overdoses, when used non-medically. At the global level,
+280 two-third of direct drug-related deaths are due to opioids, and in some
+281 sub-regions the proportion can be as high as three-quarters of such
+282 deaths.
+283 (a) Why are people taking opioids more prone to liver diseases
+284 attributed to Hepatitis B ?
+285 (b) What is meant by direct drug-related disease ?
+286 (c) (i) What is the scientific name of the plant from which the opioids
+287 are derived and from which part of the plant is it extracted ?
+288 OR
+289 (c) (ii) State two common warning signs of drug abuse among the
+290 youth.
+291 SECTION E
+292 31. (a) (i) Explain how does double fertilisation take place in a
+293 flowering plant.
+294 (ii) Write the fate of the products of double fertilization in these
+295 plants.
+296 OR
+297 (b) (i) Explain the structure of testicular lobules in human male
+298 reproductive system. Name the two types of cells present in
+299 the seminiferous tubules and state their role.
+300 (ii) Describe the role of hypothalamic hormone GnRH in
+301 spermatogenesis.
+== p27
+302 32. (a) Name and explain the biotechnological strategy wherein the
+303 infection by the nematode Meloidegyne incognitia can be prevented
+304 using Agrobacterium vectors in the roots of tobacco plant by RNA
+305 interference.
+306 OR
+307 (b) Explain the amplification of gene of interest using the technique of
+308 Polymerase chain reaction (PCR).
+309 33. (a) (i) Describe the population growth curve applicable in a
+310 population of any species in nature that has limited resources
+311 at its disposal.
+312 (ii) Give the equation of this growth curve.
+313 (iii) Name the growth curve and depict a graphical plot for this
+314 type of population growth.
+315 OR
+316 (b) (i) Explain the Species-Area relationship within a natural forest
+317 and also predict the nature of graph when species richness is
+318 plotted against the area for a wide variety of taxa.
+319 (ii) Depict the graphical relationship between species richness and
+320 area.
+321 (iii) Give the equation of the Species-Area relationship for a wide
+322 variety of taxa on a logarithmic scale.

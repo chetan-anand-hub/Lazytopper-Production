@@ -31,6 +31,124 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-04; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-3-3-02",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q2",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of seed and formation of fruit",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which of the following structures is well-developed in a mature seed of black pepper ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Perisperm",
+   "Thalamus",
+   "Sepals",
+   "Peduncle"
+  ],
+  "answer": "A",
+  "finalAnswer": "Perisperm",
+  "solutionSteps": [
+   "[1 mark] Black pepper seeds retain persistent nucellus, the perisperm. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-03",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q3",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Observe the following line diagram depicting the 28 days menstrual cycle of a healthy young woman (Menstruation at day 1, Ovulation at day 14; days 1, 7, 14, 21, 28 marked).\nSelect the option of days on which this woman would be most and least fertile.\nMost fertile days | Least fertile days",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a cycle timeline to judge fertile days",
+  "options": [
+   "14 – 21 and 1 – 7",
+   "10 – 17 and 21 – 28",
+   "1 – 7 and 14 – 21",
+   "21 – 28 and 7 – 14"
+  ],
+  "answer": "B",
+  "finalAnswer": "10 – 17 and 21 – 28",
+  "solutionSteps": [
+   "[1 mark] Fertility is highest around ovulation (days 10–17) and least late in the cycle (days 21–28); the official scheme also accepts (a)."
+  ],
+  "figure": "line diagram of a 28-day cycle marking menstruation and ovulation",
+  "figurePage": 5,
+  "keyNote": "Official CBSE key differs: the scheme accepts (a) as well as (b).",
+  "pinEligible": false,
+  "pinNote": "two-correct-options",
+  "notes": "Scheme accepts two options."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-04",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q4",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "Which one of the following was not present during the Mesozoic Era of the geological time scale ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Ferns",
+   "Horsetails",
+   "Ginkgos",
+   "Bryophytes"
+  ],
+  "answer": "D",
+  "finalAnswer": "Bryophytes",
+  "solutionSteps": [
+   "[1 mark] Official key: bryophytes. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-05",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q5",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Search for genetic material and DNA as genetic material",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Identify the element used by Hershey and Chase to label the protein in their experiment, from the following options :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "³²P",
+   "³²S",
+   "³⁵S",
+   "³⁵P"
+  ],
+  "answer": "C",
+  "finalAnswer": "³⁵S",
+  "solutionSteps": [
+   "[1 mark] Protein was labelled with radioactive sulphur, ³⁵S. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-3-3-06",
   "source": "board",
   "session": "2023",
@@ -58,8 +176,7 @@
    "[1 mark] Every band of the child X is present in individual 1 or individual 3, so they are the parents. (authored)"
   ],
   "figure": "DNA band patterns of child X and individuals 1, 2 and 3 side by side",
-  "figurePage": 7,
-  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-12; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-12; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-3-1-12."
  },
  {
   "id": "C12B-PYQ-2023-57-3-3-07",
@@ -93,6 +210,38 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-11; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-3-3-08",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q8",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in food processing",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Identify the fungus that ripens the famous ‘Roquefort’ cheese :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Saccharomyces cerevisiae",
+   "Propionibacterium sharmanii",
+   "Monascus purpureus",
+   "Penicillium notatum"
+  ],
+  "answer": "D",
+  "finalAnswer": "Penicillium notatum",
+  "solutionSteps": [
+   "[1 mark] Of the fungi listed, only a Penicillium ripens Roquefort cheese (the official scheme awards the mark if attempted)."
+  ],
+  "keyNote": "Official CBSE key differs: the scheme awards the mark to any attempt; Roquefort is ripened by Penicillium roqueforti, which is not listed.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "Scheme awards mark for attempt."
+ },
+ {
   "id": "C12B-PYQ-2023-57-3-3-09",
   "source": "board",
   "session": "2023",
@@ -123,6 +272,34 @@
   "pinEligible": false,
   "pinNote": "two-correct-options",
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-07; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-10",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q10",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Which one among the following regions is not a hotspot of biodiversity ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "The Indo-Burma Region",
+   "Jaintia Hills in Meghalaya",
+   "The Western Ghats and Sri Lanka",
+   "The Himalayas"
+  ],
+  "answer": "B",
+  "finalAnswer": "Jaintia Hills in Meghalaya",
+  "solutionSteps": [
+   "[1 mark] Jaintia Hills has sacred groves but is not a hotspot. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2023-57-3-3-11",
@@ -181,8 +358,122 @@
    "[1 mark] A placental mouse and a marsupial mouse have come to look alike in the same habitat although their ancestry differs: convergent evolution. (authored)"
   ],
   "figure": "drawings of two small animals side by side, labelled Mouse and Marsupial mouse",
-  "figurePage": 13,
-  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-03; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-03; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-3-1-03."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-13",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q13",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Structure of DNA and RNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : The Covid-19 virus has a shorter life-span and evolves into new strains at a fast speed.\nReason (R) : RNA being unstable, mutates at a faster rate.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true and R explains A: unstable RNA mutates fast, so RNA viruses evolve quickly. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-14",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q14",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genome, Human and Rice Genome Projects",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : For DNA sequencing, the total DNA from a cell is isolated and converted into random fragments of relatively smaller sizes.\nReason (R) : Human genome is said to have approximately 3 × 10⁹ bp and the total estimated cost for sequencing is very high.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "B",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true, but fragmentation is due to technical limits in sequencing long DNA, not the cost. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-15",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q15",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Concept of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Biologists are sure about how many prokaryotic species are living now.\nReason (R) : The conventional taxonomic methods are not suitable for identifying microbial species.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "D",
+  "finalAnswer": "Assertion (A) is false, but Reason (R) is true.",
+  "solutionSteps": [
+   "[1 mark] A is false; R is true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-16",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q16",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Mary Mallon continued to spread typhoid for many years.\nReason (R) : Salmonella typhi generally enters the small intestine through food and water contaminated with it.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Official key: both true and R explains A. (authored)"
+  ],
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "Key doubtful: R does not clearly explain A."
  },
  {
   "id": "C12B-PYQ-2023-57-3-3-17",
@@ -208,6 +499,30 @@
    "[½ mark] (b) It forms the two male gametes."
   ],
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-17; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-18",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q18",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in energy generation",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(a) Name the two institutes which developed the technology of biogas production in India.\n(b) Explain the main principle used in this technology.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "IARI and KVIC; anaerobic digestion of cellulosic material by methanogens.",
+  "solutionSteps": [
+   "[½ mark] (a) Indian Agricultural Research Institute (IARI)",
+   "[½ mark] Khadi and Village Industries Commission (KVIC) (any other correct name).",
+   "[½ mark] (b) Methanogens growing anaerobically on cellulosic material",
+   "[½ mark] produce a large amount of methane with CO₂ and H₂: biogas, of high calorific value."
+  ]
  },
  {
   "id": "C12B-PYQ-2023-57-3-3-19",
@@ -285,6 +600,28 @@
    "[½ mark] Extension amplifies the pathogen DNA so that even very little of it is detected. (The scheme also accepts the method of a radioactive probe hybridised to cloned DNA and read by autoradiography.)"
   ],
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-21B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-21",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q21",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Loss of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "On August 22 in the year 2022, 3358 fires were detected in the Amazon rainforests. Write one short-term and one long-term effect of this event on the biotic and abiotic components of the environment.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies habitat loss ideas to a real fire event",
+  "finalAnswer": "Short term: death and habitat loss; long term: fragmentation and biodiversity imbalance.",
+  "solutionSteps": [
+   "[1 mark] Short-term effect (any one): death of organisms / habitat loss for migratory animals / loss of food / loss of green cover / pollution.",
+   "[1 mark] Long-term effect (any one): fragmentation of habitat / effects of pollution / population decline / important links in food chains disappear, causing imbalance in biodiversity."
+  ]
  },
  {
   "id": "C12B-PYQ-2023-57-3-3-22",
@@ -473,6 +810,32 @@
   "notes": "The stem calls all three test tube baby techniques; the scheme also accepts that GIFT and IUI have no role in that programme (fertilisation is inside the body). Same printed question as C12B-PYQ-2023-57-3-1-23; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-3-3-28",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q28",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Embryo development up to blastocyst formation and implantation",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Trace the journey of a zygote from the isthmus of the fallopian tube up to its implantation in the uterus of a human female. Highlight the changes the zygote undergoes during the course of its journey up to implantation.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Cleavage to morula to blastocyst, which implants in the endometrium.",
+  "solutionSteps": [
+   "[½ mark] Mitotic division of the zygote in the isthmus is called cleavage; the zygote moves towards the uterus.",
+   "[½ mark] Cleavage forms 2, 4, 8, 16 daughter cells called blastomeres.",
+   "[½ mark] The embryo with 8 to 16 blastomeres is called a morula.",
+   "[½ mark] The morula keeps dividing and transforms into a blastocyst as it moves further into the uterus.",
+   "[½ mark] Blastomeres of the blastocyst are arranged into an outer layer, the trophoblast (and an inner cell mass).",
+   "[½ mark] The trophoblast gets attached to the endometrium and the blastocyst is embedded: implantation. (A diagram showing these points is accepted.)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-3-3-29",
   "source": "board",
   "session": "2023",
@@ -527,8 +890,7 @@
    "[1 mark] (iv) (a) Fertilisation and development take place in host ‘X’, ultimately forming the infective sporozoites. OR (b) At the bursting of the RBCs; the disease is malaria and the toxin is haemozoin (any two earn the mark)."
   ],
   "figure": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs",
-  "figurePage": 25,
-  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-3-1-30."
  },
  {
   "id": "C12B-PYQ-2023-57-3-3-31",
@@ -647,5 +1009,51 @@
    "[½ mark] (iii) The cells swell and lyse, and the insect dies."
   ],
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-31B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-33",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q33",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of male and female gametophytes",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) (i) Describe the arrangement of nuclei and cells in a mature embryo sac of a typical angiosperm.\n(ii) Explain the devices the flowering plants have developed to prevent the following types of pollination :\n(1) Prevents both autogamy and geitonogamy\n(2) Prevents autogamy, but not geitonogamy",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "7-celled 8-nucleate sac; dioecy prevents both, monoecy prevents autogamy only.",
+  "solutionSteps": [
+   "[3 marks] (a)(i) Six points, ½ each: the embryo sac is 7-celled / and 8-nucleate / three cells at the micropylar end form the egg apparatus / it has two synergids and one egg cell / three cells at the chalazal end are antipodals / the seventh is the large central cell with two polar nuclei. (A diagram with six correct labels is accepted.)",
+   "[1 mark] (ii)(1) Male and female flowers on different plants (dioecy), or self-incompatibility.",
+   "[1 mark] (ii)(2) Unisexual flowers on the same plant (monoecy) / non-synchronisation of pollen release and stigma receptivity / anther and stigma placed at different positions (herkogamy)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-33B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q33 OR",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Spermatogenesis",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) (i) Write the specific location of the following in the testis in humans :\n(1) Sertoli cells\n(2) Leydig cells\n(ii) Explain the coordination between Gonadotropins, Leydig cells and Sertoli cells and their role in spermatogenesis.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "LH makes Leydig cells secrete androgens; FSH makes Sertoli cells aid spermiogenesis.",
+  "solutionSteps": [
+   "[½ mark] (b)(i)(1) Sertoli cells: within the seminiferous tubules.",
+   "[½ mark] (2) Leydig cells: in the interstitial spaces between the seminiferous tubules.",
+   "[4 marks] (ii) Eight points, ½ each: increased levels of GnRH / act on the anterior pituitary / which secretes LH and FSH / LH acts on Leydig cells / stimulating synthesis and secretion of androgens / androgens stimulate spermatogenesis / FSH acts on Sertoli cells / which secrete factors that help spermiogenesis."
+  ]
  }
 ]

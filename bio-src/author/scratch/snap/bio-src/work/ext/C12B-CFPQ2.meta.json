@@ -1,0 +1,73 @@
+{
+"left": {
+"39": "ecological succession (pioneer species) is outside 2026-27",
+"40": "Environmental Issues chapter is outside 2026-27",
+"41": "Environmental Issues chapter is outside 2026-27",
+"67": "abiotic responses / biomes are outside 2026-27",
+"68": "abiotic responses / biomes are outside 2026-27",
+"101": "Reproduction in Organisms chapter is outside 2026-27",
+"115": "Strategies for Enhancement in Food Production chapter is outside 2026-27",
+"116": "Strategies for Enhancement in Food Production chapter is outside 2026-27",
+"117": "Strategies for Enhancement in Food Production chapter is outside 2026-27",
+"118": "Strategies for Enhancement in Food Production chapter is outside 2026-27",
+"120": "Strategies for Enhancement in Food Production chapter is outside 2026-27",
+"122": "Strategies for Enhancement in Food Production chapter is outside 2026-27",
+"123": "Strategies for Enhancement in Food Production chapter is outside 2026-27",
+"100": "the printed karyotype is a normal 46,XY set but question and key treat it as a chromosomal disorder; unanswerable",
+"121": "somatic hybridisation: taught only in the removed Food Production chapter (doubtful; owner may restore)"
+},
+"keyd": [
+[
+"C12B-CFPQ2-014",
+"NCERT says gene therapy introduced at early embryonic stages could be a permanent cure, so \"cannot cure it\" in A is open to dispute."
+],
+[
+"C12B-CFPQ2-033",
+"point 6 prints that the viral RNA \"survives\" and RNAi is \"in-vitro\" silencing; it is silenced inside the plant and cannot survive."
+],
+[
+"C12B-CFPQ2-046",
+"the key says tertiary follicles are converted to secondary oocytes initiated by FSH; in NCERT the primary oocyte completes meiosis I in the tertiary follicle and meiosis II is completed only on sperm entry."
+],
+[
+"C12B-CFPQ2-048",
+"Option C is loosely worded (\"parental characters are found in each chromosome\"); it is only the closest of the four."
+],
+[
+"C12B-CFPQ2-059",
+"the key says PCR amplifies RNA directly (it needs reverse transcription first) and that denaturation, annealing and replication happen simultaneously in cells."
+],
+[
+"C12B-CFPQ2-064",
+"The strand is not named coding or template, and an internal AUG means translation need not fail just because the first codon is UAA."
+],
+[
+"C12B-CFPQ2-086",
+"only 2 offspring homozygous for all traits, and the gamete list repeats ABc (as AcB) and omits AbC."
+],
+[
+"C12B-CFPQ2-087",
+"with a homozygous colour-blind mother the key calls the son a carrier with normal vision; a son has one X and will be colour-blind."
+],
+[
+"C12B-CFPQ2-088",
+"for (a) the key says son and daughter will both have the syndrome; that holds only for a homozygous affected mother."
+],
+[
+"C12B-CFPQ2-089",
+"it says Klinefelter’s syndrome occurs in both genders; it affects males."
+],
+[
+"C12B-CFPQ2-093",
+"An Aa offspring (sickle cell trait) would not normally show this many sickled cells; NCERT treats HbS as recessive for the disease."
+],
+[
+"C12B-CFPQ2-094",
+"The stem says Mia is the only one with thalassaemia and also that her maternal grandmother had it."
+],
+[
+"C12B-CFPQ2-109",
+"for (b) the key prints \"ovule\", which is not a megaspore."
+]
+]
+}

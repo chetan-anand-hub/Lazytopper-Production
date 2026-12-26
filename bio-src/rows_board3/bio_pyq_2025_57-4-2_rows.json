@@ -1,5 +1,344 @@
 [
  {
+  "id": "C12B-PYQ-2025-57-4-2-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA packaging",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "In its extended ‘beads-on-string’ form of chromatin, the ‘beads’ are composed of :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Histones and linker DNA",
+   "Histones and about 200 bp of DNA",
+   "NHC proteins and linker DNA",
+   "NHC proteins and about 200 bp of DNA"
+  ],
+  "answer": "B",
+  "finalAnswer": "Histones and about 200 bp of DNA",
+  "solutionSteps": [
+   "[1 mark] A nucleosome: histones with about 200 bp of DNA. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-02",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q2",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Oogenesis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Understanding",
+  "questionText": "Given below are few statements with respect to the process of oogenesis in a human ovary :\n(i) Each granulosa cell gets surrounded by a primary oocyte to form the primary follicle.\n(ii) A couple of million of oogonia are formed within each fetal ovary during the embryonic development.\n(iii) Tertiary follicle is characterised by antrum and theca layers.\n(iv) Secondary follicles form a zona pellucida layer around it.\n(v) Mature graafian follicle ruptures to release the secondary oocyte from the ovary.\nChoose the option with all true statements from the given options :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i), (ii), (iv)",
+   "(ii), (iii), (v)",
+   "(ii), (iv), (v)",
+   "(i), (iii), (iv)"
+  ],
+  "answer": "B",
+  "finalAnswer": "(ii), (iii), (v)",
+  "solutionSteps": [
+   "[1 mark] Statements (ii), (iii) and (v) are true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-03",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q3",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genetic code and mutations",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The simplest definition of a gene in eukaryotes is – A unit of DNA that has information to mainly specify the synthesis of :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Single polypeptide chain and mRNA only",
+   "Many polypeptide chains and mRNA only",
+   "Single polypeptide chain and functional RNA only",
+   "Many polypeptide chains and functional RNA only"
+  ],
+  "answer": "C",
+  "finalAnswer": "Single polypeptide chain and functional RNA only",
+  "solutionSteps": [
+   "[1 mark] A single polypeptide chain or a functional RNA. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-04",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q4",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A colourblind man marries a woman with normal sight who has no history of colourblindness in her family. What is the probability of their son being colourblind ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies X-linked inheritance",
+  "options": [
+   "0·5",
+   "1",
+   "Nil",
+   "0·25"
+  ],
+  "answer": "C",
+  "finalAnswer": "Nil",
+  "solutionSteps": [
+   "[1 mark] Sons get their X chromosome from the normal mother, so the probability is nil. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-05",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q5",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The type of antibodies produced during an immune response to allergens as dust and pollen grains in a person is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "IgE",
+   "IgA",
+   "IgG",
+   "IgD"
+  ],
+  "answer": "A",
+  "finalAnswer": "IgE",
+  "solutionSteps": [
+   "[1 mark] IgE. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-06",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q6",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Flower structure",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Select the statements that are true for a typical megasporangium of flowering plants.\n(i) It is attached to the placenta by hilum.\n(ii) It has a chalaza end that represents the basal part of the ovule.\n(iii) It has nucellus enclosed by integuments.\n(iv) Its micropylar end is known as chalaza.",
+  "isCompetencyBased": true,
+  "competencyReason": "Evaluates statements about ovule structure",
+  "options": [
+   "(i) and (ii)",
+   "(ii) and (iii)",
+   "(iii) and (iv)",
+   "(i) and (iv)"
+  ],
+  "answer": "B",
+  "finalAnswer": "(ii) and (iii)",
+  "solutionSteps": [
+   "[1 mark] (ii) and (iii) are true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-07",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q7",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Human evolution",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The primates that probably lived in East Africa grasslands about two mya were :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Dryopithecus",
+   "Ramapithecus",
+   "Australopithecines",
+   "Neanderthal"
+  ],
+  "answer": "C",
+  "finalAnswer": "Australopithecines",
+  "solutionSteps": [
+   "[1 mark] Australopithecines. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-08",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q8",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Translation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Use the given information to select the amino acid attached to the 3′ end of tRNA during the process of translation, if the coding strand of the structural gene being transcribed has the nucleotide sequence ‘ATA’.\nCodons for the amino acids : UAU – Tyrosine, AUG – Methionine, AUA – Isoleucine, AGU – Serine",
+  "isCompetencyBased": true,
+  "competencyReason": "Derives the codon from the coding strand",
+  "options": [
+   "Isoleucine",
+   "Methionine",
+   "Tyrosine",
+   "Serine"
+  ],
+  "answer": "A",
+  "finalAnswer": "Isoleucine",
+  "solutionSteps": [
+   "[1 mark] The mRNA codon is AUA, which codes for isoleucine. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-09",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q9",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "HIV and AIDS",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Early detection of HIV in suspected AIDS patients can be done using the diagnostic technique of :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "ELISA",
+   "PCR",
+   "EST",
+   "RNAi"
+  ],
+  "answer": "B",
+  "finalAnswer": "PCR",
+  "solutionSteps": [
+   "[1 mark] PCR detects the virus early. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-10",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q10",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA replication",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The correct depiction of the experiment performed by Matthew Meselson and Franklin Stahl to prove that DNA replicates semi-conservatively on separation of DNA by centrifugation after 40 minutes is (bands described from the open end of the tube towards its bottom) :",
+  "isCompetencyBased": true,
+  "competencyReason": "Predicts the band pattern after two generations",
+  "options": [
+   "two bands close together near the middle of the tube",
+   "one band at the bottom of the tube",
+   "two bands far apart, one near the open end and one at the bottom",
+   "one band a little below the middle of the tube"
+  ],
+  "answer": "A",
+  "finalAnswer": "two bands close together near the middle of the tube",
+  "solutionSteps": [
+   "[1 mark] After 40 minutes there are equal amounts of hybrid and light DNA: two bands. (authored)"
+  ],
+  "figure": "four centrifuge tubes (A) to (D) showing different DNA band positions",
+  "figurePage": 9,
+  "notes": "The printed options are drawings of tubes; they are described in words here."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-11",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q11",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in food processing",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Large holes in ‘Swiss cheese’ are formed by the activity of microbes :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Streptococcus pneumoniae",
+   "Monascus purpureus",
+   "Trichoderma polysporum",
+   "Propionibacterium sharmanii"
+  ],
+  "answer": "D",
+  "finalAnswer": "Propionibacterium sharmanii",
+  "solutionSteps": [
+   "[1 mark] Propionibacterium sharmanii produces CO2 that forms the holes. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-12",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q12",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In pea plant (Pisum sativum) axial flower position is dominant over terminal flower position. The expected ratio of phenotypes of the offspring in a cross between both the parents with heterozygous axial flower will be :",
+  "isCompetencyBased": false,
+  "competencyReason": "Applies a monohybrid cross",
+  "options": [
+   "3 : 1",
+   "2 : 1",
+   "1 : 1",
+   "1 : 0"
+  ],
+  "answer": "A",
+  "finalAnswer": "3 : 1",
+  "solutionSteps": [
+   "[1 mark] A monohybrid cross of heterozygotes gives 3 : 1. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-4-2-13",
   "source": "board",
   "session": "2025",
@@ -116,6 +455,74 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-4-1-14; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-4-2-17",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The basic scheme of the essential steps involved in the process of recombinant DNA technology is summarized below in the form of a flow diagram. Study the given flow diagram and answer the questions that follow.\nStep-1 : Vector DNA (cut using Restriction Enzyme EcoR I) + Alien DNA (cut using Restriction Enzyme EcoR I), joined by Enzyme A\nStep-2 : Recombinant DNA molecule\nStep-3 : Transfer of recombinant DNA molecule in E. coli (Host)\nStep-4 : Replication of recombinant DNA molecule in E. coli\n(a) Name the enzyme used in Step-1 to join the cut plasmid and alien DNA.\n(b) State the technical term used for Step-3.\n(c) Justify the use of same Restriction Enzyme EcoR I to cut both the vector DNA and the alien DNA.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a flow diagram of rDNA technology",
+  "finalAnswer": "DNA ligase; transformation; same enzyme gives complementary sticky ends.",
+  "solutionSteps": [
+   "[½ mark] (a) DNA ligase.",
+   "[½ mark] (b) Transformation.",
+   "[1 mark] (c) The same enzyme produces complementary overhangs (sticky ends), which help join the two DNA strands through hydrogen bonds."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-18",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q18",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: mutualism",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain how the interaction between sea anemone and clownfish is one of the best examples of commensalism in nature.",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains why an example fits commensalism",
+  "finalAnswer": "Clownfish benefits (protection); sea anemone is unaffected.",
+  "solutionSteps": [
+   "[1 mark] The clownfish gets protection from predators due to the stinging tentacles and so benefits from the sea anemone.",
+   "[1 mark] The sea anemone neither derives any benefit nor is harmed by the clownfish."
+  ],
+  "notes": "Commensalism has no sub-topic label; filed under population interactions."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-18B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q18 OR",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Ecological pyramids",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Creating",
+  "questionText": "Correctly depict (also indicate the trophic level) and describe the ecological pyramid of biomass in sea with 40 standing crop of phytoplankton supporting 90 standing crop of zooplankton which further supports 120 small fishes.",
+  "isCompetencyBased": true,
+  "competencyReason": "Constructs a pyramid from data",
+  "finalAnswer": "Inverted pyramid: PP 40, PC 90, SC 120.",
+  "solutionSteps": [
+   "[1 mark] Diagram of an inverted pyramid of biomass: phytoplankton 40 (narrowest, base), zooplankton 90 above, small fishes 120 (widest) on top.",
+   "[1 mark] Correct trophic levels: phytoplankton primary producers, zooplankton primary consumers, fishes secondary consumers."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-4-2-19",
   "source": "board",
   "session": "2025",
@@ -186,6 +593,50 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-4-1-17B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-4-2-21",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q21",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Birth control: need and methods, contraception",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Write two features of an ideal contraceptive. Explain any one natural contraceptive method that makes the chances of conception almost nil.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Ideal: effective and reversible with least side effects; e.g. periodic abstinence.",
+  "solutionSteps": [
+   "[1 mark] Any two features (½ + ½): user-friendly, easily available, effective, reversible, no or least side effects, does not interfere with the sexual drive, desire or act of the user.",
+   "[1 mark] Any one method with explanation (½ + ½): periodic abstinence (no coitus from day 10 to 17 of the menstrual cycle) / coitus interruptus (male withdraws before ejaculation) / lactational amenorrhea (no ovulation or menstrual cycle while the mother breast-feeds intensely after parturition)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-21B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q21 OR",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Infertility and assisted reproductive technologies",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Explain GIFT and ICSI.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "GIFT transfers a donor ovum into the fallopian tube; ICSI injects a sperm into an ovum.",
+  "solutionSteps": [
+   "[1 mark] GIFT: transfer of an ovum collected from a donor into the fallopian tube of another suitable female.",
+   "[1 mark] ICSI: a sperm is directly injected into the ovum in vitro to form an embryo."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-4-2-22",
   "source": "board",
   "session": "2025",
@@ -234,8 +685,7 @@
   ],
   "finalAnswer": "Wind pollination: feathery stigmas trap light, non-sticky pollen; showy petals are not needed.",
   "figure": "flower with feathery stigmas, versatile anthers, ovary and petals labelled",
-  "figurePage": 17,
-  "notes": "Same printed question as C12B-PYQ-2025-57-4-1-26; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-4-1-26; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-4-1-26."
  },
  {
   "id": "C12B-PYQ-2025-57-4-2-24",
@@ -287,6 +737,28 @@
   "figurePage": 19,
   "solutionFigure": "NCERT Class 12 Biology, Chapter 5, figure of a polynucleotide chain: deoxyribose sugars joined by 3′-5′ phosphodiester bonds, phosphate at the 5′ end, 3′-OH at the other end, bases attached by N-glycosidic bonds.",
   "notes": "Same printed question as C12B-PYQ-2025-57-4-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-26",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q26",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Linkage and crossing over",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Thomas Hunt Morgan carried out several dihybrid crosses in Drosophila melanogaster to study genes that were sex linked.\n(a) Give four major reasons for using the tiny fruit flies by Morgan for his experiments.\n(b) How did Morgan and his group explain the physical association of the two genes on a chromosome to the frequency of recombination between gene pairs on the same chromosome ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains experimental choice and links linkage with recombination",
+  "finalAnswer": "Short life cycle, many progeny, distinct sexes, visible variations; tighter linkage means less recombination.",
+  "solutionSteps": [
+   "[2 marks] (a) Any four (½ × 4): can be grown on a simple synthetic medium; complete the life cycle in about two weeks; a single mating produces a large number of progeny; clear differentiation of the sexes; many heritable variations; variations visible under a low power microscope.",
+   "[1 mark] (b) Tightly linked genes show very low recombination frequencies, whereas loosely linked genes show higher recombination frequencies (½ + ½)."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-4-2-27",
@@ -479,5 +951,53 @@
   ],
   "finalAnswer": "Lobules contain seminiferous tubules with germ cells and Sertoli cells; GnRH drives LH and FSH release.",
   "notes": "Same printed question as C12B-PYQ-2025-57-4-1-31B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-33",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q33",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Name the two genes encoding for the Bt toxin protein used in biotechnology for the control of cotton bollworms.\n(ii) How does the expression of Bt toxin gene in Bt cotton plant help in providing resistance to cotton bollworms ? Explain.",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains the mechanism of pest resistance",
+  "finalAnswer": "cryIAc, cryIIAb; protoxin activated in alkaline midgut, pores, lysis, death.",
+  "solutionSteps": [
+   "[1 mark] (i) cryIAc and cryIIAb (½ + ½).",
+   "[1 mark] (ii) Bt toxin is coded by a cry gene; on expression, toxic insecticidal protein crystals are formed (½ × 2 of eight points).",
+   "[1 mark] The protein remains in an inactive protoxin form, and becomes active once an insect ingests it.",
+   "[1 mark] The alkaline pH of the gut solubilises the crystals, and the toxin binds to the surface of midgut epithelial cells.",
+   "[1 mark] It creates pores, causing cell swelling and lysis and eventually death of the insect."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-33B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q33 OR",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Explain the given methods of introducing the alien DNA in the host cells :\n(I) Biolistics\n(II) Microinjection\n(ii) How is E. coli made ‘competent’ to take up a recombinant plasmid or DNA ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Biolistics: gene gun into plant cells; microinjection into animal nucleus; calcium treatment for competence.",
+  "solutionSteps": [
+   "[1½ marks] (i)(I) Biolistics: plant cells are bombarded with high velocity micro-particles of gold or tungsten coated with DNA (1 + ½).",
+   "[1½ marks] (II) Microinjection: recombinant DNA is injected directly into the nucleus of an animal cell (1 + ½).",
+   "[2 marks] (ii) E. coli is treated with a specific concentration of a divalent cation such as calcium (1), which creates temporary pores in the cell wall and helps the plasmid or rDNA enter (1)."
+  ]
  }
 ]

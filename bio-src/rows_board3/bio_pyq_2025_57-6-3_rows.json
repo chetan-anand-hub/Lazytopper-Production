@@ -1,5 +1,373 @@
 [
  {
+  "id": "C12B-PYQ-2025-57-6-3-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Cistron is a segment of DNA coding for a :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Polypeptide only",
+   "mRNA only",
+   "Polypeptide, tRNA and rRNA",
+   "mRNA, tRNA and rRNA"
+  ],
+  "answer": "A",
+  "finalAnswer": "Polypeptide only",
+  "solutionSteps": [
+   "[1 mark] A polypeptide. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-02",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q2",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In a pedigree chart, if two unaffected individuals have a child with the trait, what is the most likely mode of inheritance for this trait ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Deduces the inheritance mode from a family pattern",
+  "options": [
+   "Autosomal dominant",
+   "Autosomal recessive",
+   "X-linked dominant",
+   "X-linked recessive"
+  ],
+  "answer": "B",
+  "finalAnswer": "Autosomal recessive",
+  "solutionSteps": [
+   "[1 mark] Autosomal recessive. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-03",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q3",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Hardy-Weinberg's principle",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "If a natural population with 200 individuals is in Hardy-Weinberg equilibrium for a gene with two alleles A and a, with the gene frequency of allele A of 0·8, the genotype frequency of Aa will be :",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the Hardy-Weinberg equation",
+  "options": [
+   "0·8",
+   "0·16",
+   "0·32",
+   "0·64"
+  ],
+  "answer": "C",
+  "finalAnswer": "0·32",
+  "solutionSteps": [
+   "[1 mark] 2pq = 2 × 0·8 × 0·2 = 0·32. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-04",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q4",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of endosperm and embryo",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Select the statements that are true for a typical monocotyledonous embryo from the given options.\n(i) Scutellum is present towards the centre of the embryonal axis.\n(ii) Embryonal axis of the lower end has radicle and root cap covered by coleoptile.\n(iii) The portion of embryonal axis above the level of attachment of scutellum is epicotyl.\n(iv) Shoot apex and few leaf primordia of embryo are enclosed in a hollow foliar structure.\nChoose the correct answer from the following :",
+  "isCompetencyBased": true,
+  "competencyReason": "Evaluates statements on monocot embryo structure",
+  "options": [
+   "(i) and (ii)",
+   "(ii) and (iii)",
+   "(iii) and (iv)",
+   "(i) and (iv)"
+  ],
+  "answer": "C",
+  "finalAnswer": "(iii) and (iv)",
+  "solutionSteps": [
+   "[1 mark] (iii) and (iv) are true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-05",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q5",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Spermatogenesis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Given below are a few statements with reference to the human sperm.\n(i) Sperm head contains a large nucleus and a lot of cytoplasm.\n(ii) Mitochondria in the middle piece of a sperm provides ATP for the sperm motility.\n(iii) Posterior part of the sperm head is covered by acrosome.\n(iv) Spermatids undergo maturation into spermatozoa by the process of spermiogenesis.\n(v) Acrosomal secretions help in the entry of the sperm into the ovum at the time of fertilization.\nChoose the option with all true statements from the given options :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i), (ii) and (iv)",
+   "(ii), (iii) and (v)",
+   "(ii), (iv) and (v)",
+   "(i), (iii) and (iv)"
+  ],
+  "answer": "C",
+  "finalAnswer": "(ii), (iv) and (v)",
+  "solutionSteps": [
+   "[1 mark] Statements (ii), (iv) and (v) are true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-06",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q6",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A normal couple produces half the sons as haemophilic and half the daughters as carriers.\nChoose the option that correctly indicates the chromosome on which the gene for this trait is located.",
+  "isCompetencyBased": true,
+  "competencyReason": "Infers the carrier parent from offspring ratios",
+  "options": [
+   "X-chromosome of father",
+   "Y-chromosome of father",
+   "One X-chromosome of mother",
+   "Both the X-chromosomes of the mother"
+  ],
+  "answer": "C",
+  "finalAnswer": "One X-chromosome of mother",
+  "solutionSteps": [
+   "[1 mark] The mother is a carrier: the gene is on one of her X chromosomes. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-07",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q7",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "If the sequence of bases in DNA is ATTCGATG, then the sequence of bases in the transcript will be :",
+  "isCompetencyBased": true,
+  "competencyReason": "Derives a transcript from a DNA sequence",
+  "options": [
+   "CAUCGAAU",
+   "UAAGCUAC",
+   "AUUCGAUG",
+   "GUAGCUUA"
+  ],
+  "answer": "B",
+  "finalAnswer": "UAAGCUAC",
+  "solutionSteps": [
+   "[1 mark] Complementary to the given strand: UAAGCUAC. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-08",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q8",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Translation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "In a translational unit UTRs are present at :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "5′ end (after start codon) and 3′ end (after stop codon).",
+   "5′ end (before start codon) and 3′ end (before stop codon).",
+   "5′ end (after start codon) and 3′ end (before stop codon).",
+   "5′ end (before start codon) and 3′ end (after stop codon)."
+  ],
+  "answer": "D",
+  "finalAnswer": "5′ end (before start codon) and 3′ end (after stop codon).",
+  "solutionSteps": [
+   "[1 mark] Before the start codon and after the stop codon. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-09",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q9",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The lymphoid organ located within the lining of respiratory, digestive and urinogenital tract is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "GEAC",
+   "MALT",
+   "NACO",
+   "RCH"
+  ],
+  "answer": "B",
+  "finalAnswer": "MALT",
+  "solutionSteps": [
+   "[1 mark] Mucosa associated lymphoid tissue (MALT). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-10",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q10",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Land reptiles which went back into water about 200 mya to evolve into fish-like reptiles were :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Ichthyosaurus",
+   "Tyrannosaurus",
+   "Stegosaurus",
+   "Brachiosaurus"
+  ],
+  "answer": "A",
+  "finalAnswer": "Ichthyosaurus",
+  "solutionSteps": [
+   "[1 mark] Ichthyosaurus. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-11",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q11",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes as bio-control agents",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Certain viruses used as biological control agents belong to the genus :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Nucleopolyhedrovirus",
+   "Adenovirus",
+   "Tobacco Mosaic Virus",
+   "Rhinovirus"
+  ],
+  "answer": "A",
+  "finalAnswer": "Nucleopolyhedrovirus",
+  "solutionSteps": [
+   "[1 mark] Nucleopolyhedrovirus. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-12",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q12",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Cloning vectors",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "The cloning site present in the ampicillin resistance gene of E. coli cloning vector pBR322 is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "BamH I",
+   "EcoR I",
+   "Pst I",
+   "Sal I"
+  ],
+  "answer": "C",
+  "finalAnswer": "Pst I",
+  "solutionSteps": [
+   "[1 mark] Pst I lies within ampR. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-13",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q13",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Assertion (A) : An antibody is a protein molecule made by the lymphocytes.\nReason (R) : An antibody binds to a specific foreign antigen and neutralizes its odd effects.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Scheme key: both true and R explains A. (authored)"
+  ],
+  "keyNote": "Official CBSE key differs: the scheme gives (A), but binding and neutralising antigens does not explain why antibodies are proteins made by lymphocytes, so (B) is arguable.",
+  "notes": "The explanatory link in the scheme key is weak.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful"
+ },
+ {
   "id": "C12B-PYQ-2025-57-6-3-14",
   "source": "board",
   "session": "2025",
@@ -275,8 +643,7 @@
   ],
   "finalAnswer": "6; 10 bp per turn, 0·34 nm apart; base stacking.",
   "figure": "double-stranded DNA segment of four base pairs (A–T, T–A, G–C, C–G) showing sugars, phosphates, hydrogen bonds and 5′ and 3′ ends",
-  "figurePage": 15,
-  "notes": "Same printed question as C12B-PYQ-2025-57-6-1-20; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-6-1-20; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-6-1-20."
  },
  {
   "id": "C12B-PYQ-2025-57-6-3-22",
@@ -324,6 +691,29 @@
   ],
   "finalAnswer": "Rosie's milk with alpha-lactalbumin feeds babies better; α-1-antitrypsin treats emphysema.",
   "notes": "Same printed question as C12B-PYQ-2025-57-6-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-24",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q24",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex determination in humans, birds and honey bee",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Answer the following questions with respect to the sex determining mechanism observed in honey bee.\n(a) What is the type of cell division involved in the formation of gametes in a female bee and a male bee respectively ?\n(b) Name the type of sex determination system observed in honey bee.\n(c) What is the sex of honey bee formed from the unfertilised eggs ? Write the number of chromosomes present in it.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Meiosis in females, mitosis in males; haplodiploidy; male with 16.",
+  "solutionSteps": [
+   "[1 mark] (a) Female bee: meiosis; male bee: mitosis (½ + ½).",
+   "[1 mark] (b) Haplodiploid sex determination system.",
+   "[1 mark] (c) Male; 16 chromosomes (½ + ½)."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-6-3-25",
@@ -451,6 +841,79 @@
   "pinEligible": false,
   "pinNote": "two-correct-options",
   "notes": "In (b), options A and D are both correct. Same printed question as C12B-PYQ-2025-57-6-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-30",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million) ? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2 ? State the correlation between the two.\n(c) (i) Give the scientific name of (p) shown in Table No. 1.\nOR\n(c) (ii) Give the scientific name of (q) shown in Table No. 1.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets data from a drug use infographic",
+  "finalAnswer": "Treatment gap and rising use; needle sharing spreads HIV and hepatitis; Cannabis sativa / Papaver somniferum.",
+  "solutionSteps": [
+   "[1 mark] (a) Any two observations (½ + ½): more men than women were treated (1 in 7 men, 1 in 18 women); 1 in 11 is in treatment; drug users increased by 20% over 10 years; 292 million people used drugs in 2022.",
+   "[2 marks] (b) Sharing of contaminated needles between drug addicts transmits diseases like Hepatitis and HIV (1); both diseases are primarily caused by viruses (1).",
+   "[1 mark] (c)(i) Cannabis sativa OR (c)(ii) Papaver somniferum."
+  ],
+  "figure": "infographic of key drug use figures for 2022 with plants (p) and (q) in Table No. 1 and injection figures in Table No. 2",
+  "figurePage": 23,
+  "notes": "Same printed question as C12B-PYQ-2025-57-6-2-29; answer, marking points and tags carried from that row."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-31",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Human insulin and vaccine production",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Explain how human pro-insulin is processed in the cell to become a fully mature functional insulin.\n(ii) Describe how human insulin is produced using the techniques of genetic engineering.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "C-peptide removed; A and B chains made separately in E. coli and joined by disulphide bonds.",
+  "solutionSteps": [
+   "[1 mark] (i) Pro-insulin matures into insulin by removal of the C-peptide.",
+   "[1 mark] (ii) Two DNA sequences corresponding to the A and B chains of human insulin are introduced into plasmids of E. coli.",
+   "[1 mark] The A and B chains are produced separately.",
+   "[1 mark] The chains are extracted.",
+   "[1 mark] They are combined by creating disulphide bonds to form human insulin."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-31B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Obtaining the foreign gene product: bioreactors and downstream processing",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Explain the working of a simple stirred-tank bioreactor.\n(ii) Describe what is meant by downstream processing.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Stirred tank with agitator and control systems; downstream processing is separation and purification.",
+  "solutionSteps": [
+   "[3 marks] (i) Any six points (½ × 6), or a diagram with any six labels: cylindrical or curved base to facilitate mixing; stirrer gives even mixing and oxygen availability; air can be bubbled through; it has an agitator system; a foam control system; a temperature control system; a pH control system.",
+   "[2 marks] (ii) The processes of separation and purification of the product, collectively referred to as downstream processing."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-6-3-32",

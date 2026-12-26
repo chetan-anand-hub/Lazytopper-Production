@@ -1,0 +1,643 @@
+== p2
+1   
+2          :
+3 (i)
+4  -  33        
+5 (ii) -      –  , , ,    
+6 (iii)   –   1  16          1    
+7 (iv)   –   17  21   -        2  
+8  
+9 (v)   –   22  28  -        3    
+10 (vi)   –   29  30 -      4      -
+11     -         
+12 (vii)    –   31  33  -        5    
+13 (viii)  -         ,       
+14                  
+15 (ix)         -  
+16 (x)    , -          
+17  – 
+18   1  16          1       
+19            
+20 1.
+21  ...   ...     ()      
+22        ?
+23 (A) 
+24 (B)   ()
+25 (C)     (  )
+26 (D)   
+== p3
+27 General Instructions :
+28 Read the following instructions carefully and follow them :
+29 (i)
+30 This question paper contains 33 questions. All questions are compulsory.
+31 (ii)
+32 Question paper is divided into FIVE sections – Section A, B, C, D and E.
+33 (iii) Section A – question numbers 1 to 16 are multiple choice type questions.
+34 Each question carries 1 mark.
+35 (iv) Section B – question numbers 17 to 21 are very short answer type
+36 questions. Each question carries 2 marks.
+37 (v)
+38 Section C – question numbers 22 to 28 are short answer type questions.
+39 Each question carries 3 marks.
+40 (vi) Section D – question numbers 29 and 30 are case-based questions. Each
+41 question carries 4 marks. Each question has subparts with internal
+42 choice in one of the subparts.
+43 (vii) Section E – question numbers 31 to 33 are long answer type questions.
+44 Each question carries 5 marks.
+45 (viii) There is no overall choice. However, internal choices have been provided
+46 in some questions. A student has to attempt only one of the alternatives
+47 in such questions.
+48 (ix) Kindly note that there is a separate question paper for Visually Impaired
+49 candidates.
+50 (x)
+51 Wherever necessary, neat and properly labelled diagrams should be drawn.
+52 SECTION – A
+53 Question No. 1 to 16 are Multiple Choice Type Questions, carrying 1 mark
+54 each. Only one option is correct. Choose the best option.
+55 1.
+56 To separate repetitive DNA from bulk genomic DNA, which of the
+57 following method is used ?
+58 (A) Elution
+59 (B) Southern Blotting
+60 (C) Polymerase Chain Reaction
+61 (D) Density Gradient Centrifugation
+== p4
+62 2.
+63          :
+64 (A)  
+65 23.5°   23.5°  
+66   
+67 –
+68    
+69  -
+70 (B) 
+71 –
+72 105  
+73 (C) 
+74 –
+75 1400  
+76 (D) 
+77 –
+78 2000  
+79 3.
+80     F2   2400  ()         
+81    ?
+82 (A) 2000
+83 (B) 1500
+84 (C) 580
+85 (D) 450
+86 4.
+87              ?
+88 (A)  
+89 (B) 
+90 (C) 
+91 (D)  
+92 5.
+93                 
+94        ?
+95 (A)       
+96 (B)   ()   
+97 (C)         
+98 (D)    
+== p5
+99 2.
+100 Select the correct option :
+101 (A) Tropics between
+102 ––  Higher biodiversity
+103 23.5° N – 23.5° S
+104 than temperate areas
+105 (B) Columbia
+106 ––  105 bird species
+107 (C) New York
+108 ––  1400 bird species
+109 (D) India
+110 ––  2000 bird species
+111 3.
+112 In a dihybrid cross, 2400 individuals are produced in F2 generation.
+113 Approximately how many will be phenotypically similar to parents ?
+114 (A) 2000
+115 (B) 1500
+116 (C) 580
+117 (D) 450
+118 4.
+119 What could be the reason of extinction of Abingdon Tortoise from
+120 Galapagos Islands ?
+121 (A) Intraspecific Competition
+122 (B) Predation
+123 (C) Parasitism
+124 (D) Interspecific Competition
+125 5.
+126 What conclusion can be drawn if the forelimbs of an aquatic animal and a
+127 terrestrial animal have similar anatomical structure ?
+128 (A) Live in same habitat
+129 (B) Share common ancestors
+130 (C) Forelimbs perform same functions
+131 (D) Forelimbs are analogous
+== p6
+132 6.
+133 ‘’               ?
+134 (i)
+135      ()
+136 (ii)    
+137 (iii)        
+138 (iv)         
+139 (v) -     
+140 (A) (i), (ii), (iv)
+141 (B) (i)  (iii)
+142 (C) (i), (ii), (v)
+143 (D) (ii)  (iv)
+144 7.
+145   (-)   ...       
+146 ()            - ( )
+147   ...       ?
+148 (A) 100
+149 (B) 50
+150 (C) 75
+151 (D) 25
+152 8.
+153          ?
+154 (A)   
+155 (B)     
+156 (C)  ()    
+157 (D)    
+158 9.
+159     ()   ...       
+160            ?
+161 (A) 
+162 (B) 
+163 (C)  
+164 (D)  
+== p7
+165 6.
+166 How many of the following features are related to Nirodh – a popular
+167 brand of condoms ?
+168 (i)
+169 Prevention of sexually transmitted infections.
+170 (ii) Phagocytosis of sperms.
+171 (iii) Male contraceptive device.
+172 (iv) Acts as chemical barrier.
+173 (v)
+174 Physiological changes in cervical mucus.
+175 (A) (i), (ii), (iv)
+176 (B) (i) and (iii)
+177 (C) (i), (ii), (v)
+178 (D) (ii) and (iv)
+179 7.
+180 A bacterium having radioactive thymidine in its DNA is allowed to
+181 multiply in a medium having non-radioactive thymidine for two
+182 generations. What percentage of bacteria will have radioactive thymidine
+183 in its DNA ?
+184 (A) 100
+185 (B) 50
+186 (C) 75
+187 (D) 25
+188 8.
+189 What is the role of histamine released by mast cells ?
+190 (A) Lowers blood pressure
+191 (B) Causes allergic symptoms
+192 (C) Stimulates antibody formation
+193 (D) Destroys pathogens
+194 9.
+195 Which of the following is used to visualize DNA bands under UV light
+196 after gel electrophoresis ?
+197 (A) Acetocarmine
+198 (B) Safranine
+199 (C) Ethidium Bromide
+200 (D) Potassium Iodide
+== p8
+201 10.                 
+202         ‘a’, ‘b’, ‘c’  ‘d’       
+203     
+204 (A) a – -I, b –  , c – , d – -II
+205 (B) a – -I, b – -II, c –  , d - 
+206 (C) a – , b – -I, c – -II, d –  
+207 (D) a –  , b – , c – -I, d – -II
+208 11.         :     
+209                 
+210   ?
+211 (A)       ;  Ti    
+212 (B)      ;  Ti    
+213 (C)       ;  Ti    
+214 (D)        ;     
+== p9
+215 10. Given below are stages of embryo sac formation from megaspore mother
+216 cell. Identify the correct option for the cell division marked a, b, c and d.
+217 (A) a – Meiosis-I, b – No division, c – Mitosis, d – Meiosis-II
+218 (B) a – Meiosis-I, b – Meiosis-II, c – No division, d - Mitosis
+219 (C) a – Mitosis, b – Meiosis-I, c – Meiosis-II, d – No division
+220 (D) a – No division, b – Mitosis, c – Meiosis-I, d – Meiosis-II
+221 11.  Genetically modified tobacco plants were produced using Agrobacterium
+222 vectors. Which property of Agrobacterium helps in carrying nematode
+223 specific genes into the host plant ?
+224 (A) Infectious for monocot plant ; has Ti plasmid
+225 (B) Infectious for dicot plant ; has Ti plasmid
+226 (C) Infectious for plants and animals ; has Ti plasmids
+227 (D) Infectious for monocot and dicot plants ; has cry gene
+== p10
+228 12.   ()  I, II  III    – 1, 2, 3  4       
+229   ()              /
+230    ()   ?
+231 (A)   – I
+232 (B)   – II
+233 (C)   – III
+234 (D)   – II  III
+235   13  16  ,      –     (A)    
+236 (R)                (A), (B), (C)  (D)  
+237   :
+238 (A)  (A)   (R)      (R),  (A)   
+239   
+240 (B)  (A)   (R)   ,   (R),  (A)   
+241    
+242 (C)  (A)  ,   (R)   
+243 (D)  (A)  ,   (R)   
+244 13.  (A)
+245 :    :       
+246  (R)
+247 :    :        
+248 14.  (A)
+249 :           
+250    
+251  (R)
+252 :           
+253     
+== p11
+254 12.  Observe the contents 1, 2, 3 and 4 of soil samples I, II and III shown in
+255 the graph. If the temperature and moisture of all soil samples are
+256 identical, which soil sample(s) will show faster decomposition ?
+257 (A) Soil Sample I
+258 (B) Soil Sample II
+259 (C) Soil Sample III
+260 (D) Both Soil Samples II and III
+261 For Question numbers 13 to 16, two statements are given – one labelled
+262 as Assertion (A) and the other labelled as Reason (R). Select the correct
+263 answer to these questions from Code (A), (B), (C) and (D) as given below :
+264 (A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct
+265 explanation for Assertion (A).
+266 (B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not
+267 correct explanation for Assertion (A).
+268 (C) Assertion (A) is true, Reason (R) is false.
+269 (D) Assertion (A) is false, Reason (R) is true.
+270 13. Assertion (A) : Apomixis leads to production of genetically identical off-
+271 springs.
+272 Reason (R)
+273 : Apomixis involves fertilization between two genetically
+274 similar plants.
+275 14. Assertion (A) : Microbes are used for commercial production of alcohol and
+276 beverages.
+277 Reason (R)
+278 : Yeast converts glucose into ethanol and carbon dioxide
+279 during fermentation.
+== p12
+280 15.  (A)
+281 : .... (IUCN)         
+282         
+283  (R)
+284 :              
+285 16.  (A)
+286 : ...    ...           1
+287  (R)
+288 :           
+289   
+290  – 
+291 17. (a)                  :
+292 (i)
+293     ‘C*TT’   ‘*T’  A     ,  
+294        ?
+295 (ii)             
+296   
+297 
+298 (b) ...   ...          
+299            
+300 18. -    : ()       
+301   ?
+302 19.        ‘  ’          
+303                
+304 1½+½
+== p13
+305 15. Assertion (A) : IUCN Red List helps in identifying and protecting
+306 endangered species worldwide.
+307 Reason (R)
+308 : The list includes the species facing risk of extinction.
+309 16. Assertion (A) : DNA Ligase is used to join DNA fragments.
+310 Reason (R)
+311 : It catalyses the formation of glycosidic bonds between
+312 nucleotides.
+313 SECTION – B
+314 17. (a)
+315 The diagram below shows the sequence of amino acids in part of
+316 haemoglobin molecule.
+317 (i)
+318 If the base *T is substituted with A, in ‘C*TT’ of DNA strand how
+319 would it affect the haemoglobin chain ?
+320 (ii) Name the condition and the effects associated with the above
+321 substitution.
+322 OR
+323 (b)
+324 DNA is considered a more stable genetic material than RNA. Justify
+325 this statement with suitable reasons.
+326 18. How do scientists use microinjection and gene gun in biotechnology ?
+327 19. After significant reduction of BOD during secondary treatment of sewage,
+328 what further processes are carried out ? Mention any one important
+329 outcome of these processes.
+330 1½+½
+== p14
+331 20. (a)                  
+332   ()             
+333        
+334 
+335 (b)           -     
+336     ?
+337 21. (a)
+338 (i)
+339                
+340   
+341 (ii)            
+342 1½
+343 
+344 (b)     :
+345 (i)
+346        
+347 (ii)      -I        
+348  – 
+349 22.           -  
+350  
+351 (a) -     
+352 (b)              
+353   
+354 23. (a)              
+355 ()   
+356 (b)                  
+357   
+358 24.              
+359                 
+360    
+== p15
+361 20. (a)
+362 In some cases, measuring population density by counting individuals
+363 may not be feasible. Mention two other parameters that can be used
+364 and justify their use with suitable examples.
+365 OR
+366 (b)
+367 What factors contribute to the Amazonian rain forests in South
+368 America being the most biodiverse regions on Earth ?
+369 21. (a)
+370 (i)
+371 Name the organ that forms a connection between foetus and the
+372 uterus of a pregnant human female.
+373 (ii) How does it support both nutrition and hormonal regulation ?
+374 1½
+375 OR
+376 (b)
+377 Give reasons for :
+378 (i)
+379 All copulations do not lead to pregnancy.
+380 (ii) Meiosis I in spermatogenesis and oogenesis are markedly different.
+381 SECTION – C
+382 22.  There are limitations of traditional breeding techniques that led to
+383 promotion of micro-propagation ?
+384 (a)
+385 Mention two advantages of micropropagation.
+386 (b)
+387 Give two examples where it is commercially adopted.
+388 23. (a)
+389 Give the scientific name of the organism used by Morgan to study
+390 sex-linked traits.
+391 (b)
+392 Write any four reasons why this organism made it an ideal
+393 experimental model.
+394 24. Draw a neat diagram of enlarged view of one microsporangium of a Young
+395 anther of an angiosperm. Label the different layers of the wall and write
+396 the functions of the outermost and innermost layer.
+== p16
+397 25.        :
+398 (a)      ()          
+399     
+400 (b)          ‘’     
+401     ()  ?
+402 26. ..    1953           
+403              
+404           :
+405 (a)        ?
+406 (b)              
+407 27.  (a)     ?
+408 (b)             ?
+409 (c)   ‘’  ,  ?
+410 28.  (a)                 ()
+411                 
+412    
+413 (b)             
+== p17
+414 25. Study the diagram given below :
+415 (a)
+416 Name and explain the procedure shown in the diagram. Mention one
+417 of its advantage and one disadvantage.
+418 (b)
+419 How is ‘Saheli’ different from other oral pills in terms of its
+420 composition and advantage ?
+421 26. S.L. Miller conducted an experiment in 1953 to simulate the conditions of
+422 early earth in a laboratory setup.
+423 Answer the following questions based on the experiment :
+424 (a)
+425 What was the aim of his experiment ?
+426 (b)
+427 Name the gases used and the source of energy.
+428 27.  (a)
+429 What is a genetic code ?
+430 (b)
+431 Why did scientists feel the need to propose a genetic code ?
+432 (c)
+433 Genetic code is said to be ‘Universal’. Why ?
+434 28.  (a)
+435 A person inhales dust and pathogens but does not always fall sick.
+436 Explain how the body protects against such infections.
+437 (b)
+438 Name and describe any two barriers involved in this protection.
+== p18
+439  – 
+440   29  30 -        -     - 
+441      
+442 29. ‘   (-)’            ...
+443         :  ...     
+444  ,            
+445           1973      ...
+446  .           r-...     
+447 (a) -            
+448 ()     
+449 (b)    ? -       
+450 (c)         ()        
+451   ?
+452 
+453 (c)            ?
+454 30.                  
+455     ()          
+456     
+457          :
+458 (a)           
+459 (b)             
+== p19
+460 SECTION – D
+461 Question Nos. 29 and 30 are case-based questions. Each question has some
+462 sub-sections with internal choice in one sub-section.
+463 29. Gene manipulation is a fast emerging science. It started with the
+464 development of recombinant DNA molecules. This technology which
+465 mostly involves cutting and pasting of desired DNA fragments is based on
+466 two most important discoveries in bacteria – presence of plasmid and
+467 restriction endonucleases. The science of r-DNA technology took birth
+468 when Cohen and Boyer (1973) were able to produce a piece of gene
+469 containing foreign DNA introduced into plasmid of E.coli.
+470 (a)
+471 Name one core technique of biotechnology that alters the genetic
+472 material.
+473 (b)
+474 What is a plasmid ? Mention its importance in biotechnology.
+475 (c)
+476 Which gene was isolated by Cohen and Boyer and from which
+477 bacteria ?
+478 OR
+479 (c)
+480 How is the action of exonuclease different from that of endonuclease ?
+481 30. Below is shown a pond that represents a self-sustaining natural
+482 ecosystem with both biotic and abiotic components interacting in a
+483 balanced food web.
+484 Based on the diagram, answer the questions :
+485 (a)
+486 Mention two abiotic components of a pond ecosystem.
+487 (b)
+488 Differentiate between the roles of producers and decomposers in such
+489 an ecosystem.
+== p20
+490 (c)         /       
+491        
+492 
+493 (c)        100%     ?
+494  – 
+495 31. (a)
+496 (i)
+497 -  ( )        
+498 (ii)  ()         
+499      
+500 
+501 (b)
+502 (i)
+503  ( )     -    
+504 (ii)    -    ,  ?
+505 (iii)       - ( )   
+506     
+507 (iv)  - ( )       
+508    
+509 32. (a)     m-...          
+510   :
+511 (i)
+512    ..  (hn RNA)       
+513      
+514 (ii) ... -I  ... -III      
+515       
+516         ()    
+517  
+518 
+== p21
+519 (c) Draw a simple food chain operating in such an ecosystem and label each
+520 trophic level.
+521 OR
+522 (c)
+523 Why is transfer of energy not 100% efficient between trophic levels ?
+524 SECTION – E
+525 31. (a)
+526 (i)
+527 Explain the role of stigma in pollen pistil interaction.
+528 (ii) Describe the post pollination events leading to double
+529 fertilization in angiosperms starting with 2-celled pollen grain.
+530 OR
+531 (b)
+532 (i)
+533 Explain menstrual phase in the menstrual cycle of human
+534 female.
+535 (ii) Why is follicular phase also called proliferative phase ?
+536 (iii) Explain the events that occur in Graafian follicle at the time of
+537 ovulation and thereafter.
+538 (iv) Draw a Graafian follicle and label – Antrum and secondary
+539 oocyte.
+540 32. (a)
+541 Observe the segment of mRNA given below and answers the
+542 questions given below :
+543 (i)
+544 Explain and illustrate the steps involved to make fully
+545 processed hn RNA.
+546 (ii) Gene encoding RNA polymerase I and RNA polymerase III have
+547 been affected by mutation.
+548 Explain its impact on the synthesis of polypeptide giving
+549 reasons.
+550 OR
+== p22
+551 (b)           ()       
+552      ()              
+553              ()   
+554     
+555 (i)
+556   - (-)       
+557   ?          
+558 (ii)  F2             
+559  :   
+560 (1)        
+561 (2)      
+562 33. (a)        ,        
+563                
+564 -              
+565    
+566 (i)
+567       -    
+568 (ii)        (-)       
+569    ?   
+570 (iii)          
+571 
+572 (b)
+573 (i)
+574       -      ?
+575 (ii)    -         
+576         :
+577 (1)  
+578 1½
+579 (2)  
+580 (3) 
+581 1½
+== p23
+582 (b)
+583 In a particular cattle, the coat colour red and white are controlled by
+584 single pair of alleles. A calf that receives allele for red coat from
+585 mother and allele for white coat from father shows equal number of
+586 red and white hairs on its coat.
+587 (i)
+588 Is this an example of Co-dominance or incomplete dominance.
+589 Give a reason for your answer.
+590 (ii) With the help of a genetic cross upto F2 generation, explain
+591 what will be the consequent phenotype of calf when
+592 (1)
+593 Red is dominant over white,
+594 (2)
+595 Red is incompletely dominant.
+596 33. (a)
+597 A 30 year old man was admitted to a hospital with recurrent
+598 infections, weight loss, prolonged fever. His blood report showed a
+599 decline in count of T-Lymphocytes thus affecting immune system.
+600 (i)
+601 Identify the disease and its causative agent.
+602 (ii) How did the pathogen affect the immune system once it entered
+603 the body ? Explain.
+604 (iii) Mention two major modes of its transmission.
+605 OR
+606 (b)
+607 (i)
+608 Why are microbes considered effective biocontrol agents in
+609 sustainable agriculture ?
+610 (ii) Explain the role of the following as biocontrol agents naming
+611 the pests or diseases they help to control :
+612 (1)
+613 A Bacterium
+614 1½
+615 (2)
+616 A Fungus
+617 (3)
+618 Virus
+619 1½
+== p24
+620 2402-1

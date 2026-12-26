@@ -1,0 +1,97 @@
+[
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-2-01",
+  "source": "comptt",
+  "qNo": "Q1",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes as bio-control agents",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A farmer was advised to use viruses for species-specific, narrow spectrum insecticidal applications. To which genus do these viruses belong and which specific category of pathogens can they be used for?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Genus Nucleopolyhedrovirus.",
+   "[1 mark] Insects and other arthropods."
+  ],
+  "finalAnswer": "Genus Nucleopolyhedrovirus. Insects and other arthropods."
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-2-06",
+  "source": "comptt",
+  "qNo": "Q6",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Loss of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Taking an example of Nile perch, explain how introduction of alien species in a dynamic ecosystem may have a devastating effect on the indigenous species and may lead to loss of biodiversity.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] The Nile perch introduced into Lake Victoria became invasive.",
+   "[1 mark] It led to the extinction of an ecologically unique assemblage of more than 200 species of cichlid fish."
+  ],
+  "finalAnswer": "The Nile perch introduced into Lake Victoria became invasive. It led to the extinction of an ecologically unique assemblage of more than 200 species of cichlid fish."
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-2-07",
+  "source": "comptt",
+  "qNo": "Q7",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Polymerase chain reaction (PCR)",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A researcher wants to amplify a desired fragment of DNA to be ligated with a vector for further cloning. Name the technique she would use. Explain the steps of the technique diagrammatically only.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] Polymerase chain reaction (PCR).",
+   "[½ mark] Diagram: denaturation of the double-stranded DNA by heat.",
+   "[½ mark] Diagram: annealing of two primers to the separated strands.",
+   "[½ mark] Diagram: extension of the primers by Taq DNA polymerase with deoxynucleotides.",
+   "[½ mark] Diagram: two copies of the target DNA after one cycle.",
+   "[½ mark] Diagram: repeated cycles giving about a billion copies."
+  ],
+  "finalAnswer": "Polymerase chain reaction (PCR). Diagram: denaturation of the double-stranded DNA by heat. Diagram: annealing of two primers to the separated strands. Diagram: extension of the primers by Taq DNA polymerase with deoxynucleotides. Diagram: two copies of the target DNA after one cycle. Diagram: repeated cycles giving about a billion copies.",
+  "solutionFigure": "PCR cycle: denaturation, primer annealing, extension by Taq polymerase, repeated cycles. Style of the NCERT Class 12 Biology Ch 9 PCR figure."
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-2-11",
+  "source": "comptt",
+  "qNo": "Q11",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "In humans there is a primary lymphoid organ which is quite large at the time of birth and keeps reducing in size with age and by the time puberty is attained it reduces to a very small size.\n(a) Name the organ, give its exact location and state its functions.\n(b) Name any other primary lymphoid organ in humans.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] (a) Thymus.",
+   "[1 mark] It lies near the heart, beneath the breastbone.",
+   "[1 mark] It provides the micro-environment for development and maturation of T-lymphocytes into antigen-sensitive cells.",
+   "[½ mark] (b) Bone marrow."
+  ],
+  "finalAnswer": "(a) Thymus. It lies near the heart, beneath the breastbone. It provides the micro-environment for development and maturation of T-lymphocytes into antigen-sensitive cells. (b) Bone marrow."
+ }
+]

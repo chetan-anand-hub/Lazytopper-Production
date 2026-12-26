@@ -1,0 +1,281 @@
+## 1 | 5:DNA packaging | E R n |
+L 25-30
+K C
+S 1 In the beads-on-string form of chromatin the beads are nucleosomes.
+## 2 | 2:Male and female | M U n |
+L 31-42
+O: (i), (ii), (iv)
+O: (ii), (iii), (v)
+O: (ii), (iv), (v)
+O: (i), (iii), (iv)
+K B
+S 1 (ii), (iii) and (v) are true. Seminiferous tubules open through rete testis into vasa efferentia, not the vas deferens, and the vas deferens receives a duct from the seminal vesicle, not the prostate.
+T The paper prints "prostrate gland".
+## 3 | 5:DNA replication | M R n |
+L 47-52
+K B
+S 1 DNA-dependent DNA polymerase uses deoxyribonucleoside triphosphates, which act as substrates and provide energy.
+## 4 | 4:Mendelian disorders | M N y | Infers inheritance from a pedigree figure
+L 53-56,58-59
+O: Autosome linked dominant trait
+O: Sex-linked dominant trait
+O: Autosomal recessive trait
+O: Sex-linked recessive trait
+K D
+S 1 Unaffected parents have affected sons, and the trait passes through an unaffected daughter to her son: sex-linked (X-linked) recessive.
+G pedigree: an unaffected male and unaffected female have an affected son and an unaffected daughter; the daughter and an unaffected man have an affected child in the next generation
+B 7 205,198,400,342
+## 5 | 7:Basic concepts | E R n |
+L 64-65
+O: Thalassemia
+O: Phenylketonuria
+O: Filariasis
+O: Rheumatoid arthritis
+K D
+S 1 Rheumatoid arthritis is an auto-immune disease in which the body attacks its own cells.
+## 6 | 1:Development of endosperm | M U n |
+L 70-78
+O: (i) and (ii)
+O: (i) and (iii)
+O: (iii) and (iv)
+O: (ii) and (iv)
+R (ii) The portion of embryonal axis below=>(iii) The portion of embryonal axis below
+K D
+S 1 (ii) and (iv) are true: the axis above the cotyledons is the epicotyl and the radicle tip is covered by a root cap. A dicot embryo has cotyledons, not a scutellum, and the part below the cotyledons is the hypocotyl.
+## 7 | 6:Human evolution | E R n |
+L 83-88
+K B
+S 1 About 15 mya Dryopithecus and Ramapithecus were present; they were hairy and walked like gorillas and chimpanzees.
+## 8 | 5:Translation | M P y | Works from a coding strand triplet to the amino acid
+Q Use the given information to select the amino acid attached to the 3′ end of tRNA during the process of translation, if the coding strand of the structural gene being transcribed has the nucleotide sequence TAC.
+Codons for the amino acids :
+AUC – Isoleucine
+AUG – Methionine
+UAC – Tyrosine
+GUA – Valine
+O: Isoleucine
+O: Methionine
+O: Tyrosine
+O: Valine
+K C
+S 1 The mRNA has the same sequence as the coding strand with U for T: UAC, which codes for tyrosine.
+## 9 | 10:Biotechnology in health | E R n |
+L 102-107
+K D
+S 1 ELISA is based on the principle of antigen-antibody interaction.
+## 10 | 5:DNA replication | M N y | Picks the banding pattern of the Meselson-Stahl experiment at 40 minutes
+L 108-110
+O: A centrifuge tube with two bands close together, one in the upper (light) position and one in the intermediate (hybrid) position
+O: A centrifuge tube with a single band at the bottom of the tube (heavy)
+O: A centrifuge tube with two bands widely apart, one near the mouth of the tube and one at the bottom
+O: A centrifuge tube with a single band in the middle of the tube (hybrid)
+K A
+S 1 40 minutes is two generations of E. coli: half the DNA molecules are hybrid (¹⁵N-¹⁴N) and half light (¹⁴N-¹⁴N), giving two bands, one intermediate and one light.
+G four centrifuge tubes labelled (A) to (D), each with one or two dark bands at different positions
+B 11 93,328,250,442
+## 11 | 8:Microbes in industrial | E R n |
+L 115
+O: Propionibacterium sharmanii
+O: Monascus purpureus
+O: Trichoderma polysporum
+O: Aspergillus niger
+K C
+S 1 Cyclosporin A is produced by the fungus Trichoderma polysporum.
+## 12 | 4:Mendelian inheritance | E P y | Predicts the ratio of a monohybrid cross
+L 121-124
+O: 1 : 0
+O: 1 : 1
+O: 2 : 1
+O: 3 : 1
+K D
+S 1 Ii × Ii gives 3 inflated : 1 constricted.
+## 13 | 10:Biotechnology in agriculture | E U n |
+L 136-139
+K C
+S 1 Meristems (apical and axillary) are free of virus and are grown in vitro to obtain virus-free plants (A true); the roots and stems of an infected plant are not free of virus (R false).
+## 14 | 7:Pathogens | E U n |
+L 140-143
+K A
+S 1 Rupture of RBCs releases haemozoin, which causes the chill and high fever recurring every three to four days, so R explains A.
+## 15 | 3:Birth control | M U n |
+L 144-146
+K D
+S 1 Saheli is a non-steroidal pill (R true). Increasing phagocytosis of sperms is the action of copper-releasing and other IUDs, not of Saheli, so A is false.
+R Itis anon-steroidal=>It is a non-steroidal
+## 16 | 4:Multiple alleles | E U n |
+L 147-150
+K C
+S 1 ABO blood groups show multiple allelism (A true); they are governed by one gene I with three alleles, not by more than two genes (R false).
+## 17 | 7:Basic concepts | M P y | Predicts the effect of early thymus atrophy
+L 152-154
+S 1 Immunity will decrease.
+S 1 Immature lymphocytes will not differentiate into antigen-sensitive lymphocytes; T-lymphocytes do not develop and mature.
+F Immunity falls because T-lymphocytes cannot mature.
+## 17B | 7:Basic concepts | E R n |
+L 156-159
+S ½ (i) Interferons are proteins secreted by virus-infected cells.
+S 1 (i) They protect non-infected cells from further viral infection.
+S ½ (ii) Cytokine barriers.
+F Proteins from virus-infected cells that protect other cells; a cytokine barrier.
+## 18 | 5:Genetic code | M P y | Counts codons in two reading frames
+L 160-170
+S 1 (a) 7 amino acids (½), as the genetic code is a triplet (½).
+S 1 (b) 7 amino acids (½), as the genetic code is a triplet (½).
+F 7 amino acids in each case.
+## 19 | 3:Medical termination | E R n |
+L 171-172
+S 1 MTP is the intentional or voluntary termination of pregnancy before full term.
+S 1 Main reason (any one): to get rid of unwanted pregnancies due to unprotected intercourse, contraceptive failure or rape, or where pregnancy is harmful or fatal to the mother, the foetus or both.
+F Voluntary termination before full term; legalised to end unwanted or harmful pregnancies.
+## 19B | 3:Need for reproductive health | E R n |
+L 174-175
+S 1 Any two STIs (½ each): gonorrhoea, syphilis, genital herpes, chlamydiasis, genital warts, trichomoniasis, hepatitis-B, AIDS.
+S 1 Any two early symptoms (½ each): itching, fluid discharge, slight pain, swelling in the genital region, redness.
+F E.g. gonorrhoea and syphilis; itching and discharge.
+## 20 | 9:Genetic engineering | E U n |
+Q The basic scheme of the essential steps involved in the process of recombinant DNA technology is summarized below in the form of a flow diagram. Study the given flow diagram and answer the questions that follow.
+Step-1 Vector DNA (cut using Restriction Enzyme EcoR I) + Alien DNA (cut using Restriction Enzyme EcoR I)
+↓ Enzyme A
+Step-2 Recombinant DNA molecule
+↓
+Step-3 Transfer of recombinant DNA molecule in E. coli (Host)
+↓
+Step-4 Replication of recombinant DNA molecule in E. coli
+(a) Name the enzyme used in Step-1 to join the cut plasmid and alien DNA.
+(b) State the technical term used for Step-3.
+(c) Justify the use of same Restriction Enzyme EcoR I to cut both the vector DNA and the alien DNA.
+S ½ (a) DNA ligase.
+S ½ (b) Transformation.
+S 1 (c) The same restriction enzyme EcoR I cuts both the vector and the alien DNA so that they have complementary overhangs (sticky ends), which join the two DNA strands through hydrogen bonds.
+F DNA ligase; transformation; same enzyme gives complementary sticky ends.
+## 21 | 11:Population interactions: mutualism | E U n |
+L 193-194
+S 2 The clownfish gets protection from predators because of the stinging tentacles of the sea anemone, so it benefits (1); the sea anemone neither benefits nor is harmed by the clownfish (1).
+F One benefits (protection), the other is unaffected.
+T Official scheme marks 1 + 1.
+## 21B | 12:Ecological pyramids | M P y | Draws a biomass pyramid from given standing crop figures
+L 196-199
+S 1 Diagram: inverted pyramid of biomass with phytoplankton (standing crop 40) at the base, zooplankton (90) above and small fishes (120) on top, bars widening upwards.
+S 1 Trophic levels: phytoplankton are primary producers (first), zooplankton primary consumers (second), small fishes secondary consumers (third); biomass increases up the pyramid, so it is inverted.
+F An inverted pyramid: producers 40, primary consumers 90, secondary consumers 120.
+X NCERT Class 12 Biology, Chapter 12 (Ecosystem), figure of an inverted pyramid of biomass: a small standing crop of phytoplankton supporting a large standing crop of zooplankton.
+## 22 | 2:Pregnancy | M R n |
+L 201-202
+S 3 After implantation, finger-like projections called chorionic villi appear on the trophoblast (½+½); they are surrounded by uterine tissue and maternal blood (½+½); the chorionic villi and uterine tissue become interdigitated (½) and form the placenta, a structural and functional unit between the developing embryo (foetus) and the maternal body (½).
+F Chorionic villi interdigitate with uterine tissue to form the placenta.
+## 23 | 4:Mendelian inheritance | E R n |
+L 203-208
+S 2 (a) Any two reasons (1 each): true breeding pea varieties were selected / distinct contrasting traits were chosen / artificial self and cross pollination was done carefully / a large sample size was used / results were confirmed over several generations.
+S 1 (b) When two pairs of traits are combined in a hybrid, segregation of one pair of characters is independent of the other pair.
+F True breeding lines and large samples; the two pairs of alleles segregate independently.
+## 24 | 5:Structure of DNA | M P y | Reads a stick diagram of a DNA strand
+L 209-212,217-221
+S ½ (a) Bond (a): phosphoester linkage.
+S ½ (a) Bond (b): phosphodiester linkage.
+S ½ (b) Two purines (A and G).
+S 1½ (c) Diagram: chemical structure of the polynucleotide chain A-T-G with correct 5′ and 3′ ends (½), correct sugar-phosphate backbone (½) and correct nitrogenous bases (½).
+F Phosphoester and phosphodiester bonds; 2 purines; a 5′→3′ chain of A, T and G.
+X NCERT Class 12 Biology, Chapter 5, figure of a polynucleotide chain: deoxyribose sugars joined by 3′-5′ phosphodiester bonds, phosphate at the 5′ end, 3′-OH at the other end, bases attached by N-glycosidic bonds.
+G stick diagram of a single DNA strand with bases A, T, G, sugars as vertical lines, a phosphate at the 5′ end, OH at the 3′ end and two bonds marked (a) and (b)
+B 19 128,408,402,548
+## 25 | 8:Microbes in sewage | E R n |
+L 222-223
+S 1 The primary effluent in the aeration tanks is constantly agitated mechanically and air is pumped into it.
+S 1 This allows vigorous growth of useful aerobic microbes into flocs (masses of bacteria associated with fungal filaments forming mesh like structures).
+S ½ While growing, these microbes consume the major part of the organic matter in the effluent.
+S ½ This significantly reduces the biochemical oxygen demand (BOD).
+F Aeration grows flocs that consume organic matter and lower BOD.
+## 26 | 1:Pollination | M P y | Reads a flower diagram and relates its features to wind pollination
+L 224-225,230-237
+R (d) | What=>(d) What
+S ½ (a) Wind pollination (anemophily).
+S ½ (b) To trap air-borne pollen grains.
+S 1 (c) Pollen grains are light (½) and non-sticky (½).
+S 1 (d) They need not attract insects, birds or bats / small petals facilitate the flow of wind.
+F Wind pollination: feathery stigmas trap light, non-sticky pollen; showy petals are not needed.
+G flower with feathery stigmas, versatile anthers, ovary and petals labelled
+B 21 95,157,295,286
+## 27 | 13:Loss of biodiversity | M P y | Applies the effect of an invasive weed to a tiger reserve
+L 238-248
+S 2 (a) Removal of Lantana allows other plants to grow (1), so the herbivore population increases, which helps restore the tiger population (1).
+S 1 (b) Lantana is invasive and does not allow other plants to grow around it (½); herbivores decrease, which can cause a decline in the tiger population (½).
+F Clearing the invasive weed restores forage, herbivores and so tigers.
+## 28 | 10:Biotechnology in agriculture | M U n |
+L 249
+S 1 Advantage (any one): increase in crop production, which supports a larger population in terms of food.
+S 2 Any two disadvantages (1 each): agrochemicals (fertilisers and pesticides) pollute soil and water in the long run (biomagnification) / crop management such as irrigation is expensive / agrochemicals are expensive / increase in soil salinity / reduced natural soil fertility / crops become dependent on fertilisers and pesticides.
+F More food; but pollution and loss of soil fertility.
+T Green revolution is mentioned in NCERT Ch 10 as background to biotechnology in agriculture.
+## 29 | 6:Biological evolution | M N y | Interprets a table of haemoglobin differences
+Q Read the following passage and answer the questions that follow.
+The most convincing evidence to trace evolutionary relationships between humans and different groups of animals come from the basic similarities seen at the molecular level. Study the table given below that depicts the number of amino acid differences between the haemoglobin polypeptide of few animals with that of humans and answer the questions that follow.
+S.No. | Animal | No. of amino acid differences in haemoglobin with that of humans
+1. | Macaque | 08
+2. | Dog | 32
+3. | Bird | 45
+4. | Frog | 67
+5. | Lamprey | 125
+(a) To which category of evolution (Divergent or Convergent) do the following evolutionary relationships belong to :
+(i) Humans and Macaque
+(ii) Humans and Frog
+(b) What do the biochemical similarities in haemoglobin suggest about the evolutionary relationship between humans, frog and lamprey ?
+(c) (i) Which one of the two – lampreys’ or macaques’ evolution is more closely related to humans and why ?
+OR
+(c) (ii) Which one of the two – frogs’ or dogs’ evolution is more closely related to humans and why ?
+S ½ (a)(i) Humans and macaque: divergent evolution.
+S ½ (a)(ii) Humans and frog: divergent evolution.
+S 1 (b) The biochemical similarities in haemoglobin suggest common ancestry.
+S 2 (c)(i) Macaque is more closely related to humans than lamprey (1), because it has fewer amino acid differences / more biochemical similarity in haemoglobin (1). OR (c)(ii) Dog is more closely related to humans than frog (1), because it has fewer amino acid differences (1).
+F (a) Divergent. (b) Common ancestry. (c) Macaque / dog, fewer differences.
+## 30 | 7:Adolescence | M P y | Passage with data on drug related deaths
+L 278-297
+R (c) () What=>(c) (i) What
+R (c) Gi) State=>(c) (ii) State
+R 17-5=>17·5
+S 1 (a) Opioids are generally taken intravenously, and use of contaminated needles or injections increases the chance of hepatitis B (liver disease).
+S 1 (b) Direct drug-related diseases are those caused by overdose of the drug, such as fatal overdoses of opioids.
+S 2 (c)(i) Papaver somniferum (1); latex (1). OR (c)(ii) Any two warning signs (1 each): drop in academic performance, unexplained absence from school or college, lack of interest in personal hygiene, withdrawal and isolation, depression, fatigue, aggressive and rebellious behaviour, deteriorating relationships, loss of interest in hobbies, changes in sleeping and eating habits, fluctuations in weight or appetite, stealing.
+F Shared needles spread hepatitis B; overdose diseases; latex of Papaver somniferum.
+## 31 | 1:Double fertilisation | E U n |
+L 299-302
+S 3 (i) The pollen tube enters a synergid and releases two male gametes into its cytoplasm (1); one male gamete moves to the egg cell and fuses with its nucleus (syngamy), forming the zygote (1); the other moves to the two polar nuclei in the central cell and fuses with them (triple fusion), forming the primary endosperm nucleus / cell (1).
+S 2 (ii) The primary endosperm cell develops into the endosperm (1) and the zygote develops into the embryo (1).
+F Syngamy gives the embryo; triple fusion gives the endosperm.
+## 31B | 2:Microscopic anatomy | M R n |
+L 304-308
+R (a) Explain the=>(i) Explain the
+S 1 (i) Each testicular lobule has one to three highly coiled seminiferous tubules (½), in which sperms are produced (½).
+S 2 (i) Two types of cells (½ each name, ½ each role): male germ cells (spermatogonia), which undergo meiotic divisions leading to sperm formation; Sertoli cells, which provide nutrition to the germ cells.
+S 2 (ii) GnRH acts on the anterior pituitary (½) and stimulates secretion of the two gonadotropins (½), luteinising hormone LH (½) and follicle stimulating hormone FSH (½).
+F Lobules contain seminiferous tubules with germ cells and Sertoli cells; GnRH drives LH and FSH release.
+## 32 | 10:Genetically modified | M U n |
+L 309-312
+S 1 RNA interference (RNAi).
+S 1 Using Agrobacterium vectors, nematode-specific genes were introduced into the host plant.
+S 1 The introduced DNA produced both sense and anti-sense RNA in the host cells.
+S 1 The two complementary RNAs formed a double stranded RNA (dsRNA).
+S 1 This initiated RNAi and silenced the specific mRNA of the nematode, so the parasite could not survive in the transgenic host.
+F RNAi: dsRNA made in the plant silences nematode mRNA.
+## 32B | 9:Polymerase chain | M U n |
+L 314-315
+S 1½ Each PCR cycle has three steps (½ each): denaturation, annealing, extension.
+S 1 Denaturation: DNA is heated to a high temperature and the two strands separate as hydrogen bonds between the bases break.
+S 1 Annealing: two sets of primers complementary to the 3′ ends of the template strands attach to them.
+S 1 Extension: a thermostable Taq polymerase (from Thermus aquaticus) extends the primers using the nucleotides provided, with the genomic DNA as template.
+S ½ The cycle is repeated about 30 times, amplifying the segment about a billion times.
+F Denaturation, annealing and extension repeated 30 times give a billion copies.
+## 33 | 11:Population growth | M R n |
+L 316-321
+S 1½ (i) A population in a habitat with limited resources shows an initial lag phase (½), then phases of acceleration and deceleration (½), and finally an asymptote when the density reaches the carrying capacity (½).
+S 1½ (ii) dN/dt = rN((K − N)/K), where N = population density at time t, r = intrinsic rate of natural increase and K = carrying capacity.
+S ½ (iii) Logistic growth curve (Verhulst-Pearl logistic growth, sigmoid / S-shaped curve).
+S 1½ (iii) Diagram: S-shaped plot of population density (N) against time (t), levelling off at the carrying capacity K.
+F Logistic (sigmoid) growth: dN/dt = rN(K − N)/K.
+X NCERT Class 12 Biology, Chapter 11 (Organisms and Populations), figure of population growth curves: logistic curve with asymptote at K; x-axis time, y-axis population density.
+## 33B | 13:Patterns | M U n |
+L 323-329
+S 2 (i) Within a region species richness increases with increasing explored area, but only up to a limit (1); the graph is a rectangular hyperbola (1).
+S 1 (ii) Diagram: species richness against area as a rectangular hyperbola / a straight line on a log-log scale (any one graph).
+S 2 (iii) log S = log C + Z log A (from S = CAᶻ), where S = species richness, A = area, Z = slope of the line (regression coefficient) and C = Y-intercept.
+F Richness rises with area as a hyperbola; log S = log C + Z log A.
+X NCERT Class 12 Biology, Chapter 13 (Biodiversity and Conservation), figure showing the species area relationship: S = CAᶻ curve and the linear log-log plot log S = log C + Z log A.

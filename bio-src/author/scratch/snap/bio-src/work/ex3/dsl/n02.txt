@@ -1,0 +1,156 @@
+@e1 3 E R 6
+t Fill in the blanks:
+t (a) Humans reproduce _____ (asexually/sexually)
+t (b) Humans are _____ (oviparous, viviparous, ovoviviparous)
+t (c) Fertilisation is _____ in humans (external/internal)
+t (d) Male and female gametes are _____ (diploid/haploid)
+t (e) Zygote is _____ (diploid/haploid)
+t (f) The process of release of ovum from a mature follicle is called _____
+t (g) Ovulation is induced by a hormone called _____
+t (h) The fusion of male and female gametes is called _____
+t (i) Fertilisation takes place in _____
+t (j) Zygote divides to form _____ which is implanted in uterus.
+t (k) The structure which provides vascular connection between foetus and uterus is called _____
+a1 (a) sexually; (b) viviparous; (c) internal; (d) haploid.
+a1 (e) diploid; (f) ovulation; (g) luteinising hormone (LH); (h) fertilisation.
+a1 (i) the ampullary region of the fallopian tube (oviduct); (j) blastocyst; (k) placenta.
+ref ampullary
+ref blastocyst
+@e2 3 E R 1
+fig Male reproductive system
+draw NCERT Class 12 Biology Ch 2, Figure 2.1 (b) (male reproductive system): testis, epididymis, vas deferens, seminal vesicle, prostate, bulbourethral gland, urethra, penis.
+a1 Diagram: male reproductive system.
+a1 Labels: testis, epididymis, vas deferens, seminal vesicle, prostate, bulbourethral gland, urethra, penis (glans penis, foreskin), scrotum.
+a1 Diagram accuracy: the ducts run from testis to epididymis, vas deferens, ejaculatory duct and urethra in order.
+ref vas deferens
+ref bulbourethral
+@e3 3 E R 1
+fig Female reproductive system
+draw NCERT Class 12 Biology Ch 2, Figure 2.3 (b) (female reproductive system): ovary, fimbriae, infundibulum, ampulla, isthmus, uterine fundus, endometrium, myometrium, perimetrium, cervix, vagina.
+a1 Diagram: female reproductive system.
+a1 Labels: ovary, fimbriae, infundibulum, ampulla, isthmus, uterus (perimetrium, myometrium, endometrium), cervix, cervical canal, vagina.
+a1 Diagram accuracy: the fallopian tube parts lie in order from the ovary to the uterus.
+ref fimbriae
+ref infundibulum
+@e4 2 E R 1
+a1 Testis: produces sperms (spermatogenesis) and secretes androgens, mainly testosterone.
+a1 Ovary: produces ova (oogenesis) and secretes the ovarian hormones oestrogen and progesterone.
+ref androgens
+ref ovarian hormones
+@e5 3 M U 2
+a1 Each seminiferous tubule is lined on its inside by two kinds of cells: male germ cells (spermatogonia) and Sertoli cells.
+a1 Spermatogonia divide and undergo meiosis to form sperms; Sertoli cells give nutrition to the germ cells.
+a1 Outside the tubules, the interstitial spaces contain Leydig cells that secrete androgens, with blood vessels and immunocompetent cells.
+ref sertoli cells
+ref interstitial spaces
+@e6 5 M U 3
+a1 Spermatogenesis is the production of sperms in the testis, beginning at puberty.
+a1 Spermatogonia (2n) on the inside wall of the seminiferous tubules multiply by mitosis.
+a1 Some become primary spermatocytes (2n), which undergo the first meiotic division to give two secondary spermatocytes (n).
+a1 These undergo the second meiotic division to give four equal spermatids (n).
+a1 Spermatids are transformed into spermatozoa (spermiogenesis), which are released from the tubules (spermiation).
+ref primary spermatocytes
+ref spermiogenesis
+@e7 2 E R 3
+a1 Gonadotropin releasing hormone (GnRH) from the hypothalamus and the gonadotropins LH and FSH from the anterior pituitary.
+a1 Androgens from Leydig cells; FSH acts on Sertoli cells, which secrete factors that help spermiogenesis.
+ref gnrh
+ref leydig
+@e8 2 E R 3
+a1 Spermiogenesis is the transformation of spermatids into spermatozoa.
+a1 Spermiation is the release of sperms from the seminiferous tubules (from the Sertoli cells).
+ref spermiation
+@e9 3 E R 3
+fig Structure of a human sperm
+draw NCERT Class 12 Biology Ch 2, Figure 2.6 (structure of a sperm): plasma membrane, acrosome, nucleus, neck, middle piece with mitochondria, tail.
+a1 Diagram: a human sperm.
+a1 Labels: head, acrosome, nucleus, neck, middle piece, mitochondria, tail, plasma membrane.
+a1 Diagram accuracy: head, neck, middle piece and tail are shown in order, with the acrosome capping the nucleus.
+ref acrosome
+ref middle piece
+@e10 2 E R 1
+a1 Secretions of the seminal vesicles, prostate and bulbourethral glands.
+a1 The plasma is rich in fructose, calcium and certain enzymes.
+ref seminal plasma
+ref fructose
+@e11 2 E U 1
+a1 The male accessory ducts (rete testis, vasa efferentia, epididymis, vas deferens) store, mature and transport sperms to the urethra.
+a1 The glands form seminal plasma, which nourishes sperms and helps their movement; bulbourethral secretions also lubricate the penis.
+ref vasa efferentia
+ref lubrication
+@e12 5 M U 4
+a1 Oogenesis is the formation of a mature female gamete.
+a1 It begins in the embryonic stage: oogonia are formed, and no more are added after birth; they start meiosis I and are arrested at prophase I as primary oocytes.
+a1 A primary oocyte surrounded by granulosa cells is a primary follicle; follicles become secondary and then tertiary follicles with an antrum.
+a1 The primary oocyte completes meiosis I in the tertiary follicle, giving a large secondary oocyte and a small first polar body.
+a1 The tertiary follicle becomes a Graafian follicle, which releases the secondary oocyte; meiosis II is completed only when a sperm enters, giving the ovum and a second polar body.
+ref oogonia
+ref primary follicle
+@e13 3 E R 2
+fig Section through ovary
+draw NCERT Class 12 Biology Ch 2, Figure 2.7 (diagrammatic section view of ovary): primary follicle, tertiary follicle showing antrum, Graafian follicle, ovum, corpus luteum.
+a1 Diagram: a section through the ovary.
+a1 Labels: primary follicle, secondary follicle, tertiary follicle showing antrum, Graafian follicle, ovum (released), corpus luteum.
+a1 Diagram accuracy: follicles are shown in order of growth, ending in ovulation and the corpus luteum.
+ref corpus luteum
+ref antrum
+@e14 3 E R 2
+fig Graafian follicle
+draw NCERT Class 12 Biology Ch 2, Figure 2.7 (Graafian follicle in the section of ovary): theca, membrana granulosa, antrum, secondary oocyte, zona pellucida.
+a1 Diagram: a Graafian follicle.
+a1 Labels: theca externa, theca interna, granulosa cells, antrum, secondary oocyte, zona pellucida.
+a1 Diagram accuracy: the fluid-filled antrum and the oocyte enclosed in zona pellucida and granulosa cells are shown.
+ref zona pellucida
+ref theca interna
+@e15 5 M U 2
+a1 (a) Corpus luteum: secretes large amounts of progesterone, needed to maintain the endometrium.
+a1 (b) Endometrium: needed for implantation of the fertilised ovum and for pregnancy.
+a1 (c) Acrosome: has enzymes that help the sperm to enter the ovum.
+a1 (d) Sperm tail: gives motility for movement towards the ovum.
+a1 (e) Fimbriae: collect the ovum released at ovulation.
+ref corpus luteum
+ref fimbriae
+@e16 5 M N 2
+t Identify True/False statements. Correct each false statement to make it true.
+t (a) Androgens are produced by Sertoli cells.
+t (b) Spermatozoa get nutrition from Sertoli cells.
+t (c) Leydig cells are found in ovary.
+t (d) Leydig cells synthesise androgens.
+t (e) Oogenesis takes place in corpus luteum.
+t (f) Menstrual cycle ceases during pregnancy.
+t (g) Presence or absence of hymen is not a reliable indicator of virginity or sexual experience.
+a1 (a) False: androgens are produced by Leydig cells. (b) True.
+a1 (c) False: Leydig cells are found in the testis (interstitial spaces).
+a1 (d) True.
+a1 (e) False: oogenesis takes place in the ovary (in the follicles); the corpus luteum forms after ovulation.
+a1 (f) True. (g) True.
+ref leydig cells
+ref hymen
+@e17 3 E U 5
+a1 The menstrual cycle is the reproductive cycle of female primates, repeated about every 28/29 days from menarche, in which one ovum is usually released in the middle.
+a1 It has menstrual, follicular, ovulatory and luteal phases.
+a1 It is regulated by the pituitary hormones LH and FSH and the ovarian hormones oestrogen and progesterone.
+ref menarche
+ref luteal phase
+@e18 3 E U 9
+a1 Parturition is the vigorous contraction of the uterus at the end of pregnancy that delivers the foetus.
+a1 It is induced by a neuroendocrine mechanism: signals from the fully developed foetus and placenta cause the foetal ejection reflex, releasing oxytocin from the maternal pituitary.
+a1 Oxytocin causes stronger uterine contractions, which stimulate more oxytocin; oestrogen, cortisol and relaxin are also involved in pregnancy and birth.
+ref foetal ejection reflex
+ref oxytocin
+@e19 3 M V 6
+a1 The mother is XX, so every ovum carries an X chromosome.
+a1 The father is XY: half his sperms carry X and half Y.
+a1 The sex of the child depends on whether an X or Y sperm fertilises the ovum, so the father, not the mother, determines it.
+ref sex of the baby
+c Applies sex determination to a social belief
+@e20 3 M P 6
+a1 One ovum is usually released by a human ovary in a month.
+a1 For identical twins one egg is released and fertilised, and the zygote later splits.
+a1 For fraternal twins two eggs are released and fertilised by two sperms, so the answer changes.
+ref ovulation
+c Applies ovulation to twin births
+@e21 1 E P 6
+a1 At least six eggs, one for each puppy (assuming none were identical twins).
+ref ovum
+c Applies ovulation to a litter

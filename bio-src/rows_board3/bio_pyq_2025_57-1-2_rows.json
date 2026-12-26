@@ -1,5 +1,229 @@
 [
  {
+  "id": "C12B-PYQ-2025-57-1-2-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Decomposition",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Mohit performed an analysis of two different soil samples from two areas A and B. He recorded these results :\nSoil Sample A : Lignin 40%, Sugar 10%, Chitin 45%, Nitrogen 5%\nSoil Sample B : Lignin 5%, Sugar 35%, Chitin 15%, Nitrogen 45%\nWhich of these is true about their rate of decomposition in both the soil ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Analyses soil composition data to compare rates",
+  "options": [
+   "Soil A has a slower rate of decomposition than Soil B.",
+   "Soil A has a faster rate of decomposition than Soil B.",
+   "Both have the same rate of decomposition.",
+   "No decomposition occurs in A and B."
+  ],
+  "answer": "A",
+  "finalAnswer": "Soil A has a slower rate of decomposition than Soil B.",
+  "solutionSteps": [
+   "[1 mark] Lignin and chitin slow decomposition; sugar and nitrogen speed it. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-02",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q2",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of male and female gametophytes",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Diameter of the pollen grain generally is",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "5 to 10 micrometer",
+   "10 to 15 micrometer",
+   "25 to 50 micrometer",
+   "50 to 100 micrometer"
+  ],
+  "answer": "C",
+  "finalAnswer": "25 to 50 micrometer",
+  "solutionSteps": [
+   "[1 mark] 25–50 micrometres. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-03",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q3",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Menstrual cycle in human females consists of various events.\nSelect the option that indicates the correct sequence of these events of menstrual cycle.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Menstrual phase, Follicular phase, Luteal phase, Ovulatory phase",
+   "Luteal phase, Follicular phase, Ovulatory phase, Menstrual phase",
+   "Menstrual phase, Follicular phase, Ovulatory phase, Luteal phase",
+   "Follicular phase, Luteal phase, Menstrual phase, Ovulatory phase"
+  ],
+  "answer": "C",
+  "finalAnswer": "Menstrual phase, Follicular phase, Ovulatory phase, Luteal phase",
+  "solutionSteps": [
+   "[1 mark] Menstrual, follicular, ovulatory, luteal. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-04",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q4",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "A Dihybrid cross is done between two parent pea plants (pure line) who differ in two pairs of contrasting traits : Seed colour and seed shape.\nIn the F2 generation the number of phenotypes and genotypes will be :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "phenotypes = 4; genotypes = 16",
+   "phenotypes = 9; genotypes = 14",
+   "phenotypes = 4; genotypes = 8",
+   "phenotypes = 4; genotypes = 9"
+  ],
+  "answer": "D",
+  "finalAnswer": "phenotypes = 4; genotypes = 9",
+  "solutionSteps": [
+   "[1 mark] Four phenotypes and nine genotypes. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-05",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q5",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "RNA interference (RNAi) helps in making tobacco-plant resistant to a nematode (Meloidegyne incognita)\nChoose the correct option that shows how RNAi is achieved :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Preventing the process of translation of mRNA of the nematode.",
+   "Preventing the process of replication of DNA of the nematode.",
+   "Preventing the process of transcription of DNA of the plant.",
+   "Preventing the process of replication of DNA of the plant."
+  ],
+  "answer": "A",
+  "finalAnswer": "Preventing the process of translation of mRNA of the nematode.",
+  "solutionSteps": [
+   "[1 mark] dsRNA silences the mRNA, preventing its translation. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-06",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q6",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The sequence of nitrogenous bases in a segment of a coding strand of DNA is 5' – AATGCTAGGCAC – 3'. Choose the option that shows the correct sequence of nitrogenous bases in the mRNA transcribed by the DNA.",
+  "isCompetencyBased": true,
+  "competencyReason": "Derives the transcript from a coding strand",
+  "options": [
+   "5' – UUACGAACCGAG – 3'",
+   "5' – AAUGCUAGGCAC – 3'",
+   "5' – UUACGUACCGUG – 3'",
+   "5' – AACGUAGGCAGC – 3'"
+  ],
+  "answer": "B",
+  "finalAnswer": "5' – AAUGCUAGGCAC – 3'",
+  "solutionSteps": [
+   "[1 mark] mRNA matches the coding strand with U in place of T. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-07",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q7",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "A man whose father was colour-blind marries a woman who had a colour-blind mother and normal father. What percentage of male children of this couple will be colour-blind ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies X-linked inheritance to a family",
+  "options": [
+   "25%",
+   "0%",
+   "50%",
+   "75%"
+  ],
+  "answer": "C",
+  "finalAnswer": "50%",
+  "solutionSteps": [
+   "[1 mark] The woman is a carrier, so half of her sons are colour-blind. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-08",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q8",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Human evolution",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Evolution of modern man involves the following man-like primates. Choose the correct series of human evolution.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Dryopithecus → Homo erectus → Australopithecines → Homo sapiens",
+   "Australopithecines → Homo erectus → Neanderthal → Homo sapiens",
+   "Australopithecines → Ramapithecus → Dryopithecus → Homo sapiens",
+   "Homo erectus → Australopithecines → Homo sapiens → Neanderthal"
+  ],
+  "answer": "B",
+  "finalAnswer": "Australopithecines → Homo erectus → Neanderthal → Homo sapiens",
+  "solutionSteps": [
+   "[1 mark] Australopithecines, Homo erectus, Neanderthal, Homo sapiens. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-1-2-09",
   "source": "board",
   "session": "2025",
@@ -118,6 +342,62 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-1-1-07; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-1-2-13",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q13",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of seed and formation of fruit",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Perisperm is a diploid tissue.\nReason (R) : Perisperm is the remains of nucellus which surrounds the embryo in certain seeds.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true and R explains A. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-14",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q14",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Antibiotics: production and judicious use",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : While working on Staphylococci, Alexander Fleming observed that Penicillium notatum inhibits the growth of bacteria.\nReason (R) : The inhibiting chemical was commercially extracted and its full potential was established by Alexander Fleming.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false because Chain and Florey established its full potential. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-1-2-15",
   "source": "board",
   "session": "2025",
@@ -174,6 +454,56 @@
    "[1 mark] Both are true, but the use of stirring type bioreactors does not explain why a bioreactor gives optimal conditions. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2025-57-1-1-15; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-17",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Study the two different crosses given below :\nCross I : Parents 44 + XX × 44 + XY. Gametes: 23 + X, 21 + X (from the mother); 22 + X, 22 + Y (from the father). Offspring 1 is formed from the 23 + X gamete and the 22 + X gamete.\nCross II : Parents 44 + XX × 44 + XY. Gametes: 22 + XX, 22 + O (from the mother); 22 + X, 22 + Y (from the father). Offspring 2 is formed from the 22 + XX gamete and the 22 + Y gamete.\nIdentify the abnormalities 1 and 2 in the offsprings of given crosses and distinguish between them.",
+  "isCompetencyBased": true,
+  "competencyReason": "Deduces disorders from non-disjunction crosses",
+  "finalAnswer": "Down’s syndrome (autosomal trisomy) vs Klinefelter’s (XXY).",
+  "solutionSteps": [
+   "[½ mark] Abnormality 1: Down’s syndrome (45 + XX / 45 + XY), a trisomy of an autosome.",
+   "[½ mark] Abnormality 2: Klinefelter’s syndrome (44 + XXY).",
+   "[1 mark] Any one difference: trisomy of the autosome 21 vs an extra sex chromosome / sterile male or female vs only sterile male / short stature, small round head, furrowed tongue and retarded development vs overall masculine development with gynaecomastia and tall stature. Any other autosomal trisomy abnormality with relevant points is accepted."
+  ],
+  "figure": "two crosses showing gametes with abnormal chromosome numbers and resulting offspring 1 and 2",
+  "figurePage": 11
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-18",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q18",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the pedigree analysis of Myotonic dystrophy given below :\nAnswer the following questions :\n(a) Write genotype of A, B, C and D\n(b) Identify whether the trait is\n(i) Sex linked or autosomal\n(ii) Dominant or recessive",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a pedigree chart",
+  "finalAnswer": "A Aa, B aa, C Aa, D aa; autosomal dominant.",
+  "solutionSteps": [
+   "[1 mark] (a) A = Aa, B = aa, C = Aa, D = aa (½ × 2; one mark if any two genotypes are correct).",
+   "[½ mark] (b)(i) Autosomal trait.",
+   "[½ mark] (ii) Dominant."
+  ],
+  "figure": "pedigree of myotonic dystrophy with parents A and B and individuals C and D",
+  "figurePage": 11
  },
  {
   "id": "C12B-PYQ-2025-57-1-2-19",
@@ -318,6 +648,54 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-1-1-18B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-1-2-22",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q22",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Cloning vectors",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Explain the importance of ‘ori’ and ‘rop’ in the E. coli cloning vector shown in the above given diagram.\n(b) Differentiate between exonucleases and endonucleases.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a vector map to explain its parts",
+  "finalAnswer": "ori starts replication and sets copy number; rop codes replication proteins; exo cuts ends, endo cuts within.",
+  "solutionSteps": [
+   "[1 mark] (a) ori: the sequence in a cloning vector from where replication starts; it also controls the copy number of the linked DNA.",
+   "[1 mark] rop: codes for the proteins involved in replication of the plasmid.",
+   "[1 mark] (b) Exonucleases remove nucleotides from the 5′ or 3′ ends of DNA; endonucleases cut at specific positions within the DNA (1 mark for the correct difference)."
+  ],
+  "figure": "map of E. coli cloning vector pBR322 with restriction sites, ampR, tetR, ori and rop",
+  "figurePage": 13
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-23",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q23",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Patterns of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The great German naturalist and geographer Alexander Von Humboldt observed that within a region species richness increased with increasing explored area, but only upto a limit.\n(a) For the above situation, construct a graph and write an equation.\n(b) Also write various values of Z (regression coefficient).",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "log S = log C + Z log A; Z 0.1–0.2, or 0.6–1.2 for continents.",
+  "solutionSteps": [
+   "[1 mark] (a) Graph of species richness against area: a rectangular hyperbola S = CAᶻ, becoming a straight line on a log-log scale (one mark if either line is correctly drawn).",
+   "[1 mark] Equation: log S = log C + Z log A (S = CAᶻ).",
+   "[1 mark] (b) Z = 0.1 to 0.2 regardless of taxonomic group or region / 0.6 to 1.2 for entire continents / 1.15 for frugivorous birds and mammals of tropical forests."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-1-2-24",
   "source": "board",
   "session": "2025",
@@ -395,8 +773,7 @@
   ],
   "finalAnswer": "Sporozoites; mosquito gut; P salivary gland, Q gametocytes; human and mosquito.",
   "figure": "part of the Plasmodium life cycle in the mosquito: structure P, fertilisation and development, a mosquito feeding on a human hand and cells labelled Q",
-  "figurePage": 15,
-  "notes": "Same printed question as C12B-PYQ-2025-57-1-1-23; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-1-1-23; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-1-1-23."
  },
  {
   "id": "C12B-PYQ-2025-57-1-2-27",
@@ -448,5 +825,207 @@
   "figure": "a nucleosome: a strand labelled P wound around a sphere labelled Q",
   "figurePage": 17,
   "notes": "Same printed question as C12B-PYQ-2025-57-1-1-25; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-29",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q29",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population growth",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Read the following passage and answer the questions that follow :\nIn nature, we rarely find isolated, single individuals of any species; majority of them live in groups in a well-defined geographical area, share or compete for similar resources, potentially interbreed and thus constitute a population. The population has certain attributes whereas, an individual organism does not. A population at a given time is composed of individuals of different ages. The size of the population tells us a lot about its status in the habitat. Whatever ecological processes we wish to investigate in a population, be it the outcome of competition with another species, the impact of the predator or the effect of pesticide application, we always evaluate in terms of any change in the population size. The size, in nature, could be low or go into millions. Population size, technically called population density (N) need not necessarily be measured in numbers only. The size of a population for any species is not a static parameter. It keeps on changing with time depending on various factors including food availability, predation pressure and adverse weather.\n(a) The Monarch butterfly is highly distasteful to its predator because of a special chemical present in its body. How does the butterfly acquire this chemical ?\n(b) If population density at a time t + 1 is 800, Emigration = 100, Immigration = 200, Natality = 200 and Mortality = 150, calculate the population density at time t and comment upon the type of age pyramid that will be formed in this case.\n(c) What is the difference in a method of measuring population density in an area if there are 200 carrot grass plants to only single huge banyan tree ?\nOR\n(d) Name two methods to measure the population density of tigers.",
+  "isCompetencyBased": true,
+  "competencyReason": "Calculates population density from data in a case",
+  "finalAnswer": "Monarch feeds on a poisonous weed; N(t) = 650, expanding; banyan by cover, or pug marks and pellets.",
+  "solutionSteps": [
+   "[1 mark] (a) It acquires the chemical as a caterpillar by feeding on a poisonous weed.",
+   "[1 mark] (b) N(t+1) = N(t) + [(B + I) − (D + E)]: 800 = N(t) + [(200 + 200) − (150 + 100)], so N(t) = 650 (½ + ½).",
+   "[1 mark] As density is increasing with time, the age pyramid would be of an expanding population.",
+   "[1 mark] (c) The huge banyan tree is measured as biomass or per cent cover (½); carrot grass as per cent cover (½). OR (d) Pug marks and faecal pellets (½ + ½)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-30",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q30",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the graphs given below for Case 1 and Case 2 showing different levels of certain hormones and answer the questions that follows :\n(a) Which hormone is responsible for the peak observed in Case 1 and Case 2 ? Write one function of that hormone.\n(b) Write changes that take place in the ovary and uterus during follicular phase.\n(c) Name the hormone Q of Case 2. Write one function of hormone Q.\nOR\n(d) Which structure in the ovary will remain functional in Case 2 ? How is it formed ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets hormone-level graphs of two cases",
+  "finalAnswer": "LH causes ovulation; follicles mature and endometrium proliferates; progesterone OR corpus luteum.",
+  "solutionSteps": [
+   "[1 mark] (a) Luteinising hormone (LH) (½); it helps in ovulation / induces rupture of the Graafian follicle (½).",
+   "[1 mark] (b) Ovary: maturation of the follicles.",
+   "[1 mark] Uterus: proliferation of the endometrial lining.",
+   "[1 mark] (c) Q: progesterone (½); it maintains pregnancy / the endometrium (½). OR (d) The corpus luteum (½), formed by transformation of the Graafian follicle after ovulation (½)."
+  ],
+  "figure": "two graphs of hormone levels P and Q across follicular and luteal phases, with HCG in case 2",
+  "figurePage": 19
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-31",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of male and female gametophytes",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Distinguish between the two cells enclosed in a mature male gametophyte of an angiosperm.\n(b) Study the diagram given below showing the modes of pollination. Answer the questions that follow.\n(i) The given diagram shows three methods of pollen transfer in plants. Examine them carefully and write the technical terms used for pollen transfer in methods ‘1’, ‘2’ and ‘3’.\n(ii) How do the following plants achieve pollination successfully ?\n(a) Water lily\n(b) Vallisneria\n(iii) Write advantages of pollen transfer method ‘3’.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a diagram of pollen transfer",
+  "finalAnswer": "Vegetative vs generative cell; autogamy, geitonogamy, xenogamy; xenogamy gives variation.",
+  "solutionSteps": [
+   "[1½ marks] (a) Correct names, vegetative cell and generative cell (½); difference (1): the vegetative cell is big with abundant food reserve and an irregular nucleus and helps form the pollen tube; the generative cell is small, floats in the cytoplasm of the vegetative cell and forms two male gametes.",
+   "[1½ marks] (b)(i) 1: autogamy; 2: geitonogamy; 3: xenogamy (½ each).",
+   "[1 mark] (ii) Water lily: by insects or wind (½); Vallisneria: by water (½).",
+   "[1 mark] (iii) Any two (½ + ½): genetic variation / healthier offspring / elimination of recessive traits / disease resistance / evolution / no inbreeding depression."
+  ],
+  "figure": "two flowering plants with arrows 1, 2 and 3 showing pollen transfer routes",
+  "figurePage": 21
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-31B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Fertilisation",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Given below is the diagram of human ovum surrounded by a few sperms. Observe the diagram and answer the questions that follows :\n(i) Compare the fate of sperms ‘P’, ‘Q’ and ‘R’ shown in the diagram.\n(ii) Write the role of Zona pellucida in this process.\n(iii) Analyse the changes occurring in the ovum after the entry of sperm.\n(iv) How acrosome and middle piece are able to play an important role in human fertilization ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a diagram of fertilisation",
+  "finalAnswer": "Only P fertilises; zona blocks polyspermy; meiosis II completes; acrosomal enzymes and mitochondrial energy.",
+  "solutionSteps": [
+   "[1 mark] (B)(i) P can penetrate and fertilise the ovum, whereas Q and R cannot.",
+   "[1 mark] (ii) When a sperm contacts the zona pellucida it induces changes in the membrane that block entry of additional sperms.",
+   "[1 mark] (iii) Entry of the sperm induces completion of the meiotic division of the secondary oocyte, forming the second polar body and a haploid ovum (ootid).",
+   "[1 mark] (iv) Acrosome: filled with enzymes that help the sperm enter the cytoplasm of the ovum.",
+   "[1 mark] Middle piece: its many mitochondria provide energy for the tail movement needed for motility."
+  ],
+  "figure": "ovum with zona pellucida and corona radiata surrounded by sperms labelled P, Q and R",
+  "figurePage": 21
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-32",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(A) Answer the following questions :\n(i) State what do you understand by “MALT” ? Where it is located inside our body ?\n(ii) Explain cytokine barriers.\n(iii) Name the diagnostic test for AIDS. On what principle does it work ?\n(iv) Bone marrow and thymus play an important role in human immune system. Explain how are they able to achieve this.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "MALT in mucosal linings; interferons; ELISA; marrow and thymus mature lymphocytes.",
+  "solutionSteps": [
+   "[1 mark] (A)(i) Mucosa Associated Lymphoid Tissue (½), located within the lining of major tracts such as the respiratory, digestive and urogenital tracts (½).",
+   "[1 mark] (ii) Virus-infected cells secrete proteins called interferons, which protect non-infected cells from further viral infection.",
+   "[2 marks] (iii) ELISA (1), based on antigen–antibody interaction (1); or PCR, amplification of nucleic acid.",
+   "[1 mark] (iv) Both provide the micro-environment for development and maturation of T-lymphocytes / bone marrow is the main lymphoid organ producing all blood cells, and some lymphocytes migrate to the thymus to mature."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-32B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32 OR",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(B) (i) Fill ‘H’, ‘I’, ‘J’, ‘K’, ‘L’ and ‘M’ in following table with suitable words :\nChemical / Bioactive Molecule | Micro-organism | Category | Use\n(a) Butyric acid | H | I | Important applications in food, chemical & pharma industry\n(b) J | Monoscus purpureus | K | Inhibit cholesterol biosynthesis pathway\n(c) Cyclosporin A | L | Fungus | M\n(ii) Why are baculoviruses used as biological control agents ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Clostridium, statin (Monascus), Trichoderma; baculoviruses are species-specific.",
+  "solutionSteps": [
+   "[½ mark] (B)(i) H: Clostridium butylicum.",
+   "[½ mark] I: bacterium.",
+   "[½ mark] J: statin.",
+   "[½ mark] K: fungus / yeast.",
+   "[½ mark] L: Trichoderma polysporum.",
+   "[½ mark] M: immunosuppressant (suppresses the immune response in organ-transplant patients).",
+   "[2 marks] (ii) Any two points (1 + 1): they are species-specific, narrow-spectrum insecticides / they have no negative impact on non-target species such as plants, mammals, birds or fish."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-33",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q33",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "(A) (i) Haemophilia and red green colourblindness is usually observed in men. Why ?\n(ii) Perform a cross(es) where haemophilic daughter(s) and haemophilic son(s) are produced in same ratio.",
+  "isCompetencyBased": true,
+  "competencyReason": "Constructs crosses giving a required ratio",
+  "finalAnswer": "X-linked recessive; carrier × haemophilic (or haemophilic × haemophilic) gives 1 : 1.",
+  "solutionSteps": [
+   "[1 mark] (A)(i) Both are X-linked recessive disorders (½); males usually have only one X chromosome, so the disease is easily expressed (½).",
+   "[2 marks] (ii) Cross 1: carrier woman XʰX × haemophilic man XʰY gives XʰXʰ, XʰX, XʰY, XY; haemophilic daughter : haemophilic son = 1 : 1 (1 for parents’ genotypes, 1 for the cross).",
+   "[2 marks] Cross 2: haemophilic father XʰY × haemophilic mother XʰXʰ gives haemophilic daughters and sons in 1 : 1 (1 for genotypes, 1 for the cross)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-33B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q33 OR",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA replication",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "(B) (i) Where do transcription and translation occur in bacteria and eukaryotes respectively ?\n(ii) Draw a labelled schematic sketch of replication fork of DNA.\n(iii) A DNA segment has a total of 1000 nucleotides, out of which 240 of them are Adenine containing nucleotides. How many pyrimidine bases this segment possesses ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Calculates base numbers from given data",
+  "finalAnswer": "Cytoplasm vs nucleus then cytoplasm; fork diagram; 500 pyrimidines.",
+  "solutionSteps": [
+   "[½ mark] (B)(i) In bacteria transcription occurs in the cytoplasm,",
+   "[½ mark] and translation also in the cytoplasm.",
+   "[1 mark] In eukaryotes transcription occurs in the nucleus (½) and translation in the cytoplasm (½).",
+   "[2 marks] (ii) Replication fork with labels (½ × 4): template (parental) strands, continuous synthesis, discontinuous synthesis, newly synthesised strands; ½ each for correct polarity of template and new strands.",
+   "[1 mark] (iii) T = A = 240, so C = G = (1000 − 480)/2 = 260; pyrimidines = T + C = 500 (1 mark for the correct answer)."
+  ]
  }
 ]

@@ -1,0 +1,3340 @@
+{
+"q": [
+{
+"n": 1,
+"m": 1,
+"p": [
+"Genetic diversity refers to the diversity in genetic makeup of organisms that are capable of interbreeding.",
+"What component of an ecosystem does genetic diversity DIRECTLY impact?",
+"A. ecosystem diversity",
+"B. species diversity",
+"C. species richness",
+"D. ecological niche"
+],
+"pages": [
+4
+],
+"ch": ""
+},
+{
+"n": 2,
+"m": 1,
+"p": [
+"Dr. Kirti has a patient who is diagnosed with an HIV infection. She has to test for HIV infection in the partner of the patient who has no symptoms of the infection. Which of these methods can be used to diagnose the infection in the partner?",
+"P) Urine analysis",
+"Q) Electroporation",
+"R) Polymerase Chain Reaction (PCR)",
+"S) Enzyme Linked Immuno-Sorbent Assay (ELISA)",
+"A. only S",
+"B. both Q and R",
+"C. both R and S",
+"D. all - P, R and S"
+],
+"pages": [
+4
+],
+"ch": ""
+},
+{
+"n": 3,
+"m": 1,
+"p": [
+"There are two statements given below marked as Assertion (A) and Reason (R). Read the statements and choose the correct option.",
+"Assertion: RNA interference (RNAi) is used to protect plants against nematode infestation.",
+"Reason: RNAi method involves silencing of a specific mRNA by a complementary dsRNA molecule that binds to and prevents translation of the mRNA.",
+"A. A is true but R is false.",
+"B. A is false but R is true.",
+"C. Both A and R are true and R is the correct explanation of A.",
+"D. Both A and R are true and R is not the correct explanation of A."
+],
+"pages": [
+6
+],
+"ch": ""
+},
+{
+"n": 4,
+"m": 1,
+"p": [
+"Given below are steps involved in the gene therapy of a patient with adenosine deaminase (ADA) deficiency.",
+"P) Lymphocytes are grown in a culture outside the human body.",
+"Q) Lymphocytes are altered with a functional ADA cDNA.",
+"R) Lymphocytes are collected from the blood of the patients.",
+"S) The genetically modified lymphocytes are infused back into the patient.",
+"Which of the following show the correct order in which these steps must occur?",
+"A. Q --> P --> R --> S",
+"B. R --> S --> Q --> P",
+"C. R --> P --> Q --> S",
+"D. S --> R --> P --> Q",
+"Given below is an image of the process involved in recombinant DNA technology.",
+"LacZ is a gene that codes of β-galactosidase. When plated on an appropriate medium, cells that produce β-galactosidase form blue colonies whereas those that do not produce it form white colonies.",
+"Answer the Questions from Q5-Q8"
+],
+"pages": [
+6,
+7
+],
+"ch": ""
+},
+{
+"n": 5,
+"m": 1,
+"p": [
+"Which of the following chemicals will be involved in a step that would come before step 1?",
+"lysozyme, ethanol, ribonuclease, cellulase, protease",
+"A. only lysozyme and ethanol",
+"B. only cellulase, lysozyme and ethanol",
+"C. only lysozyme, ribonuclease, protease, and ethanol",
+"D. all - lysozyme, ethanol, ribonuclease, cellulase, protease"
+],
+"pages": [
+7
+],
+"ch": ""
+},
+{
+"n": 6,
+"m": 1,
+"p": [
+"Which of the following will help one detect cells containing the recombinant DNA?",
+"A. A",
+"B. B",
+"C. C",
+"D. D"
+],
+"pages": [
+7
+],
+"ch": ""
+},
+{
+"n": 7,
+"m": 1,
+"p": [
+"At which step will DNA ligase be required?",
+"A. step 2",
+"B. step 3",
+"C. step 4",
+"D. (DNA ligase is not required in this process)"
+],
+"pages": [
+7,
+8
+],
+"ch": ""
+},
+{
+"n": 8,
+"m": 1,
+"p": [
+"What would be the colour of the colonies formed by variant P?",
+"A. only blue colonies",
+"B. only white colonies",
+"C. a mix of blue and white colonies",
+"D. (They will not form any colonies.)"
+],
+"pages": [
+8
+],
+"ch": ""
+},
+{
+"n": 9,
+"m": 1,
+"p": [
+"Polymerase chain reaction (PCR) mimics which of the following natural processes?",
+"A. ligation",
+"B. translation",
+"C. replication",
+"D. transformation"
+],
+"pages": [
+8
+],
+"ch": ""
+},
+{
+"n": 10,
+"m": 1,
+"p": [
+"Which of the following correctly states the purpose of steam in a bio- processor?",
+"A. helps organisms grow faster",
+"B. adds to the water content",
+"C. maintains sterility",
+"D. (Steam is not required in a bio-processing unit.)"
+],
+"pages": [
+8
+],
+"ch": ""
+},
+{
+"n": 11,
+"m": 1,
+"p": [
+"Similar to sexual reproduction, rDNA technology contributes to | .",
+"P) genetic mutation",
+"Q) faster replication",
+"R) genetic variation",
+"S) DNA ligation",
+"A. only R",
+"B. only P and R",
+"C. only P, Q and R",
+"D. all - P, Q, R and S"
+],
+"pages": [
+8
+],
+"ch": ""
+},
+{
+"n": 12,
+"m": 1,
+"p": [
+"In which of the following natural processes is recombinant DNA made?",
+"A. prophase in mitosis",
+"B. prophase 1 in meiosis",
+"C. prophase 2 in meiosis",
+"D. (Recombinant DNA cannot be made naturally)."
+],
+"pages": [
+8
+],
+"ch": ""
+},
+{
+"n": 13,
+"m": 1,
+"p": [
+"Two statements are given below - one labelled Assertion (A) and the other labelled Reason (R).",
+"Assertion (A): Sexual reproduction is similar to rDNA technology because it results in variations.",
+"Reason (R): Variation is impossible through asexual reproduction.",
+"Which of the following is correct?",
+"A. Both A and R are true, and R is the correct explanation for A.",
+"B. Both A and R are true, but R is not the correct explanation for A.",
+"C. A is true, but R is false.",
+"D. A is false, but R is true."
+],
+"pages": [
+8,
+9
+],
+"ch": ""
+},
+{
+"n": 14,
+"m": 1,
+"p": [
+"Two statements are given - one labelled Assertion (A) and the other labelled",
+"Reason (R).",
+"Assertion (A): Gene therapy is a method of treating a disorder but cannot cure it.",
+"Reason (R): In gene therapy, cells are drawn from a patient and the functional gene is introduced into these cells and transferred back to the patient.",
+"Which of the following is correct?",
+"A. Both A and R are true, and R is the correct explanation for A.",
+"B. Both A and R are true, but R is not the correct explanation for A.",
+"C. A is true, but R is false.",
+"D. A is false, but R is true."
+],
+"pages": [
+9
+],
+"ch": ""
+},
+{
+"n": 15,
+"m": 1,
+"p": [
+"Given below are two statements about polymerase chain reactions.",
+"P) It mimics DNA replication that happens in a cell.",
+"Q) It cannot be used to amplify RNA molecules.",
+"Which of these is/are TRUE?",
+"A. only P",
+"B. only Q",
+"C. both P and Q",
+"D. neither P nor Q"
+],
+"pages": [
+9
+],
+"ch": ""
+},
+{
+"n": 16,
+"m": 3,
+"p": [
+"X is the first restriction enzyme isolated from strain H of Bacillus amyloliquefaciens. This enzyme cuts between two guanine bases of the following palindromic sequence:",
+"5’-G G A T C C-3’",
+"3’-C C T A G G-5’",
+"(a) Name the restriction enzyme X. Explain how you arrived at this name.",
+"(b) Draw the DNA fragments produced due to the action of enzyme X on the palindromic sequence shown above."
+],
+"pages": [
+9
+],
+"ch": ""
+},
+{
+"n": 17,
+"m": 3,
+"p": [
+"In 1997, an American company obtained patent rights on Basmati rice, allowing them to market a 'new' strain of Basmati rice in the United States and overseas. This 'new' Basmati strain was really derived from Indian farmer's varieties.",
+"(a) What is this unauthorised act called? Define it.",
+"(b) State TWO ways in which Indian farmers are set to lose due to this unauthorised act.",
+"(c) State TWO measures that different countries are taking to prevent such unauthorised exploitation of their bio-resources."
+],
+"pages": [
+10
+],
+"ch": ""
+},
+{
+"n": 18,
+"m": 2,
+"p": [
+"(a) What are transgenic animals?",
+"(b) To produce transgenic animals, the gene of interest is introduced into embryonic stem cells. These stem cells are undifferentiated and the preferred target in the process of developing any transgenic animal. Give a reason why."
+],
+"pages": [
+10
+],
+"ch": ""
+},
+{
+"n": 19,
+"m": 2,
+"p": [
+"CRISPR is a gene editing technique for which the developers won the Nobel Prize. Indian scientists are in the process of developing resilient and high-yield varieties of rice using this technology and providing these to Indian farmers by 2024, once approved.",
+"(a) Which organisation would be responsible for approving such varieties?",
+"(b) What is the purpose of establishing the organisation identified in (a)?"
+],
+"pages": [
+10
+],
+"ch": ""
+},
+{
+"n": 20,
+"m": 3,
+"p": [
+"Kavya and David needed to cut out a 200 base-pair (bp) long DNA fragment from a 650 bp long vector. Enzyme A cuts at 350 bp and at 550 bp whereas enzyme B does not cut the vector. They followed the given steps to do this:",
+"Step | David | Kavya",
+"1 | Take 3 micrograms of the vector Take 3 micrograms of the vector",
+"2 | Add 2 microlitres of enzyme A | Add 2 microlitres of enzyme B",
+"3 | Incubate at 37°C for 2 hours | Incubate at 37°C for 2 hours 4 Run the sample on an agarose gel Run the sample on an agarose gel",
+"Given below is an image of the gel that was run with the samples.",
+"(a) What is the purpose of the marker?",
+"(b) Which of these shows the samples run by David and Kavya? Justify your answer."
+],
+"pages": [
+10,
+11
+],
+"ch": ""
+},
+{
+"n": 21,
+"m": 3,
+"p": [
+"Given below is a diagram of a bio-reactor with some of its parts labelled P and Q.",
+"(a) Which type of organisms can MOST likely be used if part P is not made a part of the bio-reactor? Why?",
+"(b) Identify the name and purpose of part Q.",
+"(c) How does the thermal jacket help in the process?"
+],
+"pages": [
+11,
+12
+],
+"ch": ""
+},
+{
+"n": 22,
+"m": 3,
+"p": [
+"(a) Give a reason why, although a toxin, Bt toxins are deadly for insects but not for plants producing them.",
+"(b) Describe the steps in which Bt toxins act on insects."
+],
+"pages": [
+12
+],
+"ch": ""
+},
+{
+"n": 23,
+"m": 2,
+"p": [
+"Plants of a region in India are constantly infested by the corn borer.",
+"(a) What components are required in a recombinant plasmid that can produce modified plants which are resistant to the corn borer? State the purpose of each component.",
+"(b) Give an example of a plasmid that can be used for (a)."
+],
+"pages": [
+12
+],
+"ch": ""
+},
+{
+"n": 24,
+"m": 2,
+"p": [
+"Identify if the following statement is true or false.",
+"Between formation of the dsRNA and silencing of mRNA, the dsRNA needs to undergo an additional step.",
+"Justify if true, and rewrite the correct statement, if false."
+],
+"pages": [
+12
+],
+"ch": ""
+},
+{
+"n": 25,
+"m": 2,
+"p": [
+"Hormones are broadly categorised as steroid hormones and protein hormones. Patients with type 2 diabetes, generally, have to take insulin externally. Researchers across the world believe that if insulin can be given orally it would be ideal as it would closely mimic the movement of natural insulin. Yet, injectable insulin is commonly prescribed by doctors.",
+"What type of a hormone is insulin and why can't it be administered orally?"
+],
+"pages": [
+12
+],
+"ch": ""
+},
+{
+"n": 26,
+"m": 3,
+"p": [
+"(a) What causes adenosine deaminase (ADA) deficiency?",
+"(b) What are the THREE methods that are currently used for the treatment of ADA?",
+"(c) What is the problem with the methods described in (b)? How can this problem be overcome?"
+],
+"pages": [
+12
+],
+"ch": ""
+},
+{
+"n": 27,
+"m": 2,
+"p": [
+"Give a reason why:",
+"(a) Transgenic animals are used for the production of biological components of medicines over synthetic industrial production.",
+"(b) In the process of testing for effects of chemicals, transgenic animals are used rather than non-transgenic ones."
+],
+"pages": [
+12
+],
+"ch": ""
+},
+{
+"n": 28,
+"m": 5,
+"p": [
+"Naturally growing potatoes show bruises (black discolouration) when they get damaged. Bruising occurs when the tissue is crushed and cells rupture, releasing enzymes that produce a black discolouration. A gene has been identified which codes for this enzyme. A company wants to produce potatoes that do not show these bruises.",
+"(a) Describe the steps in which they can produce such potatoes that do not show bruises.",
+"(b) What is the process called?"
+],
+"pages": [
+12,
+13
+],
+"ch": ""
+},
+{
+"n": 29,
+"m": 2,
+"p": [
+"(a) What is a disadvantage of the traditional hybridisation procedure?",
+"(b) How has rDNA technology overcome the disadvantage identified in (a)?"
+],
+"pages": [
+13
+],
+"ch": ""
+},
+{
+"n": 30,
+"m": 2,
+"p": [
+"Anita and Dipti followed the steps mentioned below to introduce their gene of interest into the target organism.",
+"Step | Anita | Dipti",
+"1 | used a restriction enzyme to | used a restriction enzyme to",
+"obtain gene of interest | obtain gene of interest",
+"2 | made multiple copies of the gene ligated the gene of interest with",
+"of interest using PCR | a cloning vector",
+"3 | introduced the amplified genes in introduced the vector prepared",
+"the cell | in step 2 in the cell",
+"Of these, whose experiment is more likely to succeed and why?"
+],
+"pages": [
+13
+],
+"ch": ""
+},
+{
+"n": 31,
+"m": 5,
+"p": [
+"Golden rice is a variety of rice that has been genetically modified to produce a compound called β-carotene, which gets converted to Vitamin A when metabolised in the human body. This was done by introducing the genes coding for three enzymes - 'psy' and 'LCYB' from daffodil and 'crtI' from the soil bacterium Erwinia uredovora.",
+"(a) With the help of a diagram, describe the process by which golden rice can be made.",
+"(b) Name the vector used in the process.",
+"(c) Give a reason why the vector identified in (b) should be used."
+],
+"pages": [
+13
+],
+"ch": ""
+},
+{
+"n": 32,
+"m": 2,
+"p": [
+"Karan wanted to cut a DNA fragment which was 800 base-pairs long from a vector. He followed each step of the protocol correctly and ran the resultant sample on an agarose gel. In an earlier attempt in extracting DNA from onion cells, he had seen DNA form a thread like precipitate in ethanol. Given below is an image of the gel after he finished running his sample in it.",
+"(a) Why does he not see the same thread like precipitate in the gel?",
+"(b) How can he ensure he has obtained the desired result?"
+],
+"pages": [
+13,
+14
+],
+"ch": ""
+},
+{
+"n": 33,
+"m": 5,
+"p": [
+"Papaya is a widely cultivated crop in several regions. However, its production was limited by papaya ringspot disease which is caused by the Papaya ringspot virus (PRSV). Papaya plants infected by PRSV show symptoms of yellowing, discolouration of leaves and 'ringspots' on the fruit. PRSV belongs to the genus Potyvirus which has a single-stranded RNA as its genetic material.",
+"(a) Explain the step-by-step process to inhibit the viral RNA from surviving in the papaya plants thus creating disease-resistance varieties of papaya.",
+"(b) Name the biotechnological process described in (a) and give a reason why it is the appropriate process to be used in this case."
+],
+"pages": [
+14
+],
+"ch": ""
+},
+{
+"n": 34,
+"m": 5,
+"p": [
+"Growth hormone injection treatment is prescribed for children who have been diagnosed with growth hormone (GH) deficiency and other conditions causing short stature and insufficient growth. This hormone is produced by the pituitary gland in humans so the gene for this hormone was isolated from the pituitary gland and introduced into phGH407 vectors for production. However, a problem with this was that the protein so produced was 26 amino acids longer than the active growth hormone (24 amino acids long) and so this method could not be used.",
+"(a) Given that the amino acid sequence of the active growth hormone was known, use a diagram to explain how human growth hormone could be produced outside the body.",
+"(b) The vector consists of a lac gene which codes for the enzyme β- galactosidase. Describe how this gene can help with the selection of colonies containing the transgene."
+],
+"pages": [
+14
+],
+"ch": ""
+},
+{
+"n": 35,
+"m": 3,
+"p": [
+"Given below is the step-by-step process in the formation of yoghurt (curd) in a bioreactor.",
+"(a) Why does the pH start decreasing a while after the mixture is incubated at 37-44 °C?",
+"(b) From the flowchart, identify two systems that the bioreactor would have. Give a reason to support your answer."
+],
+"pages": [
+14,
+15
+],
+"ch": ""
+},
+{
+"n": 36,
+"m": 2,
+"p": [
+"Nidhi performed gel electrophoresis after treating one vector with restriction enzymes. She added one mixture in well Q and another mixture in well R. Given below is an image of the results.",
+"(a) What can be concluded about the mixtures loaded in wells P and Q?",
+"(b) What is the likely reason that the fragments in wells Q and R are different?"
+],
+"pages": [
+15
+],
+"ch": ""
+},
+{
+"n": 37,
+"m": 3,
+"p": [
+"ELISA is a test used for early detection of an infection.",
+"What components of a disease can be detected using ELISA?",
+"Describe the components that can be checked if one wants to identify whether an individual is allergic to pollen or not.",
+"Given below is an image of an ELISA test result with two of its cells marked P and Q. A coloured cell indicates a positive result whereas an uncoloured cell is a negative result.",
+"(c) The colour of P is darker than the colour of Q. What could this possibly indicate?"
+],
+"pages": [
+15,
+16
+],
+"ch": ""
+},
+{
+"n": 38,
+"m": 2,
+"p": [
+"Explain why vectors that have restriction site/s within a marker gene are preferred, for recombinant DNA technology."
+],
+"pages": [
+16
+],
+"ch": ""
+},
+{
+"n": 39,
+"m": 2,
+"p": [
+"State ONE quality that a pioneer species must have.",
+"How can the process of succession be interrupted?"
+],
+"pages": [
+24
+],
+"ch": ""
+},
+{
+"n": 40,
+"m": 2,
+"p": [
+"In a research paper titled \"Ecological Risk of DDT - A Case Study of Biomagnification Causing Extinction Risk of Herring Gull in Long Island\" (Nakamaru et al, 2001), it was cited that use of DDT causes immense risks of extinction of a bird named Herring Gull. There are severe implications of this.",
+"(a) The Herring Gull is a top predator in the food pyramid of the area. How will its extinction impact the food chain?",
+"(b) State ONE reason how can bio-magnification cause extinction of birds like the Herring Gull?"
+],
+"pages": [
+25
+],
+"ch": ""
+},
+{
+"n": 41,
+"m": 2,
+"p": [
+"(a) Recycling of e-waste is one of the most popular methods of e-waste management in developing countries. It benefits a sizeable proportion of the population by providing employment in such countries. What can be one of the biggest disadvantages of these recycling efforts?",
+"(b) Incineration, as a process of e-waste management, can destroy organic constituents in e-waste. What is the main advantage of using incineration in a landfill?"
+],
+"pages": [
+25
+],
+"ch": ""
+},
+{
+"n": 42,
+"m": 3,
+"p": [
+"Impurities in domestic sewage account for 0.1% of the total waste water. Such impurities include:",
+"A: suspended solids like sand, silt and clay",
+"B: colloidal material like faecal matter, bacteria",
+"C: dissolved materials like nutrients (nitrates, ammonia, phosphate, sodium, calcium etc).",
+"As a project manager for treatment of domestic sewage in a town, Shivam thought of recycling of the sewage water into other processes in the area.",
+"(a) How can Shivam remove the suspended solids from the sewage water?",
+"(b) How can the colloidal impurities be used in any other process in the town?",
+"(c) If the domestic sewage is allowed to enter a pond or a lake without being treated,",
+"what can be ONE impact it has on the quality of water in the water body?"
+],
+"pages": [
+25
+],
+"ch": ""
+},
+{
+"n": 43,
+"m": 1,
+"p": [
+"In addition to being a vector, the female Anopheles mosquito also acts as a host for the malarial parasite - Plasmodium.",
+"Choose the option that supports the role of the female Anopheles mosquito as a host.",
+"A. Liver cells serve as the site for the multiplication of Plasmodium.",
+"B. Plasmodium completes part of its lifecycle in the female Anopheles.",
+"C. The female Anopheles mosquito lays eggs in stagnant pools of water.",
+"D. The female Anopheles mosquito transmits Plasmodium to humans by biting."
+],
+"pages": [
+27
+],
+"ch": ""
+},
+{
+"n": 44,
+"m": 1,
+"p": [
+"Immuno-suppressants are administered to patients post-organ transplantation and also to those suffering from auto-immune disorders.",
+"In which of the following ways are immuno-suppressants helpful?",
+"A. They trigger allergic response.",
+"B. They eliminate unhealthy tissues.",
+"C. They control the cell-mediated response.",
+"D. They differentiate between self and non-self parts of the body."
+],
+"pages": [
+27
+],
+"ch": ""
+},
+{
+"n": 45,
+"m": 5,
+"p": [
+"Drug abuse is a common problem faced by countries around the world today due to its impact on the health and well-being of an individual.",
+"(a) How is the cocaine consumed? What impact it has on the body?",
+"(b) Some drugs make an individual sleepy while some other make them hyper- energetic. Using appropriate examples, explain this statement.",
+"(c) Why does a regular drug abuser have withdrawal symptoms when consumption of the drug is suddenly stopped?"
+],
+"pages": [
+27
+],
+"ch": ""
+},
+{
+"n": 46,
+"m": 3,
+"p": [
+"Meiotic arrest is a phenomenon noticed during oogenesis in human females where oocytes are arrested in the primary oocyte stage.",
+"(a) What is the chromosomal count of these primary oocytes?",
+"(b) How are these primary oocytes converted to ovum?"
+],
+"pages": [
+29
+],
+"ch": ""
+},
+{
+"n": 47,
+"m": 1,
+"p": [
+"A scientist measured the BOD (biochemical oxygen demand) of water from the following sources.",
+"kitchen tap",
+"sewer pipe",
+"Choose the correct statement.",
+"A. The BOD of sample P will be lesser than sample Q.",
+"B. The BOD of sample P will be greater than sample Q.",
+"C. The BOD of sample P will be equal to that of sample Q.",
+"D. The BOD of the two samples cannot be compared without additional data."
+],
+"pages": [
+30
+],
+"ch": ""
+},
+{
+"n": 48,
+"m": 1,
+"p": [
+"Which of the following occurs as a result of DNA replication being semi- conservative?",
+"A. Chromosome number becomes half in the gametes.",
+"B. Each chromosome has half DNA and half RNA.",
+"C. Parental characters are found in each chromosome.",
+"D. Each new DNA strand has half the number of nucleotides compared to the parent DNA strand\""
+],
+"pages": [
+31
+],
+"ch": ""
+},
+{
+"n": 49,
+"m": 1,
+"p": [
+"An organism has 6 X 109 bp in its DNA. Which of the following is likely to be closest in height to the length of its DNA molecule?",
+"- A wardrobe: 2 m",
+"- A tall tree: 20 m",
+"- An A4 sheet: 20 cm",
+"- A eukaryotic nucleus: 10-10 m",
+"A. A wardrobe",
+"B. A tall tree",
+"C. An A4 sheet",
+"D. A eukaryotic nucleus"
+],
+"pages": [
+31
+],
+"ch": ""
+},
+{
+"n": 50,
+"m": 1,
+"p": [
+"Which of the following is true about the structure of DNA and RNA?",
+"P) The nitrogenous base is devoid of an OH group in DNA.",
+"Q) The nitrogenous base of RNA gains the OH group lost by DNA.",
+"R) The pentose sugar in RNA combines with an extra OH group.",
+"S) The pentose sugar in DNA loses an OH group to form deoxyribose.",
+"A. only P",
+"B. only S",
+"C. only R and S",
+"D. only P and Q"
+],
+"pages": [
+31
+],
+"ch": ""
+},
+{
+"n": 51,
+"m": 1,
+"p": [
+"Keratin is a common protein found in the human body with its gene on chromosome no. 12. Centromeres are constricted regions on the chromosome that help during cell division.",
+"In which of the following regions will the keratin gene and centromere be found?",
+"Option Keratin | Centromere",
+"P | euchromatin | euchromatin",
+"Q | heterochromatin heterochromatin",
+"R | euchromatin | heterochromatin",
+"S | heterochromatin euchromatin",
+"A. P",
+"B. Q",
+"C. R",
+"D. S"
+],
+"pages": [
+31,
+32
+],
+"ch": ""
+},
+{
+"n": 52,
+"m": 1,
+"p": [
+"In Griffith's experiment, when he injected a mixture of heat-killed S strain (virulent) and live R bacteria (non-virulent), the mice died.",
+"What type of colony/ies would he observe when the bacteria from the dead mice would be plated on a culture medium?",
+"A. Only rough colonies would be observed.",
+"B. Only smooth colonies would be observed.",
+"C. Both rough and smooth colonies would be seen.",
+"D. Each colony would have a mix of both rough and smooth textures."
+],
+"pages": [
+32
+],
+"ch": ""
+},
+{
+"n": 53,
+"m": 1,
+"p": [
+"Given below are some statements about DNA replication.",
+"DNA replication is semiconservative.",
+"One of the DNA strands is replicated in a discontinuous fashion.",
+"Each strand of parental DNA acts as a template for the new strand.",
+"DNA replication shows a low level of accuracy.",
+"Based on the statements, pick the correct option.",
+"A. P and S are true and S is the reason for P",
+"B. P and Q are true and Q is the reason for P",
+"C. P and R are true and R is the reason for P",
+"D. S and Q are true and Q is the reason for S"
+],
+"pages": [
+32
+],
+"ch": ""
+},
+{
+"n": 54,
+"m": 1,
+"p": [
+"Two statements are given below - one is an Assertion (A) and the other is a",
+"Reason (R).",
+"Assertion (A): DNA-dependent RNA polymerase catalyses polymerisation in the 5' to 3' direction.",
+"Reason (R): The strand with 5' to 3' polarity is called the coding strand.",
+"Which of the following is correct?",
+"A. Both A and R are true, and R is the correct explanation for A.",
+"B. Both A and R are true, but R is not the correct explanation for A.",
+"C. A is true, but R is false.",
+"D. A is false, but R is true."
+],
+"pages": [
+32,
+33
+],
+"ch": ""
+},
+{
+"n": 55,
+"m": 1,
+"p": [
+"Which of the following statement/s are correct example/s of the degenerate feature of the genetic code?",
+"UAA and UAG act as terminator codons.",
+"CUA codes for leucine in bacteria as well as humans.",
+"Valine is coded for by GUU and GUC.",
+"A. only Q",
+"B. only R",
+"C. only P and Q",
+"D. only P and R"
+],
+"pages": [
+33
+],
+"ch": ""
+},
+{
+"n": 56,
+"m": 2,
+"p": [
+"A DNA molecule is much longer than the length of nucleus of a cell.",
+"Describe the organization of DNA inside a nucleus."
+],
+"pages": [
+33
+],
+"ch": ""
+},
+{
+"n": 57,
+"m": 5,
+"p": [
+"One strand of a DNA segment is made up of repeats of adenine and cytosine - 5' ACACACAC 3'",
+"Explain the formation of a dinucleotide (AC) and its base pair from nitrogenous bases."
+],
+"pages": [
+33
+],
+"ch": ""
+},
+{
+"n": 58,
+"m": 5,
+"p": [
+"State TWO points of similarity between the process of replication and transcription in humans.",
+"Describe the fate of the products of replication and transcription with respect to the following:",
+"location of the product/s",
+"lifespan of the product/s",
+"In which phase/s of the cell cycle do these processes occur?"
+],
+"pages": [
+33
+],
+"ch": ""
+},
+{
+"n": 59,
+"m": 5,
+"p": [
+"Why is the enzyme ligase not required in DNA amplification using PCR?",
+"What will happen if DNA polymerase is used in PCR? Give a reason to support your answer.",
+"State one advantage of PCR over DNA replication.",
+"For any given sequence of nucleotides, DNA replication is faster than PCR. Justify."
+],
+"pages": [
+33
+],
+"ch": ""
+},
+{
+"n": 60,
+"m": 2,
+"p": [
+"A DNA sequence consists of 35% cytosine nucleotides.",
+"What would be the percentage of adenine nucleotides in the same DNA sequence? Justify your answer."
+],
+"pages": [
+33
+],
+"ch": ""
+},
+{
+"n": 61,
+"m": 3,
+"p": [
+"Although DNA replication by polymerases is an energetically expensive process, it still proves to be an efficient process. Justify the statement."
+],
+"pages": [
+34
+],
+"ch": ""
+},
+{
+"n": 62,
+"m": 4,
+"p": [
+"What are the four properties needed in a molecule to function as genetic material?",
+"Compare these parameters between the DNA and RNA."
+],
+"pages": [
+34
+],
+"ch": ""
+},
+{
+"n": 63,
+"m": 2,
+"p": [
+"Justify:",
+"RNA polymerase cannot transcribe a gene by itself.",
+"The terminator sequence can be used to define the template strand."
+],
+"pages": [
+34
+],
+"ch": ""
+},
+{
+"n": 64,
+"m": 3,
+"p": [
+"Given below is a DNA sequence.",
+"5' - TAACGATCGTACATGGAT - 3'",
+"Identify the mRNA sequence that is transcribed from this DNA sequence.",
+"Can this sequence be translated? Give a reason to support your answer.",
+"[Note: Assume no post-transcriptional and post-translational modifications will take place.]"
+],
+"pages": [
+34
+],
+"ch": ""
+},
+{
+"n": 65,
+"m": 3,
+"p": [
+"What does a translational unit comprise?",
+"If a codon CGA that codes for arginine is present on the mRNA after codon AUG, describe how the translation process will be done step-wise."
+],
+"pages": [
+34
+],
+"ch": ""
+},
+{
+"n": 66,
+"m": 2,
+"p": [
+"The expressions of genes are regulated by metabolic, physiological and environmental factors/conditions.",
+"With the help of TWO examples, justify this statement in the case of eukaryotes."
+],
+"pages": [
+34
+],
+"ch": ""
+},
+{
+"n": 67,
+"m": 1,
+"p": [
+"The larvae of insects such as the African midge inhabit temporary pools in hollows of rocks when water evaporates in their arid environment. These larvae revive when immersed in water even after a few years.",
+"Which response to abiotic stress does the statement depict?",
+"A. regulation",
+"B. migration",
+"C. suspension",
+"D. conformation"
+],
+"pages": [
+39
+],
+"ch": ""
+},
+{
+"n": 68,
+"m": 1,
+"p": [
+"Trees in some regions have very thin barks, broad leaves placed at different angles to allow them to capture adequate sunlight and leaves with pointed tips that allow water to run off easily.",
+"In which biome are such trees likely to be found?",
+"A. arctic",
+"B. desert",
+"C. coastal",
+"D. rainforests"
+],
+"pages": [
+39
+],
+"ch": ""
+},
+{
+"n": 69,
+"m": 1,
+"p": [
+"In mice, brown fur is dominant and white fur is recessive. A biologist crossed a brown fur male with a white fur female and obtained two brown fur and two white fur offspring. Which of the following statements is MOST likely to be true?",
+"A. Both parents are heterozygous.",
+"B. Only the male parent is homozygous.",
+"C. Only the male parent is heterozygous.",
+"D. Only the female parent is heterozygous."
+],
+"pages": [
+40
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 70,
+"m": 1,
+"p": [
+"In which of the following process would genetic variation occur?",
+"P) mutation in liver cells",
+"Q) development of a zygote to an embryo",
+"R) gene flow from one population to another",
+"A. only P",
+"B. only Q",
+"C. only P and Q",
+"D. only P and R"
+],
+"pages": [
+40
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 71,
+"m": 1,
+"p": [
+"Which of the following was a reason that Mendel's experiments showed reproducible results?",
+"use of mathematical logic",
+"use of large sample sizes",
+"use of true breeding parental lines",
+"use of pea plants that had a quick growth time",
+"Kernel colour in wheat ranges from dark red to white depending on the number of dominant alleles in the genotype of the plant as shown below.",
+"kernel colour | no. of dominant alleles",
+"dark red | 4",
+"medium red | 3",
+"intermediate red | 2",
+"light red | 1",
+"white | 0",
+"Assuming that a cross is performed between a homozygous dominant male and a homozygous recessive female, answer the questions that follow.",
+"Answer the Questions from Q72-Q75."
+],
+"pages": [
+40,
+41
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 72,
+"m": 1,
+"p": [
+"What will be the kernel colour of offspring in the F1 generation?",
+"A. white",
+"B. dark red",
+"C. medium red",
+"D. intermediate red"
+],
+"pages": [
+41
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 73,
+"m": 1,
+"p": [
+"How many genes code for kernel colour in wheat?",
+"A. 1",
+"B. 2",
+"C. 4",
+"D. (Cannot say from the information provided)"
+],
+"pages": [
+41
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 74,
+"m": 1,
+"p": [
+"What would be the ratio of kernel colours in the F2 generation?",
+"A. 1:2:1",
+"B. 9:3:3:1",
+"C. 1:4:6:4:1",
+"D. 1:6:15:20:15:6:1"
+],
+"pages": [
+41
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 75,
+"m": 1,
+"p": [
+"Which of the following phenomenon is/are exhibited by alleles coding for kernel colour in wheat?",
+"P) co-dominance",
+"Q) incomplete dominance",
+"R) polygenic inheritance",
+"A. only P",
+"B. only R",
+"C. only P and R",
+"D. only Q and R"
+],
+"pages": [
+41
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 76,
+"m": 1,
+"p": [
+"In a cross between pea plants having round green seeds (RRGG) and wrinkled yellow seeds (rrgg), what percentage of eggs will carry both the round and green alleles for the F2 generation?",
+"A. 9%",
+"B. 93%",
+"C. 64%",
+"D. D. 25%"
+],
+"pages": [
+41
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 77,
+"m": 1,
+"p": [
+"Which of the following processes helped scientists corroborate Mendel's findings much after he had discovered them?",
+"A. recombinant DNA technology",
+"B. DNA transcription",
+"C. DNA replication",
+"D. cell division"
+],
+"pages": [
+41,
+42
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 78,
+"m": 1,
+"p": [
+"Marfan syndrome is a connective tissue disorder in humans caused due to the mutation of the FBN1 gene coding for fibrillin-1. Some symptoms of this disease are abnormally long limbs, heart murmurs, and extreme nearsightedness.",
+"Marfan syndrome is an example of .",
+"A. a chromosomal disorder",
+"B. polygenic inheritance",
+"C. codominance",
+"D. pleiotropy"
+],
+"pages": [
+42
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 79,
+"m": 5,
+"p": [
+"Mendel crossed a pea plant having inflated pods with another pea plant having constricted pods. Both parents were pure-lines. Next, he crossed the progeny obtained in the F1 generation.",
+"(a) Depict the cross and observations using a Punnett square.",
+"(b) How did his findings lead to the inference of the law of segregation?",
+"(c) State two findings that Mendel would have made if there was no segregation."
+],
+"pages": [
+42
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 80,
+"m": 2,
+"p": [
+"State two ways in which sex determination in humans is different from that in honeybees."
+],
+"pages": [
+42
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 81,
+"m": 2,
+"p": [
+"The pea plant is a self-pollinating plant.",
+"(a) Why was this fact about the pea plant a concern in Mendel's experiments?",
+"(b) How did Mendel ensure that self-pollination was avoided in his experiments?"
+],
+"pages": [
+42
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 82,
+"m": 5,
+"p": [
+"The stem colour of a plant is characterised by a green (G) dominant allele and a yellow (g) recessive allele.",
+"(a) What would be the genotype/s of a plant with a green phenotype of the stem colour?",
+"(b) Using an illustration, explain how we can ascertain the correct genotype of the plant mentioned in (a).",
+"(c) Name and define the process followed in (b)."
+],
+"pages": [
+42
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 83,
+"m": 2,
+"p": [
+"In the process of sperm formation, a cell called the spermatogonium undergoes mitosis first to form the primary spermatocyte, which then undergoes meiosis to form the spermatozoa or the sperm cell.",
+"What percentages of the primary spermatocyte and the spermatozoa would have the X chromosome? Justify your answer."
+],
+"pages": [
+43
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 84,
+"m": 3,
+"p": [
+"(a) What is the mode of inheritance of traits causing haemophilia?",
+"(b) What would be the possibility of a female and male child having haemophilia in the following scenarios?",
+"(i) the mother is a unaffected and the father is affected",
+"(ii) the mother is a carrier and the father is unaffected"
+],
+"pages": [
+43
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 85,
+"m": 3,
+"p": [
+"(a) State two points of difference between aneuploidy and polyploidy.",
+"(b) Failure in which phase of cell division can cause the conditions mentioned in",
+"(a)?"
+],
+"pages": [
+43
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 86,
+"m": 5,
+"p": [
+"In pea plants, inflated (A) and green (B) pods with round (C) seeds and the male with constricted (a) and yellow (b) pods with wrinkled (c) seeds.",
+"Mendel performed a cross to study the inheritance of these three traits. He performed a cross between two parents that were heterozygous for all the traits.",
+"Identify the:",
+"(a) Genotype of the gametes.",
+"(b) Number of offspring in the F1 generation. Give a reason to support your answer.",
+"(c) Number of offspring who are homozygous for all traits. State their phenotype."
+],
+"pages": [
+43
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 87,
+"m": 2,
+"p": [
+"A colour-blind father will not have a colour-blind son.",
+"State if the above statement is true and justify your answer if the mother is homozygous for the:",
+"(a) colour blind trait",
+"(b) normal vision trait"
+],
+"pages": [
+43
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 88,
+"m": 2,
+"p": [
+"Rett syndrome is a rare X-linked dominant genetic neurological and developmental disorder that affects the way the brain develops.",
+"What would be the occurrence of the disease in their daughter and son, if:",
+"(a) a normal male marries a female with Rett syndrome",
+"(b) a normal female marries a male with Rett syndrome"
+],
+"pages": [
+43
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 89,
+"m": 2,
+"p": [
+"State TWO points of difference and TWO points of similarity between Klinefelter's syndrome and Turner's syndrome."
+],
+"pages": [
+44
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 90,
+"m": 2,
+"p": [
+"Using a Punnett square, determine the genotype of the parents if their child can have any of the four blood groups."
+],
+"pages": [
+44
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 91,
+"m": 3,
+"p": [
+"Duchenne muscular dystrophy is an X-linked recessive genetic disease that is also caused by mutations in the DMD gene.",
+"Predict the genotypic and phenotypic ratios of the possible offspring of a male with muscular dystrophy and a female who is a carrier using suitable symbols for the alleles in a Punnett grid."
+],
+"pages": [
+44
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 92,
+"m": 5,
+"p": [
+"A gardener has been planting white flowers that grow on the terminal ends of the plant in a garden for several months.",
+"One day, a purple flower along the terminal end of the plant grows. The gardener wants to know if these flowers would give rise only to purple terminal flowers if pollinated. She knows that purple axial alleles are recessive over white terminal ones.",
+"(a) What are the possible genotypes of the new purple flower that sprouted?",
+"(b) If she wants to use only one generation to determine its genotype, what should she do?",
+"(c) With the help of a Punnett grid/s, help her make inferences to arrive to the conclusion she desires."
+],
+"pages": [
+44
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 93,
+"m": 3,
+"p": [
+"Sickle cell anemia (allele a) is a disorder where the RBCs stretch out and become thin as opposed to the round normal (allele A) RBCs. A person who is homozygous for normal RBCs marries a person who is heterozygous for sickle cell RBCs.",
+"What is the probability of the off-springs to be homozygous for the sickle cell trait?",
+"Blood from one of the off-springs was checked and the microscopic image of its RBCs is shown below.",
+"What is the genotype of this individual?",
+"(c) Based on the image shown, explain the type of dominance exhibited by the sickle cell allele?"
+],
+"pages": [
+44,
+45
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 94,
+"m": 5,
+"p": [
+"Mia's family consists of her grandparents, brother, sister and parents. Her parents are the only off-springs of her paternal and maternal grandparents. She is the only one in her family who has thalassemia. Of her 4 grandparents, her maternal grandmother had thalassemia.",
+"Describe the method she can use to analyse the inheritance of thalassemia in her family.",
+"Draw an illustration to show the pattern of inheritance.",
+"What is the mode of inheritance? Justify your answer."
+],
+"pages": [
+45
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 95,
+"m": 3,
+"p": [
+"A roan cattle is an animal that has both red (R) and white (R') hair on its coat.",
+"Consider that two cows - one pure line for white hair and one pure line for red hair are crossed.",
+"What would be the genotype and phenotype of the F1 and F2 generations?",
+"What kind of dominance does the gene for hair colour exhibit? Give a reason to support your answer."
+],
+"pages": [
+45
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 96,
+"m": 3,
+"p": [
+"State THREE advantages of using Drosophila as the model organism for studying genetics as compared to Mendel's pea plant."
+],
+"pages": [
+45
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 97,
+"m": 2,
+"p": [
+"Given below is a pedigree chart for an autosomal dominant disorder characterised by trait 'A'.",
+"What evidence in the pedigree chart helps establish that the condition is caused by a dominant allele?",
+"What are the genotypes of the affected and unaffected individuals?"
+],
+"pages": [
+45,
+46
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 98,
+"m": 3,
+"p": [
+"Given below is the pedigree of a family for a trait.",
+"Identify the mode of inheritance of the trait. Give a reason(s) to support your answer.",
+"Choose the correct answer to complete the following sentence:",
+"Colour blindness is a sex-linked condition. However, a",
+"(heterozygous/homozygous) | (male/female) will always have normal vision."
+],
+"pages": [
+46
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 99,
+"m": 3,
+"p": [
+"Cystic fibrosis is a condition in which a defective cf gene (consider allele c) produces faulty transport channels that causes mucus to build up in the ducts of different organs leading to vitamin deficiency diseases, respiratory infections and excessive loss of salt through sweat.",
+"Given below is a pedigree chart for a family. The great-grandmother, represented as I- 1, suffers from cystic fibrosis.",
+"Identify the type of expression of the cystic fibrosis gene. Give a reason to support your answer.",
+"From the pedigree, deduce the pattern of inheritance exhibited by the gene. Justify your answer.",
+"Identify the genotypes of II-2 and III-2."
+],
+"pages": [
+46,
+47
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 100,
+"m": 2,
+"p": [
+"Given below is the karyotype of an individual.",
+"What are the characteristic reproductive and physical features of such an individual?",
+"What is the category of such disorders called? How is it caused?"
+],
+"pages": [
+47
+],
+"ch": "10. PRINCIPLES OF INHERITANCE AND VARIATION"
+},
+{
+"n": 101,
+"m": 2,
+"p": [
+"Amoeba reproduce through a process called binary fission as shown in the diagram below:",
+"(a) How is this different from mitosis with reference to:",
+"(i) types of cells where these processes take place?",
+"(ii) how the genetic material is divided?",
+"(b) In case of binary fission, are the daughter cells genetically similar to the parent cells? Justify."
+],
+"pages": [
+55
+],
+"ch": "11. REPRODUCTION IN ORGANISMS"
+},
+{
+"n": 102,
+"m": 1,
+"p": [
+"Which of the following is an indicator of a reproductively unhealthy society?",
+"A. increase in infant mortality rate",
+"B. decline in maternal mortality rate",
+"C. widespread awareness of contraceptive methods D.detection and cure of sexually transmitted diseases"
+],
+"pages": [
+57
+],
+"ch": "12. REPRODUCTIVE HEALTH"
+},
+{
+"n": 103,
+"m": 1,
+"p": [
+"Amniocentesis is a medical procedure where some of the amniotic fluid of the developing foetus is drawn to analyse the foetal cells and dissolved substances. It was banned in India around 1994 under the Pre-Conception and Prenatal Diagnostic Techniques Act in order to stop female foeticides.",
+"Which of the following highlight the importance of amniocentesis despite the ban?",
+"A. identification of a decline in sex ratio",
+"B. prevention of sexually transmitted diseases",
+"C. determination of biological sex of the unborn baby D.detection of genetic disorders"
+],
+"pages": [
+57
+],
+"ch": "12. REPRODUCTIVE HEALTH"
+},
+{
+"n": 104,
+"m": 1,
+"p": [
+"Two statements are given below - one is an Assertion (A) and the other is a",
+"Reason (R).",
+"Assertion (A): Periodic abstinence is a natural method of birth control where couples avoid intercourse from day 10 to 17 of the menstrual cycle.",
+"Reason (R): Ovulation occurs around the middle of the menstrual cycle.",
+"Which of the following is correct?",
+"A. Both A and R are true, and R is a correct explanation of A.",
+"B. Both A and R are true, but R is not a correct explanation of A.",
+"C. A is true, but R is false.",
+"D. A is false, but R is true."
+],
+"pages": [
+57
+],
+"ch": "12. REPRODUCTIVE HEALTH"
+},
+{
+"n": 105,
+"m": 2,
+"p": [
+"The Medical Termination of Pregnancy (Amendment) Act, 2017 dictates that a pregnancy may be terminated on certain considered grounds within the first 12 weeks of pregnancy on the opinion of one registered medical practitioner. If the pregnancy has lasted more than 12 weeks, but fewer than 24 weeks, two registered medical practitioners must be of the opinion, formed in good faith, that the required ground exist.",
+"[Note: Grounds refer to circumstances or conditions.]",
+"Describe two grounds under which medical termination of pregnancy is permitted."
+],
+"pages": [
+57,
+58
+],
+"ch": "12. REPRODUCTIVE HEALTH"
+},
+{
+"n": 106,
+"m": 2,
+"p": [
+"Given below are two statements. State whether each of them is true or false and justify, using examples.",
+"(a) All contraceptives have the added advantage of protection against sexually transmitted diseases.",
+"(b) Natural birth control methods have negligible side effects."
+],
+"pages": [
+58
+],
+"ch": "12. REPRODUCTIVE HEALTH"
+},
+{
+"n": 107,
+"m": 2,
+"p": [
+"As a volunteer for creating sexual health awareness in rural areas, you have been asked to create a poster highlighting birth control options available to males.",
+"State two contraceptive methods with negligible chances of failure available to males. For each method, mention the working principle briefly."
+],
+"pages": [
+58
+],
+"ch": "12. REPRODUCTIVE HEALTH"
+},
+{
+"n": 108,
+"m": 1,
+"p": [
+"Consider three plants with the following modes of pollination:",
+"Plant P: autogamy",
+"Plant Q: xenogamy",
+"Plant R: geitonogamy",
+"Which of the above case/s is/are most likely to NOT show genetic variation in the offspring?",
+"A. only P",
+"B. only Q",
+"C. only P and R",
+"D. only Q and R"
+],
+"pages": [
+60
+],
+"ch": "13. SEXUAL REPRODUCTION IN FLOWERING PLANTS"
+},
+{
+"n": 109,
+"m": 1,
+"p": [
+"(a) Plants have two phases in their life cycle: sporophytic phase and gametophytic phase. The sporophytic phase is diploid and vegetative while the gametophytic phase is haploid and reproductive. From this information, identify the male gametophyte in angiosperms.",
+"(b) The megasporangium is the female spore-bearing structure which carries the megaspore mother cell. This gives rise to the megaspores. Name the megaspore in angiosperms."
+],
+"pages": [
+60
+],
+"ch": "13. SEXUAL REPRODUCTION IN FLOWERING PLANTS"
+},
+{
+"n": 110,
+"m": 2,
+"p": [
+"In angiosperms, the male gametophyte has a simple structure while the female gametophyte has a much more complex structure with multiple supporting cells in it.",
+"How does such a structural difference help each gametophyte perform their functions better?"
+],
+"pages": [
+60
+],
+"ch": "13. SEXUAL REPRODUCTION IN FLOWERING PLANTS"
+},
+{
+"n": 111,
+"m": 2,
+"p": [
+"Emasculation is the process of removal of anthers from a flower and is practised in artificial hybridisation techniques.",
+"(a) Mention ONE case where emasculation is compulsory and ONE where it is not required during such hybridisation processes.",
+"(b) Why is bagging a compulsory technique even when emasculation is not required?"
+],
+"pages": [
+60
+],
+"ch": "13. SEXUAL REPRODUCTION IN FLOWERING PLANTS"
+},
+{
+"n": 112,
+"m": 3,
+"p": [
+"Angiosperms undergo double fertilisation.",
+"(a) What is/are the product/s of double fertilisation?",
+"(b) If you are given a pea pod, how can you identify the product/s of double fertilisation in it?"
+],
+"pages": [
+60,
+61
+],
+"ch": "13. SEXUAL REPRODUCTION IN FLOWERING PLANTS"
+},
+{
+"n": 113,
+"m": 3,
+"p": [
+"Banana and many citrus fruits are formed without fertilisation.",
+"(a) Name the process of fruit/seed formation in both.",
+"(b) Mention ONE similarity and ONE difference between the two processes."
+],
+"pages": [
+61
+],
+"ch": "13. SEXUAL REPRODUCTION IN FLOWERING PLANTS"
+},
+{
+"n": 114,
+"m": 1,
+"p": [
+"The image below shows a bee visiting an inflorescence on a banana plant.",
+"Considering the fact that banana is a parthenocarpic fruit, what would be MOST LIKELY the reason for the bee to visit the banana flowers?"
+],
+"pages": [
+61
+],
+"ch": "13. SEXUAL REPRODUCTION IN FLOWERING PLANTS"
+},
+{
+"n": 115,
+"m": 1,
+"p": [
+"Two statements are given below - one is an Assertion (A) and the other is",
+"Reasoning (R).",
+"Assertion (A): Continued inbreeding increases fertility and heterozygosity.",
+"Reasoning (R): Closely related individuals within the same breed who do not have a common ancestor for 4-6 generations are mated to develop pure lines.",
+"Which of the following is correct?",
+"A. Both A and R are true, and R is a correct explanation for A.",
+"B. Both A and R are true, but R is not a correct explanation for A.",
+"C. A is true, but R is false.",
+"D. A is false, but R is true."
+],
+"pages": [
+63
+],
+"ch": "14. STRATEGIES FOR ENHANCEMENT IN FOOD PRODUCTION"
+},
+{
+"n": 116,
+"m": 1,
+"p": [
+"In Multiple Ovulation Embryo Transfer Technology (MOET), a sheep who acts as the genetic mother is artificially inseminated. The embroys are recovered non- surgically and transferred to surrogate mothers.",
+"What is the purpose of having separate genetic and surrogate mothers?",
+"A. The surrogate mother has a shorter pregnancy term.",
+"B. The genetic mother cannot mate with the bull naturally.",
+"C. The surrogate mother cannot produce multiple eggs per cycle.",
+"D. The genetic mother can undergo multiple rounds of super ovulation."
+],
+"pages": [
+63
+],
+"ch": "14. STRATEGIES FOR ENHANCEMENT IN FOOD PRODUCTION"
+},
+{
+"n": 117,
+"m": 1,
+"p": [
+"A laboratory is developing a hybrid Basmati rice cultivar with the objective of increased grain length. Following are some details:",
+"Desired characteristics: require less water and mature early than traditional Basmati cultivars.",
+"Parent cultivars: Pusa 614–1-2 and Pusa 614–2–4-3 States grown in: Punjab, Haryana, and Uttarakhand",
+"A scientist outlined the steps for testing it before the release:",
+"growing the cultivar in research fields",
+"recording yield under ideal irrigation",
+"growing in farmers’ fields for at least three growing seasons at several locations in the country representing all the agroclimatic zones where the crop is usually grown",
+"As a fellow scientist, you have to recommend another key aspect of testing that your colleague has missed. Select the appropriate recommendation from below.",
+"A. growing in coastal belts of India",
+"B. cultivating for atleast 4 growing seasons",
+"C. choosing parents with disease resistance",
+"D. comparing the yield against a reference cultivar"
+],
+"pages": [
+63,
+64
+],
+"ch": "14. STRATEGIES FOR ENHANCEMENT IN FOOD PRODUCTION"
+},
+{
+"n": 118,
+"m": 1,
+"p": [
+"The Neelagiri breed of sheep are distributed in Tamil nadu. For a few generations, the animals have been producing poor quality of wool.",
+"To improve the wool quality, one Neelagiri sheep has been selected for out- crossing with another sheep.",
+"Select the statement that describes the relationship between the two sheep.",
+"A. They are animals of different breeds.",
+"B. They are animals of different species.",
+"C. They are related animals of the same breed.",
+"D. They are unrelated animals of the same breed."
+],
+"pages": [
+64
+],
+"ch": "14. STRATEGIES FOR ENHANCEMENT IN FOOD PRODUCTION"
+},
+{
+"n": 119,
+"m": 1,
+"p": [
+"Consider two statements.",
+"The capacity to generate a whole plant from any cell is called totipotency.",
+"Any part of a diseased plant can be cultured in laboratory to recover healthy plants.",
+"Choose the correct option.",
+"A. Statement I is true, and II is the reason.",
+"B. Statement II is true, and I is the reason.",
+"C. Statement I is true, but statement II is false.",
+"D. Statement II is true, but statement I is false."
+],
+"pages": [
+64
+],
+"ch": "14. STRATEGIES FOR ENHANCEMENT IN FOOD PRODUCTION"
+},
+{
+"n": 120,
+"m": 1,
+"p": [
+"Complete the following sentence by selecting the correct option.",
+"The tangelo is a fruit produced by crossing Citrus reticulata and Citrus maxima",
+"plants. It is an example of .",
+"A. inbreeding",
+"B. out-crossing",
+"C. cross-breeding",
+"D. interspecific hybridisation"
+],
+"pages": [
+64
+],
+"ch": "14. STRATEGIES FOR ENHANCEMENT IN FOOD PRODUCTION"
+},
+{
+"n": 121,
+"m": 1,
+"p": [
+"Somatic hybridisation is the artificial technique of creating a hybrid plant combining the desirable characteristics of two plants.",
+"Which of the following conditions MUST be satisfied by the two cells used for somatic hybridisation?",
+"A. They are gametes.",
+"B. They lack cell wall.",
+"C. They contain chlorophyll.",
+"D. They belong to same species."
+],
+"pages": [
+64,
+65
+],
+"ch": "14. STRATEGIES FOR ENHANCEMENT IN FOOD PRODUCTION"
+},
+{
+"n": 122,
+"m": 4,
+"p": [
+"Sugarcane varieties that were earlier found in North India did not have enough sugar content. So, scientists decided to initiate a project to develop varieties of sugarcane which produce higher content of sugar.",
+"Given that the scientists had no prior information about sugarcane, describe the steps that they need to go through to create a high-sugar variety of sugarcane that can be tested."
+],
+"pages": [
+65
+],
+"ch": "14. STRATEGIES FOR ENHANCEMENT IN FOOD PRODUCTION"
+},
+{
+"n": 123,
+"m": 2,
+"p": [
+"Two laboratories (Alpha and Bravo) executed different approaches to create a mustard plant variety that is resistant to aphids. Alpha laboratory followed the steps of conventional breeding technique as described below.",
+"germplasm collection",
+"evaluation and selection of parents",
+"cross-hybridisation among selected parents",
+"selection and testing of superior recombinant",
+"testing, release, and commercialisation of new cultivars",
+"Bravo laboratory followed mutation breeding to develop pest-resistant variety of mustard.",
+"Which step of Alpha's approach would be different from Bravo's approach?",
+"In the mutation breeding method, how is the step identified in (a) different?",
+"Name two ways by which Bravo laboratory could introduce variation in the mustard plant."
+],
+"pages": [
+65
+],
+"ch": "14. STRATEGIES FOR ENHANCEMENT IN FOOD PRODUCTION"
+}
+],
+"k": {
+"1": {
+"n": 1,
+"p": [
+"B. species diversity"
+],
+"pages": [
+5
+]
+},
+"2": {
+"n": 2,
+"p": [
+"C. both R and S"
+],
+"pages": [
+5
+]
+},
+"3": {
+"n": 3,
+"p": [
+"C. Both A and R are true and R is the correct explanation of A."
+],
+"pages": [
+17
+]
+},
+"4": {
+"n": 4,
+"p": [
+"C. R --> P --> Q --> S"
+],
+"pages": [
+17
+]
+},
+"5": {
+"n": 5,
+"p": [
+"D. all - lysozyme, ethanol, ribonuclease, cellulase, protease"
+],
+"pages": [
+17
+]
+},
+"6": {
+"n": 6,
+"p": [
+"C. C"
+],
+"pages": [
+17
+]
+},
+"7": {
+"n": 7,
+"p": [
+"B. step 3"
+],
+"pages": [
+17
+]
+},
+"8": {
+"n": 8,
+"p": [
+"D. (They will not form any colonies.)"
+],
+"pages": [
+17
+]
+},
+"9": {
+"n": 9,
+"p": [
+"C. replication"
+],
+"pages": [
+17
+]
+},
+"10": {
+"n": 10,
+"p": [
+"C. maintains sterility"
+],
+"pages": [
+17
+]
+},
+"11": {
+"n": 11,
+"p": [
+"B. only P and R"
+],
+"pages": [
+17
+]
+},
+"12": {
+"n": 12,
+"p": [
+"B. prophase 1 in meiosis"
+],
+"pages": [
+17
+]
+},
+"13": {
+"n": 13,
+"p": [
+"C. A is true, but R is false."
+],
+"pages": [
+17
+]
+},
+"14": {
+"n": 14,
+"p": [
+"A. Both A and R are true, and R is the correct explanation for A."
+],
+"pages": [
+17
+]
+},
+"15": {
+"n": 15,
+"p": [
+"A. only P"
+],
+"pages": [
+17
+]
+},
+"16": {
+"n": 16,
+"p": [
+"(a) 0.5 marks for each of the following:",
+"- Name of the enzyme: BamHI",
+"- The convention used to name a restriction enzyme is the first letter comes from the genus (Bacillus) and next two letters from the species (amyloliquefaciens).",
+"- The fourth letter refers to the strain (strain H).",
+"- The roman number in the end indicating the order in which the enzyme was isolated from the strain (first enzyme).",
+"(b)",
+"5’-G | G A T C C-3’",
+"3’-C C T A | G-5’"
+],
+"pages": [
+17
+]
+},
+"17": {
+"n": 17,
+"p": [
+"(a) 0.5 marks each for the correct name and its definition:",
+"- biopiracy",
+"- refers to the use of bio-resources by multinational companies and other organisations without proper authorisation from the countries and people concerned without compensatory payment.",
+"(b) 0.5 marks each for the following:",
+"- authorisation",
+"- compensation",
+"(c) 0.5 marks each for any two correct points such as:",
+"- Benefits of bio-resources should be shared between developed and developing countries.",
+"- Implementing laws for issues such as patent terms emergency provisions and research and development initiative.",
+"[Marks to be awarded for any other correct answer]"
+],
+"pages": [
+17,
+18
+]
+},
+"18": {
+"n": 18,
+"p": [
+"(a) Animals that have had their DNA manipulated to possess and express an extra (foreign) gene are transgenic animals.",
+"(b) Since embryonic stem cells are undifferentiated, they have the capability of forming all other cells of the body with their specialised functions and the inserted foreign gene."
+],
+"pages": [
+18
+]
+},
+"19": {
+"n": 19,
+"p": [
+"(a) GEAC (Genetic Engineering Approval Committee)",
+"OR",
+"GEAC (Genetic Engineering Appraisal Committee)",
+"[No marks to be awarded if the full form is not mentioned]",
+"(b) 0.5 marks each for the following:",
+"- Provide decisions regarding the validity of GM research.",
+"- Ensure the safety of introducing GM-organisms for public services",
+"[Accept any other valid point]"
+],
+"pages": [
+18
+]
+},
+"20": {
+"n": 20,
+"p": [
+"(a) The marker acts as reference to identify the size of the fragments that are visible on the gel.",
+"(b) 0.5 marks each for identification and justification:",
+"- Sample C belonged to David.",
+"- David followed the procedure properly and so can see two correct bands (200 bp of the fragment and 450 bp of the remaining vector).",
+"- Sample B belonged to Kavya",
+"- Since enzyme B does not cut the vector, it remained intact when run on the gel."
+],
+"pages": [
+18,
+19
+]
+},
+"21": {
+"n": 21,
+"p": [
+"(a) Anaerobic organisms",
+"Reason - since the aerator ensures supply of oxygen for aerobic organisms to respire and function, anaerobic organisms will not need this to carry out life processes.",
+"(b) Q - stirrer/agitator",
+"Purpose - The stirrer facilitates even mixing and oxygen availability throughout the bio-reactor.",
+"(c) to maintain temperature throughout the process"
+],
+"pages": [
+19
+]
+},
+"22": {
+"n": 22,
+"p": [
+"(a) Bt toxins exists as inactive protoxins when produced by the plant and become active only when they are ingested by insects.",
+"(b) 0.5 marks for each of the following points:",
+"- A plant/part of plant producing bt toxins is ingested by an insect.",
+"- The inactive protoxin form of the bt toxin gets converted into an active form of toxin due to the alkaline pH of the gut which solubilises the crystals.",
+"- The activated toxin binds to the surface of midgut epithelial cells and create pores.",
+"- These pores cause cell swelling and lysis and eventually cause death of the insect."
+],
+"pages": [
+19
+]
+},
+"23": {
+"n": 23,
+"p": [
+"(a) 0.5 marks for each of the following components along with their purpose:",
+"- a cloning site with the cryIAb gene inserted in it to produce the toxin",
+"- a selectable marker such as an antibiotic resistance gene for selection of colonies with the recombinant plasmid",
+"- an origin of replication so that the plasmid can replicate and make copies",
+"[no marks to be awarded for component if purpose is not mentioned]",
+"(b) Ti plasmid from Agrobacterium tumifaciens"
+],
+"pages": [
+19
+]
+},
+"24": {
+"n": 24,
+"p": [
+"- True [1 mark]",
+"- Justification: Since dsRNA is double stranded, it cannot automatically bind to the mRNA. So the two strands must be separated so that a single stranded RNA is obtained which can bind to the single stranded mRNA, silencing it. [1 mark]"
+],
+"pages": [
+19
+]
+},
+"25": {
+"n": 25,
+"p": [
+"1 mark each for the following:",
+"- Insulin is a protein hormone.",
+"- If taken orally, they will get digested by pepsin and trypsin in the stomach and small intestine into their simpler forms, thereby losing their function."
+],
+"pages": [
+19,
+20
+]
+},
+"26": {
+"n": 26,
+"p": [
+"(a) ADA is caused due to the deletion of the gene coding for adenosine deaminase.",
+"(b) 0.5 marks each for the following methods:",
+"- bone marrow transplantation",
+"- enzyme replacement therapy",
+"- gene therapy",
+"(c) 0.5 marks for each of the following:",
+"Problem - all three methods are not completely curative.",
+"Way to overcome - introducing the gene coding for ADA from marrow cells into early embryonic cells could permanently cure the disorder."
+],
+"pages": [
+20
+]
+},
+"27": {
+"n": 27,
+"p": [
+"(a) 1 mark for any one correct reason such as:",
+"- Industrial production is expensive when compared to production through transgenic animals.",
+"- The components produced by transgenic animals have the possibility of being as close to the natural product as possible.",
+"(b) Transgenic animals are made that carry genes which make them more sensitive to toxic substances than non-transgenic animals allowing for results in lesser time."
+],
+"pages": [
+20
+]
+},
+"28": {
+"n": 28,
+"p": [
+"(a) 1 mark each for the following points:",
+"- Creating a Ti plasmid which have the sense and anti-sense RNA, the latter complimentary to the mRNA coding for the enzyme.",
+"- Introducing these plasmids into the host plant.",
+"- The sense and anti-sense RNA would combine to form a dsRNA",
+"- The two strands split and the anti-sense RNA binds to the mRNA coding for the enzyme causing the black discolouration, silencing it.",
+"(b) RNA interference (RNAi)"
+],
+"pages": [
+20
+]
+},
+"29": {
+"n": 29,
+"p": [
+"(a) Traditional hybridisation procedures very often lead to inclusion and multiplication of undesirable genes along with the desired genes.",
+"(b) Using rDNA technology, only the desired gene can be introduced into an organism without introducing other undesirable gene."
+],
+"pages": [
+20
+]
+},
+"30": {
+"n": 30,
+"p": [
+"- Dipti's experiment is more likely to succeed. [1 mark]",
+"- Since Anita introduce her gene as it is, it did not have an origin of replication to replicate on its own and would get degenerated over time. [1 mark]"
+],
+"pages": [
+20,
+21
+]
+},
+"31": {
+"n": 31,
+"p": [
+"(a) Correct illustration of the process - drawing 3 genes of interest from 2 sources, inserting them into a plasmid cut with the same restriction enzyme, introducing the plasmid into rice embryos/cells [2 marks]",
+"- Step by step description of the process with correct terminology [2 marks]",
+"(b) Ti plasmid",
+"(c) Ti plasmid can replicate well in the plant genome/Its genes can be expressed in the environment of the plant genome."
+],
+"pages": [
+21
+]
+},
+"32": {
+"n": 32,
+"p": [
+"(a) When DNA is extracted from several cells, it is much bigger in size than 800 base-pairs and is present in a larger volume and so can be seen with the naked eye.",
+"[Accept any other valid answer]",
+"(b) When stained with ethidium bromide and kept under UV light, the agarose gel should show a band of DNA corresponding to 800 base-pairs on the marker."
+],
+"pages": [
+21
+]
+},
+"33": {
+"n": 33,
+"p": [
+"(a) 0.5 marks each for the following:",
+"- The viral RNA is isolated and converted to a dsDNA structure.",
+"- The dsDNA so formed is inserted into an appropriate vector (Agrobacterium or viral vector).",
+"- The vectors are then introduced into the host plant where it transcribes the mRNA for this gene.",
+"- Whenever the virus infects the plant and injects its RNA into the host plant, the host plant transcribes the viral RNA.",
+"- The mRNA produced from the vector binds to the transcribed viral RNA.",
+"- This prevents the viral RNA from being transcribed and therefore survives in the host plant without infecting the plant.",
+"(b) 1 mark each for the following:",
+"- RNAi or RNA interference",
+"- RNAi helps in in-vitro silencing of a gene/set of genes so that they lose their function."
+],
+"pages": [
+21
+]
+},
+"34": {
+"n": 34,
+"p": [
+"(a) 1 mark each for each of the following step explained in a diagram:",
+"- From the amino acid sequence, the gene for growth hormone needs to be synthesized chemically.",
+"- The gene of interest is cut using a restriction enzyme and the same restriction enzyme is used to cut the vector within the lac gene.",
+"- The gene obtained is inserted into the vector using a ligase.",
+"- These are transformed into E.coli cells/host cells for production.",
+"(b) 0.5 marks each for the following:",
+"- In recombinants, since the lac gene is inactivated, after insertion of the gene of interest, it does not produce the β-galactosidase enzyme which results in colourless colonies when a chromogenic substrate is added.",
+"- In non-recombinants, since the lac gene is still active, it produced the enzyme β-galactosidase which results in blue colonies when a chromogenic substrate is added."
+],
+"pages": [
+21,
+22
+]
+},
+"35": {
+"n": 35,
+"p": [
+"(a) 0.5 marks for each of the following:",
+"- As the bacteria starts to grow, it uses up the oxygen in the system.",
+"- After a while, the oxygen gets used up and anaerobic respiration begins which leads to the formation of lactic acid, causing a decrease in the pH.",
+"(b) 0.5 marks for identification and 0.5 marks for the reason for any TWO of the following:",
+"- Oxygen delivery system: After the starter culture is added, oxygen is also added which will need a delivery system.",
+"- Stirrer: Once oxygen is added, the system would need to be mixed thoroughly so that oxygen is available throughout the bioreactor.",
+"- Sterilization unit: Milk needs to be sterilised before addition of the starter culture to remove any other microorganisms already present in it.",
+"[Accept any other valid answer]"
+],
+"pages": [
+22
+]
+},
+"36": {
+"n": 36,
+"p": [
+"(a) Well P contains the uncut vector whereas well Q contains the vector cut by a restriction enzyme.",
+"(b) The vector in well Q has been cut by a restriction enzyme that has two sites whereas the vector in well R has been cut either by different enzymes or by one enzyme that has more than two sites."
+],
+"pages": [
+22
+]
+},
+"37": {
+"n": 37,
+"p": [
+"Presence of antigen/antibodies to an antigen can be detected using ELISA.",
+"0.5 marks for each of the following:",
+"antigen from pollen",
+"IgE antibodies",
+"(c) P may have more antigen/antibodies as compared to Q."
+],
+"pages": [
+22
+]
+},
+"38": {
+"n": 38,
+"p": [
+"1 mark each for the following:",
+"- When a target gene gets inserted into a marker gene which has a restriction site, it inactivates the production of the marker",
+"- The absence of a characteristic that was coded for by the marker is useful in the detection of cells with the recombinant vectors.",
+"[Accept any other valid answer]"
+],
+"pages": [
+22,
+23
+]
+},
+"39": {
+"n": 39,
+"p": [
+"(a) They should be able to derive energy and produce organic matter from inorganic and non-living substances.",
+"[Accept any other valid answer]",
+"(b) Succession can be interrupted in the event of disturbances such as fire that convert a seral stage to an earlier stage or even lead to the elimination of species.",
+"[Accept any other valid answer]"
+],
+"pages": [
+24
+]
+},
+"40": {
+"n": 40,
+"p": [
+"(a) 0.5 marks for each correct answer:",
+"- increase in other predators, carnivores and herbivores in the area",
+"- imbalance in availability of food",
+"(b) 1 mark each for mentioning any one of the following:",
+"- decrease in fertility",
+"- early breakage of egg shells",
+"- thinning of eggshells"
+],
+"pages": [
+26
+]
+},
+"41": {
+"n": 41,
+"p": [
+"(a) exposes workers to hazardous and toxic substances during manual participation",
+"(b) reduces volume of the waste"
+],
+"pages": [
+26
+]
+},
+"42": {
+"n": 42,
+"p": [
+"(a) 1 mark for any correct answer such as:",
+"- sedimentation",
+"- filtration",
+"(b) in agricultural fields as organic manure",
+"(c) 1 mark for mentioning any one of the following:",
+"- increase of BOD",
+"- eutrophication"
+],
+"pages": [
+26
+]
+},
+"43": {
+"n": 43,
+"p": [
+"B."
+],
+"pages": [
+28
+]
+},
+"44": {
+"n": 44,
+"p": [
+"C. They control the cell-mediated response."
+],
+"pages": [
+28
+]
+},
+"45": {
+"n": 45,
+"p": [
+"(a) 1 mark each for the following:",
+"- Cocaine is usually consumed by snorting/smoking.",
+"- Both these actions involve the respiratory system and so cocaine consumption can interfere with the regular functioning of the respiratory tract.",
+"(b) 1 marks each for naming the correct drug as an example and 0.5 marks each for the explanation:",
+"- Heroin is a drug that acts as a depressant to the functioning of the nervous system and so it slows down bodily functions and makes an individual sleepy.",
+"- Cocaine is a drug that stimulates the nervous system thereby making an individual feel very energetic.",
+"[Accept any other valid answer]",
+"(c) 0.5 marks each for the following:",
+"- Using drugs chronically makes the body used to functioning in the presence of the drug.",
+"- Sudden removal of the drug from the body leads to the body asking for the drug through improper functioning or withdrawal symptoms."
+],
+"pages": [
+28
+]
+},
+"46": {
+"n": 46,
+"p": [
+"(a) 46",
+"(b) 0.5 marks for each step:",
+"- each primary oocyte is converted to primary follicle",
+"- primary follicles further develop to form secondary and tertiary follicles",
+"- the tertiary follicles are converted to secondary oocytes",
+"- initiated by the action of FSH at puberty"
+],
+"pages": [
+29
+]
+},
+"47": {
+"n": 47,
+"p": [
+"A. The BOD of sample P will be lesser than sample Q."
+],
+"pages": [
+30
+]
+},
+"48": {
+"n": 48,
+"p": [
+"C. Parental characters are found in each chromosome."
+],
+"pages": [
+35
+]
+},
+"49": {
+"n": 49,
+"p": [
+"A. A wardrobe"
+],
+"pages": [
+35
+]
+},
+"50": {
+"n": 50,
+"p": [
+"B. only S"
+],
+"pages": [
+35
+]
+},
+"51": {
+"n": 51,
+"p": [
+"C. R"
+],
+"pages": [
+35
+]
+},
+"52": {
+"n": 52,
+"p": [
+"C. Both rough and smooth colonies would be seen."
+],
+"pages": [
+35
+]
+},
+"53": {
+"n": 53,
+"p": [
+"C. P and R are true and R is the reason for P"
+],
+"pages": [
+35
+]
+},
+"54": {
+"n": 54,
+"p": [
+"B. Both A and R are true, but R is not the correct explanation for A."
+],
+"pages": [
+35
+]
+},
+"55": {
+"n": 55,
+"p": [
+"B. only R"
+],
+"pages": [
+35
+]
+},
+"56": {
+"n": 56,
+"p": [
+"0.5 marks each for the following:",
+"- Positively charged basic histone proteins combine to form a unit of 8 molecules called the histone cluster.",
+"- DNA is wrapped around the histone cluster to form a nucleosome.",
+"- Many such nucleosomes repeat to form a bead-in-a-string structure called the chromatin which are thread like bodies.",
+"- The chromatin is further packaged with the help of non-histone chromosomal proteins to fit into the nucleus.",
+"[Key words mandatory in the complete answer are highlighted]"
+],
+"pages": [
+35
+]
+},
+"57": {
+"n": 57,
+"p": [
+"1 mark for each correct step such as:",
+"- A nitrogenous base is linked to the OH of 1' C pentose sugar through a N- glycosidic linkage to form adenosine and cytidine nucleosides.",
+"- Next, a phosphate group is linked to OH of 5' C of a nucleoside through a phosphoester linkage, forming adenine and cytosine nucleotides.",
+"- The 3'C of adenine links to the 5'C of cytosine to form a 3'-5' phosphodiester linkage to form a dinucleotide.",
+"- In a similar manner, a dinucleotide is formed between thymine and guanine.",
+"- Finally, adenine forms two hydrogen bonds with thymine and cytosine forms three hydrogen bonds with guanine to form the dinucleotide base pairs."
+],
+"pages": [
+35
+]
+},
+"58": {
+"n": 58,
+"p": [
+"1 mark each for the following:",
+"Both processes involve the copying of a DNA molecule.",
+"Both processes take place in the nucleus of the cell.",
+"[Accept any other valid answer.]",
+"1 mark each for the following:",
+"location: DNA strands formed after replication continue to stay in the nucleus whereas mRNA formed after transcription moves/is exported to the cytoplasm.",
+"lifespan: DNA strands formed after replication continue to remain in the nucleus as long as the cell is living whereas mRNA is degraded after translation.",
+"(c) 0.5 marks each for the following:",
+"DNA replication: S phase",
+"DNA transcription: throughout the cell cycle"
+],
+"pages": [
+36
+]
+},
+"59": {
+"n": 59,
+"p": [
+"Since no Okazaki fragments are formed in PCR amplification, ligase is not required in the process.",
+"1 mark each for the following:",
+"In PCR, heat is used to denature/separate the dsDNA.",
+"DNA polymerase cannot withstand this high temperature and will denature.",
+"PCR can be used to amplify any sequence of nucleotides - RNA or DNA whereas DNA replication is only for DNA sequences.",
+"PCR can be used to amplify just one gene as well unlike DNA replication which involves duplication of the entire genome.",
+"[Accept any other valid answer]",
+"For a given sequence, DNA replication is much faster as all three steps (denaturation, annealing and replication) happen simultaneously whereas in PCR it happens one by one which takes longer.",
+"[Accept any other valid answer]"
+],
+"pages": [
+36
+]
+},
+"60": {
+"n": 60,
+"p": [
+"A possible complete answer:",
+"According to Chargaff's rule,",
+"If, C = 35%, then G = 35%",
+"If C and G make up 70% of the sequence then A and T will make up 30% So, A = T = 15%",
+"[0.5 marks for mentioning the rule",
+"0.5 marks for calculating the percentage of guanine nucleotides",
+"0.5 marks for calculating the percentage of A + T nucleotides",
+"0.5 marks for finding the percentage of adenine nucleotides]"
+],
+"pages": [
+37
+]
+},
+"61": {
+"n": 61,
+"p": [
+"1 mark for each correct point:",
+"It is considered efficient because they catalyse polymerisation of a large number of nucleotides in a very short time.",
+"They are highly accurate to avoid mutations.",
+"Even though the process needs a lot of energy the deoxyribose triphosphates act both as substrate and energy providers for the reaction as the two terminal phosphates are high-energy phosphates."
+],
+"pages": [
+37
+]
+},
+"62": {
+"n": 62,
+"p": [
+"(a) 0.5 marks for each of the following:",
+"can replicate",
+"should be stable",
+"allow for slow mutations",
+"ability to express itself",
+"(b) 0.5 marks for each comparison:",
+"Both, DNA and RNA can replicate.",
+"RNA is unstable when compared to DNA, due to the presence of the 2'-OH group at every nucleotide which makes it easily degradable.",
+"Both, DNA and RNA can mutate.",
+"Both can express themselves - RNA can do it directly by forming proteins whereas DNA can do it by forming an RNA first.",
+"[Award marks even if only the comparison between RNA and DNA is mentioned]"
+],
+"pages": [
+37
+]
+},
+"63": {
+"n": 63,
+"p": [
+"RNA polymerase is only capable of catalysing the process of elongation. It associates transiently with the initiation factor and the termination factor to initiate and terminate the transcription, respectively.",
+"The terminator sequence is located at the 3' end of the coding strand and can help identify the coding strand, the opposite of which is the template strand."
+],
+"pages": [
+37,
+38
+]
+},
+"64": {
+"n": 64,
+"p": [
+"(a) 1 mark each for the following:",
+"- Identify the complementary strand 3' - ATTGCTAGCATGTACCTA - 5'",
+"- Find the mRNA sequence:",
+"UAA CGA UCG UAC AUG GAU",
+"[Marks to be awarded if only the mRNA sequence is mentioned]",
+"(b) 0.5 marks each for the following:",
+"No",
+"The first codon of this sequence codes for a stop codon."
+],
+"pages": [
+38
+]
+},
+"65": {
+"n": 65,
+"p": [
+"A translation unit is the sequence of mRNA that codes for an amino acid sequence (polypeptide) with a start codon on one end and a stop codon on the other.",
+"[1 mark for mentioning all three parts. No marks are to be awarded for missing any of the parts of a unit]",
+"0.5 marks for each step:",
+"Charging of tRNA: Arginine is charged in the presence of ATP and linked to its specific tRNA molecule.",
+"The small subunit encounters the mRNA.",
+"The large subunit, which has two sites for tRNAs to bind, which have the initiator tRNA and the arginine tRNA bound to it.",
+"Here, methionine and arginine form a peptide bond with each other in the presence of a catalyst before the ribosome moves ahead."
+],
+"pages": [
+38
+]
+},
+"66": {
+"n": 66,
+"p": [
+"1 mark each for the following:",
+"Glucose in the body is used by cells to produce energy, which causes glucose levels in the blood to reduce and signal the pancreas to produce less insulin, thereby reducing the transcription and translation of genes coding for insulin.",
+"The presence of mutagens in the environment impacts the expression of genes related to growth such that excessive uncontrolled growth begins in some cells, leading to cancer.",
+"[Accept any other valid answer]"
+],
+"pages": [
+38
+]
+},
+"67": {
+"n": 67,
+"p": [
+"C. suspension"
+],
+"pages": [
+39
+]
+},
+"68": {
+"n": 68,
+"p": [
+"D. rainforests"
+],
+"pages": [
+39
+]
+},
+"69": {
+"n": 69,
+"p": [
+"C. Only the male parent is heterozygous."
+],
+"pages": [
+48
+]
+},
+"70": {
+"n": 70,
+"p": [
+"D. only P and R"
+],
+"pages": [
+48
+]
+},
+"71": {
+"n": 71,
+"p": [
+"C. use of true breeding parental lines"
+],
+"pages": [
+48
+]
+},
+"72": {
+"n": 72,
+"p": [
+"D. intermediate red"
+],
+"pages": [
+48
+]
+},
+"73": {
+"n": 73,
+"p": [
+"B. 2"
+],
+"pages": [
+48
+]
+},
+"74": {
+"n": 74,
+"p": [
+"C. 1:4:6:4:1"
+],
+"pages": [
+48
+]
+},
+"75": {
+"n": 75,
+"p": [
+"B. only R"
+],
+"pages": [
+48
+]
+},
+"76": {
+"n": 76,
+"p": [
+"D. 25%"
+],
+"pages": [
+48
+]
+},
+"77": {
+"n": 77,
+"p": [
+"D. cell division"
+],
+"pages": [
+48
+]
+},
+"78": {
+"n": 78,
+"p": [
+"D. pleiotropy"
+],
+"pages": [
+48
+]
+},
+"79": {
+"n": 79,
+"p": [
+"(a) Draws correct Punnett squares for F1 and F2 offsprings with the correct signs and ratios",
+"(b) Since the recessive parental trait is expressed without any blending in the F2 generation, the alleles from the parental pair separate or segregate from each other and only one allele is transmitted to the offspring.",
+"(c) 1 mark each for the following:",
+"- He would have arrived at a 1:1 ratio in the F1 generation",
+"- A trait would not disappear in F1 and reappear in F2."
+],
+"pages": [
+48
+]
+},
+"80": {
+"n": 80,
+"p": [
+"1 mark each for any two differences such as:",
+"- Sex determination in humans is of the XY type i.e the male has 2 different sex chromosomes (X and Y) and females have 2 copies of X chromosome whereas it is of the haplodiploid type in bees i.e, females are diploid and males are haploid (only one set of chromosomes)",
+"- Males in bees are produced by parthenogenesis and females by fertilization, whereas both male and female offspring in humans are produced by fertilization.",
+"- Sperm production by mitosis in bees and by meiosis in humans.",
+"[Accept any other point of difference]"
+],
+"pages": [
+48,
+49
+]
+},
+"81": {
+"n": 81,
+"p": [
+"(a) In Mendel's experiment, self-pollination would have led to unknown and undesirable results as the experiment would not have been controlled.",
+"(b) by the removal of stamen or anther from the flower bud"
+],
+"pages": [
+49
+]
+},
+"82": {
+"n": 82,
+"p": [
+"(a) 0.5 marks each for the following:",
+"- GG (homozygous)",
+"- Gg (heterozygous)",
+"(b) Punnett square for GG x gg with the correct result and interpretation [1.5 marks]",
+"Punnett square for Gg x gg with the correct result and interpretation [1.5 marks]",
+"(c) 0.5 marks each for the following:",
+"- test cross",
+"- A genetic cross between a homozygous recessive parent and a parent with unknown genotype to determine the genotype of the latter."
+],
+"pages": [
+49
+]
+},
+"83": {
+"n": 83,
+"p": [
+"100% of primary spermatocyte will have the X chromosome whereas 50% of the sperm cells will have the X chromosome.",
+"Since the spermatogonium undergoes mitosis the number of chromosomes remains the same in the daughter cell i.e all cells get all the chromosomes whereas when the primary spermatocyte undergoes meiosis, where the number of chromosomes divide, only half the cells get the X chromosome."
+],
+"pages": [
+49
+]
+},
+"84": {
+"n": 84,
+"p": [
+"(a) X-linked recessive transmission",
+"(b) 0.5 marks for each of the following:",
+"(i) male child: all will be unaffected",
+"female child: all will be carriers",
+"(ii) male child: half will be affected and half will be unaffected",
+"female child: half will be carriers and half will be unaffected"
+],
+"pages": [
+49
+]
+},
+"85": {
+"n": 85,
+"p": [
+"(a) 1 mark each for the following:",
+"- Aneuploidy is the loss or gain of an extra chromosome whereas polyploidy is the gain of an entire chromosome set(s).",
+"- Aneuploidy is common in humans whereas polyploidy is common in plants.",
+"[Accept any other valid point of difference]",
+"(b) 0.5 marks each for the following:",
+"Aneuploidy - anaphase",
+"Polyploidy - anaphase/cytokinesis"
+],
+"pages": [
+49,
+50
+]
+},
+"86": {
+"n": 86,
+"p": [
+"(a) Genotype of gametes: ABC, ABc, AcB, aBC, Abc, abC, aBc, abc",
+"(b) Number of offsprings: 64",
+"Reason: Since 8 gametes will be produced by each parent, the cross will result in 8x8 = 64 offsprings",
+"[1 mark each for the correct number of offsprings and the reason]",
+"(c) 2 offsprings will be homozygous for all traits [1 mark]",
+"0.5 marks for each of the following:",
+"- inflated, green pods with round seeds",
+"- constricted, yellow pods with wrinkled seeds"
+],
+"pages": [
+50
+]
+},
+"87": {
+"n": 87,
+"p": [
+"[marks to be given only if the mode of inheritance is mentioned]",
+"(a) Since colour blindness is an X-linked recessive disorder, a colour blind male will share the normal Y chromosome and the colour blind mother will share a chromosome with the colour blindness trait to the child, making him a carrier but having normal vision.",
+"(b) A colour blind male will transfer the normal Y chromosome and the mother with normal vision will transfer a chromosome with the normal vision trait to the child so the child will not be a carrier too."
+],
+"pages": [
+50
+]
+},
+"88": {
+"n": 88,
+"p": [
+"(a) 0.5 marks for each of the following:",
+"son: will have Rett syndrome",
+"daughter: will have Rett syndrome",
+"(b) 0.5 marks for each of the following:",
+"son: will not have Rett syndrome",
+"daughter: will have Rett syndrome"
+],
+"pages": [
+50
+]
+},
+"89": {
+"n": 89,
+"p": [
+"0.5 marks each for any TWO points of difference such as:",
+"- Klinefelter's syndrome is caused due to the presence of an additional copy of the X chromosome whereas Turner's syndrome is caused due to the absence of an X chromosome.",
+"- Klinefelter's syndrome occurs in both genders whereas Turner's syndrome is found in females.",
+"[Accept any other valid point]",
+"0.5 marks each for any TWO similarities such as:",
+"- Both are chromosomal disorders related to the sex chromosomes",
+"- In both disorders, the individuals are sterile.",
+"[Accept any other valid point]"
+],
+"pages": [
+50,
+51
+]
+},
+"90": {
+"n": 90,
+"p": [
+"1 mark for drawing the Punnett square and 1 mark for identifying both the parental genotypes correctly.",
+"- Child can have any of the four blood groups - IAi, IBi, IAIB, ii",
+"IB i",
+"IA IAIB IBi",
+"i IAi Ii",
+"- The parent genotypes would have to be IAi, IBi"
+],
+"pages": [
+51
+]
+},
+"91": {
+"n": 91,
+"p": [
+"Punnett grid [1 mark]",
+"XH | Xh",
+"Xh XHXh XhXh",
+"Y XHY XhY",
+"Genotypic ratio [0.5 marks]",
+"1 XHXh: 1XhXh: 1XHY: 1XhY",
+"Phenotypic ratio [1.5 marks]",
+"1 female with muscular dystrophy: 1 carrier female: 1 male with muscular dystrophy: 1 normal male",
+"OR",
+"50% offsprings with muscular dystrophy: 50% without muscular dystrophy",
+"OR",
+"50% offsprings with muscular dystrophy: 25% normal: 25% carriers"
+],
+"pages": [
+51
+]
+},
+"92": {
+"n": 92,
+"p": [
+"(a) 0.5 marks for each of the following:",
+"- wwTT",
+"- wwTt",
+"(b) She will need to perform a test cross with a purple axial flower that are homozygous for both alleles.",
+"(c) 1 mark for each grid and 0.5 marks for each inference:",
+"Possibility 1: wwTt x wwtt",
+"wT | wt | wT | wt",
+"wt wwTt wwtt wwTt wwtt",
+"wt wwTt wwtt wwTt wwtt",
+"wt wwTt wwtt wwTt wwtt",
+"wt wwTt wwtt wwTt wwtt",
+"- Inference: If the genotype of the unknown flower is wwTt then only 50% progeny will have purple terminal flowers.",
+"Possibility 2: wwTT x wwtt",
+"wT | wT | wT | wT",
+"wt wwTt wwTt wwTt wwTt",
+"wt wwTt wwTt wwTt wwTt",
+"wt wwTt wwTt wwTt wwTt",
+"wt wwTt wwTt wwTt wwTt",
+"- Inference: If the genotype of the unknown flower is wwTT only then all progeny will have purple terminal flowers."
+],
+"pages": [
+51,
+52
+]
+},
+"93": {
+"n": 93,
+"p": [
+"Probability of offspring being homozygous for sickle cell anemia - 0%",
+"Heterozygous (Aa) for sickle cell anemia.",
+"co-dominance - as both parental alleles are expressed in the offspring"
+],
+"pages": [
+52
+]
+},
+"94": {
+"n": 94,
+"p": [
+"(a) 0.5 marks each for the following:",
+"Pedigree analysis can be done to analyse the inheritance of thalassemia in her family.",
+"It is the study and representation of the family history with respect to inheritance of a particular trait.",
+"1 mark for correct drawing of the pedigree and 1 mark for the correct symbols.",
+"Autosome linked recessive trait [1 mark]",
+"Justification: This is an autosome-linked recessive blood disease transmitted from parents to the offspring when both the partners are unaffected carriers for the gene. [1 mark]"
+],
+"pages": [
+52,
+53
+]
+},
+"95": {
+"n": 95,
+"p": [
+"(a) 0.5 marks each for the following:",
+"F1 generation genotype: all RR'",
+"F1 generation phenotype: all roan cows",
+"F2 generation genotype: 1RR:2RR':1R'R'",
+"F2 generation phenotype: 1 red hair cow, 2 roan hair cows, 1 white hair cow.",
+"(b) 0.5 marks each for the following:",
+"codominance",
+"both alleles are equally expressed in the offsprings"
+],
+"pages": [
+53
+]
+},
+"96": {
+"n": 96,
+"p": [
+"1 mark each for the following:",
+"Drosophila can be grown on a simple synthetic medium making growth faster and more controlled whereas pea plants were grown naturally, making growth slower and unpredictable.",
+"Drosophila complete their life cycle in about two weeks whereas pea plants take 10-12 weeks.",
+"In Drosophila, there is a clear differentiation of the sexes whereas pea plants are bisexual."
+],
+"pages": [
+53
+]
+},
+"97": {
+"n": 97,
+"p": [
+"1 mark for any one reason such as:",
+"In every generation, there is an affected individual. OR",
+"An affected offspring has an affected parent.",
+"0.5 marks each for the following:",
+"Affected individual - heterozygous dominant OR Aa",
+"Unaffected individual - homozygous recessive OR aa"
+],
+"pages": [
+53,
+54
+]
+},
+"98": {
+"n": 98,
+"p": [
+"(a) 1 mark for each correct answer:",
+"X-linked recessive disorder",
+"The affected mother has all affected male children but female children are not affected.",
+"(b) 0.5 marks each for the following:",
+"heterozygous",
+"female"
+],
+"pages": [
+54
+]
+},
+"99": {
+"n": 99,
+"p": [
+"(a) 0.5 marks each for the following:",
+"pleiotropy",
+"One gene is affecting multiple organs and therefore contributing to multiple phenotypes.",
+"[Accept any other valid answer]",
+"(b) 0.5 marks each for the following:",
+"recessive disorder",
+"Expression of the trait is skipping generations so it cannot be dominant.",
+"[Accept any other valid answer]",
+"(c) 0.5 marks each for the following:",
+"II-2 - Cc III-2 - Cc"
+],
+"pages": [
+54
+]
+},
+"100": {
+"n": 100,
+"p": [
+"(a) 0.5 marks for each of the following:",
+"may or may not have an impact on reproductive features",
+"short stature with a small round head",
+"[Accept any other valid answer]",
+"(b) 0.5 marks each for the following:",
+"category: chromosomal disorders/aneuploidy",
+"cause: failure of segregation of chromatids during cell division"
+],
+"pages": [
+54
+]
+},
+"101": {
+"n": 101,
+"p": [
+"(a) 0.5 marks for each correct answer:",
+"Mitosis occurs in eukaryotic cells while binary fission occurs in prokaryotic cells.",
+"In binary fission, the genetic material is simply cut into two halves / there",
+"is no spindle formation while in mitosis, spindle formation divides the nuclear material.",
+"(b) - Yes. [0.5 marks]",
+"- The parental genetic material is divided into two and passed on to the daughter cells formed by binary fission. [0.5 marks]"
+],
+"pages": [
+56
+]
+},
+"102": {
+"n": 102,
+"p": [
+"A. increase in infant mortality rate"
+],
+"pages": [
+59
+]
+},
+"103": {
+"n": 103,
+"p": [
+"D. detection of genetic disorders"
+],
+"pages": [
+59
+]
+},
+"104": {
+"n": 104,
+"p": [
+"A. Both A and R are true, and R is a correct explanation of A."
+],
+"pages": [
+59
+]
+},
+"105": {
+"n": 105,
+"p": [
+"1 mark each for any two of the following:",
+"If pregnancy is continued, it would threaten the mental, emotional, and physical well-being of the pregnant woman.",
+"There is possibility that the infant would suffer from physical or mental abnormalities as to be seriously handicapped.",
+"The pregnancy is unwanted by the pregnant woman.",
+"[Accept any other valid answer.]"
+],
+"pages": [
+59
+]
+},
+"106": {
+"n": 106,
+"p": [
+"(a) 0.5 mark for each of the following:",
+"The statement is false.",
+"Contraceptives like IUDs and pills do NOT protect against STDs.",
+"(b) 0.5 mark for each of the following:",
+"The statement is true.",
+"No medicines or devices are used in natural birth control options such as periodic abstinence, lactational amenorrhea, and coitus interruptus."
+],
+"pages": [
+59
+]
+},
+"107": {
+"n": 107,
+"p": [
+"0.5 marks for each contraceptive method and 0.5 marks for each working principle:",
+"Method: condoms",
+"Working: act as a barrier between sperms and ovum",
+"Method: sterilisation/surgical method/vasectomy",
+"Working: blocks the transport of sperm to the urethra",
+"[Accept any other valid answer.]"
+],
+"pages": [
+59
+]
+},
+"108": {
+"n": 108,
+"p": [
+"C. only P and R"
+],
+"pages": [
+62
+]
+},
+"109": {
+"n": 109,
+"p": [
+"0.5 marks for each correct answer:",
+"(a) pollen grain",
+"(b) ovule"
+],
+"pages": [
+62
+]
+},
+"110": {
+"n": 110,
+"p": [
+"1 mark each for mentioning the following:",
+"- The pollen grain needs to be transferred to the stigma. Hence, smaller size makes it easier for the movement.",
+"- The ovule develops into the seed and supports the growing embryo. The supporting cells provide nourishment to the growing embryo."
+],
+"pages": [
+62
+]
+},
+"111": {
+"n": 111,
+"p": [
+"(a) 0.5 marks for each correct answer:",
+"- compulsory for bisexual flowers",
+"- not required in case of unisexual flowers",
+"(b) to prevent unwanted cross pollination in unisexual flowers"
+],
+"pages": [
+62
+]
+},
+"112": {
+"n": 112,
+"p": [
+"(a) 0.5 marks for each correct name:",
+"- embryo",
+"- endosperm",
+"(b) 1 mark for each correct answer:",
+"- The embryo is represented by the entire pea seed.",
+"- The endosperm is consumed by the developing embryo and cannot be identified as such."
+],
+"pages": [
+62
+]
+},
+"113": {
+"n": 113,
+"p": [
+"(a) 0.5 marks for each correct name:",
+"-banana: parthenocarpy",
+"- citrus fruits: apomixis",
+"(b) 1 mark for each correct similarity and difference respectively:",
+"Similarity: Both are asexual modes of reproduction.",
+"Difference: Apomixis is a process of seed formation while parthenocarpy creates seedless fruits."
+],
+"pages": [
+62
+]
+},
+"114": {
+"n": 114,
+"p": [
+"to collect nectar"
+],
+"pages": [
+62
+]
+},
+"115": {
+"n": 115,
+"p": [
+"D. A is false, but R is true."
+],
+"pages": [
+66
+]
+},
+"116": {
+"n": 116,
+"p": [
+"D. The genetic mother can undergo multiple rounds of super ovulation."
+],
+"pages": [
+66
+]
+},
+"117": {
+"n": 117,
+"p": [
+"D. comparing the yield against a reference cultivar"
+],
+"pages": [
+66
+]
+},
+"118": {
+"n": 118,
+"p": [
+"D. They are unrelated animals of the same breed."
+],
+"pages": [
+66
+]
+},
+"119": {
+"n": 119,
+"p": [
+"C. Statement I is true, but statement II is false."
+],
+"pages": [
+66
+]
+},
+"120": {
+"n": 120,
+"p": [
+"D. interspecific hybridisation"
+],
+"pages": [
+66
+]
+},
+"121": {
+"n": 121,
+"p": [
+"B. They lack cell wall."
+],
+"pages": [
+66
+]
+},
+"122": {
+"n": 122,
+"p": [
+"1 mark for each of the following:",
+"Collection of variability: The team will need to collect and preserve all the different wild varieties, species and relatives of the cultivated species (followed by their evaluation of their characteristics) for effective exploitation of natural genes available in the populations.",
+"Evaluation and selection of parents: The germplasm is evaluated so as to",
+"identify plants with a desirable combination of characteristics. These parents are multiplied to create pure lines.",
+"Cross hybridisation among the selected parents: The parents are cross hybridized to produce variants with the desired characteristics.",
+"Selection and testing of the best recombinants: Since all offspring may not have the desired characteristics, it is important to select those that have the desired combination from among all the progeny. These are self-crossed for several generations till homozygous plants are obtained for testing."
+],
+"pages": [
+66
+]
+},
+"123": {
+"n": 123,
+"p": [
+"step I",
+"Genetic variability is introduced by artificial means.",
+"0.5 marks for each of the following:",
+"exposure to chemicals",
+"exposure to radiation",
+"[Award marks for any other relevant answer.]"
+],
+"pages": [
+66
+]
+}
+}
+}

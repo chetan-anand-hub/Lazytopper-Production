@@ -1,0 +1,47 @@
+[
+ {
+  "id": "C12B-PYQ-2022-57-2-3-01",
+  "source": "board",
+  "qNo": "Q1",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "A patient who has undergone an organ transplant is put on 'immunosuppressant'. Name the 'immunosuppressant' and its source organism.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Cyclosporin A.",
+   "[1 mark] Trichoderma polysporum (a fungus)."
+  ],
+  "finalAnswer": "Cyclosporin A. Trichoderma polysporum (a fungus)."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-3-08",
+  "source": "board",
+  "qNo": "Q8",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Human insulin and vaccine production",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Development of recombinant DNA technology has made the expression of protective protein antigens (to be used as 'vaccines') in heterologous systems/bacteria or any other organism. Give an example of a vaccine developed by such a technology and the host used.\n(b) Explain how a humoral immunity system gets into action when a foreign antigen enters into a human body.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] (a) Vaccine: hepatitis B vaccine.",
+   "[1 mark] Host: yeast.",
+   "[1 mark] (b) B-lymphocytes produce an army of proteins, the antibodies, into the blood to fight the foreign antigen."
+  ],
+  "finalAnswer": "(a) Vaccine: hepatitis B vaccine. Host: yeast. (b) B-lymphocytes produce an army of proteins, the antibodies, into the blood to fight the foreign antigen."
+ }
+]

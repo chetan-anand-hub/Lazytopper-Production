@@ -1,0 +1,667 @@
+== p2
+1 011111111111111111111111111111112
+2 57/5/1      _________
+3 [ ]
+4 (i)
+5 (ii)
+6 (iii)
+7 (iv)
+8 (v)
+9 (vi)
+10 (ix)
+11 (x)
+12 161=16
+13 1.
+14 P
+15 Q
+16 R
+17 S
+18 (A)
+19 (B)
+20 (C)
+21 (D)
+22 P
+23 Q
+24 R
+25 S
+== p3
+26 011111111111111111111111111111112
+27 57/5/1       _________
+28 General Instructions :
+29 Read the following instructions carefully and follow them :
+30 (i)
+31 This question paper contains 33 questions. All questions are compulsory.
+32 (ii)
+33 Question paper is divided into five sections – Sections A, B, C, D and E.
+34 (iii)
+35 Section A – questions number 1 to 16 are Multiple Choice Type questions.
+36 Each question carries 1 mark.
+37 (iv)
+38 Section B – questions number 17 to 21 are Very Short Answer Type questions.
+39 Each question carries 2 marks.
+40 (v)
+41 Section C – questions number 22 to 28 are Short Answer Type questions. Each
+42 question carries 3 marks.
+43 (vi)
+44 Section D – questions number 29 and 30 are Case-Based questions. Each
+45 question carries 4 marks. Each question has subparts with internal choice in
+46 one of the subparts.
+47 (vii)
+48 Section E – questions number 31 to 33 are Long Answer Type questions. Each
+49 question carries 5 marks.
+50 (viii) There is no overall choice. However, an internal choice has been provided in
+51 Sections B, D and E of the question paper. A candidate has to write answer for
+52 only one of the alternatives in such questions.
+53 (ix)
+54 Kindly note that there is a separate question paper for Visually Impaired
+55 Candidates.
+56 (x)
+57 Wherever necessary, neat and properly labelled diagrams should be drawn.
+58 SECTION A
+59 Questions no. 1 to 16 are Multiple Choice Type Questions, carrying 1 mark
+60 each. Choose the best option.
+61 161=16
+62 1.
+63 Identify the parts P, Q, R, S in the figure given below and select the
+64 option in the correct order.
+65 P
+66 Q
+67 R
+68 S
+69 (A)
+70 Seed
+71 Thalamus
+72 Mesocarp
+73 Endocarp
+74 (B)
+75 Thalamus
+76 Seed
+77 Endocarp
+78 Mesocarp
+79 (C)
+80 Seed
+81 Thalamus
+82 Endocarp
+83 Mesocarp
+84 (D)
+85 Thalamus
+86 Seed
+87 Mesocarp
+88 Endocarp
+89 P
+90 Q
+91 R
+92 S
+== p4
+93 011111111111111111111111111111112
+94 57/5/1      _________
+95 [ ]
+96 2.
+97 (A)
+98 (B)
+99 (C)
+100 (D)
+101 3.
+102 (A)
+103 48
+104 (B)
+105 64
+106 (C)
+107 96
+108 (D)
+109 192
+110 4.
+111 (A)
+112 25%
+113 (B)
+114 50%
+115 (C)
+116 75%
+117 (D)
+118 100%
+== p5
+119 011111111111111111111111111111112
+120 57/5/1       _________
+121 2.
+122 The foetal ejection reflex in human triggers the release of _________
+123 hormone from __________.
+124 Fill in the blanks by choosing right option.
+125 (A)
+126 oxytocin, foetal pituitary
+127 (B)
+128 oxytocin, maternal pituitary
+129 (C)
+130 human chorionic gonadotropin, placenta
+131 (D)
+132 progesterone, corpus luteum
+133 3.
+134 A DNA molecule is 160 base pairs long. It has 30% Guanine. How many
+135 Adenine bases are present in this DNA molecule ?
+136 (A)
+137 48
+138 (B)
+139 64
+140 (C)
+141 96
+142 (D)
+143 192
+144 4.
+145 In Pisum sativum, the flower colour may be violet (V) or white (v). What
+146 proportion of the offspring in a cross of ‘VV’  ‘vv’ would be expected to be
+147 violet ?
+148 (A)
+149 25%
+150 (B)
+151 50%
+152 (C)
+153 75%
+154 (D)
+155 100%
+== p6
+156 011111111111111111111111111111112
+157 57/5/1      _________
+158 [ ]
+159 5.
+160 (A)
+161 (B)
+162 (C)
+163 (D)
+164 6.
+165 (i)
+166 (ii)
+167 (iii)
+168 (A)
+169 (i), (ii), (iii)
+170 (B)
+171 (i), (iii), (ii)
+172 (C)
+173 (ii), (iii), (i)
+174 (D)
+175 (ii), (i), (iii)
+== p7
+176 011111111111111111111111111111112
+177 57/5/1       _________
+178 5.
+179 In a human female, menstrual cycle of 28 days is represented by the
+180 diagram given below.
+181 Select the correct statement related with this diagram.
+182 (A)
+183 Primary follicle of ovary matures into Graafian follicle in phase II.
+184 (B)
+185 The hormone secreted in large amounts in phase III is also
+186 responsible for maintaining pregnancy in human females.
+187 (C)  Corpus luteum secretes progesterone in phase I, however it
+188 degenerates completely in phase III.
+189 (D)
+190 Both (A) and (B).
+191 6.
+192 Arrange the following in the correct sequence of their evolution and select
+193 the correct option :
+194 (i)
+195 Seaweed
+196 (ii)
+197 Invertebrates
+198 (iii)
+199 Jawless fish
+200 Options :
+201 (A)
+202 (i), (ii), (iii)
+203 (B)
+204 (i), (iii), (ii)
+205 (C)
+206 (ii), (iii), (i)
+207 (D)
+208 (ii), (i), (iii)
+== p8
+209 011111111111111111111111111111112
+210 57/5/1      _________
+211 [ ]
+212 7.
+213 (A)
+214 (B)
+215 (C)
+216 (D)
+217 8.
+218 5 C — T – G – C – A — G 3
+219 3 G —
+220 A – C – G – T — C 5
+221 (A)
+222 5 C – T – G
+223 C – A – G 3
+224 3 G – A – C – G – T
+225 C 5
+226 (B)
+227 5 C – T
+228 G – C – A – G 3
+229 3 G – A – C – G
+230 T – C 5
+231 (C)
+232 5 C – T – G – C
+233 A – G 3
+234 3 G – A – C – G
+235 T – C 5
+236 (D)
+237 5 C – T – G – C – A
+238 G 3
+239 3 G
+240 A – C – G – T – C 5
+241 9.
+242 (A)
+243 (B)
+244 (C)
+245 (D)
+246 10.
+247 (A)
+248 (B)
+249 (C)
+250 (D)
+== p9
+251 011111111111111111111111111111112
+252 57/5/1       _________
+253 7.
+254 Monascus purpureus is a yeast used commercially in the production of
+255 which one of the following ?
+256 (A)
+257 Ethanol
+258 (B)
+259 Streptokinase
+260 (C)
+261 Citric acid
+262 (D)
+263 Statins
+264 8.
+265 Given below is the restriction site of a restriction endonuclease Pst I and
+266 the cleavage sites on a DNA molecule.
+267 5 C — T – G – C – A — G 3
+268 3 G —
+269 A – C – G – T — C 5
+270 Choose the option that gives the correct resultant fragments.
+271 (A)
+272 5 C – T – G
+273 C – A – G 3
+274 3 G – A – C – G – T
+275 C 5
+276 (B)
+277 5 C – T
+278 G – C – A – G 3
+279 3 G – A – C – G
+280 T – C 5
+281 (C)
+282 5 C – T – G – C
+283 A – G 3
+284 3 G – A – C – G
+285 T – C 5
+286 (D)
+287 5 C – T – G – C – A
+288 G 3
+289 3 G
+290 A – C – G – T – C 5
+291 9.
+292 Choose a correct option that shows an interaction in which one species
+293 benefits while the other is neither harmed nor benefitted.
+294 (A)
+295 Mycorrhizal associations between fungi and roots of higher plants
+296 (B)
+297 Sea anemone and clownfish
+298 (C)
+299 Abingdon tortoises and goats in the Galapagos Island
+300 (D)
+301 Cuscuta on hedge plants
+302 10.
+303 Transgenic animals have their genetic material manipulated. Select the
+304 correct option in reference to transgenic animals.
+305 (A)
+306 Foreign DNA and RNA are present in their cells.
+307 (B)
+308 Foreign RNA is present in all of their cells.
+309 (C)
+310 Foreign DNA is present in all of its cells.
+311 (D)
+312 Foreign RNA is present in some of its cells.
+== p10
+313 011111111111111111111111111111112
+314 57/5/1      _________
+315 [ ]
+316 11.
+317 (A)
+318 (B)
+319 (C)
+320 (D)
+321 12.
+322 (A)
+323 (B)
+324 (C)
+325 (D)
+326 (A)
+327 (B)
+328 (C)
+329 (D)
+330 13.
+331 14.
+== p11
+332 011111111111111111111111111111112
+333 57/5/1       _________
+334 11.
+335 Select the odd option in the context of convergent evolution.
+336 (A)
+337 Eyes of Octopus and Mammals
+338 (B)
+339 Flippers of Penguins and Dolphins
+340 (C)
+341 Flying Squirrel and Flying Phalanger
+342 (D)
+343 Thorns of Bougainvillea and Tendrils of Cucurbita
+344 12.
+345 Which of the following fish led to the extinction of an ecologically unique
+346 assemblage of more than 200 species of cichlid fish in Lake Victoria of
+347 East Africa ?
+348 (A)
+349 Catla Catla
+350 (B)
+351 Dogfish
+352 (C)
+353 Nile Perch
+354 (D)
+355 African Catfish
+356 For Questions number 13 to 16, two statements are given – one labelled as
+357 Assertion (A) and the other labelled as Reason (R). Select the correct answer to
+358 these questions from the codes (A), (B), (C) and (D) as given below.
+359 (A)
+360 Both Assertion (A) and Reason (R) are true and Reason (R) is the
+361 correct explanation of the Assertion (A).
+362 (B)
+363 Both Assertion (A) and Reason (R) are true, but Reason (R) is not
+364 the correct explanation of the Assertion (A).
+365 (C)
+366 Assertion (A) is true, but Reason (R) is false.
+367 (D)
+368 Assertion (A) is false, but Reason (R) is true.
+369 13.
+370 Assertion (A) : The embryo with 8 to 16 blastomeres is called a morula.
+371 Reason (R) :
+372 The morula continues to divide and transform into
+373 trophoblast.
+374 14.
+375 Assertion (A) : Repetitive sequences make up a very large portion of
+376 human genome.
+377 Reason (R) :
+378 Repetitive sequences do not have direct coding functions
+379 in the genome.
+== p12
+380 011111111111111111111111111111112
+381 57/5/1      _________
+382 [ ]
+383 15.
+384 16.
+385 17.
+386 (i)
+387 (ii)
+388 18.
+389 19.
+390 20.
+391 21.
+== p13
+392 011111111111111111111111111111112
+393 57/5/1       _________
+394 15.
+395 Assertion (A) : Trichoderma species are free living fungi that are very
+396 common in the root ecosystems.
+397 Reason (R) :
+398 They are effective bio-control agents of several plant
+399 pathogens.
+400 16.
+401 Assertion (A) : The use of chitinase enzyme is necessary for the
+402 separation of DNA from yeast cells but not in the case of
+403 Spirogyra.
+404 Reason (R) :
+405 Fungal cell wall is made up of fungal chitin.
+406 SECTION B
+407 17.
+408 (a)
+409 Mention the functions of each of the following :
+410 (i)
+411 Tassels of Corn Cob
+412 (ii)
+413 Scutellum
+414 OR
+415 (b)
+416 Farmers prefer apomictic seeds over hybrid seeds. Give any two
+417 reasons.
+418 18.
+419 Define the term ‘amniocentesis’. Why has the government imposed a
+420 statutory ban in spite of its importance in the medical field ?
+421 19.
+422 Name the lymphoid organ that acts as a large reservoir of erythrocytes.
+423 Explain its role as a lymphoid organ.
+424 20.
+425 (a)
+426 Suggest how a virus-free healthy plant can be obtained from a
+427 diseased sugarcane plant.
+428 OR
+429 (b)
+430 In order to force bacteria to take up the recombinant DNA, they
+431 must be made competent. Explain how it can be achieved.
+432 21.
+433 (a)
+434 Differentiate between grazing food chain and detritus food chain.
+435 OR
+436 (b)
+437 Ecological pyramids are widely accepted but they still have some
+438 limitations. Write any two limitations.
+== p14
+439 011111111111111111111111111111112
+440 57/5/1      _________
+441 [ ]
+442 22.
+443 23.
+444 24.
+== p15
+445 011111111111111111111111111111112
+446 57/5/1       _________
+447 SECTION C
+448 22.
+449 List any three outbreeding devices that flowering plants have
+450 developed for cross-pollination and explain how they help to encourage
+451 cross-pollination.
+452 23.
+453 Draw a labelled diagram of a ‘replicating fork’ showing the polarity. Why
+454 does DNA replication occur within such ‘fork’ ?
+455 24.
+456 Study the given chart showing evolution of plants. Answer the following
+457 questions :
+458 Moss
+459 Ferns
+460 Conifers
+461 Flowering
+462 plants
+463 Seed ferns
+464 Psilophyton
+465 Tracheophyte ancestors
+466 Chlorophyte ancestors
+467 (a)
+468 Identify the plant which acts as an immediate ancestor of both
+469 ferns and conifers.
+470 (b)
+471 Name the nearest ancestors of flowering plants.
+472 (c)
+473 Name the most primitive group of plants.
+474 (d)
+475 Psilophyton provides common ancestry to which classes ?
+476 (e)
+477 Name the common ancestor of psilophyton and seed ferns.
+478 (f)
+479 Name the common ancestor of mosses and tracheophytes.
+== p16
+480 011111111111111111111111111111112
+481 57/5/1      _________
+482 [ ]
+483 25.
+484 26.
+485 27.
+486 28.
+487 29.
+== p17
+488 011111111111111111111111111111112
+489 57/5/1       _________
+490 25.
+491 Mention a product of human welfare obtained with the help of each one of
+492 the following :
+493 (a)
+494 Saccharomyces cerevisiae
+495 (b)
+496 Propionibacterium shermanni
+497 (c)
+498 Aspergillus niger
+499 (d)
+500 Trichoderma polysporum
+501 (e)
+502 Acetobacter aceti
+503 (f)
+504 Streptococcus
+505 26.
+506 Transgenic animals are produced by man. Explain any three ways in
+507 which such animals can be beneficial to humans.
+508 27.
+509 Explain Gause’s ‘Competitive Exclusion Principle’ with the help of a
+510 suitable example.
+511 28.
+512 Explain the level of biodiversity at genetic, species and ecological levels
+513 with the help of one example each.
+514 SECTION D
+515 Questions No. 29 and 30 are Case-Based questions. Each question has
+516 3 sub-questions with internal choice in one sub-question.
+517 29.
+518 Read the following passage and answer the questions that follow :
+519 The process of copying genetic information from template strand of DNA
+520 into RNA is called transcription. It is mediated by RNA polymerase.
+521 Transcription takes place in the nucleus of eukaryotic cells. In
+522 transcription, only a segment of DNA and only one of the strands is
+523 copied into RNA.
+524 (a)
+525 Why is the strand of DNA with 3 ⎯⎯→ 5 polarity transcribed and
+526 not the other strand of 5 ⎯⎯→ 3 polarity ?
+== p18
+527 011111111111111111111111111111112
+528 57/5/1      _________
+529 [ ]
+530 (i)
+531 (ii)
+532 30.
+== p19
+533 011111111111111111111111111111112
+534 57/5/1       _________
+535 (b)
+536 (i) Why is hnRNA required to undergo splicing ?
+537 OR
+538 (b)    (ii) Mention the two additional processes which hnRNA needs to
+539 undergo after splicing to become functional.
+540 (c)
+541 Why is only one strand of the DNA transcribed ? Give two
+542 reasons.
+543 30.
+544 Read the following passage and answer the questions that follow :
+545 We know that plasmids and bacteriophages are the most commonly used
+546 vectors in biotechnology experiments. If we can link an alien piece of
+547 DNA to the plasmid DNA, the alien DNA can be multiplied equal to the
+548 copy number of the plasmid. Engineered vectors are used these days.
+549 Study the diagram of the E. coli cloning vector pBR322 and answer the
+550 questions that follow :
+551 (a)
+552 Why are plasmids and bacteriophages used as cloning vectors ?
+== p20
+553 011111111111111111111111111111112
+554 57/5/1      _________
+555 [ ]
+556 (i)
+557 + 1
+558 =1
+559 (I)
+560 (II)
+561 (ii)
+562 31.
+563 (i)
+564 (ii)
+565 32.
+566 (i)
+== p21
+567 011111111111111111111111111111112
+568 57/5/1       _________
+569 (b)
+570 (i)
+571 Identify :
+572 + 1
+573 =1
+574 (I)
+575 The gene in the cloning vector that controls the copy
+576 number of the vector.
+577 (II)
+578 The restriction site – C in the ‘rop’ gene.
+579 OR
+580 (b)    (ii) Identify and name two selectable markers shown in the
+581 diagram.
+582 (c)
+583 Name the two restriction sites each in the two genes you have
+584 identified as selectable markers.
+585 SECTION E
+586 31.
+587 (a)
+588 Briefly explain the events of fertilisation and implantation in an
+589 adult human female.
+590 OR
+591 (b)
+592 (i)
+593 Arrange the following hormones in sequence of their
+594 secretion in a pregnant woman :
+595 hCG; LH; FSH; Relaxin.
+596 (ii)
+597 Mention the source and the functions of the above mentioned
+598 hormones.
+599 32.
+600 (a)
+601 Work out separate monohybrid crosses up to F
+602 2 generation between
+603 two pea plants and two Antirrhinum plants, both having
+604 contrasting traits with respect to the colour of the flower. Comment
+605 on the patterns of inheritance in the crosses carried out in such two
+606 cases.
+607 OR
+608 (b)
+609 Answer the following questions :
+610 (i)
+611 How does a chromosomal disorder differ from a Mendelian
+612 disorder ? Write one example for each.
+613 (ii) Name the phenomenon that leads to situations like ‘XO’
+614 abnormality in humans. Also name this genetic disorder.
+615 How are individuals with an XO chromosomal abnormality
+616 affected ? Write its symptoms as well as karyotype.
+== p22
+617 011111111111111111111111111111112
+618 57/5/1      _________
+619 [ ]
+620 33.
+621 (i)
+622 (i)
+623 (I)
+624 (I)
+== p23
+625 011111111111111111111111111111112
+626 57/5/1       _________
+627 33.
+628 (a)
+629 (i)
+630 Draw the structure of an antibody molecule and label any four
+631 of its parts.
+632 (ii) Differentiate between active and passive immunity. Write any
+633 three differences.
+634 OR
+635 (b)
+636 (i)
+637 (I)
+638 Write the scientific names of the two species of filarial
+639 worms causing filariasis.
+640 (II) How do they affect the body of infected persons ?
+641 (III) How does the disease spread ?
+642 (ii) Mention the source and the role of the following in providing
+643 defence against infection in the human body :
+644 (I) Histamine
+645 (II) Interferons

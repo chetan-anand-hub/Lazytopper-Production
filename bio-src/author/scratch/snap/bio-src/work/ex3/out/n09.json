@@ -1,0 +1,269 @@
+{
+ "rows": {
+  "9": [
+   {
+    "id": "C12B-NCERT-09-ex-2",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.2",
+    "qNo": "Q2 (Ex)",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Restriction enzymes",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Make a chart (with diagrammatic representation) showing a restriction enzyme, the substrate DNA on which it acts, the site at which it cuts DNA and the product it produces.",
+    "finalAnswer": "Diagram of EcoRI acting on a DNA molecule with the site 5'-GAATTC-3' / 3'-CTTAAG-5'. EcoRI cuts each strand between G and A of the palindrome, giving fragments with single-stranded overhanging (sticky) ends.",
+    "solutionSteps": [
+     "[1 mark] Diagram: EcoRI acting on a DNA molecule with the site 5'-GAATTC-3' / 3'-CTTAAG-5'. (authored)",
+     "[1 mark] Labels: restriction enzyme EcoRI, substrate DNA, cut site between G and A, sticky ends, DNA fragments. (authored)",
+     "[1 mark] EcoRI cuts each strand between G and A of the palindrome, giving fragments with single-stranded overhanging (sticky) ends. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "figure": "Action of a restriction enzyme on DNA",
+    "figurePage": 15,
+    "solutionFigure": "NCERT Class 12 Biology Ch 9, Figure 9.1 (steps in formation of recombinant DNA by action of restriction endonuclease enzyme EcoRI): palindrome GAATTC, cut between G and A, sticky ends, ligation with foreign DNA.",
+    "notes": "marks set by us; answer written from NCERT lebo109.pdf p.2, p.5"
+   },
+   {
+    "id": "C12B-NCERT-09-ex-3",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.3",
+    "qNo": "Q3 (Ex)",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Separation and isolation of DNA",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "From what you have learnt, can you tell whether enzymes are bigger or DNA is bigger in molecular size? How did you know?",
+    "finalAnswer": "DNA is bigger in molecular size than enzymes. Enzymes (proteins) are coded by genes, which are only small segments of the DNA; DNA can be seen as threads when precipitated with chilled ethanol, unlike enzymes in solution.",
+    "solutionSteps": [
+     "[1 mark] DNA is bigger in molecular size than enzymes. (authored)",
+     "[1 mark] Enzymes (proteins) are coded by genes, which are only small segments of the DNA; DNA can be seen as threads when precipitated with chilled ethanol, unlike enzymes in solution. (authored)"
+    ],
+    "isCompetencyBased": true,
+    "competencyReason": "Compares molecular sizes",
+    "notes": "marks set by us; answer written from NCERT lebo109.pdf p.11"
+   },
+   {
+    "id": "C12B-NCERT-09-ex-4",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.4",
+    "qNo": "Q4 (Ex)",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "What would be the molar concentration of human DNA in a human cell? Consult your teacher.",
+    "finalAnswer": "A diploid human cell has 46 DNA molecules (chromosomes), so moles of DNA = 46 ÷ (6.022 × 10²³) ≈ 7.6 × 10⁻²³ mol. Molar concentration = moles of DNA ÷ volume of the nucleus (or cell) in litres; its value depends on the volume taken, which the question does not give.",
+    "solutionSteps": [
+     "[1 mark] A diploid human cell has 46 DNA molecules (chromosomes), so moles of DNA = 46 ÷ (6.022 × 10²³) ≈ 7.6 × 10⁻²³ mol. (authored)",
+     "[1 mark] Molar concentration = moles of DNA ÷ volume of the nucleus (or cell) in litres; its value depends on the volume taken, which the question does not give. (authored)"
+    ],
+    "isCompetencyBased": true,
+    "competencyReason": "Numerical reasoning",
+    "pinEligible": false,
+    "pinNote": "key-doubtful",
+    "notes": "marks set by us; no cell or nuclear volume is given, so a single value cannot be fixed; answer written from NCERT lebo109.pdf p.2"
+   },
+   {
+    "id": "C12B-NCERT-09-ex-5",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.5",
+    "qNo": "Q5 (Ex)",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Restriction enzymes",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Do eukaryotic cells have restriction endonucleases? Justify your answer.",
+    "finalAnswer": "No, eukaryotic cells do not have restriction endonucleases like those of bacteria. Restriction enzymes are a bacterial defence that cuts foreign (bacteriophage) DNA, while the host's own DNA is protected by methylation. Eukaryotic cells have other nucleases, but these do not cut at specific palindromic sites in this way.",
+    "solutionSteps": [
+     "[1 mark] No, eukaryotic cells do not have restriction endonucleases like those of bacteria. (authored)",
+     "[1 mark] Restriction enzymes are a bacterial defence that cuts foreign (bacteriophage) DNA, while the host's own DNA is protected by methylation. (authored)",
+     "[1 mark] Eukaryotic cells have other nucleases, but these do not cut at specific palindromic sites in this way. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo109.pdf p.7"
+   },
+   {
+    "id": "C12B-NCERT-09-ex-6",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.6",
+    "qNo": "Q6 (Ex)",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Obtaining the foreign gene product: bioreactors and downstream processing",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Besides better aeration and mixing properties, what other advantages do stirred tank bioreactors have over shake flasks?",
+    "finalAnswer": "They allow control of temperature, pH and foam. Oxygen is supplied evenly through the stirrer and sparger. They have sampling ports to withdraw small volumes, and can handle large culture volumes, giving more product.",
+    "solutionSteps": [
+     "[1 mark] They allow control of temperature, pH and foam. (authored)",
+     "[1 mark] Oxygen is supplied evenly through the stirrer and sparger. (authored)",
+     "[1 mark] They have sampling ports to withdraw small volumes, and can handle large culture volumes, giving more product. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo109.pdf p.14"
+   },
+   {
+    "id": "C12B-NCERT-09-ex-8",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.8",
+    "qNo": "Q8 (Ex)",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Can you recall meiosis and indicate at what stage a recombinant DNA is made?",
+    "finalAnswer": "Recombinant DNA is made in meiosis I, during the pachytene stage of prophase I. Crossing over between non-sister chromatids of homologous chromosomes exchanges DNA segments.",
+    "solutionSteps": [
+     "[1 mark] Recombinant DNA is made in meiosis I, during the pachytene stage of prophase I. (authored)",
+     "[1 mark] Crossing over between non-sister chromatids of homologous chromosomes exchanges DNA segments. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo109.pdf p.3"
+   },
+   {
+    "id": "C12B-NCERT-09-ex-9",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.9",
+    "qNo": "Q9 (Ex)",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Selection of recombinants",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Can you think and answer how a reporter enzyme can be used to monitor transformation of host cells by foreign DNA in addition to a selectable marker? product. The processes include separation and purification, which are collectively referred to as downstream processing. The product has to be formulated with suitable preservatives. Such formulation has to undergo thorough clinical trials as in case of drugs. Strict quality control testing for each product is also required. The downstream processing and quality control testing vary from product to product.",
+    "finalAnswer": "The foreign DNA is inserted within the gene for a reporter enzyme such as β-galactosidase (insertional inactivation). With a chromogenic substrate, colonies without the insert turn blue. Recombinant colonies give no blue colour, so they are identified on the same plate along with the antibiotic (selectable) marker.",
+    "solutionSteps": [
+     "[1 mark] The foreign DNA is inserted within the gene for a reporter enzyme such as β-galactosidase (insertional inactivation). (authored)",
+     "[1 mark] With a chromogenic substrate, colonies without the insert turn blue. (authored)",
+     "[1 mark] Recombinant colonies give no blue colour, so they are identified on the same plate along with the antibiotic (selectable) marker. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo109.pdf p.10"
+   },
+   {
+    "id": "C12B-NCERT-09-ex-10",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.10",
+    "qNo": "Q10 (Ex)",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Cloning vectors",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Describe briefly the following: (a) Origin of replication (b) Bioreactors (c) Downstream processing",
+    "finalAnswer": "(a) Origin of replication (ori): the sequence where replication starts; any DNA linked to it replicates in the host, and it controls the copy number. (b) Bioreactors: large vessels in which raw materials are converted into products by cells or enzymes under optimum temperature, pH, substrate, salts, vitamins and oxygen. (c) Downstream processing: separation and purification of the product after synthesis, followed by formulation with preservatives, clinical trials and quality control.",
+    "solutionSteps": [
+     "[2 marks] (a) Origin of replication (ori): the sequence where replication starts; any DNA linked to it replicates in the host, and it controls the copy number. (authored)",
+     "[2 marks] (b) Bioreactors: large vessels in which raw materials are converted into products by cells or enzymes under optimum temperature, pH, substrate, salts, vitamins and oxygen. (authored)",
+     "[1 mark] (c) Downstream processing: separation and purification of the product after synthesis, followed by formulation with preservatives, clinical trials and quality control. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo109.pdf p.4, p.14"
+   },
+   {
+    "id": "C12B-NCERT-09-ex-11",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.11",
+    "qNo": "Q11 (Ex)",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Polymerase chain reaction (PCR)",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain briefly\n(a) PCR\n(b) Restriction enzymes and DNA\n(c) Chitinase",
+    "finalAnswer": "(a) PCR: in vitro synthesis of many copies of a DNA segment using two primers and Taq polymerase, by repeated denaturation, annealing and extension. (b) Restriction enzymes and DNA: these endonucleases recognise specific palindromic sequences and cut the sugar-phosphate backbones, often leaving sticky ends. (c) Chitinase: the enzyme that digests chitin, used to break open fungal cells to isolate their DNA.",
+    "solutionSteps": [
+     "[2 marks] (a) PCR: in vitro synthesis of many copies of a DNA segment using two primers and Taq polymerase, by repeated denaturation, annealing and extension. (authored)",
+     "[2 marks] (b) Restriction enzymes and DNA: these endonucleases recognise specific palindromic sequences and cut the sugar-phosphate backbones, often leaving sticky ends. (authored)",
+     "[1 mark] (c) Chitinase: the enzyme that digests chitin, used to break open fungal cells to isolate their DNA. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo109.pdf p.6, p.11"
+   },
+   {
+    "id": "C12B-NCERT-09-ex-12",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.12",
+    "qNo": "Q12 (Ex)",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Cloning vectors",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Distinguish between: (a) Plasmid DNA and Chromosomal DNA (b) RNA and DNA (c) Exonuclease and Endonuclease",
+    "finalAnswer": "(a) Plasmid DNA is small, circular, extra-chromosomal and replicates on its own; chromosomal DNA is large, carries the essential genes and replicates with the cell cycle. (b) RNA has ribose and uracil and is usually single stranded; DNA has deoxyribose and thymine and is usually double stranded. (c) Exonucleases remove nucleotides from the ends of DNA; endonucleases cut at specific positions within it.",
+    "solutionSteps": [
+     "[2 marks] (a) Plasmid DNA is small, circular, extra-chromosomal and replicates on its own; chromosomal DNA is large, carries the essential genes and replicates with the cell cycle. (authored)",
+     "[2 marks] (b) RNA has ribose and uracil and is usually single stranded; DNA has deoxyribose and thymine and is usually double stranded. (authored)",
+     "[1 mark] (c) Exonucleases remove nucleotides from the ends of DNA; endonucleases cut at specific positions within it. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo109.pdf p.2, p.6"
+   }
+  ]
+ },
+ "aside": {
+  "bio_ncert_c09_rows.json": [
+   {
+    "id": "C12B-NCERT-09-ex-1",
+    "qNo": "Ex 1",
+    "page": 15,
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.1",
+    "reason": "Internet-based collect-information activity",
+    "questionText": "Can you list 10 recombinant proteins which are used in medical practice? Find out where they are used as therapeutics (use the internet)."
+   },
+   {
+    "id": "C12B-NCERT-09-ex-7",
+    "qNo": "Ex 7",
+    "page": 15,
+    "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.7",
+    "reason": "Collect-information activity with the teacher",
+    "questionText": "Collect 5 examples of palindromic DNA sequences by consulting your teacher. Better try to create a palindromic sequence by following base-pair rules."
+   }
+  ]
+ },
+ "boxes": {}
+}

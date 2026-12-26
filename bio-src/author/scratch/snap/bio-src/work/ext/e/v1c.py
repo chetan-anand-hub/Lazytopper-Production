@@ -1,0 +1,62 @@
+a(126,'7.5','E','R','r',just='ELISA detects HIV antigens or the antibodies made against them')
+a(127,'7.3','E','U','s',just='a vaccine makes the body produce its own antibodies and memory cells')
+a(128,'7.1','M','N','c',just='Salmonella typhi does migrate through blood to other organs, but blood does not have an unusually high pH')
+a(129,'7.2','E','U','s',just='ready-made antibodies from another person are given by a medical procedure')
+a(130,'7.2','M','A','s',just='without a thymus T lymphocytes cannot mature, so antibody-producing B cells get no T-cell help')
+a(131,'8.7','E','A','c',just='antibiotics act on bacteria, and tuberculosis is bacterial')
+a(132,'7.1','E','U','r',just='ringworm is a fungal disease with dry, scaly lesions')
+a(133,'7.1','E','U','c',ans='B',just='ringworm is caused by fungi such as Microsporum and Trichophyton, while filariasis is caused by the worm Wuchereria',kn='A. Filariasis (filariasis is caused by a filarial worm; ringworm is the fungal one).')
+a(134,'7.4','E','U','c',just='it is malignant tumours that spread to other organs; benign tumours stay localised')
+a(135,'7.1','M','A','s',just='Haemophilus influenzae causes pneumonia, whose symptoms are fever, chills, cough and chest trouble')
+a(136,'7.6','M','N','c',just='the liver is badly damaged by alcohol, but it oxidises alcohol and does not reduce it to alkanes')
+a(137,'7.6','M','A','s',steps='1:(a) Stimulants§1:(b) (i) Any two: Cocaine / Nicotine / Caffeine / Ephedrine / Amphetamines§1:(ii) Physical effects, any two: Respiratory problems / Cardiovascular problems like heart strokes / Liver damage / Kidney damage / Gastrointestinal problems like ulcers and acidity§1:Mental effects, any two: Higher risk of suicidal thoughts / Depression and anxiety / Loneliness due to loss of relationships / Lower attention span / Mood swings§1:(iii) Any two: Counselling / Help from support groups and proper education / Help from family members and friends / Medication / Rehabilitation programs',
+  fa='Stimulants; cocaine, nicotine; heart and lung damage, depression; counselling and support.')
+a(138,'7.6','M','N','s',steps='0.5:(a) X - Cocaine§0.5:Y - Morphine§0.5:(b) Cocaine - coca alkaloids§0.5:Morphine - opioids§3:(c) Any three: Increase in crime rate / Increase in the number of unhealthy people due to short-term and long-term effects of drugs / Burden on healthcare systems / Disruption in relationships with family and friends / Reduction in educational attainment and workforce productivity',
+  fa='X cocaine (coca alkaloid), Y morphine (opioid); crime, ill health, burden on health care.')
+a(139,'7.5','M','U','x',steps='2:(a) Any four: HIV targets immune cells such as T cells, impairing the immune response / It has a high mutation rate, so new variants evade immunity and drugs / It integrates its genetic material into the host genome / It can remain latent and hidden in some cells§1:(b) @6',
+  krep=[('(b) (b) ','(b) ')],fa='Targets T cells, mutates fast, integrates, stays latent; AIDS is a group of symptoms.')
+a(140,'7.4','H','A','s',steps='0.5:(a) Tumour / cancerous cells§0.5:@2§2:(b) Ionising radiations like X-rays and gamma rays / Non-ionising radiations like UV rays / Chemical carcinogens / Infection by oncogenic viruses',fa='Cancer cells, which have lost contact inhibition; X-rays, UV, carcinogens, oncogenic viruses.')
+a(141,'7.2','M','E','c',steps='1:False.§1:@1',fa='False: allergy is active acquired immunity.')
+a(142,'7.5','M','U','x',steps='3:Any three: Infected cells give a protected environment for constant replication and assembly / They help the virus evade immune detection / Some enter a latent state, so the virus persists without active replication / Slow release gives a continuous supply of virus to infect neighbouring cells',fa='Protected replication, immune evasion, steady release of virus.')
+a(143,'7.1','M','U','x',steps='3:Any three: @3 / @4 / @5 / @6',krep=[('- ','')],fa='Hidden from immunity, nutrients, gametocytes form for the mosquito.')
+a(144,'7.2','M','E','c',steps='1:False.§1:@1',fa='False: Rh immunoglobulin gives passive immunity.')
+a(145,'7.2','M','E','c',steps='1:False.§1:@1',fa='False: it is an active physical innate barrier.',note='NCERT classes ciliary mucus clearance under innate immunity (physical barrier).')
+a(146,'7.1','M','A','s',steps='0.5:(a) Rhinovirus§0.5:@2§1:(b) Trachea > bronchioles > alveoli§1:@5',fa='Rhinovirus by droplets; trachea > bronchioles > alveoli.')
+a(147,'7.2','M','A','s',steps='1:(a) @0§1:(b) @1',fa='(a) Cell-mediated rejection; (b) agglutination and haemolysis.')
+a(148,'7.2','M','N','g',steps='1:(a) @0§1:(b) @1',fa='Primary and secondary responses; memory cells make the second larger.',
+  fig=[(79,[142.9,282.0,450.5,449.5])],figt='graph of antibody concentration against time with a small peak after initial exposure and a much larger peak after secondary exposure')
+a(149,'7.3','M','U','x',steps='0.5:@1§0.5:@2',krep=[('- ','')],fa='Vaccination: memory cells give a quick, strong response.')
+a(150,'7.2','M','A','s',steps='1:(a) @0§1:(b) @1',fa='Less passive immunity; secondary tumour (metastasis).')
+a(151,'7.1','E','A','f',steps='0.5:a) Pathogen: Leishmania (a protozoan)§0.5:b) Vector: sandfly§0.5:c) Host: human§0.5:sandfly',fa='Leishmania; sandfly; human and sandfly.',
+  fig=[(80,[133.2,63.2,459.6,305.1])],figt='life cycle of Leishmania in sandfly stages and human stages, numbered 1 to 8')
+a(152,'7.1','M','E','c',steps='0.5:(i) FALSE§0.5:@2§0.5:(ii) FALSE§0.5:@5§0.5:(iii) FALSE§0.5:@8',krep=[('- ','')],fa='All three false.')
+a(153,'7.1','M','A','x',steps='0.5:(a) Humans§0.5:Mosquitoes§2:(b) Any two: The slower flow of lymph makes a more stable environment / Fewer immune cells in the lymphatic system let the parasite evade detection / Lymph is a more constant source of lipids, proteins and other nutrients',
+  fa='Humans and mosquitoes; slower flow and nutrient-rich lymph.',note='The listed point about fewer immune cells in the lymphatic system is doubtful.')
+a(170,'8.2','M','A','s',just='yeast ferments the sugars of fruit juice to alcohol and spoils it, while beer, wine and bread depend on it')
+a(171,'8.2','E','R','s',just='Trichoderma polysporum produces cyclosporin A, an immunosuppressive agent')
+a(172,'8.2','M','A','s',just='statins lower blood cholesterol, so people with a high saturated-fat intake are suitable')
+a(173,'9.7','M','U','s',just='pH, temperature profile and starting nutrient concentration are kept as standardised, while capacity and inoculum volume are scaled up')
+a(174,'8.2','E','A','s',just='oil is a lipid, and lipases break it down')
+a(175,'8.3','E','U','c',just='a higher BOD means more organic matter, so more polluting potential')
+a(176,'8.7','M','A','s',just='a metabolite that harms other organisms but not its producer is useful against pests and pathogens')
+a(177,'8.7','M','N','d',q=v.paras(177)[0]+'\nPlate | Organisms | Observation\n1 | bacteria A | 46 small round colonies\n2 | fungus B | 9 medium round colonies\n3 | bacteria A + fungus B | 4 small round colonies + 10 medium round colonies\nWhat can the biologist conclude from this?\nY) The fungus inhibits the growth of the bacteria.\nZ) The bacterium causes the fungus to grow better.',just='bacterial colonies fall from 46 to 4 with the fungus, while the fungal count is practically unchanged')
+a(178,'8.7','M','N','d',q='To understand the effectiveness of the broad-spectrum antibiotics produced by Acremonium fungi, a group of scientists grow it on nutrient media plates along with various disease-causing microbes. The observations related to their growth patterns is tabulated as follows -\nMicro-organism | Growth pattern with Acremonium fungi\nStaphylococcus aureus | Both the fungi and bacterial colonies appear.\nEnterococcus faecalis | Only the fungi grows.\nKlebsiella pneumoniae | Both the fungi and bacterial colonies appear.\nPseudomonas aeruginosa | Only the fungi grow.\n'+'\n'.join(v.paras(178)[-2:]),
+  steps='1:(a) Enterococcus faecalis§1:Pseudomonas aeruginosa§3:(b) Any three: Follows pathways that are biologically relevant and efficient / Less hazardous chemical reactions, smaller environmental footprint and fewer harsh chemicals / Renewable and sustainable, as previous inoculum is used / Cost-effective / Less energy-intensive and faster / A vast array of secondary metabolites can also be obtained',fa='E. faecalis and P. aeruginosa; less hazardous, renewable, cheaper.')
+a(179,'8.2','M','A','s',steps='1:Textile industry: @0§1:Wastewater treatment: @1',fa='Degrades pectin in plant fibres; clarifies waste water.')
+a(180,'8.2','E','A','s',steps='1:(a) Streptokinase§1:(b) Streptococcus spp.',fa='Streptokinase from Streptococcus.')
+a(181,'8.3','M','A','s',steps='1:@1§1:@2§1:@3',krep=[('- ','')],fa='Poor flocs, death of useful microbes, harmful by-products.')
+a(182,'8.5','E','U','x',steps='5:Any five: Derived from living organisms or natural substances, so less environmentally harmful / Degrade faster, leaving lower residues in food and water / Target specific pests, sparing beneficial insects, pollinators and other non-target organisms / Fewer risks of acute or long-term health effects for farmers and farm animals / Key role in IPM strategies / Less impact on crop and non-crop plants / Less aquatic and soil pollution',fa='Less harmful, degradable, target-specific, safer for people, suit IPM.')
+a(183,'8.6','E','A','s',steps='1:Farmer A benefits, because rotation with legumes replenishes soil nitrogen; without rotation the nutrients are not replenished and soil fertility degrades.*§1:@2',krep=[('- ','')],fa='Legumes with Rhizobium fix nitrogen.')
+a(184,'8.2','M','A','s',steps='1:(a) Saccharomyces cerevisiae§1:(b) Rhizobium spp.§1:(c) Methanobacterium spp.',fa='Yeast; Rhizobium; Methanobacterium.')
+a(185,'8.3','M','E','c',steps='1:False.§1:@1',krep=[('- ','')],fa='False: BOD depends on biodegradable organic matter.')
+a(186,'8.3','M','N','s',steps='0.5:@0§0.5:@1§0.5:@2§0.5:@3§1:Correct order: 2, 4, 1, 3, 5',fa='Order 2, 4, 1, 3, 5.',note='The parts to correct are printed in bold; the crop keeps the bold.',
+  fig=[(101,[58.0,60.0,540.0,238.0])],figt='the five numbered steps of sewage treatment with the wrong information printed in bold')
+a(187,'8.4','E','U','x',steps='3:Any three: @1 / @2 / @3 / @4 / @5',krep=[('- ','')],fa='Has methanogens, rich in cellulose, easily available waste.')
+a(188,'8.3','M','A','f',q=v.paras(188)[0]+'\nEach time the sample was taken, its BOD was measured, resulting in the following recorded values: 30 mg/L, 300 mg/L, 250 mg/L\n(a) Define BOD and determine which of these BOD values correspond to stages A, B, and C in the treatment process.\n(b) Based on (a), justify your answer for each value.',
+  steps='0.5:(a) @1§0.5:@2§0.5:@3§0.5:@4§1:(b) @7§1:@8§1:@9',krep=[('- ','')],fa='A 300, B 250, C 30 mg/L.',
+  fig=[(101,[107.4,323.9,487.0,390.5])],figt='flow diagram: sample A before primary treatment, B between primary and secondary, C between secondary and tertiary treatment')
+a(189,'8.1','M','E','s',steps='0.5:(a) @1§0.5:@2§0.5:@3§0.5:(b) @6§0.5:@7§0.5:@8',krep=[('- ',''),('(b) - ','(b) ')],fa='Only Jane’s milk sets well: inoculum and warm temperature.')
+a(190,'8.3','E','A','d',q=v.paras(190)[0]+'\nSample Name | BOD Value (ppm)\nA | 100\nB | 2\nC | 11\n'+'\n'.join(v.paras(190)[-2:]),
+  steps='1:(a) Sample A > Sample C > Sample B§1:(b) BOD (Biological Oxygen Demand) measures the amount of oxygen consumed by microorganisms for oxidising the organic matter present in water.§1:@3',krep=[(' [1 mark]','')],fa='A > C > B; more organic matter gives higher BOD.')
+a(191,'8.1','E','U','x',steps='1:@0§0.5:@2§0.5:@3',krep=[('- ','')],fa='pH falls because lactose is turned into lactic acid.')
+a(192,'8.1','M','U','x',steps='2:Any two: Longer shelf life, as it inhibits spoilage organisms and prevents oxidation of certain compounds / Better taste and aroma / Fluffy texture',fa='Longer shelf life; better taste and fluffy texture.')

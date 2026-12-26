@@ -1,0 +1,675 @@
+== p2
+1 011111111111111111111111111111112
+2 57/3/1      _________
+3 [ ]
+4 (i)
+5 (ii)
+6 (iii)
+7 (iv)
+8 (v)
+9 (vi)
+10 (ix)
+11 (x)
+12 161=16
+13 1.
+14 (A)
+15 (B)
+16 (C)
+17 (D)
+== p3
+18 011111111111111111111111111111112
+19 57/3/1       _________
+20 General Instructions :
+21 Read the following instructions carefully and follow them :
+22 (i)
+23 This question paper contains 33 questions. All questions are compulsory.
+24 (ii)
+25 Question paper is divided into five sections – Sections A, B, C, D and E.
+26 (iii)
+27 Section A – questions number 1 to 16 are Multiple Choice Type Questions.
+28 Each question carries 1 mark.
+29 (iv)
+30 Section B – questions number 17 to 21 are Very Short Answer Type Questions.
+31 Each question carries 2 marks.
+32 (v)
+33 Section C – questions number 22 to 28 are Short Answer Type Questions.
+34 Each question carries 3 marks.
+35 (vi)
+36 Section D – questions number 29 and 30 are Case-Based questions. Each
+37 question carries 4 marks. Each question has subparts with internal choice in
+38 one of the subparts.
+39 (vii)
+40 Section E – questions number 31 to 33 are Long Answer Type Questions. Each
+41 question carries 5 marks.
+42 (viii) There is no overall choice. However, an internal choice has been provided in
+43 Sections B, D and E of the question paper. A candidate has to write answer for
+44 only one of the alternatives in such questions.
+45 (ix)
+46 Kindly note that there is a separate question paper for Visually Impaired
+47 Candidates.
+48 (x)
+49 Wherever necessary, neat and properly labelled diagrams should be drawn.
+50 SECTION A
+51 Questions no. 1 to 16 are Multiple Choice Type Questions, carrying 1 mark
+52 each. Choose the best option.
+53 161=16
+54 1.
+55 Foetal ejection reflex in human female triggers the release of which
+56 hormone ?
+57 (A)
+58 Oxytocin from foetal pituitary gland
+59 (B)
+60 hCG from placenta
+61 (C)
+62 Progesterone from corpus luteum
+63 (D)
+64 Oxytocin from maternal pituitary gland
+== p4
+65 011111111111111111111111111111112
+66 57/3/1      _________
+67 [ ]
+68 2.
+69 (A)
+70 (B)
+71 (C)
+72 (D)
+73 3.
+74 i.
+75 (A)
+76 a-iii, b-i, c-iv, d-ii
+77 (B)
+78 a-iii, b-i, c-ii, d-iv
+79 (C)
+80 a-i, b-iii, c-iv, d-ii
+81 (D)
+82 a-i, b-iv, c-ii, d-iii
+83 4.
+84 (A)
+85 (B)
+86 (C)
+87 (D)
+== p5
+88 011111111111111111111111111111112
+89 57/3/1       _________
+90 2.
+91 Which of the following is not a functional unit of an ecosystem ?
+92 (A)
+93 Energy flow
+94 (B)
+95 Decomposition
+96 (C)
+97 Stratification
+98 (D)
+99 Productivity
+100 3.
+101 Match Column I with Column II and select the correct option :
+102 Column I
+103 Column II
+104 a.
+105 Primers
+106 i.
+107 -galactosidase
+108 b.
+109 Insertional
+110 inactivation
+111 ii.
+112 To separate and purify products
+113 c.
+114 Bioreactor
+115 iii.
+116 Chemically synthesized oligonucleotides
+117 d.
+118 Downstream
+119 processing
+120 iv.
+121 Large scale production of specific
+122 product of activity of microbes
+123 Options :
+124 (A)
+125 a-iii, b-i, c-iv, d-ii
+126 (B)
+127 a-iii, b-i, c-ii, d-iv
+128 (C)
+129 a-i, b-iii, c-iv, d-ii
+130 (D)
+131 a-i, b-iv, c-ii, d-iii
+132 4.
+133 Golden rice is a promising transgenic crop. When released for cultivation,
+134 it will help in :
+135 (A)
+136 Producing petrol-like fuel
+137 (B)
+138 Reduction of Vitamin A deficiency in humans
+139 (C)
+140 Pest resistance
+141 (D)
+142 Herbicide tolerance
+== p6
+143 011111111111111111111111111111112
+144 57/3/1      _________
+145 [ ]
+146 5.
+147 6.
+148 (A)
+149 (B)
+150 (C)
+151 (D)
+== p7
+152 011111111111111111111111111111112
+153 57/3/1       _________
+154 5.
+155 Four different transcription units are shown below. Choose the option
+156 with the correct image.
+157 6.
+158 Appearance of antibiotic-resistant bacteria is an example of evolution due
+159 to :
+160 (A)
+161 Adaptive radiation
+162 (B)
+163 Divergent evolution
+164 (C)
+165 Artificial selection
+166 (D)
+167 Anthropogenic action
+== p8
+168 011111111111111111111111111111112
+169 57/3/1      _________
+170 [ ]
+171 7.
+172 (i)
+173 (ii)
+174 (iii)
+175 (iv)
+176 (v)
+177 (A)
+178 (B)
+179 (C)
+180 (D)
+181 8.
+182 (A)
+183 (B)
+184 (C)
+185 (D)
+186 9.
+187 (A)
+188 (B)
+189 (C)
+190 (D)
+== p9
+191 011111111111111111111111111111112
+192 57/3/1       _________
+193 7.
+194 Identify the statements that correctly describe Darwin’s Theory of
+195 Evolution.
+196 (i)
+197 Overproduction of organisms leads to competition.
+198 (ii)
+199 Variation is inherited and causes evolution.
+200 (iii)
+201 Acquired characters are inherited.
+202 (iv)
+203 Survival depends on favourable traits.
+204 (v)
+205 New species arise due to accumulation of favourable variations.
+206 Choose the correct option.
+207 (A)
+208 (i), (ii), (iv) and (v) are correct
+209 (B)
+210 (ii), (iii) and (iv) are correct
+211 (C)
+212 All are correct
+213 (D)
+214 Only (i) and (iv) are correct
+215 8.
+216 Which of the following is not a symptom of Ascariasis ?
+217 (A)
+218 Intestinal blockage
+219 (B)
+220 Muscular pain and fever
+221 (C)
+222 Anaemia
+223 (D)
+224 Skin ulcers
+225 9.
+226 Every trophic level has a certain mass of living material at a particular
+227 time. What is it called ?
+228 (A)
+229 Standing crop
+230 (B)
+231 Primary productivity
+232 (C)
+233 Standing state
+234 (D)
+235 Ecological efficiency
+== p10
+236 011111111111111111111111111111112
+237 57/3/1      _________
+238 [ ]
+239 10.
+240 (A)
+241 (B)
+242 (C)
+243 (D)
+244 11.
+245 (i)
+246 (ii)
+247 (iii)
+248 (iv)
+249 (v)
+250 (A)
+251 (B)
+252 (C)
+253 (D)
+254 12.
+255 (A)
+256 (B)
+257 (C)
+258 (D)
+== p11
+259 011111111111111111111111111111112
+260 57/3/1       _________
+261 10.
+262 The smallest part of DNA molecule that can be changed by point
+263 mutation is :
+264 (A)
+265 Oligonucleotide
+266 (B)
+267 Codon
+268 (C)
+269 Gene
+270 (D)
+271 Nucleotide
+272 11.
+273 Some statements regarding drugs and alcohol are given below :
+274 (i)
+275 Adolescents are more vulnerable to peer pressure.
+276 (ii)
+277 Drug addiction leads to increased tolerance level of the receptors
+278 present in our body.
+279 (iii)
+280 Alcohol affects the central nervous system.
+281 (iv)
+282 Excessive use of drugs helps to increase energy.
+283 (v)
+284 Anabolic steroids decrease aggressiveness.
+285 Choose the option with correct statement(s).
+286 (A)
+287 Statements (i), (iv) and (v) are correct
+288 (B)
+289 Statements (i), (ii) and (iii) are correct
+290 (C)
+291 Only statements (i) and (v) are correct
+292 (D)
+293 Only statement (iii) is correct
+294 12.
+295 Select the correct option for the pair of plants pollinated by water.
+296 (A)
+297 Vallisneria and Hydrilla
+298 (B)
+299 Zostera and Water lily
+300 (C)
+301 Water lily and Parthenium
+302 (D)
+303 Water hyacinth and Water lily
+== p12
+304 011111111111111111111111111111112
+305 57/3/1      _________
+306 [ ]
+307 (A)
+308 (B)
+309 (C)
+310 (D)
+311 13.
+312 14.
+313 15.
+314 16.
+315 17.
+316 (i)
+== p13
+317 011111111111111111111111111111112
+318 57/3/1       _________
+319 For Questions number 13 to 16, two statements are given – one labelled as
+320 Assertion (A) and the other labelled as Reason (R). Select the correct answer to
+321 these questions from the codes (A), (B), (C) and (D) as given below.
+322 (A)
+323 Both Assertion (A) and Reason (R) are true and Reason (R) is the
+324 correct explanation of the Assertion (A).
+325 (B)
+326 Both Assertion (A) and Reason (R) are true, but Reason (R) is not
+327 the correct explanation of the Assertion (A).
+328 (C)
+329 Assertion (A) is true, but Reason (R) is false.
+330 (D)
+331 Assertion (A) is false, but Reason (R) is true.
+332 13.
+333 Assertion (A) : Activated sludge contains large population of bacteria.
+334 Reason (R) :
+335 These bacteria help in anaerobic digestion of human
+336 waste in biogas plant.
+337 14.
+338 Assertion (A) : Ecosystems require a constant supply of energy to
+339 synthesize the molecules they require.
+340 Reason (R) :
+341 This is to counteract the universal tendency towards
+342 increasing
+343 disorderliness
+344 as
+345 per
+346 Second
+347 Law
+348 of
+349 Thermodynamics.
+350 15.
+351 Assertion (A) :  DNA cannot pass through cell membrane of a bacterial
+352 cell.
+353 Reason (R) :
+354 DNA is a hydrophilic molecule.
+355 16.
+356 Assertion (A) : Repetitive sequences are stretches of DNA sequences that
+357 are thought to have no direct coding functions.
+358 Reason (R) :
+359 They shed light on chromosome structure, dynamics and
+360 evolution.
+361 SECTION B
+362 17.
+363 (a)
+364 A person complains of persistent itching in the groin region and
+365 scalp. The person also shows dry and scaly lesions on skin, nails,
+366 etc.
+367 (i)
+368 Identify the disease.
+369 (ii) Name its two causative agents.
+370 (iii) Mention its mode of transmission.
+371 OR
+== p14
+372 011111111111111111111111111111112
+373 57/3/1      _________
+374 [ ]
+375 (i)
+376 18.
+377 (i)
+378 (i)
+379 19.
+== p15
+380 011111111111111111111111111111112
+381 57/3/1       _________
+382 (b)
+383 A girl develops sneezing, watery eyes and difficulty in breathing
+384 every time she visits a flower garden.
+385 (i)
+386 Identify the condition.
+387 (ii) Name the immune component responsible for this condition.
+388 (iii) Name the chemical released.
+389 (iv) State one medicine used to treat such a condition. 1
+390 18.
+391 (a)
+392 (i)
+393 Mention any two characteristics of Neanderthal man that lived
+394 near East and Central Asia.
+395 (ii) Identify the following hominids with respect to human
+396 evolution :
+397 (I) Brain capacity 900 cc, probably ate meat.
+398 (II) First human-like with brain capacity 650 – 800 cc. 1+ 1
+399 OR
+400 (b)
+401 The allele for brown eyes (B) is dominant over blue eyes (b). In a
+402 population, 36% of individuals have blue eyes.
+403 Assuming Hardy-Weinberg equilibrium, calculate :
+404 (i)
+405 Frequency of allele B
+406 (ii) Percentage of heterozygous individuals
+407 (iii) Percentage of individuals that are homozygous dominant
+408 (Working to be shown)
+409 19.
+410 What did Henking observe in his experiments on insects that led to the
+411 discovery of sex chromosome ? How did his observation contribute to our
+412 understanding of sex determination ?
+== p16
+413 011111111111111111111111111111112
+414 57/3/1      _________
+415 [ ]
+416 20.
+417 (i)
+418 (i)
+419 21.
+== p17
+420 011111111111111111111111111111112
+421 57/3/1       _________
+422 20.
+423 (a)
+424 (i)
+425 Given below is the schematic representation of the process of
+426 electrophoresis. Identify the alphabets representing the :
+427 (I) Anode end, and
+428 (II) Lightest/Smallest DNA in matrix.
+429 (ii) What is Agarose gel and why is it used in this process ?
+430 OR
+431 (b)
+432 After performing gel electrophoresis, a student observes that DNA
+433 fragments are not visible.
+434 (i)
+435 Suggest a reason for this and explain how fragments can be
+436 made visible.
+437 (ii) Also explain how a specific DNA fragment can be collected
+438 from the gel for further use.
+439 21.
+440 GEAC is a regulatory body under the Ministry of Environment, Forest
+441 and Climate Change in India.
+442 (a)
+443 Write the full form of GEAC.
+444 (b)
+445 Mention two of its important functions related to biotechnology.
+== p18
+446 011111111111111111111111111111112
+447 57/3/1      _________
+448 [ ]
+449 22.
+450 23.
+451 24.
+452 25.
+453 26.
+454 27.
+== p19
+455 011111111111111111111111111111112
+456 57/3/1       _________
+457 SECTION C
+458 22.
+459 Answer the following questions :
+460 (a)
+461 Explain the different ways by which apomictic seeds can be
+462 developed.
+463 (b)
+464 Mention one advantage of apomictic seeds for farmers.
+465 23.
+466 (a)
+467 What is meant by translation in protein synthesis ?
+468 (b)
+469 Explain charging of tRNA (aminoacylation of tRNA) and mention
+470 its importance in the process of translation.
+471 24.
+472 (a)
+473 What is the carrying capacity of a species in a habitat ?
+474 (b)
+475 Explain the growth curve that takes this capacity into account.
+476 25.
+477 In vitro fertilization (IVF) is a popular method these days that is helping
+478 childless couples to bear a child.
+479 (a)
+480 Write the different steps that are carried out in this technique.
+481 (b)
+482 Would you consider gamete intra fallopian transfer as a type of
+483 IVF ? Justify your answer.
+484 26.
+485 Draw a neat diagram of a maize grain showing the internal structure and
+486 label any five parts.
+487 27.
+488 Cow dung and water are mixed and fed into a biogas plant to allow
+489 digestion of biowastes. The person performing this process says that
+490 there is no need to provide an inoculum.
+491 (a)
+492 Do you agree with him ? Justify your answer.
+493 (b)
+494 What happens to the biowaste inside the digester ?
+495 (c)
+496 Name the useful by-products obtained from this process and
+497 mention how they are used.
+== p20
+498 011111111111111111111111111111112
+499 57/3/1      _________
+500 [ ]
+501 28.
+502 29.
+503 (i)
+== p21
+504 011111111111111111111111111111112
+505 57/3/1       _________
+506 28.
+507 (a)
+508 Describe the experiment conducted by T.H. Morgan on Drosophila
+509 melanogaster involving eye colour and body colour.
+510 (b)
+511 How did the results deviate from Mendelian inheritance pattern ?
+512 (c)
+513 Explain the two genetic terms used by Morgan for his
+514 observations.
+515 SECTION D
+516 Questions No. 29 and 30 are Case-Based questions. Each question has
+517 3 sub-questions with internal choice in one sub-question.
+518 29.
+519 Read the following passage and answer the question that follow :
+520 The data below shows the concentration of nicotine smoked by a smoker
+521 taking 10 puffs/minute.
+522 (a)
+523 (i) With reference to the above graph, explain the concentration of
+524 nicotine in the blood at 10 minutes.
+525 OR
+== p22
+526 011111111111111111111111111111112
+527 57/3/1      _________
+528 [ ]
+529 (ii)
+530 30.
+== p23
+531 011111111111111111111111111111112
+532 57/3/1       _________
+533 (a)    (ii) How will this affect the concentration of carbon monoxide and
+534 haem-bound oxygen at 10 minutes ?
+535 (b)
+536 How does cigarette smoking result in high blood pressure and
+537 increase in heart rate ?
+538 (c)
+539 To which class of compounds does nicotine belong ? Name one other
+540 drug from the same class.
+541 30.
+542 Read the following passage and answer the questions that follow :
+543 India is one of the megadiverse countries housing around 8·1 per cent of
+544 global species diversity, although its land area is only 2·4 per cent of the
+545 world’s land area. Many of the species are highly threatened due to
+546 human activities like deforestation, mining and habitat fragmentation.
+547 Laws like Wildlife (Protection) Act, 1972 were enacted by the
+548 Government of India to preserve our biological wealth. Various
+549 conservation measures are being implemented to save the threatened
+550 species.
+551 The following bar graph shows the number of species conserved under
+552 different biodiversity conservation methods.
+553 Study the graph and answer the questions.
+554 (a)
+555 Which method conserves the highest number of species ? Is it ex situ
+556 or in situ conservation ?
+== p24
+557 011111111111111111111111111111112
+558 57/3/1      _________
+559 [ ]
+560 (i)
+561 (ii)
+562 31.
+563 (i)
+564 (i)
+565 (ii)
+566 32.
+567 (i)
+== p25
+568 011111111111111111111111111111112
+569 57/3/1       _________
+570 (b)
+571 Which other methods shown in the diagram are opposite to the one
+572 identified by you in question (a) ? How are these two conservation
+573 approaches different ?
+574 (c)
+575 (i)
+576 Write two features of Biodiversity hotspots.
+577 OR
+578 (c)    (ii) To which category do sacred groves belong and how do they
+579 help in bio-conservation ?
+580 SECTION E
+581 31.
+582 (a)
+583 (i)
+584 Describe the series of experiments conducted by Frederick
+585 Griffith. Comment on the significance of the result obtained.
+586 (ii) State the contribution of Avery, MacLeod and McCarty.
+587 OR
+588 (b)
+589 The following questions are based on haemophilia.
+590 (i)
+591 Work out the crosses between :
+592 (I)
+593 Normal female and Haemophilic male
+594 (II)
+595 Carrier female and Normal male
+596 (III) Carrier female and Haemophilic male
+597 (ii)
+598 Write the conclusions you draw from these crosses. Comment
+599 on the type of inheritance of the disease.
+600 (Use : X – Normal, Xh – Haemophilic)
+601 32.
+602 (a)
+603 (i)
+604 Explain any two basic principles/core techniques on which
+605 biotechnology is based.
+606 (ii) Describe any three key tools used in Recombinant DNA
+607 technology.
+608 OR
+== p26
+609 011111111111111111111111111111112
+610 57/3/1      _________
+611 [ ]
+612 (i)
+613 33.
+614 (i)
+615 1+1 1
+616 2 +1 1
+== p27
+617 011111111111111111111111111111112
+618 57/3/1       _________
+619 (b)
+620 ‘‘Early and accurate diagnosis of diseases is vital in medical
+621 technology.’’
+622 (i)
+623 Name the conventional methods of diagnosis and their
+624 disadvantages.
+625 (ii) Which three diagnostic techniques have been developed
+626 through Biotechnology ? Explain how each one helps in
+627 detecting diseases.
+628 33.
+629 (a)
+630 Oogenesis is a discontinuous process that begins before birth and is
+631 completed after puberty.
+632 (i)
+633 Trace the development of a gamete mother cell till its release
+634 from the ovary during ovulation.
+635 (ii) Name the two pituitary hormones that play an important role
+636 in the process.
+637 OR
+638 (b)
+639 (i)
+640 Draw a labelled two-celled structure of male gametophyte of
+641 an angiosperm.
+642 (ii) Name the three layers that surround the cytoplasm of a male
+643 gametophyte starting from innermost to outermost layer.
+644 (iii) Which organic material makes the outermost layer ? Mention
+645 its advantage.
+646 (iv) Why is the outermost layer of male gametophyte not
+647 continuous ?
+648 1+1 1
+649 2 +1 1

@@ -1,0 +1,326 @@
+== p3
+1 General Instructions :
+2 Read the following instructions carefully and follow them :
+3 (i) This question paper contains 33 questions. All questions are compulsory.
+4 (ii) Question paper is divided into five sections — Sections A, B, C, Dand E.
+5 (it) Section A — questions number 1 to 16 are multiple choice type questions. Each
+6 question carries 1 mark.
+7 (iv) Section B - questions number 17 to 21 are very short answer type questions.
+8 Each question carries 2 marks.
+9 (v) Section C - questions number 22 to 28 are short answer type questions. Each
+10 question carries 3 marks.
+11 (vi) Section D — questions number 29 and 30 are case-based questions. Each
+12 question carries 4 marks. Each question has subparts with internal choice in
+13 one of the subparts.
+14 (vit) Section E —- questions number 31 to 38 are long answer type questions. Each
+15 question carries 5 marks.
+16 (viii) There is no overall choice. However, an internal choice has been provided in
+17 Sections B, D and E of the question paper. A candidate has to write answer for
+18 only one of the alternatives in such questions.
+19 (ix) Kindly note that there is a separate question paper for Visually Impaired
+20 candidates.
+21 (x) Wherever necessary, neat and properly labelled diagrams should be drawn.
+22 SECTION A
+23 Questions no. 1 to 16 are Multiple Choice Type Questions, carrying 1 mark
+24 each. Choose the best option. 16 x1=16
+25 1. What are minisatellites ?
+26 (A) 10-40 bp sized small sequences within the genes.
+27 (B) Short coding repetitive sequences region on the eukaryotic genome.
+28 (C) Short non-coding repetitive sequences forming a large portion of
+29 eukaryotic genome.
+30 (D) Regions of coding strand of DNA.
+== p5
+31 2. Identify the incorrect statement regarding PCR.
+32 (A) Two sets of primers are required during polymerisation.
+33 (B) The process of replication is repeated multiple times to produce
+34 one billion copies.
+35 (C) Thermostable DNA polymerase is used for extension of primers.
+36 (D) Annealing is required to separate both the strands of template
+37 DNA.
+38 3. The following information is about drugs and tobacco. Select the correct
+39 statement from the options given below.
+40 (A) Cocaine is given to patients after surgery as it stimulates recovery.
+41 (B) Chewing tobacco lowers blood pressure and heart rate.
+42 (C) Barbiturates when given to criminals makes them tell the truth.
+43 (D) Morphine is often given to persons who have undergone surgery as
+44 a painkiller.
+45 A, Given below are the events that are observed in an artificial
+46 hybridisation programme. Arrange them in the correct sequential order
+47 and select the correct option.
+48 (i) Re-bagging
+49 (ii) Selection of parents
+50 (iii) Bagging
+51 (iv) Dusting the pollens on stigma
+52 (v) Emasculation
+53 (vi) Collection of pollens from male parent
+54 Options :
+55 (A) (ii), (ii), (v), (vi), (iv), Gi)
+56 (B) (ii), (v), Gi), (vi), Gv), @)
+57 (C) — (v), Gi), Gi), (vi), @), Civ)
+58 (D) (ai), Gii), (vi), Gv), (v), @
+== p7
+59 5. Which of the following conditions correctly describes the manner of
+60 determining the sex in the given options ?
+61 (A) Homozygous sex chromosomes (ZZ) determine female sex in birds.
+62 (B) XO type of chromosomes determine male sex in grasshoppers.
+63 (C) XO condition in humans determines female sex.
+64 (D) Homozygous sex chromosomes (XX) produce male in Drosophila.
+65 6. Choose the option that correctly describes the gynoecium of Michelia :
+66 (A) Multicarpellary, Apocarpous (B) Bicarpellary, Apocarpous
+67 (C) Multicarpellary, Syncarpous (D) Bicarpellary, Syncarpous
+68 7. The given graph shows the range of variation among population
+69 members, for a trait determined by multiple genes. If this population is
+70 subjected to disruptive selection for several generations, which of the
+71 following distributions is most likely to result ?
+72 g §
+73 3 P=)
+74 (A) S& (B) =
+75 A. S
+76 io)
+77 al a
+78 (C) s (D) &
+79 3
+80 jor jor
+81 io} oO
+82 af av
+== p9
+83 8. Which one of the following immune system components does not
+84 correctly match with its respective role ?
+85 (A) Interferons — Secreted by virus-infected cells and_ protect
+86 non-infected cells from further viral infection.
+87 (B) Macrophages — Mucus-secreting cells that trap microbes entering
+88 into the body.
+89 (C) |B-Lymphocytes — Produce antibodies in response to pathogens into
+90 blood to fight with them.
+91 (D) IgA - Present in colostrum in early days of lactation to protect
+92 infants from diseases.
+93 9. Which one of the following is not the product of transgenic experiments ?
+94 (A) Pest-resistant crop variety
+95 (B) High nutritional value in grains
+96 (C) Drought-resistant crops
+97 (D) Production of insulin by rDNA technique
+98 10. A biologist studied the population of rats in a granary. He found the
+99 average natality was 280, average mortality was 200, immigration was
+100 40 and emigration was 50. The net increase in population is :
+101 (A) 80 (B) 70
+102 (C) 10 (D) 90
+103 11. India has only 2:4% of the world’s land area but its share of the global
+104 species diversity is :
+105 (A) 81% (B) 12:9%
+106 (C) 7:3% (D) 51%
+== p11
+107 12. Out of the following, select the correct match :
+108 (A) Transgenic cow milk — Human beta-lactalbumin protein
+109 (B) ELISA - Antigen antibody interaction
+110 (C) Corn Borer — Cry II Ab gene
+111 (D) Cotton plant — Meloidegyne Incognitia
+112 For Questions number 13 to 16, two statements are given — one labelled as
+113 Assertion (A) and the other labelled as Reason (R). Select the correct answer to
+114 these questions from the codes (A), (B), (C) and (D) as given below.
+115 (A) Both Assertion (A) and Reason (R) are true and Reason (R) is the
+116 correct explanation of the Assertion (A).
+117 (B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not
+118 the correct explanation of the Assertion (A).
+119 (C) Assertion (A) is true, but Reason (R) is false.
+120 (D) Assertion (A) is false, but Reason (R) is true.
+121 18. Assertion (A): Swiss cheese is characterized by large holes due to COg
+122 production.
+123 Reason (R): Itis ripened by growing a specific fungi.
+124 14. Assertion (A): Replication of DNA takes place in S phase of the cell
+125 cycle.
+126 Reason (R): DNA replication and cell division cycle should be highly
+127 coordinated.
+128 15. Assertion (A): A male individual always inherits haemophilia from his
+129 mother.
+130 Reason (R): The gene for haemophilia lies on X-chromosome.
+== p13
+131 16. Assertion (A): A piece of DNA inserted into an alien organism generally
+132 does not replicate, if not inserted into a chromosome.
+133 Reason (R): Chromosomes have specific sequences called ‘ori’ region,
+134 where DNA replication is initiated.
+135 SECTION B
+136 17. (a) Name the Indian crop variety for which, in 1997, an American
+137 company got patent rights through the US Patent and Trademark
+138 Office. This is considered a case of Biopiracy. Justify.
+139 OR
+140 (b) State two purposes for which the Indian Government has set up
+141 GEAC (Genetic Engineering Approval Committee).
+142 18. (a) “A fully developed foetus initiates its delivery from the mother’s
+143 womb.” Explain.
+144 OR
+145 (b) Give reasons for the following :
+146 (i) Why can a woman generally not conceive a child after
+147 50 years of age ?
+148 (ii) Polar bodies are formed during oogenesis and not during
+149 spermatogenesis.
+== p15
+150 19. A few stages and their respective time period in the evolutionary history
+151 of human beings are mentioned in the flowchart given below :
+152 15 mya -— Primates walking like gorillas and chimpanzees existed. (a)
+153 Vv
+154 3—4mya — Man-like primates walked in Eastern Africa. Fossils of
+155 their bones were discovered. (b)
+156 Vv
+157 2mya — This ancestor lived in the East African grasslands and ate
+158 fruits. (c)
+159 4
+160 15 mya -— This hominid had a brain size of 900 cc and probably ate
+161 meat. (d)
+162 Based on the above information, answer the following questions :
+163 (a) Name one primate about 15 mya.
+164 (b) Name one place where fossils of primates were discovered in
+165 Eastern Africa.
+166 (c) Name the ancestor that lived in the East African grasslands about
+167 2 mya.
+168 (d) Name the hominid that was found around 1:5 mya.
+169 20. (a) How does a human body respond when vaccine is introduced into
+170 it ? It is said that vaccinations are a must for a healthy society.
+171 Justify.
+172 OR
+173 (b) Humans have innate immunity for protection against pathogens
+174 that may enter the gut along with food. What are the two barriers
+175 in our body that protect it from such pathogens ?
+== p17
+176 21. A karyotype of a human suffering from a certain disorder is given below :
+177 HEHE
+178 luna
+179 eeEEEE 0008 88
+180 pip unas He
+181 Xx X ¥
+182 (a) Identify the disorder. ;
+183 (b) Write the symptoms of the disorder. ;
+184 (c) | Give reason for such a disorder.
+185 SECTION C
+186 22. A village health worker was taking a session with women. She tells them
+187 that one has to be careful while using oral pills as a method of birth
+188 control. Wrong usage can actually promote conception.
+189 (a) Analyse the above statement and compare the merits and demerits
+190 of using oral pills and surgical methods of birth control.
+191 (b) Village women are confused as to how a thin metallic copper loop
+192 can provide protection against pregnancy. Explain the mode of
+193 action of IUDs. Give two points.
+== p19
+194 23. (a) “The process of evolution of different species in a _ given
+195 geographical area starts from a point and literally radiates to other
+196 geographical areas.” Explain it with an example.
+197 (b) Cite an example where more than one adaptive radiation has
+198 occurred in an isolated geographical area. Name the type of
+199 evolution your example depicts.
+200 24. A segment of DNA, ‘TTG AGG GGG ATG’ was translated into an
+201 oligopeptide with the amino acids, Lysine — Serine — Proline — Tyrosine.
+202 (a) | Write the codons in correct sequence for the four amino acids.
+203 (b) If first adenine in DNA is substituted by guanine, what will be the
+204 sequence of amino acids in the new oligopeptide ?
+205 (c) Write the anticodons for these amino acids.
+206 25. A person is suffering from high grade fever. Which symptoms will help to
+207 identify if he/she is suffering from Typhoid, Pneumonia or Malaria ?
+208 26. (a) Why are transgenic animals so called ?
+209 (b) With the help of an example each, explain the role of transgenic
+210 animals in the following :
+211 (i) Vaccine safety
+212 (ii) Biological products
+213 27. (a) Mention any two advantages of micropropagation techniques.
+214 (b) Write in brief how the process is carried out in the laboratory.
+215 (c) Name any two important food plants grown commercially by this
+216 method.
+217 28. Name the type of food chains responsible for the flow of larger fraction of
+218 energy in an aquatic ecosystem and a terrestrial ecosystem, respectively.
+219 Mention any two differences between the two food chains.
+== p21
+220 SECTION D
+221 Questions No. 29 and 380 are case-based questions. Each question has
+222 3 sub-questions with internal choice in one sub-question.
+223 29. Study the figure given below and answer the questions that follow.
+224 Settling Tank/
+225 Aerator Tank Secondary Clarifier
+226 Influent (From
+227 Primary Clarifier) ad Effluent
+228 > O o ie) 5 >
+229 oes \/
+230 ° fe)
+231 oe
+232 Acti ]
+233 Air Diffasers ctivated sludge
+234 Return Activated J Waste Activated
+235 Sludge (RAS) Sludge (WAS) ~
+236 (a) Identify the figure and state its importance.
+237 (b) Why is air diffused into the aerator tank ? Explain.
+238 (c) () What changes take place in the settling tank ?
+239 OR
+240 (c) (i) Howis BOD related to organic matter present in the water ?
+== p23
+241 30. The following question is based on pollination. Study the figures
+242 carefully and answer the questions that follow.
+243 Pollens, fe,
+244 aw,
+245 Wy 4 Wy
+246 A
+247 NN
+248 Figure A Figure B
+249 (a) Give the scientific terms for the processes taking place in Figures A
+250 and B respectively.
+251 (b) Mention two conditions necessary for the process occurring in
+252 Figure B.
+253 (c) (i) State one advantage and one disadvantage of the process
+254 occurring in Figure B.
+255 OR
+256 (c) Gi) Name one plant where, in some flowers only, the process in
+257 Figure B takes place and give the reason responsible for it.
+258 SECTION E
+259 31. (a) Write the features a molecule should have to act as a genetic
+260 material. In the light of the above features, evaluate and justify the
+261 suitability of the molecule that is preferred as an ideal genetic
+262 material.
+263 OR
+264 (b) Differentiate between the following :
+265 (i) Polygenic Inheritance and Pleiotropy
+266 Gi) Dominance, Codominance and Incomplete dominance
+267 | Page Es
+== p25
+268 32. (a) Study the given diagram showing the sectional view of a seminiferous
+269 tubule.
+270 Secondary
+271 spermatocyte
+272 B
+273 Primary
+274 spermatocyte
+275 Answer the following questions : 24+142=5
+276 (i) Label A, B, C and D in the figure.
+277 Gi) What will be the number of chromosomes in secondary
+278 spermatocyte and spermatid respectively ?
+279 (iii) Explain the terms — Spermiogenesis and Spermiation.
+280 OR
+281 (b) Study the figures given below showing initial stages in the
+282 formation of female gametophyte and answer the questions that
+283 follow.
+284 Micropylar end Micropylarend Micropylar end
+285 Nucellus
+== p27
+286 (i) Identify (P) and (Q).
+287 Gi) =O; What kind of division does cell (P) undergo to form (Q) ?
+288 II. How many (Q) cells form the embryo sac ? What is the
+289 name given to such kind of development ?
+290 III. How many free nuclear mitotic divisions will the
+291 functional megaspore undergo to form the embryo sac ?
+292 IV. Describe the structure of a mature female gametophyte.
+293 33. (a) (i) How does alien species invasion cause a decline in
+294 biodiversity ? Explain.
+295 How have the following contributed to biodiversity loss ?
+296 I. Nile Perch
+297 II. Lantana and Eichhornia
+298 III. Clarias gariepinus
+299 (ii) Why have certain regions been declared as biodiversity
+300 hotspots by environmentalists of the world ? Name any two
+301 such regions in India.
+302 OR
+303 (b) G) Write an equation for Verhulst-Pearl Logistic Growth Curve
+304 where :
+305 N = Population density at time ‘t’
+306 r = Intrinsic rate of natural increase
+307 Gi) Draw a graph for a population whose population density has
+308 reached carrying capacity.
+309 (ii) Draw a growth curve where resources are non-limiting to
+310 growth of population.
+311 (iv) Which growth curve is considered more realistic and why ?
+312 Explain.
+313 57/71 # 27| Page Bag

@@ -1,0 +1,1808 @@
+=== PAGE 1 images=1 drawings=0
+1|Competency Focused Practice Questions | Biology | Grade 12
+=== PAGE 2 images=0 drawings=6
+2|PREFACE
+3|Assessments are an important tool that help gauge learning. They provide valuable feedback about
+4|the effectiveness of instructional methods; about what students have actually understood and also
+5|provide actionable insights. The National Education Policy, 2020 has outlined the importance of
+6|competency‐based assessments in classrooms as a means to reform curriculum and pedagogical
+7|methodologies. The policy emphasizes on the development of higher order skills such as analysis,
+8|critical thinking and problem solving through classroom instructions and aligned assessments.
+9|Central Board of Secondary Education (CBSE) has been collaborating with Educational Initiatives (Ei)
+10|in the area of assessment. Through resources like the Essential Concepts document and A‐ Question‐
+11|A‐Day (AQAD), high quality questions and concepts critical to learning have been shared with schools
+12|and teachers.
+13|Continuing with the vision to ensure that every student is learning with understanding, Question
+14|Booklets have been created for subjects for Grade 10th and 12th. These booklets contain
+15|competency‐based items, designed specifically to test conceptual understanding and application of
+16|concepts.
+17|Process of creating competency‐based items
+18|All items in these booklets are aligned to the NCERT curriculum and have been created keeping in
+19|mind the learning outcomes that are important for students to understand and master. Items are a
+20|mix of Free Response Questions (FRQs) and Multiple‐Choice Questions (MCQs). In case of MCQs, the
+21|options (correct answer and distractors) are specifically created to test for understanding and
+22|capturing specific errors/misconceptions that students may harbour. Each incorrect option can
+23|thereby inform teachers on specific gaps that may exist in student learning. In case of subjective
+24|questions, each question also has a detailed scoring rubric to guide evaluation of students’
+25|responses.
+26|Each item has been reviewed by experts, to check for appropriateness of the item, validity of the
+27|item, conceptual correctness, language accuracy and other nuances.
+28|How can these item booklets be used?
+29|There are 123 questions in this booklet.
+30|The purpose of these item booklets is to provide samples of high‐quality competency‐based items to
+31|teachers. The items can be used to–
+32|● get an understanding of what good competency‐based questions could look like
+33|● give exposure to students to competency‐based items
+34|● assist in classroom teaching and learning
+35|● get inspiration to create more such competency‐based items
+36|Students can also use this document to understand different kinds of questions and practice specific
+37|concepts and competencies. There will be further additions in the future to provide competency
+38|focused questions on all chapters.
+39|The item booklets are aligned with the 2022‐23 curriculum. However, a few questions from topic
+40|which got rationalized in 2023‐24 syllabus are also there in the booklet which may be used as a
+41|reference for teachers and students.
+42|Please write back to us to give your feedback.
+43|Team CBSE
+44|Competency Focused Practice Questions | Biology | Grade 12
+=== PAGE 3 images=0 drawings=1
+45|CONTENTS
+46|1. BIODIVERSITY AND CONSERVATION ..................................................................................... 1
+47|Answer Key & Marking Scheme ............................................................................................ 2
+48|2. BIOTECHNOLOGY AND ITS APPLICATIONS ............................................................................ 3
+49|Answer Key & Marking Scheme .......................................................................................... 14
+50|3. ECOSYSTEM ........................................................................................................................ 21
+51|Answer Key & Marking Scheme .......................................................................................... 21
+52|4. ENVIRONMENTAL ISSUES ................................................................................................... 22
+53|Answer Key & Marking Scheme .......................................................................................... 23
+54|5. HUMAN HEALTH AND DISEASE ........................................................................................... 24
+55|Answer Key & Marking Scheme .......................................................................................... 25
+56|6. HUMAN REPRODUCTION .................................................................................................... 26
+57|Answer Key & Marking Scheme .......................................................................................... 26
+58|7. MICROBES IN HUMAN WELFARE ........................................................................................ 27
+59|Answer Key & Marking Scheme .......................................................................................... 27
+60|8. MOLECULAR BASIS OF INHERITANCE .................................................................................. 28
+61|Answer Key & Marking Scheme .......................................................................................... 32
+62|9. ORGANISMS AND POPULATION .......................................................................................... 36
+63|Answer Key & Marking Scheme .......................................................................................... 36
+64|10. PRINCIPLES OF INHERITANCE AND VARIATION ................................................................... 37
+65|Answer Key & Marking Scheme .......................................................................................... 45
+66|11. REPRODUCTION IN ORGANISMS ........................................................................................ 52
+67|Answer Key & Marking Scheme .......................................................................................... 53
+68|12. REPRODUCTIVE HEALTH ..................................................................................................... 54
+69|Answer Key & Marking Scheme .......................................................................................... 56
+70|13. SEXUAL REPRODUCTION IN FLOWERING PLANTS ............................................................... 57
+71|Answer Key & Marking Scheme .......................................................................................... 59
+72|14. STRATEGIES FOR ENHANCEMENT IN FOOD PRODUCTION .................................................. 60
+73|Answer Key & Marking Scheme .......................................................................................... 63
+74|Competency Focused Practice Questions | Biology | Grade 12
+=== PAGE 4 images=0 drawings=60
+75|1. BIODIVERSITY AND CONSERVATION
+76|Q. No Question Marks
+77|Multiple Choice Question
+78|Q.1 Genetic diversity refers to the diversity in genetic makeup of organisms that are 1
+79|capable of interbreeding.
+80|What component of an ecosystem does genetic diversity DIRECTLY impact?
+81|A. ecosystem diversity
+82|B. species diversity
+83|C. species richness
+84|D. ecological niche
+85|Q.2 Dr. Kirti has a patient who is diagnosed with an HIV infection. She has to test for 1
+86|HIV infection in the partner of the patient who has no symptoms of the
+87|infection. Which of these methods can be used to diagnose the infection in the
+88|partner?
+89|P) Urine analysis
+90|Q) Electroporation
+91|R) Polymerase Chain Reaction (PCR)
+92|S) Enzyme Linked Immuno-Sorbent Assay (ELISA)
+93|A. only S
+94|B. both Q and R
+95|C. both R and S
+96|D. all - P, R and S
+97|Competency Focused Practice Questions | Biology | Grade 12 1
+=== PAGE 5 images=0 drawings=50
+98|Answer Key & Marking Scheme
+99|Q. No Answers Marks
+100|Q.1 B. species diversity 1
+101|Q.2 C. both R and S 1
+102|Competency Focused Practice Questions | Biology | Grade 12 2
+=== PAGE 6 images=0 drawings=71
+103|2. BIOTECHNOLOGY AND ITS APPLICATIONS
+104|Q. No Question Marks
+105|Multiple Choice Questions
+106|Q.3 There are two statements given below marked as Assertion (A) and Reason (R). 1
+107|Read the statements and choose the correct option.
+108|Assertion: RNA interference (RNAi) is used to protect plants against nematode
+109|infestation.
+110|Reason: RNAi method involves silencing of a specific mRNA by a
+111|complementary dsRNA molecule that binds to and prevents translation of the
+112|mRNA.
+113|A. A is true but R is false.
+114|B. A is false but R is true.
+115|C. Both A and R are true and R is the correct explanation of A.
+116|D. Both A and R are true and R is not the correct explanation of A.
+117|Q.4 Given below are steps involved in the gene therapy of a patient with adenosine 1
+118|deaminase (ADA) deficiency.
+119|P) Lymphocytes are grown in a culture outside the human body.
+120|Q) Lymphocytes are altered with a functional ADA cDNA.
+121|R) Lymphocytes are collected from the blood of the patients.
+122|S) The genetically modified lymphocytes are infused back into the patient.
+123|Which of the following show the correct order in which these steps must occur?
+124|A. Q --> P --> R --> S
+125|B. R --> S --> Q --> P
+126|C. R --> P --> Q --> S
+127|D. S --> R --> P --> Q
+128|Given below is an image of the process involved in recombinant DNA
+129|technology.
+130|LacZ is a gene that codes of β-galactosidase. When plated on an appropriate
+131|medium, cells that produce β-galactosidase form blue colonies whereas those
+132|that do not produce it form white colonies.
+133|Competency Focused Practice Questions | Biology | Grade 12 3
+=== PAGE 7 images=2 drawings=56
+134|Answer the Questions from Q5-Q8
+135|Q.5 Which of the following chemicals will be involved in a step that would come 1
+136|before step 1?
+137|lysozyme, ethanol, ribonuclease, cellulase, protease
+138|A. only lysozyme and ethanol
+139|B. only cellulase, lysozyme and ethanol
+140|C. only lysozyme, ribonuclease, protease, and ethanol
+141|D. all - lysozyme, ethanol, ribonuclease, cellulase, protease
+142|Q.6 Which of the following will help one detect cells containing the recombinant 1
+143|DNA?
+144|A. A
+145|B. B
+146|C. C
+147|D. D
+148|Q.7 At which step will DNA ligase be required? 1
+149|A. step 2
+150|Competency Focused Practice Questions | Biology | Grade 12 4
+=== PAGE 8 images=0 drawings=89
+151|B. step 3
+152|C. step 4
+153|D. (DNA ligase is not required in this process)
+154|Q.8 What would be the colour of the colonies formed by variant P? 1
+155|A. only blue colonies
+156|B. only white colonies
+157|C. a mix of blue and white colonies
+158|D. (They will not form any colonies.)
+159|Q.9 Polymerase chain reaction (PCR) mimics which of the following natural 1
+160|processes?
+161|A. ligation
+162|B. translation
+163|C. replication
+164|D. transformation
+165|Q.10 Which of the following correctly states the purpose of steam in a bio- 1
+166|processor?
+167|A. helps organisms grow faster
+168|B. adds to the water content
+169|C. maintains sterility
+170|D. (Steam is not required in a bio-processing unit.)
+171|Q.11 Similar to sexual reproduction, rDNA technology contributes to . 1
+172|P) genetic mutation
+173|Q) faster replication
+174|R) genetic variation
+175|S) DNA ligation
+176|A. only R
+177|B. only P and R
+178|C. only P, Q and R
+179|D. all - P, Q, R and S
+180|Q.12 In which of the following natural processes is recombinant DNA made? 1
+181|A. prophase in mitosis
+182|B. prophase 1 in meiosis
+183|C. prophase 2 in meiosis
+184|D. (Recombinant DNA cannot be made naturally).
+185|Q.13 Two statements are given below - one labelled Assertion (A) and the other 1
+186|labelled Reason (R).
+187|Competency Focused Practice Questions | Biology | Grade 12 5
+=== PAGE 9 images=0 drawings=64
+188|Assertion (A): Sexual reproduction is similar to rDNA technology because it
+189|results in variations.
+190|Reason (R): Variation is impossible through asexual reproduction.
+191|Which of the following is correct?
+192|A. Both A and R are true, and R is the correct explanation for A.
+193|B. Both A and R are true, but R is not the correct explanation for A.
+194|C. A is true, but R is false.
+195|D. A is false, but R is true.
+196|Q.14 Two statements are given - one labelled Assertion (A) and the other labelled 1
+197|Reason (R).
+198|Assertion (A): Gene therapy is a method of treating a disorder but cannot cure
+199|it.
+200|Reason (R): In gene therapy, cells are drawn from a patient and the functional
+201|gene is introduced into these cells and transferred back to the patient.
+202|Which of the following is correct?
+203|A. Both A and R are true, and R is the correct explanation for A.
+204|B. Both A and R are true, but R is not the correct explanation for A.
+205|C. A is true, but R is false.
+206|D. A is false, but R is true.
+207|Q.15 Given below are two statements about polymerase chain reactions. 1
+208|P) It mimics DNA replication that happens in a cell.
+209|Q) It cannot be used to amplify RNA molecules.
+210|Which of these is/are TRUE?
+211|A. only P
+212|B. only Q
+213|C. both P and Q
+214|D. neither P nor Q
+215|Free Response Question/ Subjective Question
+216|Q.16 X is the first restriction enzyme isolated from strain H of Bacillus 3
+217|amyloliquefaciens. This enzyme cuts between two guanine bases of the
+218|following palindromic sequence:
+219|5’-G G A T C C-3’
+220|3’-C C T A G G-5’
+221|(a) Name the restriction enzyme X. Explain how you arrived at this name.
+222|(b) Draw the DNA fragments produced due to the action of enzyme X on the
+223|palindromic sequence shown above.
+224|Competency Focused Practice Questions | Biology | Grade 12 6
+=== PAGE 10 images=0 drawings=153
+225|Q.17 In 1997, an American company obtained patent rights on Basmati rice, allowing 3
+226|them to market a 'new' strain of Basmati rice in the United States and overseas.
+227|This 'new' Basmati strain was really derived from Indian farmer's varieties.
+228|(a) What is this unauthorised act called? Define it.
+229|(b) State TWO ways in which Indian farmers are set to lose due to this
+230|unauthorised act.
+231|(c) State TWO measures that different countries are taking to prevent such
+232|unauthorised exploitation of their bio-resources.
+233|Q.18 (a) What are transgenic animals? 2
+234|(b) To produce transgenic animals, the gene of interest is introduced into
+235|embryonic stem cells. These stem cells are undifferentiated and the preferred
+236|target in the process of developing any transgenic animal. Give a reason why.
+237|Q.19 CRISPR is a gene editing technique for which the developers won the Nobel 2
+238|Prize. Indian scientists are in the process of developing resilient and high-yield
+239|varieties of rice using this technology and providing these to Indian farmers by
+240|2024, once approved.
+241|(a) Which organisation would be responsible for approving such varieties?
+242|(b) What is the purpose of establishing the organisation identified in (a)?
+243|Q.20 Kavya and David needed to cut out a 200 base-pair (bp) long DNA fragment 3
+244|from a 650 bp long vector. Enzyme A cuts at 350 bp and at 550 bp whereas
+245|enzyme B does not cut the vector. They followed the given steps to do this:
+246|Step David Kavya
+247|1 Take 3 micrograms of the vector Take 3 micrograms of the vector
+248|2 Add 2 microlitres of enzyme A Add 2 microlitres of enzyme B
+249|3 Incubate at 37°C for 2 hours Incubate at 37°C for 2 hours
+250|4 Run the sample on an agarose gel Run the sample on an agarose gel
+251|Given below is an image of the gel that was run with the samples.
+252|Competency Focused Practice Questions | Biology | Grade 12 7
+=== PAGE 11 images=2 drawings=33
+253|(a) What is the purpose of the marker?
+254|(b) Which of these shows the samples run by David and Kavya? Justify your
+255|answer.
+256|Q.21 Given below is a diagram of a bio-reactor with some of its parts labelled P and 3
+257|Q.
+258|Competency Focused Practice Questions | Biology | Grade 12 8
+=== PAGE 12 images=0 drawings=99
+259|(a) Which type of organisms can MOST likely be used if part P is not made a
+260|part of the bio-reactor? Why?
+261|(b) Identify the name and purpose of part Q.
+262|(c) How does the thermal jacket help in the process?
+263|Q.22 (a) Give a reason why, although a toxin, Bt toxins are deadly for insects but not 3
+264|for plants producing them.
+265|(b) Describe the steps in which Bt toxins act on insects.
+266|Q.23 Plants of a region in India are constantly infested by the corn borer. 2
+267|(a) What components are required in a recombinant plasmid that can produce
+268|modified plants which are resistant to the corn borer? State the purpose of
+269|each component.
+270|(b) Give an example of a plasmid that can be used for (a).
+271|Q.24 Identify if the following statement is true or false. 2
+272|Between formation of the dsRNA and silencing of mRNA, the dsRNA needs to
+273|undergo an additional step.
+274|Justify if true, and rewrite the correct statement, if false.
+275|Q.25 Hormones are broadly categorised as steroid hormones and protein hormones. 2
+276|Patients with type 2 diabetes, generally, have to take insulin externally.
+277|Researchers across the world believe that if insulin can be given orally it would
+278|be ideal as it would closely mimic the movement of natural insulin. Yet,
+279|injectable insulin is commonly prescribed by doctors.
+280|What type of a hormone is insulin and why can't it be administered orally?
+281|Q.26 (a) What causes adenosine deaminase (ADA) deficiency? 3
+282|(b) What are the THREE methods that are currently used for the treatment of
+283|ADA?
+284|(c) What is the problem with the methods described in (b)? How can this
+285|problem be overcome?
+286|Q.27 Give a reason why: 2
+287|(a) Transgenic animals are used for the production of biological components of
+288|medicines over synthetic industrial production.
+289|(b) In the process of testing for effects of chemicals, transgenic animals are
+290|used rather than non-transgenic ones.
+291|Q.28 Naturally growing potatoes show bruises (black discolouration) when they get 5
+292|damaged. Bruising occurs when the tissue is crushed and cells rupture,
+293|releasing enzymes that produce a black discolouration. A gene has been
+294|Competency Focused Practice Questions | Biology | Grade 12 9
+=== PAGE 13 images=0 drawings=121
+295|identified which codes for this enzyme. A company wants to produce potatoes
+296|that do not show these bruises.
+297|(a) Describe the steps in which they can produce such potatoes that do not
+298|show bruises.
+299|(b) What is the process called?
+300|Q.29 (a) What is a disadvantage of the traditional hybridisation procedure? 2
+301|(b) How has rDNA technology overcome the disadvantage identified in (a)?
+302|Q.30 Anita and Dipti followed the steps mentioned below to introduce their gene of 2
+303|interest into the target organism.
+304|Step Anita Dipti
+305|1 used a restriction enzyme to used a restriction enzyme to
+306|obtain gene of interest obtain gene of interest
+307|2 made multiple copies of the gene ligated the gene of interest with
+308|of interest using PCR a cloning vector
+309|3 introduced the amplified genes in introduced the vector prepared
+310|the cell in step 2 in the cell
+311|Of these, whose experiment is more likely to succeed and why?
+312|Q.31 Golden rice is a variety of rice that has been genetically modified to produce a 5
+313|compound called β-carotene, which gets converted to Vitamin A when
+314|metabolised in the human body. This was done by introducing the genes coding
+315|for three enzymes - 'psy' and 'LCYB' from daffodil and 'crtI' from the soil
+316|bacterium Erwinia uredovora.
+317|(a) With the help of a diagram, describe the process by which golden rice can
+318|be made.
+319|(b) Name the vector used in the process.
+320|(c) Give a reason why the vector identified in (b) should be used.
+321|Q.32 Karan wanted to cut a DNA fragment which was 800 base-pairs long from a 2
+322|vector. He followed each step of the protocol correctly and ran the resultant
+323|sample on an agarose gel. In an earlier attempt in extracting DNA from onion
+324|cells, he had seen DNA form a thread like precipitate in ethanol. Given below
+325|is an image of the gel after he finished running his sample in it.
+326|Competency Focused Practice Questions | Biology | Grade 12 10
+=== PAGE 14 images=1 drawings=55
+327|(a) Why does he not see the same thread like precipitate in the gel?
+328|(b) How can he ensure he has obtained the desired result?
+329|Q.33 Papaya is a widely cultivated crop in several regions. However, its production 5
+330|was limited by papaya ringspot disease which is caused by the Papaya ringspot
+331|virus (PRSV). Papaya plants infected by PRSV show symptoms of yellowing,
+332|discolouration of leaves and 'ringspots' on the fruit. PRSV belongs to the genus
+333|Potyvirus which has a single-stranded RNA as its genetic material.
+334|(a) Explain the step-by-step process to inhibit the viral RNA from surviving in
+335|the papaya plants thus creating disease-resistance varieties of papaya.
+336|(b) Name the biotechnological process described in (a) and give a reason why
+337|it is the appropriate process to be used in this case.
+338|Q.34 Growth hormone injection treatment is prescribed for children who have been 5
+339|diagnosed with growth hormone (GH) deficiency and other conditions causing
+340|short stature and insufficient growth. This hormone is produced by the
+341|pituitary gland in humans so the gene for this hormone was isolated from the
+342|pituitary gland and introduced into phGH407 vectors for production. However,
+343|a problem with this was that the protein so produced was 26 amino acids
+344|longer than the active growth hormone (24 amino acids long) and so this
+345|method could not be used.
+346|(a) Given that the amino acid sequence of the active growth hormone was
+347|known, use a diagram to explain how human growth hormone could be
+348|produced outside the body.
+349|(b) The vector consists of a lac gene which codes for the enzyme β-
+350|galactosidase. Describe how this gene can help with the selection of colonies
+351|containing the transgene.
+352|Q.35 Given below is the step-by-step process in the formation of yoghurt (curd) in a 3
+353|bioreactor.
+354|Competency Focused Practice Questions | Biology | Grade 12 11
+=== PAGE 15 images=2 drawings=44
+355|(a) Why does the pH start decreasing a while after the mixture is incubated at
+356|37-44 °C?
+357|(b) From the flowchart, identify two systems that the bioreactor would have.
+358|Give a reason to support your answer.
+359|Q.36 Nidhi performed gel electrophoresis after treating one vector with restriction 2
+360|enzymes. She added one mixture in well Q and another mixture in well R. Given
+361|below is an image of the results.
+362|(a) What can be concluded about the mixtures loaded in wells P and Q?
+363|(b) What is the likely reason that the fragments in wells Q and R are different?
+364|Q.37 ELISA is a test used for early detection of an infection. 3
+365|Competency Focused Practice Questions | Biology | Grade 12 12
+=== PAGE 16 images=1 drawings=33
+366|What components of a disease can be detected using ELISA?
+367|Describe the components that can be checked if one wants to identify whether
+368|an individual is allergic to pollen or not.
+369|Given below is an image of an ELISA test result with two of its cells marked P
+370|and Q. A coloured cell indicates a positive result whereas an uncoloured cell is
+371|a negative result.
+372|(c) The colour of P is darker than the colour of Q. What could this possibly
+373|indicate?
+374|Q.38 Explain why vectors that have restriction site/s within a marker gene are 2
+375|preferred, for recombinant DNA technology.
+376|Competency Focused Practice Questions | Biology | Grade 12 13
+=== PAGE 17 images=0 drawings=193
+377|Answer Key & Marking Scheme
+378|Q.No Answers Marks
+379|Q.3 C. Both A and R are true and R is the correct explanation of A. 1
+380|Q.4 C. R --> P --> Q --> S 1
+381|Q.5 D. all - lysozyme, ethanol, ribonuclease, cellulase, protease 1
+382|Q.6 C. C 1
+383|Q.7 B. step 3 1
+384|Q.8 D. (They will not form any colonies.) 1
+385|Q.9 C. replication 1
+386|Q.10 C. maintains sterility 1
+387|Q.11 B. only P and R 1
+388|Q.12 B. prophase 1 in meiosis 1
+389|Q.13 C. A is true, but R is false. 1
+390|Q.14 A. Both A and R are true, and R is the correct explanation for A. 1
+391|Q.15 A. only P 1
+392|Q.16 (a) 0.5 marks for each of the following: 3
+393|- Name of the enzyme: BamHI
+394|- The convention used to name a restriction enzyme is the first letter comes from
+395|the genus (Bacillus) and next two letters from the species (amyloliquefaciens).
+396|- The fourth letter refers to the strain (strain H).
+397|- The roman number in the end indicating the order in which the enzyme was
+398|isolated from the strain (first enzyme).
+399|(b)
+400|5’-G G A T C C-3’
+401|3’-C C T A G-5’
+402|Q.17 (a) 0.5 marks each for the correct name and its definition: 3
+403|Competency Focused Practice Questions | Biology | Grade 12 14
+=== PAGE 18 images=0 drawings=55
+404|- biopiracy
+405|- refers to the use of bio-resources by multinational companies and other
+406|organisations without proper authorisation from the countries and people
+407|concerned without compensatory payment.
+408|(b) 0.5 marks each for the following:
+409|- authorisation
+410|- compensation
+411|(c) 0.5 marks each for any two correct points such as:
+412|- Benefits of bio-resources should be shared between developed and developing
+413|countries.
+414|- Implementing laws for issues such as patent terms emergency provisions and
+415|research and development initiative.
+416|[Marks to be awarded for any other correct answer]
+417|Q.18 (a) Animals that have had their DNA manipulated to possess and express an 2
+418|extra (foreign) gene are transgenic animals.
+419|(b) Since embryonic stem cells are undifferentiated, they have the capability of
+420|forming all other cells of the body with their specialised functions and the
+421|inserted foreign gene.
+422|Q.19 (a) GEAC (Genetic Engineering Approval Committee) 2
+423|OR
+424|GEAC (Genetic Engineering Appraisal Committee)
+425|[No marks to be awarded if the full form is not mentioned]
+426|(b) 0.5 marks each for the following:
+427|- Provide decisions regarding the validity of GM research.
+428|- Ensure the safety of introducing GM-organisms for public services
+429|[Accept any other valid point]
+430|Q.20 (a) The marker acts as reference to identify the size of the fragments that are 3
+431|visible on the gel.
+432|(b) 0.5 marks each for identification and justification:
+433|- Sample C belonged to David.
+434|- David followed the procedure properly and so can see two correct bands (200
+435|bp of the fragment and 450 bp of the remaining vector).
+436|- Sample B belonged to Kavya
+437|Competency Focused Practice Questions | Biology | Grade 12 15
+=== PAGE 19 images=0 drawings=77
+438|- Since enzyme B does not cut the vector, it remained intact when run on the
+439|gel.
+440|Q.21 (a) Anaerobic organisms 3
+441|Reason - since the aerator ensures supply of oxygen for aerobic organisms to
+442|respire and function, anaerobic organisms will not need this to carry out life
+443|processes.
+444|(b) Q - stirrer/agitator
+445|Purpose - The stirrer facilitates even mixing and oxygen availability throughout
+446|the bio-reactor.
+447|(c) to maintain temperature throughout the process
+448|Q.22 (a) Bt toxins exists as inactive protoxins when produced by the plant and become 3
+449|active only when they are ingested by insects.
+450|(b) 0.5 marks for each of the following points:
+451|- A plant/part of plant producing bt toxins is ingested by an insect.
+452|- The inactive protoxin form of the bt toxin gets converted into an active form of
+453|toxin due to the alkaline pH of the gut which solubilises the crystals.
+454|- The activated toxin binds to the surface of midgut epithelial cells and create
+455|pores.
+456|- These pores cause cell swelling and lysis and eventually cause death of the
+457|insect.
+458|Q.23 (a) 0.5 marks for each of the following components along with their purpose: 2
+459|- a cloning site with the cryIAb gene inserted in it to produce the toxin
+460|- a selectable marker such as an antibiotic resistance gene for selection of
+461|colonies with the recombinant plasmid
+462|- an origin of replication so that the plasmid can replicate and make copies
+463|[no marks to be awarded for component if purpose is not mentioned]
+464|(b) Ti plasmid from Agrobacterium tumifaciens
+465|Q.24 - True [1 mark] 2
+466|- Justification: Since dsRNA is double stranded, it cannot automatically bind to
+467|the mRNA. So the two strands must be separated so that a single stranded RNA
+468|is obtained which can bind to the single stranded mRNA, silencing it. [1 mark]
+469|Q.25 1 mark each for the following: 2
+470|- Insulin is a protein hormone.
+471|Competency Focused Practice Questions | Biology | Grade 12 16
+=== PAGE 20 images=0 drawings=77
+472|- If taken orally, they will get digested by pepsin and trypsin in the stomach and
+473|small intestine into their simpler forms, thereby losing their function.
+474|Q.26 (a) ADA is caused due to the deletion of the gene coding for adenosine 3
+475|deaminase.
+476|(b) 0.5 marks each for the following methods:
+477|- bone marrow transplantation
+478|- enzyme replacement therapy
+479|- gene therapy
+480|(c) 0.5 marks for each of the following:
+481|Problem - all three methods are not completely curative.
+482|Way to overcome - introducing the gene coding for ADA from marrow cells into
+483|early embryonic cells could permanently cure the disorder.
+484|Q.27 (a) 1 mark for any one correct reason such as: 2
+485|- Industrial production is expensive when compared to production through
+486|transgenic animals.
+487|- The components produced by transgenic animals have the possibility of being
+488|as close to the natural product as possible.
+489|(b) Transgenic animals are made that carry genes which make them more
+490|sensitive to toxic substances than non-transgenic animals allowing for results in
+491|lesser time.
+492|Q.28 (a) 1 mark each for the following points: 5
+493|- Creating a Ti plasmid which have the sense and anti-sense RNA, the latter
+494|complimentary to the mRNA coding for the enzyme.
+495|- Introducing these plasmids into the host plant.
+496|- The sense and anti-sense RNA would combine to form a dsRNA
+497|- The two strands split and the anti-sense RNA binds to the mRNA coding for the
+498|enzyme causing the black discolouration, silencing it.
+499|(b) RNA interference (RNAi)
+500|Q.29 (a) Traditional hybridisation procedures very often lead to inclusion and 2
+501|multiplication of undesirable genes along with the desired genes.
+502|(b) Using rDNA technology, only the desired gene can be introduced into an
+503|organism without introducing other undesirable gene.
+504|Q.30 - Dipti's experiment is more likely to succeed. [1 mark] 2
+505|Competency Focused Practice Questions | Biology | Grade 12 17
+=== PAGE 21 images=0 drawings=66
+506|- Since Anita introduce her gene as it is, it did not have an origin of replication to
+507|replicate on its own and would get degenerated over time. [1 mark]
+508|Q.31 (a) Correct illustration of the process - drawing 3 genes of interest from 2 5
+509|sources, inserting them into a plasmid cut with the same restriction enzyme,
+510|introducing the plasmid into rice embryos/cells [2 marks]
+511|- Step by step description of the process with correct terminology [2 marks]
+512|(b) Ti plasmid
+513|(c) Ti plasmid can replicate well in the plant genome/Its genes can be expressed
+514|in the environment of the plant genome.
+515|Q.32 (a) When DNA is extracted from several cells, it is much bigger in size than 800 2
+516|base-pairs and is present in a larger volume and so can be seen with the naked
+517|eye.
+518|[Accept any other valid answer]
+519|(b) When stained with ethidium bromide and kept under UV light, the agarose
+520|gel should show a band of DNA corresponding to 800 base-pairs on the marker.
+521|Q.33 (a) 0.5 marks each for the following: 5
+522|- The viral RNA is isolated and converted to a dsDNA structure.
+523|- The dsDNA so formed is inserted into an appropriate vector (Agrobacterium or
+524|viral vector).
+525|- The vectors are then introduced into the host plant where it transcribes the
+526|mRNA for this gene.
+527|- Whenever the virus infects the plant and injects its RNA into the host plant, the
+528|host plant transcribes the viral RNA.
+529|- The mRNA produced from the vector binds to the transcribed viral RNA.
+530|- This prevents the viral RNA from being transcribed and therefore survives in
+531|the host plant without infecting the plant.
+532|(b) 1 mark each for the following:
+533|- RNAi or RNA interference
+534|- RNAi helps in in-vitro silencing of a gene/set of genes so that they lose their
+535|function.
+536|Q.34 (a) 1 mark each for each of the following step explained in a diagram: 5
+537|- From the amino acid sequence, the gene for growth hormone needs to be
+538|synthesized chemically.
+539|- The gene of interest is cut using a restriction enzyme and the same restriction
+540|enzyme is used to cut the vector within the lac gene.
+541|Competency Focused Practice Questions | Biology | Grade 12 18
+=== PAGE 22 images=0 drawings=66
+542|- The gene obtained is inserted into the vector using a ligase.
+543|- These are transformed into E.coli cells/host cells for production.
+544|(b) 0.5 marks each for the following:
+545|- In recombinants, since the lac gene is inactivated, after insertion of the gene of
+546|interest, it does not produce the β-galactosidase enzyme which results in
+547|colourless colonies when a chromogenic substrate is added.
+548|- In non-recombinants, since the lac gene is still active, it produced the enzyme
+549|β-galactosidase which results in blue colonies when a chromogenic substrate is
+550|added.
+551|Q.35 (a) 0.5 marks for each of the following: 3
+552|- As the bacteria starts to grow, it uses up the oxygen in the system.
+553|- After a while, the oxygen gets used up and anaerobic respiration begins which
+554|leads to the formation of lactic acid, causing a decrease in the pH.
+555|(b) 0.5 marks for identification and 0.5 marks for the reason for any TWO of the
+556|following:
+557|- Oxygen delivery system: After the starter culture is added, oxygen is also added
+558|which will need a delivery system.
+559|- Stirrer: Once oxygen is added, the system would need to be mixed thoroughly
+560|so that oxygen is available throughout the bioreactor.
+561|- Sterilization unit: Milk needs to be sterilised before addition of the starter
+562|culture to remove any other microorganisms already present in it.
+563|[Accept any other valid answer]
+564|Q.36 (a) Well P contains the uncut vector whereas well Q contains the vector cut by a 2
+565|restriction enzyme.
+566|(b) The vector in well Q has been cut by a restriction enzyme that has two sites
+567|whereas the vector in well R has been cut either by different enzymes or by one
+568|enzyme that has more than two sites.
+569|Q.37 Presence of antigen/antibodies to an antigen can be detected using ELISA. 3
+570|0.5 marks for each of the following:
+571|antigen from pollen
+572|IgE antibodies
+573|(c) P may have more antigen/antibodies as compared to Q.
+574|Q.38 1 mark each for the following: 2
+575|- When a target gene gets inserted into a marker gene which has a restriction
+576|site, it inactivates the production of the marker
+577|Competency Focused Practice Questions | Biology | Grade 12 19
+=== PAGE 23 images=0 drawings=22
+578|- The absence of a characteristic that was coded for by the marker is useful in
+579|the detection of cells with the recombinant vectors.
+580|[Accept any other valid answer]
+581|Competency Focused Practice Questions | Biology | Grade 12 20
+=== PAGE 24 images=0 drawings=91
+582|3. ECOSYSTEM
+583|Q. No Question Marks
+584|Free Response Question / Subjective Question
+585|Q.39 State ONE quality that a pioneer species must have. 2
+586|How can the process of succession be interrupted?
+587|Answer Key & Marking Scheme
+588|Mark
+589|Q. No Answers
+590|s
+591|Q.39 (a) They should be able to derive energy and produce organic matter from 2
+592|inorganic and non-living substances.
+593|[Accept any other valid answer]
+594|(b) Succession can be interrupted in the event of disturbances such as fire
+595|that convert a seral stage to an earlier stage or even lead to the elimination of
+596|species.
+597|[Accept any other valid answer]
+598|Competency Focused Practice Questions | Biology | Grade 12 21
+=== PAGE 25 images=0 drawings=71
+599|4. ENVIRONMENTAL ISSUES
+600|Q. No Question Marks
+601|Free Response Question / Subjective Question
+602|Q.40 In a research paper titled "Ecological Risk of DDT - A Case Study of 2
+603|Biomagnification Causing Extinction Risk of Herring Gull in Long Island"
+604|(Nakamaru et al, 2001), it was cited that use of DDT causes immense risks of
+605|extinction of a bird named Herring Gull. There are severe implications of this.
+606|(a) The Herring Gull is a top predator in the food pyramid of the area. How
+607|will its extinction impact the food chain?
+608|(b) State ONE reason how can bio-magnification cause extinction of birds like
+609|the Herring Gull?
+610|Q.41 (a) Recycling of e-waste is one of the most popular methods of e-waste 2
+611|management in developing countries. It benefits a sizeable proportion of the
+612|population by providing employment in such countries. What can be one of the
+613|biggest disadvantages of these recycling efforts?
+614|(b) Incineration, as a process of e-waste management, can destroy organic
+615|constituents in e-waste. What is the main advantage of using incineration in a
+616|landfill?
+617|Q.42 Impurities in domestic sewage account for 0.1% of the total waste water. Such 3
+618|impurities include:
+619|A: suspended solids like sand, silt and clay
+620|B: colloidal material like faecal matter, bacteria
+621|C: dissolved materials like nutrients (nitrates, ammonia, phosphate, sodium,
+622|calcium etc).
+623|As a project manager for treatment of domestic sewage in a town, Shivam
+624|thought of recycling of the sewage water into other processes in the area.
+625|(a) How can Shivam remove the suspended solids from the sewage water?
+626|(b) How can the colloidal impurities be used in any other process in the
+627|town?
+628|(c) If the domestic sewage is allowed to enter a pond or a lake without being
+629|treated,
+630|what can be ONE impact it has on the quality of water in the water body?
+631|Competency Focused Practice Questions | Biology | Grade 12 22
+=== PAGE 26 images=0 drawings=61
+632|Answer Key & Marking Scheme
+633|Q. No Answers Marks
+634|Q.40 (a) 0.5 marks for each correct answer: 2
+635|- increase in other predators, carnivores and herbivores in the area
+636|- imbalance in availability of food
+637|(b) 1 mark each for mentioning any one of the following:
+638|- decrease in fertility
+639|- early breakage of egg shells
+640|- thinning of eggshells
+641|Q.41 (a) exposes workers to hazardous and toxic substances during manual 2
+642|participation
+643|(b) reduces volume of the waste
+644|Q.42 (a) 1 mark for any correct answer such as: 3
+645|- sedimentation
+646|- filtration
+647|(b) in agricultural fields as organic manure
+648|(c) 1 mark for mentioning any one of the following:
+649|- increase of BOD
+650|- eutrophication
+651|Competency Focused Practice Questions | Biology | Grade 12 23
+=== PAGE 27 images=0 drawings=80
+652|5. HUMAN HEALTH AND DISEASE
+653|Q. No Question Marks
+654|Multiple Choice Question
+655|Q.43 In addition to being a vector, the female Anopheles mosquito also acts as a host 1
+656|for the malarial parasite - Plasmodium.
+657|Choose the option that supports the role of the female Anopheles mosquito as
+658|a host.
+659|A. Liver cells serve as the site for the multiplication of Plasmodium.
+660|B. Plasmodium completes part of its lifecycle in the female Anopheles.
+661|C. The female Anopheles mosquito lays eggs in stagnant pools of water.
+662|D. The female Anopheles mosquito transmits Plasmodium to humans by
+663|biting.
+664|Q.44 Immuno-suppressants are administered to patients post-organ transplantation 1
+665|and also to those suffering from auto-immune disorders.
+666|In which of the following ways are immuno-suppressants helpful?
+667|A. They trigger allergic response.
+668|B. They eliminate unhealthy tissues.
+669|C. They control the cell-mediated response.
+670|D. They differentiate between self and non-self parts of the body.
+671|Free Response Questions/Subjective Question
+672|Q.45 Drug abuse is a common problem faced by countries around the world today 5
+673|due to its impact on the health and well-being of an individual.
+674|(a) How is the cocaine consumed? What impact it has on the body?
+675|(b) Some drugs make an individual sleepy while some other make them hyper-
+676|energetic. Using appropriate examples, explain this statement.
+677|(c) Why does a regular drug abuser have withdrawal symptoms when
+678|consumption of the drug is suddenly stopped?
+679|Competency Focused Practice Questions | Biology | Grade 12 24
+=== PAGE 28 images=0 drawings=64
+680|Answer Key & Marking Scheme
+681|Mark
+682|Q. No Answers
+683|s
+684|Q.43 B. 1
+685|Q.44 C. They control the cell-mediated response. 1
+686|Q.45 (a) 1 mark each for the following: 5
+687|- Cocaine is usually consumed by snorting/smoking.
+688|- Both these actions involve the respiratory system and so cocaine
+689|consumption can interfere with the regular functioning of the respiratory
+690|tract.
+691|(b) 1 marks each for naming the correct drug as an example and 0.5 marks each
+692|for the explanation:
+693|- Heroin is a drug that acts as a depressant to the functioning of the nervous
+694|system and so it slows down bodily functions and makes an individual
+695|sleepy.
+696|- Cocaine is a drug that stimulates the nervous system thereby making an
+697|individual feel very energetic.
+698|[Accept any other valid answer]
+699|(c) 0.5 marks each for the following:
+700|- Using drugs chronically makes the body used to functioning in the
+701|presence of the drug.
+702|- Sudden removal of the drug from the body leads to the body asking for
+703|the drug through improper functioning or withdrawal symptoms.
+704|Competency Focused Practice Questions | Biology | Grade 12 25
+=== PAGE 29 images=0 drawings=91
+705|6. HUMAN REPRODUCTION
+706|Q. No Question Marks
+707|Free Response Question/ Subjective Question
+708|Q.46 Meiotic arrest is a phenomenon noticed during oogenesis in human females 3
+709|where oocytes are arrested in the primary oocyte stage.
+710|(a) What is the chromosomal count of these primary oocytes?
+711|(b) How are these primary oocytes converted to ovum?
+712|Answer Key & Marking Scheme
+713|Mark
+714|Q. No Answers
+715|s
+716|Q.46 (a) 46 3
+717|(b) 0.5 marks for each step:
+718|- each primary oocyte is converted to primary follicle
+719|- primary follicles further develop to form secondary and tertiary follicles
+720|- the tertiary follicles are converted to secondary oocytes
+721|- initiated by the action of FSH at puberty
+722|Competency Focused Practice Questions | Biology | Grade 12 26
+=== PAGE 30 images=0 drawings=88
+723|7. MICROBES IN HUMAN WELFARE
+724|Q. No Question Marks
+725|Multiple Choice Question
+726|Q.47 A scientist measured the BOD (biochemical oxygen demand) of water from the 1
+727|following sources.
+728|kitchen tap
+729|sewer pipe
+730|Choose the correct statement.
+731|A. The BOD of sample P will be lesser than sample Q.
+732|B. The BOD of sample P will be greater than sample Q.
+733|C. The BOD of sample P will be equal to that of sample Q.
+734|D. The BOD of the two samples cannot be compared without additional
+735|data.
+736|Answer Key & Marking Scheme
+737|Q. No Answers Marks
+738|Q.47 A. The BOD of sample P will be lesser than sample Q. 1
+739|Competency Focused Practice Questions | Biology | Grade 12 27
+=== PAGE 31 images=0 drawings=82
+740|8. MOLECULAR BASIS OF INHERITANCE
+741|Q. No Question Marks
+742|Multiple Choice Question
+743|Q.48 Which of the following occurs as a result of DNA replication being semi- 1
+744|conservative?
+745|A. Chromosome number becomes half in the gametes.
+746|B. Each chromosome has half DNA and half RNA.
+747|C. Parental characters are found in each chromosome.
+748|D. Each new DNA strand has half the number of nucleotides compared to
+749|the parent DNA strand"
+750|Q.49 An organism has 6 X 109 bp in its DNA. Which of the following is likely to be 1
+751|closest in height to the length of its DNA molecule?
+752|- A wardrobe: 2 m
+753|- A tall tree: 20 m
+754|- An A4 sheet: 20 cm
+755|- A eukaryotic nucleus: 10-10 m
+756|A. A wardrobe
+757|B. A tall tree
+758|C. An A4 sheet
+759|D. A eukaryotic nucleus
+760|Q.50 Which of the following is true about the structure of DNA and RNA? 1
+761|P) The nitrogenous base is devoid of an OH group in DNA.
+762|Q) The nitrogenous base of RNA gains the OH group lost by DNA.
+763|R) The pentose sugar in RNA combines with an extra OH group.
+764|S) The pentose sugar in DNA loses an OH group to form deoxyribose.
+765|A. only P
+766|B. only S
+767|C. only R and S
+768|D. only P and Q
+769|Q.51 Keratin is a common protein found in the human body with its gene on 1
+770|chromosome no. 12. Centromeres are constricted regions on the chromosome
+771|that help during cell division.
+772|In which of the following regions will the keratin gene and centromere be
+773|found?
+774|Competency Focused Practice Questions | Biology | Grade 12 28
+=== PAGE 32 images=0 drawings=56
+775|Option Keratin Centromere
+776|P euchromatin euchromatin
+777|Q heterochromatin heterochromatin
+778|R euchromatin heterochromatin
+779|S heterochromatin euchromatin
+780|A. P
+781|B. Q
+782|C. R
+783|D. S
+784|Q.52 In Griffith's experiment, when he injected a mixture of heat-killed S strain 1
+785|(virulent) and live R bacteria (non-virulent), the mice died.
+786|What type of colony/ies would he observe when the bacteria from the dead
+787|mice would be plated on a culture medium?
+788|A. Only rough colonies would be observed.
+789|B. Only smooth colonies would be observed.
+790|C. Both rough and smooth colonies would be seen.
+791|D. Each colony would have a mix of both rough and smooth textures.
+792|Q.53 Given below are some statements about DNA replication. 1
+793|DNA replication is semiconservative.
+794|One of the DNA strands is replicated in a discontinuous fashion.
+795|Each strand of parental DNA acts as a template for the new strand.
+796|DNA replication shows a low level of accuracy.
+797|Based on the statements, pick the correct option.
+798|A. P and S are true and S is the reason for P
+799|B. P and Q are true and Q is the reason for P
+800|C. P and R are true and R is the reason for P
+801|D. S and Q are true and Q is the reason for S
+802|Q54 Two statements are given below - one is an Assertion (A) and the other is a 1
+803|Reason (R).
+804|Assertion (A): DNA-dependent RNA polymerase catalyses polymerisation in the
+805|5' to 3' direction.
+806|Reason (R): The strand with 5' to 3' polarity is called the coding strand.
+807|Which of the following is correct?
+808|A. Both A and R are true, and R is the correct explanation for A.
+809|B. Both A and R are true, but R is not the correct explanation for A.
+810|C. A is true, but R is false.
+811|Competency Focused Practice Questions | Biology | Grade 12 29
+=== PAGE 33 images=0 drawings=97
+812|D. A is false, but R is true.
+813|Q.55 Which of the following statement/s are correct example/s of the degenerate 1
+814|feature of the genetic code?
+815|UAA and UAG act as terminator codons.
+816|CUA codes for leucine in bacteria as well as humans.
+817|Valine is coded for by GUU and GUC.
+818|A. only Q
+819|B. only R
+820|C. only P and Q
+821|D. only P and R
+822|Free Response Question/ Subjective Question
+823|Q.56 A DNA molecule is much longer than the length of nucleus of a cell. 2
+824|Describe the organization of DNA inside a nucleus.
+825|Q.57 One strand of a DNA segment is made up of repeats of adenine and cytosine - 5
+826|5' ACACACAC 3'
+827|Explain the formation of a dinucleotide (AC) and its base pair from nitrogenous
+828|bases.
+829|Q.58 State TWO points of similarity between the process of replication and 5
+830|transcription in humans.
+831|Describe the fate of the products of replication and transcription with respect
+832|to the following:
+833|location of the product/s
+834|lifespan of the product/s
+835|In which phase/s of the cell cycle do these processes occur?
+836|Q.59 Why is the enzyme ligase not required in DNA amplification using PCR? 5
+837|What will happen if DNA polymerase is used in PCR? Give a reason to support
+838|your answer.
+839|State one advantage of PCR over DNA replication.
+840|For any given sequence of nucleotides, DNA replication is faster than PCR.
+841|Justify.
+842|Q.60 A DNA sequence consists of 35% cytosine nucleotides. 2
+843|What would be the percentage of adenine nucleotides in the same DNA
+844|sequence? Justify your answer.
+845|Competency Focused Practice Questions | Biology | Grade 12 30
+=== PAGE 34 images=0 drawings=77
+846|Q.61 Although DNA replication by polymerases is an energetically expensive process, 3
+847|it still proves to be an efficient process. Justify the statement.
+848|Q.62 What are the four properties needed in a molecule to function as genetic 4
+849|material?
+850|Compare these parameters between the DNA and RNA.
+851|Q.63 Justify: 2
+852|RNA polymerase cannot transcribe a gene by itself.
+853|The terminator sequence can be used to define the template strand.
+854|Q.64 Given below is a DNA sequence. 3
+855|5' - TAACGATCGTACATGGAT - 3'
+856|Identify the mRNA sequence that is transcribed from this DNA sequence.
+857|Can this sequence be translated? Give a reason to support your answer.
+858|[Note: Assume no post-transcriptional and post-translational modifications will
+859|take place.]
+860|Q.65 What does a translational unit comprise? 3
+861|If a codon CGA that codes for arginine is present on the mRNA after codon AUG,
+862|describe how the translation process will be done step-wise.
+863|Q.66 The expressions of genes are regulated by metabolic, physiological and 2
+864|environmental factors/conditions.
+865|With the help of TWO examples, justify this statement in the case of eukaryotes.
+866|Competency Focused Practice Questions | Biology | Grade 12 31
+=== PAGE 35 images=0 drawings=138
+867|Answer Key & Marking Scheme
+868|Q. No Answers Marks
+869|Q.48 C. Parental characters are found in each chromosome. 1
+870|Q.49 A. A wardrobe 1
+871|Q.50 B. only S 1
+872|Q.51 C. R 1
+873|Q.52 C. Both rough and smooth colonies would be seen. 1
+874|Q.53 C. P and R are true and R is the reason for P 1
+875|Q.54 B. Both A and R are true, but R is not the correct explanation for A. 1
+876|Q.55 B. only R 1
+877|Q.56 0.5 marks each for the following: 2
+878|- Positively charged basic histone proteins combine to form a unit of 8 molecules
+879|called the histone cluster.
+880|- DNA is wrapped around the histone cluster to form a nucleosome.
+881|- Many such nucleosomes repeat to form a bead-in-a-string structure called the
+882|chromatin which are thread like bodies.
+883|- The chromatin is further packaged with the help of non-histone chromosomal
+884|proteins to fit into the nucleus.
+885|[Key words mandatory in the complete answer are highlighted]
+886|Q.57 1 mark for each correct step such as: 5
+887|- A nitrogenous base is linked to the OH of 1' C pentose sugar through a N-
+888|glycosidic linkage to form adenosine and cytidine nucleosides.
+889|- Next, a phosphate group is linked to OH of 5' C of a nucleoside through a
+890|phosphoester linkage, forming adenine and cytosine nucleotides.
+891|- The 3'C of adenine links to the 5'C of cytosine to form a 3'-5' phosphodiester
+892|linkage to form a dinucleotide.
+893|- In a similar manner, a dinucleotide is formed between thymine and guanine.
+894|- Finally, adenine forms two hydrogen bonds with thymine and cytosine forms
+895|three hydrogen bonds with guanine to form the dinucleotide base pairs.
+896|Competency Focused Practice Questions | Biology | Grade 12 32
+=== PAGE 36 images=0 drawings=33
+897|Q.58 1 mark each for the following: 5
+898|Both processes involve the copying of a DNA molecule.
+899|Both processes take place in the nucleus of the cell.
+900|[Accept any other valid answer.]
+901|1 mark each for the following:
+902|location: DNA strands formed after replication continue to stay in the nucleus
+903|whereas mRNA formed after transcription moves/is exported to the cytoplasm.
+904|lifespan: DNA strands formed after replication continue to remain in the nucleus
+905|as long as the cell is living whereas mRNA is degraded after translation.
+906|(c) 0.5 marks each for the following:
+907|DNA replication: S phase
+908|DNA transcription: throughout the cell cycle
+909|Q.59 Since no Okazaki fragments are formed in PCR amplification, ligase is not 5
+910|required in the process.
+911|1 mark each for the following:
+912|In PCR, heat is used to denature/separate the dsDNA.
+913|DNA polymerase cannot withstand this high temperature and will denature.
+914|PCR can be used to amplify any sequence of nucleotides - RNA or DNA whereas
+915|DNA replication is only for DNA sequences.
+916|PCR can be used to amplify just one gene as well unlike DNA replication which
+917|involves duplication of the entire genome.
+918|[Accept any other valid answer]
+919|For a given sequence, DNA replication is much faster as all three steps
+920|(denaturation, annealing and replication) happen simultaneously whereas in
+921|PCR it happens one by one which takes longer.
+922|[Accept any other valid answer]
+923|Competency Focused Practice Questions | Biology | Grade 12 33
+=== PAGE 37 images=0 drawings=55
+924|Q.60 A possible complete answer: 2
+925|According to Chargaff's rule,
+926|If, C = 35%, then G = 35%
+927|If C and G make up 70% of the sequence then A and T will make up 30% So, A =
+928|T = 15%
+929|[0.5 marks for mentioning the rule
+930|0.5 marks for calculating the percentage of guanine nucleotides
+931|0.5 marks for calculating the percentage of A + T nucleotides
+932|0.5 marks for finding the percentage of adenine nucleotides]
+933|Q.61 1 mark for each correct point: 3
+934|It is considered efficient because they catalyse polymerisation of a large number
+935|of nucleotides in a very short time.
+936|They are highly accurate to avoid mutations.
+937|Even though the process needs a lot of energy the deoxyribose triphosphates
+938|act both as substrate and energy providers for the reaction as the two terminal
+939|phosphates are high-energy phosphates.
+940|Q.62 (a) 0.5 marks for each of the following: 4
+941|can replicate
+942|should be stable
+943|allow for slow mutations
+944|ability to express itself
+945|(b) 0.5 marks for each comparison:
+946|Both, DNA and RNA can replicate.
+947|RNA is unstable when compared to DNA, due to the presence of the 2'-OH group
+948|at every nucleotide which makes it easily degradable.
+949|Both, DNA and RNA can mutate.
+950|Both can express themselves - RNA can do it directly by forming proteins
+951|whereas DNA can do it by forming an RNA first.
+952|[Award marks even if only the comparison between RNA and DNA is mentioned]
+953|Q.63 RNA polymerase is only capable of catalysing the process of elongation. It 2
+954|associates transiently with the initiation factor and the termination factor to
+955|initiate and terminate the transcription, respectively.
+956|Competency Focused Practice Questions | Biology | Grade 12 34
+=== PAGE 38 images=0 drawings=55
+957|The terminator sequence is located at the 3' end of the coding strand and can
+958|help identify the coding strand, the opposite of which is the template strand.
+959|Q.64 (a) 1 mark each for the following: 3
+960|- Identify the complementary strand 3' - ATTGCTAGCATGTACCTA - 5'
+961|- Find the mRNA sequence:
+962|UAA CGA UCG UAC AUG GAU
+963|[Marks to be awarded if only the mRNA sequence is mentioned]
+964|(b) 0.5 marks each for the following:
+965|No
+966|The first codon of this sequence codes for a stop codon.
+967|Q.65 A translation unit is the sequence of mRNA that codes for an amino acid 3
+968|sequence (polypeptide) with a start codon on one end and a stop codon on the
+969|other.
+970|[1 mark for mentioning all three parts. No marks are to be awarded for missing
+971|any of the parts of a unit]
+972|0.5 marks for each step:
+973|Charging of tRNA: Arginine is charged in the presence of ATP and linked to its
+974|specific tRNA molecule.
+975|The small subunit encounters the mRNA.
+976|The large subunit, which has two sites for tRNAs to bind, which have the initiator
+977|tRNA and the arginine tRNA bound to it.
+978|Here, methionine and arginine form a peptide bond with each other in the
+979|presence of a catalyst before the ribosome moves ahead.
+980|Q.66 1 mark each for the following: 2
+981|Glucose in the body is used by cells to produce energy, which causes glucose
+982|levels in the blood to reduce and signal the pancreas to produce less insulin,
+983|thereby reducing the transcription and translation of genes coding for insulin.
+984|The presence of mutagens in the environment impacts the expression of genes
+985|related to growth such that excessive uncontrolled growth begins in some cells,
+986|leading to cancer.
+987|[Accept any other valid answer]
+988|Competency Focused Practice Questions | Biology | Grade 12 35
+=== PAGE 39 images=0 drawings=113
+989|9. ORGANISMS AND POPULATION
+990|Q. No Question Marks
+991|Multiple Choice Question
+992|Q.67 The larvae of insects such as the African midge inhabit temporary pools in 1
+993|hollows of rocks when water evaporates in their arid environment. These larvae
+994|revive when immersed in water even after a few years.
+995|Which response to abiotic stress does the statement depict?
+996|A. regulation
+997|B. migration
+998|C. suspension
+999|D. conformation
+1000|Q.68 Trees in some regions have very thin barks, broad leaves placed at different 1
+1001|angles to allow them to capture adequate sunlight and leaves with pointed tips
+1002|that allow water to run off easily.
+1003|In which biome are such trees likely to be found?
+1004|A. arctic
+1005|B. desert
+1006|C. coastal
+1007|D. rainforests
+1008|Answer Key & Marking Scheme
+1009|Mark
+1010|Q. No Answers
+1011|s
+1012|Q.67 C. suspension 1
+1013|Q.68 D. rainforests 1
+1014|Competency Focused Practice Questions | Biology | Grade 12 36
+=== PAGE 40 images=0 drawings=173
+1015|10. PRINCIPLES OF INHERITANCE AND VARIATION
+1016|Q. No Question Marks
+1017|Multiple Choice Question
+1018|Q.69 In mice, brown fur is dominant and white fur is recessive. A biologist crossed a 1
+1019|brown fur male with a white fur female and obtained two brown fur and two
+1020|white fur offspring. Which of the following statements is MOST likely to be true?
+1021|A. Both parents are heterozygous.
+1022|B. Only the male parent is homozygous.
+1023|C. Only the male parent is heterozygous.
+1024|D. Only the female parent is heterozygous.
+1025|Q.70 In which of the following process would genetic variation occur? 1
+1026|P) mutation in liver cells
+1027|Q) development of a zygote to an embryo
+1028|R) gene flow from one population to another
+1029|A. only P
+1030|B. only Q
+1031|C. only P and Q
+1032|D. only P and R
+1033|Q.71 Which of the following was a reason that Mendel's experiments showed 1
+1034|reproducible results?
+1035|use of mathematical logic
+1036|use of large sample sizes
+1037|use of true breeding parental lines
+1038|use of pea plants that had a quick growth time
+1039|Kernel colour in wheat ranges from dark red to white depending on the number
+1040|of dominant alleles in the genotype of the plant as shown below.
+1041|kernel colour no. of dominant alleles
+1042|dark red 4
+1043|medium red 3
+1044|intermediate red 2
+1045|light red 1
+1046|white 0
+1047|Competency Focused Practice Questions | Biology | Grade 12 37
+=== PAGE 41 images=0 drawings=88
+1048|Assuming that a cross is performed between a homozygous dominant male and
+1049|a homozygous recessive female, answer the questions that follow.
+1050|Answer the Questions from Q72-Q75.
+1051|Q.72 What will be the kernel colour of offspring in the F1 generation? 1
+1052|A. white
+1053|B. dark red
+1054|C. medium red
+1055|D. intermediate red
+1056|Q.73 How many genes code for kernel colour in wheat? 1
+1057|A. 1
+1058|B. 2
+1059|C. 4
+1060|D. (Cannot say from the information provided)
+1061|Q.74 What would be the ratio of kernel colours in the F2 generation? 1
+1062|A. 1:2:1
+1063|B. 9:3:3:1
+1064|C. 1:4:6:4:1
+1065|D. 1:6:15:20:15:6:1
+1066|Q.75 Which of the following phenomenon is/are exhibited by alleles coding for kernel 1
+1067|colour in wheat?
+1068|P) co-dominance
+1069|Q) incomplete dominance
+1070|R) polygenic inheritance
+1071|A. only P
+1072|B. only R
+1073|C. only P and R
+1074|D. only Q and R
+1075|Q.76 In a cross between pea plants having round green seeds (RRGG) and wrinkled 1
+1076|yellow seeds (rrgg), what percentage of eggs will carry both the round and green
+1077|alleles for the F2 generation?
+1078|A. 9%
+1079|B. 93%
+1080|C. 64%
+1081|D. D. 25%
+1082|Q.77 Which of the following processes helped scientists corroborate Mendel's 1
+1083|findings much after he had discovered them?
+1084|Competency Focused Practice Questions | Biology | Grade 12 38
+=== PAGE 42 images=0 drawings=86
+1085|A. recombinant DNA technology
+1086|B. DNA transcription
+1087|C. DNA replication
+1088|D. cell division
+1089|Q.78 Marfan syndrome is a connective tissue disorder in humans caused due to the 1
+1090|mutation of the FBN1 gene coding for fibrillin-1. Some symptoms of this disease
+1091|are abnormally long limbs, heart murmurs, and extreme nearsightedness.
+1092|Marfan syndrome is an example of .
+1093|A. a chromosomal disorder
+1094|B. polygenic inheritance
+1095|C. codominance
+1096|D. pleiotropy
+1097|Free Response Question/ Subjective Question
+1098|Q.79 Mendel crossed a pea plant having inflated pods with another pea plant having 5
+1099|constricted pods. Both parents were pure-lines. Next, he crossed the progeny
+1100|obtained in the F1 generation.
+1101|(a) Depict the cross and observations using a Punnett square.
+1102|(b) How did his findings lead to the inference of the law of segregation?
+1103|(c) State two findings that Mendel would have made if there was no
+1104|segregation.
+1105|Q.80 State two ways in which sex determination in humans is different from that in 2
+1106|honeybees.
+1107|Q.81 The pea plant is a self-pollinating plant. 2
+1108|(a) Why was this fact about the pea plant a concern in Mendel's experiments?
+1109|(b) How did Mendel ensure that self-pollination was avoided in his
+1110|experiments?
+1111|Q.82 The stem colour of a plant is characterised by a green (G) dominant allele and a 5
+1112|yellow (g) recessive allele.
+1113|(a) What would be the genotype/s of a plant with a green phenotype of the
+1114|stem colour?
+1115|(b) Using an illustration, explain how we can ascertain the correct genotype of
+1116|the plant mentioned in (a).
+1117|(c) Name and define the process followed in (b).
+1118|Competency Focused Practice Questions | Biology | Grade 12 39
+=== PAGE 43 images=0 drawings=77
+1119|Q.83 In the process of sperm formation, a cell called the spermatogonium undergoes 2
+1120|mitosis first to form the primary spermatocyte, which then undergoes meiosis
+1121|to form the spermatozoa or the sperm cell.
+1122|What percentages of the primary spermatocyte and the spermatozoa would
+1123|have the X chromosome? Justify your answer.
+1124|Q.84 (a) What is the mode of inheritance of traits causing haemophilia? 3
+1125|(b) What would be the possibility of a female and male child having
+1126|haemophilia in the following scenarios?
+1127|(i) the mother is a unaffected and the father is affected
+1128|(ii) the mother is a carrier and the father is unaffected
+1129|Q.85 (a) State two points of difference between aneuploidy and polyploidy. 3
+1130|(b) Failure in which phase of cell division can cause the conditions mentioned in
+1131|(a)?
+1132|Q.86 In pea plants, inflated (A) and green (B) pods with round (C) seeds and the male 5
+1133|with constricted (a) and yellow (b) pods with wrinkled (c) seeds.
+1134|Mendel performed a cross to study the inheritance of these three traits. He
+1135|performed a cross between two parents that were heterozygous for all the
+1136|traits.
+1137|Identify the:
+1138|(a) Genotype of the gametes.
+1139|(b) Number of offspring in the F1 generation. Give a reason to support your
+1140|answer.
+1141|(c) Number of offspring who are homozygous for all traits. State their
+1142|phenotype.
+1143|Q.87 A colour-blind father will not have a colour-blind son. 2
+1144|State if the above statement is true and justify your answer if the mother is
+1145|homozygous for the:
+1146|(a) colour blind trait
+1147|(b) normal vision trait
+1148|Q.88 Rett syndrome is a rare X-linked dominant genetic neurological and 2
+1149|developmental disorder that affects the way the brain develops.
+1150|What would be the occurrence of the disease in their daughter and son, if:
+1151|(a) a normal male marries a female with Rett syndrome
+1152|(b) a normal female marries a male with Rett syndrome
+1153|Competency Focused Practice Questions | Biology | Grade 12 40
+=== PAGE 44 images=0 drawings=66
+1154|Q.89 State TWO points of difference and TWO points of similarity 2
+1155|between Klinefelter's syndrome and Turner's syndrome.
+1156|Q.90 Using a Punnett square, determine the genotype of the parents if their child can 2
+1157|have any of the four blood groups.
+1158|Q.91 Duchenne muscular dystrophy is an X-linked recessive genetic disease that is 3
+1159|also caused by mutations in the DMD gene.
+1160|Predict the genotypic and phenotypic ratios of the possible offspring of a male
+1161|with muscular dystrophy and a female who is a carrier using suitable symbols
+1162|for the alleles in a Punnett grid.
+1163|Q.92 A gardener has been planting white flowers that grow on the terminal ends of 5
+1164|the plant in a garden for several months.
+1165|One day, a purple flower along the terminal end of the plant grows. The
+1166|gardener wants to know if these flowers would give rise only to purple terminal
+1167|flowers if pollinated. She knows that purple axial alleles are recessive over white
+1168|terminal ones.
+1169|(a) What are the possible genotypes of the new purple flower that sprouted?
+1170|(b) If she wants to use only one generation to determine its genotype, what
+1171|should she do?
+1172|(c) With the help of a Punnett grid/s, help her make inferences to arrive to the
+1173|conclusion she desires.
+1174|Q.93 Sickle cell anemia (allele a) is a disorder where the RBCs stretch out and become 3
+1175|thin as opposed to the round normal (allele A) RBCs. A person who is
+1176|homozygous for normal RBCs marries a person who is heterozygous for sickle
+1177|cell RBCs.
+1178|What is the probability of the off-springs to be homozygous for the sickle cell
+1179|trait?
+1180|Blood from one of the off-springs was checked and the microscopic image of its
+1181|RBCs is shown below.
+1182|Competency Focused Practice Questions | Biology | Grade 12 41
+=== PAGE 45 images=1 drawings=66
+1183|What is the genotype of this individual?
+1184|(c) Based on the image shown, explain the type of dominance exhibited by
+1185|the sickle cell allele?
+1186|Q.94 Mia's family consists of her grandparents, brother, sister and parents. Her 5
+1187|parents are the only off-springs of her paternal and maternal grandparents. She
+1188|is the only one in her family who has thalassemia. Of her 4 grandparents, her
+1189|maternal grandmother had thalassemia.
+1190|Describe the method she can use to analyse the inheritance of thalassemia in
+1191|her family.
+1192|Draw an illustration to show the pattern of inheritance.
+1193|What is the mode of inheritance? Justify your answer.
+1194|Q.95 A roan cattle is an animal that has both red (R) and white (R') hair on its coat. 3
+1195|Consider that two cows - one pure line for white hair and one pure line for red
+1196|hair are crossed.
+1197|What would be the genotype and phenotype of the F1 and F2 generations?
+1198|What kind of dominance does the gene for hair colour exhibit? Give a reason to
+1199|support your answer.
+1200|Q.96 State THREE advantages of using Drosophila as the model organism for studying 3
+1201|genetics as compared to Mendel's pea plant.
+1202|Q.97 Given below is a pedigree chart for an autosomal dominant disorder 2
+1203|characterised by trait 'A'.
+1204|Competency Focused Practice Questions | Biology | Grade 12 42
+=== PAGE 46 images=2 drawings=44
+1205|3
+1206|What evidence in the pedigree chart helps establish that the condition is caused
+1207|by a dominant allele?
+1208|What are the genotypes of the affected and unaffected individuals?
+1209|Q.98 Given below is the pedigree of a family for a trait. 3
+1210|Identify the mode of inheritance of the trait. Give a reason(s) to support your
+1211|answer.
+1212|Choose the correct answer to complete the following sentence:
+1213|Colour blindness is a sex-linked condition. However, a
+1214|(heterozygous/homozygous) (male/female) will always have normal
+1215|vision.
+1216|Q.99 Cystic fibrosis is a condition in which a defective cf gene (consider allele c) 3
+1217|produces faulty transport channels that causes mucus to build up in the ducts
+1218|of different organs leading to vitamin deficiency diseases, respiratory infections
+1219|and excessive loss of salt through sweat.
+1220|Given below is a pedigree chart for a family. The great-grandmother,
+1221|represented as I- 1, suffers from cystic fibrosis.
+1222|Competency Focused Practice Questions | Biology | Grade 12 43
+=== PAGE 47 images=2 drawings=33
+1223|Identify the type of expression of the cystic fibrosis gene. Give a reason to
+1224|support your answer.
+1225|From the pedigree, deduce the pattern of inheritance exhibited by the gene.
+1226|Justify your answer.
+1227|Identify the genotypes of II-2 and III-2.
+1228|Q.100 Given below is the karyotype of an individual. 2
+1229|What are the characteristic reproductive and physical features of such an
+1230|individual?
+1231|What is the category of such disorders called? How is it caused?
+1232|Competency Focused Practice Questions | Biology | Grade 12 44
+=== PAGE 48 images=0 drawings=160
+1233|Answer Key & Marking Scheme
+1234|Q. No Answers Marks
+1235|Q.69 C. Only the male parent is heterozygous. 1
+1236|Q.70 D. only P and R 1
+1237|Q.71 C. use of true breeding parental lines 1
+1238|Q.72 D. intermediate red 1
+1239|Q.73 B. 2 1
+1240|Q.74 C. 1:4:6:4:1 1
+1241|Q.75 B. only R 1
+1242|Q.76 D. 25% 1
+1243|Q.77 D. cell division 1
+1244|Q.78 D. pleiotropy 1
+1245|Q.79 (a) Draws correct Punnett squares for F1 and F2 offsprings with the correct signs 5
+1246|and ratios
+1247|(b) Since the recessive parental trait is expressed without any blending in the F2
+1248|generation, the alleles from the parental pair separate or segregate from each
+1249|other and only one allele is transmitted to the offspring.
+1250|(c) 1 mark each for the following:
+1251|- He would have arrived at a 1:1 ratio in the F1 generation
+1252|- A trait would not disappear in F1 and reappear in F2.
+1253|Q.80 1 mark each for any two differences such as: 2
+1254|- Sex determination in humans is of the XY type i.e the male has 2 different sex
+1255|chromosomes (X and Y) and females have 2 copies of X chromosome whereas
+1256|it is of the haplodiploid type in bees i.e, females are diploid and males are
+1257|haploid (only one set of chromosomes)
+1258|- Males in bees are produced by parthenogenesis and females by fertilization,
+1259|whereas both male and female offspring in humans are produced by
+1260|fertilization.
+1261|- Sperm production by mitosis in bees and by meiosis in humans.
+1262|Competency Focused Practice Questions | Biology | Grade 12 45
+=== PAGE 49 images=0 drawings=77
+1263|[Accept any other point of difference]
+1264|Q.81 (a) In Mendel's experiment, self-pollination would have led to unknown and 2
+1265|undesirable results as the experiment would not have been controlled.
+1266|(b) by the removal of stamen or anther from the flower bud
+1267|Q.82 (a) 0.5 marks each for the following: 5
+1268|- GG (homozygous)
+1269|- Gg (heterozygous)
+1270|(b) Punnett square for GG x gg with the correct result and interpretation [1.5
+1271|marks]
+1272|Punnett square for Gg x gg with the correct result and interpretation [1.5 marks]
+1273|(c) 0.5 marks each for the following:
+1274|- test cross
+1275|- A genetic cross between a homozygous recessive parent and a parent with
+1276|unknown genotype to determine the genotype of the latter.
+1277|Q.83 100% of primary spermatocyte will have the X chromosome whereas 50% of the 2
+1278|sperm cells will have the X chromosome.
+1279|Since the spermatogonium undergoes mitosis the number of chromosomes
+1280|remains the same in the daughter cell i.e all cells get all the chromosomes
+1281|whereas when the primary spermatocyte undergoes meiosis, where the
+1282|number of chromosomes divide, only half the cells get the X chromosome.
+1283|Q.84 (a) X-linked recessive transmission 3
+1284|(b) 0.5 marks for each of the following:
+1285|(i) male child: all will be unaffected
+1286|female child: all will be carriers
+1287|(ii) male child: half will be affected and half will be unaffected
+1288|female child: half will be carriers and half will be unaffected
+1289|Q.85 (a) 1 mark each for the following: 3
+1290|- Aneuploidy is the loss or gain of an extra chromosome whereas polyploidy is
+1291|the gain of an entire chromosome set(s).
+1292|- Aneuploidy is common in humans whereas polyploidy is common in plants.
+1293|[Accept any other valid point of difference]
+1294|(b) 0.5 marks each for the following:
+1295|Aneuploidy - anaphase
+1296|Competency Focused Practice Questions | Biology | Grade 12 46
+=== PAGE 50 images=0 drawings=66
+1297|Polyploidy - anaphase/cytokinesis
+1298|Q.86 (a) Genotype of gametes: ABC, ABc, AcB, aBC, Abc, abC, aBc, abc 5
+1299|(b) Number of offsprings: 64
+1300|Reason: Since 8 gametes will be produced by each parent, the cross will result
+1301|in 8x8 = 64 offsprings
+1302|[1 mark each for the correct number of offsprings and the reason]
+1303|(c) 2 offsprings will be homozygous for all traits [1 mark]
+1304|0.5 marks for each of the following:
+1305|- inflated, green pods with round seeds
+1306|- constricted, yellow pods with wrinkled seeds
+1307|Q.87 [marks to be given only if the mode of inheritance is mentioned] 2
+1308|(a) Since colour blindness is an X-linked recessive disorder, a colour blind male
+1309|will share the normal Y chromosome and the colour blind mother will share a
+1310|chromosome with the colour blindness trait to the child, making him a carrier
+1311|but having normal vision.
+1312|(b) A colour blind male will transfer the normal Y chromosome and the mother
+1313|with normal vision will transfer a chromosome with the normal vision trait to
+1314|the child so the child will not be a carrier too.
+1315|Q.88 (a) 0.5 marks for each of the following: 2
+1316|son: will have Rett syndrome
+1317|daughter: will have Rett syndrome
+1318|(b) 0.5 marks for each of the following:
+1319|son: will not have Rett syndrome
+1320|daughter: will have Rett syndrome
+1321|Q.89 0.5 marks each for any TWO points of difference such as: 2
+1322|- Klinefelter's syndrome is caused due to the presence of an additional copy of
+1323|the X chromosome whereas Turner's syndrome is caused due to the absence of
+1324|an X chromosome.
+1325|- Klinefelter's syndrome occurs in both genders whereas Turner's syndrome is
+1326|found in females.
+1327|[Accept any other valid point]
+1328|0.5 marks each for any TWO similarities such as:
+1329|- Both are chromosomal disorders related to the sex chromosomes
+1330|Competency Focused Practice Questions | Biology | Grade 12 47
+=== PAGE 51 images=0 drawings=143
+1331|- In both disorders, the individuals are sterile.
+1332|[Accept any other valid point]
+1333|Q.90 1 mark for drawing the Punnett square and 1 mark for identifying both the 2
+1334|parental genotypes correctly.
+1335|- Child can have any of the four blood groups - IAi, IBi, IAIB, ii
+1336|IB i
+1337|IA IAIB IBi
+1338|i IAi Ii
+1339|- The parent genotypes would have to be IAi, IBi
+1340|Q.91 Punnett grid [1 mark] 3
+1341|XH Xh
+1342|Xh XHXh XhXh
+1343|Y XHY XhY
+1344|Genotypic ratio [0.5 marks]
+1345|1 XHXh: 1XhXh: 1XHY: 1XhY
+1346|Phenotypic ratio [1.5 marks]
+1347|1 female with muscular dystrophy: 1 carrier female: 1 male with muscular
+1348|dystrophy: 1 normal male
+1349|OR
+1350|50% offsprings with muscular dystrophy: 50% without muscular dystrophy
+1351|OR
+1352|50% offsprings with muscular dystrophy: 25% normal: 25% carriers
+1353|Q.92 (a) 0.5 marks for each of the following: 5
+1354|- wwTT
+1355|- wwTt
+1356|(b) She will need to perform a test cross with a purple axial flower that are
+1357|homozygous for both alleles.
+1358|(c) 1 mark for each grid and 0.5 marks for each inference:
+1359|Competency Focused Practice Questions | Biology | Grade 12 48
+=== PAGE 52 images=0 drawings=244
+1360|Possibility 1: wwTt x wwtt
+1361|wT wt wT wt
+1362|wt wwTt wwtt wwTt wwtt
+1363|wt wwTt wwtt wwTt wwtt
+1364|wt wwTt wwtt wwTt wwtt
+1365|wt wwTt wwtt wwTt wwtt
+1366|- Inference: If the genotype of the unknown flower is wwTt then only 50%
+1367|progeny will have purple terminal flowers.
+1368|Possibility 2: wwTT x wwtt
+1369|wT wT wT wT
+1370|wt wwTt wwTt wwTt wwTt
+1371|wt wwTt wwTt wwTt wwTt
+1372|wt wwTt wwTt wwTt wwTt
+1373|wt wwTt wwTt wwTt wwTt
+1374|- Inference: If the genotype of the unknown flower is wwTT only then all
+1375|progeny will have purple terminal flowers.
+1376|Q.93 Probability of offspring being homozygous for sickle cell anemia - 0% 3
+1377|Heterozygous (Aa) for sickle cell anemia.
+1378|co-dominance - as both parental alleles are expressed in the offspring
+1379|Q.94 (a) 0.5 marks each for the following: 5
+1380|Pedigree analysis can be done to analyse the inheritance of thalassemia in her
+1381|family.
+1382|It is the study and representation of the family history with respect to
+1383|inheritance of a particular trait.
+1384|1 mark for correct drawing of the pedigree and 1 mark for the correct symbols.
+1385|Competency Focused Practice Questions | Biology | Grade 12 49
+=== PAGE 53 images=1 drawings=55
+1386|Autosome linked recessive trait [1 mark]
+1387|Justification: This is an autosome-linked recessive blood disease transmitted
+1388|from parents to the offspring when both the partners are unaffected carriers
+1389|for the gene. [1 mark]
+1390|Q.95 (a) 0.5 marks each for the following: 3
+1391|F1 generation genotype: all RR'
+1392|F1 generation phenotype: all roan cows
+1393|F2 generation genotype: 1RR:2RR':1R'R'
+1394|F2 generation phenotype: 1 red hair cow, 2 roan hair cows, 1 white hair cow.
+1395|(b) 0.5 marks each for the following:
+1396|codominance
+1397|both alleles are equally expressed in the offsprings
+1398|Q.96 1 mark each for the following: 3
+1399|Drosophila can be grown on a simple synthetic medium making growth faster
+1400|and more controlled whereas pea plants were grown naturally, making growth
+1401|slower and unpredictable.
+1402|Drosophila complete their life cycle in about two weeks whereas pea plants take
+1403|10-12 weeks.
+1404|In Drosophila, there is a clear differentiation of the sexes whereas pea plants
+1405|are bisexual.
+1406|Q.97 1 mark for any one reason such as: 2
+1407|In every generation, there is an affected individual. OR
+1408|An affected offspring has an affected parent.
+1409|0.5 marks each for the following:
+1410|Affected individual - heterozygous dominant OR Aa
+1411|Competency Focused Practice Questions | Biology | Grade 12 50
+=== PAGE 54 images=0 drawings=55
+1412|Unaffected individual - homozygous recessive OR aa
+1413|Q.98 (a) 1 mark for each correct answer: 3
+1414|X-linked recessive disorder
+1415|The affected mother has all affected male children but female children are not
+1416|affected.
+1417|(b) 0.5 marks each for the following:
+1418|heterozygous
+1419|female
+1420|Q.99 (a) 0.5 marks each for the following: 3
+1421|pleiotropy
+1422|One gene is affecting multiple organs and therefore contributing to multiple
+1423|phenotypes.
+1424|[Accept any other valid answer]
+1425|(b) 0.5 marks each for the following:
+1426|recessive disorder
+1427|Expression of the trait is skipping generations so it cannot be dominant.
+1428|[Accept any other valid answer]
+1429|(c) 0.5 marks each for the following:
+1430|II-2 - Cc III-2 - Cc
+1431|Q.100 (a) 0.5 marks for each of the following: 2
+1432|may or may not have an impact on reproductive features
+1433|short stature with a small round head
+1434|[Accept any other valid answer]
+1435|(b) 0.5 marks each for the following:
+1436|category: chromosomal disorders/aneuploidy
+1437|cause: failure of segregation of chromatids during cell division
+1438|Competency Focused Practice Questions | Biology | Grade 12 51
+=== PAGE 55 images=1 drawings=49
+1439|11. REPRODUCTION IN ORGANISMS
+1440|Q. No Question Marks
+1441|Free Response Question / Subjective Question
+1442|Q.101 Amoeba reproduce through a process called binary fission as shown in the 2
+1443|diagram below:
+1444|(a) How is this different from mitosis with reference to:
+1445|(i) types of cells where these processes take place?
+1446|(ii) how the genetic material is divided?
+1447|(b) In case of binary fission, are the daughter cells genetically similar to the
+1448|parent cells? Justify.
+1449|Competency Focused Practice Questions | Biology | Grade 12 52
+=== PAGE 56 images=0 drawings=39
+1450|Answer Key & Marking Scheme
+1451|Q. No Answers Marks
+1452|Q.101 (a) 0.5 marks for each correct answer: 2
+1453|Mitosis occurs in eukaryotic cells while binary fission occurs in prokaryotic
+1454|cells.
+1455|In binary fission, the genetic material is simply cut into two halves / there
+1456|is no spindle formation while in mitosis, spindle formation divides the nuclear
+1457|material.
+1458|(b) - Yes. [0.5 marks]
+1459|- The parental genetic material is divided into two and passed on to the
+1460|daughter cells formed by binary fission. [0.5 marks]
+1461|Competency Focused Practice Questions | Biology | Grade 12 53
+=== PAGE 57 images=0 drawings=91
+1462|12. REPRODUCTIVE HEALTH
+1463|Q. No Question Marks
+1464|Multiple Choice Question
+1465|Q.102 Which of the following is an indicator of a reproductively unhealthy society? 1
+1466|A. increase in infant mortality rate
+1467|B. decline in maternal mortality rate
+1468|C. widespread awareness of contraceptive methods
+1469|D.detection and cure of sexually transmitted diseases
+1470|Q.103 Amniocentesis is a medical procedure where some of the amniotic fluid of the 1
+1471|developing foetus is drawn to analyse the foetal cells and dissolved substances.
+1472|It was banned in India around 1994 under the Pre-Conception and Prenatal
+1473|Diagnostic Techniques Act in order to stop female foeticides.
+1474|Which of the following highlight the importance of amniocentesis despite the
+1475|ban?
+1476|A. identification of a decline in sex ratio
+1477|B. prevention of sexually transmitted diseases
+1478|C. determination of biological sex of the unborn baby
+1479|D.detection of genetic disorders
+1480|Q.104 Two statements are given below - one is an Assertion (A) and the other is a 1
+1481|Reason (R).
+1482|Assertion (A): Periodic abstinence is a natural method of birth control where
+1483|couples avoid intercourse from day 10 to 17 of the menstrual cycle.
+1484|Reason (R): Ovulation occurs around the middle of the menstrual cycle.
+1485|Which of the following is correct?
+1486|A. Both A and R are true, and R is a correct explanation of A.
+1487|B. Both A and R are true, but R is not a correct explanation of A.
+1488|C. A is true, but R is false.
+1489|D. A is false, but R is true.
+1490|Free Response Question / Subjective Question
+1491|Q.105 The Medical Termination of Pregnancy (Amendment) Act, 2017 dictates that a 2
+1492|pregnancy may be terminated on certain considered grounds within the first 12
+1493|weeks of pregnancy on the opinion of one registered medical practitioner. If the
+1494|pregnancy has lasted more than 12 weeks, but fewer than 24 weeks, two
+1495|Competency Focused Practice Questions | Biology | Grade 12 54
+=== PAGE 58 images=0 drawings=44
+1496|registered medical practitioners must be of the opinion, formed in good faith,
+1497|that the required ground exist.
+1498|[Note: Grounds refer to circumstances or conditions.]
+1499|Describe two grounds under which medical termination of pregnancy is
+1500|permitted.
+1501|Q.106 Given below are two statements. State whether each of them is true or false 2
+1502|and justify, using examples.
+1503|(a) All contraceptives have the added advantage of protection against sexually
+1504|transmitted diseases.
+1505|(b) Natural birth control methods have negligible side effects.
+1506|Q.107 As a volunteer for creating sexual health awareness in rural areas, you have 2
+1507|been asked to create a poster highlighting birth control options available to
+1508|males.
+1509|State two contraceptive methods with negligible chances of failure available to
+1510|males. For each method, mention the working principle briefly.
+1511|Competency Focused Practice Questions | Biology | Grade 12 55
+=== PAGE 59 images=0 drawings=94
+1512|Answer Key & Marking Scheme
+1513|Q. No Answers Marks
+1514|Q.102 A. increase in infant mortality rate 1
+1515|Q.103 D. detection of genetic disorders 1
+1516|Q.104 A. Both A and R are true, and R is a correct explanation of A. 1
+1517|Q.105 1 mark each for any two of the following: 2
+1518|If pregnancy is continued, it would threaten the mental, emotional, and physical
+1519|well-being of the pregnant woman.
+1520|There is possibility that the infant would suffer from physical or mental
+1521|abnormalities as to be seriously handicapped.
+1522|The pregnancy is unwanted by the pregnant woman.
+1523|[Accept any other valid answer.]
+1524|Q.106 (a) 0.5 mark for each of the following: 2
+1525|The statement is false.
+1526|Contraceptives like IUDs and pills do NOT protect against STDs.
+1527|(b) 0.5 mark for each of the following:
+1528|The statement is true.
+1529|No medicines or devices are used in natural birth control options such as
+1530|periodic abstinence, lactational amenorrhea, and coitus interruptus.
+1531|Q.107 0.5 marks for each contraceptive method and 0.5 marks for each working 2
+1532|principle:
+1533|Method: condoms
+1534|Working: act as a barrier between sperms and ovum
+1535|Method: sterilisation/surgical method/vasectomy
+1536|Working: blocks the transport of sperm to the urethra
+1537|[Accept any other valid answer.]
+1538|Competency Focused Practice Questions | Biology | Grade 12 56
+=== PAGE 60 images=0 drawings=102
+1539|13. SEXUAL REPRODUCTION IN FLOWERING PLANTS
+1540|Q. No Question Marks
+1541|Multiple Choice Question
+1542|Q.108 Consider three plants with the following modes of pollination: 1
+1543|Plant P: autogamy
+1544|Plant Q: xenogamy
+1545|Plant R: geitonogamy
+1546|Which of the above case/s is/are most likely to NOT show genetic variation in
+1547|the offspring?
+1548|A. only P
+1549|B. only Q
+1550|C. only P and R
+1551|D. only Q and R
+1552|Free Response Question/ Subjective Question
+1553|Q.109 (a) Plants have two phases in their life cycle: sporophytic phase and 1
+1554|gametophytic phase. The sporophytic phase is diploid and vegetative while the
+1555|gametophytic phase is haploid and reproductive. From this information, identify
+1556|the male gametophyte in angiosperms.
+1557|(b) The megasporangium is the female spore-bearing structure which carries
+1558|the megaspore mother cell. This gives rise to the megaspores. Name the
+1559|megaspore in angiosperms.
+1560|Q.110 In angiosperms, the male gametophyte has a simple structure while the female 2
+1561|gametophyte has a much more complex structure with multiple supporting cells
+1562|in it.
+1563|How does such a structural difference help each gametophyte perform their
+1564|functions better?
+1565|Q.111 Emasculation is the process of removal of anthers from a flower and is practised 2
+1566|in artificial hybridisation techniques.
+1567|(a) Mention ONE case where emasculation is compulsory and ONE where it is
+1568|not required during such hybridisation processes.
+1569|(b) Why is bagging a compulsory technique even when emasculation is not
+1570|required?
+1571|Q.112 Angiosperms undergo double fertilisation. 3
+1572|Competency Focused Practice Questions | Biology | Grade 12 57
+=== PAGE 61 images=1 drawings=44
+1573|(a) What is/are the product/s of double fertilisation?
+1574|(b) If you are given a pea pod, how can you identify the product/s of double
+1575|fertilisation in it?
+1576|Q.113 Banana and many citrus fruits are formed without fertilisation. 3
+1577|(a) Name the process of fruit/seed formation in both.
+1578|(b) Mention ONE similarity and ONE difference between the two processes.
+1579|Q.114 The image below shows a bee visiting an inflorescence on a banana plant. 1
+1580|Considering the fact that banana is a parthenocarpic fruit, what would be
+1581|MOST LIKELY the reason for the bee to visit the banana flowers?
+1582|Competency Focused Practice Questions | Biology | Grade 12 58
+=== PAGE 62 images=0 drawings=105
+1583|Answer Key & Marking Scheme
+1584|Q.No Answers Marks
+1585|Q.108 C. only P and R 1
+1586|Q.109 0.5 marks for each correct answer: 1
+1587|(a) pollen grain
+1588|(b) ovule
+1589|Q.110 1 mark each for mentioning the following: 2
+1590|- The pollen grain needs to be transferred to the stigma. Hence, smaller size
+1591|makes it easier for the movement.
+1592|- The ovule develops into the seed and supports the growing embryo. The
+1593|supporting cells provide nourishment to the growing embryo.
+1594|Q.111 (a) 0.5 marks for each correct answer: 2
+1595|- compulsory for bisexual flowers
+1596|- not required in case of unisexual flowers
+1597|(b) to prevent unwanted cross pollination in unisexual flowers
+1598|Q.112 (a) 0.5 marks for each correct name: 3
+1599|- embryo
+1600|- endosperm
+1601|(b) 1 mark for each correct answer:
+1602|- The embryo is represented by the entire pea seed.
+1603|- The endosperm is consumed by the developing embryo and cannot be
+1604|identified as such.
+1605|Q.113 (a) 0.5 marks for each correct name: 3
+1606|-banana: parthenocarpy
+1607|- citrus fruits: apomixis
+1608|(b) 1 mark for each correct similarity and difference respectively:
+1609|Similarity: Both are asexual modes of reproduction.
+1610|Difference: Apomixis is a process of seed formation while parthenocarpy creates
+1611|seedless fruits.
+1612|Q.114 to collect nectar 1
+1613|Competency Focused Practice Questions | Biology | Grade 12 59
+=== PAGE 63 images=0 drawings=71
+1614|14. STRATEGIES FOR ENHANCEMENT IN FOOD PRODUCTION
+1615|Q. No Question Marks
+1616|Multiple Choice Question
+1617|Q.115 Two statements are given below - one is an Assertion (A) and the other is 1
+1618|Reasoning (R).
+1619|Assertion (A): Continued inbreeding increases fertility and heterozygosity.
+1620|Reasoning (R): Closely related individuals within the same breed who do not
+1621|have a common ancestor for 4-6 generations are mated to develop pure lines.
+1622|Which of the following is correct?
+1623|A. Both A and R are true, and R is a correct explanation for A.
+1624|B. Both A and R are true, but R is not a correct explanation for A.
+1625|C. A is true, but R is false.
+1626|D. A is false, but R is true.
+1627|Q.116 In Multiple Ovulation Embryo Transfer Technology (MOET), a sheep who acts as 1
+1628|the genetic mother is artificially inseminated. The embroys are recovered non-
+1629|surgically and transferred to surrogate mothers.
+1630|What is the purpose of having separate genetic and surrogate mothers?
+1631|A. The surrogate mother has a shorter pregnancy term.
+1632|B. The genetic mother cannot mate with the bull naturally.
+1633|C. The surrogate mother cannot produce multiple eggs per cycle.
+1634|D. The genetic mother can undergo multiple rounds of super ovulation.
+1635|Q.117 A laboratory is developing a hybrid Basmati rice cultivar with the objective of 1
+1636|increased grain length. Following are some details:
+1637|Desired characteristics: require less water and mature early than traditional
+1638|Basmati cultivars.
+1639|Parent cultivars: Pusa 614–1-2 and Pusa 614–2–4-3 States grown in: Punjab,
+1640|Haryana, and Uttarakhand
+1641|A scientist outlined the steps for testing it before the release:
+1642|growing the cultivar in research fields
+1643|recording yield under ideal irrigation
+1644|growing in farmers’ fields for at least three growing seasons at several locations
+1645|in the country representing all the agroclimatic zones where the crop is usually
+1646|grown
+1647|Competency Focused Practice Questions | Biology | Grade 12 60
+=== PAGE 64 images=0 drawings=66
+1648|As a fellow scientist, you have to recommend another key aspect of testing that
+1649|your colleague has missed. Select the appropriate recommendation from
+1650|below.
+1651|A. growing in coastal belts of India
+1652|B. cultivating for atleast 4 growing seasons
+1653|C. choosing parents with disease resistance
+1654|D. comparing the yield against a reference cultivar
+1655|Q.118 The Neelagiri breed of sheep are distributed in Tamil nadu. For a few 1
+1656|generations, the animals have been producing poor quality of wool.
+1657|To improve the wool quality, one Neelagiri sheep has been selected for out-
+1658|crossing with another sheep.
+1659|Select the statement that describes the relationship between the two sheep.
+1660|A. They are animals of different breeds.
+1661|B. They are animals of different species.
+1662|C. They are related animals of the same breed.
+1663|D. They are unrelated animals of the same breed.
+1664|Q.119 Consider two statements. 1
+1665|The capacity to generate a whole plant from any cell is called totipotency.
+1666|Any part of a diseased plant can be cultured in laboratory to recover healthy
+1667|plants.
+1668|Choose the correct option.
+1669|A. Statement I is true, and II is the reason.
+1670|B. Statement II is true, and I is the reason.
+1671|C. Statement I is true, but statement II is false.
+1672|D. Statement II is true, but statement I is false.
+1673|Q.120 Complete the following sentence by selecting the correct option. 1
+1674|The tangelo is a fruit produced by crossing Citrus reticulata and Citrus maxima
+1675|plants. It is an example of .
+1676|A. inbreeding
+1677|B. out-crossing
+1678|C. cross-breeding
+1679|D. interspecific hybridisation
+1680|Q.121 Somatic hybridisation is the artificial technique of creating a hybrid plant 1
+1681|combining the desirable characteristics of two plants.
+1682|Which of the following conditions MUST be satisfied by the two cells used for
+1683|somatic hybridisation?
+1684|A. They are gametes.
+1685|B. They lack cell wall.
+1686|Competency Focused Practice Questions | Biology | Grade 12 61
+=== PAGE 65 images=0 drawings=53
+1687|C. They contain chlorophyll.
+1688|D. They belong to same species.
+1689|Free Response Question / Subjective Question
+1690|Q.122 Sugarcane varieties that were earlier found in North India did not have enough 4
+1691|sugar content. So, scientists decided to initiate a project to develop varieties of
+1692|sugarcane which produce higher content of sugar.
+1693|Given that the scientists had no prior information about sugarcane, describe the
+1694|steps that they need to go through to create a high-sugar variety of sugarcane
+1695|that can be tested.
+1696|Q.123 Two laboratories (Alpha and Bravo) executed different approaches to create a 2
+1697|mustard plant variety that is resistant to aphids. Alpha laboratory followed the
+1698|steps of conventional breeding technique as described below.
+1699|germplasm collection
+1700|evaluation and selection of parents
+1701|cross-hybridisation among selected parents
+1702|selection and testing of superior recombinant
+1703|testing, release, and commercialisation of new cultivars
+1704|Bravo laboratory followed mutation breeding to develop pest-resistant variety
+1705|of mustard.
+1706|Which step of Alpha's approach would be different from Bravo's approach?
+1707|In the mutation breeding method, how is the step identified in (a) different?
+1708|Name two ways by which Bravo laboratory could introduce variation in the
+1709|mustard plant.
+1710|Competency Focused Practice Questions | Biology | Grade 12 62
+=== PAGE 66 images=0 drawings=128
+1711|Answer Key & Marking Scheme
+1712|Q. No Answers Marks
+1713|Q.115 D. A is false, but R is true. 1
+1714|Q.116 D. The genetic mother can undergo multiple rounds of super ovulation. 1
+1715|Q.117 D. comparing the yield against a reference cultivar 1
+1716|Q.118 D. They are unrelated animals of the same breed. 1
+1717|Q.119 C. Statement I is true, but statement II is false. 1
+1718|Q.120 D. interspecific hybridisation 1
+1719|Q.121 B. They lack cell wall. 1
+1720|Q.122 1 mark for each of the following: 4
+1721|Collection of variability: The team will need to collect and preserve all the
+1722|different wild varieties, species and relatives of the cultivated species (followed
+1723|by their evaluation of their characteristics) for effective exploitation of natural
+1724|genes available in the populations.
+1725|Evaluation and selection of parents: The germplasm is evaluated so as to
+1726|identify plants with a desirable combination of characteristics. These parents
+1727|are multiplied to create pure lines.
+1728|Cross hybridisation among the selected parents: The parents are cross
+1729|hybridized to produce variants with the desired characteristics.
+1730|Selection and testing of the best recombinants: Since all offspring may not have
+1731|the desired characteristics, it is important to select those that have the desired
+1732|combination from among all the progeny. These are self-crossed for several
+1733|generations till homozygous plants are obtained for testing.
+1734|Q.123 step I 2
+1735|Genetic variability is introduced by artificial means.
+1736|0.5 marks for each of the following:
+1737|exposure to chemicals
+1738|exposure to radiation
+1739|[Award marks for any other relevant answer.]
+1740|Competency Focused Practice Questions | Biology | Grade 12 63
+=== PAGE 67 images=1 drawings=0
+1741|Competency Focused Practice Questions | Biology | Grade 12 64

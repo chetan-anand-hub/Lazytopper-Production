@@ -1,0 +1,271 @@
+## 1 | 1:Development of seed | M N y | Labels parts of a fruit from a figure
+L 63-64
+O: P - Seed, Q - Thalamus, R - Mesocarp, S - Endocarp
+O: P - Thalamus, Q - Seed, R - Endocarp, S - Mesocarp
+O: P - Seed, Q - Thalamus, R - Endocarp, S - Mesocarp
+O: P - Thalamus, Q - Seed, R - Mesocarp, S - Endocarp
+K B
+S 1 In the false fruit (apple) the fleshy part (P) is the thalamus, Q is the seed, R is the endocarp around the seed chamber and S is the mesocarp.
+G section of a fruit (false fruit) with four parts labelled P, Q, R and S
+B 3 170,420,320,561
+## 2 | 2:Parturition | E R n |
+L 122-124
+O: oxytocin, foetal pituitary
+O: oxytocin, maternal pituitary
+O: human chorionic gonadotropin, placenta
+O: progesterone, corpus luteum
+K B
+S 1 The foetal ejection reflex triggers the release of oxytocin from the maternal pituitary.
+## 3 | 5:Structure of DNA | E P y | Applies base pairing rules to numbers
+L 134-135
+O: 48
+O: 64
+O: 96
+O: 192
+K B
+S 1 160 bp = 320 bases; G = C = 30%, so A = T = 20% of 320 = 64.
+## 4 | 4:Mendelian inheritance | E P y | Predicts offspring of a stated cross
+L 145-147
+O: 25%
+O: 50%
+O: 75%
+O: 100%
+K D
+S 1 VV × vv gives only Vv offspring, all violet: 100%.
+## 5 | 2:Menstrual | M N y | Reads a circular diagram of the menstrual cycle
+L 179-181
+O: Primary follicle of ovary matures into Graafian follicle in phase II.
+O: The hormone secreted in large amounts in phase III is also responsible for maintaining pregnancy in human females.
+O: Corpus luteum secretes progesterone in phase I, however it degenerates completely in phase III.
+O: Both (A) and (B).
+K D
+S 1 Phase II is the follicular phase, when follicles mature; phase III is the luteal phase, when progesterone, which maintains pregnancy, is secreted in large amounts. So (A) and (B) are both correct.
+G circular diagram of a 28-day menstrual cycle, days 1 to 28 around the rim, divided into phases I (days 1 to 6), II (days 7 to 14) and III (days 15 to 28), marked "Cycle starts here"
+B 7 155,84,345,300
+## 6 | 6:Biological evolution | M U n |
+L 192-199
+O: (i), (ii), (iii)
+O: (i), (iii), (ii)
+O: (ii), (iii), (i)
+O: (ii), (i), (iii)
+K C
+S 1 NCERT timeline: invertebrates were formed by about 500 million years ago, jawless fish evolved around 350 million years ago and seaweeds existed around 320 million years ago: (ii), (iii), (i).
+## 7 | 8:Microbes in industrial | E R n |
+L 254-255
+O: Ethanol
+O: Streptokinase
+O: Citric acid
+O: Statins
+K D
+S 1 Monascus purpureus, a yeast, is used to produce statins, which lower blood cholesterol.
+## 8 | 9:Restriction enzymes | M P y | Works out fragments from a restriction site and cut positions
+Q Given below is the restriction site of a restriction endonuclease Pst I and the cleavage sites on a DNA molecule.
+5′ C – T – G – C – A ↓ G 3′
+3′ G ↑ A – C – G – T – C 5′
+Choose the option that gives the correct resultant fragments.
+O: 5′ C – T – G 3′ / 3′ G – A – C – G – T 5′ and 5′ C – A – G 3′ / 3′ C 5′
+O: 5′ C – T 3′ / 3′ G – A – C – G 5′ and 5′ G – C – A – G 3′ / 3′ T – C 5′
+O: 5′ C – T – G – C 3′ / 3′ G – A – C – G 5′ and 5′ A – G 3′ / 3′ T – C 5′
+O: 5′ C – T – G – C – A 3′ / 3′ G 5′ and 5′ G 3′ / 3′ A – C – G – T – C 5′
+K D
+S 1 Pst I cuts between A and G on each strand (CTGCA↓G), giving 5′-CTGCA / 3′-G and 5′-G / 3′-ACGTC, fragments with sticky ends.
+## 9 | 11:Population interactions: mutualism | M U n |
+L 292-293
+O: Mycorrhizal associations between fungi and roots of higher plants
+O: Sea anemone and clownfish
+O: Abingdon tortoises and goats in the Galapagos Island
+O: Cuscuta on hedge plants
+K B
+S 1 Clownfish gets protection from the sea anemone, which is neither harmed nor benefited: commensalism.
+## 10 | 10:Transgenic | E U n |
+L 303-304
+O: Foreign DNA and RNA are present in their cells.
+O: Foreign RNA is present in all of their cells.
+O: Foreign DNA is present in all of its cells.
+O: Foreign RNA is present in some of its cells.
+K C
+S 1 A transgenic animal has had its DNA manipulated to possess and express a foreign gene, present in all its cells.
+## 11 | 6:Biological evolution | M U n |
+L 335
+O: Eyes of Octopus and Mammals
+O: Flippers of Penguins and Dolphins
+O: Flying Squirrel and Flying Phalanger
+O: Thorns of Bougainvillea and Tendrils of Cucurbita
+K D
+S 1 Thorns of Bougainvillea and tendrils of Cucurbita are homologous organs (divergent evolution); the others are examples of convergent evolution.
+## 12 | 13:Loss of biodiversity | E R n |
+L 345-347
+O: Catla Catla
+O: Dogfish
+O: Nile Perch
+O: African Catfish
+K C
+S 1 The Nile perch introduced into Lake Victoria led to the extinction of more than 200 species of cichlid fish.
+## 13 | 2:Embryo development | M U n |
+L 370-373
+K C
+S 1 The 8 to 16 blastomere embryo is a morula (A true); it continues to divide and transforms into a blastocyst, not a trophoblast (R false).
+## 14 | 5:Genome | M U n |
+L 375-379
+K B
+S 1 Both are NCERT statements about repetitive sequences, but lacking a direct coding function does not explain why they form a large portion of the genome.
+## 15 | 8:Microbes as bio-control | M U n |
+L 395-399
+K B
+S 1 Both are true, but being effective biocontrol agents is not the reason Trichoderma species are common free living fungi in root ecosystems.
+## 16 | 9:Separation and isolation | M U n |
+L 401-405
+K A
+S 1 Chitinase is needed for yeast (a fungus) because its wall is chitin; Spirogyra, an alga, has no chitin in its wall. R explains A.
+## 17 | 1:Development of seed | M U n |
+L 409-413
+S 1 (i) Tassels of a corn cob are its styles and stigmas, which wave in the wind to trap pollen grains. (authored)
+S 1 (ii) Scutellum (the cotyledon) provides nourishment to the embryo.
+F Tassels trap air-borne pollen; the scutellum nourishes the embryo.
+T The official scheme awards the mark for (i) if attempted and prints no answer.
+## 17B | 1:Apomixis | E U n |
+L 416-417
+S 2 Any two reasons (1 each): production of hybrid seed is very costly / if hybrids are made apomictic there is no segregation of characters in the progeny / farmers need not buy hybrid seeds every year / apomictic seeds are cost effective.
+F No segregation of hybrid characters, so no need to buy seed every year.
+## 18 | 3:Amniocentesis | E U n |
+L 419-420
+S 1 Amniocentesis is a test in which some foetal cells in the amniotic fluid are analysed for certain genetic disorders.
+S 1 It is banned for sex determination because it may be misused for female foeticide / the ban legally checks the increasing menace of female foeticide.
+F Analysis of foetal cells in amniotic fluid; banned to stop sex-selective foeticide.
+## 19 | 7:Basic concepts | E R n |
+L 422-423
+S 1 Spleen.
+S 1 It acts as a filter of the blood by trapping blood-borne microorganisms.
+F Spleen; it filters blood-borne microbes.
+## 20 | 10:Biotechnology in agriculture | M P y | Applies meristem culture to a diseased crop
+L 426-427
+S 2 The meristem is removed from the diseased sugarcane plant (1) and grown in vitro by tissue culture; the plant produced is virus free (1).
+F Meristem culture gives virus-free sugarcane.
+## 20B | 9:Genetic engineering | M U n |
+L 430-431
+S ½ Treat the bacterial cells with a specific concentration of a divalent cation such as Ca²⁺.
+S ½ Incubate the cells with recombinant DNA on ice.
+S ½ Give them a heat shock at 42 °C.
+S ½ Put them back on ice; this enables the bacteria to take up the recombinant DNA.
+F Ca²⁺ treatment, ice, heat shock at 42 °C, ice.
+## 21 | 12:Energy flow | M U n |
+L 434
+S 2 Any two differences (1 each), grazing vs detritus food chain: starts from producers / starts from detritus (dead organic matter) and decomposers; major conduit for energy flow in aquatic ecosystems / in terrestrial ecosystems; a smaller fraction of energy flows through it / a larger fraction.
+F The grazing chain starts with producers and dominates in water; the detritus chain starts with dead matter and dominates on land.
+## 21B | 12:Ecological pyramids | E R n |
+L 437-438
+S 2 Any two limitations (1 each): they do not take into account the same species belonging to two or more trophic levels / they assume a simple food chain, which almost never exists in nature / they do not accommodate a food web / saprophytes are given no place although they play a vital role.
+F They ignore species at two trophic levels and food webs.
+## 22 | 1:Outbreeding | M U n |
+L 449-451
+S 3 Any three devices with explanation (1 each): self-incompatibility, a genetic mechanism that inhibits germination on the stigma of pollen from the same flower or other flowers of the same plant / unisexual flowers, which have no chance of self-pollination of the same flower / pollen release and stigma receptivity not synchronised / anther and stigma placed at different positions so that pollen cannot reach the stigma of the same flower / unisexual (dioecious) plants, which have no chance of self-pollination.
+F Self-incompatibility, unisexuality and non-synchrony of pollen release and stigma receptivity.
+## 23 | 5:DNA replication | M U n |
+L 453-454
+S 2 Diagram: replicating fork showing the template DNA with polarity (3′→5′ and 5′→3′), continuous synthesis on the 3′→5′ template (leading strand) and discontinuous synthesis on the 5′→3′ template (lagging strand, Okazaki fragments), newly synthesised strands growing 5′→3′.
+S 1 Replication occurs in a small opening, the fork, because DNA is a very long molecule and separating its two strands along the entire length would require a very high amount of energy.
+F Labelled fork with leading and lagging strands; separating the whole molecule at once would cost too much energy.
+X NCERT Class 12 Biology, Chapter 5, figure of a replicating fork: template DNA, newly synthesised strands, continuous and discontinuous synthesis, 5′ and 3′ ends.
+## 24 | 6:Biological evolution | M N y | Reads a chart of plant evolution
+L 456-457,467-479
+S ½ (a) Psilophyton.
+S ½ (b) Seed ferns.
+S ½ (c) Chlorophyte ancestors.
+S ½ (d) Ferns, conifers and seed ferns.
+S ½ (e) Tracheophyte ancestors.
+S ½ (f) Chlorophyte ancestors.
+F (a) Psilophyton (b) seed ferns (c) chlorophyte ancestors (d) ferns, conifers, seed ferns (e) tracheophyte ancestors (f) chlorophyte ancestors.
+G flow chart of plant evolution: chlorophyte ancestors lead to moss and to tracheophyte ancestors, then Psilophyton; Psilophyton leads to ferns, conifers and seed ferns; seed ferns lead to flowering plants
+B 15 90,282,415,497
+## 25 | 8:Microbes in industrial | E R n |
+L 491-504
+S ½ (a) Saccharomyces cerevisiae: beverages / ethanol / bakery products (bread).
+S ½ (b) Propionibacterium sharmanii: Swiss cheese.
+S ½ (c) Aspergillus niger: citric acid.
+S ½ (d) Trichoderma polysporum: cyclosporin A, an immunosuppressive agent.
+S ½ (e) Acetobacter aceti: acetic acid.
+S ½ (f) Streptococcus: streptokinase, a clot buster enzyme.
+F Bread/ethanol, Swiss cheese, citric acid, cyclosporin A, acetic acid, streptokinase.
+## 26 | 10:Transgenic | M R n |
+L 506-507
+S 3 Any three with explanation (1 each): normal physiology and development – study how genes are regulated and affect body functions and development, e.g. insulin-like growth factor / study of disease – model animals for cancer, cystic fibrosis, rheumatoid arthritis, Alzheimer's, to investigate new treatments / biological products – medicines such as human α-1-antitrypsin for emphysema, products for phenylketonuria and cystic fibrosis, human alpha-lactalbumin rich milk from the cow Rosie / vaccine safety – transgenic mice to test vaccines such as polio vaccine, which could replace monkeys / chemical safety testing – animals made more sensitive to toxic substances.
+F Study of physiology and disease, biological products, vaccine and chemical safety testing.
+## 27 | 11:Population interactions: competition | E U n |
+L 509-510
+S 2 Gause's competitive exclusion principle: two closely related species competing for the same limited resources cannot co-exist indefinitely, and the competitively inferior one is eliminated eventually.
+S 1 Example: in shallow American lakes, visiting flamingoes and resident fishes compete for zooplankton / the Abingdon tortoise became extinct within a decade after goats were introduced into the Galapagos, probably due to the greater browsing efficiency of the goats (or any correct example).
+F The inferior of two competitors for the same limited resource is eliminated, e.g. Abingdon tortoise and goats.
+## 28 | 13:Concept of biodiversity | E U n |
+L 512-513
+S 1 Genetic diversity: high diversity within a species over its distributional range (½), e.g. more than 50,000 genetically different strains of rice in India / variation in reserpine in Rauwolfia vomitoria / about 1000 varieties of mango (½).
+S 1 Species diversity: diversity at the species level (½), e.g. the Western Ghats have greater amphibian species diversity than the Eastern Ghats (½).
+S 1 Ecological diversity: diversity at the ecosystem level (½), e.g. India's rain forests, coral reefs and deserts (½).
+F Genetic (rice strains), species (amphibians of the Western Ghats), ecological (rain forests, deserts).
+## 29 | 5:Transcription | M U y | Passage on transcription with application questions
+Q Read the following passage and answer the questions that follow :
+The process of copying genetic information from template strand of DNA into RNA is called transcription. It is mediated by RNA polymerase. Transcription takes place in the nucleus of eukaryotic cells. In transcription, only a segment of DNA and only one of the strands is copied into RNA.
+(a) Why is the strand of DNA with 3′ → 5′ polarity transcribed and not the other strand of 5′ → 3′ polarity ?
+(b) (i) Why is hnRNA required to undergo splicing ?
+OR
+(b) (ii) Mention the two additional processes which hnRNA needs to undergo after splicing to become functional.
+(c) Why is only one strand of the DNA transcribed ? Give two reasons.
+S 1 (a) Because RNA polymerase carries out polymerisation only in the 5′→3′ direction.
+S 1 (b)(i) hnRNA contains both exons (coding sequences) and introns (non-coding sequences); splicing removes the introns. OR (b)(ii) Capping: addition of methyl guanosine triphosphate at the 5′ end; tailing: 200-300 adenylate residues are added at the 3′ end as a poly-A tail in a template-independent manner.
+S 1 (c) If both strands acted as templates, the same segment would code for two different polypeptides, complicating the genetic information transfer machinery.
+S 1 (c) The two complementary RNA molecules produced simultaneously would form double stranded RNA, which would not be translated into polypeptides.
+F (a) Polymerase works 5′→3′. (b) To remove introns / capping and tailing. (c) Two products and double stranded RNA would result.
+N prints that the poly-A residues are added "in a template strand"; they are added in a template-independent manner (NCERT).
+## 30 | 9:Cloning vectors | M N y | Reads a diagram of pBR322
+L 544-552,569-571,574-578,580-584
+S 1 (a) Plasmids and bacteriophages can replicate within bacterial cells independently of the chromosomal DNA, so an alien piece of DNA linked to them is multiplied equal to their copy number.
+S 1 (b)(i) (I) ori (½); (II) Pvu II (½). OR (b)(ii) G: ampᴿ, ampicillin resistance gene (½); H: tetᴿ, tetracycline resistance gene (½).
+S 2 (c) Two sites in each selectable marker (½ each): ampᴿ – Pst I and Pvu I; tetᴿ – BamH I and Sal I.
+F (a) Autonomous replication. (b) ori, Pvu II / ampᴿ and tetᴿ. (c) Pst I, Pvu I; BamH I, Sal I.
+G diagram of E. coli cloning vector pBR322 with Cla I and Hind III marked, restriction sites labelled A to F and C, genes G and H, ori and rop
+B 19 145,394,350,601
+## 31 | 2:Fertilisation | M U n |
+L 588-589
+S 3 Fertilisation (½ each): it occurs in the ampulla / ampullary-isthmic junction of the fallopian tube; a sperm contacting the ovum induces changes in the zona pellucida that block entry of additional sperms; secretions of the acrosome help the sperm enter the cytoplasm through the zona pellucida and plasma membrane; entry of the sperm induces completion of meiosis II of the secondary oocyte; the nuclei of the ootid (ovum) and sperm fuse; a diploid zygote is formed.
+S 1 Implantation: the trophoblast layer of the blastocyst gets attached to the endometrium.
+S 1 The uterine cells divide rapidly and cover the blastocyst, which becomes embedded in the endometrium of the uterus.
+F Fertilisation in the ampulla gives a diploid zygote; the blastocyst embeds in the endometrium.
+## 31B | 2:Pregnancy | M U n |
+L 592-598
+S 1 (i) FSH, LH, hCG, relaxin.
+S 1 (ii) FSH (½ source, ½ function): anterior pituitary; stimulates follicular development.
+S 1 (ii) LH: anterior pituitary; causes rupture of the Graafian follicle and release of the ovum (ovulation).
+S 1 (ii) hCG: placenta; supports foetal growth, metabolic changes in the mother and maintenance of pregnancy.
+S 1 (ii) Relaxin: ovary; facilitates parturition.
+F FSH → LH → hCG → relaxin; pituitary, pituitary, placenta, ovary.
+## 32 | 4:Incomplete dominance | M P y | Works out and compares two monohybrid crosses
+L 601-606
+Q Work out separate monohybrid crosses up to F₂ generation between two pea plants and two Antirrhinum plants, both having contrasting traits with respect to the colour of the flower. Comment on the patterns of inheritance in the crosses carried out in such two cases.
+S 1½ Pea: P violet (VV) × white (vv); gametes V and v; F₁ all Vv, violet. F₁ × F₁ (Vv × Vv), gametes V, v; F₂ Punnett square: VV, Vv / Vv, vv. (authored)
+S ½ Pea F₂ phenotypic ratio violet : white = 3 : 1.
+S ½ Conclusion: this is a case of dominance.
+S 1½ Antirrhinum: P red (RR) × white (rr); gametes R and r; F₁ all Rr, pink. F₁ × F₁ (Rr × Rr), gametes R, r; F₂ Punnett square: RR, Rr / Rr, rr. (authored)
+S ½ Antirrhinum F₂ phenotypic ratio red : pink : white = 1 : 2 : 1.
+S ½ Conclusion: this is a case of incomplete dominance.
+F Pea gives 3 : 1 (dominance); Antirrhinum gives 1 : 2 : 1 (incomplete dominance).
+## 32B | 4:Chromosomal disorders | M U n |
+L 609-616
+S 1 (i) A Mendelian disorder is due to alteration or mutation in a single gene and follows the Mendelian pattern of inheritance; a chromosomal disorder is due to absence or excess of one or more chromosomes and does not follow it.
+S 1 (i) Examples (½ each): Mendelian – haemophilia / cystic fibrosis / sickle cell anaemia / colour blindness / phenylketonuria / thalassaemia; chromosomal – Turner's / Down's / Klinefelter's syndrome.
+S 1 (ii) Phenomenon: aneuploidy (monosomy) (½). Disorder: Turner's syndrome (½).
+S 1½ (ii) Any three symptoms (½ each): lack of secondary sexual characters / rudimentary ovaries / sterile / short stature / underdeveloped feminine characters.
+S ½ (ii) Karyotype: 44 + XO (45).
+F Single gene versus chromosome number; XO is Turner's syndrome, a sterile female with rudimentary ovaries.
+## 33 | 7:Basic concepts | E R n |
+L 630-633
+S 2 Diagram: antibody molecule (H₂L₂) with any four parts labelled (½ each): antigen binding site, heavy chain, light chain, disulphide bonds.
+S 3 (ii) Any three differences (1 each): active immunity – antibodies are produced in our body in response to an antigen; passive – preformed (ready-made) antibodies are injected / active is slow to give its full response; passive is quick / active lasts longer; passive is short lived / memory cells are formed in active, not in passive immunity.
+F Antibody with two heavy and two light chains; active immunity is self-made, slow and lasting; passive is ready-made and quick.
+X NCERT Class 12 Biology, Chapter 7 (Human Health and Disease), figure of the structure of an antibody molecule: antigen binding site, light chain, heavy chain, disulphide bonds (S–S).
+## 33B | 7:Pathogens | M U n |
+L 636-645
+S 1 (i)(I) Wuchereria bancrofti (½) and Wuchereria malayi (½).
+S 1 (i)(II) They cause chronic inflammation of organs, mostly the lower limbs (swelling) / gross deformities of the genital organs.
+S 1 (i)(III) The disease is transmitted by the bite of the female mosquito vector.
+S 1 (ii)(I) Histamine: source mast cells (½); role: involved in the allergic (inflammatory) response (½).
+S 1 (ii)(II) Interferons: source virus-infected cells (½); role: protect non-infected cells from further viral infection (½).
+F Wuchereria, spread by mosquitoes, causes elephantiasis; histamine from mast cells and interferons from infected cells.

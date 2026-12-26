@@ -1,0 +1,26 @@
+[
+ {
+  "id": "C12B-NCERT-10-ex-3",
+  "qNo": "Ex 3",
+  "page": 10,
+  "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.3",
+  "reason": "Find-out (collect information) activity",
+  "questionText": "Find out what the various components of the medium used for propagation of an explant in vitro are?"
+ },
+ {
+  "id": "C12B-NCERT-10-ex-11",
+  "qNo": "Ex 11",
+  "page": 11,
+  "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.11",
+  "reason": "Internet-based find-out activity",
+  "questionText": "Find out from internet what is golden rice."
+ },
+ {
+  "id": "C12B-NCERT-10-ex-13",
+  "qNo": "Ex 13",
+  "page": 11,
+  "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.13",
+  "reason": "Internet-based find-out activity",
+  "questionText": "Consult internet and find out how to make orally active protein pharmaceutical. What is the major problem to be encountered?"
+ }
+]

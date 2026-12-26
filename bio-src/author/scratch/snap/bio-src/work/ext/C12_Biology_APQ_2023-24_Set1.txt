@@ -1,0 +1,315 @@
+=== PAGE 1 images=3 drawings=44
+1|CBSE
+2|ADDITIONAL PRACTICE QUESTIONS
+3|Biology (044)
+4|Class XII| 2023–24
+5|Max Marks: 80 Time: 3 hours
+6|General Instructions:
+7|(i) All questions are compulsory.
+8|(ii) The question paper has five sections and 33 questions. All questions are compulsory.
+9|(iii) Section–A has 16 questions of 1 mark each; Section–B has 5 questions of 2 marks
+10|each; Section– C has 7 questions of 3 marks each; Section– D has 2 case-based
+11|questions of 4 marks each; and Section–E has 3 questions of 5 marks each.
+12|(iv) There is no overall choice. However, internal choices have been provided in some
+13|questions. A student has to attempt only one of the alternatives in such questions.
+14|(v) Wherever necessary, neat and properly labeled diagrams should be drawn.
+15|Section A
+16|Q.Nos. Questions Marks
+17|1 During the pollen grain formation, the generative cell divides to give rise to 1
+18|the two male gametes.
+19|What is the ploidy of the generative cell?
+20|(a) n
+21|(b) 2n
+22|(c) 3n
+23|(d) 4n
+24|2 Kiwi is a dioecious species. Which of the following methods can be 1
+25|definitely RULED OUT as a possible mode of pollination in its case?
+26|P) cleistogamous autogamy
+27|Q) chasmogamous autogamy
+28|R) geitonogamy
+29|S) xenogamy
+30|(a) only P and R
+=== PAGE 2 images=3 drawings=66
+31|(b) only P and Q
+32|(c) only Q and S
+33|(d) only P, Q and R
+34|3 Arun thinks that identifying the exact mRNA sequence from the protein 1
+35|sequence is difficult.
+36|Is he correct and why?
+37|(a) No, as the genetic code is universal.
+38|(b) Yes, as the genetic code is degenerate.
+39|(c) No, as the mRNA is translated into a protein sequence.
+40|(d) Yes, as the mRNA contains introns which are non-coding sequences.
+41|4 Crickets are insects that follow the XO type of sex determination. Which of 1
+42|the following statements is ALWAYS TRUE about this type of sex
+43|determination?
+44|(a) Eggs that have an O chromosome will give rise to a male cricket.
+45|(b) Eggs that have an X chromosome will give rise to a female cricket.
+46|(c) Sperms that have an X chromosome will give rise to a male cricket.
+47|(d) Sperms that have an O chromosome will give rise to a male cricket.
+48|5 Oysters are generally either dark or light in colour. Dark oysters excel in 1
+49|dark environments, while light oysters thrive in bright environments.
+50|Intermediate-coloured oysters are disadvantaged, lacking effective
+51|camouflage in either setting.
+52|Which type of natural selection does this phenomenon exemplify?
+53|(a) directional
+54|(b) stabilising
+55|(c) disruptive
+56|(d) (The phenomenon described does not exemplify natural selection.)
+57|6 A team of archaeologists found a fossilized skeleton of a human-like 1
+58|creature with a brain capacity of more than 700cc. The structure and its
+59|associated findings also show evidence that this creature could use tools for
+60|hunting.
+61|Which stage of human evolution is this creature NOT from?
+62|(a) Homo erectus
+=== PAGE 3 images=3 drawings=143
+63|(b) Homo habilis
+64|(c) Neanderthal Man
+65|(d) Australopithecines
+66|7 Which of the following is CORRECT about the movement of DNA on an 1
+67|agarose gel and the reason for it?
+68|Option Movement across terminals Reason
+69|P positive to negative charge on histones
+70|Q negative to positive charge on histones
+71|R positive to negative charge on DNA
+72|S negative to positive charge on DNA
+73|(a) P
+74|(b) Q
+75|(c) R
+76|(d) S
+77|8 What is the MINIMUM possibility of a dominant trait being expressed in the 1
+78|offspring after a test cross?
+79|(a) 25%
+80|(b) 50%
+81|(c) 75%
+82|(d) 100%
+83|9 Which process is responsible for increasing the percentage of alcohol in 1
+84|whisky after fermentation?
+85|(a) malting
+86|(b) dilution
+87|(c) distillation
+88|(d) maturation
+89|10 What does I in the restriction enzyme named 'Hin S2 I' indicate? 1
+90|(a) It cuts after the first nucleotide in the restriction site.
+91|(b) It is the first enzyme isolated from strain S2 of the bacterium.
+92|(c) There is definitely more than one enzyme isolated from the same
+93|bacterium.
+94|(d) There is only one enzyme that can be used to digest a plasmid from strain
+95|S2 for the bacterium.
+96|11 Sumi and Nisha said the following about somatic hybridization in plants. 1
+97|Sumi: Gametes are not required for hybridization.
+=== PAGE 4 images=3 drawings=86
+98|Nisha: The resultant plant that grows after the fusion of the cells is
+99|genetically identical to the parent plants.
+100|Who among them is/are CORRECT?
+101|(a) only Sumi
+102|(b) only Nisha
+103|(c) both Sumi and Nisha
+104|(d) neither Sumi nor Nisha
+105|12 Rupal says that in marine food chains where the pyramid of biomass is 1
+106|inverted, the 10% rule of energy transfer is not applicable.
+107|Is she CORRECT and why?
+108|(a) No, because every level still gets 10% of the energy from the lower level.
+109|(b) Yes, because there are more consumers and so more energy is
+110|transferred.
+111|(c) No, because the pyramid of biomass can never be inverted for any food
+112|chain.
+113|(d) Yes, because there is lower biomass of producers in these food chains so
+114|less energy is transferred.
+115|Question No. 13 to 16 consist of two statements – Assertion (A) and Reason (R). Answer these
+116|questions selecting the appropriate option given below:
+117|a) Both A and R are true and R is the correct explanation of A.
+118|b) Both A and R are true and R is not the correct explanation of A.
+119|c) A is true but R is false.
+120|d) A is false but R is true.
+121|13 Assertion (A): The coconut endosperm is multinucleate throughout its 1
+122|development.
+123|Reason (R): Some endosperms undergo free nuclear division without the
+124|formation of distinct cell boundaries.
+125|14 Assertion (A): DNA ligase is not used in PCR. 1
+126|Reason (R): Discontinuous fragments are not formed in the amplification of
+127|DNA by PCR.
+128|15 Assertion (A): To promote sustainability while minimizing waste, it is 1
+129|recommended to reuse needles up to two times for the same person.
+130|Reason (R): Sterilisation of needles eliminates all pathogens and ensures
+131|safety.
+132|16 Assertion (A): Nuclear DNA extracted from a cell is visible to the naked eye 1
+133|but unstained plasmid DNA running in an agarose gel is not.
+134|Reason (R): Plasmid DNA is transparent but nuclear DNA is not.
+=== PAGE 5 images=4 drawings=55
+135|Section B
+136|17 Kavya says that the placenta produces relaxin which plays a crucial role during 2
+137|pregnancy.
+138|(a) Is she correct? Justify.
+139|(b) Name TWO other hormones secreted by the placenta during pregnancy
+140|18 Thalassemia is an autosomal recessive disorder that causes anaemic conditions in an 2
+141|individual. A blood smear from a heterozygous individual shows blood cells that are
+142|small, pale and irregularly shaped along with normal RBCs.
+143|(a) State the genotypic and phenotypic ratios of offspring born to a carrier mother and
+144|a thalassemic father.
+145|(b) Does the allele for thalassemia exhibit codominance? Justify.
+146|19 Explain any TWO reasons why the treatment of AIDS is only partially effective. 2
+147|20 Rati wants to grow a variant of the lactobacillus spps. in a bioreactor. Lactobacillus is 2
+148|an anaerobic bacterium commonly used as a starter culture for diary products. Shown
+149|below is a bioreactor she had in her laboratory.
+150|(a) Identify ONE component that should definitely NOT be present in the reactor to
+151|grow the lactobacillus spps. Justify.
+152|(b) Explain TWO quantities that the sensors in the bioreactor should monitor.
+=== PAGE 6 images=4 drawings=66
+153|21 Shown below is a food chain. 2
+154|(a) Millipedes have a hard exoskeleton whose composition is different from that of the
+155|leaves. Considering all other conditions to remain the same, which step is likely to be
+156|slower between A to B and B to C and why?
+157|(b) What would be the direction of the flow of energy in this food chain?
+158|OR
+159|(a) A coral reef can be regarded as an ecosystem. Mention any TWO reasons why.
+160|(b) The net primary productivity (NPP) of a coral reef is approximately 2000 g
+161|C/m2/year and the gross primary productivity (GPP) is 4000 g C/m2/year. 2
+162|Calculate the respiration losses (R) of this ecosystem.
+163|Section C
+164|22 A biologist sees the following cells in a cross-section of the seminiferous tubule and 3
+165|its surrounding tissues and counts the number of various kinds of cells.
+166|Spermatozoa, Spermatid, Primary spermatocyte, Secondary spermatocyte, Leydig
+167|cells, Sertoli cells, Spermatogonium.
+168|From these cells, identify the cells:
+169|(a) that are diploid.
+170|(b) that can produce hormones and their names.
+171|23 A couple is trying to conceive and start a family. 3
+172|(a) If the woman's period, which is regular, is scheduled to start on July 19, what was
+173|the estimated date of ovulation for the previous cycle?
+174|(b) Name the four important reproductive hormones and state whether their levels will
+175|be high or low on the date identified in (a).
+176|24 As part of assisted reproductive technologies (ART), 3
+177|(a) What is the destination for blastomeres with a count of less than 8 cells and more
+178|than 8 cells?
+179|(b) What could be the reason behind transferring to the destinations identified in (a)?
+180|(c) What techniques are used to transfer the blastomeres to the destinations identified
+181|in (a)?
+=== PAGE 7 images=3 drawings=110
+182|25 (a) State any FOUR phenomena in which the Hardy-Weinberg theorem may not hold 3
+183|true.
+184|(b) A population of 100 individuals has a frequency of allele A of 0.3 and a frequency
+185|of allele a of 0.7. The frequency of the heterozygous genotype (Aa) is 0.49. Is this
+186|population in Hardy-Weinberg equilibrium? Justify.
+187|26 State whether each of these statements given below is/are true or false. Justify your 3
+188|answer.
+189|(a) Flocs reduce the pollution in water by increasing its BOD.
+190|(b) Mycorrhiza is a type of parasitic relationship in which only the plants benefit from
+191|fungi.
+192|27 Erythropoietin is a glycoprotein hormone that is otherwise naturally produced in the 3
+193|kidney when the body becomes anaemic. However, this does not happen in the case of
+194|chronic renal diseases where kidney function is lost. Epoetin alfa is a human
+195|erythropoietin produced in cell culture using recombinant DNA technology. The cell
+196|culture used is called Namalwa cells, a human cell culture. There are eight exons and
+197|seven introns in a single gene that encodes the hormone, whose sequence is known.
+198|Explain the step-by-step process that should be followed for producing
+199|human erythropoietin in culture.
+200|OR
+201|Today, many genetic disorders can be detected using a single cell from an
+202|embryo. This helps in planning the child's health care in advance, and in some cases
+203|even treating the disorder while the baby is still in the womb.
+204|(a) Identify a biotechnological technique that can be used for this purpose. Give a
+205|reason to support your answer.
+206|(b) Can the technique identified in (a) be used to detect the presence of RNA viruses?
+207|Justify.
+208|28 In a study comparing two continents - Antarctica and Asia, the species-area 3
+209|relationship was investigated using the following data:
+210|Parameter Antarctica Asia
+211|Area 14 x 106 km2 44 x 106 km2
+212|Regression coefficient 1 1
+213|Y-intercept 5 10
+=== PAGE 8 images=4 drawings=44
+214|(a) Calculate the species richness value for each region.
+215|(b) Based on (a), which continent will have greater biodiversity and why?
+216|Section D
+217|29 Shown below is a cloning vector 'Z' that Kamla wants to use to create a 4
+218|recombinant vector with her gene of interest.
+219|The vector consists of sites for three restriction enzymes - ScaI, HindIII and
+220|EcoRI. Restriction sites for the same enzymes are also present in the gene of
+221|interest. There are two 'ori' sequences - one allows it to replicate in
+222|Escherichia coli and another allows replication in Zymomonas mobilis. Apart
+223|from this, the vector consists of two antibiotic resistance genes - one against
+224|tetracycline (tet) and another against chloramphenicol (cml).
+225|(a) What is the advantage of having two 'ori' sequences in the same vector?
+226|Give a situation in which this would be particularly useful.
+227|OR
+228|If the vector was cut using HindIII, what would colonies growing on a
+229|medium containing tetracycline DEFINITELY contain?
+230|(b) Suggest which of the three restriction enzymes would be suitable for
+231|insertion of the gene of interest. Give TWO advantages of using the enzyme
+232|chosen by you.
+233|(c) State ONE disadvantage of using the other two restriction enzymes not
+234|chosen in (b).
+=== PAGE 9 images=4 drawings=55
+235|30 Predator Y shown in the image below is a type of wild cat that inhabits the 4
+236|forests and preys primarily on prey X which are herbivores. Shown below is
+237|data on their respective populations over time.
+238|(a) What is the likely cause for the pattern seen in the prey and predator
+239|populations through the years?
+240|(b) Hypothetically, if all the predators of the forests become extinct, what will
+241|happen to the vegetation of the forest?
+242|(c) Consider a situation where another similar species of predator immigrates
+243|to the forest. What is likely to happen over time and why?
+244|OR
+245|Juglone is a chemical produced naturally in most parts of the black walnut
+246|plant. This chemical leaches into the soil when the plant falls. This leads to the
+247|death of many plants that grow around the black walnut plant.
+248|Identify the type of ecological interaction between the black walnut and other
+249|plants growing around it. Justify.
+250|Section E
+251|31 A Non-Government Organisation (NGO) aims to increase awareness against STDs. 5
+252|(a) What could be the ideal target age group for the NGO?
+253|(b) Mention any TWO potential long-term health-related complications of untreated
+254|STDs that the NGO should educate the target age group about.
+255|(c) Mention ONE contraceptive method that provides protection against the STD.
+256|Justify.
+257|(d) State TWO contraceptive methods that do not protect against STDs that they can
+258|educate the group about.
+=== PAGE 10 images=4 drawings=33
+259|OR
+260|Amey and Lalita are expecting their first child, with Lalita being in her second month
+261|of pregnancy with no known complications. Amey's family has a history of cystic
+262|fibrosis while Lalita's family has a history of Down's syndrome, leading to a concern
+263|that the baby may have one of these conditions.
+264|(a) Suggest and explain a way of testing if their baby is at risk for any genetic
+265|disorders.
+266|(b) In case of the presence of one or both of the abnormalities and posing a risk to the
+267|mother's health, mention one possible option for them to consider.
+268|(c) Is the process mentioned in (b) safe for Lalita at the current gestational age?
+269|Justify.
+270|(d) Under what conditions is the process mentioned in (b) illegal?
+271|32 Shown below is a pedigree of an individual X who is suffering from ocular albinism 5
+272|which results in permanent vision loss. Use the pedigree to answer the questions that
+273|follow:
+274|(a) Complete the following statement about this disease:
+275|The trait for the disease is linked to ___________ (X-chromosome/Y-
+276|chromosome/autosome) and is __________ (dominant/recessive).
+277|(b) Give a reason to support your answer to (a).
+278|(c) Identify the genotypes of individuals P, Q, R and S marked in the pedigree.
+279|OR
+=== PAGE 11 images=4 drawings=33
+280|Shown below is a nucleotide sequence and the genetic code.
+281|5' - ATGCGTAGACTCGTA - 3'
+282|(a) Identify the protein sequence formed by this sequence.
+283|(b) Draw the tRNA molecule for the third codon with its polarity labelled. Give a
+284|reason to support the polarity identified.
+285|(b) The first guanine base in the nucleotide sequence changes to cytosine. Identify the
+286|type of mutation caused by this change.
+287|(c) Will the mutated sequence form an mRNA and protein? Justify.
+288|33 (a) Classify the following scenarios as active/passive immunity and justify your 5
+289|answer.
+290|(i) A fetus receives antibodies from its mother through the placenta.
+291|(ii) A person accidentally gets cut by a blade and later receives a tetanus shot.
+292|(iii) A person receives a blood transfusion from a donor who has been vaccinated
+293|against a disease.
+294|(b) Zoya is bitten by an infected Anopheles mosquito in the morning. In the evening,
+295|another non-infected Anopheles mosquito bites Zoya and then bites Zaheer
+296|immediately. How likely is Zaheer to get malaria? Justify your answer.
+297|OR
+298|A patient is suffering from fatigue, high fever, and weight loss, and has been
+299|observing an increasing number and size of lumps in various regions of her body over
+300|a very short time.
+=== PAGE 12 images=3 drawings=22
+301|(a) What could she be suffering from?
+302|(b) Mention FOUR ways in which the disease identified in (a) is caused and FOUR
+303|techniques that can be used to diagnose it.

@@ -1,0 +1,333 @@
+## 1 | 5:Transcription | E R n |
+L 25-29
+K B
+S 1 Splicing, in which RNA itself takes part in removing introns, reflects the dominance of the RNA world.
+## 2 | 5:Gene expression | E R n |
+L 30
+O: Inducible regulation
+O: Repressible regulation
+O: Negative regulation
+O: Positive regulation
+K C
+S 1 When a repressor controls the lac operon by binding the operator and blocking transcription, it is negative regulation.
+## 3 | 5:Genome, Human | E R n |
+L 33-37
+K B
+S 1 SNPs (single nucleotide polymorphisms) are single-base differences in DNA.
+## 4 | 6:Hardy | M P y | Calculates heterozygote frequency from an allele frequency
+Q If a natural population with 50 individuals is in Hardy-Weinberg equilibrium for a gene with two alleles A and a, with the gene frequency of allele A of 0·6, the genotype frequency of Aa will be:
+O: 0·16
+O: 0·36
+O: 0·24
+O: 0·48
+K D
+S 1 p = 0·6, q = 0·4, so frequency of Aa = 2pq = 2 × 0·6 × 0·4 = 0·48.
+## 5 | 2:Spermatogenesis | M U n |
+L 43-47
+Q {L}
+(iii) Spermatogonia produce spermatids by the process of spermiogenesis.
+(iv) Meiosis II in secondary spermatocytes results in the formation of four equal haploid spermatids.
+(v) Primary spermatocyte completes the first meiotic division forming two equal, diploid cells called secondary spermatocytes.
+Choose the option with all true statements from the given options :
+O: (i), (ii) and (iv)
+O: (ii), (iii) and (v)
+O: (ii), (iv) and (v)
+O: (i), (iii) and (iv)
+K A
+S 1 (i), (ii) and (iv) are true. Spermatids are formed by meiosis, not by spermiogenesis, and secondary spermatocytes are haploid.
+## 6 | 4:Mendelian disorders | M N y | Infers the inheritance pattern from a pedigree
+Q Study the pedigree chart of a family sharing the inheritance of sickle cell anemia.
+The trait traced in the above pedigree chart is :
+O: Dominant X-linked
+O: Autosomal dominant
+O: Recessive X-linked
+O: Autosomal recessive
+K D
+S 1 Unaffected parents have an affected daughter (with an unaffected father), so the trait is autosomal recessive.
+G pedigree of three generations: unaffected parents have five children including an affected son and an affected daughter; an unaffected daughter and her unaffected husband have an affected son and two unaffected daughters
+B 7 130,172,388,320
+## 7 | 1:Development of seed | M U n |
+Q Select the statements that are true for the seed of angiosperm from the given options :
+(i) Non-albuminous seeds have no residual endosperm.
+(ii) Residual, persistent nucellus in wheat is known as perisperm.
+(iii) Integuments of ovules harden as tough protective seed coat.
+(iv) Metabolic activity of the embryo slows down in dormancy.
+Choose the correct option :
+O: (i) and (ii)
+O: (ii) and (iii)
+O: (iii) and (iv)
+O: (i) and (iv)
+K C
+S 1 (iii) and (iv), and also (i) and (iv), consist of true statements; (ii) is false as wheat has no perisperm. The scheme accepts (C) or (D).
+P two-correct-options
+T Statements (i), (iii) and (iv) are all true, so options C and D are both correct.
+## 8 | 4:Linkage | M U n |
+L 74-78
+K C
+S 1 Linked genes on the same chromosome tend to be inherited together and do not assort independently.
+## 9 | 7:Cancer | E R n |
+L 79-84
+K B
+S 1 Metastasis, spread to distant sites, distinguishes a malignant tumour from a benign one.
+## 10 | 9:Cloning vectors | M R n |
+L 85-86
+O: EcoRI
+O: PvuII
+O: SalI
+O: PstI
+K C
+S 1 In pBR322 the tetracycline resistance gene carries the SalI (and BamHI) site.
+## 11 | 8:Microbes in food | E U n |
+L 89-94
+K B
+S 1 Bottled fruit juices are clarified using pectinases and proteases.
+## 12 | 6:Adaptive radiation | E R n |
+L 95-100
+K B
+S 1 Darwin's finches arose from an original seed-eating finch.
+## 13 | 4:Linkage | M U n |
+L 110-114
+K C
+S 1 A is true (recombination gives non-parental combinations); R is false because linkage and recombination concern genes on the same chromosome.
+## 14 | 3:Birth control | E U n |
+L 115-118
+K A
+S 1 Nirodh is a barrier: the rubber sheath over the penis stops sperms from reaching the ovum, so R explains A.
+## 15 | 9:Genetic engineering | M U n |
+L 119-122
+K A
+S 1 Both statements are true and the scheme takes R as the explanation of A.
+P key-doubtful
+T Key is A, but R (selected cells have desirable characters) does not explain why cells can be fused, which needs removal of cell walls; B is arguable.
+## 16 | 7:Pathogens | E R n |
+L 123-126
+K A
+S 1 Filarial worms living in the lymphatic vessels of the lower limbs cause their chronic inflammation, so R explains A.
+T The paper prints "characteried".
+## 17 | 11:Population interactions: mutualism | M U n |
+Q How is the interaction between Ophrys and its specific bee pollinator one of the best examples of co-evolution? Explain.
+S 1 One petal of the Ophrys flower bears an uncanny resemblance to the female of the bee in size, colour and markings.
+S 1 The male bee pseudocopulates with the flower, taking it for a female, and is dusted with pollen, which it carries to another flower; the flower must co-evolve to keep resembling the female.
+F The Ophrys petal mimics the female bee, and pseudocopulation by the male bee brings about pollination.
+## 17B | 12:Decomposition | M U n |
+Q Arrange the given important steps of decomposition in their correct order of occurrence in the breakdown of complex organic matter and explain the fourth step in the process.
+Catabolism, Leaching, Fragmentation, Mineralisation, Humification
+S 1 Correct sequence: fragmentation → leaching → catabolism → humification → mineralisation.
+S 1 Humification (fourth step): accumulation of a dark coloured amorphous substance called humus, which is highly resistant to microbial action and decomposes at an extremely slow rate.
+F Fragmentation, leaching, catabolism, humification, mineralisation; humification forms humus.
+## 18 | 9:Restriction enzymes | M P y | Applies restriction enzyme specificity to a cloning flow chart
+Q The basic scheme of the essential steps involved in the process of recombinant DNA technology is summarised below in the form of a flow diagram. Study the given flow diagram and answer the questions that follow.
+Step 1 Vector DNA (Plasmid) (cut using Restriction Enzyme) + Alien DNA (cut using Restriction Enzyme)
+↓
+Step 2 Recombinant DNA molecule
+↓
+Step 3 Transfer of recombinant DNA molecule in E. coli (Host)
+↓
+Step 4 Replication of the recombinant DNA molecule in E. coli to form multiple copies of the alien gene
+(a) What is the technical term used for Step 4 in the above process?
+(b) Which of the given two combinations of restriction enzyme should be used in Step 1? Justify your answer.
+(i) EcoR I to cut the plasmid and Hind III to cut the alien DNA.
+(ii) EcoRI to cut both the plasmid and alien DNA.
+S ½ (a) Gene cloning (amplification of the gene).
+S ½ (b) Combination (ii): EcoR I to cut both the plasmid and the alien DNA.
+S 1 (b) Cutting with the same restriction enzyme yields the same kind of sticky ends on both DNAs, which can be joined together by DNA ligase.
+F Gene cloning; (ii), because the same enzyme gives matching sticky ends that DNA ligase joins.
+## 19 | 2:Lactation | E U n |
+L 152-156
+S 1 (a)(i) The first milk contains several antibodies (IgA) that are absolutely essential to develop resistance in the new-born (passive immunity).
+S 1 (a)(ii) Colostrum.
+F It supplies antibodies; it is called colostrum.
+## 19B | 7:Basic concepts | E U n |
+L 158-163
+Q {L}
+(iii) Which two main inflammation-causing chemicals are produced by the mast cells in such an immune response?
+S ½ (i) Allergy.
+S ½ (ii) IgE.
+S 1 (iii) Histamine (½) and serotonin (½).
+F Allergy; IgE; histamine and serotonin.
+## 20 | 5:Structure of DNA | M P y | Counts bonds in a drawn DNA double strand
+Q Study the given molecular structure of double-stranded polynucleotide chain of DNA and answer the questions that follow.
+(a) How many phosphodiester bonds are present in the given double-stranded polynucleotide chain?
+(b) How many base pairs are there in each helical turn of double helix structure of DNA? Also write the distance between a base pair in a helix.
+(c) In addition to H-bonds, what confers additional stability to the helical structure of DNA?
+S ½ (a) Six phosphodiester bonds (three in each strand).
+S ½ (b) About 10 base pairs in each turn.
+S ½ (b) The distance between base pairs is 0·34 nm (3·4 Å).
+S ½ (c) The stacking of the plane of one base pair over the other.
+F 6; 10 bp per turn, 0·34 nm apart; base stacking.
+G double-stranded DNA segment of four base pairs (A–T, T–A, G–C, C–G) showing sugars, phosphates, hydrogen bonds and 5′ and 3′ ends
+B 17 92,158,525,355
+## 21 | 3:Medical termination | E U n |
+Q Why are restrictions imposed on MTP in India? Up to how many weeks or trimesters, is MTP considered relatively safe for a female, if necessary to perform, by a medical practitioner?
+S 1 To check indiscriminate and illegal female foeticide (misuse of amniocentesis for sex determination).
+S 1 MTP is relatively safe up to the first trimester, i.e. 12 weeks of pregnancy.
+F To prevent illegal female foeticide; safe up to 12 weeks.
+## 21B | 3:Need for reproductive | E R n |
+Q Expand PID. Name any two common viral infections transmitted through sexual contact in human females.
+S 1 PID: pelvic inflammatory disease.
+S 1 Any two viral infections (½ each): HIV infection (AIDS) / genital herpes / hepatitis B / genital warts.
+F Pelvic inflammatory disease; genital herpes and HIV.
+## 22 | 1:Outbreeding | M N y | Reads a pollination compatibility table
+Q Flowering plants with hermaphrodite flowers have developed many reproductive strategies to ensure cross-pollination. Study the given outbreeding devices adopted by certain flowering plants and answer the questions that follow.
+Stigma \ Pollen grains | Pollen grains of Plant A | Pollen grains of Plant B | Pollen grains of Plant C
+Stigma of Plant A | × | ✓ | ✓
+Stigma of Plant B | ✓ | × | ✓
+Stigma of Plant C | ✓ | ✓ | ×
+Note: All plants belong to the same species.
+× – No pollen tube growth/inhibition of pollen germination on stigma.
+✓ – Pollen germination on stigma.
+(a) Name and define the outbreeding device described in the above table.
+(b) Explain what would have been the disadvantage to the plant in the absence of the given strategy.
+S 1 (a) Self-incompatibility.
+S 1 (a) A genetic mechanism that prevents self-pollen (from the same flower or other flowers of the same plant) from fertilising the ovules by inhibiting pollen germination or pollen tube growth in the pistil.
+S 1 (b) Continued self-pollination would have led to inbreeding depression.
+F Self-incompatibility; without it the plant would suffer inbreeding depression.
+N the scheme also lists non-synchronisation of pollen release and stigma receptivity; the table (pollen inhibited only on the same plant's stigma) shows self-incompatibility.
+## 23 | 13:Loss of biodiversity | M U n |
+L 208-211
+S 2 (a) Any two examples (1 each): the Nile perch introduced into Lake Victoria led to the extinction of more than 200 species of cichlid fish / invasive weeds such as carrot grass (Parthenium), Lantana and water hyacinth (Eichhornia) damage the environment and threaten native species / the African catfish Clarias gariepinus, introduced for aquaculture, threatens the indigenous catfishes of our rivers.
+S 1 (b) Two criteria (½ each): high degree of endemism and high level of species richness.
+F E.g. Nile perch and African catfish; hotspots have high endemism and species richness.
+## 24 | 4:Sex determination | M P y | Completes a table on honey bee sex determination
+Q Answer the following questions with respect to the sex determining mechanism observed in honey bee.
+(a) Name the type of sex determination system observed in honey bee.
+(b) Fill in the blanks (i), (ii) and (iii) in the given question.
+Parent | Male
+Type of cell division involved during gamete formation in males | (i) ______
+Number of chromosomes in the gametes | (ii) ______
+Number of chromosomes in the diploid cell of the progeny | (iii) ______
+(c) What will be the sex and chromosome number of the progeny formed from the unfertilised eggs of honey bee?
+S ½ (a) Haplodiploid sex determination system.
+S ½ (b)(i) Mitosis.
+S ½ (b)(ii) 16.
+S ½ (b)(iii) 32.
+S ½ (c) Sex: male.
+S ½ (c) Chromosome number: 16.
+F Haplodiploidy; mitosis, 16, 32; male with 16 chromosomes.
+## 25 | 5:Gene expression | M U n |
+Q Explain how the addition of lactose in the medium regulates the switching on of the lac operon in bacteria.
+S ½ Lactose is transported into the cell by permease (a low level of expression of the lac operon is always present).
+S ½ Lactose (or allolactose) acts as the inducer.
+S ½ The repressor, made by the i gene, is inactivated by interaction with the inducer.
+S ½ The inactivated repressor cannot bind the operator, so RNA polymerase gets access to the promoter.
+S ½ Transcription of the structural genes z, y and a proceeds.
+S ½ The enzymes β-galactosidase, permease and transacetylase are formed and lactose is metabolised.
+F The inducer inactivates the repressor, letting RNA polymerase transcribe z, y and a.
+## 26 | 2:Male and female | E R n |
+L 226-228
+S 1 (a) Inner wall, endometrium (½): it undergoes cyclical changes during the menstrual cycle and is required for implantation and pregnancy (½).
+S 1 (a) Middle wall, myometrium (½): smooth muscle that exhibits strong contraction during delivery of the baby (½).
+S 1 (b) Fimbriae are finger-like projections at the edges of the infundibulum, close to the ovary (½); they help in collection of the ovum after ovulation (½).
+F Endometrium (cyclic changes, implantation), myometrium (contraction at birth); fimbriae collect the ovum.
+N the scheme writes "infundibulum in ovary"; the infundibulum is part of the oviduct, lying close to the ovary.
+## 27 | 8:Microbes in sewage | M U n |
+Q (a) What do you mean by activated sludge in an STP?
+(b) Explain the biological treatment of the major part of the sludge transferred from the large aeration tank into the anaerobic sludge digesters before its final release into the natural water bodies.
+S 1 (a) The sediment of bacterial flocs formed in the settling tank is called activated sludge.
+S 1 (b) In the anaerobic sludge digesters, anaerobic bacteria digest the bacteria and fungi in the sludge.
+S 1 (b) During this digestion the bacteria produce a mixture of gases such as methane, hydrogen sulphide and carbon dioxide (biogas).
+F Settled bacterial flocs; anaerobic bacteria digest them, releasing biogas.
+## 28 | 10:Genetically modified | E R n |
+L 233-236
+R a-l-antitrypsin=>α-1-antitrypsin
+Q {L}
+S 2 (a) Rosie, a transgenic cow, produced human protein enriched milk, 2·4 g per litre (1); it contained human alpha-lactalbumin and was nutritionally a more balanced product for human babies (1).
+S 1 (b) α-1-antitrypsin is used to treat emphysema.
+F Rosie's milk with alpha-lactalbumin feeds babies better; α-1-antitrypsin treats emphysema.
+## 29 | 6:Biological evolution | M N y | Interprets a table of DNA similarity
+Q Read the following passage and answer the questions that follow.
+According to evolutionary theory, every evolutionary change involves the substitution of a new gene for the old one and the new allele arises from the old one. Continuous accumulation of changes in the DNA coding for proteins leads to evolutionary differences. The chemical composition of DNA is basically the same in all living beings, except for differences in the sequence of nitrogenous bases. Given below are percentage relative similarities between human DNA and DNA of other vertebrates :
+S.No. | Vertebrates | Percentage similarities
+1. | Chimpanzee | 100
+2. | Gibbon | 94
+3. | Rhesus Monkey | 88
+4. | Lemur | 47
+5. | Treeshrew | 28
+6. | Mouse | 21
+7. | Hedgehog | 19
+8. | Chicken | 10
+(a) What is the term used for the substitution of a new gene for the old one and the new allele arising from the old one during evolutionary process?
+(b) Which one of the following holds true for the data provided in the above table?
+(A) Greater the evolutionary distance, greater are the differences in the nitrogenous bases.
+(B) Lesser the evolutionary distance, greater are the differences in the nitrogenous bases.
+(C) Greater the evolutionary distance, lesser are the differences in the nitrogenous bases.
+(D) Lesser the evolutionary distance, lesser are the differences in the nitrogenous bases.
+(c) (i) To which category of evolution (divergent or convergent) does the following relationship belong to? Justify your answer.
+Human and Rhesus Monkey
+OR
+(c) (ii) Differentiate between Convergent and Divergent evolution.
+S 1 (a) Mutation.
+S 1 (b) (A) Greater the evolutionary distance, greater are the differences in the nitrogenous bases; (D) says the same and is also correct.
+S 2 (c)(i) Divergent evolution (1): both diverge from the same ancestor and possess homologous structures (1). OR (c)(ii) Any two differences (1 each): divergent evolution occurs in organisms with a common ancestor, convergent evolution in organisms with different ancestors / divergent evolution gives homologous structures, convergent evolution analogous structures / homologous organs have the same structure but different functions, analogous organs different structure but similar function.
+F Mutation; A (or D); divergent evolution from a common ancestor.
+N the scheme's table gives divergent evolution a different ancestor and convergent evolution a common ancestor; these two entries are reversed.
+P two-correct-options
+T In (b), options A and D are both correct.
+## 30 | 7:Adolescence | M N y | Reads an infographic on drug use
+Q Read the following passage and answer the questions that follow.
+Prevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.
+(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.
+(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.
+(c) (i) Give the scientific name of (p) shown in Table No. 1.
+OR
+(c) (ii) Give the scientific name of (q) shown in Table No. 1.
+S 1 (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.
+S 1 (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C, both viral infections.
+S 1 (b) Correlation: of 13·9 million people who inject drugs, 1·6 million are living with HIV and 1·4 million are living with both HIV and hepatitis C. (authored)
+S 1 (c)(i) Cannabis sativa. OR (c)(ii) Papaver somniferum.
+F More men than women get treatment; needle sharing spreads HIV and hepatitis C; (p) Cannabis sativa, (q) Papaver somniferum.
+N the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C.
+G infographic: Table No. 1 with 292 million drug users, 20% rise over 10 years, treatment ratios and drawings (p) and (q) of two plants; Table No. 2 with people who inject drugs, living with HIV and with HIV and Hepatitis C
+B 25 86,353,515,541
+## 31 | 10:Biotechnology in agriculture | M U n |
+Q (i) Explain how some strains of Bacillus thuringiensis produce proteins that kill certain insects such as lepidopterans but do not kill the Bacillus.
+(ii) How is the above mechanism exploited for the production of Bt cotton plant by biotechnologists?
+S 1 (i) Bacillus thuringiensis forms the Bt toxin protein as inactive protoxin crystals, hence the bacterium is not killed.
+S 2 (i) Four points (½ each): once the insect ingests the inactive protoxin it is converted to the active form / because the alkaline pH of the gut solubilises the crystals / the activated toxin binds to the surface of midgut epithelial cells / causing cell swelling and lysis and eventually death of the insect.
+S 2 (ii) Four points (½ each): specific Bt toxin genes (cry genes) were isolated from Bacillus thuringiensis / and incorporated and expressed in cotton / when the cotton bollworm ingests parts of the plant / the toxin kills it, so it does not survive.
+F Inactive protoxin is activated only in the alkaline insect gut; cotton expressing the Bt gene kills bollworms.
+## 31B | 9:Polymerase chain | M U n |
+Q (i) Explain how the amplification of gene of interest is done using PCR.
+(ii) State two applications of the desired amplified fragment of DNA.
+S 1 (i) Denaturation (½): the two strands of the DNA are separated by heating to a high temperature (½).
+S 1 (i) Annealing (½): the two sets of primers bind to the separated DNA strands (½).
+S 1 (i) Extension (½): Taq polymerase extends the primers using the nucleotides provided and the genomic DNA as template (½).
+S 2 (ii) Any two applications (1 each): ligation with a vector for further cloning / DNA fingerprinting / recombinant protein synthesis / diagnosis of diseases.
+F Denaturation, annealing, extension; used for cloning and disease diagnosis.
+## 32 | 1:Development of male | M R n |
+Q (i) Explain the structure of a mature embryo sac of a typical flowering plant.
+(ii) How is triple fusion achieved in these plants?
+S 4 (i) Eight points (½ each), or a correct diagram with 8 labels: three cells are grouped at the micropylar end as the egg apparatus / it consists of two synergids / and one egg cell / the synergids have cellular thickenings at the micropylar tip called the filiform apparatus / three cells at the chalazal end are the antipodals / the large central cell / has two polar nuclei / the mature embryo sac is 7-celled and 8-nucleate.
+S 1 (ii) One of the two male gametes fuses with the two polar nuclei in the central cell to produce a triploid primary endosperm nucleus (PEN).
+F A 7-celled, 8-nucleate embryo sac; triple fusion of a male gamete with two polar nuclei gives the PEN.
+X NCERT Class 12 Biology, Chapter 1, figure of a mature embryo sac showing antipodals, polar nuclei, central cell, egg, synergids, filiform apparatus, chalazal and micropylar ends.
+## 32B | 2:Menstrual | H U n |
+Q Describe the changes in the ovary and the uterus as induced by the changes in the level of pituitary and ovarian hormones during menstrual cycle in a human female.
+S 1 The phases in order: menstrual (days 1–5), follicular or proliferative (days 6–13), ovulatory (about day 14) and luteal or secretory (days 15–28).
+S ½ Menstrual phase, hormones: FSH, LH, oestrogen and progesterone are low.
+S ½ Follicular phase, hormones: FSH and LH rise and oestrogen secretion increases.
+S ½ Ovulatory phase, hormones: LH surge (about day 14), with high oestrogen and low progesterone.
+S ½ Luteal phase, hormones: FSH and LH decline; progesterone is high.
+S ½ Menstrual phase, ovary and uterus: primary follicles start to develop; the endometrium breaks down and is shed as menstrual flow.
+S ½ Follicular phase, ovary and uterus: the follicle matures into a Graafian follicle; the endometrium regenerates by proliferation.
+S ½ Ovulatory phase, ovary and uterus: the Graafian follicle ruptures and releases the ovum; the endometrium thickens further.
+S ½ Luteal phase, ovary and uterus: the ruptured follicle becomes the corpus luteum, which secretes progesterone; the endometrium is maintained for implantation.
+F Menstrual, follicular, ovulatory and luteal phases driven by FSH, LH, oestrogen and progesterone.
+## 33 | 13:Patterns | M U n |
+Q (i) Describe the Species-Area relationship as observed by Alexander von Humboldt, for a wide variety of taxa in nature.
+(ii) Draw the graph showing Species-Area relationship for S = CAᶻ. What is the significance of ‘Z’ in Species-Area relationship?
+S 2 (i) Within a region, species richness (the number of different species) increases with increasing explored area (1), but only up to a limit (1).
+S 2 (ii) Diagram: species richness on the y-axis against area on the x-axis (½ + ½), with the rising curve S = CAᶻ (1).
+S 1 (ii) Z is the regression coefficient, the slope of the line, showing how species richness changes with area.
+F Richness rises with area up to a limit; Z is the slope (regression coefficient).
+X NCERT Class 12 Biology, Chapter 13, figure showing the species area relationship (rectangular hyperbola S = CAᶻ and log-log straight line).
+## 33B | 11:Population growth | M U n |
+Q (i) Describe the logistic population growth curve with the help of a suitable graphical representation.
+(ii) Write the equation of Verhulst-Pearl logistic growth curve and explain what ‘K’ and ‘r’ suggest in the given equation.
+S 2 (i) A population in a habitat with limited resources shows four stages (½ each): an initial lag phase, then phases of acceleration, deceleration and finally an asymptote when the population density reaches the carrying capacity.
+S 1 (i) Diagram: sigmoid curve of population density (N) against time (t), levelling off at K.
+S 1 (ii) dN/dt = rN[(K − N)/K], where N = population density at time t.
+S ½ (ii) r = intrinsic rate of natural increase.
+S ½ (ii) K = carrying capacity, the maximum possible number in a given habitat.
+F Sigmoid curve; dN/dt = rN[(K − N)/K], r intrinsic rate, K carrying capacity.
+X NCERT Class 12 Biology, Chapter 11, figure of population growth curve: logistic S-shaped curve with asymptote K.

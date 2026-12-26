@@ -1,0 +1,3 @@
+70 rows
+Counter({1: 24, 4: 20, 2: 10, 3: 10, 5: 6}) Counter({'B': 5, 'C': 5, 'D': 5, 'A': 5}) Counter({'A': 1, 'B': 1, 'C': 1, 'D': 1}) figs 28 Counter({'Medium': 57, 'Hard': 9, 'Easy': 4})
+Counter({'Basic concepts of immunology': 19, 'Pathogens and parasites causing human diseases and their control': 17, 'Cancer': 10, 'Adolescence, drug and alcohol abuse': 10, 'HIV and AIDS': 7, 'Vaccines': 7})

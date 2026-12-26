@@ -1,0 +1,198 @@
+@m1 E U 1 c
+w Fungi and bacteria that decompose are heterotrophs and saprotrophs (ii and iii).
+@m2 E U 3 a
+w Mineralisation is the degradation of humus by microbes, releasing inorganic nutrients.
+@m3 M U 2 c
+o ii | iii | ii and iv | i and iii
+t Productivity is the rate of production of biomass expressed in terms of:
+t i. (kcal m⁻³) yr⁻¹
+t ii. g⁻² yr⁻¹
+t iii. g⁻¹ yr⁻¹
+t iv. (kcal m⁻²) yr⁻¹
+w Productivity is measured per unit area per year, as g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹, so (ii) and (iv) are correct.
+@m4 E R 5 b
+w In a sea the pyramid of biomass is inverted: the small standing crop of phytoplankton supports a larger biomass of fish.
+@m5 E R 1 b
+w Agaricus is a fungus and does not photosynthesise.
+@m6 E R 2 b
+w Among those listed, tropical rain forests have the highest net primary production.
+@m7 E U 5 c
+w A pyramid of numbers is upright in a grassland but inverted, for example, for a tree and the insects on it.
+@m8 E R 4 b
+w Plants capture about 2–10 per cent of the photosynthetically active radiation.
+@m9 E U 3 a
+w Warm and moist conditions favour the decomposers.
+@m10 M R 4 b
+w About 10 per cent of the net primary productivity is eaten and digested by herbivores.
+@m11 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@m12 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@m13 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@m14 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@m15 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@m16 E P 4 c
+w Producers pass carbon to a primary, then a secondary and then a tertiary consumer.
+@m17 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@m18 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@m19 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@m20 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@v1 1 E R 4
+p1 A catfish or a water snake.
+@v2 1 E R 5
+p1 Producers.
+@v3 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@v4 1 E U 1
+p1 Grass, Amaranths, Shrubby plants, Teak.
+@v5 1 E R 4
+p1 Sparrow or crow.
+@v6 1 E U 1
+p1 The pitcher plant has chlorophyll and carries out photosynthesis, so it is a producer (it traps insects only for nitrogen).
+@v7 1 E R 4
+p1 Man and sparrow.
+@v8 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@v9 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@v10 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@v11 1 E R 4
+a1 The sun.
+@v12 1 E U 1
+a1 It is a heterotroph (a saprophyte), because it has no chlorophyll and feeds on dead organic matter.
+@v13 1 M U 2
+a1 Light and nutrients are limiting in much of the ocean, so productivity per unit area is low.
+@v14 1 M U 2
+p1 Herbivores depend on biomass already made by producers; the rate at which consumers form new organic matter from it is secondary productivity.
+@v15 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@v16 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@v17 1 M U 1
+a1 Self sustainability is the ability of an ecosystem to maintain itself, with producers, consumers and decomposers keeping energy flow and recycling going without outside help.
+@v18 2 E U 1
+t Given below is a figure of an ecosystem. Answer the following questions. i. What type of ecosystem is shown in the figure? ii. Name any plant that is characteristic of such ecosystem.
+fig Photograph of a dry sandy landscape with scattered trees and tufts of grass
+box 14 5 258 486 448 612
+a1 i. A desert ecosystem.
+a1 ii. Opuntia (or Acacia).
+c Interprets a photograph
+@v19 1 E U 3
+p1 They are all detritivores or decomposers that feed on the dead remains of plants and animals.
+@s1 3 E U 4
+a1 Energy is lost at every transfer: only about 10 per cent is passed to the next trophic level.
+a1 The rest is used in respiration and lost as heat.
+a1 So higher trophic levels have less energy available.
+@s2 3 E U 4
+p1 Only about 10% of the energy passes from one trophic level to the next.
+p1 The energy available keeps falling at successive levels.
+p1 At a certain level it is too little to support another trophic level, so the number is limited.
+@s3 3 M V 1
+a1 An aquarium has producers (plants), consumers (fish), decomposers (microbes) and abiotic components (water, air, light).
+a1 So it is a small man-made ecosystem.
+a1 It is not self-sustaining: it needs food, aeration and cleaning from outside, so it is incomplete.
+@s4 2 E U 3
+p1 Temperature and soil moisture control the activity of soil microbes.
+p1 The hot, humid climate of the tropics is ideal for them, so decomposition is faster.
+@s5 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@s6 3 E U 4
+p1 Energy from the sun enters the food chain through the producers.
+p1 It passes on to successive trophic levels, only about 10% at each step, the rest being lost as heat.
+p1 So it moves in one direction only and is never recycled.
+@s7 3 E U 1
+p1 Microbes are called heterotrophs.
+p1 Specifically they are saprotrophs (decomposers).
+p1 They get energy by feeding on the dead remains of plants and animals through decomposition.
+@s8 3 E N 1
+a1 The tiger is a top carnivore that keeps herbivore numbers in check.
+a1 If tigers are poached, herbivores increase and overgraze the vegetation.
+a1 The food chain and energy flow are disturbed, biodiversity falls and the ecosystem may be degraded.
+c Predicts effects of losing a top carnivore
+@s9 3 M P 4
+a1 Only about 10 per cent of the energy (biomass) passes from one trophic level to the next.
+a1 A lion eating 10 kg of deer meat can build only about 1 kg of its own body.
+a1 The rest is used in respiration or lost as heat and waste.
+c Applies the 10 per cent law
+@s10 3 E U 2
+p1 Primary productivity depends on the plant species inhabiting the area.
+p1 It depends on their photosynthetic capacity.
+p1 It also depends on environmental factors and the availability of nutrients, so it differs between ecosystems.
+@s11 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@s12 3 E U 1
+p1 An ecosystem is a functional unit in which biotic and abiotic components interact.
+p1 If any component is absent, the functioning is hindered and the ecosystem is incomplete.
+p1 Examples: a fish tank, or the deep aphotic zone of the ocean where producers are absent.
+@s13 3 E U 5
+p1 They assume a simple food chain and do not accommodate food webs.
+p1 They do not take into account that a species may belong to two or more trophic levels.
+p1 Saprophytes, despite their vital role, have no place in them.
+@s14 2 E U 3
+a1 Humification is the accumulation of a dark amorphous substance, humus, which resists microbial action and decomposes very slowly.
+a1 Mineralisation is the further degradation of humus by microbes, releasing inorganic nutrients.
+@s15 2 E U 4
+fig Energy flow diagram with four trophic levels numbered 1 to 4: a plant, a caterpillar, a small bird and a vulture
+box 14 7 156 126 555 354
+a½ 1: Producers (first trophic level).
+a½ 2: Primary consumers (herbivores).
+a½ 3: Secondary consumers (primary carnivores).
+a½ 4: Tertiary consumers (top carnivores).
+c Interprets an energy flow diagram
+@s16 3 E U 3
+p1 Decomposition is done by microbes, and temperature affects their growth and the activity of their enzymes.
+p1 Soil pH decides which microbes (acidophiles or basophiles) degrade the organic matter.
+p1 With oxygen degradation is aerobic and faster; without it, anaerobic conditions give incomplete decomposition.
+@l1 5 M N 2
+a1 No, the three statements do not mean the same thing.
+a1 (a) 10 quintals only gives the amount of biomass (yield), without area or time.
+a1 (b) 10 quintals per acre gives the standing crop per unit area; the date tells only when it was harvested, not how long it took to grow.
+a1 (c) 10 quintals per acre in 6 months gives the biomass produced per unit area per unit time.
+a1 Only (c) expresses productivity.
+c Analyses three statements about productivity
+@l2 5 H V 2
+a1 Gross primary productivity is the total rate of production of organic matter; net primary productivity is what remains after respiration (GPP − R = NPP).
+a1 In nature, communities build up more producers and layers, using more light, so GPP tends to increase.
+a1 As the community matures, much of that GPP is spent on respiration.
+a1 Man wants a harvest, so he grows high yielding crops with irrigation and fertilisers and removes pests.
+a1 This raises the NPP available for consumption, so both statements hold.
+c Explains a statement using productivity concepts
+pin key-doubtful the statement is a debatable generalisation
+@l3 5 M V 2
+a1 Primary productivity depends on the producers, light, temperature, water and nutrients.
+a1 A young forest is the most productive: its trees grow actively and much of its GPP remains as NPP.
+a1 A natural old forest has large biomass but uses most of its production in respiration.
+a1 A shallow polluted lake has pollution that limits light and producers.
+a1 An alpine meadow is limited by low temperature and a short growing season.
+c Compares ecosystems
+@l4 5 E U 5
+a1 The pyramids of number, biomass and energy.
+a1 A pyramid of numbers shows the number of individuals at each trophic level; it may be upright or inverted.
+a1 A pyramid of biomass shows the standing crop at each level; it is upright in grassland and inverted in the sea.
+a1 A pyramid of energy shows the energy at each level per unit area per year and is always upright.
+a1 Together they show the structure (who is at each level), the function (the feeding relationships) and the loss of energy at each step.
+@l5 5 E U 5
+a1 A pyramid of numbers represents the number of individuals at each trophic level, with producers at the base.
+a1 In a grassland it is upright; for one large tree with many insects it is not.
+a1 A pyramid of biomass shows the total dry weight of organisms at each trophic level.
+a1 In most land ecosystems it is upright.
+a1 In the sea it is inverted, since a small standing crop of phytoplankton supports a larger biomass of fishes.
+@l6 5 E P 4
+a1 Grazing chain: maize → grasshopper → toad → snake → peacock.
+a1 maize → rat → snake; grass or plants → deer, goat, rabbit, elephant → wolf, lion, tiger, leopard.
+a1 Aquatic chain: phytoplankton → crustaceans → whale; algae, Spirogyra or Hydrilla → fish → crane or duck.
+a1 Sparrow, crow, lizard, spider, squirrel and cockroach link these chains as they feed at more than one level.
+a1 This network of interconnected food chains is called a food web.
+@l7 5 E U 4
+a1 Ecosystems are not exempt from the second law: they need a constant supply of energy to make the molecules they require.
+a1 This counteracts the universal tendency towards increasing disorderliness.
+a1 Plants capture only a small part of the sun's energy.
+a1 At each transfer much energy is lost as heat in respiration; only about 10 per cent reaches the next level.
+a1 So energy flows one way and can never be recycled.
+@l8 5 E N 4
+a1 (a) Without producers no new organic matter is made.
+a1 All consumers would starve and the ecosystem would collapse.
+a1 (b) Without herbivores, carnivores would starve and producers would increase unchecked.
+a1 (c) Without top carnivores, the animals below them would increase.
+a1 Herbivores may then overgraze and damage the vegetation, upsetting the balance.
+c Predicts effects of removing trophic levels
+@l9 5 E U 1
+a1 Examples: crop field and aquarium.
+a1 They are made and maintained by humans.
+a1 They have low species diversity (often a single crop).
+a1 Food chains are simple and short.
+a1 They are not self-sustaining and need inputs such as water, fertiliser, food and pest control; natural ecosystems regulate themselves.
+@l10 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@l11 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus
+@l12 x Ecological succession, nutrient cycles, abiotic factors and ecosystem services are outside the 2026-27 syllabus

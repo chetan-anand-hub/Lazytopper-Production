@@ -1,0 +1,98 @@
+[
+ {
+  "id": "C12B-PYQ-2022-57-3-3-01",
+  "source": "board",
+  "qNo": "Q1",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Name the diseases and their mode of transmission in human by (i) common round worm and (ii) filarial worm.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] (i) Round worm causes ascariasis.",
+   "[½ mark] It is transmitted through contaminated water, food, vegetables or soil.",
+   "[½ mark] (ii) Filarial worm causes filariasis (elephantiasis).",
+   "[½ mark] It is transmitted by the bite of a female Culex mosquito."
+  ],
+  "finalAnswer": "(i) Round worm causes ascariasis. It is transmitted through contaminated water, food, vegetables or soil. (ii) Filarial worm causes filariasis (elephantiasis). It is transmitted by the bite of a female Culex mosquito."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-3-06",
+  "source": "board",
+  "qNo": "Q6",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Explain the role of 'B' and 'T' lymphocytes in providing immunity to humans.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] B-lymphocytes produce antibodies against pathogens in the blood and give humoral immunity.",
+   "[1 mark] T-lymphocytes do not secrete antibodies but help B-lymphocytes to make them and give cell-mediated immunity."
+  ],
+  "finalAnswer": "B-lymphocytes produce antibodies against pathogens in the blood and give humoral immunity. T-lymphocytes do not secrete antibodies but help B-lymphocytes to make them and give cell-mediated immunity."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-3-07",
+  "source": "board",
+  "qNo": "Q7",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Plasmodium enters the human body through the bite of infected female Anopheles. Trace its life cycle till the onset of malaria in human.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] The bite of an infected female Anopheles injects sporozoites into the human.",
+   "[½ mark] The sporozoites reach the liver through the blood.",
+   "[½ mark] They reproduce asexually in the liver cells.",
+   "[½ mark] The liver cells burst and release the parasites into the blood.",
+   "[½ mark] The parasites enter red blood cells and reproduce asexually.",
+   "[½ mark] The RBCs burst, releasing haemozoin, which causes the recurring chill and fever."
+  ],
+  "finalAnswer": "The bite of an infected female Anopheles injects sporozoites into the human. The sporozoites reach the liver through the blood. They reproduce asexually in the liver cells. The liver cells burst and release the parasites into the blood. The parasites enter red blood cells and reproduce asexually. The RBCs burst, releasing haemozoin, which causes the recurring chill and fever."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-3-12",
+  "source": "board",
+  "qNo": "Q12",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Evaluating",
+  "questionText": "(a) \"For ethical reasons, biodiversity must be conserved.\" Do you agree? Write your views in support of your answer.\n(b) Write the characteristic features of a specific area on the basis of which it is designated as a \"hot spot\". Write any one major threat to these areas.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] (a) Yes.",
+   "[1 mark] We share the planet with millions of species that have intrinsic value; we have a moral duty to care for them and pass on this biological legacy to future generations.",
+   "[1 mark] (b) A hotspot has very high species richness and a high degree of endemism.",
+   "[½ mark] Accelerated habitat loss is a major threat."
+  ],
+  "finalAnswer": "(a) Yes. We share the planet with millions of species that have intrinsic value; we have a moral duty to care for them and pass on this biological legacy to future generations. (b) A hotspot has very high species richness and a high degree of endemism. Accelerated habitat loss is a major threat."
+ }
+]

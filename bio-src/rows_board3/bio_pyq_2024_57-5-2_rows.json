@@ -29,6 +29,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-12; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-5-2-02",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q2",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA packaging",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "How many base pairs will be there in 20 nucleosomes in a DNA double helix ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Scales nucleosome size to a number",
+  "options": [
+   "4000",
+   "40",
+   "20",
+   "2000"
+  ],
+  "answer": "A",
+  "finalAnswer": "4000",
+  "solutionSteps": [
+   "[1 mark] One nucleosome has about 200 bp, so 20 have 4000 bp. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-5-2-03",
   "source": "board",
   "session": "2024",
@@ -56,6 +84,34 @@
    "[1 mark] Down's syndrome (trisomy 21) shows a furrowed tongue and a characteristic palm crease; the others belong to Turner's and Klinefelter's syndromes. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-02; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-04",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q4",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Single step large mutation leading to speciation is also called",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "founder effect",
+   "saltation",
+   "branching descent",
+   "natural selection"
+  ],
+  "answer": "B",
+  "finalAnswer": "saltation",
+  "solutionSteps": [
+   "[1 mark] De Vries called it saltation. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-5-2-05",
@@ -118,6 +174,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-10; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-5-2-07",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q7",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Separation and isolation of DNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which one of the following enzymes a fungal cell should be treated with to get the DNA along with other macro molecules released from it ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Isozymes",
+   "Cellulose",
+   "Ribonuclease",
+   "Chitinase"
+  ],
+  "answer": "D",
+  "finalAnswer": "Chitinase",
+  "solutionSteps": [
+   "[1 mark] Fungal walls are digested by chitinase. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-5-2-08",
   "source": "board",
   "session": "2024",
@@ -145,6 +229,34 @@
    "[1 mark] Flocs are masses of bacteria associated with fungal filaments to form mesh-like structures. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-05; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-09",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q9",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Decomposition",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Which one of the following is not a characteristic feature of “humus” that is formed during decomposition of detritus ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "amorphous, colloidal, dark coloured substance",
+   "amorphous, colloidal, light coloured substance",
+   "substance resistant to microbial action",
+   "colloidal substance"
+  ],
+  "answer": "B",
+  "finalAnswer": "amorphous, colloidal, light coloured substance",
+  "solutionSteps": [
+   "[1 mark] Humus is dark, not light coloured. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-5-2-10",
@@ -267,6 +379,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-16; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-5-2-14",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q14",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Structure of DNA and RNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : The sugar-phosphate backbone of two chains in DNA double helix show anti-parallel polarity.\nReason (R) : The phosphor-diester bonds in one strand go from a 3' carbon of one nucleotide to a 5' carbon of adjacent nucleotide, whereas those in complementary strand go vice versa.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true and R explains A. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-5-2-15",
   "source": "board",
   "session": "2024",
@@ -323,6 +463,30 @@
    "[1 mark] A is true; R is false because HIV is a retrovirus with RNA as its genetic material. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-13; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-17",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q17",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in energy generation",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Answer the questions based on the typical biogas plant diagram given below :\n(a) Identify ‘X’, ‘Y’ and ‘Z’.\n(b) Why is dung preferred for the production of biogas ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies parts from a biogas plant diagram",
+  "finalAnswer": "X sludge, Y gas pipe, Z slurry; dung carries methanogens.",
+  "solutionSteps": [
+   "[1½ marks] (a) X: sludge; Y: (gas) pipe; Z: dung-water slurry (½ each).",
+   "[½ mark] (b) Dung contains methanogens (Methanobacterium)."
+  ],
+  "figure": "typical biogas plant with digester and parts labelled X, Y and Z",
+  "figurePage": 13
  },
  {
   "id": "C12B-PYQ-2024-57-5-2-18",
@@ -395,6 +559,77 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-17B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-5-2-20",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q20",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population growth",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Observe the population growth curve and answer the questions given below :\n(a) State the conditions under which growth curve ‘A’ and growth curve ‘B’ plotted in the graph are possible.\n(b) Mention what does ‘K’ in the graph represent.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets growth curves on a graph",
+  "finalAnswer": "A unlimited resources, B limited; K carrying capacity.",
+  "solutionSteps": [
+   "[½ mark] (a) Curve A: unlimited resources (food and space) / limited competition / absence of environmental resistance.",
+   "[½ mark] Curve B: limited resources / more competition / presence of environmental resistance.",
+   "[1 mark] (b) K is the carrying capacity: the maximum number of individuals a habitat can support, beyond which no further growth is possible."
+  ],
+  "figure": "population density against time: J-shaped curve A, sigmoid curve B and dotted line K",
+  "figurePage": 13
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-21",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q21",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Restriction enzymes",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "5' – GAATTC – 3'\n3' – CTTAAG – 5'\n(Arrows mark the cuts between G and A on each strand.)\n(a) Name the restriction enzyme that recognises the given specific sequence of bases. What are such sequence of bases referred to as ?\n(b) What are the arrows in the given figure indicating ? Write the result obtained thereafter.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "EcoRI; palindrome; cut sites giving sticky ends.",
+  "solutionSteps": [
+   "[½ mark] (a) EcoRI.",
+   "[½ mark] Such sequences are palindromic nucleotide sequences.",
+   "[½ mark] (b) The arrows show where EcoRI cuts the two strands of DNA.",
+   "[½ mark] The cuts give rise to sticky ends."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-22",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q22",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Energy flow",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) How is the grazing food chain different from the detritus food chain ?\n(b) “The detritus food chain may be connected to the grazing food chain at some levels in an ecosystem.” Give an example in support of the statement.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "GFC starts with producers, DFC with detritus; omnivores link them.",
+  "solutionSteps": [
+   "[2 marks] (a) Any two corresponding differences (1 + 1): GFC begins with producers, DFC with dead organic matter / GFC’s second trophic level is herbivores, DFC’s is detritivores / GFC is the major conduit of energy flow in aquatic ecosystems, DFC in terrestrial ecosystems.",
+   "[1 mark] (b) Some organisms of the DFC are prey to GFC animals; omnivores such as cockroaches and crows connect the two."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-5-2-23",
   "source": "board",
   "session": "2024",
@@ -422,6 +657,29 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-25; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-5-2-24",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q24",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Why must a cell be made ‘competent’ in biotechnology experiments ? How does calcium ion help in doing so ?\n(b) State the role of “biolistic gun” in biotechnology experiments.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Cells must take up hydrophilic DNA; Ca²⁺ helps; gene gun shoots DNA-coated particles.",
+  "solutionSteps": [
+   "[1 mark] (a) DNA is hydrophilic and cannot pass through the cell membrane.",
+   "[1 mark] Calcium ions increase the efficiency with which DNA enters the bacterium through pores in its cell wall.",
+   "[1 mark] (b) The gene gun bombards host (plant) cells with high-velocity gold or tungsten particles coated with rDNA."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-5-2-25",
   "source": "board",
   "session": "2024",
@@ -447,6 +705,29 @@
   ],
   "solutionFigure": "Replicating fork (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): template DNA (parental strands), newly synthesised strands, continuous synthesis, discontinuous synthesis, 5′ and 3′ ends.",
   "notes": "The scheme awards nothing if polarity is wrong. The reason about separating the whole molecule at once is from NCERT. Same printed question as C12B-PYQ-2024-57-5-1-26; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-26",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q26",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Expression of different genes for different traits may show dominance, incomplete dominance or co-dominance. Write about expression of such genes with the help of one example each.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Tall pea; pink snapdragon; AB blood group.",
+  "solutionSteps": [
+   "[1 mark] Dominance: of two dissimilar alleles one expresses itself (½); e.g. TT × tt gives all tall Tt in F1 (½).",
+   "[1 mark] Incomplete dominance: F1 is intermediate (½); e.g. snapdragon RR × rr gives all pink Rr (½).",
+   "[1 mark] Co-dominance: both alleles express together (½); e.g. A and B in AB blood group (½)."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-5-2-27",
@@ -640,6 +921,52 @@
    "[2 marks] (iii) DNA is the genetic material (that passes from virus to bacteria)."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-33B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-32",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q32",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Spermatogenesis",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) (i) Describe the events of spermatogenesis with the help of a schematic diagram.\n(ii) Explain the role of hormones in spermatogenesis.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Spermatogonia → spermatocytes → spermatids → sperms; LH via androgens, FSH via Sertoli cells.",
+  "solutionSteps": [
+   "[3 marks] (a)(i) Schematic: spermatogonia multiply by mitosis / primary spermatocytes (2n) / meiosis I gives secondary spermatocytes (n) / meiosis II gives spermatids / spermatids become spermatozoa (½ × 5), with ploidy or type of division marked (½). (authored)",
+   "[1 mark] (ii) LH stimulates the Leydig cells to produce androgens, which help spermatogenesis.",
+   "[1 mark] FSH stimulates the Sertoli cells to produce factors that help spermiogenesis."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-32B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q32 OR",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of male and female gametophytes",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) (i) Show the development of megaspore mother cell upto the formation of mature embryo sac in flowering plants with the help of labelled diagrams only.\n(ii) How does geitonogamy differ from xenogamy ?\n(iii) Name the type of flowers that are invariably autogamous.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "MMC → megaspores → embryo sac; same plant vs different plant; cleistogamous.",
+  "solutionSteps": [
+   "[3 marks] (b)(i) Labelled diagrams in sequence (½ × 6): megaspore mother cell; meiosis giving four megaspores; one functional megaspore; 2-nucleate; 4-nucleate and 8-nucleate stages; mature 7-celled embryo sac. (authored)",
+   "[1 mark] (ii) Geitonogamy: pollen goes to the stigma of another flower of the same plant; xenogamy: to the stigma of a flower on another plant.",
+   "[1 mark] (iii) Cleistogamous flowers, which never open."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-5-2-33",

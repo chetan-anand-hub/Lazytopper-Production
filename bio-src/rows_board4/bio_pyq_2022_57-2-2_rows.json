@@ -1,0 +1,71 @@
+[
+ {
+  "id": "C12B-PYQ-2022-57-2-2-01",
+  "source": "board",
+  "qNo": "Q1",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in food processing",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Lactic Acid Bacteria (LAB) sets milk into curd and also plays a very beneficial role for human health. Give any two suitable reasons.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] LAB improve nutritional quality by increasing vitamin B12.",
+   "[1 mark] They check disease-causing microbes in the stomach."
+  ],
+  "finalAnswer": "LAB improve nutritional quality by increasing vitamin B12. They check disease-causing microbes in the stomach."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-2-07",
+  "source": "board",
+  "qNo": "Q7",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Vaccines",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Over the last century, vaccination has been the most effective medical strategy to control infectious diseases. Explain the principle on which 'vaccinations' act.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Vaccination is based on the property of memory of the immune system.",
+   "[½ mark] A preparation of antigenic proteins or inactivated or weakened pathogen is introduced into the body.",
+   "[½ mark] The antibodies produced against these antigens neutralise the pathogen during actual infection.",
+   "[1 mark] Memory B and T cells recognise the pathogen quickly on later exposure and overwhelm it with a massive production of antibodies."
+  ],
+  "finalAnswer": "Vaccination is based on the property of memory of the immune system. A preparation of antigenic proteins or inactivated or weakened pathogen is introduced into the body. The antibodies produced against these antigens neutralise the pathogen during actual infection. Memory B and T cells recognise the pathogen quickly on later exposure and overwhelm it with a massive production of antibodies."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-2-11",
+  "source": "board",
+  "qNo": "Q11",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Obtaining the foreign gene product: bioreactors and downstream processing",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "\"Large scale production of recombinant DNA requires the use of bioreactors.\"\n(a) Draw a labelled diagram of a simple stirred-tank bioreactor.\n(b) State why a simple-stirred tank bioreactor generally has a curved base.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[2 marks] (a) Diagram: simple stirred-tank bioreactor with any four labels, such as motor, stirrer (impeller), sterile air inlet, acid/base for pH control, foam breaker and culture broth.",
+   "[1 mark] (b) The curved base helps the mixing of the reactor contents."
+  ],
+  "finalAnswer": "(a) Diagram: simple stirred-tank bioreactor with any four labels, such as motor, stirrer (impeller), sterile air inlet, acid/base for pH control, foam breaker and culture broth. (b) The curved base helps the mixing of the reactor contents.",
+  "solutionFigure": "Simple stirred-tank bioreactor with motor, impeller, sterile air bubbles, foam and acid/base ports, curved base. Style of the NCERT Class 12 Biology Ch 9 bioreactor figure."
+ }
+]

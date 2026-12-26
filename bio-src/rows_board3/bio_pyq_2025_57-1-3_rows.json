@@ -1,5 +1,61 @@
 [
  {
+  "id": "C12B-PYQ-2025-57-1-3-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Ecological pyramids",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "What type of ecological pyramid would be obtained with the following data ?\nPrimary producer = 10 g\nSecondary consumer = 120 g\nPrimary consumer = 60 g",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets trophic level data to identify the pyramid",
+  "options": [
+   "Upright pyramid of biomass",
+   "Upright pyramid of number",
+   "Inverted pyramid of biomass",
+   "Upright pyramid of energy"
+  ],
+  "answer": "C",
+  "finalAnswer": "Inverted pyramid of biomass",
+  "solutionSteps": [
+   "[1 mark] Inverted pyramid of biomass, since biomass rises from producer to secondary consumer. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-02",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q2",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollination: types, agencies and examples",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Flowers which have single ovule in the ovary and are packed into inflorescence are usually pollinated by",
+  "isCompetencyBased": true,
+  "competencyReason": "Links floral features to the pollinating agent",
+  "options": [
+   "Water",
+   "Bat",
+   "Bee",
+   "Wind"
+  ],
+  "answer": "D",
+  "finalAnswer": "Wind",
+  "solutionSteps": [
+   "[1 mark] Wind. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-1-3-03",
   "source": "board",
   "session": "2025",
@@ -87,6 +143,34 @@
    "[1 mark] The woman is a carrier (colour-blind mother); sons receive one of her X chromosomes, so 50% of male children will be colour-blind. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2025-57-1-1-01; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-06",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q6",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of seed and formation of fruit",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Endosperm is completely consumed by the developing embryo in which of the following ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Maize and Castor",
+   "Castor and Groundnut",
+   "Maize and Pea",
+   "Pea and Groundnut"
+  ],
+  "answer": "D",
+  "finalAnswer": "Pea and Groundnut",
+  "solutionSteps": [
+   "[1 mark] Pea and groundnut have non-albuminous seeds. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-1-3-07",
@@ -234,6 +318,404 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-1-1-09; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-1-3-12",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q12",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Which of the following is correct for the condition when plant YyRr is back crossed with the double recessive parent ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies a cross to predict the ratio",
+  "options": [
+   "9 : 3 : 3 : 1 ratio of phenotypes only",
+   "9 : 3 : 3 : 1 ratio of genotypes only",
+   "1 : 1 : 1 : 1 ratio of phenotypes only",
+   "1 : 1 : 1 : 1 ratio of phenotypes and genotypes"
+  ],
+  "answer": "D",
+  "finalAnswer": "1 : 1 : 1 : 1 ratio of phenotypes and genotypes",
+  "solutionSteps": [
+   "[1 mark] 1 : 1 : 1 : 1 ratio of both phenotypes and genotypes. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-13",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q13",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Lactation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Assertion (A) : The mammary glands secrete milk for the nourishment of the young ones.\nReason (R) : These are modified sweat glands.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "B",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true, but R does not explain A. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-14",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q14",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA packaging",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Scaffold proteins are non-histone chromosomal proteins.\nReason (R) : They are rich in lysine and arginine.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false, since lysine and arginine richness is a property of histones. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-15",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q15",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Linkage and crossing over",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Assertion (A) : When the two genes in a dihybrid cross are situated on the same chromosome, the proportion of parental gene combinations is much higher than non-parental type.\nReason (R) : Higher parental gene combinations can be attributed to crossing over between two genes.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false, since parental combinations are due to linkage, not crossing over. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-16",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q16",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Obtaining the foreign gene product: bioreactors and downstream processing",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : A bioreactor provides the optimal conditions for achieving the desired product by providing optimum growth conditions.\nReason (R) : The most commonly used bioreactors are of stirring type.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "B",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true, but R does not explain A. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-17",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the pedigree analysis given below :\nAnswer the following questions :\n(A) Write genotypes of c and d.\n(B) Identify whether the trait is\n(i) Sex-linked or autosomal\n(ii) Dominant or recessive",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a pedigree chart",
+  "finalAnswer": "c aa, d AA/Aa; autosomal recessive.",
+  "solutionSteps": [
+   "[1 mark] (A) c = aa and d = AA/Aa (½ + ½).",
+   "[½ mark] (B)(i) Autosomal.",
+   "[½ mark] (ii) Recessive."
+  ],
+  "figure": "pedigree with parents a and b, affected individual c in generation I and individual d in generation II",
+  "figurePage": 9
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-18",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q18",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Study the two different crosses given below :\nCross I : Parents 44 + XX × 44 + XY. Gametes: 22 + O, 22 + XX (from the mother); 22 + X, 22 + Y (from the father). Offspring 1 is formed from the 22 + O gamete and the 22 + X gamete.\nCross II : Parents 44 + XY × 44 + XX. Gametes: 22 + Y, 22 + X (from the father); 23 + X, 21 + X (from the mother). Offspring 2 is formed from the 23 + X gamete with the 22 + Y or 22 + X gamete.\nIdentify the abnormalities ‘1’ and ‘2’ in the offsprings of given crosses and distinguish between them.",
+  "isCompetencyBased": true,
+  "competencyReason": "Deduces syndromes from gamete crosses",
+  "finalAnswer": "1 Turner’s syndrome (44 + XO); 2 Down’s syndrome (trisomy 21).",
+  "solutionSteps": [
+   "[½ mark] 1 = Turner’s syndrome (44 + XO).",
+   "[½ mark] 2 = Down’s syndrome (45 + XY / 45 + XX).",
+   "[1 mark] Any one difference: Turner’s has one X chromosome missing, sterile female with rudimentary ovaries, lack of secondary sexual characters or short stature; Down’s has trisomy of chromosome 21, sterile male or female, short stature, small round head, furrowed tongue, partially open mouth and retarded physical, psychomotor and mental development."
+  ],
+  "figure": "Cross I and Cross II showing gametes of the parents and offspring 1 and 2",
+  "figurePage": 11
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-19",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q19",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "How are morphine and heroin related ? Mention their effect on the human body.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Heroin is acetylated morphine; morphine sedates and relieves pain, heroin depresses body functions.",
+  "solutionSteps": [
+   "[1 mark] Heroin is obtained by acetylation of morphine / both are opioids.",
+   "[½ mark] Morphine is a very effective sedative and painkiller.",
+   "[½ mark] Heroin is a depressant and slows down body functions."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-19B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q19 OR",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes as bio-fertilisers",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Name an alcoholic drink which is produced by the help of microbes :\n(1) With distillation\n(2) Without distillation\n(ii) Explain how cyanobacteria can be used as bio-fertilizer.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Distilled: whisky/brandy/rum; undistilled: wine/beer; cyanobacteria fix nitrogen and add organic matter.",
+  "solutionSteps": [
+   "[½ mark] (i)(1) Whisky / brandy / rum.",
+   "[½ mark] (2) Wine / beer.",
+   "[1 mark] (ii) Any two points (½ + ½): cyanobacteria fix atmospheric nitrogen, add organic matter to the soil and increase soil fertility."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-20",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q20",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Productivity",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Evaluating",
+  "questionText": "Analyse the following ecosystems and discuss which will be more productive in terms of primary productivity :\nA young forest, a natural old forest, a shallow polluted lake.",
+  "isCompetencyBased": true,
+  "competencyReason": "Compares ecosystems and justifies a judgement",
+  "finalAnswer": "The natural old forest is the most productive.",
+  "solutionSteps": [
+   "[½ mark] The natural old forest will be more productive.",
+   "[½ mark] It contains more biomass / high biodiversity, which traps and stores solar radiation as biomass.",
+   "[½ mark] The young forest is still developing with fewer trees, so it captures less solar radiation and productivity is low.",
+   "[½ mark] The shallow polluted lake has fewer producers and much dead organic matter, so productivity is less than in the old forest."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-20B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q20 OR",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Productivity",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Differentiate between Net primary productivity and Gross primary productivity in an ecosystem.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "NPP = GPP – R, available to heterotrophs; GPP is total photosynthetic production.",
+  "solutionSteps": [
+   "[1 mark] Net primary productivity (any one point): gross primary productivity minus respiration losses (NPP = GPP – R); the biomass available for consumption by heterotrophs.",
+   "[1 mark] Gross primary productivity (any one point): the rate of production of organic matter during photosynthesis; a considerable amount of it is used by plants in respiration."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-21",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q21",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Gene therapy",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A patient with ADA deficiency requires periodic infusion of genetically engineered lymphocytes. Explain why such periodic infusion is required and also suggest a permanent cure for such ADA deficiency.",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains a clinical treatment limitation and proposes a cure",
+  "finalAnswer": "Lymphocytes are not immortal; introduce the ADA gene at early embryonic stage.",
+  "solutionSteps": [
+   "[1 mark] The genetically engineered lymphocytes are not immortal and have a limited life span, so periodic infusion is needed.",
+   "[1 mark] Permanent cure: the gene isolated from bone marrow cells producing ADA is introduced into cells at early embryonic stages."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-21B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q21 OR",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Describe in brief any two techniques that can be utilised to transfer recombinant DNA into the host cell directly without using any vector.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Any two of micro-injection, biolistics (gene gun) and heat shock.",
+  "solutionSteps": [
+   "[1 mark] First technique, name and description (½ + ½): micro-injection, recombinant DNA injected directly into the nucleus of an animal cell / biolistics or gene gun, plant cells bombarded with high velocity micro-particles of gold or tungsten coated with DNA / heat shock, cells incubated with recombinant DNA on ice, placed briefly at 42°C and put back on ice.",
+   "[1 mark] Second technique, name and description (½ + ½), from the same list."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-22",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q22",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Compare and contrast convergent and divergent evolution.",
+  "isCompetencyBased": true,
+  "competencyReason": "Compares two patterns of evolution",
+  "finalAnswer": "Divergent: homologous, common ancestry; convergent: analogous, similar habitat; both driven by environment.",
+  "solutionSteps": [
+   "[1 mark] Difference 1: divergent evolution is the same structure developing along different directions due to adaptation to different needs; convergent evolution is different structures evolving for the same function and hence having similarities.",
+   "[1 mark] Difference 2: divergent evolution produces homologous structures and indicates common ancestry; convergent evolution results in analogous structures and indicates similar habitat selecting similar adaptive features.",
+   "[½ mark] Similarity 1: both are influenced by the environment.",
+   "[½ mark] Similarity 2: both contribute to species evolution / any other valid point."
+  ],
+  "notes": "Scheme: compare and contrast includes both similarities and differences."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-23",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q23",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Amniocentesis",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Shyam and Radha are expecting their first child with Radha being in her second month of pregnancy with no complications. Shyam’s family has a history of cystic fibrosis while Radha’s family has a history of Down’s syndrome, leading to a concern that the baby may have one of these conditions.\n(a) Suggest and explain a way of testing if their baby is at risk for any genetic disorders.\n(b) In case of presence of one or both of the abnormalities and posing a risk to the mother’s health, mention one possible option for them to consider. Is that option safe for Radha at the current gestational age ? Justify.\n(c) Under what conditions is the process mentioned in (b) illegal ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies reproductive health knowledge to a family situation",
+  "finalAnswer": "Amniocentesis; MTP, safe within 12 weeks; illegal if done by quacks or for female foeticide.",
+  "solutionSteps": [
+   "[1 mark] (a) Amniocentesis; some amniotic fluid of the developing embryo is taken to analyse foetal cells and dissolved substances for genetic disorders (½ + ½).",
+   "[1½ marks] (b) Medical termination of pregnancy (MTP); yes, it is safe, as MTP is comparatively safe up to 12 weeks (first trimester) of pregnancy (½ × 3).",
+   "[½ mark] (c) When it is performed by quacks / when a normal female foetus is aborted, leading to female foeticide."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-24",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q24",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Restriction enzymes",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Write the palindromic nucleotide sequence for following sequence of DNA segment :\n5' – GAATTC – 3'\n(b) Name the restriction endonuclease that recognizes this sequence.\n(c) How are sticky ends produced ? Mention their role.",
+  "isCompetencyBased": true,
+  "competencyReason": "Writes a complementary palindrome and explains cutting",
+  "finalAnswer": "3′-CTTAAG-5′; EcoRI; staggered cuts give sticky ends that help ligation.",
+  "solutionSteps": [
+   "[½ mark] (a) 3′ – CTTAAG – 5′.",
+   "[½ mark] (b) EcoRI.",
+   "[1 mark] (c) The restriction enzyme cuts each strand a little away from the centre of the palindrome site, between the same two bases on opposite strands, leaving single stranded portions at the ends called sticky ends.",
+   "[1 mark] Role: they form hydrogen bonds with their complementary cut counterparts and help join vector DNA and foreign DNA (they facilitate the action of DNA ligase)."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-1-3-25",
   "source": "board",
   "session": "2025",
@@ -259,8 +741,7 @@
   ],
   "finalAnswer": "Sporozoites; mosquito gut; P salivary gland, Q gametocytes; human and mosquito.",
   "figure": "part of the Plasmodium life cycle in the mosquito: structure P, fertilisation and development, a mosquito feeding on a human hand and cells labelled Q",
-  "figurePage": 15,
-  "notes": "Same printed question as C12B-PYQ-2025-57-1-1-23; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-1-1-23; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-1-1-23."
  },
  {
   "id": "C12B-PYQ-2025-57-1-3-26",
@@ -290,6 +771,76 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-1-1-25; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-1-3-27",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q27",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Patterns of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(A) Who is having more species diversity – Columbia or Greenland and why ?\n(B) Explain the concept proposed by Paul Ehlrich.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies latitudinal gradient to named regions",
+  "finalAnswer": "Columbia (nearer the equator); rivet popper hypothesis.",
+  "solutionSteps": [
+   "[1 mark] (A) Columbia, as it is near the equator; biodiversity decreases from the equator towards the poles (½ + ½).",
+   "[2 marks] (B) Rivet popper hypothesis (½ × 4): the ecosystem is like an airplane whose parts are joined by thousands of rivets (species); if passengers keep popping rivets (causing extinctions) flight safety is not affected initially; as more are removed the plane becomes dangerously weak over time; which rivet is removed also matters, loss of rivets on the wings (key species) being a more serious threat."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-28",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q28",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(A) Differentiate between Recombinant DNA and cDNA.\n(B) Explain the method to increase the competency of the bacterial cell membrane to take up recombinant DNA.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "rDNA joins fragments of two sources, cDNA is reverse-transcribed from mRNA; Ca treatment and heat shock.",
+  "solutionSteps": [
+   "[½ mark] (A) Recombinant DNA is formed by joining two DNA fragments from two different sources.",
+   "[½ mark] cDNA (complementary DNA) is formed by reverse transcription of mRNA.",
+   "[2 marks] (B) (½ × 4): treatment with a divalent cation such as calcium increases the efficiency with which DNA enters the bacterium through pores in its cell wall; the cells are incubated with recombinant DNA on ice, then placed briefly at 42°C (heat shock), and then put back on ice."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-29",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q29",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population growth",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Read the following passage and answer the questions that follow :\nIn nature, we rarely find isolated, single individuals of any species; majority of them live in groups in a well-defined geographical area, share or compete for similar resources, potentially interbreed and thus constitute a population. The population has certain attributes whereas, an individual organism does not. A population at a given time is composed of individuals of different ages. The size of the population tells us a lot about its status in the habitat. Whatever ecological processes we wish to investigate in a population, be it the outcome of competition with another species, the impact of the predator or the effect of pesticide application, we always evaluate in terms of any change in the population size. The size, in nature, could be low or go into millions. Population size, technically called population density (N) need not necessarily be measured in numbers only. The size of a population for any species is not a static parameter. It keeps on changing with time depending on various factors including food availability, predation pressure and adverse weather.\n(a) The Monarch butterfly is highly distasteful to its predator because of a special chemical present in its body. How does the butterfly acquire this chemical ?\n(b) If population density at a time t + 1 is 800, Emigration = 100, Immigration = 200, Natality = 200 and Mortality = 150, calculate the population density at time t and comment upon the type of age pyramid that will be formed in this case.\n(c) What is the difference in a method of measuring population density in an area if there are 200 carrot grass plants to only single huge banyan tree ?\nOR\n(d) Name two methods to measure the population density of tigers.",
+  "isCompetencyBased": true,
+  "competencyReason": "Calculates population density from data in a case",
+  "finalAnswer": "Monarch feeds on a poisonous weed; N(t) = 650, expanding; banyan by cover, or pug marks and pellets.",
+  "solutionSteps": [
+   "[1 mark] (a) It acquires the chemical as a caterpillar by feeding on a poisonous weed.",
+   "[1 mark] (b) N(t+1) = N(t) + [(B + I) − (D + E)]: 800 = N(t) + [(200 + 200) − (150 + 100)], so N(t) = 650 (½ + ½).",
+   "[1 mark] As density is increasing with time, the age pyramid would be of an expanding population.",
+   "[1 mark] (c) The huge banyan tree is measured as biomass or per cent cover (½); carrot grass as per cent cover (½). OR (d) Pug marks and faecal pellets (½ + ½)."
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-1-2-29; answer, marking points and tags carried from that row."
+ },
+ {
   "id": "C12B-PYQ-2025-57-1-3-30",
   "source": "board",
   "session": "2025",
@@ -314,6 +865,55 @@
   "figure": "two hormone graphs, Case 1 and Case 2, each with a mid-cycle peak P at ovulation and a curve Q in the luteal phase; in Case 2 Q keeps rising and HCG appears",
   "figurePage": 19,
   "notes": "Same printed question as C12B-PYQ-2025-57-1-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-31",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "(i) You are given axial pea flowers with violet colour whose genotypes are unknown. How would you find the genotype of these plants ? Explain with the help of cross.\n(ii) Explain Haplodiploidy in honey-bees.",
+  "isCompetencyBased": true,
+  "competencyReason": "Designs test crosses to find unknown genotypes",
+  "finalAnswer": "Test cross with aavv identifies AAVV, AaVV, AAVv or AaVv; male bees haploid, females diploid.",
+  "solutionSteps": [
+   "[2 marks] (i) Test cross with the double recessive aavv. Case I: AaVV × aavv gives AaVv (axial violet) and aaVv (terminal violet) type offspring; Case II: AAVv × aavv gives AaVv (axial violet) and Aavv (axial white); if all progeny are axial violet the genotype is AAVV; if 50% axial violet and 50% terminal violet it is AaVV (½ × 8, shared with the remaining cases).",
+   "[2 marks] If 50% axial violet and 50% axial white the genotype is AAVv; in the dihybrid case AaVv × aavv, progeny of all four combinations show the genotype is AaVv.",
+   "[1 mark] (ii) In honey bees males are haploid and females are diploid (½ + ½)."
+  ],
+  "notes": "Scheme shows the four cases as handwritten Punnett squares (½ × 8); the case-wise wording here is transcribed from it."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-31B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA fingerprinting",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain the steps of DNA fingerprinting that will help in processing of the two blood samples R and S picked up from the crime scene.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Isolation, restriction digestion, electrophoresis, blotting, VNTR probe hybridisation and autoradiography.",
+  "solutionSteps": [
+   "[1 mark] Isolation of DNA from both samples R and S.",
+   "[1 mark] Digestion of the DNA of both samples by the same restriction endonucleases.",
+   "[1 mark] Separation of DNA fragments by electrophoresis in different wells of agarose gel.",
+   "[1 mark] Transfer (blotting) of separated fragments to synthetic membranes such as nitrocellulose or nylon.",
+   "[1 mark] Hybridisation using a labelled VNTR probe, followed by detection of the hybridised fragments by autoradiography."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-1-3-32",
@@ -420,7 +1020,6 @@
   ],
   "finalAnswer": "Only P fertilises; the zona blocks polyspermy; meiosis II completes; acrosomal enzymes and mitochondrial energy.",
   "figure": "human ovum with zona pellucida, perivitelline space and corona radiata, with three sperms labelled P, Q and R",
-  "figurePage": 21,
-  "notes": "Same printed question as C12B-PYQ-2025-57-1-1-32B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-1-1-32B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-1-1-32B."
  }
 ]

@@ -1,0 +1,996 @@
+[
+ {
+  "id": "C12B-EXEMP-01-vsa-5",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; leep418 prints only \"1 = meiosis\"; the mitosis part is written by us from the NCERT text",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-01-la-1",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; leep418 prints diagrams only; the written steps are by us from the NCERT text",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-02-sa-3",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; printed model answer (leep418) differs, see keyNote; steps written by us from the NCERT text",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-18",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Parturition is the vigorous contraction of the uterus at the end of pregnancy that delivers the foetus. (authored)",
+  "to": "[1 mark] Parturition is the process of delivery of the foetus (childbirth), brought about by vigorous contraction of the uterus at the end of pregnancy. (authored)",
+  "why": "NCERT p.13: parturition is the delivery process, not the contraction"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-18",
+  "field": "finalAnswer",
+  "from": "Parturition is the vigorous contraction of the uterus at the end of pregnancy that delivers the foetus. It is induced by a neuroendocrine mechanism: signals from the fully developed foetus and placenta cause the foetal ejection reflex, releasing oxytocin from the maternal pituitary. Oxytocin causes stronger uterine contractions, which stimulate more oxytocin; oestrogen, cortisol and relaxin are also involved in pregnancy and birth.",
+  "to": "Parturition is the process of delivery of the foetus (childbirth), brought about by vigorous contraction of the uterus at the end of pregnancy. It is induced by a neuroendocrine mechanism: signals from the fully developed foetus and placenta cause the foetal ejection reflex, releasing oxytocin from the maternal pituitary. Oxytocin causes stronger uterine contractions, which stimulate more oxytocin; oestrogen, cortisol and relaxin are also involved in pregnancy and birth.",
+  "why": "NCERT p.13: parturition is the delivery process, not the contraction"
+ },
+ {
+  "id": "C12B-EXEMP-04-vsa-6",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; printed model answer (leep418) is partly wrong, see keyNote; steps written by us from the NCERT text",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-NCERT-04-ex-11",
+  "field": "notes",
+  "from": "marks set by us; answer written from NCERT lebo104.pdf p.3",
+  "to": "marks set by us; answer written from NCERT lebo104.pdf p.20",
+  "why": "wrong page in the note"
+ },
+ {
+  "id": "C12B-EXEMP-05-sa-8",
+  "field": "questionText",
+  "from": "In an experiment, DNA is treated with a compound which tends to place itself amongst the stacks of nitrogenous base pairs. As a result of this, the distance between two consecutive base increases. from 0.34nm to 0.44 nm calculate the length of DNA double helix (which has 2×109 bp) in the presence of saturating amount of this compound.",
+  "to": "In an experiment, DNA is treated with a compound which tends to place itself amongst the stacks of nitrogenous base pairs. As a result of this, the distance between two consecutive base increases. from 0.34nm to 0.44 nm calculate the length of DNA double helix (which has 2×10⁹ bp) in the presence of saturating amount of this compound.",
+  "why": "superscript lost in the text layer: reads as 218 bp"
+ },
+ {
+  "id": "C12B-EXEMP-05-sa-11",
+  "field": "questionText",
+  "from": "You are repeating the Hershey-Chase experiment and are provided with two isotopes: 32P and 15N (in place of 35S in the original experiment). How do you expect your results to be different?",
+  "to": "You are repeating the Hershey-Chase experiment and are provided with two isotopes: ³²P and ¹⁵N (in place of ³⁵S in the original experiment). How do you expect your results to be different?",
+  "why": "isotope superscripts lost in the text layer"
+ },
+ {
+  "id": "C12B-EXEMP-06-mcq-7",
+  "field": "questionText",
+  "from": "(p+q)2 = p2 + 2pq + q2 = 1 represents an equation used in:",
+  "to": "(p+q)² = p² + 2pq + q² = 1 represents an equation used in:",
+  "why": "superscripts lost: equation reads wrongly"
+ },
+ {
+  "id": "C12B-EXEMP-06-mcq-16",
+  "field": "questionText",
+  "from": "Match the scientists listed under column ‘I’ with ideas listed column ‘II’.\nColumn I\nColumn II A. Darwin\ni. abiogenesis B. Oparin\nii. use and disuse of organs C. Lamarck\niii. continental drift theory D. Wagner\niv. evolution by natural selection",
+  "to": "Match the scientists listed under column ‘I’ with ideas listed column ‘II’.\nColumn I | Column II\nA. Darwin | i. abiogenesis\nB. Oparin | ii. use and disuse of organs\nC. Lamarck | iii. continental drift theory\nD. Wagner | iv. evolution by natural selection",
+  "why": "columns ran into each other"
+ },
+ {
+  "id": "C12B-NCERT-06-ex-4",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Brain size: Homo habilis about 650-800 cc, Homo erectus about 900 cc, Neanderthals about 1400 cc and modern Homo sapiens similar or larger. (authored)",
+  "to": "[1 mark] Brain size: Homo habilis about 650-800 cc, Homo erectus about 900 cc and Neanderthals about 1400 cc. (authored)",
+  "why": "NCERT gives no size for modern humans, and \"or larger\" is wrong"
+ },
+ {
+  "id": "C12B-NCERT-06-ex-4",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] Posture and skeleton: early hominids such as Australopithecus walked more upright than ape-like ancestors. (authored)",
+  "to": "[1 mark] Posture and skeleton: the man-like primates of 3-4 mya were not taller than 4 feet but walked upright. (authored)",
+  "why": "NCERT p.15 says this of the 3-4 mya primates, not of Australopithecus"
+ },
+ {
+  "id": "C12B-NCERT-06-ex-4",
+  "field": "finalAnswer",
+  "from": "Brain size: Homo habilis about 650-800 cc, Homo erectus about 900 cc, Neanderthals about 1400 cc and modern Homo sapiens similar or larger. Posture and skeleton: early hominids such as Australopithecus walked more upright than ape-like ancestors. Diet: Australopithecus ate fruit, Homo habilis probably did not eat meat, while Homo erectus probably ate meat. Culture: Neanderthals used hides and buried their dead; modern humans made pre-historic cave art. Agriculture and settlements began about 10,000 years ago.",
+  "to": "Brain size: Homo habilis about 650-800 cc, Homo erectus about 900 cc and Neanderthals about 1400 cc. Posture and skeleton: the man-like primates of 3-4 mya were not taller than 4 feet but walked upright. Diet: Australopithecus ate fruit, Homo habilis probably did not eat meat, while Homo erectus probably ate meat. Culture: Neanderthals used hides and buried their dead; modern humans made pre-historic cave art. Agriculture and settlements began about 10,000 years ago.",
+  "why": "same two corrections"
+ },
+ {
+  "id": "C12B-EXEMP-08-vsa-12",
+  "field": "chapter",
+  "from": "Chapter-8: Microbes in Human Welfare",
+  "to": "Chapter-10: Biotechnology and its Applications",
+  "why": "question is not about microbes in welfare"
+ },
+ {
+  "id": "C12B-EXEMP-08-vsa-12",
+  "field": "subtopic",
+  "from": "Microbes in food processing",
+  "to": "Genetically modified organisms and Bt crops",
+  "why": "wrong sub-topic label"
+ },
+ {
+  "id": "C12B-EXEMP-08-vsa-11",
+  "field": "chapter",
+  "from": "Chapter-8: Microbes in Human Welfare",
+  "to": "Chapter-9: Biotechnology - Principles and Processes",
+  "why": "question is not about microbes in welfare"
+ },
+ {
+  "id": "C12B-EXEMP-08-vsa-11",
+  "field": "subtopic",
+  "from": "Microbes in industrial production",
+  "to": "Restriction enzymes",
+  "why": "wrong sub-topic label"
+ },
+ {
+  "id": "C12B-EXEMP-08-la-3",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; leep418 says only \"Diagram of Biogas Plant from the textbooks\"; steps written by us from the NCERT text",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-08-la-4",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; a shorter model answer is printed in leep418; steps written by us from the NCERT text",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-3",
+  "field": "pinEligible",
+  "from": false,
+  "to": null,
+  "why": "leep418 prints a clear answer that agrees with ours: not doubtful"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-3",
+  "field": "pinNote",
+  "from": "key-doubtful",
+  "to": null,
+  "why": "leep418 prints a clear answer that agrees with ours: not doubtful"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-3",
+  "field": "notes",
+  "from": "marks set by us; the question assumes an effect; a fully ligated circle is not attacked by an exonuclease; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; answer agrees with the printed model answer (leep418)",
+  "why": "a model answer IS printed; nothing is doubtful"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-4",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; answer agrees with the printed model answer (leep418)",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-5",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; answer agrees with the printed model answer (leep418)",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-8",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; printed model answer (leep418)",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-10",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; printed model answer (leep418) with added steps marked authored",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-09-la-1",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; answer agrees with the printed model answer (leep418)",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-09-la-2",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; printed model answer (leep418) with added steps marked authored",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-8",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] The DNA may have been degraded by nucleases (for example exonuclease contamination) before or during the run. (authored)",
+  "to": "[1 mark] The DNA sample was contaminated with nuclease (exo- or endonuclease) and completely degraded.",
+  "why": "model answer printed in leep418 (p.29, 58) gives these three reasons"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-8",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] The DNA may have run out of the gel, for instance by running too long or with the electrodes reversed (DNA moves towards the anode). (authored)",
+  "to": "[1 mark] The electrodes were put in opposite orientation (anode towards the wells), so the negatively charged DNA moved out of the gel towards the anode instead of into the gel.",
+  "why": "model answer printed in leep418 (p.29, 58) gives these three reasons"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-8",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] The gel was not seen under UV light, or too little DNA was loaded. (authored)",
+  "to": "[1 mark] Ethidium bromide was not added, or not in sufficient concentration, so the DNA was not visible.",
+  "why": "model answer printed in leep418 (p.29, 58) gives these three reasons"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-8",
+  "field": "finalAnswer",
+  "from": "The DNA may have been degraded by nucleases (for example exonuclease contamination) before or during the run. The DNA may have run out of the gel, for instance by running too long or with the electrodes reversed (DNA moves towards the anode). The gel was not seen under UV light, or too little DNA was loaded.",
+  "to": "DNA degraded by nuclease contamination; electrodes reversed, so DNA ran out of the gel; or too little or no ethidium bromide.",
+  "why": "model answer printed in leep418 (p.29, 58) gives these three reasons"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-10",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] The antibiotic gives the selection pressure that keeps cells carrying the recombinant plasmid. (authored)",
+  "to": "[1 mark] Without the antibiotic there is no selection pressure on the recombinants to retain the plasmid carrying the gene of interest.",
+  "why": "the metabolic-burden point of the printed model answer was missing"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-10",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] Without it, cells that lose the plasmid are not killed and can multiply. (authored)",
+  "to": "[1 mark] Maintaining a high copy number of plasmids is a metabolic burden on the cells, so they tend to lose the plasmid.",
+  "why": "the metabolic-burden point of the printed model answer was missing"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-10",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] They may outgrow the recombinants, lowering the yield of the recombinant protein. (authored)",
+  "to": "[1 mark] Cells without the plasmid survive and multiply, so the yield of the recombinant protein falls. (authored)",
+  "why": "the metabolic-burden point of the printed model answer was missing"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-10",
+  "field": "finalAnswer",
+  "from": "The antibiotic gives the selection pressure that keeps cells carrying the recombinant plasmid. Without it, cells that lose the plasmid are not killed and can multiply. They may outgrow the recombinants, lowering the yield of the recombinant protein.",
+  "to": "With no antibiotic there is no pressure to retain the plasmid; as it is a metabolic burden, cells tend to lose it and the yield of the recombinant protein falls.",
+  "why": "the metabolic-burden point of the printed model answer was missing"
+ },
+ {
+  "id": "C12B-EXEMP-09-la-2",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] It delivers a piece of DNA, T-DNA, to transform normal plant cells into a tumour that makes chemicals needed by the pathogen. (authored)",
+  "to": "[1 mark] It harbours the Ti (tumour inducing) plasmid, which carries a T-DNA region flanked by left and right border sequences.",
+  "why": "T-DNA borders and integration into the host genome (printed model answer) were missing"
+ },
+ {
+  "id": "C12B-EXEMP-09-la-2",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] T-DNA is part of its Ti (tumour inducing) plasmid. (authored)",
+  "to": "[1 mark] The T-DNA is transferred to the plant cell and integrates with the host plant DNA; in nature it turns normal cells into a tumour that makes chemicals needed by the pathogen.",
+  "why": "T-DNA borders and integration into the host genome (printed model answer) were missing"
+ },
+ {
+  "id": "C12B-EXEMP-09-la-2",
+  "field": "solutionSteps[4]",
+  "from": "[1 mark] It is then used as a cloning vector to deliver the gene of interest into plant cells. (authored)",
+  "to": "[1 mark] The gene of interest is cloned in the modified Ti plasmid, delivered into plant cells and stably integrated in the plant genome, giving recombinant plant cells.",
+  "why": "T-DNA borders and integration into the host genome (printed model answer) were missing"
+ },
+ {
+  "id": "C12B-EXEMP-09-la-2",
+  "field": "finalAnswer",
+  "from": "Agrobacterium tumefaciens is a pathogen of several dicot plants. It delivers a piece of DNA, T-DNA, to transform normal plant cells into a tumour that makes chemicals needed by the pathogen. T-DNA is part of its Ti (tumour inducing) plasmid. The Ti plasmid is disarmed, so it is no longer pathogenic. It is then used as a cloning vector to deliver the gene of interest into plant cells.",
+  "to": "Agrobacterium carries the Ti plasmid; its T-DNA is transferred and integrates into the plant DNA. The disarmed Ti plasmid is used as a cloning vector to deliver a gene of interest, which is stably integrated in the plant genome.",
+  "why": "T-DNA borders and integration into the host genome (printed model answer) were missing"
+ },
+ {
+  "id": "C12B-NCERT-09-ex-9",
+  "field": "questionText",
+  "from": "Can you think and answer how a reporter enzyme can be used to monitor transformation of host cells by foreign DNA in addition to a selectable marker? product. The processes include separation and purification, which are collectively referred to as downstream processing. The product has to be formulated with suitable preservatives. Such formulation has to undergo thorough clinical trials as in case of drugs. Strict quality control testing for each product is also required. The downstream processing and quality control testing vary from product to product.",
+  "to": "Can you think and answer how a reporter enzyme can be used to monitor transformation of host cells by foreign DNA in addition to a selectable marker?",
+  "why": "chapter summary text had run into the stem"
+ },
+ {
+  "id": "C12B-NCERT-10-ex-5",
+  "field": "subtopic",
+  "from": "Transgenic animals",
+  "to": "Human insulin and vaccine production",
+  "why": "about transgenic bacteria making insulin, not transgenic animals"
+ },
+ {
+  "id": "C12B-EXEMP-01-sa-10",
+  "field": "pinEligible",
+  "from": false,
+  "to": null,
+  "why": "NCERT Figure 1.12 (d) and (e) is the same drawing with labels and confirms every part"
+ },
+ {
+  "id": "C12B-EXEMP-01-sa-10",
+  "field": "pinNote",
+  "from": "key-doubtful",
+  "to": null,
+  "why": "NCERT Figure 1.12 (d) and (e) is the same drawing with labels and confirms every part"
+ },
+ {
+  "id": "C12B-EXEMP-01-sa-10",
+  "field": "notes",
+  "from": "marks set by us; the printed figure cannot be labelled with certainty and no official labels are printed; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; labels confirmed from NCERT lebo101.pdf p.16, Figure 1.12 (d) and (e)",
+  "why": "NCERT Figure 1.12 (d) and (e) is the same drawing with labels and confirms every part"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-15",
+  "field": "pinEligible",
+  "from": false,
+  "to": null,
+  "why": "leep418 Q104 prints the answer: both are invasive weed species"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-15",
+  "field": "pinNote",
+  "from": "key-doubtful",
+  "to": null,
+  "why": "leep418 Q104 prints the answer: both are invasive weed species"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-15",
+  "field": "notes",
+  "from": "marks set by us; the photographs are faint, so the species cannot be identified with certainty; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; printed model answer (leep418): both are invasive weed species",
+  "why": "leep418 Q104 prints the answer: both are invasive weed species"
+ },
+ {
+  "id": "C12B-NCERT-08-ex-6",
+  "field": "pinEligible",
+  "from": false,
+  "to": null,
+  "why": "both species are correct beyond doubt; only not both named in NCERT"
+ },
+ {
+  "id": "C12B-NCERT-08-ex-6",
+  "field": "pinNote",
+  "from": "key-doubtful",
+  "to": null,
+  "why": "both species are correct beyond doubt; only not both named in NCERT"
+ },
+ {
+  "id": "C12B-NCERT-08-ex-6",
+  "field": "notes",
+  "from": "marks set by us; NCERT names only Penicillium notatum for antibiotic production; answer written from NCERT lebo108.pdf p.4; Penicillium chrysogenum is not named in NCERT",
+  "to": "marks set by us; NCERT names Penicillium notatum (lebo108.pdf p.4); Penicillium chrysogenum is from general biology",
+  "why": "both species are correct beyond doubt; only not both named in NCERT"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-16",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Both are threatened (endangered) animals of India that are protected for conservation. (authored)",
+  "to": "[1 mark] Both are keystone species.",
+  "why": "leep418 Q105 prints \"Both are examples for Keystone species\"; ours (endangered animals) was wrong"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-16",
+  "field": "finalAnswer",
+  "from": "Both are threatened (endangered) animals of India that are protected for conservation.",
+  "to": "Both are keystone species.",
+  "why": "as printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-16",
+  "field": "notes",
+  "from": "marks set by us; photograph B is too faint to identify with certainty; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; photograph B is too faint to identify with certainty; printed model answer (leep418)",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-16",
+  "field": "subtopic",
+  "from": "Endangered organisms, extinction and the Red Data Book",
+  "to": "Importance of biodiversity",
+  "why": "keystone species, not Red Data Book"
+ },
+ {
+  "id": "C12B-EXEMP-13-mcq-1",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "the key is not a country"
+ },
+ {
+  "id": "C12B-EXEMP-13-mcq-1",
+  "field": "pinNote",
+  "from": null,
+  "to": "key-doubtful",
+  "why": "the key is not a country"
+ },
+ {
+  "id": "C12B-EXEMP-13-mcq-1",
+  "field": "notes",
+  "from": "marks set by us; key from leep417; explanation written by us",
+  "to": "marks set by us; key from leep417; explanation written by us; South America is a continent, not a country, so the stem and the key (a) do not fit; India is the most diverse country listed",
+  "why": "the key is not a country"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-7",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; answer agrees with the printed model answer (leep418)",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-9",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; answer agrees with the printed model answer (leep418)",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-13",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; answer agrees with the printed model answer (leep418)",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-12-la-8",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; answer agrees with the printed model answer (leep418)",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-12-la-8",
+  "field": "solutionSteps[4]",
+  "from": "[1 mark] Herbivores may then overgraze and damage the vegetation, upsetting the balance. (authored)",
+  "to": "[1 mark] Herbivores increase and overgraze, which damages the vegetation and can lead to desertification.",
+  "why": "printed model answer names overgrazing and desertification"
+ },
+ {
+  "id": "C12B-EXEMP-12-la-8",
+  "field": "finalAnswer",
+  "from": "(a) Without producers no new organic matter is made. All consumers would starve and the ecosystem would collapse. (b) Without herbivores, carnivores would starve and producers would increase unchecked. (c) Without top carnivores, the animals below them would increase. Herbivores may then overgraze and damage the vegetation, upsetting the balance.",
+  "to": "(a) Without producers no new organic matter is made. All consumers would starve and the ecosystem would collapse. (b) Without herbivores, carnivores would starve and producers would increase unchecked. (c) Without top carnivores, the animals below them would increase. Herbivores increase and overgraze, which damages the vegetation and can lead to desertification.",
+  "why": "as step 5"
+ },
+ {
+  "id": "C12B-EXEMP-13-sa-16",
+  "field": "notes",
+  "from": "marks set by us; no model answer printed in leep418; written by us from the NCERT text",
+  "to": "marks set by us; printed model answer (leep418) is incomplete, see keyNote; steps written by us from the NCERT text",
+  "why": "a model answer IS printed in leep418"
+ },
+ {
+  "id": "C12B-EXEMP-02-mcq-6",
+  "field": "options[0]",
+  "from": "– 8 day of menstrual cycle",
+  "to": "5 – 8 day of menstrual cycle",
+  "why": "the 5 was dropped from the option"
+ },
+ {
+  "id": "C12B-EXEMP-02-mcq-12",
+  "field": "questionText",
+  "from": "Match the following and choose the correct options:\nColumn I\nColumn II\nA. Trophoblast\ni. Embedding of blastocyst in the endome trium\nB. Cleavage\nii. Group of cells that would differentiate as embryo\nC. Inner cell mass\niii. Outer layer of blastocyst attached to the endometrium\nD. Implantation\niv. Mitotic division of zygote\nOptions:",
+  "to": "Match the following and choose the correct options:\nColumn I\nColumn II\nA. Trophoblast\ni. Embedding of blastocyst in the endometrium\nB. Cleavage\nii. Group of cells that would differentiate as embryo\nC. Inner cell mass\niii. Outer layer of blastocyst attached to the endometrium\nD. Implantation\niv. Mitotic division of zygote\nOptions:",
+  "why": "broken word"
+ },
+ {
+  "id": "C12B-EXEMP-06-mcq-17",
+  "field": "questionText",
+  "from": "In 1953 S. L. Miller created primitive earth conditions in the laboratory and gave experimental evidence for origin of first form of life from pre- existing non-living organic molecules. The primitive earth conditions created include:",
+  "to": "In 1953 S. L. Miller created primitive earth conditions in the laboratory and gave experimental evidence for origin of first form of life from pre-existing non-living organic molecules. The primitive earth conditions created include:",
+  "why": "broken word"
+ },
+ {
+  "id": "C12B-NCERT-07-ex-10",
+  "field": "questionText",
+  "from": "What are the various routes by which transmission of human immuno- deficiency virus takes place?",
+  "to": "What are the various routes by which transmission of human immunodeficiency virus takes place?",
+  "why": "broken word"
+ },
+ {
+  "id": "C12B-EXEMP-08-mcq-18",
+  "field": "questionText",
+  "from": "Match the items in Column ‘A’ and Column ‘B’ and choose correct answer.\nColumn I\nColumn II\nA. Lady bird\ni. Methano bacterium\nB. Mycorrhiza\nii. Trichoderma\nC. Biological control\niii. Aphids\nD. Biogas\niv. Glomus The correct answer is:",
+  "to": "Match the items in Column ‘A’ and Column ‘B’ and choose correct answer.\nColumn I\nColumn II\nA. Lady bird\ni. Methano bacterium\nB. Mycorrhiza\nii. Trichoderma\nC. Biological control\niii. Aphids\nD. Biogas\niv. Glomus\nThe correct answer is:",
+  "why": "lines ran together"
+ },
+ {
+  "id": "C12B-EXEMP-08-mcq-4",
+  "field": "questionText",
+  "from": "Match the following list of bacteria and their commercially important products: Bacterium Product\nA. Aspergillus niger\ni. Lactic acid\nB. Acetobacter aceti\nii. Butyric acid\nC. Clostridium butylicum\niii. Acetic acid\nD. Lactobacillus\niv. Citric acid\nChoose the correct match:",
+  "to": "Match the following list of bacteria and their commercially important products:\nBacterium | Product\nA. Aspergillus niger\ni. Lactic acid\nB. Acetobacter aceti\nii. Butyric acid\nC. Clostridium butylicum\niii. Acetic acid\nD. Lactobacillus\niv. Citric acid\nChoose the correct match:",
+  "why": "table heading ran into the stem"
+ },
+ {
+  "id": "C12B-EXEMP-08-mcq-5",
+  "field": "questionText",
+  "from": "Match the following list of bioactive substances and their roles: Bioactive Substance Role\nA. Statin\ni. Removal of oil stains\nB. Cyclosporin A\nii. Removal of clots from blood vessels\nC. Streptokinase\niii. Lowering of blood cholesterol\nD. Lipase\niv. Immuno-suppressive agent\nChoose the correct match:",
+  "to": "Match the following list of bioactive substances and their roles:\nBioactive Substance | Role\nA. Statin\ni. Removal of oil stains\nB. Cyclosporin A\nii. Removal of clots from blood vessels\nC. Streptokinase\niii. Lowering of blood cholesterol\nD. Lipase\niv. Immuno-suppressive agent\nChoose the correct match:",
+  "why": "table heading ran into the stem"
+ },
+ {
+  "id": "C12B-EXEMP-11-mcq-15",
+  "field": "questionText",
+  "from": "A protozoan reproduces by binary fission. What will be the number of protozoans in its population after six generations?\na. b.\nc. d.",
+  "to": "A protozoan reproduces by binary fission. What will be the number of protozoans in its population after six generations?",
+  "why": "stray option letters"
+ },
+ {
+  "id": "C12B-EXEMP-11-sa-19",
+  "field": "questionText",
+  "from": "Observe the set of 4 figures A, B, C and D and, answer the following questions\ni. Which one of the figures shows mutualism?\nii. What kind of association is shown in D?\niii. Name the organisms and the association in C.\niv. What role is the insect performing in B? Fig. (A) Fig. (B) Fig. (C) Fig. (D)",
+  "to": "Observe the set of 4 figures A, B, C and D and, answer the following questions\ni. Which one of the figures shows mutualism?\nii. What kind of association is shown in D?\niii. Name the organisms and the association in C.\niv. What role is the insect performing in B?",
+  "why": "figure labels ran into the stem"
+ },
+ {
+  "id": "C12B-EXEMP-11-la-3",
+  "field": "questionText",
+  "from": "The following diagrams are the age pyramids of different populations. Comment on the status of these populations. A C B Post reproductive Reproductive Pre-reproductive",
+  "to": "The following diagrams are the age pyramids of different populations. Comment on the status of these populations.",
+  "why": "figure labels ran into the stem"
+ },
+ {
+  "id": "C12B-EXEMP-11-la-4",
+  "field": "questionText",
+  "from": "Comment on the growth curve given below. Population density (N) Time (t) dN dt = rN K-N K",
+  "to": "Comment on the growth curve given below.",
+  "why": "figure labels ran into the stem"
+ },
+ {
+  "id": "C12B-EXEMP-10-fp-vsa-6",
+  "field": "questionText",
+  "from": "Fill in the blanks Tomato cell Potato cell (Cell wall digesting enzyme) Fusion I II Name of the process III Name of the plants IV Term used to denote such plants",
+  "to": "Fill in the blanks I to IV in the flow diagram given below.\nI: cell wall digesting enzyme\nII: name of the process\nIII: name of the plants\nIV: term used to denote such plants",
+  "why": "diagram text ran together and could not be read"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-15",
+  "field": "questionText",
+  "from": "What is common to the species shown in figures A and B? A B",
+  "to": "What is common to the species shown in figures A and B?",
+  "why": "figure labels ran into the stem"
+ },
+ {
+  "id": "C12B-EXEMP-13-vsa-16",
+  "field": "questionText",
+  "from": "What is common to the species shown in figures A and B? A B",
+  "to": "What is common to the species shown in figures A and B?",
+  "why": "figure labels ran into the stem"
+ },
+ {
+  "id": "C12B-NCERT-13-ex-10",
+  "field": "questionText",
+  "from": "Can you think of a situation where we deliberately want to make a species extinct? How would you justify it? NOTES",
+  "to": "Can you think of a situation where we deliberately want to make a species extinct? How would you justify it?",
+  "why": "page heading ran into the stem"
+ },
+ {
+  "id": "C12B-EXEMP-13-mcq-10",
+  "field": "options[3]",
+  "from": "All of the",
+  "to": "All of the above",
+  "why": "the book prints \"All of the\"; the word above is missing in print"
+ },
+ {
+  "id": "C12B-EXEMP-05-vsa-9",
+  "field": "questionText",
+  "from": "In a nucleus, the number of ribonucleoside triphosphates is 10 times the number of deoxy x10 ribonucleoside triphosphates, but only deoxy ribonucleotides are added during the DNA replication. Suggest a mechanism.",
+  "to": "In a nucleus, the number of ribonucleoside triphosphates is 10 times the number of deoxyribonucleoside triphosphates, but only deoxy ribonucleotides are added during the DNA replication. Suggest a mechanism.",
+  "why": "misprint \"x10\" in the book makes the sentence unreadable"
+ },
+ {
+  "id": "C12B-EXEMP-10-sa-8",
+  "field": "chapter",
+  "from": "Chapter-10: Biotechnology and its Applications",
+  "to": "Chapter-9: Biotechnology - Principles and Processes",
+  "why": "content is NCERT Chapter 9"
+ },
+ {
+  "id": "C12B-EXEMP-10-sa-8",
+  "field": "subtopic",
+  "from": "Human insulin and vaccine production",
+  "to": "Obtaining the foreign gene product: bioreactors and downstream processing",
+  "why": "wrong sub-topic label"
+ },
+ {
+  "id": "C12B-EXEMP-10-sa-14",
+  "field": "chapter",
+  "from": "Chapter-10: Biotechnology and its Applications",
+  "to": "Chapter-9: Biotechnology - Principles and Processes",
+  "why": "content is NCERT Chapter 9"
+ },
+ {
+  "id": "C12B-EXEMP-10-sa-14",
+  "field": "subtopic",
+  "from": "Human insulin and vaccine production",
+  "to": "Cloning vectors",
+  "why": "wrong sub-topic label"
+ },
+ {
+  "id": "C12B-EXEMP-10-la-10",
+  "field": "chapter",
+  "from": "Chapter-10: Biotechnology and its Applications",
+  "to": "Chapter-9: Biotechnology - Principles and Processes",
+  "why": "content is NCERT Chapter 9"
+ },
+ {
+  "id": "C12B-EXEMP-10-la-10",
+  "field": "subtopic",
+  "from": "Human insulin and vaccine production",
+  "to": "Genetic engineering (recombinant DNA technology)",
+  "why": "wrong sub-topic label"
+ },
+ {
+  "id": "C12B-EXEMP-01-mqp-la-1",
+  "field": "figure",
+  "from": "Mature embryo sac",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-01-mqp-la-1",
+  "field": "figurePage",
+  "from": 5,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-05-mqp-la-2-or",
+  "field": "figure",
+  "from": "Processing of hnRNA to mRNA",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-05-mqp-la-2-or",
+  "field": "figurePage",
+  "from": 5,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-08-sa-12",
+  "field": "figure",
+  "from": "Tailed bacteriophage",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-08-sa-12",
+  "field": "figurePage",
+  "from": 6,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-08-la-3",
+  "field": "figure",
+  "from": "Biogas plant diagram",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-08-la-3",
+  "field": "figurePage",
+  "from": 6,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-09-la-3",
+  "field": "figure",
+  "from": "Stirred-tank bioreactor",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-09-la-3",
+  "field": "figurePage",
+  "from": 7,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-11-sa-15",
+  "field": "figure",
+  "from": "Age pyramid for zero population growth",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-11-sa-15",
+  "field": "figurePage",
+  "from": 7,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-11-la-5",
+  "field": "figure",
+  "from": "Logistic growth curve",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-11-la-5",
+  "field": "figurePage",
+  "from": 9,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-01-ex-4",
+  "field": "figure",
+  "from": "Typical anatropous ovule",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-01-ex-4",
+  "field": "figurePage",
+  "from": 24,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-01-ex-6",
+  "field": "figure",
+  "from": "Mature embryo sac",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-01-ex-6",
+  "field": "figurePage",
+  "from": 24,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-2",
+  "field": "figure",
+  "from": "Male reproductive system",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-2",
+  "field": "figurePage",
+  "from": 15,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-3",
+  "field": "figure",
+  "from": "Female reproductive system",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-3",
+  "field": "figurePage",
+  "from": 15,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-9",
+  "field": "figure",
+  "from": "Structure of a human sperm",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-9",
+  "field": "figurePage",
+  "from": 15,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-13",
+  "field": "figure",
+  "from": "Section through ovary",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-13",
+  "field": "figurePage",
+  "from": 15,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-14",
+  "field": "figure",
+  "from": "Graafian follicle",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-14",
+  "field": "figurePage",
+  "from": 15,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-07-ex-9",
+  "field": "figure",
+  "from": "Structure of an antibody molecule",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-07-ex-9",
+  "field": "figurePage",
+  "from": 22,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-09-ex-2",
+  "field": "figure",
+  "from": "Action of a restriction enzyme on DNA",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-09-ex-2",
+  "field": "figurePage",
+  "from": 15,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-10-ex-9",
+  "field": "figure",
+  "from": "Flow chart of cloning a human gene in E. coli",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-10-ex-9",
+  "field": "figurePage",
+  "from": 11,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-11-ex-8",
+  "field": "figure",
+  "from": "Logistic population growth curve",
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-NCERT-11-ex-8",
+  "field": "figurePage",
+  "from": 17,
+  "to": null,
+  "why": "nothing is printed with the question; this is what the student draws (solutionFigure)"
+ },
+ {
+  "id": "C12B-EXEMP-02-la-4",
+  "field": "solutionFigure",
+  "from": "NCERT Class 12 Biology Ch 2, Figure 2.3 (a) (diagrammatic sectional view of the female reproductive system): ovary, fallopian tube parts, uterus layers, cervix, vagina.",
+  "to": "NCERT Class 12 Biology Ch 2, Figure 2.3 (b) (diagrammatic sectional view of the female reproductive system): ovary, fallopian tube parts, uterus layers, cervix, vagina.",
+  "why": "2.3 (a) is the female pelvis; the labelled system is 2.3 (b)"
+ },
+ {
+  "id": "C12B-EXEMP-08-sa-12",
+  "field": "solutionFigure",
+  "from": "NCERT Class 12 Biology Ch 8, Figure 8.3 (b) bacteriophage: head with genetic material, collar, tail, base plate and tail fibres.",
+  "to": "NCERT Class 12 Biology Ch 8, Figure 8.2 (a) (a bacteriophage): head (with DNA inside), collar, tail, plate, pins, prongs.",
+  "why": "Figure 8.3 (b) is a fungal colony; the bacteriophage is 8.2 (a)"
+ },
+ {
+  "id": "C12B-EXEMP-08-sa-12",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] Diagram: a tailed bacteriophage with polyhedral head, DNA inside it, collar, tail sheath, base plate and tail fibres. (authored)",
+  "to": "[1 mark] Diagram: a bacteriophage with a polyhedral head containing DNA, a collar, a tail, a plate, pins and prongs. (authored)",
+  "why": "labels as in NCERT Figure 8.2 (a)"
+ },
+ {
+  "id": "C12B-EXEMP-08-sa-12",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] Labels: head, DNA, collar, tail sheath, base plate, tail fibres. (authored)",
+  "to": "[1 mark] Labels: head, collar, tail, plate, pins, prongs (tail fibres). (authored)",
+  "why": "labels as in NCERT Figure 8.2 (a)"
+ },
+ {
+  "id": "C12B-EXEMP-08-sa-12",
+  "field": "finalAnswer",
+  "from": "Viruses that parasitise bacteria are called bacteriophages. Diagram: a tailed bacteriophage with polyhedral head, DNA inside it, collar, tail sheath, base plate and tail fibres.",
+  "to": "Viruses that parasitise bacteria are called bacteriophages. Diagram: a bacteriophage with a polyhedral head containing DNA, a collar, a tail, a plate, pins and prongs.",
+  "why": "labels as in NCERT Figure 8.2 (a)"
+ },
+ {
+  "id": "C12B-NCERT-10-ex-9",
+  "field": "solutionFigure",
+  "from": "NCERT Class 12 Biology Ch 9, Figure 9.1 (formation of recombinant DNA and cloning in a host), extended as a flow chart: gene isolation, restriction cut, ligation into plasmid, transformation of E. coli, selection, bioreactor, purified growth hormone.",
+  "to": "NCERT Class 12 Biology Ch 9, Figure 9.2 (diagrammatic representation of recombinant DNA technology), extended as a flow chart: gene isolation, restriction cut, ligation into plasmid, transformation of E. coli, selection, bioreactor, purified growth hormone.",
+  "why": "the cloning host is in Figure 9.2"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-13",
+  "field": "solutionFigure",
+  "from": "NCERT Class 12 Biology Ch 2, Figure 2.7 (diagrammatic section view of ovary): primary follicle, tertiary follicle showing antrum, Graafian follicle, ovum, corpus luteum.",
+  "to": "NCERT Class 12 Biology Ch 2, Figure 2.7 (diagrammatic section view of ovary): blood vessels, primary follicle, tertiary follicle showing antrum, Graafian follicle, secondary oocyte (released), corpus luteum.",
+  "why": "labels as printed in Figure 2.7"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-13",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] Labels: primary follicle, secondary follicle, tertiary follicle showing antrum, Graafian follicle, ovum (released), corpus luteum. (authored)",
+  "to": "[1 mark] Labels: primary follicle, secondary follicle, tertiary follicle showing antrum, Graafian follicle, secondary oocyte (released ovum), corpus luteum. (authored)",
+  "why": "Figure 2.7 labels it secondary oocyte"
+ },
+ {
+  "id": "C12B-NCERT-02-ex-14",
+  "field": "solutionFigure",
+  "from": "NCERT Class 12 Biology Ch 2, Figure 2.7 (Graafian follicle in the section of ovary): theca, membrana granulosa, antrum, secondary oocyte, zona pellucida.",
+  "to": "Enlarged Graafian follicle of NCERT Class 12 Biology Ch 2, Figure 2.7 (section of ovary); its layers are not labelled there, they come from the text on p.7-8: theca externa, theca interna, granulosa cells, antrum, secondary oocyte, zona pellucida.",
+  "why": "Figure 2.7 labels only the whole follicle"
+ },
+ {
+  "id": "C12B-EXEMP-09-mcq-1",
+  "field": "chapter",
+  "from": "Chapter-9: Biotechnology - Principles and Processes",
+  "to": "Chapter-8: Microbes in Human Welfare",
+  "why": "rising of dough is NCERT 8.1, not biotechnology"
+ },
+ {
+  "id": "C12B-EXEMP-09-mcq-1",
+  "field": "subtopic",
+  "from": "Genetic engineering (recombinant DNA technology)",
+  "to": "Microbes in food processing",
+  "why": "wrong sub-topic label"
+ },
+ {
+  "id": "C12B-EXEMP-09-mcq-4",
+  "field": "subtopic",
+  "from": "Restriction enzymes",
+  "to": "Separation and isolation of DNA",
+  "why": "gel electrophoresis, not restriction enzymes"
+ },
+ {
+  "id": "C12B-EXEMP-09-mcq-7",
+  "field": "subtopic",
+  "from": "Restriction enzymes",
+  "to": "Separation and isolation of DNA",
+  "why": "gel electrophoresis, not restriction enzymes"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-6",
+  "field": "subtopic",
+  "from": "Restriction enzymes",
+  "to": "Separation and isolation of DNA",
+  "why": "gel electrophoresis, not restriction enzymes"
+ },
+ {
+  "id": "C12B-EXEMP-09-sa-8",
+  "field": "subtopic",
+  "from": "Restriction enzymes",
+  "to": "Separation and isolation of DNA",
+  "why": "gel electrophoresis, not restriction enzymes"
+ },
+ {
+  "id": "C12B-EXEMP-09-vsa-8",
+  "field": "chapter",
+  "from": "Chapter-9: Biotechnology - Principles and Processes",
+  "to": "Chapter-10: Biotechnology and its Applications",
+  "why": "recombinant vaccine is Chapter 10"
+ },
+ {
+  "id": "C12B-EXEMP-09-vsa-8",
+  "field": "subtopic",
+  "from": "Obtaining the foreign gene product: bioreactors and downstream processing",
+  "to": "Human insulin and vaccine production",
+  "why": "wrong sub-topic label"
+ }
+]

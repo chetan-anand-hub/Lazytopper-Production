@@ -1,0 +1,319 @@
+## 1 | 1:Outbreeding | E U n
+@Q In which of the following plants are both male and female flowers born on the same plant and the mode of pollination can be geitonogamy or xenogamy ?
+@O Papaya ;; Date Palm ;; Maize ;; Spinach
+@K C
+@S 1 Maize is monoecious: male and female flowers are on the same plant, so geitonogamy or xenogamy can occur; papaya, date palm and spinach are dioecious.
+## 2 | 2:Pregnancy and placenta | E R n
+@Q Which one of the following hormones is secreted by the human placenta that helps in the maintenance of pregnancy ?
+@O Relaxin ;; Human Chorionic Gonadotropin ;; Oxytocin ;; Human Placental Lactogen
+@K B
+@S 1 Human chorionic gonadotropin (hCG), secreted by the placenta, maintains the corpus luteum and so the pregnancy.
+## 3 | 3:Birth control | M P y | Applies the fertile window to a family planning decision
+@Q The periodic abstinence by a couple for family planning should be from :
+@O Day 5 to 10 of menstrual cycle ;; Day 13 to 15 of menstrual cycle ;; Day 10 to 17 of menstrual cycle ;; Day 16 to 20 of menstrual cycle
+@K C
+@S 1 Ovulation is expected from day 10 to day 17 (fertile period), so coitus is avoided then.
+## 4 | 4:Chromosomal | M N n
+@Q Select the incorrect match from the following :
+Human Karyotype | Characters
+@O 45 + XX – Broad palm with characteristic palm crease ;; 44 + XXY – Overall feminine development ;; 44 + XO – Sterile females as ovaries are rudimentary ;; 44 + XY – Normal male
+@K B
+@S 1 44 + XXY (Klinefelter's syndrome) has an overall masculine development, though some feminine development is also expressed.
+## 5 | 5:Genetic code | H P y | Recomputes codon length for a hypothetical set of bases and amino acids
+@Q You know that there are twenty different types of naturally occurring amino acids and four different types of bases in the DNA. A combination of 3 such bases code for a specific amino acid. If instead there are 96 different amino acids and 12 different bases in the DNA, then the minimum number of combination of bases required to form a codon is :
+@O 6 ;; 8 ;; 2 ;; 4
+@K C
+@S 1 With 12 bases, a doublet gives 12² = 144 codons, enough for 96 amino acids (12¹ = 12 is not), so the codon has 2 bases.
+## 6 | 5:Structure of DNA | E U y | Reads a bond off a schematic polynucleotide chain
+@Q The type of bond represented by the dotted line ‘– – – – –’ in a schematic polynucleotide chain is :
+@O Hydrogen bond ;; Peptide bond ;; N-glycosidic linkage ;; Phosphodiester bond
+@K C
+@S 1 The dotted line joins the sugar (S) to the nitrogenous base (B), which is an N-glycosidic linkage.
+@G schematic polynucleotide chain with phosphates (P) and sugars (S) along the backbone and each sugar joined to a base (B) by a dotted line
+@B 5 85,645,265,845
+## 7 | 7:Basic concepts | E R n
+@Q In which of the following conditions/diseases is there a substantial increase in the activity of mast cells observed in the human body ?
+@O Typhoid ;; Allergy ;; Ascariasis ;; AIDS
+@K B
+@S 1 Allergy is due to release of chemicals such as histamine and serotonin from mast cells.
+## 8 | 8:Microbes in food | E U n
+@Q Lactobacillus that sets milk into curd is categorised as :
+@O Cyanobacteria ;; Archaebacteria ;; Chemosynthetic bacteria ;; Heterotrophic bacteria
+@K D
+@S 1 Lactobacillus obtains its food from the milk, so it is a heterotrophic bacterium.
+## 9 | 10:Transgenic animals | E R n
+@Q Which one of the following transgenic animals is being used to test the safety of the polio vaccine ?
+@O Sheep ;; Goat ;; Pig ;; Mice
+@K D
+@S 1 Transgenic mice are being developed for use in testing the safety of the polio vaccine.
+## 10 | 9:Restriction | M R n
+@Q Restriction Endonuclease – Hind II always cuts DNA molecules at a particular point by recognising a specific sequence of :
+@O Six base pairs ;; Four base pairs ;; Seven base pairs ;; Three base pairs
+@K A
+@S 1 Hind II recognises a specific sequence of six base pairs.
+## 11 | 10:Genetically modified | E R n
+@Q The improved trait that is found in the genetically modified transgenic crop – Golden rice is :
+@O High lysine content ;; Insect resistant ;; High protein content ;; High vitamin-A content
+@K D
+@S 1 Golden rice is vitamin A enriched.
+## 12 | 12:Productivity | M U n
+@Q The rate of formation of new organic matter by consumers, and the biomass available for consumption of herbivores as well as decomposers are referred to as :
+@O Gross primary productivity and Net primary productivity ;; Net primary productivity and Secondary productivity ;; Secondary productivity and Net primary productivity ;; Secondary productivity and Gross primary productivity
+@K C
+@S 1 Formation of new organic matter by consumers is secondary productivity; the biomass available to heterotrophs is net primary productivity.
+## 13 | 3:Infertility | M U n
+@AR The laws of our country permit legal adoption and it is as yet, one of the best methods for childless couples looking for parenthood. || Emotional, religious and social factors are no deterrents to the legal adoption of orphaned and destitute children in India.
+@K C
+@S 1 A is true; R is false because emotional, religious and social factors are deterrents to legal adoption.
+## 14 | 4:Linkage | M U n
+@AR Linked genes do not show dihybrid F₂ ratio 9 : 3 : 3 : 1. || Linked genes do not undergo independent assortment.
+@K A
+@S 1 Both are true: linked genes are inherited together instead of assorting independently, so the 9 : 3 : 3 : 1 ratio is not obtained.
+## 15 | 10:Biotechnology in agriculture | M U n
+@AR Agrobacterium tumefaciens is a pathogen of several monocot plants. || It is able to deliver a piece of DNA known as ‘T-DNA’ to transform normal plant cells into a tumor.
+@K D
+@S 1 Agrobacterium tumefaciens is a pathogen of several dicot (not monocot) plants; the statement about T-DNA is true.
+## 16 | 10:Biosafety | M U n
+@AR Indian Government has set up an organisation known as GEAC to decide the validity of GM research. || Genetic modification of organisms has no effect when such organisms are introduced in the ecosystem.
+@K C
+@S 1 A is true; R is false because genetic modification of organisms can have unpredictable results when they are introduced into the ecosystem.
+## 17 | 1:Development of seed | M U n
+@Q Identify A, B, C and D in the table given below :
+Terms | Part of the plant it represents
+Pericarp | ‘A’
+‘B’ | Cotyledon in seed of grass family
+Embryonal axis | ‘C’
+‘D’ | Remains of nucellus in a seed
+@S ½ A: wall of the fruit / wall of the ripened ovary.
+@S ½ B: scutellum.
+@S ½ C: radicle / plumule / epicotyl / hypocotyl.
+@S ½ D: perisperm.
+@F A: fruit wall; B: scutellum; C: radicle / plumule; D: perisperm
+## 18 | 6:Darwin's contribution | E U y | Interprets a drawing to identify the theory it illustrates
+@Q Observe the picture given below. Name the naturalist and write the explanation given by him that evolution of life forms had occurred on the basis of this example.
+@S ½ Naturalist: Lamarck.
+@S ½ Evolution of life forms is driven by use and disuse of organs.
+@S ½ Giraffes, in an attempt to forage leaves on tall trees, had to adapt by elongating their necks.
+@S ½ They passed this acquired character of elongated neck to succeeding generations, and slowly over the years all future generations had long necks.
+@F Lamarck: use and disuse of organs; acquired long neck of giraffes inherited over generations
+@G a series of giraffe-like animals with progressively longer necks, feeding on the ground and then on taller trees
+@B 11 140,366,575,582
+## 19 | 3:Infertility | M U n
+@Q Write the basic steps followed in the Assisted Reproductive Technologies (ART) programme to help childless couples. Why is it also known as test tube baby programme ?
+@S ½ Ova from the wife or a female donor and sperm from the husband or a male donor are collected.
+@S ½ They are induced to form a zygote under simulated conditions in the laboratory (in vitro, outside the body).
+@S ½ The zygote or embryo is transferred into the female body for development.
+@S ½ It is called the test tube baby programme because the initial process is carried out in the laboratory (in vitro).
+@F Gametes collected, fertilised in vitro, zygote/embryo transferred; called so as fertilisation is outside the body
+## 20 | 7:Basic concepts | M P y | Applies passive immunisation to a snake bite case
+@Q A farmer while working on his farm was bitten by a poisonous snake. He was rushed to a nearby health centre where the doctor gave him an injection to save his life.
+(i) What did the doctor inject and why ?
+(ii) Name the kind of immunity provided by this injection.
+@S ½ (i) Readymade (preformed) antibodies or antitoxins against the snake venom were injected.
+@S 1 (i) A quick immune response is required in this case.
+@S ½ (ii) Passive immunity.
+@F Preformed antivenom antibodies, for a quick response; passive immunity
+## 20B | 8:Microbes as bio-control | M U y | Reasons about an organic farming position
+@Q Why do organic farmers not recommend complete eradication of insect pests ? Explain giving reason.
+@S 2 Organic farmers hold that complete eradication of pests is not only impossible but also undesirable, because without them the beneficial predatory and parasitic insects that depend on them as food or hosts will not survive / a key belief is that biodiversity furthers health: greater biodiversity leads to a more sustainable ecosystem.
+@F Without pests their beneficial predators and parasites cannot survive; biodiversity furthers health
+@T The scheme prints "not only possible but also undesirable"; "possible" is a misprint for "impossible" (NCERT: not only possible is replaced here). One total of 2 marks for the explanation.
+## 21 | 12:Ecological pyramids | M N y | Reads a pyramid of biomass with unnamed levels
+@Q Study the diagram of a pyramid of biomass given below. Name the two standing crops that could be occupying level ‘A’ and level ‘B’ in it. Name this type of pyramid and the ecosystem in which it is found.
+@S ½ A: zooplankton.
+@S ½ B: phytoplankton.
+@S ½ It is an inverted pyramid of biomass.
+@S ½ It is found in a sea / aquatic ecosystem.
+@F A zooplankton, B phytoplankton; inverted pyramid of biomass; sea (aquatic) ecosystem
+@G pyramid of biomass with a small lower bar ‘B’ labelled PP and a wider upper bar ‘A’ labelled PC
+@B 13 150,180,525,292
+## 22 | 3:Birth control | M U n
+@Q Explain the mode of action of contraceptive pills taken by human females. Mention the schedule to be followed for effective outcome.
+@S ½ The pills contain progestogens or progestogen–estrogen combinations.
+@S ½ They inhibit ovulation.
+@S ½ They inhibit implantation.
+@S ½ They alter the quality of cervical mucus to prevent or retard entry of sperms.
+@S ½ Pills have to be taken daily for 21 days, starting within the first five days of the menstrual cycle.
+@S ½ After a gap of 7 days it is repeated in the same pattern till the female desires to prevent conception.
+@F Progestogen(-estrogen) pills stop ovulation and implantation and thicken cervical mucus; daily for 21 days from within day 1-5, 7-day gap
+## 23 | 5:DNA fingerprinting | M U n
+@Q (a) Name and write two characteristics of the type of DNA that forms the basis of DNA fingerprinting technique.
+(b) Mention any two applications of this technique.
+@S 1 (a) Satellite DNA / repetitive DNA / VNTR.
+@S ½ (a) Any two characteristics: does not code for any protein / forms a large portion of the human genome.
+@S ½ (a) Second characteristic: shows a high degree of polymorphism.
+@S ½ (b) Any two applications: forensic applications / determining population and genetic diversities / paternity testing / study of evolution / tracing the path of hereditary diseases.
+@S ½ (b) Second application from the list above.
+@F Satellite (repetitive) DNA: non-coding, abundant, highly polymorphic; used in forensics and paternity testing
+## 24 | 6:Origin of life | M U n
+@Q (a) Explain the significance of the experiment carried out by S.L. Miller. Name the scientists whose hypothesis prompted him to carry out this experiment.
+(b) How does meteorite analysis favour this hypothesis ?
+@S ½ (a) Miller experimentally showed the formation of amino acids.
+@S 1 (a) This proved the theory of chemical evolution of life: formation of organic molecules from inorganic molecules.
+@S ½ (a) Oparin.
+@S ½ (a) Haldane.
+@S ½ (b) Analysis of meteorite content also revealed similar compounds, indicating that similar processes are occurring elsewhere in space.
+@F Miller formed amino acids, supporting chemical evolution (Oparin, Haldane); meteorites contain similar compounds
+## 25 | 7:Pathogens | M U n
+@Q Identify A, B, C, D, E and F in the table given below :
+Name of Human Disease | Causative Organism | Symptoms
+Pneumonia | Streptococcus | ‘A’
+Typhoid | ‘B’ | High fever, weakness, headache, stomach pain
+Common Cold | Rhino virus | ‘C’
+Ringworm | ‘D’ | Dry scaly lesions on body parts, redness, itching
+Ascariasis | Ascaris | ‘E’
+‘F’ | Entamoeba histolytica | Constipation, cramps, stools with mucous and blood clots
+@S ½ A: fever / chills / cough / headache / greyish blue lips and nails / severe problem in respiration.
+@S ½ B: Salmonella typhi.
+@S ½ C: nasal congestion / discharge / sore throat / cough / hoarseness / tiredness.
+@S ½ D: Microsporum / Trichophyton / Epidermophyton.
+@S ½ E: internal bleeding / fever / muscular pain / anaemia / blockage of intestinal passage.
+@S ½ F: amoebiasis / amoebic dysentery.
+@F A fever, chills, cough; B Salmonella typhi; C nasal congestion, sore throat; D Microsporum etc.; E internal bleeding, anaemia; F amoebiasis
+## 26 | 4:Sex linked | M P y | Works out colour blindness inheritance in a given family
+@Q In a family, the father, the daughter and the son are colour blind, whereas the mother has normal vision. Do you think the son and the daughter have inherited the disease from their father ? Work out a cross to justify your answer.
+@S ½ No.
+@S ½ The son inherited the disease from the mother, and the daughter inherited it from both mother and father.
+@S ½ Mother: XᶜX (normal vision, carrier).
+@S ½ Father: XᶜY (colour blind).
+@S 1 Cross XᶜX × XᶜY. Gametes Xᶜ, X (mother) and Xᶜ, Y (father). Punnett rows: Xᶜ → XᶜXᶜ (colour blind daughter), XᶜY (colour blind son); X → XᶜX (carrier daughter), XY (normal son).
+@F No: the son gets Xᶜ only from the carrier mother; the colour blind daughter gets Xᶜ from both parents
+## 27 | 10:Transgenic animals | M U n
+@Q (i) What are transgenic animals ?
+(ii) Name the first transgenic cow and state its importance.
+@S 1 (i) Animals that have had their DNA manipulated to possess and express an extra (foreign) gene are transgenic animals.
+@S 1 (ii) The first transgenic cow was Rosie.
+@S 1 (ii) Rosie produced human protein-enriched milk (2.4 g/litre); it contained human alpha-lactalbumin and was nutritionally a more balanced product for human babies than natural cow milk.
+@F Animals carrying and expressing a foreign gene; Rosie, whose milk with human alpha-lactalbumin suits human babies better
+@T The scheme prints "24 g/litre"; NCERT says 2.4 grams per litre, stored as NCERT.
+## 27B | 9:Restriction | M U n
+@Q (i) Explain the convention for naming EcoRI.
+(ii) With the help of an illustration only, show the action of EcoRI on a DNA Polynucleotide.
+@S ½ (i) E represents the genus Escherichia.
+@S ½ (i) co represents the species coli.
+@S ½ (i) R represents the strain RY 13.
+@S ½ (i) I represents the order in which the enzyme was isolated from that strain of bacteria.
+@S 1 (ii) Diagram: 5′–GAATTC–3′ / 3′–CTTAAG–5′ cut between G and A on each strand, giving two fragments with single-stranded AATT sticky ends. (authored)
+@F E Escherichia, co coli, R strain RY13, I order of isolation; EcoRI cuts between G and A of GAATTC leaving sticky ends
+@X Action of restriction enzyme EcoRI (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): 5′-G↓AATTC-3′ / 3′-CTTAA↑G-5′, enzyme cuts both strands between G and A, fragments with sticky ends AATT.
+@T The scheme's illustration for (ii) is an image; the step wording is ours.
+## 28 | 1:Pollination | M U n
+@Q (a) Explain how it is ensured that the orchid Ophrys is pollinated by a specific species of bee.
+(b) Describe co-evolution with the help of this example.
+@S ½ (a) The orchid Ophrys employs ‘sexual deceit’ to get pollinated by a species of bee.
+@S ½ (a) One petal of the flower resembles the female of the bee in size, colour and markings.
+@S ½ (a) The male bee is attracted, ‘pseudocopulates’ with the flower and gets dusted with pollen.
+@S ½ (a) When the same bee pseudocopulates with another flower, it transfers the pollen to it.
+@S 1 (b) If the female bee's pattern changes during evolution, the flower needs to co-evolve to resemble the female bee to get pollinated.
+@F Sexual deceit: a petal mimics the female bee, the male pseudocopulates and carries pollen; flower and bee must change together
+## 29 | 13:Patterns of biodiversity | M N y | Interprets a bar graph of species richness in three regions
+@Q Read the following passage and answer the questions that follow.
+Isn’t it incredible that India’s land area is only 2·4 per cent of the world’s total land area whereas its share of the global species diversity is an impressive 8·1 per cent ! However, in these estimates of species, prokaryotes do not figure anywhere.
+Biologists are always keen on collecting data with respect to species diversity observed in different regions of the world. The data collected based on the survey conducted for species richness of groups of mammals in three different regions of the world is shown in the bar graph given below :
+(a) Why is the species richness maximum in Region III in the bar graph ?
+OR
+(a) Why is the species richness minimum in Region I in the bar graph ?
+(b) Plants and animals do not have uniform diversity in the world but show rather uneven distribution. Mention what this kind of diversity is referred to as.
+(c) Why is it that prokaryotes do not have an estimated number of their species diversity as seen in plants and animals ? Explain.
+@S 1 (a) Region III is less seasonal, with a more constant and predictable environment / more solar energy, so higher productivity and higher diversity / it represents tropical latitudes that remained relatively undisturbed for millions of years and had a long evolutionary time for species diversification. OR (a) Region I represents a temperate region subjected to frequent glaciation, with less evolutionary time for species diversification / more seasonal, less constant and less predictable environment / less solar energy, which reduces productivity and so diversity.
+@S 1 (b) Latitudinal gradient in diversity.
+@S 1 (c) Conventional taxonomic methods are not suitable for identifying microbial species.
+@S 1 (c) Many species are not culturable under laboratory conditions.
+@F Region III is tropical (stable, more solar energy, long evolutionary time); latitudinal gradient; microbes cannot be identified conventionally or cultured
+@G bar graph of taxonomic richness (no values) for Region I, Region II and Region III, lowest in Region I and highest in Region III
+@B 17 222,398,475,670
+## 30 | 9:Selection of recombinants | M N y | Reads a replica plating diagram to find the transformant
+@Q Study the diagram given below that shows the steps involved in the procedure of selecting transformed bacteria and answer the questions that follow :
+(a) Identify the colony that has got transformed. Justify your answer.
+(b) What are the sites in a plasmid called where ampicillin and tetracycline resistance genes are inserted ? State their role in genetic engineering.
+(c) Name two enzymes playing an important role in genetic engineering.
+OR
+(c) State the role of β-galactosidase in insertional inactivation.
+@S ½ (a) Colony 4 is transformed with the plasmid containing recombinant DNA.
+@S ½ (a) It does not show resistance towards tetracycline (it does not grow on plate N).
+@S 2 (b) The sites are recognition (restriction) sites; the antibiotic resistance genes act as selectable markers, helping to identify and eliminate non-transformants and select transformants. (authored)
+@S 1 (c) Any two: restriction endonuclease / DNA ligase / Taq DNA polymerase. OR (c) Insertional inactivation of the gene coding for β-galactosidase gives colourless (recombinant) bacterial colonies.
+@F Colony 4 (lost on the antibiotic plate); restriction sites / selectable markers; restriction endonuclease and ligase
+@G plasmid with ampicillin and tetracycline resistance genes, a recombinant plasmid, and replica plating from Plate M (colonies 1 to 5) to Plate N with tetracycline and ampicillin
+@B 19 80,172,620,500
+@P key-doubtful
+@T Official: for (b) the scheme says "Award 2 marks to each student", so the part is defective as printed (the figure shows no insertion site). A colony with an insert in tetR would also need ampR to be called a transformant, as the scheme assumes.
+## 31 | 1:Development of male and female gametophytes | M U n
+@Q (i) Explain the development of male gametophyte in an angiosperm.
+(ii) Draw a labelled diagram of a three-celled male gametophyte.
+@S ½ (i) Each microspore mother cell of the sporogenous tissue undergoes meiosis.
+@S ½ (i) It forms a microspore tetrad; the process is microsporogenesis.
+@S ½ (i) The microspores form a cluster of four cells called the microspore tetrad.
+@S ½ (i) As the anther matures and dehydrates, each microspore undergoes asymmetric division.
+@S ½ (i) This produces a vegetative cell and a generative cell.
+@S 2½ (ii) Diagram: three-celled male gametophyte labelled exine, intine, vegetative cell, male gametes and germ pore (½ each).
+@F Meiosis of the microspore mother cell gives a tetrad; each microspore divides unequally into vegetative and generative cells, the latter giving two male gametes
+@X Mature pollen grain at the three-celled stage (NCERT Class 12 Biology, Ch 1, stages of a microspore maturing into a pollen grain): exine, intine, germ pore, vegetative cell with nucleus, two male gametes.
+## 31B | 2:Microscopic anatomy | M U n
+@Q (i) Draw a diagrammatic sectional view of ovary of human female and label the following :
+(1) Blood vessels
+(2) Primary follicle
+(3) Tertiary follicle
+(4) Ovum
+(ii) At which stage of life are primary follicles formed in a human female ?
+(iii) Explain the events (both hormonal and structural) that occur at the time of ovulation till the onset of the next menstrual cycle.
+@S 2 (i) Diagram: sectional view of ovary labelled blood vessels, primary follicle, tertiary follicle (showing antrum) and ovum (½ each label).
+@S ½ (ii) At the embryonic (foetal) stage.
+@S ½ (iii) Both LH and FSH attain a peak level in the middle of the menstrual cycle.
+@S ½ (iii) Rapid secretion of LH to its maximum level (LH surge) induces rupture of the Graafian follicle and causes ovulation.
+@S ½ (iii) The luteal phase follows: the remaining parts of the Graafian follicle transform into the corpus luteum.
+@S ½ (iii) The corpus luteum produces large amounts of progesterone, needed to maintain the endometrium.
+@S ½ (iii) Without fertilisation the corpus luteum degenerates, the endometrium disintegrates and menstruation follows.
+@F Primary follicles form in foetal life; LH surge ruptures the Graafian follicle, corpus luteum secretes progesterone, and its degeneration brings menstruation
+@X Diagrammatic section view of ovary (NCERT Class 12 Biology, Ch 2 Human Reproduction): blood vessels, primary follicle, secondary follicle, tertiary follicle showing antrum, Graafian follicle, ovulation releasing the ovum, corpus luteum.
+## 32 | 5:Search for genetic material | M U n
+@Q Stability, as one of the properties of genetic material, was very evident in one of the very early experiments in genetics. Name the scientist and describe his experiment. State the conclusion he arrived at.
+@S ½ Frederick Griffith.
+@S ½ He took two strains of Streptococcus pneumoniae and injected them into mice.
+@S ½ R strain: rough and non-virulent.
+@S ½ S strain: smooth (with a mucous coat) and virulent.
+@S ½ S strain injected: mice die; R strain injected: mice live.
+@S ½ Heat-killed S strain injected: mice live.
+@S ½ Heat-killed S strain + live R strain injected: mice die.
+@S ½ Conclusion: the R strain bacteria had been transformed by the heat-killed S strain.
+@S ½ A ‘transforming principle’ passed from the heat-killed S strain enabled the R strain to synthesise a smooth polysaccharide coat; this must be due to transfer of the genetic material.
+@S ½ Heat which killed the bacteria did not destroy some of the properties of the genetic material, which shows its stability.
+@F Griffith's transformation experiment: heat-killed S strain transformed live R strain, showing a heat-stable transforming principle
+## 32B | 4:Mendelian inheritance | H P y | Finds an unknown dihybrid genotype by planning selfing crosses
+@Q A tall pea plant bearing violet flowers with unknown genotype is given. Find the genotype by working out different crosses only by selfing the plants. Write the genotypic and phenotypic ratios of each cross shown by you.
+@S ½ Possible genotypes: TTVV, TtVV, TTVv, TtVv.
+@S 1½ Case I, TTVV selfed: gametes TV only; all offspring TTVV, all tall violet.
+@S 1½ Case II, TtVV selfed (gametes TV, tV). Punnett rows: TV → TTVV, TtVV; tV → TtVV, ttVV. Phenotypes tall violet : dwarf violet = 3 : 1; genotypes TTVV : TtVV : ttVV = 1 : 2 : 1.
+@S 1½ Case III, TtVv selfed (gametes TV, Tv, tV, tv). Punnett rows: TV → TTVV, TTVv, TtVV, TtVv; Tv → TTVv, TTvv, TtVv, Ttvv; tV → TtVV, TtVv, ttVV, ttVv; tv → TtVv, Ttvv, ttVv, ttvv. Phenotypes tall violet : dwarf violet : tall white : dwarf white = 9 : 3 : 3 : 1; genotypes TTVV : TTVv : TtVV : TtVv : TTvv : ttVV : ttVv : Ttvv : ttvv = 1 : 2 : 2 : 4 : 1 : 1 : 2 : 2 : 1. Case IV, TTVv selfed: TTVV : TTVv : TTvv = 1 : 2 : 1, tall violet : tall white = 3 : 1.
+@F The selfing result tells the genotype: all tall violet TTVV; 3 tall violet : 1 dwarf violet TtVV; 3 : 1 violet : white TTVv; 9 : 3 : 3 : 1 TtVv
+@X Punnett squares of the selfing crosses, 2 × 2 for TtVV and TTVv and 4 × 4 for TtVv (NCERT Class 12 Biology, Ch 4 dihybrid cross style).
+@T Official: any three self crosses shown and explained with genotypic and phenotypic ratios. The scheme's mark column is uneven (½ x4 for genotypes, then ½ marks), so the split over cases is ours.
+## 33 | 7:Cancer | M U n
+@Q (i) Name and explain the property present in normal cells but is lost in cancer cells.
+(ii) All normal human cells have genes that may become cancerous under certain conditions. Name them and explain how.
+(iii) State the role of the following techniques in detection and diagnosis of cancer :
+(1) Biopsy and Histopathology
+(2) Magnetic Resonance Imaging
+@S ½ (i) Contact inhibition: present in normal cells but not in cancer cells.
+@S 1 (i) When normal cells come in contact with other cells, it inhibits their uncontrolled growth.
+@S ½ (ii) Cellular oncogenes / proto-oncogenes.
+@S ½ (ii) When activated under certain conditions they can lead to oncogenic transformation of the cells.
+@S 1 (iii) Biopsy and histopathology: a piece of suspected tissue cut into thin sections is stained and examined under the microscope by a pathologist for increased cell counts.
+@S ½ (iii) MRI detects cancers of internal organs.
+@S 1 (iii) It uses strong magnetic fields and non-ionising radiations to detect pathological and physiological changes in living tissue.
+@F Contact inhibition; proto-oncogenes activated become oncogenic; biopsy examines stained tissue sections, MRI images internal organs without ionising radiation
+## 33B | 8:Microbes in sewage | M U n
+@Q Large quantities of sewage are generated every day in cities as well as in towns and are treated in Sewage Treatment Plants (STPs) to make them less polluting. Given below is the flow diagram of stages of STP.
+Study the flow diagram and answer the questions that follow :
+Primary effluent passed into large aeration tanks → Effluent passed into settling tanks to form ‘sediment’
+(i) (1) Why is primary effluent passed into large aeration tanks ?
+(2) What is the ‘sediment’ formed, referred to as ? Mention its significance.
+(3) Explain the final step in the settling tank before the treated effluent is released into water bodies.
+(ii) Name any two organisms commonly used as biofertilisers, belonging to different kingdoms. Write how each one acts as a biofertiliser.
+@S 1 (i)(1) In the aeration tanks aerobic microbes and fungi grow as flocs and consume the major part of the organic matter in the effluent, reducing BOD.
+@S ½ (i)(2) Activated sludge.
+@S ½ (i)(2) It is used as inoculum in the aeration tanks.
+@S 1 (i)(3) The bacterial flocs are allowed to sediment (activated sludge).
+@S 1 (ii) Rhizobium (bacteria) lives symbiotically in root nodules of leguminous plants and fixes atmospheric nitrogen into organic form, providing nitrogen to the plant.
+@S 1 (ii) Glomus (fungus) lives in symbiotic association with roots of higher plants, absorbs phosphorus from soil and passes it to the plant. (Alternative: cyanobacteria such as Anabaena, Nostoc, Oscillatoria add organic matter to the soil and increase fertility in paddy fields; any two.)
+@F Aeration lets flocs cut BOD; activated sludge (inoculum) settles out; Rhizobium fixes N₂ and Glomus supplies phosphorus

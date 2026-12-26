@@ -29,6 +29,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-02; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-5-3-02",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q2",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Linkage and crossing over",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Which one of the following chromosomal event will not result in genetic variation amongst the offsprings ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Independent assortment",
+   "Crossing over",
+   "Linkage",
+   "Mutation"
+  ],
+  "answer": "C",
+  "finalAnswer": "Linkage",
+  "solutionSteps": [
+   "[1 mark] Linkage keeps parental combinations together. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-5-3-03",
   "source": "board",
   "session": "2024",
@@ -180,6 +208,62 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-03; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-5-3-08",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q8",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The source of ‘Smack’ is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Leaves of Cannabis sativa",
+   "Flowers of Datura",
+   "Fruits of Erythroxylum coca",
+   "Latex of Papaver somniferum"
+  ],
+  "answer": "D",
+  "finalAnswer": "Latex of Papaver somniferum",
+  "solutionSteps": [
+   "[1 mark] Smack is made from morphine of poppy latex. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-09",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q9",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Antibiotics: production and judicious use",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The first antibiotic was discovered accidentally by A while working on B. ‘A’ and ‘B’ are",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "A – Waksman; B – Streptococcus",
+   "A – Fleming; B – Penicillium notatum",
+   "A – Waksman; B – Bacillus brevis",
+   "A – Fleming; B – Staphylococci"
+  ],
+  "answer": "D",
+  "finalAnswer": "A – Fleming; B – Staphylococci",
+  "solutionSteps": [
+   "[1 mark] Fleming was working on Staphylococci. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-5-3-10",
   "source": "board",
   "session": "2024",
@@ -238,6 +322,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-10; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-5-3-12",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q12",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genome, Human and Rice Genome Projects",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The human chromosome with the highest and least number of genes in them are respectively :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Chromosome 21 and Y.",
+   "Chromosome 1 and X.",
+   "Chromosome 1 and Y.",
+   "Chromosome X and Y."
+  ],
+  "answer": "C",
+  "finalAnswer": "Chromosome 1 and Y.",
+  "solutionSteps": [
+   "[1 mark] Chromosome 1 has most genes and Y the fewest. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-5-3-13",
   "source": "board",
   "session": "2024",
@@ -265,6 +377,34 @@
    "[1 mark] A is false: in birds the female (ZW) is heterogametic and determines the sex; R is true. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-15; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-14",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q14",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : “Biodiversity hotspots” are the regions which possess high levels of species richness, high degree of endemism.\nReason (R) : Total number of biodiversity hotspots in the world is 22 with two of these hotspots found in India.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false (34 hotspots, three of them covering India). (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-5-3-15",
@@ -350,6 +490,81 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-21; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-5-3-18",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q18",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population growth",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Observe the population growth curve and answer the questions given below :\n(a) State the conditions under which growth curve ‘A’ and growth curve ‘B’ plotted in the graph are possible.\n(b) Mention what does ‘K’ in the graph represent.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets growth curves on a graph",
+  "finalAnswer": "A unlimited resources, B limited; K carrying capacity.",
+  "solutionSteps": [
+   "[½ mark] (a) Curve A: unlimited resources (food and space) / limited competition / absence of environmental resistance.",
+   "[½ mark] Curve B: limited resources / more competition / presence of environmental resistance.",
+   "[1 mark] (b) K is the carrying capacity: the maximum number of individuals a habitat can support, beyond which no further growth is possible."
+  ],
+  "figure": "population density against time: J-shaped curve A, sigmoid curve B and dotted line K",
+  "figurePage": 13,
+  "notes": "Same printed question as C12B-PYQ-2024-57-5-2-20; answer, marking points and tags carried from that row."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-19",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q19",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Restriction enzymes",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "5' – GAATTC – 3'\n3' – CTTAAG – 5'\n(Arrows mark the cuts between G and A on each strand.)\n(a) Name the restriction enzyme that recognises the given specific sequence of bases. What are such sequence of bases referred to as ?\n(b) What are the arrows in the given figure indicating ? Write the result obtained thereafter.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "EcoRI; palindrome; cut sites giving sticky ends.",
+  "solutionSteps": [
+   "[½ mark] (a) EcoRI.",
+   "[½ mark] Such sequences are palindromic nucleotide sequences.",
+   "[½ mark] (b) The arrows show where EcoRI cuts the two strands of DNA.",
+   "[½ mark] The cuts give rise to sticky ends."
+  ],
+  "notes": "Same printed question as C12B-PYQ-2024-57-5-2-21; answer, marking points and tags carried from that row."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-20",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q20",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in sewage treatment",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "List the events that reduce the Biochemical Oxygen Demand (BOD) of a primary effluent during sewage treatment.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Aeration grows flocs that consume organic matter.",
+  "solutionSteps": [
+   "[½ mark] The primary effluent is passed into large aeration tanks,",
+   "[½ mark] where it is constantly agitated mechanically and air is pumped into it.",
+   "[½ mark] Useful aerobic microbes grow vigorously into flocs.",
+   "[½ mark] They consume most of the organic matter in the effluent, reducing its BOD."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-5-3-21",
   "source": "board",
   "session": "2024",
@@ -422,6 +637,29 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-27; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-5-3-23",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q23",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Vaccines",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) “Mother’s milk is considered very essential for the new born infant.” Justify.\n(b) What is a ‘vaccine’ ? Explain the principle on which it works.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Colostrum gives IgA; vaccines work through immunological memory.",
+  "solutionSteps": [
+   "[1 mark] (a) Colostrum secreted in the initial days of lactation is rich in antibodies (IgA), giving the newborn passive immunity.",
+   "[½ mark] (b) A vaccine is a preparation of antigenic proteins of a pathogen, or of inactivated or weakened pathogen.",
+   "[1½ marks] On vaccination antibodies are produced that neutralise the pathogen during actual infection (½); memory B and T cells are made (½), which recognise the pathogen quickly later and overwhelm it with antibodies (½)."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-5-3-24",
   "source": "board",
   "session": "2024",
@@ -472,6 +710,28 @@
   "notes": "Energy pyramids are always upright; the scheme's \"energy\" applies to the upright case only. Same printed question as C12B-PYQ-2024-57-5-1-23B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-5-3-25",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q25",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Outbreeding devices",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "State why plant breeders are interested in artificial hybridisation programme. How do they carry out this process ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "For superior varieties: emasculate, bag, pollinate, rebag.",
+  "solutionSteps": [
+   "[1 mark] To combine desirable varieties’ characters and produce commercially superior varieties.",
+   "[2 marks] Steps, ½ each: emasculation of a bisexual flower / bagging / collection of pollen from the desired male parent and dusting it on the stigma / rebagging."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-5-3-26",
   "source": "board",
   "session": "2024",
@@ -494,6 +754,30 @@
    "[1½ marks] (c) Any three (½ each): to study the effect of genes on normal physiology and development / to study how genes contribute to disease / to obtain useful biological products / to test the safety of vaccines / chemical safety (toxicity) testing."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-27",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q27",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Ecological pyramids",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Construct a pyramid of biomass in sea with phytoplankton and fishes. Explain giving reasons about the characteristic of the constructed pyramid.\n(b) In which condition will the pyramid remain always upright ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Inverted biomass pyramid; energy pyramid is always upright.",
+  "solutionSteps": [
+   "[1 mark] (a) Pyramid with a narrow base of phytoplankton and a broad upper bar of fishes. (authored)",
+   "[1 mark] The pyramid of biomass in the sea is generally inverted (½) because the biomass of fishes far exceeds that of phytoplankton (½).",
+   "[1 mark] (b) The pyramid of energy is always upright, as energy flow is unidirectional and producers always have more energy / or when producers outnumber or outweigh consumers."
+  ],
+  "notes": "The scheme draws the pyramid; its description is authored."
  },
  {
   "id": "C12B-PYQ-2024-57-5-3-28",
@@ -687,5 +971,52 @@
    "[½ mark] (iv) Translation of the parasite's mRNA is prevented (silencing)."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-5-1-31B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-33",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q33",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "(a) Work out a dihybrid cross upto F2 generation between pea plants bearing violet coloured axial flowers and white coloured terminal flowers using Punnet’s square. Give their F2 phenotypic ratio. State the Mendel’s law of inheritance that was derived from such a cross.",
+  "isCompetencyBased": true,
+  "competencyReason": "Constructs a two-gene cross to F2",
+  "finalAnswer": "9:3:3:1; law of independent assortment.",
+  "solutionSteps": [
+   "[3 marks] (a) Punnett-square cross: VVAA × vvaa; gametes VA and va; F1 VvAa (½ × 4), and the F2 Punnett square of F1 gametes VA, Va, vA, va (1). (authored)",
+   "[½ mark] F2 phenotypes: violet axial, violet terminal, white axial, white terminal.",
+   "[½ mark] Ratio 9 : 3 : 3 : 1.",
+   "[1 mark] Law of independent assortment (½): when two pairs of traits are combined in a hybrid, segregation of one pair is independent of the other (½)."
+  ],
+  "notes": "The scheme's Punnett square is a drawing; its entries are authored."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-33B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q33 OR",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) Explain the process of transcription in prokaryotes. How is it different from transcription in eukaryotes ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Sigma starts, rho ends; eukaryotes have three polymerases and RNA processing.",
+  "solutionSteps": [
+   "[4 marks] (b) Eight points, ½ each (a labelled diagram with the same points is accepted): DNA-dependent RNA polymerase binds to the promoter / initiates transcription on a DNA template / uses nucleoside triphosphates as substrates / polymerises in a template-dependent way following complementarity / associates transiently with the sigma initiation factor / which helps open the helix and elongation continues / at the terminator it binds the rho factor / the nascent RNA and polymerase fall off.",
+   "[1 mark] Any one difference: prokaryotes have one RNA polymerase, eukaryotes three (I rRNA, II mRNA, III tRNA) / no splicing in prokaryotes, splicing needed in eukaryotes / no processing vs capping, tailing and splicing of hnRNA / cytoplasm vs nucleus."
+  ]
  }
 ]

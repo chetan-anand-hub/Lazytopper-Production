@@ -1,0 +1,173 @@
+{
+ "rows": {
+  "6": [
+   {
+    "id": "C12B-NCERT-06-ex-1",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 6, Exercise 6.1",
+    "qNo": "Q1 (Ex)",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Mechanism of evolution: variation and natural selection",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain antibiotic resistance observed in bacteria in light of Darwinian selection theory.",
+    "finalAnswer": "A bacterial population has natural variation: a few bacteria already carry genes that make them resistant to an antibiotic. When the antibiotic is used, sensitive bacteria die and resistant ones survive and multiply. Over generations resistant bacteria become the majority: natural selection of pre-existing variation, not change caused by need.",
+    "solutionSteps": [
+     "[1 mark] A bacterial population has natural variation: a few bacteria already carry genes that make them resistant to an antibiotic. (authored)",
+     "[1 mark] When the antibiotic is used, sensitive bacteria die and resistant ones survive and multiply. (authored)",
+     "[1 mark] Over generations resistant bacteria become the majority: natural selection of pre-existing variation, not change caused by need. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo106.pdf p.7"
+   },
+   {
+    "id": "C12B-NCERT-06-ex-3",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 6, Exercise 6.3",
+    "qNo": "Q3 (Ex)",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Darwin's contribution and the modern synthetic theory",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Attempt giving a clear definition of the term species.",
+    "finalAnswer": "A species is a group of similar organisms that can interbreed under natural conditions and produce fertile offspring. It is reproductively isolated from other such groups.",
+    "solutionSteps": [
+     "[1 mark] A species is a group of similar organisms that can interbreed under natural conditions and produce fertile offspring. (authored)",
+     "[1 mark] It is reproductively isolated from other such groups. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo106.pdf p.3"
+   },
+   {
+    "id": "C12B-NCERT-06-ex-4",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 6, Exercise 6.4",
+    "qNo": "Q4 (Ex)",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Human evolution",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Try to trace the various components of human evolution (hint: brain size and function, skeletal structure, dietary preference, etc.)",
+    "finalAnswer": "Brain size: Homo habilis about 650-800 cc, Homo erectus about 900 cc, Neanderthals about 1400 cc and modern Homo sapiens similar or larger. Posture and skeleton: early hominids such as Australopithecus walked more upright than ape-like ancestors. Diet: Australopithecus ate fruit, Homo habilis probably did not eat meat, while Homo erectus probably ate meat. Culture: Neanderthals used hides and buried their dead; modern humans made pre-historic cave art. Agriculture and settlements began about 10,000 years ago.",
+    "solutionSteps": [
+     "[1 mark] Brain size: Homo habilis about 650-800 cc, Homo erectus about 900 cc, Neanderthals about 1400 cc and modern Homo sapiens similar or larger. (authored)",
+     "[1 mark] Posture and skeleton: early hominids such as Australopithecus walked more upright than ape-like ancestors. (authored)",
+     "[1 mark] Diet: Australopithecus ate fruit, Homo habilis probably did not eat meat, while Homo erectus probably ate meat. (authored)",
+     "[1 mark] Culture: Neanderthals used hides and buried their dead; modern humans made pre-historic cave art. (authored)",
+     "[1 mark] Agriculture and settlements began about 10,000 years ago. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo106.pdf p.15, p.16"
+   },
+   {
+    "id": "C12B-NCERT-06-ex-8",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 6, Exercise 6.8",
+    "qNo": "Q8 (Ex)",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Adaptive radiation",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Describe one example of adaptive radiation.",
+    "finalAnswer": "Adaptive radiation is the evolution of different species from one ancestral stock in a given geographical area, spreading into different habitats. Example: Darwin's finches of the Galapagos Islands evolved from seed-eating ancestors. They developed different beaks, some insectivorous and some vegetarian.",
+    "solutionSteps": [
+     "[1 mark] Adaptive radiation is the evolution of different species from one ancestral stock in a given geographical area, spreading into different habitats. (authored)",
+     "[1 mark] Example: Darwin's finches of the Galapagos Islands evolved from seed-eating ancestors. (authored)",
+     "[1 mark] They developed different beaks, some insectivorous and some vegetarian. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo106.pdf p.1, p.7"
+   },
+   {
+    "id": "C12B-NCERT-06-ex-9",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 6, Exercise 6.9",
+    "qNo": "Q9 (Ex)",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Human evolution",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "Can we call human evolution as adaptive radiation?",
+    "finalAnswer": "No. Adaptive radiation produces several species from one ancestor, each adapted to a different habitat. Human evolution is mainly a succession of forms (leading to Homo sapiens) with changes in brain size and culture, not diversification into many habitats; only one species survives.",
+    "solutionSteps": [
+     "[1 mark] No. Adaptive radiation produces several species from one ancestor, each adapted to a different habitat. (authored)",
+     "[1 mark] Human evolution is mainly a succession of forms (leading to Homo sapiens) with changes in brain size and culture, not diversification into many habitats; only one species survives. (authored)"
+    ],
+    "isCompetencyBased": true,
+    "competencyReason": "Evaluates human evolution against a concept",
+    "pinEligible": false,
+    "pinNote": "key-doubtful",
+    "notes": "marks set by us; the textbook gives no settled answer to this discussion question; answer written from NCERT lebo106.pdf p.16"
+   }
+  ]
+ },
+ "aside": {
+  "bio_ncert_c06_rows.json": [
+   {
+    "id": "C12B-NCERT-06-ex-2",
+    "qNo": "Ex 2",
+    "page": 17,
+    "sourceDoc": "NCERT Biology Class 12, Ch 6, Exercise 6.2",
+    "reason": "Activity to collect information from newspapers and articles",
+    "questionText": "Find out from newspapers and popular science articles any new fossil discoveries or controversies about evolution."
+   },
+   {
+    "id": "C12B-NCERT-06-ex-5",
+    "qNo": "Ex 5",
+    "page": 17,
+    "sourceDoc": "NCERT Biology Class 12, Ch 6, Exercise 6.5",
+    "reason": "Internet-based information activity",
+    "questionText": "Find out through internet and popular science articles whether animals other than man has self-consciousness."
+   },
+   {
+    "id": "C12B-NCERT-06-ex-6",
+    "qNo": "Ex 6",
+    "page": 17,
+    "sourceDoc": "NCERT Biology Class 12, Ch 6, Exercise 6.6",
+    "reason": "Internet-based collect-information activity",
+    "questionText": "List 10 modern-day animals and using the internet resources link it to a corresponding ancient fossil. Name both."
+   },
+   {
+    "id": "C12B-NCERT-06-ex-7",
+    "qNo": "Ex 7",
+    "page": 17,
+    "sourceDoc": "NCERT Biology Class 12, Ch 6, Exercise 6.7",
+    "reason": "Drawing practice activity",
+    "questionText": "Practise drawing various animals and plants."
+   },
+   {
+    "id": "C12B-NCERT-06-ex-10",
+    "qNo": "Ex 10",
+    "page": 17,
+    "sourceDoc": "NCERT Biology Class 12, Ch 6, Exercise 6.10",
+    "reason": "Library or internet research activity",
+    "questionText": "Using various resources such as your school Library or the internet and discussions with your teacher, trace the evolutionary stages of any one animal, say horse. SUMMARY The origin of life on earth can be understood only against the background of origin of universe especially earth. Most scientists believe chemical evolution, i.e., formation of biomolecules preceded the appearance of the first cellular forms of life. The subsequent events as to what happened to the first form of life is a conjectured story based on Darwinian ideas of organic evolution by natural selection. Diversity of life forms on earth has been changing over millions of years. It is generally believed that variations in a population result in variable fitness. Other phenomena like habitat fragmentation and genetic drift may accentuate these variations leading to appearance of new species and hence evolution. Homology is accounted for by the idea of branching descent. Study of comparative anatomy, fossils and comparative biochemistry provides evidence for evolution. Among the stories of evolution of individual species, the story of evolution of modern man is most interesting and appears to parallel evolution of human brain and language."
+   }
+  ]
+ },
+ "boxes": {}
+}

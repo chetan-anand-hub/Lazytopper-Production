@@ -1,5 +1,34 @@
 [
  {
+  "id": "C12B-PYQ-2025-57-7-3-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genetic code and mutations",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Evaluating",
+  "questionText": "The RNA triplet UAG acts as a stop codon which terminates the synthesis of a polypeptide. Below is given a strand of DNA which codes for four amino acids.\nIn which position will an insertion of a thymine nucleotide result in the termination of translation ?\nDNA strand : 3′ TCCACCCGATGC 5′ (in each option the arrow marks the insertion point)",
+  "isCompetencyBased": true,
+  "competencyReason": "Predicts which insertion creates a stop codon",
+  "options": [
+   "3′ T↓CCACCCGATGC 5′",
+   "3′ TCCA↓CCCGATGC 5′",
+   "3′ TCCACCC↓GATGC 5′",
+   "3′ TCCACCCGA↓TGC 5′"
+  ],
+  "answer": "B",
+  "finalAnswer": "3′ TCCA↓CCCGATGC 5′",
+  "solutionSteps": [
+   "[1 mark] Inserting T after the fourth base gives the triplet ATC on DNA, which reads UAG in mRNA. (authored)"
+  ],
+  "notes": "The arrow positions in the options are written inline here, read from the printed question."
+ },
+ {
   "id": "C12B-PYQ-2025-57-7-3-02",
   "source": "board",
   "session": "2025",
@@ -62,6 +91,63 @@
   "notes": "E. coli making human insulin is itself a transgenic organism, so the question has no clearly correct answer; D is the official key. Same printed question as C12B-PYQ-2025-57-7-1-09; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-7-3-04",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q4",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Fertilisation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Penetration of the sperm in the ovum is followed by :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Formation of first polar body",
+   "Completion of Meiosis II",
+   "First Meiosis",
+   "Dissolution of zona pellucida"
+  ],
+  "answer": "B",
+  "finalAnswer": "Completion of Meiosis II",
+  "solutionSteps": [
+   "[1 mark] Completion of meiosis II. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-05",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q5",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Concept of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "India has only 2·4% of the world’s land area but its share of the global species diversity is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "8·1%",
+   "12·9%",
+   "7·3%",
+   "5·1%"
+  ],
+  "answer": "A",
+  "finalAnswer": "8·1%",
+  "solutionSteps": [
+   "[1 mark] 8·1 per cent. (authored)"
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-7-2-08; answer, marking points and tags carried from that row."
+ },
+ {
   "id": "C12B-PYQ-2025-57-7-3-06",
   "source": "board",
   "session": "2025",
@@ -91,6 +177,62 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-12; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-7-3-07",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q7",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Hardy-Weinberg's principle",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In a certain population, the frequency of three genotypes is as follows :\nGenotypes : PP, Pp, pp\nFrequency : 22%, 62%, 16%\nChoose the option that shows the frequency of P and p alleles correctly (given as P, p) :",
+  "isCompetencyBased": true,
+  "competencyReason": "Calculates allele frequencies from genotype data",
+  "options": [
+   "53%, 47%",
+   "47%, 53%",
+   "40%, 46%",
+   "22%, 16%"
+  ],
+  "answer": "A",
+  "finalAnswer": "53%, 47%",
+  "solutionSteps": [
+   "[1 mark] P = 22 + 31 = 53%, p = 47%. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-08",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q8",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Study the items of columns I and II where drugs and their effects are given and match them correctly.\nColumn-I : a. Heroin b. Marijuana c. Cocaine d. Morphine\nColumn-II : i. Affects cardiovascular system ii. Slows down body functions iii. Painkiller iv. Interferes with transport of dopamine\nChoose the correct answer from the options given below :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "a-iv, b-iii, c-ii, d-i",
+   "a-iii, b-iv, c-i, d-ii",
+   "a-ii, b-i, c-iv, d-iii",
+   "a-i, b-ii, c-iii, d-iv"
+  ],
+  "answer": "C",
+  "finalAnswer": "a-ii, b-i, c-iv, d-iii",
+  "solutionSteps": [
+   "[1 mark] a-ii, b-i, c-iv, d-iii. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-7-3-09",
   "source": "board",
   "session": "2025",
@@ -118,6 +260,34 @@
    "[1 mark] Michelia has many free pistils: multicarpellary and apocarpous. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-06; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-10",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q10",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Energy flow",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Read the passage given below and answer the question.\nFood chains ‘P’ and ‘Q’ form an interconnection. ‘P’ initiates with wheat grass whose population supports a few grasshoppers, frogs and snakes. ‘Q’ starts with dead decaying leaves of wheat grass which are eaten by earthworms and then food chain is continued with frog of food chain ‘P’.\nIdentify the types of food chains ‘P’ and ‘Q’ (given as P, Q) :",
+  "isCompetencyBased": true,
+  "competencyReason": "Classifies food chains from a passage",
+  "options": [
+   "Detritus, Grazing",
+   "Grazing, Detritus",
+   "Detritus, Detritus",
+   "Grazing, Grazing"
+  ],
+  "answer": "B",
+  "finalAnswer": "Grazing, Detritus",
+  "solutionSteps": [
+   "[1 mark] P is a grazing and Q a detritus food chain. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-7-3-11",
@@ -207,6 +377,34 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-15; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-7-3-14",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q14",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Human insulin and vaccine production",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Biotechnology produces transgenic microorganisms that function as microfactories for proteins.\nReason (R) : Transgenic microorganisms can be developed to produce proteins of human use, like insulin.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true and R explains A. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-7-3-15",
   "source": "board",
   "session": "2025",
@@ -265,6 +463,54 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-13; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-7-3-17",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Separation and isolation of DNA",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "How is DNA isolated in purified form from a bacterial cell ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Lysozyme, protease and ribonuclease treatment, then chilled ethanol precipitation.",
+  "solutionSteps": [
+   "[½ mark] The cell envelope is digested with lysozyme to release the DNA.",
+   "[½ mark] Proteins and RNA are removed by treating with proteases and ribonuclease respectively.",
+   "[½ mark] Other molecules are removed by appropriate treatments.",
+   "[½ mark] Purified DNA is precipitated by adding chilled ethanol."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-17B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17 OR",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Human insulin and vaccine production",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain how human functional insulin was produced by using recombinant DNA (rDNA) technology.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "A and B chains made separately in E. coli and joined by disulphide bonds.",
+  "solutionSteps": [
+   "[½ mark] Two DNA sequences coding for the polypeptides A and B were prepared in vitro.",
+   "[½ mark] These were introduced into plasmids of E. coli to produce the polypeptides.",
+   "[½ mark] Chains A and B were produced separately in the bacterium.",
+   "[½ mark] They were extracted and combined by creating disulphide bonds to form human insulin."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-7-3-18",
   "source": "board",
   "session": "2025",
@@ -316,6 +562,49 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-21; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-7-3-20",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q20",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes as bio-fertilisers",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Ravi lives in a village where he suggested to the local farmers to introduce a fungus as biofertilizer into their crop fields. State the benefits provided by the fungus to the crop.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies mycorrhizal benefits to a farm situation",
+  "finalAnswer": "Phosphorus uptake, pathogen resistance, salinity and drought tolerance, better growth.",
+  "solutionSteps": [
+   "[2 marks] (½ × 4) The fungus absorbs phosphorus from the soil and passes it to the plant; plants become resistant to root-borne pathogens; plants become tolerant to salinity and drought; there is an overall increase in plant growth and development."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-20B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q20 OR",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) How do secondary lymphoid organs provide immunity ?\n(ii) Highlight the role of spleen as an organ that provides immunity.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Sites of lymphocyte-antigen interaction; spleen filters blood.",
+  "solutionSteps": [
+   "[1 mark] (i) Secondary lymphoid organs provide sites for interaction of lymphocytes with antigens, which then proliferate to become effector cells (½ × 2).",
+   "[1 mark] (ii) Spleen has lymphocytes and phagocytes and filters blood by trapping blood borne microorganisms (½ × 2)."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-7-3-21",
   "source": "board",
   "session": "2025",
@@ -362,6 +651,29 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-18B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-7-3-22",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q22",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Gene therapy",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Gene therapy can be used to treat an ADA deficient patient. Explain.\nIs it a permanent cure ? How can ADA be cured permanently ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Ex vivo lymphocyte gene therapy is temporary; embryonic-stage gene introduction is permanent.",
+  "solutionSteps": [
+   "[1½ marks] Lymphocytes from the patient’s blood are grown in culture outside the body; a functional ADA cDNA is introduced into them; they are returned to the patient (½ × 3).",
+   "[½ mark] It is not a permanent cure.",
+   "[1 mark] It can be cured permanently if the gene isolated from marrow cells producing ADA is introduced into cells at early embryonic stages."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-7-3-23",
   "source": "board",
   "session": "2025",
@@ -385,6 +697,31 @@
   "finalAnswer": "GFC (aquatic) starts with producers; DFC (terrestrial) starts with detritus.",
   "keyNote": "Official CBSE key differs: the scheme's first difference says more energy flows through the grazing chain and less through the detritus chain; this holds only for aquatic ecosystems.",
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-24",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q24",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Construct and label a transcription unit from which the RNA segment given below has been transcribed. Write the complete name of the enzyme that transcribed this RNA.\nRNA molecule : 5′ AUG CAU GCA UGC 3′",
+  "isCompetencyBased": true,
+  "competencyReason": "Reconstructs a transcription unit from an RNA sequence",
+  "finalAnswer": "Template 3′-TACGTACGTACG-5′, coding 5′-ATGCATGCATGC-3′; DNA dependent RNA polymerase.",
+  "solutionSteps": [
+   "[2 marks] Transcription unit with (½ × 4): template strand 3′ TACGTACGTACG 5′; coding strand 5′ ATGCATGCATGC 3′, both with correct polarity; promoter at the 5′ end of the coding strand; terminator at its 3′ end.",
+   "[1 mark] The enzyme is DNA dependent RNA polymerase."
+  ],
+  "figure": "RNA molecule with codons AUG, CAU, GCA and UGC from 5' to 3'",
+  "figurePage": 17,
+  "notes": "Scheme shows a hand-drawn transcription unit; ½ mark for each correct sequence with polarity, promoter and terminator site."
  },
  {
   "id": "C12B-PYQ-2025-57-7-3-25",
@@ -505,8 +842,7 @@
   ],
   "finalAnswer": "Sewage treatment; air grows aerobic flocs; flocs settle as activated sludge / higher BOD means more organic matter.",
   "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
-  "figurePage": 19,
-  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-7-1-29."
  },
  {
   "id": "C12B-PYQ-2025-57-7-3-30",
@@ -532,8 +868,7 @@
   ],
   "finalAnswer": "Geitonogamy and autogamy; synchrony and closeness of anther and stigma; assured seeds but no variation.",
   "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
-  "figurePage": 21,
-  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-7-1-30."
  },
  {
   "id": "C12B-PYQ-2025-57-7-3-31",
@@ -588,6 +923,52 @@
   "finalAnswer": "dN/dt = rN[(K − N)/K]; logistic growth is more realistic because resources are finite.",
   "solutionFigure": "NCERT Class 12 Biology, Chapter 11, figure of population growth curve: exponential J-shaped and logistic S-shaped curves with asymptote K.",
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-33B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-32",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollen-pistil interaction and artificial hybridisation",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "What is meant by ‘right’ and ‘wrong’ type of pollen when pollen lands on the stigma. A two-celled right type pollen has landed on the stigma. Explain the events taking place till fertilization in angiosperms. Why is pollen pistil interaction said to be dynamic ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Compatible vs incompatible; pollen tube, synergid, syngamy and triple fusion; recognition then acceptance or rejection.",
+  "solutionSteps": [
+   "[1 mark] Right type pollen is compatible; wrong type is incompatible (½ + ½).",
+   "[1½ marks] The two-celled pollen grain germinates on the stigma to form a pollen tube through a germ pore; the generative cell divides into two male gametes during growth of the tube in the stigma; the tube enters the ovule through the micropyle (½ × 3).",
+   "[1½ marks] It enters one of the synergids through the filiform apparatus and releases two male gametes; one fuses with the egg to form the diploid zygote (syngamy); the other fuses with the polar nuclei in the central cell to form the triploid primary endosperm nucleus (triple fusion) (½ × 3).",
+   "[1 mark] It is dynamic as it involves pollen recognition, followed by promotion or inhibition of the pollen (½ × 2)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-32B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32 OR",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Oogenesis",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Give the schematic representation of oogenesis in human female indicating chromosome number at each step.\n(ii) In which part of the female reproductive system do the following events take place ?\nI. Formation of corpus luteum\nII. Maturation of tertiary follicle\nIII. Fertilisation\nIV. Implantation",
+  "isCompetencyBased": false,
+  "competencyReason": "Draws a schematic and locates events",
+  "finalAnswer": "Oogonia 46, secondary oocyte and ovum 23; ovary, ovary, ampulla, endometrium.",
+  "solutionSteps": [
+   "[3 marks] (i) Schematic representation with correct labelling and ploidy (½ × 6): oogonia (46), mitosis and differentiation, primary oocyte, first meiotic division, secondary oocyte (23) and first polar body, ovum (23) and second polar body.",
+   "[2 marks] (ii) (½ × 4) I: ovary; II: ovary; III: ampullary region of the oviduct; IV: endometrium of the uterus."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-7-3-33",

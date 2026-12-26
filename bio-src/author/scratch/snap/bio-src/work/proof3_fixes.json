@@ -1,0 +1,755 @@
+[
+ {
+  "id": "C12B-PYQ-2025-57-1-1-20",
+  "field": "questionText",
+  "from": "Study the pedigree chart given below, showing the inheritance pattern of blood group in a family :\nAnswer the following questions :\n(a) Give the possible genotypes of individual 1 and 2.\n(b) Which antigen or antigens will be present on the plasma membranes of the R.B.Cs of individuals ‘5′ and ‘8’?",
+  "to": "Study the pedigree chart given below, showing the inheritance pattern of blood group in a family :\nAnswer the following questions :\n(a) Give the possible genotypes of individual 1 and 2.\n(b) Which antigen or antigens will be present on the plasma membranes of the R.B.Cs of individuals ‘5’ and ‘8’?",
+  "why": "quote mark after 5 was turned into a prime"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-1-32",
+  "field": "questionText",
+  "from": "(a) Distinguish between the two cells enclosed in a mature male gametophyte of an angiosperm.\n(b) Study the diagram given below showing the modes of pollination. Answer the questions that follow.\n(i) The given diagram shows three methods of pollen transfer in plants. Examine them carefully and write the technical terms used for pollen transfer methods ‘1’, ‘2’ and ‘3′.\n(ii) How do the following plants achieve pollination successfully?\n(a) Water lily\n(b) Vallisneria\n(iii) Write advantages of pollen transfer in method ‘3′.",
+  "to": "(a) Distinguish between the two cells enclosed in a mature male gametophyte of an angiosperm.\n(b) Study the diagram given below showing the modes of pollination. Answer the questions that follow.\n(i) The given diagram shows three methods of pollen transfer in plants. Examine them carefully and write the technical terms used for pollen transfer methods ‘1’, ‘2’ and ‘3’.\n(ii) How do the following plants achieve pollination successfully?\n(a) Water lily\n(b) Vallisneria\n(iii) Write advantages of pollen transfer in method ‘3’.",
+  "why": "quote mark after 3 was turned into a prime (twice)"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-1-13",
+  "field": "questionText",
+  "from": "Assertion (A) : Corpus luteum secretes the hormone, progesterone.\nReason (R) : Hormone Progesterone is essential for maintenance of the endometrium. 14. Assertion (A): The number of white winged moths decreased after",
+  "to": "Assertion (A) : Corpus luteum secretes the hormone, progesterone.\nReason (R) : Hormone Progesterone is essential for maintenance of the endometrium.",
+  "why": "the start of Q14 was glued to the end of Reason (R)"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-1-21",
+  "field": "figure",
+  "from": "age pyramid with a broad base narrowing upwards, drawn in three differently shaded tiers",
+  "to": "age pyramid with a broad base narrowing upwards, six tiers in three shadings (bottom one, middle two, top three)",
+  "why": "six tiers are printed, not three"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-17B",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] (i) They protect non-infected cells from further viral infection.",
+  "to": "[½ mark] (i) They protect non-infected cells from further viral infection.",
+  "why": "mark split of the scheme is ½ + ½ + 1"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-17B",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] (ii) Cytokine barriers.",
+  "to": "[1 mark] (ii) Cytokine barriers.",
+  "why": "mark split of the scheme is ½ + ½ + 1"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-33",
+  "field": "solutionSteps[1]",
+  "from": "[1½ marks] (ii) dN/dt = rN((K − N)/K), where N = population density at time t, r = intrinsic rate of natural increase and K = carrying capacity.",
+  "to": "[1 mark] (ii) dN/dt = rN((K − N)/K), where N = population density at time t, r = intrinsic rate of natural increase and K = carrying capacity.",
+  "why": "scheme: equation 1, name ½, graph 2"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-33",
+  "field": "solutionSteps[3]",
+  "from": "[1½ marks] (iii) Diagram: S-shaped plot of population density (N) against time (t), levelling off at the carrying capacity K.",
+  "to": "[2 marks] (iii) Diagram: S-shaped plot of population density (N) against time (t), levelling off at the carrying capacity K.",
+  "why": "scheme: equation 1, name ½, graph 2"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-33B",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] (ii) Diagram: species richness against area as a rectangular hyperbola / a straight line on a log-log scale (any one graph).",
+  "to": "[2 marks] (ii) Diagram: species richness against area as a rectangular hyperbola / a straight line on a log-log scale (any one graph).",
+  "why": "scheme: graph 2, equation 1"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-33B",
+  "field": "solutionSteps[2]",
+  "from": "[2 marks] (iii) log S = log C + Z log A (from S = CAᶻ), where S = species richness, A = area, Z = slope of the line (regression coefficient) and C = Y-intercept.",
+  "to": "[1 mark] (iii) log S = log C + Z log A (from S = CAᶻ), where S = species richness, A = area, Z = slope of the line (regression coefficient) and C = Y-intercept.",
+  "why": "scheme: graph 2, equation 1"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-10",
+  "field": "options",
+  "from": [
+   "A centrifuge tube with two bands close together, one in the upper (light) position and one in the intermediate (hybrid) position",
+   "A centrifuge tube with a single band at the bottom of the tube (heavy)",
+   "A centrifuge tube with two bands widely apart, one near the mouth of the tube and one at the bottom",
+   "A centrifuge tube with a single band in the middle of the tube (hybrid)"
+  ],
+  "to": [
+   "A centrifuge tube with two bands close together, one nearer the mouth and one in the middle of the tube",
+   "A centrifuge tube with a single band at the bottom of the tube",
+   "A centrifuge tube with two bands widely apart, one near the mouth of the tube and one at the bottom",
+   "A centrifuge tube with a single band in the middle of the tube"
+  ],
+  "why": "our picture descriptions named the bands (light, hybrid, heavy), which gives the answer away; the paper prints only pictures"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-10",
+  "field": "finalAnswer",
+  "from": "A centrifuge tube with two bands close together, one in the upper (light) position and one in the intermediate (hybrid) position",
+  "to": "A centrifuge tube with two bands close together, one nearer the mouth and one in the middle of the tube",
+  "why": "follows the option text"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-1-28",
+  "field": "questionText",
+  "from": "Many of the flowering plants producing hermaphrodite flowers have developed many devices to discourage self-pollination and to encourage cross-pollination. Given below is a picture of one such outbreeding device in a flowering plant. Study the picture and answer the questions that follow : Flowers present on different plants of same species\n(a) Explain how the given type of pollination is advantageous to the plant.\n(b) Can this flowering plant show geitonogamy? Justify your answer.",
+  "to": "Many of the flowering plants producing hermaphrodite flowers have developed many devices to discourage self-pollination and to encourage cross-pollination. Given below is a picture of one such outbreeding device in a flowering plant. Study the picture and answer the questions that follow :\n(a) Explain how the given type of pollination is advantageous to the plant.\n(b) Can this flowering plant show geitonogamy? Justify your answer.",
+  "why": "the figure caption was glued into the question sentence; it is in the crop"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-1-20",
+  "field": "subtopic",
+  "from": "Polymerase chain reaction (PCR)",
+  "to": "Genetic engineering (recombinant DNA technology)",
+  "why": "the row is the rDNA flow chart (enzyme, sticky ends, host), not PCR; same label as its twin 57-4-1 Q20"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-1-32",
+  "field": "solutionSteps[1]",
+  "from": "[1½ marks] (ii) dN/dt = (b − d) × N, or dN/dt = rN, or Nₜ = N₀eʳᵗ, where r = intrinsic rate of natural increase (b − d), N = population size, b = birth rate, d = death rate.",
+  "to": "[1 mark] (ii) dN/dt = (b − d) × N, or dN/dt = rN, or Nₜ = N₀eʳᵗ, where r = intrinsic rate of natural increase (b − d), N = population size, b = birth rate, d = death rate.",
+  "why": "scheme: equation ½ + symbols ½, name 1, graph 1½"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-1-32",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] (iii) Exponential growth curve.",
+  "to": "[1 mark] (iii) Exponential growth curve.",
+  "why": "scheme: equation ½ + symbols ½, name 1, graph 1½"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-1-19",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a)(i) The first milk contains several antibodies (IgA) that are absolutely essential to develop resistance in the new-born (passive immunity).",
+  "to": "[1 mark] (i) The first milk contains several antibodies (IgA) that are absolutely essential to develop resistance in the new-born (passive immunity).",
+  "why": "part label does not match the stem"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-1-19",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] (a)(ii) Colostrum.",
+  "to": "[1 mark] (ii) Colostrum.",
+  "why": "part label does not match the stem"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-1-30",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C, both viral infections.",
+  "to": "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+  "why": "scheme pays the second mark for \"both caused by viruses\"; moved to the correlation step"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-1-30",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] (b) Correlation: of 13·9 million people who inject drugs, 1·6 million are living with HIV and 1·4 million are living with both HIV and hepatitis C. (authored)",
+  "to": "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+  "why": "scheme point (both viral) was missing from the paid step"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-1-24",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] (b) Asparagine – Proline – Proline – Tyrosine (the first adenine is in AGG, which becomes GGG, mRNA CCC).",
+  "to": "[1 mark] (b) Lysine (as the paper takes AAC; asparagine by the genetic code) – Proline – Proline – Tyrosine (the first adenine is in AGG, which becomes GGG, mRNA CCC).",
+  "why": "the question itself gives AAC as lysine and the official answer starts with Lysine; a student who follows the paper must not lose the mark"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-1-24",
+  "field": "finalAnswer",
+  "from": "AAC UCC CCC UAC; Asn–Pro–Pro–Tyr; UUG AGG GGG AUG.",
+  "to": "AAC UCC CCC UAC; Lys (Asn by the genetic code)–Pro–Pro–Tyr; UUG AGG GGG AUG.",
+  "why": "follows step 2"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-1-32",
+  "field": "solutionSteps[0]",
+  "from": "[2 marks] (i) A – spermatozoa (½); B – spermatid (½); C – Sertoli cell (½); D – spermatogonium (½).",
+  "to": "[2 marks] (i) A – spermatozoa (½); B – spermatid / spermatozoa (½); C – Sertoli cell (½); D – spermatogonium (½).",
+  "why": "scheme accepts both"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-1-22",
+  "field": "solutionSteps[0]",
+  "from": "[2 marks] (a) Oral pills: merit – effective, with less side effects, reversible and user friendly (½); demerit – side effects on long use, and if not taken in the prescribed pattern they may fail to prevent conception (½). Surgical methods: merit – highly effective, block gamete transport (½); demerit – reversibility is very poor, and they can affect health if not done in hygienic conditions (½).",
+  "to": "[2 marks] (a) Oral pills: merit – effective, with less side effects, reversible, cost effective and user friendly (½); demerit – side effects on long use, and if not taken in the prescribed pattern they may fail to prevent conception (½). Surgical methods: merit – highly effective, block gamete transport (½); demerit – reversibility is very poor, and they can affect health if not done in hygienic conditions (½).",
+  "why": "scheme point left out"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-1-17",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a) Basmati rice.",
+  "to": "[1 mark] Basmati rice.",
+  "why": "the stem has no part (a)"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-1-17",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] (a) The \"new\" variety claimed as an invention by the American company was derived from Indian farmers' varieties used for centuries, crossed with semi-dwarf varieties.",
+  "to": "[1 mark] The \"new\" variety claimed as an invention by the American company was derived from Indian farmers' varieties used for centuries, crossed with semi-dwarf varieties.",
+  "why": "the stem has no part (a)"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-19",
+  "field": "questionText",
+  "from": "answer the questions.\n5' – GAATTC – 3'\n3' – CTTAAG – 5'\n(a) What are such sequences called? Name the enzyme used that recognises such nucleotide sequences.\n(b) How do these enzymes function?",
+  "to": "Study the sequence of bases in a DNA molecule that is shown below and answer the questions.\n5′ – GAATTC – 3′\n3′ – CTTAAG – 5′\n(a) What are such sequences called? Name the enzyme used that recognises such nucleotide sequences.\n(b) How do these enzymes function?",
+  "why": "the first printed line was dropped; prime signs, as in every other row"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-23",
+  "field": "questionText",
+  "from": "What is pedigree analysis? Mention its importance in human genetics. (2 pts.)\n(b) Analyse the following pedigree and write the\n(i) Pattern of inheritance.\n(ii) Give one example of disease showing such an inheritance pattern.",
+  "to": "(a) What is pedigree analysis? Mention its importance in human genetics. (2 pts.)\n(b) Analyse the following pedigree and write the\n(i) Pattern of inheritance.\n(ii) Give one example of disease showing such an inheritance pattern.",
+  "why": "the first part label was dropped"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-24",
+  "field": "questionText",
+  "from": "How is Hardy-Weinberg expression (p2 + 2pq + q2) = 1 derived?\n(b) List any two factors that disturb the genetic equilibrium.",
+  "to": "(a) How is Hardy-Weinberg expression (p² + 2pq + q²) = 1 derived?\n(b) List any two factors that disturb the genetic equilibrium.",
+  "why": "the first part label was dropped; squares lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-26",
+  "field": "questionText",
+  "from": "Mention the scientific name of the source plant and the part from which opioids are extracted.\n(b) How are morphine and heroin related? Mention the effect each one of them has on human body.",
+  "to": "(a) Mention the scientific name of the source plant and the part from which opioids are extracted.\n(b) How are morphine and heroin related? Mention the effect each one of them has on human body.",
+  "why": "the first part label was dropped"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-27",
+  "field": "questionText",
+  "from": "A farmer grew two varieties of corn crop in field A and B. He grew normal corn crops in field A and GM corn crops in field B. He observed that corn borers attacked only in field A. To control it, spores of Bt were sprayed on field A.\n(a) Name the gene in the spores responsible for control of pest.\n(b) What effect will the spores of Bt have on insect pest?\n(c) How has corn plants of field B developed resistance against this",
+  "to": "A farmer grew two varieties of corn crop in field A and B. He grew normal corn crops in field A and GM corn crops in field B. He observed that corn borers attacked only in field A. To control it, spores of Bt were sprayed on field A.\n(a) Name the gene in the spores responsible for control of pest.\n(b) What effect will the spores of Bt have on insect pest?\n(c) How has corn plants of field B developed resistance against this pest? Explain.",
+  "why": "the last printed line was dropped"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-30",
+  "field": "questionText",
+  "from": "A student performed some crosses in plants and represented the result in the form of bar graphs as shown below. Each graph displays the phenotypic proportion of the progeny. Study the graphs and answer the questions :\n(a) What can you infer about the genotype of parents in crosses I and II?\nOR\n(a) Which genetic cross is represented by these crosses? Looking at bar graph of cross III, identify the type of cross performed and its importance in genetics.\n(c) What conclusion can you draw from the results of bar graphs of crosses I and II? Name the genetic principle illustrated.",
+  "to": "A student performed some crosses in plants and represented the result in the form of bar graphs as shown below. Each graph displays the phenotypic proportion of the progeny. Study the graphs and answer the questions :\n(a) What can you infer about the genotype of parents in crosses I and II?\nOR\n(a) Which genetic cross is represented by these crosses?\n(b) Looking at bar graph of cross III, identify the type of cross performed and its importance in genetics.\n(c) What conclusion can you draw from the results of bar graphs of crosses I and II? Name the genetic principle illustrated.",
+  "why": "label (b) was dropped and (b) ran into (a)"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-31B",
+  "field": "questionText",
+  "from": "Case studies of some couples are given below. They were not able to have kids even though the parents were not taking any precautions. They also do not wish to adopt a child or take the help of donors. Study these cases and suggest an appropriate Assisted Reproductive Technology that could help them.\nCase I – Female – Normal Reports Male – Normal sperms but no connection between epididymis and vas deferens.\nCase II – Female – Normal eggs but Fallopian tube blocked. Male – Normal sperms. Male reports are normal.\nCase III – Female – Normal Reports. Male – Low sperm count with less motility.\n(ii) Copper releasing intrauterine devices are very effective and popular contraceptive devices. Name any two copper releasing IUDs. Write two reasons that make them effective contraceptives.",
+  "to": "(i) Case studies of some couples are given below. They were not able to have kids even though the parents were not taking any precautions. They also do not wish to adopt a child or take the help of donors. Study these cases and suggest an appropriate Assisted Reproductive Technology that could help them.\nCase I – Female – Normal Reports. Male – Normal sperms but no connection between epididymis and vas deferens.\nCase II – Female – Normal eggs but Fallopian tube blocked. Male – Normal sperms. Male reports are normal.\nCase III – Female – Normal Reports. Male – Low sperm count with less motility.\n(ii) Copper releasing intrauterine devices are very effective and popular contraceptive devices. Name any two copper releasing IUDs. Write two reasons that make them effective contraceptives.",
+  "why": "the first part label was dropped; line breaks between Female and Male reports lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-32",
+  "field": "questionText",
+  "from": "Watson and Crick’s discovery of double helical structure was based on which two findings. Also mention the name of the scientists associated with these findings.\n(ii) Write down the salient features of double helix structure of DNA (any three points).",
+  "to": "(i) Watson and Crick’s discovery of double helical structure was based on which two findings. Also mention the name of the scientists associated with these findings.\n(ii) Write down the salient features of double helix structure of DNA (any three points).",
+  "why": "the first part label was dropped"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-20",
+  "field": "questionText",
+  "from": "Analyse the following two cases of sex determination in different organisms :\nCase I : Males have (XO) sex chromosomes and females have two copies of same sex chromosome (XX).\nCase II : Females have two different sex chromosomes (ZW) and males have two copies of same sex chromosome (ZZ). Identify the type of heterogamety in each case, giving one example of each.",
+  "to": "Analyse the following two cases of sex determination in different organisms :\nCase I : Males have (XO) sex chromosomes and females have two copies of same sex chromosome (XX).\nCase II : Females have two different sex chromosomes (ZW) and males have two copies of same sex chromosome (ZZ).\nIdentify the type of heterogamety in each case, giving one example of each.",
+  "why": "question ran into Case II"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-21B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "both parts are NCERT lists; the \"project\" is not used"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-21B",
+  "field": "competencyReason",
+  "from": "Applies causes and effects of biodiversity loss to a project area",
+  "to": "Recall of NCERT textbook content",
+  "why": "as above"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-23",
+  "field": "questionText",
+  "from": "Give the scientific name of the organism used by Morgan to study sex-linked traits.\n(b) Write any four reasons why this organism made it an ideal experimental model.",
+  "to": "(a) Give the scientific name of the organism used by Morgan to study sex-linked traits.\n(b) Write any four reasons why this organism made it an ideal experimental model.",
+  "why": "the first part label was dropped"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-31B",
+  "field": "questionText",
+  "from": "Explain menstrual phase in the menstrual cycle of human female.\n(ii) Why is follicular phase also called proliferative phase?\n(iii) Explain the events that occur in Graafian follicle at the time of ovulation and thereafter.\n(iv) Draw a Graafian follicle and label – Antrum and secondary oocyte.",
+  "to": "(i) Explain menstrual phase in the menstrual cycle of human female.\n(ii) Why is follicular phase also called proliferative phase?\n(iii) Explain the events that occur in Graafian follicle at the time of ovulation and thereafter.\n(iv) Draw a Graafian follicle and label – Antrum and secondary oocyte.",
+  "why": "the first part label was dropped"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-33B",
+  "field": "questionText",
+  "from": "Why are microbes considered effective biocontrol agents in sustainable agriculture?\n(ii) Explain the role of the following as biocontrol agents naming the pests or diseases they help to control :\n(1) A Bacterium 1½\n(2) A Fungus\n(3) Virus",
+  "to": "(i) Why are microbes considered effective biocontrol agents in sustainable agriculture?\n(ii) Explain the role of the following as biocontrol agents naming the pests or diseases they help to control :\n(1) A Bacterium\n(2) A Fungus\n(3) Virus",
+  "why": "the first part label was dropped; the printed marks were left in the stem"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-13",
+  "field": "questionText",
+  "from": "Assertion (A) : Apomixis leads to production of genetically identical off- springs.\nReason (R) : Apomixis involves fertilization between two genetically similar plants.",
+  "to": "Assertion (A) : Apomixis leads to production of genetically identical off-springs.\nReason (R) : Apomixis involves fertilization between two genetically similar plants.",
+  "why": "line-break hyphen"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-03",
+  "field": "questionText",
+  "from": "In a dihybrid cross, 2400 individuals are produced in F2 generation. Approximately how many will be phenotypically similar to parents?",
+  "to": "In a dihybrid cross, 2400 individuals are produced in F₂ generation. Approximately how many will be phenotypically similar to parents?",
+  "why": "subscript"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-32B",
+  "field": "questionText",
+  "from": "In a particular cattle, the coat colour red and white are controlled by single pair of alleles. A calf that receives allele for red coat from mother and allele for white coat from father shows equal number of red and white hairs on its coat.\n(i) Is this an example of Co-dominance or incomplete dominance. Give a reason for your answer.\n(ii) With the help of a genetic cross upto F2 generation, explain what will be the consequent phenotype of calf when\n(1) Red is dominant over white,\n(2) Red is incompletely dominant.",
+  "to": "In a particular cattle, the coat colour red and white are controlled by single pair of alleles. A calf that receives allele for red coat from mother and allele for white coat from father shows equal number of red and white hairs on its coat.\n(i) Is this an example of Co-dominance or incomplete dominance. Give a reason for your answer.\n(ii) With the help of a genetic cross upto F₂ generation, explain what will be the consequent phenotype of calf when\n(1) Red is dominant over white,\n(2) Red is incompletely dominant.",
+  "why": "subscript"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-17",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a)(i) Glutamic acid is replaced by valine at the sixth position of the beta globin chain of haemoglobin, and the haemoglobin polymerises under low oxygen tension.",
+  "to": "[1 mark] (i) Glutamic acid is replaced by valine at the sixth position of the beta globin chain of haemoglobin, and the haemoglobin polymerises under low oxygen tension.",
+  "why": "label does not match the stem"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-17",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] (a)(ii) Condition: sickle cell anaemia.",
+  "to": "[½ mark] (ii) Condition: sickle cell anaemia.",
+  "why": "label does not match the stem"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-17",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] (a)(ii) Effects: the RBCs change from biconcave to an elongated sickle shape / the oxygen carrying capacity of haemoglobin reduces.",
+  "to": "[½ mark] (ii) Effects: the RBCs change from biconcave to an elongated sickle shape / the oxygen carrying capacity of haemoglobin reduces.",
+  "why": "label does not match the stem"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-17",
+  "field": "box[0]",
+  "from": [
+   131.0,
+   287.0,
+   466.0,
+   414.0
+  ],
+  "to": [
+   131.0,
+   282.0,
+   468.0,
+   414.0
+  ],
+  "why": "the tops of the amino acid names are cut off"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-10",
+  "field": "box[0]",
+  "from": [
+   147.0,
+   142.0,
+   422.0,
+   287.0
+  ],
+  "to": [
+   145.0,
+   140.0,
+   424.0,
+   287.0
+  ],
+  "why": "touches \"of Embryo Sac\" at the left edge"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-30",
+  "field": "box[0]",
+  "from": [
+   114.0,
+   464.0,
+   456.0,
+   614.0
+  ],
+  "to": [
+   112.0,
+   464.0,
+   459.0,
+   616.0
+  ],
+  "why": "touches \"Decomposers\" and \"components\" at the edges"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-1-20",
+  "field": "box[0]",
+  "from": [
+   125.0,
+   125.0,
+   450.0,
+   251.0
+  ],
+  "to": [
+   125.0,
+   123.5,
+   450.0,
+   253.0
+  ],
+  "why": "the numbers 8 and 9 are cut in half by the box, not by the source; at 253 both are whole"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-1-19",
+  "field": "box[0]",
+  "from": [
+   133.0,
+   554.0,
+   452.0,
+   672.0
+  ],
+  "to": [
+   131.0,
+   551.0,
+   454.0,
+   672.0
+  ],
+  "why": "the top of the cross sign is cut"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-05",
+  "field": "box[0]",
+  "from": [
+   60.0,
+   93.0,
+   445.0,
+   552.0
+  ],
+  "to": [
+   60.0,
+   90.0,
+   449.0,
+   554.0
+  ],
+  "why": "cuts 3′ / 5′ and \"Terminator\" at the right edge"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-20",
+  "field": "box[0]",
+  "from": [
+   124.0,
+   129.0,
+   328.0,
+   291.0
+  ],
+  "to": [
+   121.0,
+   129.0,
+   331.0,
+   293.0
+  ],
+  "why": "cuts \"end\" at both sides"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-30",
+  "field": "box[0]",
+  "from": [
+   60.0,
+   371.0,
+   427.0,
+   589.0
+  ],
+  "to": [
+   58.0,
+   367.0,
+   429.0,
+   591.0
+  ],
+  "why": "cuts the title and the axis label"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-30",
+  "field": "box[0]",
+  "from": [
+   145.0,
+   394.0,
+   350.0,
+   601.0
+  ],
+  "to": [
+   142.0,
+   391.0,
+   353.0,
+   604.0
+  ],
+  "why": "cuts the labels D, B, C and Cla I"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-19",
+  "field": "questionText",
+  "from": "What did Henking observe in his experiments on insects that led to the discovery of sex chromosome? How did his observation contribute to our understanding of sex determination? 011111111111111111111111111111112",
+  "to": "What did Henking observe in his experiments on insects that led to the discovery of sex chromosome? How did his observation contribute to our understanding of sex determination?",
+  "why": "junk digits from the text layer at the end"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-29",
+  "field": "questionText",
+  "from": "Read the following passage and answer the question that follow : The data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) (i) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\nOR\n(a) (ii) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other",
+  "to": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) (i) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\nOR\n(a) (ii) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+  "why": "the last printed line was dropped"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-30",
+  "field": "questionText",
+  "from": "India is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) (i) Write two features of Biodiversity hotspots.\nOR\n(c) (ii) To which category do sacred groves belong and how do they",
+  "to": "Read the following passage and answer the questions that follow :\nIndia is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) (i) Write two features of Biodiversity hotspots.\nOR\n(c) (ii) To which category do sacred groves belong and how do they help in bio-conservation?",
+  "why": "the first printed line was dropped; the last printed line was dropped"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-31B",
+  "field": "questionText",
+  "from": "The following questions are based on haemophilia.\n(i) Work out the crosses between :\n(I) Normal female and Haemophilic male\n(II) Carrier female and Normal male\n(III) Carrier female and Haemophilic male\n(ii) Write the conclusions you draw from these crosses. Comment on the type of inheritance of the disease. (Use : X – Normal, Xh – Haemophilic)",
+  "to": "The following questions are based on haemophilia.\n(i) Work out the crosses between :\n(I) Normal female and Haemophilic male\n(II) Carrier female and Normal male\n(III) Carrier female and Haemophilic male\n(ii) Write the conclusions you draw from these crosses. Comment on the type of inheritance of the disease. (Use : X – Normal, Xʰ – Haemophilic)",
+  "why": "superscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-32",
+  "field": "questionText",
+  "from": "Explain any two basic principles/core techniques on which biotechnology is based.\n(ii) Describe any three key tools used in Recombinant DNA technology.",
+  "to": "(i) Explain any two basic principles/core techniques on which biotechnology is based.\n(ii) Describe any three key tools used in Recombinant DNA technology.",
+  "why": "the first part label was dropped"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-33B",
+  "field": "questionText",
+  "from": "Draw a labelled two-celled structure of male gametophyte of an angiosperm.\n(ii) Name the three layers that surround the cytoplasm of a male gametophyte starting from innermost to outermost layer.\n(iii) Which organic material makes the outermost layer? Mention its advantage.\n(iv) Why is the outermost layer of male gametophyte not continuous?",
+  "to": "(i) Draw a labelled two-celled structure of male gametophyte of an angiosperm.\n(ii) Name the three layers that surround the cytoplasm of a male gametophyte starting from innermost to outermost layer.\n(iii) Which organic material makes the outermost layer? Mention its advantage.\n(iv) Why is the outermost layer of male gametophyte not continuous?",
+  "why": "the first part label was dropped"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-32B",
+  "field": "questionText",
+  "from": "‘‘Early and accurate diagnosis of diseases is vital in medical technology.’’\n(i) Name the conventional methods of diagnosis and their disadvantages.\n(ii) Which three diagnostic techniques have been developed through Biotechnology? Explain how each one helps in detecting diseases.",
+  "to": "“Early and accurate diagnosis of diseases is vital in medical technology.”\n(i) Name the conventional methods of diagnosis and their disadvantages.\n(ii) Which three diagnostic techniques have been developed through Biotechnology? Explain how each one helps in detecting diseases.",
+  "why": "quote marks"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-25",
+  "field": "solutionSteps[0]",
+  "from": "[1½ marks] (a) Ova from the wife / a female donor and sperms from the husband / a male donor are collected and induced to form a zygote under simulated conditions in the laboratory; the zygote or early embryo with up to 8 blastomeres is transferred into the fallopian tube (ZIFT), and embryos with more than 8 blastomeres into the uterus (IUT).",
+  "to": "[2 marks] (a) Ova from the wife / a female donor and sperms from the husband / a male donor are collected and induced to form a zygote under simulated conditions in the laboratory; the zygote or early embryo with up to 8 blastomeres is transferred into the fallopian tube (ZIFT), and embryos with more than 8 blastomeres into the uterus (IUT).",
+  "why": "scheme: (a) 2, (b) ½ + ½ (paper prints 2+1)"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-25",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] (b) In IVF fertilisation takes place in the laboratory, outside the female body, whereas in GIFT fertilisation takes place inside the female's body.",
+  "to": "[½ mark] (b) In IVF fertilisation takes place in the laboratory, outside the female body, whereas in GIFT fertilisation takes place inside the female's body.",
+  "why": "scheme: (a) 2, (b) ½ + ½ (paper prints 2+1)"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-31",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] (i) He recovered living S bacteria from the dead mice.",
+  "to": "[½ mark] (i) He recovered living S bacteria from the dead mice. Significance: some \"transforming principle\" transferred from the heat-killed S strain enabled the R strain to make a smooth coat and become virulent, due to transfer of the genetic material.",
+  "why": "scheme and paper pay (i) 3 and (ii) 2; the row paid 3½ and 1½"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-31",
+  "field": "solutionSteps[6]",
+  "from": "[½ mark] (i) Significance: some \"transforming principle\" transferred from the heat-killed S strain enabled the R strain to make a smooth coat and become virulent, due to transfer of the genetic material.",
+  "to": "[½ mark] (ii) Avery, MacLeod and McCarty worked to find the biochemical nature of the transforming principle, purifying biochemicals (proteins, DNA, RNA etc.) from heat-killed S cells to see which could transform R cells.",
+  "why": "scheme and paper pay (i) 3 and (ii) 2; the row paid 3½ and 1½"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-31",
+  "field": "solutionSteps[7]",
+  "from": "[½ mark] (ii) Avery, MacLeod and McCarty worked to find the biochemical nature of the transforming principle, purifying biochemicals (proteins, DNA, RNA etc.) from heat-killed S cells to see which could transform R cells.",
+  "to": "[½ mark] (ii) DNA alone from S bacteria transformed R bacteria.",
+  "why": "scheme and paper pay (i) 3 and (ii) 2; the row paid 3½ and 1½"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-31",
+  "field": "solutionSteps[8]",
+  "from": "[½ mark] (ii) DNA alone from S bacteria transformed R bacteria; proteases and RNases did not affect transformation.",
+  "to": "[½ mark] (ii) Proteases (protein digesting) and RNases (RNA digesting) did not affect transformation, so the transforming substance was not protein or RNA.",
+  "why": "scheme and paper pay (i) 3 and (ii) 2; the row paid 3½ and 1½"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-07",
+  "field": "questionText",
+  "from": "Nicotine affects blood pressure and heart rate due to release of certain adrenal hormones. Following are some of the adrenal hormones :\n(i) Adrenaline\n(ii) Cortisol\n(iii) Noradrenaline\n(iv) Aldosterone Select the correct option :",
+  "to": "Nicotine affects blood pressure and heart rate due to release of certain adrenal hormones. Following are some of the adrenal hormones :\n(i) Adrenaline\n(ii) Cortisol\n(iii) Noradrenaline\n(iv) Aldosterone\nSelect the correct option :",
+  "why": "line ran into statement (iv)"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-14",
+  "field": "questionText",
+  "from": "Assertion (A) : The human blood group ‘AB’ exemplifies co-dominance.\nReason (R) : The gene for human blood group trait exists in three allelic forms IA, IB and i.",
+  "to": "Assertion (A) : The human blood group ‘AB’ exemplifies co-dominance.\nReason (R) : The gene for human blood group trait exists in three allelic forms Iᴬ, Iᴮ and i.",
+  "why": "superscripts lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-20",
+  "field": "questionText",
+  "from": "Write the role of ‘ori’ and ‘restriction’ site in a cloning vector pBR322. 21.",
+  "to": "Write the role of ‘ori’ and ‘restriction’ site in a cloning vector pBR322.",
+  "why": "the next question number was left in the stem"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-23",
+  "field": "questionText",
+  "from": "(a) Construct a complete transcription unit with promoter and terminator on the basis of the hypothetical coding strand given below :\n(b) Write the RNA strand transcribed from the above transcription unit along with its polarity.",
+  "to": "(a) Construct a complete transcription unit with promoter and terminator on the basis of the hypothetical coding strand given below :\nA T G C A T G C A T A G\n(b) Write the RNA strand transcribed from the above transcription unit along with its polarity.",
+  "why": "the coding strand itself was missing, so the question could not be answered; the paper prints it without 5′ or 3′ ends"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-28",
+  "field": "questionText",
+  "from": "There are many animals, which have become extinct in the wild, but continue to be maintained in zoological parks. Answer the questions that follow : +2+ 1 =3\n(a) What type of bio-diversity conservation is observed in this case?\n(b) Explain any other two ways which help in this type of conservation.\n(c) Besides zoological parks, mention one place that serves this purpose.",
+  "to": "There are many animals, which have become extinct in the wild, but continue to be maintained in zoological parks. Answer the questions that follow :\n(a) What type of bio-diversity conservation is observed in this case?\n(b) Explain any other two ways which help in this type of conservation.\n(c) Besides zoological parks, mention one place that serves this purpose.",
+  "why": "printed marks left in the stem"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-29",
+  "field": "questionText",
+  "from": "Read the following passage and answer the questions that follow : Gene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify. 011111111111111111111111111111112\n(b) (i) How are the structural genes activated in the lac operon in E. coli?\nOR\n(b) (ii) Why is the regulation of operon called negative regulation?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
+  "to": "Read the following passage and answer the questions that follow :\nGene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify.\n(b) (i) How are the structural genes activated in the lac operon in E. coli?\nOR\n(b) (ii) Why is the regulation of operon called negative regulation?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
+  "why": "junk digits from the text layer; line break"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-30",
+  "field": "questionText",
+  "from": "Read the following passage and answer the questions that follow : Immunity in our body is of two types (i) Innate immunity, and\n(ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) (i) Name any two barriers present in our body that provide innate immunity.\nOR\n(b) (ii) The organ transplants (grafts) are often rejected if not taken from suitable compatible persons. Mention the characteristic of our immune system that is responsible for the rejection.\n(c) How is active immunity different from passive immunity? Write any",
+  "to": "Read the following passage and answer the questions that follow :\nImmunity in our body is of two types (i) Innate immunity, and (ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) (i) Name any two barriers present in our body that provide innate immunity.\nOR\n(b) (ii) The organ transplants (grafts) are often rejected if not taken from suitable compatible persons. Mention the characteristic of our immune system that is responsible for the rejection.\n(c) How is active immunity different from passive immunity? Write any two differences.",
+  "why": "the last printed line was dropped; the passage was split at (ii)"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-27",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] (a)(i) Curve a: food and space are unlimited.",
+  "to": "[½ mark] (i) Curve a: food and space are unlimited.",
+  "why": "label does not match the stem"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-27",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] (a)(i) Curve b: food and space are limited.",
+  "to": "[½ mark] (i) Curve b: food and space are limited.",
+  "why": "label does not match the stem"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-27",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] (a)(ii) Curve a.",
+  "to": "[1 mark] (ii) Curve a.",
+  "why": "label does not match the stem"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-27",
+  "field": "solutionSteps[3]",
+  "from": "[1 mark] (a)(iii) The dotted line is the carrying capacity: the maximum number of individuals the environment can support, beyond which further growth is not possible.",
+  "to": "[1 mark] (iii) The dotted line is the carrying capacity: the maximum number of individuals the environment can support, beyond which further growth is not possible.",
+  "why": "label does not match the stem"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-31",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "recall of hormones and their functions; the chart only names four organs/stages"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-31",
+  "field": "competencyReason",
+  "from": "Explains the hormones along a given flow chart",
+  "to": "Recall of NCERT textbook content",
+  "why": "as above"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-27",
+  "field": "box[0]",
+  "from": [
+   131.0,
+   469.0,
+   354.0,
+   622.0
+  ],
+  "to": [
+   127.0,
+   467.0,
+   356.0,
+   624.0
+  ],
+  "why": "touches (N) at the left edge"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-04",
+  "field": "questionText",
+  "from": "In Pisum sativum, the flower colour may be violet (V) or white (v). What proportion of the offspring in a cross of ‘VV’  ‘vv’ would be expected to be violet?",
+  "to": "In Pisum sativum, the flower colour may be violet (V) or white (v). What proportion of the offspring in a cross of ‘VV’ × ‘vv’ would be expected to be violet?",
+  "why": "the cross sign was lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-21",
+  "field": "solutionSteps[0]",
+  "from": "[2 marks] Any two differences (1 each), grazing vs detritus food chain: starts from producers / starts from detritus (dead organic matter) and decomposers; major conduit for energy flow in aquatic ecosystems / in terrestrial ecosystems; a smaller fraction of energy flows through it / a larger fraction.",
+  "to": "[2 marks] Any two differences (1 each), grazing vs detritus food chain: starts from producers / starts from detritus (dead organic matter) and decomposers; major conduit for energy flow in aquatic ecosystems / in terrestrial ecosystems; in terrestrial ecosystems a smaller fraction of energy flows through it / a larger fraction.",
+  "why": "true only on land; same point as the keyNote of 2025 57-7-1 Q28"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-30",
+  "field": "questionText",
+  "from": "Read the following passage and answer the questions that follow : We know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) (i) Identify :\n(I) The gene in the cloning vector that controls the copy number of the vector.\n(II) The restriction site – C in the ‘rop’ gene.\n(b) (ii) Identify and name two selectable markers shown in the diagram.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
+  "to": "Read the following passage and answer the questions that follow :\nWe know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) (i) Identify :\n(I) The gene in the cloning vector that controls the copy number of the vector.\n(II) The restriction site – C in the ‘rop’ gene.\nOR\n(b) (ii) Identify and name two selectable markers shown in the diagram.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
+  "why": "the printed OR was dropped, so both choices looked compulsory; line break"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-30",
+  "field": "figure",
+  "from": "diagram of E. coli cloning vector pBR322 with Cla I and Hind III marked, restriction sites labelled A to F and C, genes G and H, ori and rop",
+  "to": "diagram of E. coli cloning vector pBR322 with Cla I and Hind III marked, restriction sites labelled A to F, genes G and H, ori and rop",
+  "why": "wording slip"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-33",
+  "field": "questionText",
+  "from": "Draw the structure of an antibody molecule and label any four of its parts.\n(ii) Differentiate between active and passive immunity. Write any three differences.",
+  "to": "(i) Draw the structure of an antibody molecule and label any four of its parts.\n(ii) Differentiate between active and passive immunity. Write any three differences.",
+  "why": "the first part label was dropped"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-32B",
+  "field": "notes",
+  "from": "Official scheme text for case (2) is jumbled (\"All with red coat\" beside the F₁ Rr); F₁ is pink under incomplete dominance.",
+  "to": null,
+  "why": "the note is wrong: the scheme page prints \"All with Pink coat\" beside this F₁; only the text layer is out of order"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-1-25",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] Natural selection changes allele frequencies, so it disturbs Hardy-Weinberg equilibrium and leads to evolution. (authored)",
+   "[½ mark] Selection can be stabilising, directional or disruptive.",
+   "[½ mark] Diagram: stabilising selection, the peak gets higher and narrower as medium-sized individuals are favoured.",
+   "[½ mark] Diagram: directional selection, the peak shifts in one direction.",
+   "[½ mark] Diagram: disruptive selection, two peaks form."
+  ],
+  "to": [
+   "[½ mark] Natural selection changes allele frequencies, so it disturbs Hardy-Weinberg equilibrium and leads to evolution. Stabilising selection: medium-sized individuals (the mean character value) are favoured.",
+   "[½ mark] Diagram: stabilising selection, the peak gets higher and narrower.",
+   "[½ mark] Directional selection: individuals away from the mean, towards one end of the curve, are favoured.",
+   "[½ mark] Diagram: directional selection, the peak shifts in one direction.",
+   "[½ mark] Disruptive selection: individuals at both ends of the curve are favoured.",
+   "[½ mark] Diagram: disruptive selection, two peaks form."
+  ],
+  "why": "scheme pays ½ × 6: name + graph for each of three types; no separate 1 mark for the equilibrium line"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-32B",
+  "field": "questionText",
+  "from": "Given below is a stretch of DNA showing the coding strand of structural gene of transcription unit.\n5' - ATG ACC GTA TTT TCT GTA GTG CCC GTA CTT CAG GCA TTA 3'\n(i) Write the corresponding template strand and m-RNA strand that will be transcribed along with its polarity.\n(ii) If GUA of transcribed mRNA is an intron, then depict the sequence involved in formation of mRNA / mature / processed hnRNA strand :\n(1) In a bacterium\n(2) In humans\n(iii) How many amino acids the resulting polypeptide will have after the process of translation in humans?",
+  "to": "Given below is a stretch of DNA showing the coding strand of structural gene of transcription unit.\n5′ - ATG ACC GTA TTT TCT GTA GTG CCC GTA CTT CAG GCA TTA 3′\n(i) Write the corresponding template strand and m-RNA strand that will be transcribed along with its polarity.\n(ii) If GUA of transcribed mRNA is an intron, then depict the sequence involved in formation of mRNA / mature / processed hnRNA strand :\n(1) In a bacterium\n(2) In humans\n(iii) How many amino acids the resulting polypeptide will have after the process of translation in humans?",
+  "why": "prime signs, as in every other row"
+ }
+]

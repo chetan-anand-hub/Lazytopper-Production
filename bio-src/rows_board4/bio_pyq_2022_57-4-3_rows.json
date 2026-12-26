@@ -1,0 +1,94 @@
+[
+ {
+  "id": "C12B-PYQ-2022-57-4-3-01",
+  "source": "board",
+  "qNo": "Q1",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Cancer",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "What are Interferons? State their role in the treatment of cancer.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Interferons are proteins secreted by virus-infected cells that protect non-infected cells.",
+   "[1 mark] In cancer they help activate the immune system and destroy the tumour."
+  ],
+  "finalAnswer": "Interferons are proteins secreted by virus-infected cells that protect non-infected cells. In cancer they help activate the immune system and destroy the tumour."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-3-06",
+  "source": "board",
+  "qNo": "Q6",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: predation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Why are predators considered to be 'prudent' in nature? Explain.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Predators do not over-exploit their prey.",
+   "[1 mark] If the prey became extinct the predators would also die of lack of food."
+  ],
+  "finalAnswer": "Predators do not over-exploit their prey. If the prey became extinct the predators would also die of lack of food."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-3-07",
+  "source": "board",
+  "qNo": "Q7",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "How are the advanced ex-situ techniques helping in conserving threatened species? Give three examples.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Gametes of threatened species are preserved viable and fertile for long periods by cryopreservation.",
+   "[1 mark] Eggs can be fertilised in vitro and plants propagated by tissue culture.",
+   "[1 mark] Seeds of different genetic strains are kept for long periods in seed banks."
+  ],
+  "finalAnswer": "Gametes of threatened species are preserved viable and fertile for long periods by cryopreservation. Eggs can be fertilised in vitro and plants propagated by tissue culture. Seeds of different genetic strains are kept for long periods in seed banks."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-3-12",
+  "source": "board",
+  "qNo": "Q12",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Restriction enzymes",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Only with the help of a labelled diagram, show the steps of formation of recombinant DNA by the action of restriction endonuclease enzyme EcoR I.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Diagram: EcoR I recognises 5'-GAATTC-3' and cuts both vector DNA and foreign DNA between G and A.",
+   "[½ mark] Diagram: sticky ends are produced on both.",
+   "[1 mark] Diagram: the foreign DNA joins the vector at the sticky ends.",
+   "[½ mark] Diagram: DNA ligase seals them into recombinant DNA."
+  ],
+  "finalAnswer": "Diagram: EcoR I recognises 5'-GAATTC-3' and cuts both vector DNA and foreign DNA between G and A. Diagram: sticky ends are produced on both. Diagram: the foreign DNA joins the vector at the sticky ends. Diagram: DNA ligase seals them into recombinant DNA.",
+  "solutionFigure": "EcoR I cutting vector DNA and foreign DNA between G and A, sticky ends, joining, and ligation into recombinant DNA. Style of the NCERT Class 12 Biology Ch 9 restriction enzyme figure."
+ }
+]

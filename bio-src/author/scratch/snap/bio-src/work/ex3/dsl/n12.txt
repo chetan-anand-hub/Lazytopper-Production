@@ -1,0 +1,83 @@
+@e1 5 E R 1
+t Fill in the blanks.
+t (a) Plants are called as ______ because they fix carbon dioxide.
+t (b) In an ecosystem dominated by trees, the pyramid (of numbers) is ______ type.
+t (c) In aquatic ecosystems, the limiting factor for the productivity is ______.
+t (d) Common detritivores in our ecosystem are ______.
+t (e) The major reservoir of carbon on earth is ______.
+a1 (a) producers (autotrophs).
+a1 (b) inverted.
+a1 (c) light.
+a1 (d) earthworms.
+a1 (e) the oceans.
+ref detritivores
+ref inverted
+note part (e) is about the carbon cycle, which is no longer in the chapter
+pin key-doubtful part (e) is outside the current chapter
+@e2 1 M U 1
+t Which one of the following has the largest population in a food chain?
+o Producers | Primary consumers | Secondary consumers | Decomposers
+= d
+w Decomposers, mainly bacteria and fungi, are by far the most numerous organisms.
+ref decomposers
+pin two-correct-options producers are also a defensible answer for a grazing food chain
+@e3 1 E U 1
+t The second trophic level in a lake is
+o Phytoplankton | Zooplankton | Benthos | Fishes
+= b
+w Phytoplankton are the first trophic level; zooplankton that feed on them form the second.
+ref zooplankton
+@e4 1 M U 2
+t Secondary producers are
+o Herbivores | Producers | Carnivores | None of the above
+= a
+w Secondary productivity is the formation of new organic matter by consumers; the herbivores, the first consumers, are taken as secondary producers.
+ref secondary productivity
+pin key-doubtful all consumers, including carnivores, show secondary productivity
+@e5 1 E R 4
+t What is the percentage of photosynthetically active radiation (PAR) in the incident solar radiation?
+o 100% | 50 % | 1-5% | 2-10%
+= b
+w Less than 50 per cent of the incident solar radiation is PAR; plants capture only 2-10 per cent of the PAR.
+ref photosynthetically active
+@e6 5 M U 4
+a1 (a) Grazing food chain starts with producers eaten by herbivores; detritus food chain starts with dead organic matter eaten by decomposers. (b) Production builds organic matter; decomposition breaks detritus into CO₂, water and nutrients.
+a1 (c) An upright pyramid has a broad base with producers greatest; in an inverted one a higher level is larger, as fish biomass over phytoplankton in the sea.
+a1 (d) A food chain is a single linear sequence of who eats whom; a food web is a network of interconnected food chains.
+a1 (e) Litter is the dead plant parts such as leaves and bark lying on the ground; detritus includes all dead plant and animal remains with faecal matter.
+a1 (f) Primary productivity is the rate of biomass production by producers; secondary productivity is that by consumers.
+ref food web
+ref detritus
+@e7 3 E U 1
+a1 Abiotic components: inorganic substances such as water, soil and nutrients, and factors such as light and temperature.
+a1 Biotic components: producers, consumers and decomposers.
+a1 They interact to give species composition and stratification, with productivity, decomposition and energy flow as functions.
+ref stratification
+@e8 5 E U 5
+a1 An ecological pyramid is a graphic representation of the relationship between organisms at different trophic levels in terms of number, biomass or energy, with producers at the base.
+a1 Pyramid of numbers: in grassland it is upright, with many grasses supporting fewer herbivores and still fewer carnivores.
+a1 For a single big tree with many insects it is not upright.
+a1 Pyramid of biomass: it is upright in most land ecosystems.
+a1 In the sea it is inverted, because the biomass of fishes far exceeds that of phytoplankton.
+ref pyramid of biomass
+@e9 3 E U 2
+a1 Primary productivity is the amount of biomass or organic matter produced per unit area in a given time by plants during photosynthesis.
+a1 It depends on the plant species inhabiting the area and their photosynthetic capacity.
+a1 It also depends on environmental factors and the availability of nutrients.
+ref primary productivity
+@e10 5 E U 3
+a1 Decomposition is the breaking down of complex organic matter in detritus into inorganic substances such as CO₂, water and nutrients.
+a1 Fragmentation: detritivores such as earthworms break detritus into small particles; leaching carries water-soluble nutrients into the soil.
+a1 Catabolism: bacterial and fungal enzymes degrade detritus into simpler inorganic substances.
+a1 Humification forms dark humus, which resists microbial action and is a reservoir of nutrients.
+a1 Mineralisation: microbes degrade humus further, releasing inorganic nutrients.
+ref humification
+ref leaching
+@e11 5 E U 4
+a1 The sun is the source of energy; plants capture only 2-10% of PAR.
+a1 Energy flows one way from producers to herbivores and then to carnivores through food chains and webs.
+a1 Each step is a trophic level, and only about 10% of the energy passes to the next level.
+a1 The rest is lost as heat in respiration, so ecosystems need a constant supply of energy.
+a1 Dead matter enters the detritus food chain, and the number of trophic levels is limited by the energy loss.
+ref 10 per cent
+ref trophic level

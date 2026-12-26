@@ -1,5 +1,315 @@
 [
  {
+  "id": "C12B-PYQ-2025-57-5-3-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "In E. coli, a DNA sequence that specifies where RNA polymerase will bind and initiate transcription of a gene is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Start codon",
+   "Stop codon",
+   "Terminator",
+   "Promoter"
+  ],
+  "answer": "D",
+  "finalAnswer": "Promoter",
+  "solutionSteps": [
+   "[1 mark] The promoter. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-03",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q3",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genome, Human and Rice Genome Projects",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "The approach used in HGP of identifying all the genes that are expressed as RNA is referred to as :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "SNPs",
+   "YACs",
+   "ESTs",
+   "BACs"
+  ],
+  "answer": "C",
+  "finalAnswer": "ESTs",
+  "solutionSteps": [
+   "[1 mark] Expressed Sequence Tags (ESTs). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-04",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q4",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the pedigree chart of a family showing the inheritance of myotonic dystrophy.\nThe trait under study is :",
+  "isCompetencyBased": true,
+  "competencyReason": "Infers the inheritance pattern from a pedigree",
+  "options": [
+   "dominant X-linked trait",
+   "recessive X-linked trait",
+   "autosomal dominant trait",
+   "autosomal recessive trait"
+  ],
+  "answer": "C",
+  "finalAnswer": "autosomal dominant trait",
+  "solutionSteps": [
+   "[1 mark] An autosomal dominant trait. (authored)"
+  ],
+  "figure": "three-generation pedigree of a family with myotonic dystrophy",
+  "figurePage": 7
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-05",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q5",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The large bean-shaped organ acting as a filter of the blood in humans is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Liver",
+   "Thymus",
+   "Spleen",
+   "Heart"
+  ],
+  "answer": "C",
+  "finalAnswer": "Spleen",
+  "solutionSteps": [
+   "[1 mark] Spleen. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-06",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q6",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollination: types, agencies and examples",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Select the following statements that are true for insect pollinated flowers from the given options.\n(i) Majority of these flowers are large, colourful and rich in nectar.\n(ii) Nectars and seeds are usual floral rewards to attract insects for pollination.\n(iii) Pollen grains of these flowers are generally mucilaginous so as to stick to the body of the insects.\n(iv) A foul odour is emitted by some flowers to attract flies and beetles.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i) and (ii)",
+   "(ii) and (iii)",
+   "(iii) and (iv)",
+   "(i) and (iv)"
+  ],
+  "answer": "D",
+  "finalAnswer": "(i) and (iv)",
+  "solutionSteps": [
+   "[1 mark] (i) and (iv) are true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-07",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q7",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Adaptive radiation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of the following combinations is a correct example of convergent evolution in Australian marsupials and Placental mammals (given as marsupial – placental mammal) ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Tasmanian tiger cat – Lemur",
+   "Tasmanian tiger cat – Numbat",
+   "Spotted cuscus – Lemur",
+   "Spotted cuscus – Numbat"
+  ],
+  "answer": "C",
+  "finalAnswer": "Spotted cuscus – Lemur",
+  "solutionSteps": [
+   "[1 mark] Spotted cuscus and lemur. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-08",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q8",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "‘AGGTATCGCAT’ is a sequence from the coding strand of a gene. What will be the corresponding sequence of the transcribed mRNA ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Derives the transcript from a coding strand",
+  "options": [
+   "AGGUAUCGCAU",
+   "ACCUAUGCGAU",
+   "UGGTUTCGCAT",
+   "UCCAUAGCGUA"
+  ],
+  "answer": "A",
+  "finalAnswer": "AGGUAUCGCAU",
+  "solutionSteps": [
+   "[1 mark] Same as the coding strand with U in place of T. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-09",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q9",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Removal of RNA polymerase-III from nucleoplasm of a eukaryotic cell will affect the transcription of which of the following ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Predicts the effect of losing an enzyme",
+  "options": [
+   "tRNA",
+   "hnRNA",
+   "mRNA",
+   "rRNA"
+  ],
+  "answer": "A",
+  "finalAnswer": "tRNA",
+  "solutionSteps": [
+   "[1 mark] RNA polymerase III transcribes tRNA. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-10",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q10",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Large scale industrial production of streptokinase for human welfare is done using the microbe :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Streptomyces",
+   "Streptococcus",
+   "Streptobacilli",
+   "Streptopneumoniae"
+  ],
+  "answer": "B",
+  "finalAnswer": "Streptococcus",
+  "solutionSteps": [
+   "[1 mark] Streptococcus. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-11",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q11",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Separation and isolation of DNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Isolation of DNA from a plant cell can be achieved by using :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Chitinase",
+   "Lysozyme",
+   "Cellulase",
+   "Pectinase"
+  ],
+  "answer": "C",
+  "finalAnswer": "Cellulase",
+  "solutionSteps": [
+   "[1 mark] Cellulase digests the plant cell wall. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-12",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q12",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In a pea plant (Pisum sativum), green pod colour is dominant over yellow pod colour. The expected ratio of the phenotypes of the offsprings (F1) in a cross between parents with heterozygous green pod colour and homozygous yellow pod will be :",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies a test cross",
+  "options": [
+   "1 : 1",
+   "2 : 1",
+   "3 : 1",
+   "4 : 1"
+  ],
+  "answer": "A",
+  "finalAnswer": "1 : 1",
+  "solutionSteps": [
+   "[1 mark] A test cross of a heterozygote gives 1 : 1. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-5-3-13",
   "source": "board",
   "session": "2025",
@@ -27,6 +337,34 @@
    "[1 mark] Cattle dung is rich in methanogens such as Methanobacterium and is plentiful in rural areas, which is why biogas plants are built there; R explains A. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2025-57-5-1-14; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-14",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q14",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Birth control: need and methods, contraception",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Mode of action of pills and implants/injectables is similar.\nReason (R) : The effective period of pills is much longer as compared to implants/injectables.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false, since implants and injectables act for longer. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-5-3-15",
@@ -110,8 +448,7 @@
   ],
   "finalAnswer": "(ii): synthesis only 5′→3′, continuous on one template and discontinuous on the other; DNA ligase.",
   "figure": "three replication fork diagrams (i), (ii), (iii) with strand polarities and arrows showing the direction of new strand synthesis",
-  "figurePage": 13,
-  "notes": "Same printed question as C12B-PYQ-2025-57-5-1-18; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-5-1-18; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-5-1-18."
  },
  {
   "id": "C12B-PYQ-2025-57-5-3-18",
@@ -296,8 +633,7 @@
   ],
   "finalAnswer": "Avoids inbreeding depression; no geitonogamy as the flowers are on different plants.",
   "figure": "two flowers on different plants: one with a receptive stigma and anthers not shedding pollen, the other with a non-receptive stigma and anthers shedding pollen",
-  "figurePage": 17,
-  "notes": "Same printed question as C12B-PYQ-2025-57-5-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-5-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-5-1-28."
  },
  {
   "id": "C12B-PYQ-2025-57-5-3-23",
@@ -342,6 +678,28 @@
   ],
   "finalAnswer": "Foetal ejection reflex → maternal oxytocin → positive feedback of stronger contractions → birth.",
   "notes": "Same printed question as C12B-PYQ-2025-57-5-1-22; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-25",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q25",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Name one commonly occurring genetic disorder in humans which is caused due to monosomy (one chromosome less than the normal number of chromosomes) of sex chromosome. Give its two symptoms.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Turner’s syndrome: sterile females with rudimentary ovaries and short stature.",
+  "solutionSteps": [
+   "[1 mark] Turner’s syndrome.",
+   "[2 marks] Any two symptoms (1 × 2): such females are sterile; ovaries are rudimentary; lack of secondary sexual characters; short stature; underdeveloped feminine character."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-5-3-26",
@@ -389,6 +747,35 @@
   ],
   "finalAnswer": "Oxygen needed by bacteria to oxidise the organic matter in 1 L of water; higher BOD means more organic pollution.",
   "notes": "Same printed question as C12B-PYQ-2025-57-5-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-28",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q28",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Multiple alleles and inheritance of blood groups",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the given table of genotypes, RBC surface antigens and phenotypes of the ABO blood groups and answer the following questions :\n(a) How many alleles are involved in blood grouping ?\n(b) A person having ‘AB’ blood group has both dominant alleles. What is this inheritance type called ?\n(c) A man with ‘A’ blood group marries a woman with ‘B’ blood group. Can they have a child with ‘O’ blood group ? Explain with the help of a cross.",
+  "isCompetencyBased": true,
+  "competencyReason": "Uses a table and a cross to predict offspring",
+  "finalAnswer": "Three alleles; co-dominance; yes, if parents are IAi and IBi (child ii).",
+  "solutionSteps": [
+   "[½ mark] (a) Three alleles.",
+   "[½ mark] (b) Co-dominance.",
+   "[½ mark] (c) Yes, they can have a child with ‘O’ blood group.",
+   "[½ mark] Parent genotypes IAi (father) and IBi (mother).",
+   "[½ mark] Gametes IA, i and IB, i.",
+   "[½ mark] Children IAIB (AB), IAi (A), IBi (B), ii (O)."
+  ],
+  "figure": "table of ABO genotypes with red cell antigens and phenotypes",
+  "figurePage": 19,
+  "notes": "Same printed question as C12B-PYQ-2025-57-5-2-23; answer, marking points and tags carried from that row."
  },
  {
   "id": "C12B-PYQ-2025-57-5-3-29",
@@ -490,6 +877,55 @@
   "finalAnswer": "Richness rises with explored area up to a limit; S = CAᶻ.",
   "solutionFigure": "NCERT Class 12 Biology, Chapter 13, figure showing the species area relationship: S = CAᶻ curve and log S = log C + Z log A straight line.",
   "notes": "Same printed question as C12B-PYQ-2025-57-5-1-32B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-32",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain how the process of RNA interference technology is used effectively to prevent infestation of the roots of tobacco plant by the nematode Meloidegyne incognitia.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Agrobacterium delivers nematode genes; dsRNA silences nematode mRNA; parasite dies.",
+  "solutionSteps": [
+   "[1 mark] Nematode-specific genes were introduced into the host plant using Agrobacterium vectors.",
+   "[1 mark] The introduced DNA produced both sense and anti-sense RNA in the host cells.",
+   "[1 mark] Being complementary, the two RNAs formed a double stranded RNA (dsRNA).",
+   "[1 mark] The dsRNA initiated RNAi and silenced the specific mRNA of the nematode.",
+   "[1 mark] The parasite could not survive in a transgenic host expressing the specific interfering RNA."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-32B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32 OR",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Polymerase chain reaction (PCR)",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain how more than a billion copies of a fragment of DNA are formed using the technique of PCR.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Repeated cycles of denaturation, annealing and extension by Taq polymerase.",
+  "solutionSteps": [
+   "[1 mark] Denaturation: the strands of dsDNA are separated by heating (½ + ½).",
+   "[1 mark] Annealing: two sets of primers bind for in vitro synthesis of multiple copies of the gene of interest (½ + ½).",
+   "[2 marks] Extension: the thermostable Taq polymerase, isolated from Thermus aquaticus, extends the primers using the deoxyribonucleotides provided and the genomic DNA as template (½ × 4).",
+   "[1 mark] Amplification: replication is repeated many times to give more than a billion copies (½ + ½)."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-5-3-33",

@@ -31,6 +31,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-06; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-1-2-02",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q2",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Select the option that has the correct sequence of events of human female reproductive cycle :\n(i) Secretion of FSH\n(ii) Ovulation\n(iii) Growth of corpus luteum\n(iv) Growth of follicle and oogenesis\n(v) Sudden increase in LH Options :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "i iii v iv ii",
+   "i iv v ii iii",
+   "iv i v iii ii",
+   "v ii iii iv i"
+  ],
+  "answer": "B",
+  "finalAnswer": "i iv v ii iii",
+  "solutionSteps": [
+   "[1 mark] i – iv – v – ii – iii. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-1-2-03",
   "source": "board",
   "session": "2024",
@@ -58,6 +86,62 @@
    "[1 mark] Lactobacillus obtains its food from the milk, so it is a heterotrophic bacterium. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-08; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-04",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q4",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The specific Bt toxin genes which protect the cotton plants against the cotton bollworms are : (A) Cry-I Ac and Cry-II Ab (B) Cry-I Ab and Cry-I Bc (C) Cry-II Ac and Cry-I Ac (D) Cry-II Ab and Cry-I Ab",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Cry-I Ac and Cry-II Ab",
+   "Cry-I Ab and Cry-I Bc",
+   "Cry-II Ac and Cry-I Ac",
+   "Cry-II Ab and Cry-I Ab"
+  ],
+  "answer": "A",
+  "finalAnswer": "Cry-I Ac and Cry-II Ab",
+  "solutionSteps": [
+   "[1 mark] cryIAc and cryIIAb control cotton bollworms. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-05",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q5",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genetic code and mutations",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Listed below are some amino acids and their corresponding mRNA codons :\nAmino acid | mRNA codons\nPhenylalanine | UUU\nLysine | AAG\nArginine | CGA\nAlanine | GCA\nSelect the DNA sequence that would code for the following polypeptide sequence :\nPolypeptide : Alanine – Arginine – Lysine – Phenylalanine",
+  "isCompetencyBased": true,
+  "competencyReason": "Derives a DNA sequence from a polypeptide using codons",
+  "options": [
+   "CGT GCT TTC AAA",
+   "CGT GCT TTC TTT",
+   "CGU GCU UUC AAA",
+   "CGU GCU UUC TTT"
+  ],
+  "answer": "A",
+  "finalAnswer": "CGT GCT TTC AAA",
+  "solutionSteps": [
+   "[1 mark] The DNA template complementary to GCA CGA AAG UUU is CGT GCT TTC AAA. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-1-2-06",
@@ -205,6 +289,62 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-04; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-1-2-11",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q11",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Polymerase chain reaction (PCR)",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Using a DNA template, how many new DNA molecules would be generated after 10 cycles of amplification in PCR ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies exponential doubling to PCR cycles",
+  "options": [
+   "512",
+   "1024",
+   "2048",
+   "256"
+  ],
+  "answer": "B",
+  "finalAnswer": "1024",
+  "solutionSteps": [
+   "[1 mark] 2¹⁰ = 1024. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-12",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q12",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: predation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Read the four statements given below and select the option having two correct statements :\n(i) A lion eating a deer and a sparrow feeding on grains are ecologically similar in being consumers.\n(ii) Predator starfish Pisaster helps in maintaining species diversity of some invertebrates.\n(iii) Predators ultimately lead to extinction of prey species.\n(iv) Production of chemicals nicotine and strychnine by plants are metabolic disorders. (A)\n(i) and\n(iii) (B)\n(ii) and\n(iv) (C)\n(i) and\n(ii) (D)\n(iii) and (iv)",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i) and (iii)",
+   "(ii) and (iv)",
+   "(i) and (ii)",
+   "(iii) and (iv)"
+  ],
+  "answer": "C",
+  "finalAnswer": "(i) and (ii)",
+  "solutionSteps": [
+   "[1 mark] Statements (i) and (ii) are correct. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-1-2-13",
   "source": "board",
   "session": "2024",
@@ -292,6 +432,57 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-14; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-1-2-16",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q16",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Gene therapy",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Functional ADA cDNA genes must be inserted in the lymphocytes at the early embryonic stage in gene therapy for ADA deficiency.\nReason (R) : Cells in the embryonic stage are immortal, differentiated and easy to manipulate.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true (for a permanent cure); R is false because embryonic cells are undifferentiated. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-17",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q17",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Apomixis, parthenocarpy and polyembryony",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Do you think apomixis can be compared to asexual reproduction ? Justify your answer. State the benefits of apomixis to the farmers.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Yes, no gametes or fertilisation; hybrid characters do not segregate, so seed can be reused.",
+  "solutionSteps": [
+   "[½ mark] Yes.",
+   "[½ mark] Apomixis is asexual reproduction: there is no formation of gametes and no fertilisation.",
+   "[1 mark] Benefits (½ + ½): no segregation of characters in the hybrid progeny, so farmers can keep sowing apomictic seeds year after year / need not buy costly hybrid seeds every year."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-1-2-18",
   "source": "board",
   "session": "2024",
@@ -302,40 +493,39 @@
   "section": "B",
   "marks": 2,
   "format": "VSA",
-  "difficulty": "Medium",
-  "bloomSkill": "Applying",
-  "questionText": "A farmer while working on his farm was bitten by a poisonous snake. He was rushed to a nearby health centre where the doctor gave him an injection to save his life.\n(i) What did the doctor inject and why ?\n(ii) Name the kind of immunity provided by this injection.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies passive immunisation to a snake bite case",
-  "finalAnswer": "Preformed antivenom antibodies, for a quick response; passive immunity",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) A farmer while working on his farm was bitten by a poisonous snake. He was rushed to a nearby health centre where the doctor gave him an injection to save his life.\n(i) What did the doctor inject and why ?\n(ii) Name the kind of immunity provided by this injection.",
+  "isCompetencyBased": false,
+  "competencyReason": "Applies passive immunity to a snakebite case",
+  "finalAnswer": "Preformed antivenom antibodies for a quick response; passive immunity.",
   "solutionSteps": [
-   "[½ mark] (i) Readymade (preformed) antibodies or antitoxins against the snake venom were injected.",
-   "[1 mark] (i) A quick immune response is required in this case.",
+   "[½ mark] (a)(i) Readymade (preformed) antibodies or antitoxins against the snake venom,",
+   "[1 mark] because a quick immune response is required.",
    "[½ mark] (ii) Passive immunity."
-  ],
-  "notes": "Same printed question as C12B-PYQ-2024-57-1-1-20; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-1-2-18B",
   "source": "board",
   "session": "2024",
   "qNo": "Q18 OR",
-  "chapter": "Chapter-8: Microbes in Human Welfare",
-  "subtopic": "Microbes as bio-control agents",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: predation",
   "inSyllabus2026_27": true,
   "section": "B",
   "marks": 2,
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Why do organic farmers not recommend complete eradication of insect pests ? Explain giving reason.",
+  "questionText": "(b) Why do organic farmers not recommend complete eradication of insect pests ? Explain giving reason.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
-  "finalAnswer": "Without pests their beneficial predators and parasites cannot survive; biodiversity furthers health",
+  "finalAnswer": "Pests sustain beneficial predators and parasites.",
   "solutionSteps": [
-   "[2 marks] Organic farmers hold that complete eradication of pests is not only possible but also undesirable, because without them the beneficial predatory and parasitic insects that depend on them as food or hosts will not survive / a key belief is that biodiversity furthers health: greater biodiversity leads to a more sustainable ecosystem."
+   "[2 marks] (b) Complete eradication is not only impossible but undesirable: without the pests, beneficial predatory and parasitic insects that depend on them as food or hosts would not survive / biodiversity furthers health, and greater biodiversity makes a more sustainable ecosystem."
   ],
-  "notes": "The scheme follows NCERT Ch 8 word for word (\"not only possible, but also undesirable\"). One total of 2 marks for the explanation. Same printed question as C12B-PYQ-2024-57-1-1-20B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "The scheme prints 'not only possible but also undesirable'; 'impossible' is meant."
  },
  {
   "id": "C12B-PYQ-2024-57-1-2-19",
@@ -361,8 +551,7 @@
    "[½ mark] They passed this acquired character of elongated neck to succeeding generations, and slowly over the years all future generations had long necks."
   ],
   "figure": "a series of giraffe-like animals with progressively longer necks, feeding on the ground and then on taller trees",
-  "figurePage": 11,
-  "notes": "Same printed question as C12B-PYQ-2024-57-1-1-18; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2024-57-1-1-18; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2024-57-1-1-18."
  },
  {
   "id": "C12B-PYQ-2024-57-1-2-20",
@@ -388,6 +577,29 @@
    "[½ mark] It is called the test tube baby programme because the initial process is carried out in the laboratory (in vitro)."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-19; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-21",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q21",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Loss of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "A specific plant species was introduced into Australia in 1920 and later it became invasive spreading over millions of hectares of rangeland.\n(a) Name the plant that was introduced into Australia and mention the reason for its uncontrollable growth.\n(b) State how its spread was eventually brought under control.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Opuntia, with no natural predator; controlled by a cactus-feeding moth.",
+  "solutionSteps": [
+   "[½ mark] (a) Prickly pear cactus (Opuntia).",
+   "[½ mark] As an exotic species it had no natural predators, so it became invasive.",
+   "[1 mark] (b) By introducing a cactus-feeding predator (a moth) from its natural habitat."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-1-2-22",
@@ -521,6 +733,33 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-23; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-1-2-26",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q26",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Given below is a picture that shows the magnified blood smear of a patient under a microscope.\n(a) Name the disease the blood smear is indicative of. Write the symptoms of the disease and its cause.\n(b) Explain the inheritance pattern of the disease with the help of a suitable cross.",
+  "isCompetencyBased": true,
+  "competencyReason": "Diagnoses a disorder from a blood smear image",
+  "finalAnswer": "Sickle-cell anaemia; autosomal recessive; carrier × carrier gives 1 normal : 2 carrier : 1 affected.",
+  "solutionSteps": [
+   "[½ mark] (a) Sickle cell anaemia.",
+   "[½ mark] Cause: substitution of glutamic acid by valine at the sixth position of the β-globin chain (GAG to GUG). Symptoms: RBCs change from biconcave discs to elongated sickle shape, causing anaemia, tiredness and breathlessness. (½ is given if either cause or symptom is correct.)",
+   "[½ mark] (b) Autosomal recessive disorder controlled by a pair of alleles, Hbᴬ and Hbˢ.",
+   "[½ mark] Cross: HbᴬHbˢ (carrier male) × HbᴬHbˢ (carrier female).",
+   "[1 mark] Progeny: HbᴬHbᴬ normal, two HbᴬHbˢ carriers, HbˢHbˢ affected."
+  ],
+  "figure": "magnified blood smear showing normal discs and elongated sickle-shaped red blood cells",
+  "figurePage": 15
+ },
+ {
   "id": "C12B-PYQ-2024-57-1-2-27",
   "source": "board",
   "session": "2024",
@@ -547,6 +786,29 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-1-2-28",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q28",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Productivity",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) State what is primary productivity and mention its units.\n(b) Some ecologists observed that primary productivity of a place in Rajasthan was low as compared to a particular place in Kerala. Explain why.",
+  "isCompetencyBased": false,
+  "competencyReason": "Explains a productivity difference between two real places",
+  "finalAnswer": "Biomass per area per time; Rajasthan is limited by water, nutrients, species and temperature.",
+  "solutionSteps": [
+   "[1 mark] (a) Primary productivity: the amount of biomass or organic matter produced per unit area over a time period by plants during photosynthesis / the rate of biomass production by producers.",
+   "[½ mark] Units: g m⁻² or kcal m⁻² (as a rate, g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹).",
+   "[1½ marks] (b) Any three (½ each) for Rajasthan: fewer plant species / lower availability of nutrients / lower photosynthetic capacity of the plants / unfavourable environment such as water scarcity or high temperature."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-1-2-29",
   "source": "board",
   "session": "2024",
@@ -570,10 +832,9 @@
    "[1 mark] (c) Any two: restriction endonuclease / DNA ligase / Taq DNA polymerase. OR (c) Insertional inactivation of the gene coding for β-galactosidase gives colourless (recombinant) bacterial colonies."
   ],
   "figure": "plasmid with ampicillin and tetracycline resistance genes, a recombinant plasmid, and replica plating from Plate M (colonies 1 to 5) to Plate N with tetracycline and ampicillin",
-  "figurePage": 17,
   "pinEligible": false,
   "pinNote": "key-doubtful",
-  "notes": "Official: for (b) the scheme says \"Award 2 marks to each student\", so the part is defective as printed (the figure shows no insertion site). A colony with an insert in tetR would also need ampR to be called a transformant, as the scheme assumes. Same printed question as C12B-PYQ-2024-57-1-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read.",
+  "notes": "Official: for (b) the scheme says \"Award 2 marks to each student\", so the part is defective as printed (the figure shows no insertion site). A colony with an insert in tetR would also need ampR to be called a transformant, as the scheme assumes. Same printed question as C12B-PYQ-2024-57-1-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2024-57-1-1-30.",
   "keyNote": "Official CBSE key differs: for (b) the scheme says \"Award 2 marks to each student\" and prints no answer: the part is faulty as printed, so the question is for practice only"
  },
  {
@@ -657,6 +918,54 @@
    "[1 mark] (ii) Glomus (fungus) lives in symbiotic association with roots of higher plants, absorbs phosphorus from soil and passes it to the plant. (Alternative: cyanobacteria such as Anabaena, Nostoc, Oscillatoria add organic matter to the soil and increase fertility in paddy fields; any two.)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-33B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-32",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q32",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Many patterns of inheritance deviate considerably from the pattern of inheritance as explained by Mendel. List any four such inheritance patterns and explain any three with the help of an example each.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Incomplete dominance, co-dominance, pleiotropy, polygenic inheritance, linkage.",
+  "solutionSteps": [
+   "[2 marks] (a) Any four (½ each): incomplete dominance / co-dominance / pleiotropy / polygenic inheritance / linkage.",
+   "[1 mark] First explanation with example (½ + ½): incomplete dominance: the F1 is in between the parents (snapdragon / 4 o’clock plant / dog flower).",
+   "[1 mark] Second (½ + ½): co-dominance: in AB blood group both Iᴬ and Iᴮ express themselves.",
+   "[1 mark] Third (½ + ½): pleiotropy (one gene controls many characters, e.g. phenylketonuria) / polygenic inheritance (three or more genes control one trait, e.g. skin colour) / linkage (closely linked genes do not assort independently, e.g. eye and body colour in fruit fly)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-32B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q32 OR",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "(b) (i) Construct a transcription unit with a coding strand given below with proper labelling :\nA T G C T G A T G C G A\n(ii) When does a coding strand become a template strand ?\n(iii) Why does a double-helix DNA molecule transcribe into a single-stranded RNA molecule ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Constructs a transcription unit from a given sequence",
+  "finalAnswer": "Promoter–gene–terminator; swapping promoter and terminator; two templates would give dsRNA or two proteins.",
+  "solutionSteps": [
+   "[2 marks] (b)(i) Labelled transcription unit (½ × 4): promoter at the 5′ end of the coding strand, structural gene, terminator, with the template (3′ → 5′, complementary) and coding (5′ → 3′) strands marked. (authored)",
+   "[1 mark] (ii) By switching the positions of the promoter and terminator the coding strand becomes the template strand.",
+   "[2 marks] (iii) Any two (1 × 2): two templates would give complementary RNAs that form dsRNA and prevent translation / they would give RNAs of different sequence and so two proteins from one segment, complicating information transfer / a single-stranded RNA is needed for translation."
+  ],
+  "notes": "The scheme answers (b)(i) with a drawing only; the label list is authored."
  },
  {
   "id": "C12B-PYQ-2024-57-1-2-33",

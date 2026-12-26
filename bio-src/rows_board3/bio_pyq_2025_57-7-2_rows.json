@@ -1,5 +1,64 @@
 [
  {
+  "id": "C12B-PYQ-2025-57-7-2-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Cloning vectors",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "pBR which is frequently used as a vector for cloning gene in E. coli is a/an :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Original bacterial plasmid",
+   "Modified bacterial plasmid",
+   "Viral genome",
+   "Transposon"
+  ],
+  "answer": "B",
+  "finalAnswer": "Modified bacterial plasmid",
+  "solutionSteps": [
+   "[1 mark] A modified bacterial plasmid. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-02",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q2",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Types of natural selection",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The given graph shows the range of variation among population members, for a trait determined by multiple genes. If this population is subjected to disruptive selection for several generations, which of the following distributions is most likely to result ?\nChoose the correct option :",
+  "isCompetencyBased": true,
+  "competencyReason": "Predicts the distribution after a type of selection from graphs",
+  "options": [
+   "a lower, broader single peak",
+   "a narrower, taller single peak",
+   "a curve with two separate peaks",
+   "a single peak shifted to one side"
+  ],
+  "answer": "C",
+  "finalAnswer": "a curve with two separate peaks",
+  "solutionSteps": [
+   "[1 mark] Disruptive selection favours both extremes, giving two peaks. (authored)"
+  ],
+  "figure": "graph of population against trait value and four option graphs (A) to (D)",
+  "figurePage": 5,
+  "notes": "The printed options are graphs; they are described in words here."
+ },
+ {
   "id": "C12B-PYQ-2025-57-7-2-03",
   "source": "board",
   "session": "2025",
@@ -27,6 +86,62 @@
    "[1 mark] Macrophages are phagocytic cells; they do not secrete mucus. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-08; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-04",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q4",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Oogenesis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "During the process of oogenesis in human female, the primary oocyte results in the formation of which of the following ?\nChoose the correct option.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Unequal cells – a smaller haploid secondary oocyte and a larger diploid polar body",
+   "Unequal cells – a larger haploid secondary oocyte and a smaller haploid polar body",
+   "Unequal cells – a smaller diploid secondary oocyte and a larger haploid polar body",
+   "Equal cells – a haploid secondary oocyte and a haploid polar body"
+  ],
+  "answer": "B",
+  "finalAnswer": "Unequal cells – a larger haploid secondary oocyte and a smaller haploid polar body",
+  "solutionSteps": [
+   "[1 mark] A large haploid secondary oocyte and a small haploid polar body. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-05",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q5",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "A dwarf pea plant was treated with gibberellic acid and it becomes as tall as a tall pea plant. If these treated pea plants are crossed with pure tall pea plants, the phenotypic ratio in F1 generation will be :",
+  "isCompetencyBased": true,
+  "competencyReason": "Separates phenotype change from genotype in a cross",
+  "options": [
+   "All tall",
+   "50% tall, 50% dwarf",
+   "75% tall, 25% dwarf",
+   "25% tall, 75% dwarf"
+  ],
+  "answer": "A",
+  "finalAnswer": "All tall",
+  "solutionSteps": [
+   "[1 mark] The treatment does not change the genotype (tt); tt × TT gives all Tt, tall. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-7-2-06",
@@ -85,6 +200,90 @@
    "[1 mark] Morphine is a very effective sedative and painkiller, useful in patients who have undergone surgery. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-03; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-08",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q8",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Concept of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "India has only 2·4% of the world’s land area but its share of the global species diversity is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "8·1%",
+   "12·9%",
+   "7·3%",
+   "5·1%"
+  ],
+  "answer": "A",
+  "finalAnswer": "8·1%",
+  "solutionSteps": [
+   "[1 mark] 8·1 per cent. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-09",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q9",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes as bio-control agents",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Name the microbe that is used as biocontrol agent for controlling pest butterfly caterpillars :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Streptococcus spp.",
+   "Trichoderma spp.",
+   "Bacillus thuringiensis",
+   "Saccharomyces cerevisiae"
+  ],
+  "answer": "C",
+  "finalAnswer": "Bacillus thuringiensis",
+  "solutionSteps": [
+   "[1 mark] Bacillus thuringiensis. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-10",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q10",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Energy flow",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Study the table given below showing the relationship between organism, its trophic level and kind of food chain it belongs to.\nOrganism / Trophic level / Food chain : Eagle – P – Grazing; Earthworm – Primary consumer – Q; Frog – R – Grazing.\nSelect the option that correctly identifies P, Q and R (given as P, Q, R).",
+  "isCompetencyBased": true,
+  "competencyReason": "Completes a table on trophic levels",
+  "options": [
+   "Top Carnivore, Detritus, Secondary Consumer",
+   "Top Carnivore, Detritus, Primary Consumer",
+   "Scavenger, Grazing, Secondary Consumer",
+   "Scavenger, Grazing, Producer"
+  ],
+  "answer": "A",
+  "finalAnswer": "Top Carnivore, Detritus, Secondary Consumer",
+  "solutionSteps": [
+   "[1 mark] P top carnivore, Q detritus, R secondary consumer. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-7-2-11",
@@ -203,6 +402,34 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-13; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-7-2-15",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q15",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex determination in humans, birds and honey bee",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Assertion (A) : Human male is referred to as heterogametic.\nReason (R) : The male produces millions of sperms of the same kind.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false, since males produce two kinds of sperm (X and Y). (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-7-2-16",
   "source": "board",
   "session": "2025",
@@ -232,6 +459,52 @@
   "notes": "R is a general statement rather than a strict explanation; A is the official key. R is true but hardly explains A; the official key is A. Same printed question as C12B-PYQ-2025-57-7-1-14; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read.",
   "pinEligible": false,
   "pinNote": "key-doubtful"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-17",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Biotechnology has helped farmers to get pest-resistant cotton plants. Explain the technique adopted along with its mode of action.",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains a technique and its action for a farm problem",
+  "finalAnswer": "Bt cry gene; protoxin activated in the alkaline gut, lyses midgut cells.",
+  "solutionSteps": [
+   "[½ mark] The cry gene from Bacillus thuringiensis has been introduced into cotton plants.",
+   "[½ mark] The gene produces an inactive toxin protein (protoxin).",
+   "[½ mark] When the insect ingests it, it is converted into active toxin due to the alkaline pH of the insect gut.",
+   "[½ mark] It binds to midgut epithelial cells and creates pores, causing cell swelling, lysis and death of the insect."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-17B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17 OR",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Biotechnology in health: molecular diagnosis",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain any two molecular diagnostic techniques that help to detect pathogens from suspected patient.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "PCR and ELISA (or probe hybridisation).",
+  "solutionSteps": [
+   "[1 mark] First technique explained: PCR, detects bacterial or viral pathogens present in very low concentration, giving early detection / a probe hybridised to complementary DNA followed by autoradiography detects mutated genes in suspected cancer patients / ELISA, based on antigen-antibody interaction, detects the antigen or the antibodies against it.",
+   "[1 mark] Second technique explained, from the same list."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-7-2-18",
@@ -350,6 +623,28 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-19; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-7-2-21",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q21",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Linkage and crossing over",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "(a) Write the scientific name of the fruit fly.\n(b) Why did Morgan prefer to work with fruit flies for his experiments ? State two reasons.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Drosophila melanogaster; short life cycle and many progeny.",
+  "solutionSteps": [
+   "[1 mark] (a) Drosophila melanogaster.",
+   "[1 mark] (b) Any two (½ × 2): grown on a simple synthetic medium; life cycle of two weeks; a single mating produces many flies; clear difference between male and female; many hereditary variations visible under low power microscopes."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-7-2-22",
   "source": "board",
   "session": "2025",
@@ -373,6 +668,55 @@
   "finalAnswer": "GFC (aquatic) starts with producers; DFC (terrestrial) starts with detritus.",
   "keyNote": "Official CBSE key differs: the scheme's first difference says more energy flows through the grazing chain and less through the detritus chain; this holds only for aquatic ecosystems.",
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-23",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q23",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Name the process involved in the production of nematode-resistant tobacco plants, using genetic engineering. Explain the strategy adopted to develop such plants.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "RNAi; dsRNA from introduced genes silences nematode mRNA.",
+  "solutionSteps": [
+   "[1 mark] The process is RNA interference (RNAi).",
+   "[½ mark] Using Agrobacterium vectors, nematode-specific genes were introduced into the host plant.",
+   "[½ mark] The introduced DNA produced both sense and anti-sense RNA in the host cells.",
+   "[½ mark] The complementary RNAs formed a double stranded RNA that initiated RNAi.",
+   "[½ mark] This silenced the specific mRNA of the nematode, leading to its death in the transgenic host."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-24",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q24",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Structure of DNA and RNA",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The base sequence in one of the strands of DNA is :\n‘TAGCATGAT’\n(a) Give the base sequence of its complementary strand.\n(b) How are these base pairs held together in DNA molecule ?\n(c) Explain the base complementarity rule. Name the scientist who framed this rule.",
+  "isCompetencyBased": false,
+  "competencyReason": "Applies base pairing to a given sequence",
+  "finalAnswer": "ATCGTACTA; hydrogen bonds; Chargaff’s rule.",
+  "solutionSteps": [
+   "[1 mark] (a) ATCGTACTA.",
+   "[1 mark] (b) By weak hydrogen bonds: A pairs with T by two hydrogen bonds and G pairs with C by three.",
+   "[½ mark] (c) In double stranded DNA the ratios of adenine to thymine and of guanine to cytosine are constant and equal to one.",
+   "[½ mark] Erwin Chargaff."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-7-2-25",
@@ -522,6 +866,62 @@
   "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
   "figurePage": 21,
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-31",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "(i) What is a test cross ? How can we find out the zygosity of a plant by the use of test cross ?\n(ii) Why are human females rarely haemophilic ? Explain with the help of a cross. Under what conditions can a haemophilic female be born ? How do haemophilic patients suffer ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Uses crosses to find genotype and explain inheritance",
+  "finalAnswer": "Test cross with recessive parent; females need two Xh; non-stop bleeding.",
+  "solutionSteps": [
+   "[½ mark] (i) A test cross determines the unknown genotype of an organism showing the dominant phenotype by crossing it with a recessive parent.",
+   "[1 mark] If the progeny show a 1 : 1 ratio of dominant to recessive phenotype, the plant is heterozygous (e.g. Vv) (½ + ½).",
+   "[1 mark] If all progeny show the dominant phenotype, the plant is homozygous (e.g. VV) (½ + ½).",
+   "[½ mark] (ii) Haemophilia is a sex linked recessive trait; a haemophilic female needs a mother who is at least a carrier and a haemophilic father.",
+   "[½ mark] Cross: carrier mother XXh × haemophilic father XhY.",
+   "[½ mark] Progeny: XXh (carrier female), XY (normal male), XhXh (haemophilic female), XhY (haemophilic male).",
+   "[½ mark] A haemophilic female is born when both X chromosomes carry the haemophilic gene (XhXh).",
+   "[½ mark] Patients suffer because blood clotting is affected: a simple cut results in non-stop bleeding."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-31B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Gene expression and regulation: lac operon",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Name the two events ‘a’ and ‘c’ shown in the diagram below.\n(i) Mention where in the cell these events take place.\n(ii) Explain the changes taking place during event ‘b’ and mention why these are needed.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a flow diagram of gene expression",
+  "finalAnswer": "Transcription (nucleus), translation (cytoplasm); splicing, capping and tailing.",
+  "solutionSteps": [
+   "[1 mark] a is transcription and c is translation (½ + ½).",
+   "[1 mark] (i) ‘a’ occurs in the nucleus and ‘c’ in the cytoplasm (½ + ½).",
+   "[1 mark] (ii) Splicing: removal of introns and joining of exons of the primary transcript (½ + ½).",
+   "[½ mark] Capping: methyl guanosine triphosphate is added at the 5′ end.",
+   "[½ mark] Tailing: 200 – 300 adenylate residues are added at the 3′ end.",
+   "[1 mark] These changes are needed to turn the primary transcript (hnRNA) into a functional mRNA ready to make proteins."
+  ],
+  "figure": "diagram of a split gene, primary transcript, mature mRNA and protein with events a, b and c",
+  "figurePage": 23
  },
  {
   "id": "C12B-PYQ-2025-57-7-2-32",

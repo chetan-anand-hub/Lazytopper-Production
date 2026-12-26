@@ -1,0 +1,94 @@
+[
+ {
+  "id": "C12B-PYQ-2022-57-3-2-04",
+  "source": "board",
+  "qNo": "Q4",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in sewage treatment",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "What are flocs? State their role in biological treatment of sewage.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Flocs are masses of bacteria associated with fungal filaments that form mesh-like structures.",
+   "[1 mark] They consume the major part of the organic matter in the effluent and so lower its BOD significantly."
+  ],
+  "finalAnswer": "Flocs are masses of bacteria associated with fungal filaments that form mesh-like structures. They consume the major part of the organic matter in the effluent and so lower its BOD significantly."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-2-05",
+  "source": "board",
+  "qNo": "Q5",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "How are 'in-situ' and 'ex-situ' approaches of biodiversity conservations different from each other?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] In situ conservation protects the whole ecosystem and its biodiversity at all levels in their natural habitat.",
+   "[1 mark] Ex situ conservation takes threatened animals and plants out of their natural habitat into special settings where they are protected and given special care."
+  ],
+  "finalAnswer": "In situ conservation protects the whole ecosystem and its biodiversity at all levels in their natural habitat. Ex situ conservation takes threatened animals and plants out of their natural habitat into special settings where they are protected and given special care."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-2-07",
+  "source": "board",
+  "qNo": "Q7",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Restriction endonucleases are used in genetic engineering to form recombinant DNA. Explain only with the help of a flow chart the steps carried in the formation of a recombinant DNA.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] The same restriction endonuclease cuts both the vector DNA and the foreign DNA at its specific site, a little away from the centre of the palindrome.",
+   "[1 mark] This leaves single-stranded overhangs, the sticky ends, on the cut DNA.",
+   "[1 mark] DNA ligase joins the fragments at the sticky ends to form recombinant DNA."
+  ],
+  "finalAnswer": "The same restriction endonuclease cuts both the vector DNA and the foreign DNA at its specific site, a little away from the centre of the palindrome. This leaves single-stranded overhangs, the sticky ends, on the cut DNA. DNA ligase joins the fragments at the sticky ends to form recombinant DNA."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-2-10",
+  "source": "board",
+  "qNo": "Q10",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Cancer",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Explain the property of contact inhibition and its effect on normal human cells and cancerous cells.\n(b) Why are biological modifiers like a-interferon required for cancer treatment? How do they act to treat the disease?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] (a) Contact inhibition is the property by which contact with other cells stops a normal cell's growth.",
+   "[½ mark] Normal cells stop growing when they touch other cells.",
+   "[½ mark] Cancer cells have lost this property and keep dividing to form tumours.",
+   "[½ mark] (b) Alpha-interferon activates the patient's immune system.",
+   "[½ mark] The activated immune system helps destroy the tumour."
+  ],
+  "finalAnswer": "(a) Contact inhibition is the property by which contact with other cells stops a normal cell's growth. Normal cells stop growing when they touch other cells. Cancer cells have lost this property and keep dividing to form tumours. (b) Alpha-interferon activates the patient's immune system. The activated immune system helps destroy the tumour."
+ }
+]

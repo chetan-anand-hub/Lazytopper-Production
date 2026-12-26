@@ -1,0 +1,166 @@
+@m1 M U 6 c
+w Polyspermy is blocked by changes induced in the zona pellucida once a sperm touches it. The other statements are standard textbook facts, and the Exemplar key takes (c) as the incorrect one.
+pin key-doubtful statement (c) is substantially what NCERT says, so none of the four is clearly incorrect
+@m2 H N 5 d
+w Progesterone, secreted by the corpus luteum, is high in the post-ovulatory (luteal) phase. Oogonia are not formed after birth and sperms from the seminiferous tubules are not yet highly motile.
+pin two-correct-options option (a), high estrogen triggering the ovulatory surge, is also physiologically true
+@m3 E U 1 d
+w Rete testis, vasa efferentia and epididymis are male ducts; the isthmus is part of the oviduct.
+@m4 E R 1 b
+w Seminal plasma comes from the seminal vesicles, prostate and bulbourethral glands, not from the urethra.
+@m5 E R 3 a
+w Spermiation is the release of sperms from the seminiferous tubules.
+@m6 M U 5 b
+w The Graafian follicle matures just before ovulation, which occurs about the 14th day, so it is present around days 11 to 17.
+@m7 E U 6 a
+w The acrosomal reaction is set off when the sperm contacts the zona pellucida of the ovum.
+@m8 E R 1 b
+w The male accessory glands are the seminal vesicles, prostate and bulbourethral glands; the ampulla is part of the oviduct.
+@m9 M U 3 c
+w Secondary spermatocytes are haploid (23 chromosomes) and complete the second meiotic division to give spermatids.
+@m10 E R 3 b
+w Head carries the genetic material, the middle piece supplies energy, the acrosome holds enzymes and the tail gives motility.
+@m11 E U 4 c
+w The secondary oocyte is formed after meiosis I and is haploid with 23 chromosomes; spermatogonia, oogonia and zygote are diploid.
+@m12 E R 7 b
+w Trophoblast is the outer layer that attaches to the endometrium, cleavage is mitotic division of the zygote, the inner cell mass becomes the embryo and implantation is embedding of the blastocyst.
+@m13 E R 8 d
+w The placenta secretes hCG, estrogens and progesterone; LH comes from the pituitary.
+@m14 E R 1 b
+w The vas deferens joins the duct of the seminal vesicle and opens into the urethra as the ejaculatory duct.
+@m15 E R 1 c
+w The urethral meatus is the external opening of the urethra (urinogenital duct).
+@m16 E R 7 a
+w The morula is the solid ball of cells formed after the zygote and before the blastocyst.
+@m17 H N 6 c
+w The zona pellucida is the membrane around the ovum at ovulation; the corona radiata is a layer of follicle cells, not a membrane.
+kk
+k 
+pin key-doubtful the key counts the corona radiata, the outermost cellular layer, as the cover; the wording says membranous
+@m18 E U 1 a
+w Labia minora are part of the external genitalia; fimbriae, infundibulum and isthmus are parts of the oviduct.
+@v1 1 E U 8
+p1 Gametogenesis → insemination → fertilisation → implantation → gestation → parturition.
+@v2 1 E R 1
+t The path of sperm transport is given below. Provide the missing steps in blank boxes.
+t Seminiferous tubules → rete testis → ______ → epididymis → ______ → urethra
+fig Flow chart of sperm transport from seminiferous tubules to urethra with two blank boxes
+box 3 4 198 660 516 732
+a1 The first blank is vasa efferentia and the second is vas deferens.
+@v3 1 E U 1
+p1 The cervix helps regulate the passage of sperms into the uterus and, with the vagina, forms the birth canal that facilitates parturition.
+@v4 2 M U 5
+p1 During pregnancy the levels of progesterone and estrogens remain high.
+p1 These suppress the gonadotropins needed for the development of new follicles, so a new menstrual cycle cannot start.
+@v5 1 E U 1
+t Female reproductive organs and associated functions are given below in column A and B. Fill the blank boxes.
+t Column A | Column B
+t Ovaries | Ovulation
+t Oviduct | a ______
+t b ______ | Pregnancy
+t Vagina | Birth
+p1 a: Fertilisation; b: Uterus.
+@v6 2 E R 9
+a1 The signals for parturition originate from the fully developed foetus and the placenta (not from the mother alone).
+a1 The main hormone is oxytocin, released from the maternal pituitary, which causes strong uterine contractions.
+@v7 2 E U 3
+a1 Sperms from the testis are temporarily stored in the epididymis.
+a1 There they mature and gain motility and the ability to fertilise.
+@v8 2 M R 3
+a1 GnRH from the hypothalamus stimulates the anterior pituitary to release LH and FSH.
+a1 LH acts on the Leydig cells of the testis to secrete androgens, and FSH acts on Sertoli cells to secrete factors needed for spermiogenesis; androgens stimulate spermatogenesis.
+@v9 2 M R 4
+t The mother germ cells are transformed into a mature follicle through series of steps. Provide the missing steps in the blank boxes.
+t Oogonia → ______ → Primary follicle → ______ → ______ → Mature or Graafian follicle
+fig Flow chart from oogonia to Graafian follicle with three blank boxes
+box 3 5 84 490 432 546
+a2 In order: primary oocyte (between oogonia and primary follicle), then secondary follicle and tertiary follicle.
+@v10 1 E U 6
+p1 The number is halved during gametogenesis (meiosis) and the 2n number is restored at fertilisation.
+@v11 2 M U 4
+a1 A primary oocyte is diploid and is formed from an oogonium; it stays arrested in prophase I of meiosis.
+a1 A secondary oocyte is haploid, formed when the primary oocyte completes meiosis I in the tertiary follicle, along with the first polar body.
+@v12 1 M U 6
+a1 It is the site in the oviduct where the ovum and sperms meet and fertilisation takes place.
+@v13 2 M U 6
+a1 When one sperm comes in contact with the zona pellucida, it induces changes in the membrane.
+a1 These changes block the entry of additional sperms, so only one sperm fertilises the ovum.
+@v14 1 E U 5
+p1 The LH surge induces rupture of the Graafian follicle, that is, ovulation.
+@v15 1 E R 3
+a1 Meiosis II (the second meiotic division).
+@s1 2 E U 5
+p1 Menarche is the beginning of the menstrual cycle and indicates that sexual maturity has been attained.
+p1 Menopause is the stopping of menstruation and of gamete production; it marks the end of the reproductive (fertile) life of a female.
+@s2 2 E R 6
+a1 (a) Two spermatozoa are formed from one secondary spermatocyte.
+a1 (b) The first cleavage of the zygote takes place in the oviduct (isthmus), while the zygote moves towards the uterus.
+@s3 3 H N 8
+a1 After ovulation the corpus luteum secretes progesterone, which maintains the endometrium.
+a1 In pregnancy the embryo and placenta secrete hCG, which keeps the corpus luteum active, so it has a long life and goes on secreting progesterone.
+a1 Without fertilisation no hCG is produced, so the corpus luteum degenerates after about 10-12 days, the endometrium breaks down and menstruation follows.
+k the printed model answer attributes this to a neural signal from the endometrium to the hypothalamus; NCERT explains it by hormones (hCG)
+c Explains why the life of the corpus luteum differs in two situations
+@s4 3 M U 9
+a1 Signals from the fully developed foetus and the placenta induce mild uterine contractions; this is called the foetal ejection reflex.
+a1 The reflex triggers release of oxytocin from the maternal pituitary, which makes the uterine muscles contract strongly; the contractions stimulate still more oxytocin.
+a1 This positive feedback gives stronger and stronger contractions until the baby is expelled through the birth canal.
+@s5 2 E U 8
+p1 The placenta facilitates the supply of oxygen and nutrients to the embryo.
+p1 It also removes carbon dioxide and excretory wastes produced by the embryo.
+@s6 2 E U 10
+a1 The first milk, colostrum, is rich in antibodies (IgA) that give the new-born passive immunity against infections.
+a1 Breast milk also provides the nutrients essential for the growth and health of the infant.
+@s7 3 M U 5
+p1 In the ovary, the primary follicles grow and become a fully mature Graafian follicle.
+p1 The growing follicles secrete estrogens.
+p1 In the uterus, the endometrium regenerates through proliferation.
+@s8 3 M P 5
+t Given below is a flow chart showing ovarian changes during menstrual cycle. Fill in the spaces giving the name of the hormones responsible for the events shown.
+t Primary follicle —(a)→ Graafian follicle —(b)→ Ova —(c)→ Corpus luteum
+fig Flow chart of ovarian changes with hormones a, b and c to be named
+box 3 6 282 444 426 576
+p1 a: FSH (with estrogen).
+p1 b: LH.
+p1 c: Progesterone.
+@s9 3 M R 4
+a1 Diagram: flow chart of oogenesis: oogonia → primary oocyte → (meiosis I) secondary oocyte and first polar body → (meiosis II) ovum and second polar body.
+a1 Labels: foetal life (mitosis, oogonia; primary oocyte arrested in prophase I), puberty (meiosis I completed in the tertiary follicle), fertilisation (meiosis II completed).
+a1 Chromosome number: oogonia and primary oocyte are 2n; secondary oocyte, polar bodies and ovum are n.
+draw NCERT Class 12 Biology Ch 2, Figure 2.8 (b) (schematic representation of oogenesis): oogonia, primary oocyte, secondary oocyte, polar bodies, ovum, with the stages of life and ploidy.
+@s10 3 M U 4
+a1 In the primary follicle each primary oocyte is surrounded by a single layer of granulosa cells; it then gets more layers of granulosa cells and a new theca, becoming a secondary follicle.
+a1 The secondary follicle becomes a tertiary follicle with a fluid-filled antrum and theca interna and externa; here the primary oocyte completes meiosis I to give a secondary oocyte and first polar body.
+a1 The tertiary follicle enlarges into the Graafian follicle, in which the secondary oocyte forms a zona pellucida around it; the follicle then ruptures at ovulation.
+@l1 5 M U 5
+p1 The menstrual cycle is regulated by the hypothalamus through the pituitary; towards the end of the menstrual phase pituitary FSH gradually increases and follicles develop in the ovary.
+p1 As the follicles mature they secrete more and more estrogen, which regenerates the endometrium.
+p1 High estrogen leads to a surge of gonadotropins; LH and FSH reach a peak at mid-cycle and the LH surge causes ovulation.
+a1 After ovulation LH brings about luteinisation: the remaining follicle becomes the corpus luteum.
+a1 The main steroid then shifts from estrogen to progesterone (with some estrogen) from the corpus luteum, which maintains the endometrium for implantation.
+@l2 5 M N 4
+p1 In oogenesis the cytoplasm divides unequally, so that most of it is kept in one cell instead of being shared equally.
+p1 This lets the ovum keep food material to nourish the embryo in its early stages.
+a1 One primary oocyte therefore gives only one functional ovum and polar bodies, whereas one primary spermatocyte gives four equal sperms.
+a1 Oogenesis is discontinuous: it starts in foetal life, is arrested in prophase I until puberty, and meiosis II is completed only on sperm entry.
+a1 Spermatogenesis starts at puberty and runs continuously, producing millions of sperms throughout reproductive life.
+@l3 5 M U 7
+a1 Diagram: cleavage of the zygote in the oviduct: 2-celled, 4-celled and 8-celled stages, morula, blastocyst and implantation in the endometrium.
+a1 Labels: zygote, blastomeres, morula, trophoblast, inner cell mass, blastocyst, endometrium.
+a1 Cleavage: the zygote divides mitotically to form 2, 4, 8 and 16 daughter cells called blastomeres as it moves through the isthmus towards the uterus.
+a1 Morula: the embryo with 8 to 16 blastomeres; it divides further to become a blastocyst with an outer trophoblast and an inner cell mass.
+a1 Implantation: the trophoblast attaches to the endometrium, the inner cell mass differentiates as the embryo and the uterine cells divide rapidly and cover the blastocyst.
+draw NCERT Class 12 Biology Ch 2, Figure 2.11 (transport of ovum, fertilisation and passage of the growing embryo through the fallopian tube): zygote, cleavage stages, morula, blastocyst, implantation.
+@l4 5 M U 1
+a2 Diagram: diagrammatic sectional view of the female reproductive system with ovaries, oviducts (fimbriae, infundibulum, ampulla, isthmus), uterus (endometrium, myometrium, perimetrium), cervix, cervical canal and vagina.
+a1 Labels: ovary (production of gamete); ampullary-isthmic junction of the fallopian tube (fertilisation).
+a1 Labels: endometrium of the uterus (implantation); cervical canal and vagina (birth canal).
+a1 Also label: fimbriae, infundibulum, isthmus, uterine fundus and cervix.
+draw NCERT Class 12 Biology Ch 2, Figure 2.3 (a) (diagrammatic sectional view of the female reproductive system): ovary, fallopian tube parts, uterus layers, cervix, vagina.
+@l5 5 M R 10
+a1 Diagram: sectional view of a mammary gland showing mammary lobes, alveoli, mammary tubules, mammary duct, mammary ampulla, lactiferous duct, nipple, areola and fat.
+a1 Labels: mammary lobe, alveolus, mammary tubule, mammary duct, ampulla, lactiferous duct, nipple, areola.
+a1 Each breast has glandular tissue divided into 15-20 mammary lobes, with a variable amount of fat.
+a1 Each lobe has clusters of cells called alveoli, which secrete milk into their cavities (lumens).
+a1 Alveoli open into mammary tubules, which join to form a mammary duct; ducts form a wider mammary ampulla connected to the lactiferous duct through which milk is sucked out.
+draw NCERT Class 12 Biology Ch 2, Figure 2.4 (diagrammatic sectional view of the mammary gland): lobe, alveoli, tubules, mammary duct, ampulla, lactiferous duct, nipple, areola.

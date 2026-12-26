@@ -122,6 +122,62 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-4-1-08; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-4-3-05",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q5",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Mechanism of evolution: variation and natural selection",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Hugo de Vries proposed the mutation theory of organic evolution after his experiments on",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Garden pea",
+   "Evening primrose",
+   "Fruit fly",
+   "Four O’ clock plant"
+  ],
+  "answer": "B",
+  "finalAnswer": "Evening primrose",
+  "solutionSteps": [
+   "[1 mark] Evening primrose. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-06",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q6",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in food processing",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "A list of organisms is given in column ‘R’, whereas in column ‘S’ a list of products produced by them :\nColumn ‘R’ (Organisms) | Column ‘S’ (Products)\n(A) Lactobacillus | (i) Cheese\n(B) Saccharomyces cerevisiae | (ii) Curd\n(C) Aspergillus niger | (iii) Citric acid\n(D) Acetobacter aceti | (iv) Bread\n | (v) Acetic acid\nSelect the option where the organisms are correctly matched with the product.\n(Options list the product for (A), (B), (C), (D) in that order.)",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(ii), (i), (iii), (v)",
+   "(ii), (iv), (v), (iii)",
+   "(ii), (iv), (iii), (v)",
+   "(iii), (iv), (v), (i)"
+  ],
+  "answer": "C",
+  "finalAnswer": "(ii), (iv), (iii), (v)",
+  "solutionSteps": [
+   "[1 mark] Curd, bread, citric acid, acetic acid. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-4-3-07",
   "source": "board",
   "session": "2024",
@@ -180,6 +236,34 @@
   "figure": "diagram of the human female reproductive tract with magnified stages labelled (A) to (G)",
   "figurePage": 9,
   "notes": "Same printed question as C12B-PYQ-2024-57-4-1-02; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-09",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q9",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genome, Human and Rice Genome Projects",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The commonly used vector for human genome sequencing was/were :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Retrovirus",
+   "T-DNA",
+   "BAC and YAC",
+   "Plasmid Vector"
+  ],
+  "answer": "C",
+  "finalAnswer": "BAC and YAC",
+  "solutionSteps": [
+   "[1 mark] BAC and YAC. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-4-3-10",
@@ -389,6 +473,29 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-4-1-15; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-4-3-17",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q17",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Transgenic animals",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(a) Name the first developed transgenic cow.\n(b) Explain the improvement in the quality of the milk produced by it.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Rosie; milk with human alpha-lactalbumin.",
+  "solutionSteps": [
+   "[1 mark] (a) Rosie.",
+   "[1 mark] (b) Its milk contained human alpha-lactalbumin (2.4 g per litre), nutritionally more balanced than natural cow milk."
+  ],
+  "keyNote": "Official CBSE key differs: the scheme prints 24 g per litre; NCERT gives 2.4 g per litre."
+ },
+ {
   "id": "C12B-PYQ-2024-57-4-3-18",
   "source": "board",
   "session": "2024",
@@ -414,6 +521,28 @@
   "figure": "graph of uterine wall thickness against time (0 to 30 days) with two curves X and Y",
   "figurePage": 13,
   "notes": "Same printed question as C12B-PYQ-2024-57-4-1-17; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-19",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q19",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "HIV and AIDS",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Mention any two ways by which HIV and Hepatitis-B can be transmitted to a healthy person.\n(b) Why is an early detection of these diseases essential ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Shared needles, contaminated blood, mother to foetus; early treatment and prevention of spread.",
+  "solutionSteps": [
+   "[1 mark] (a) Any two (½ + ½): sharing injection needles or surgical instruments with an infected person / transfusion of contaminated blood / from an infected mother to the foetus through the placenta.",
+   "[1 mark] (b) For proper treatment and to prevent spread of the disease."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-4-3-20",
@@ -486,6 +615,54 @@
    "[½ mark] The cuckoo's egg resembles the crow's in size and colour, reducing the chance of its being detected and ejected."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-4-1-20B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-22",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q22",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Cloning vectors",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Draw a schematic diagram of the E.coli vector pBR 322 and mark the following in it :\n(a) ori\n(b) rop\n(c) ampicillin resistant gene\n(d) tetracycline-resistant gene\n(e) restriction site Bam HI\n(f) restriction site EcoRI",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "pBR322 map showing ori, rop, ampR, tetR, BamHI (in tetR) and EcoRI.",
+  "solutionSteps": [
+   "[3 marks] Circular map of pBR322 with each marked correctly (½ × 6): ori; rop; ampᴿ; tetᴿ; BamH I site within tetᴿ; EcoR I site outside the resistance genes. (authored)"
+  ],
+  "notes": "The scheme answers with a drawing only; the placement notes are from NCERT."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-23",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q23",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "How has the use of Agrobacterium as vector helped in controlling Meloidogyne incognita infestation in tobacco plants ? Explain in correct sequence.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Sense and antisense RNA → dsRNA → RNAi silences nematode mRNA.",
+  "solutionSteps": [
+   "[½ mark] Nematode-specific genes were introduced into the host plant (tobacco)",
+   "[½ mark] using Agrobacterium vectors.",
+   "[½ mark] The introduced DNA produced both sense and antisense RNA in host cells.",
+   "[½ mark] The two complementary RNAs formed double-stranded RNA.",
+   "[½ mark] This initiated RNAi and silenced the specific mRNA of the nematode,",
+   "[½ mark] thereby controlling the infestation."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-4-3-24",
@@ -594,6 +771,29 @@
   ],
   "solutionFigure": "Structure of an antibody molecule (NCERT Class 12 Biology, Ch 7 Human Health and Disease): two heavy and two light chains, antigen binding sites, disulphide bonds, N and C termini.",
   "notes": "Same printed question as C12B-PYQ-2024-57-4-1-25B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-27",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q27",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A pea plant with purple flowers, when crossed with a plant with white, produced 50 plants with only purple flowers. On selfing these plants produced 482 plants with purple flower and 162 with white flowers. Explain the pattern of inheritance with the help of Punnet square.",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains given progeny counts by a cross",
+  "finalAnswer": "Complete dominance: F1 all purple, F2 3 purple : 1 white.",
+  "solutionSteps": [
+   "[2 marks] Punnett square crosses (½ × 4): parents PP × pp; F1 all Pp; F1 gametes P and p on selfing; F2 PP, Pp, Pp, pp in 3 purple : 1 white. (authored)",
+   "[1 mark] The pattern is complete dominance."
+  ],
+  "notes": "The scheme's Punnett square is a drawing; its entries are authored."
  },
  {
   "id": "C12B-PYQ-2024-57-4-3-28",
@@ -797,5 +997,51 @@
    "[½ mark] (ii) They are injected into a human at the next bite, starting a fresh cycle."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-4-1-33B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-33",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q33",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Outbreeding devices",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) (i) State the objective of adopting artificial hybridisation programme in plants.\n(ii) Describe the steps followed in this technique.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Combine desirable characters: emasculate, bag, pollinate, rebag.",
+  "solutionSteps": [
+   "[2 marks] (a)(i) To combine desirable characters from two different varieties (1) and obtain an improved, superior variety (1).",
+   "[3 marks] (ii) Six points, ½ each: if the female parent has bisexual flowers, anthers are removed before dehiscence (emasculation) / flowers are bagged with butter paper / to prevent contamination of the stigma (bagging) / when the stigma is receptive, mature pollen from the male parent is dusted on it / the flower is rebagged / and the fruit is allowed to develop."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-33B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q33 OR",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Pregnancy and placenta formation",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) (i) Describe the development of placenta during pregnancy in a human female.\n(ii) Explain its role.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Placenta forms from villi and uterine tissue; transport and hormones.",
+  "solutionSteps": [
+   "[2 marks] (b)(i) Four points, ½ each: after implantation finger-like chorionic villi appear on the trophoblast / surrounded by uterine tissue and maternal blood / villi and uterine tissue interdigitate / and form the placenta, the structural and functional unit between embryo and mother.",
+   "[1 mark] (ii) It supplies oxygen and nutrients to the embryo.",
+   "[1 mark] It removes CO₂ and wastes from the foetus.",
+   "[1 mark] It acts as an endocrine tissue producing hCG, hPL, estrogens and progestogens, essential for maintaining pregnancy."
+  ]
  }
 ]

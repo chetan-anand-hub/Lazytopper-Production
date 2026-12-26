@@ -1,0 +1,104 @@
+@e1 3 E U 1
+a1 Personal hygiene: clean body, safe drinking water, food, fruits and vegetables.
+a1 Public hygiene: proper disposal of waste and excreta and periodic cleaning and disinfection of water reservoirs, pools and tanks.
+a1 Vaccination and immunisation, and elimination of vectors such as mosquitoes and their breeding places.
+ref public hygiene
+ref vectors
+@e2 3 E U 3
+a1 Biology has revealed the causes and life cycles of pathogens and how they are transmitted.
+a1 It led to vaccines that eradicated smallpox and controlled polio, diphtheria, pneumonia and tetanus.
+a1 It gave antibiotics and other drugs, and biotechnology now produces newer and safer vaccines.
+ref smallpox
+ref antibiotics
+@e3 4 E R 1
+a1 (a) Amoebiasis: through food and water contaminated with faecal matter; houseflies carry the parasite mechanically.
+a1 (b) Malaria: by the bite of an infected female Anopheles mosquito.
+a1 (c) Ascariasis: through water, vegetables and fruits contaminated with the eggs of the worm.
+a1 (d) Pneumonia: by inhaling droplets or aerosols from an infected person, or by sharing glasses and utensils.
+ref amoebiasis
+ref ascaris
+@e4 2 E P 1
+a1 Drink boiled or purified water and keep food covered and clean.
+a1 Dispose of waste and excreta properly and clean and disinfect water sources regularly.
+ref water reservoirs
+@e5 2 M U 3
+a1 It is a gene that codes for an antigenic protein of the pathogen which can raise a protective immune response.
+a1 It should be expressed in the host's cells without causing the disease, so the body makes antibodies and memory cells against the pathogen.
+ref vaccine
+@e6 2 E R 2
+a1 Primary lymphoid organs: bone marrow and thymus.
+a1 Secondary lymphoid organs: spleen, lymph nodes, tonsils, Peyer's patches of the small intestine and appendix.
+ref peyer
+ref thymus
+@e7 5 E R 2
+a1 (a) MALT: Mucosa Associated Lymphoid Tissue.
+a1 (b) CMI: Cell-Mediated Immunity.
+a1 (c) AIDS: Acquired Immuno Deficiency Syndrome.
+a1 (d) NACO: National AIDS Control Organisation.
+a1 (e) HIV: Human Immuno deficiency Virus.
+ref mucosa associated
+ref naco
+@e8 5 M U 2
+a1 (a) Innate immunity is non-specific and present from birth, using physical, physiological, cellular and cytokine barriers, for example skin and stomach acid.
+a1 Acquired immunity is pathogen specific and has memory, using B and T lymphocytes, for example immunity after chickenpox.
+a1 (b) Active immunity: the body makes its own antibodies on exposure to antigen; it is slow and long lasting, for example vaccination or infection.
+a1 Passive immunity: ready-made antibodies are given; it is quick and short lived.
+a1 Examples of passive immunity: IgA in colostrum, IgG across the placenta and anti-tetanus serum.
+ref innate immunity
+ref passive immunity
+@e9 3 E R 2
+fig Structure of an antibody molecule
+draw NCERT Class 12 Biology Ch 7, Figure 7.4 (structure of an antibody molecule): two light and two heavy chains, antigen binding sites, N and C termini, disulphide bonds.
+a1 Diagram: a Y-shaped antibody molecule.
+a1 Labels: antigen binding site, light chains, heavy chains, N end, C end, disulphide bonds.
+a1 Diagram accuracy: two heavy and two light chains (H₂L₂) with the binding sites at the tips of the arms.
+ref heavy chains
+@e10 3 E R 5
+a1 Sexual contact with an infected person.
+a1 Transfusion of contaminated blood and blood products, and sharing infected needles (intravenous drug abusers).
+a1 From an infected mother to her child through the placenta.
+ref contaminated blood
+@e11 5 E U 5
+a1 HIV enters macrophages, where its RNA genome is copied into viral DNA by reverse transcriptase.
+a1 The viral DNA joins the host DNA and the macrophages keep producing virus, like an HIV factory.
+a1 HIV then enters helper T-lymphocytes, replicates and produces progeny viruses that attack other helper T cells.
+a1 This repeats, so the number of helper T cells progressively falls.
+a1 The person becomes so immuno-deficient that infections which could otherwise be overcome cannot be fought.
+ref helper t
+ref reverse transcriptase
+@e12 3 E U 4
+a1 Normal cells grow and differentiate in a controlled way and show contact inhibition.
+a1 Cancer cells have lost contact inhibition and keep dividing, forming masses of cells (tumours).
+a1 Malignant cells invade and damage surrounding tissues and can spread to other parts of the body.
+ref contact inhibition
+@e13 2 E R 4
+a1 Metastasis is the property of malignant tumour cells to break away, travel through the blood to distant sites.
+a1 Wherever they lodge they start a new tumour.
+ref metastasis
+@e14 5 E R 6
+a1 Immediate effects: reckless behaviour, vandalism and violence; overdose can cause coma and death from respiratory or heart failure or cerebral haemorrhage.
+a1 Withdrawal from family and friends, poor performance, lack of interest in hygiene, depression and aggression.
+a1 Intravenous use spreads HIV and hepatitis B.
+a1 Long-term: damage to the nervous system and cirrhosis of the liver.
+a1 Harm to the foetus in pregnancy and, with steroid misuse, severe side effects in both sexes.
+ref cirrhosis
+ref cerebral
+@e15 3 E V 6
+a1 Yes, peer pressure can push a person towards alcohol or drugs.
+a1 Protect yourself by saying no firmly, choosing friends carefully and finding healthy outlets such as reading, music, yoga and sport.
+a1 Share problems with parents and trusted peers and seek professional help if needed.
+ref peer pressure
+@e16 3 M U 6
+a1 Repeated use raises tolerance, so larger doses are needed.
+a1 The person becomes addicted and psychologically and physically dependent.
+a1 Stopping suddenly causes withdrawal symptoms such as anxiety, shakiness, nausea and sweating, which drive the person back.
+ref withdrawal syndrome
+ref addiction
+@e17 5 E U 6
+a1 Motivation: curiosity, need for adventure and excitement, and experimentation.
+a1 Peer pressure, stress from studies, depression and frustration, unsupportive families and media glamour.
+a1 Avoid undue pressure on children and educate and counsel them.
+a1 Encourage help from parents and peers and watch for danger signs.
+a1 Seek professional and medical help for de-addiction and rehabilitation.
+ref curiosity
+ref counselling

@@ -1,5 +1,35 @@
 [
  {
+  "id": "C12B-PYQ-2024-57-1-3-01",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q1",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of seed and formation of fruit",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Refer to the Venn diagram given below. Select the option with correct examples P, Q, and R :\n(Diagram: overlapping sets Dicotyledonous (P), Endospermic seed (Q where it overlaps dicotyledonous, R where it overlaps monocotyledonous) and Monocotyledonous.)\nP | Q | R",
+  "isCompetencyBased": true,
+  "competencyReason": "Classifies seeds using a Venn diagram",
+  "options": [
+   "Castor, Onion, Wheat",
+   "Bean, Castor, Maize",
+   "Pea, Gram, Barley",
+   "Coconut, Rubber, Groundnut"
+  ],
+  "answer": "B",
+  "finalAnswer": "Bean, Castor, Maize",
+  "solutionSteps": [
+   "[1 mark] Bean is a non-endospermic dicot, castor an endospermic dicot, maize an endospermic monocot. (authored)"
+  ],
+  "figure": "Venn diagram of dicotyledonous, endospermic seed and monocotyledonous sets with regions P, Q and R",
+  "figurePage": 3
+ },
+ {
   "id": "C12B-PYQ-2024-57-1-3-02",
   "source": "board",
   "session": "2024",
@@ -89,6 +119,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-09; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-1-3-05",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q5",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "The scientist who proposed that “embryos of all vertebrates including humans develop a row of vestigial gill slits behind the head but it is a functional organ only in fish and replaced by lungs in all other vertebrates” is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Darwin",
+   "Lamarck",
+   "Ernst Haeckel",
+   "Mendel"
+  ],
+  "answer": "C",
+  "finalAnswer": "Ernst Haeckel",
+  "solutionSteps": [
+   "[1 mark] Ernst Haeckel. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-1-3-06",
   "source": "board",
   "session": "2024",
@@ -116,6 +174,34 @@
    "[1 mark] Human chorionic gonadotropin (hCG), secreted by the placenta, maintains the corpus luteum and so the pregnancy. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-02; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-07",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q7",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "During an allergic reaction, the binding of antigen to IgE antibodies initiates release of : (A) Interferon (B) Histamine (C) Heparin (D) Acetylamine",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Interferon",
+   "Histamine",
+   "Heparin",
+   "Acetylamine"
+  ],
+  "answer": "B",
+  "finalAnswer": "Histamine",
+  "solutionSteps": [
+   "[1 mark] Mast cells release histamine. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-1-3-08",
@@ -205,6 +291,66 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-03; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-1-3-11",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q11",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "Which one of the following bacteria were used by Stanley Cohen and Herbert Boyer to accomplish the construction of the first rDNA ? (A) Agrobacterium tumefaciens (B) Mycobacterium sp. (C) E. coli (D) Salmonella typhimurium",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Agrobacterium tumefaciens",
+   "Mycobacterium sp.",
+   "E. coli",
+   "Salmonella typhimurium"
+  ],
+  "answer": "D",
+  "finalAnswer": "Salmonella typhimurium",
+  "solutionSteps": [
+   "[1 mark] Official key: Salmonella typhimurium. (authored)"
+  ],
+  "keyNote": "Official CBSE key differs: the scheme keys (D), although the plasmid came from Salmonella typhimurium and was cloned in E. coli.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "Key doubtful: the plasmid source and the cloning host are different bacteria."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-12",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q12",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Energy flow",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "The organism that occupies more than one trophic level in a pond ecosystem is : (A) Fish (B) Frog (C) Zooplankton (D) Phytoplankton",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Fish",
+   "Frog",
+   "Zooplankton",
+   "Phytoplankton"
+  ],
+  "answer": "A",
+  "finalAnswer": "Fish",
+  "solutionSteps": [
+   "[1 mark] Small fish eat plankton and larger fish eat small fish. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-1-3-13",
   "source": "board",
   "session": "2024",
@@ -232,6 +378,34 @@
    "[1 mark] A is true; R is false because genetic modification of organisms can have unpredictable results when they are introduced into the ecosystem. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-16; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-14",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q14",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Gene flow and genetic drift",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Gene flow increases genetic variations.\nReason (R) : The random introduction of new alleles into a recipient population and their removal from donor population affects allele frequency.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true and R explains A. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-1-3-15",
@@ -292,6 +466,56 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-15; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-1-3-17",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q17",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Ecological pyramids",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the diagram of a pyramid of biomass given below. Name the two standing crops that could be occupying level ‘A’ and level ‘B’ in it. Name this type of pyramid and the ecosystem in which it is found.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a biomass pyramid diagram",
+  "finalAnswer": "A zooplankton, B phytoplankton; inverted pyramid of a sea ecosystem.",
+  "solutionSteps": [
+   "[½ mark] A: zooplankton (primary consumers).",
+   "[½ mark] B: phytoplankton (primary producers).",
+   "[½ mark] Inverted pyramid of biomass.",
+   "[½ mark] Sea / aquatic ecosystem."
+  ],
+  "figure": "two-tier inverted pyramid: broad upper level A (PC) above narrower lower level B (PP)",
+  "figurePage": 9
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-18",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q18",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Origin of life",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Given below is an illustration of the experiment performed by Louis Pasteur. Explain the experiment and its conclusion.",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains an experiment from its illustration",
+  "finalAnswer": "Life appeared only in the open flask: biogenesis, not spontaneous generation.",
+  "solutionSteps": [
+   "[1 mark] In pre-sterilised flasks life did not come from killed yeast (½), while in another flask open to air new living organisms arose from ‘killed yeast’ (½).",
+   "[1 mark] Conclusion: dismissal of the theory of spontaneous generation / life arises from pre-existing life (biogenesis)."
+  ],
+  "figure": "two flasks: one with a curved swan neck being heated, one with an open broken neck",
+  "figurePage": 11
+ },
+ {
   "id": "C12B-PYQ-2024-57-1-3-19",
   "source": "board",
   "session": "2024",
@@ -315,6 +539,52 @@
    "[½ mark] D: perisperm."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-17; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-20",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q20",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in food processing",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) “Different varieties of cheese are known by their characteristic texture, flavour and taste, the specificity coming from the microbes used.” Support this statement with the help of two suitable examples.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Swiss cheese (P. sharmanii, holes) and Roquefort (fungal ripening).",
+  "solutionSteps": [
+   "[1 mark] (a) Swiss cheese: its large holes are due to the large amount of CO₂ produced by Propionibacterium sharmanii.",
+   "[1 mark] Roquefort cheese: ripened by growing specific fungi on it, which gives a particular flavour."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-20B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q20 OR",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) Identify A, B, C and D in the following table :\nScientific name of source plant | Drug | Harmful effects / Body part affected\n1. Papaver somniferum | A | Depressant / slows down body functions\n2. Cannabis sativa | B | C\n3. Erythroxylum coca | Cocaine | D",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "A opioid, B cannabinoids, C cardiovascular system, D dopamine transport.",
+  "solutionSteps": [
+   "[½ mark] A: opioid / heroin / smack.",
+   "[½ mark] B: cannabinoids / marijuana / hashish / charas / ganja.",
+   "[½ mark] C: affects the cardiovascular system.",
+   "[½ mark] D: interferes with the transport of the neurotransmitter dopamine / euphoria / increased energy / hallucinations / potent stimulant of the CNS."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-1-3-21",
@@ -368,6 +638,33 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-1-3-23",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q23",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA packaging",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "(a) Identify the picture given below and name the tool under which it was viewed.\n(b) What do the dark spots represent in the picture ? Explain how and why are they formed.",
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies chromatin structure from a micrograph",
+  "finalAnswer": "Beads-on-string nucleosomes seen by electron microscope; DNA wound on histone octamers.",
+  "solutionSteps": [
+   "[½ mark] (a) ‘Beads-on-string’ (nucleosomes in chromatin),",
+   "[½ mark] seen under an electron microscope.",
+   "[½ mark] (b) The dark spots are nucleosomes.",
+   "[1 mark] Eight molecules of positively charged histones form a histone octamer (½) and the negatively charged DNA is wrapped around it (½).",
+   "[½ mark] This organised packaging accommodates the very long DNA helix in the nucleus."
+  ],
+  "figure": "electron micrograph of chromatin threads with dark beads",
+  "figurePage": 13
+ },
+ {
   "id": "C12B-PYQ-2024-57-1-3-24",
   "source": "board",
   "session": "2024",
@@ -392,6 +689,32 @@
    "[1 mark] Cross XᶜX × XᶜY. Gametes Xᶜ, X (mother) and Xᶜ, Y (father). Punnett rows: Xᶜ → XᶜXᶜ (colour blind daughter), XᶜY (colour blind son); X → XᶜX (carrier daughter), XY (normal son)."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-1-1-26; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-25",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q25",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Identify A and B in the diagram below. Explain their role in the immune system of the body.",
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies lymphoid organs in a diagram",
+  "finalAnswer": "Lymph nodes trap antigens and activate lymphocytes; thymus matures T cells.",
+  "solutionSteps": [
+   "[½ mark] A: lymph nodes.",
+   "[½ mark] B: thymus.",
+   "[1 mark] Lymph nodes: secondary lymphoid organs that trap microbes and antigens from lymph and tissue fluid, where lymphocytes interact with them, are activated, proliferate and cause an immune response.",
+   "[1 mark] Thymus: primary lymphoid organ that provides the micro-environment for development and maturation of T-lymphocytes into antigen-sensitive cells."
+  ],
+  "figure": "human figure showing the lymphatic network, with A pointing to nodes near the armpit and B to an organ in the chest",
+  "figurePage": 15
  },
  {
   "id": "C12B-PYQ-2024-57-1-3-26",
@@ -548,11 +871,59 @@
    "[1 mark] (c) Any two: restriction endonuclease / DNA ligase / Taq DNA polymerase. OR (c) Insertional inactivation of the gene coding for β-galactosidase gives colourless (recombinant) bacterial colonies."
   ],
   "figure": "plasmid with ampicillin and tetracycline resistance genes, a recombinant plasmid, and replica plating from Plate M (colonies 1 to 5) to Plate N with tetracycline and ampicillin",
-  "figurePage": 19,
   "pinEligible": false,
   "pinNote": "key-doubtful",
-  "notes": "Official: for (b) the scheme says \"Award 2 marks to each student\", so the part is defective as printed (the figure shows no insertion site). A colony with an insert in tetR would also need ampR to be called a transformant, as the scheme assumes. Same printed question as C12B-PYQ-2024-57-1-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read.",
+  "notes": "Official: for (b) the scheme says \"Award 2 marks to each student\", so the part is defective as printed (the figure shows no insertion site). A colony with an insert in tetR would also need ampR to be called a transformant, as the scheme assumes. Same printed question as C12B-PYQ-2024-57-1-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2024-57-1-1-30.",
   "keyNote": "Official CBSE key differs: for (b) the scheme says \"Award 2 marks to each student\" and prints no answer: the part is faulty as printed, so the question is for practice only"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-31",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q31",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Embryo development up to blastocyst formation and implantation",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) (i) Draw a labelled diagram of the embryonic stage that gets implanted in the human female leading to pregnancy.\n(ii) Explain the changes that the different parts of the embryo undergo after implantation up till (1) Placenta formation and (2) formation of three germ layers.\n(iii) Mention the role of the following :\n(1) Placenta\n(2) Three germ layers",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Blastocyst; villi form the placenta; inner cell mass forms three germ layers.",
+  "solutionSteps": [
+   "[1½ marks] (a)(i) Diagram of the blastocyst with labels (½ each): trophoblast, inner cell mass, blastocoel. (authored)",
+   "[1½ marks] (ii)(1) Finger-like chorionic villi appear on the trophoblast / surrounded by uterine tissue and maternal blood / the villi and uterine tissue interdigitate and form the placenta.",
+   "[½ mark] (2) The inner cell mass differentiates into ectoderm, mesoderm and endoderm.",
+   "[1 mark] (iii)(1) Any two roles of placenta (½ + ½): supplies oxygen and nutrients to the embryo / removes CO₂ and excretory wastes / acts as an endocrine tissue producing hCG, hPL, estrogens.",
+   "[½ mark] (2) The three germ layers give rise to all tissues and organs of the adult."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-31B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Significance of seed dispersal and fruit formation",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) (i) Why do plants like Viola and Oxalis give assured seed sets even in the absence of pollinators ? When an orange seed is squeezed, many embryos of different shapes and sizes are observed. Why ?\n(ii) Mention four advantages of seed formation to angiosperms.\n(iii) Draw a diagram of a fertilized embryo sac of an angiosperm and label any four parts.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Cleistogamy; nucellar polyembryony; dispersal, food reserve, protection, variation.",
+  "solutionSteps": [
+   "[½ mark] (b)(i) Viola and Oxalis bear cleistogamous (closed) flowers, which are autogamous and need no pollinators.",
+   "[½ mark] In orange some nucellar cells around the embryo sac divide, protrude into it and develop into embryos.",
+   "[2 marks] (ii) Any four (½ each): no water needed for pollination or fertilisation, so seed formation is dependable / better adaptive strategies for dispersal / food reserves nourish seedlings / hard seed coat protects the embryo / new genetic combinations giving variation.",
+   "[2 marks] (iii) Diagram of the fertilised embryo sac with any four parts labelled (½ each)."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-1-3-32",

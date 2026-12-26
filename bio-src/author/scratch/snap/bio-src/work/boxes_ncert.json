@@ -1,0 +1,411 @@
+{
+ "C12B-EXEMP-01-vsa-4": {
+  "pdf": "leep402.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     96.0,
+     125.0,
+     462.0,
+     160.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-01-vsa-5": {
+  "pdf": "leep402.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     96.0,
+     195.0,
+     462.0,
+     220.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-01-vsa-6": {
+  "pdf": "leep402.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     180.0,
+     258.0,
+     336.0,
+     475.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-01-vsa-16": {
+  "pdf": "leep402.pdf",
+  "figures": [
+   {
+    "page": 6,
+    "bbox": [
+     186.0,
+     190.0,
+     522.0,
+     462.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-01-sa-5": {
+  "pdf": "leep402.pdf",
+  "figures": [
+   {
+    "page": 7,
+    "bbox": [
+     204.0,
+     234.0,
+     312.0,
+     480.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-01-sa-10": {
+  "pdf": "leep402.pdf",
+  "figures": [
+   {
+    "page": 8,
+    "bbox": [
+     312.0,
+     162.0,
+     396.0,
+     282.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-02-vsa-2": {
+  "pdf": "leep403.pdf",
+  "figures": [
+   {
+    "page": 4,
+    "bbox": [
+     198.0,
+     660.0,
+     516.0,
+     732.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-02-vsa-9": {
+  "pdf": "leep403.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     84.0,
+     490.0,
+     432.0,
+     546.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-02-sa-8": {
+  "pdf": "leep403.pdf",
+  "figures": [
+   {
+    "page": 6,
+    "bbox": [
+     282.0,
+     444.0,
+     426.0,
+     576.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-04-vsa-5": {
+  "pdf": "leep405.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     132.0,
+     162.0,
+     348.0,
+     206.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-05-la-9": {
+  "pdf": "leep406.pdf",
+  "figures": [
+   {
+    "page": 9,
+    "bbox": [
+     192.0,
+     176.0,
+     546.0,
+     438.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-07-vsa-9": {
+  "pdf": "leep408.pdf",
+  "figures": [
+   {
+    "page": 6,
+    "bbox": [
+     198.0,
+     189.0,
+     502.0,
+     426.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-07-sa-6": {
+  "pdf": "leep408.pdf",
+  "figures": [
+   {
+    "page": 7,
+    "bbox": [
+     162.0,
+     362.0,
+     356.0,
+     665.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-07-sa-9": {
+  "pdf": "leep408.pdf",
+  "figures": [
+   {
+    "page": 8,
+    "bbox": [
+     240.0,
+     520.0,
+     458.0,
+     645.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-10-fp-vsa-6": {
+  "pdf": "leep409.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     133.0,
+     492.0,
+     389.0,
+     733.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-09-sa-11": {
+  "pdf": "leep411.pdf",
+  "figures": [
+   {
+    "page": 6,
+    "bbox": [
+     198.0,
+     138.0,
+     528.0,
+     556.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-09-sa-12": {
+  "pdf": "leep411.pdf",
+  "figures": [
+   {
+    "page": 6,
+    "bbox": [
+     258.0,
+     582.0,
+     456.0,
+     758.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-11-sa-10": {
+  "pdf": "leep413.pdf",
+  "figures": [
+   {
+    "page": 6,
+    "bbox": [
+     174.0,
+     492.0,
+     342.0,
+     572.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-11-sa-19": {
+  "pdf": "leep413.pdf",
+  "figures": [
+   {
+    "page": 7,
+    "bbox": [
+     192.0,
+     582.0,
+     552.0,
+     738.0
+    ]
+   },
+   {
+    "page": 8,
+    "bbox": [
+     88.0,
+     124.0,
+     438.0,
+     282.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-11-la-3": {
+  "pdf": "leep413.pdf",
+  "figures": [
+   {
+    "page": 9,
+    "bbox": [
+     154.0,
+     200.0,
+     554.0,
+     312.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-11-la-4": {
+  "pdf": "leep413.pdf",
+  "figures": [
+   {
+    "page": 9,
+    "bbox": [
+     252.0,
+     358.0,
+     456.0,
+     512.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-12-vsa-18": {
+  "pdf": "leep414.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     258.0,
+     486.0,
+     448.0,
+     612.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-12-sa-15": {
+  "pdf": "leep414.pdf",
+  "figures": [
+   {
+    "page": 7,
+    "bbox": [
+     156.0,
+     126.0,
+     555.0,
+     354.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-13-vsa-15": {
+  "pdf": "leep415.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     198.0,
+     155.0,
+     536.0,
+     274.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ },
+ "C12B-EXEMP-13-vsa-16": {
+  "pdf": "leep415.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     198.0,
+     308.0,
+     541.0,
+     428.0
+    ]
+   }
+  ],
+  "reviewed": false,
+  "note": "crop proposed by BIO-EXTRACT-3"
+ }
+}

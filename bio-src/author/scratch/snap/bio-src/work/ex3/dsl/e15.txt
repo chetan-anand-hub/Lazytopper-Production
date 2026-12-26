@@ -1,0 +1,205 @@
+@m1 E R 2 a
+w South America is far richer in species than South Africa, Russia or India.
+@m2 E U 4 c
+w Keeping animals in zoos is a way of conserving them ex situ, not a cause of loss.
+@m3 M R 4 b
+w Lantana, Parthenium and Eichhornia are invasive alien weeds; Cynodon is native.
+@m4 E R 2 a
+w The pitcher plant (Nepenthes) grows in the rain forests of north-east India.
+@m5 E U 2 d
+w Hotspots are rich in endemic species and lie mostly in the tropics, not the polar regions.
+@m6 M R 4 d
+w Dodo was in Mauritius, Quagga in Africa, Thylacine in Australia and the Steller's sea cow in Russia.
+@m7 M U 4 c
+w Nepenthes, Psilotum, Rauwolfia and Aconitum are all threatened by over-collection.
+@m8 E R 6 c
+w The one-horned rhinoceros is found in Kaziranga.
+@m9 E U 5 c
+w Amphibians appear more vulnerable to extinction than other groups.
+@m10 E R 5 d
+w All three plants listed are endangered in India.
+@m11 E U 4 d
+w They are alien (exotic) invasive species: neither indigenous nor threatened.
+@m12 E R 4 b
+w The passenger pigeon was wiped out by over-exploitation by humans.
+@m13 E U 4 c
+w Steller's sea cow is extinct; Parthenium is exotic, the African catfish threatens native catfish and carrot grass is Parthenium.
+@m14 E R 2 c
+w Coral reefs are among the richest ecosystems in species.
+@m15 E R 3 c
+w The Amazon rain forest is called the lungs of the planet.
+@m16 E R 3 b
+w Reserpine comes from Rauwolfia vomitoria.
+@m17 E R 1 d
+w Fungi have more species than algae, bryophytes and gymnosperms combined.
+@m18 E U 2 a
+t Which of the below mentioned regions exhibit less seasonal variations?
+o Tropics | Temperates | Alpines | Both (a) and (b)
+w Tropical regions have less seasonal and more constant environments.
+@m19 E R 6 b
+w The 1992 Rio convention is known as the Earth Summit.
+@m20 E U 6 b
+w All three preserve living material outside its natural habitat.
+@v1 2 E R 3
+a1 A stable community does not show much variation in productivity from year to year.
+a1 It resists or recovers from occasional disturbances and resists invasion by alien species.
+@v2 1 M U 4
+a1 Natural causes such as large-scale climatic changes, volcanic eruptions or asteroid impacts.
+@v3 1 M U 2
+a1 India's wide range of latitude, altitude and climate, giving deserts, rain forests, mangroves, coral reefs, wetlands, estuaries and alpine meadows.
+@v4 1 E P 3
+p1 Agricultural fields such as wheat or paddy fields (monocultures).
+@v5 1 E R 5
+a1 'Red' indicates the danger of extinction that the listed species face.
+@v6 2 M U 6
+a1 Hotspots cover a very small area of the Earth but hold a very large number of species, many of them endemic.
+a1 Strict protection of these areas would therefore save many threatened species and could reduce the ongoing mass extinctions by almost 30 per cent.
+@v7 2 E U 2
+a1 An endemic species is confined to a particular region and found nowhere else.
+a1 An exotic (alien) species is one introduced into a region where it does not occur naturally.
+@v8 2 E U 1
+a1 Species diversity is the diversity of species in a region (for example amphibians of the Western Ghats).
+a1 Ecological diversity is diversity at the ecosystem level (for example deserts, rain forests, mangroves).
+@v9 1 M U 1
+a1 Its genetic variation affects the potency and concentration of the active chemical, reserpine, that it produces.
+@v10 1 E R 5
+a1 A record, published by IUCN, of species that are threatened with extinction.
+@v11 1 E R 1
+a1 The total of all the genes (and their alleles) present in a population.
+@v12 1 E R 1
+a1 Fruit-eating (for example frugivorous birds).
+@v13 1 E R 5
+a1 International Union for Conservation of Nature and Natural Resources.
+@v14 2 E R 3
+t Define the terms (i) Bioprospecting (ii) Endemism
+a1 (i) Bioprospecting is exploring molecular, genetic and species level diversity for products of economic importance.
+a1 (ii) Endemism is the confinement of a species to a particular region, where it is found and nowhere else.
+@v15 1 M N 4
+fig Two photographs, A and B, of flowering plants
+box 15 5 198 155 536 274
+a1 Both (Lantana and Eichhornia) are invasive alien species that threaten native species.
+c Identifies species from photographs
+pin key-doubtful the photographs are faint, so the species cannot be identified with certainty
+@v16 1 M N 5
+fig Two photographs, A (a tiger) and B (a faint picture of long-snouted animals)
+box 15 5 198 308 541 428
+a1 Both are threatened (endangered) animals of India that are protected for conservation.
+c Interprets photographs
+pin key-doubtful photograph B is too faint to identify with certainty
+@s1 3 E U 4
+p1 Present extinctions are caused by human activities (anthropogenic causes).
+p1 Earlier mass extinctions were due to natural causes.
+a1 The present rate is estimated to be 100 to 1,000 times faster than in pre-human times.
+@s2 3 E V 4
+a1 Habitat loss and fragmentation is the most important cause.
+a1 Forests such as tropical rain forests and the Amazon are being destroyed, removing the homes of many species.
+a1 Fragmentation especially harms mammals and birds needing large territories and migratory animals, so their populations decline.
+@s3 3 E U 4
+p1 When a species becomes extinct, the species associated with it in an obligatory way also become extinct.
+p1 When a host fish dies out, its unique parasites also die out.
+p1 A monophagous insect becomes extinct if the only plant it feeds on is lost.
+@s4 3 H U 2
+a1 The species-area relationship is S = CAᶻ, linear on a log scale: log S = log C + Z log A.
+a1 For small areas Z is about 0.1 to 0.2.
+a1 For very large areas such as whole continents Z is much steeper (0.6 to 1.2), because widely separated regions have different sets of species, so more new species are added as area grows.
+@s5 3 M V 3
+a1 A stable community should not vary much in productivity from year to year and resists or recovers from disturbances.
+a1 So a rich, undisturbed community can stay nearly constant for a long time.
+a1 Over a hundred years natural or human disturbances, climate change or alien species may change both, so it cannot be guaranteed.
+@s6 3 E U 2
+a1 Tropical latitudes have remained relatively undisturbed for millions of years, giving long time for species diversification.
+a1 Their environments are less seasonal, more constant and predictable, favouring niche specialisation.
+a1 They receive more solar energy, giving higher productivity.
+@s7 2 E U 2
+p1 Many bacteria cannot be cultured under normal laboratory conditions.
+p1 So their morphological, biochemical and other characters needed for identification cannot be studied.
+@s8 3 E U 5
+a1 The size of the population and the number of mature individuals.
+a1 The rate of decline of the population over time.
+a1 The extent of its geographical range and the threats to its habitat, which together show the risk of extinction.
+@s9 2 H U 5
+a1 They have a permeable skin and depend on both water and land, so pollution, drying of wetlands and climate change hit them hard.
+a1 Many have restricted ranges and are sensitive to habitat loss and disease.
+@s10 3 E U 2
+p1 A statistical comparison is made of the temperate and tropical species richness of an exhaustively studied group of insects.
+p1 This ratio is extrapolated to other groups of animals and plants.
+p1 It gives a gross estimate of the total number of species on Earth.
+@s11 3 E R 3
+a1 Food such as cereals, pulses and fruits, and firewood, fibre and construction material.
+a1 Medicines and industrial products, for example reserpine from Rauwolfia.
+a1 Ecosystem services such as oxygen from photosynthesis and pollination.
+@s12 2 E R 4
+a1 Natural disasters such as floods, earthquakes, volcanic eruptions and forest fires.
+a1 Climatic changes and co-extinctions or diseases that occur naturally.
+@s13 3 E R 5
+a1 An endangered species is one whose numbers have fallen so low that it faces a very high risk of extinction in the near future.
+a1 Plant example: Rauwolfia serpentina.
+a1 Animal example: the tiger (or one-horned rhinoceros).
+@s14 3 E U 6
+a1 Sacred groves are tracts of forest set aside and protected for religious reasons, where all trees and wildlife are venerated.
+a1 They are found, for example, in the Khasi and Jaintia Hills of Meghalaya and the Aravalli Hills of Rajasthan.
+a1 They are the last refuges of many rare and threatened plants.
+@s15 1 E P 1
+a1 The Andaman and Nicobar Islands (the Gulf of Mannar in Tamil Nadu is another).
+@s16 2 M U 2
+a1 Yes. Near the equator the sun's rays fall almost directly and day length stays nearly the same all year, so more solar energy is received.
+a1 This gives higher productivity, which can support more species.
+k The printed Exemplar answer only describes day and night length and does not answer the question asked.
+@s17 3 E U 4
+a1 Co-extinction is the extinction of a species because another species with which it is obligatorily associated becomes extinct.
+a1 When a host fish becomes extinct, its unique parasites also die out.
+a1 In a co-evolved plant–pollinator mutualism, losing one leads to loss of the other.
+@l1 5 E U 4
+p1 The alien species may grow vigorously and compete with native species for minerals and water, eliminating the weaker ones.
+p1 Its natural pests and predators may be absent, so it multiplies unchecked.
+p1 It may release chemicals that harm local species (amensalism).
+p1 It may make conditions unfavourable for native plants, as Eichhornia does.
+a1 Examples: Nile perch in Lake Victoria wiped out over 200 cichlid species; African catfish threatens Indian catfishes.
+@l2 5 E P 6
+p1 Recycle waste paper and other materials.
+p1 Use medicinal and commercial plants and animals judiciously.
+p1 Create awareness about biodiversity through skits, films and lectures.
+p1 Teach people to cut greenhouse gas emissions with solar and wind energy, biogas, vermicompost and organic farming.
+a1 Plant native species and do not buy products made from threatened species.
+@l3 5 H V 3
+a1 Tilman's long-term field experiments showed that plots with more species had less year-to-year variation in total biomass.
+a1 They also showed that higher diversity gave higher productivity.
+a1 With many species, the loss or poor performance of one is compensated by others doing the same role.
+a1 A diverse community has many food-chain links, so energy has alternative paths.
+a1 It also resists invasion by alien species, so it remains stable.
+@l4 5 E U 4
+a1 The growing human population needs more land for farms, houses, roads and industry.
+a1 Forests are cleared and habitats fragmented, so animals come into villages and fields.
+a1 Elephants raid crops and leopards or tigers attack cattle and people.
+a1 Mining, dams and poaching disturb their ranges and reduce natural prey.
+a1 Animals are then killed in retaliation; corridors, protected areas and compensation reduce the conflict.
+@l5 5 E V 3
+a1 Ecosystem services are the benefits that people get from natural ecosystems.
+a1 Examples: oxygen through photosynthesis and pollination of crops.
+a1 Flood and erosion control, nutrient cycling and climate regulation.
+a1 Purification of air and water.
+a1 A charge can be supported because it makes users value these free services and funds conservation; it must not burden the poor who depend on them.
+@l6 5 E U 3
+a1 Food: cereals, pulses, fruits and fish; many wild species are also eaten.
+a1 Humans use few species as major food but thousands are edible.
+a1 Drugs and medicines: many drugs come from plants, for example reserpine from Rauwolfia vomitoria.
+a1 Fuel: firewood.
+a1 Fibre and other materials: cotton, jute, timber.
+@l7 5 E U 2
+a1 Tropics have remained undisturbed for long periods (no frequent glaciations), giving more time for speciation.
+a1 Tropical climates are less seasonal, constant and predictable.
+a1 This favours niche specialisation and more species.
+a1 More solar energy gives higher productivity.
+a1 Temperate and polar regions had glaciations and have harsh, seasonal climates, so fewer species survive there.
+@l8 5 E U 4
+a1 Paul Ehrlich compared species in an ecosystem to the rivets that hold an airplane together.
+a1 If every passenger takes a rivet home (a species becomes extinct), flight safety may not be affected at first.
+a1 As more are removed the plane becomes dangerously weak over time.
+a1 Which rivet is removed also matters: losing rivets on the wings (key species) is more serious.
+a1 So loss of species, especially key species, threatens ecosystem functioning.
+@l9 5 E U 2
+a1 Alexander von Humboldt found that species richness increased with explored area, but only up to a limit.
+a1 The relationship is a rectangular hyperbola, S = CAᶻ.
+a1 On a logarithmic scale it is a straight line, log S = log C + Z log A.
+a1 Z, the slope, is usually 0.1 to 0.2 for small areas, whatever the taxon or region.
+a1 For very large areas such as continents it is much steeper, 0.6 to 1.2.

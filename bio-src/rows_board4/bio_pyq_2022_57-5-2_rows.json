@@ -1,0 +1,96 @@
+[
+ {
+  "id": "C12B-PYQ-2022-57-5-2-01",
+  "source": "board",
+  "qNo": "Q1",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "State the most important contribution of the following microbes for human welfare:\n(a) Monascus purpureus\n(b) Trichoderma Polysporum",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] (a) Monascus purpureus produces statins, which lower blood cholesterol.",
+   "[1 mark] (b) Trichoderma polysporum produces cyclosporin A, an immunosuppressant used in organ transplant patients."
+  ],
+  "finalAnswer": "(a) Monascus purpureus produces statins, which lower blood cholesterol. (b) Trichoderma polysporum produces cyclosporin A, an immunosuppressant used in organ transplant patients."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-2-06",
+  "source": "board",
+  "qNo": "Q6",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population attributes: birth rate, death rate and age distribution",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "What would be the best method to measure the total population density of a dense bacterial culture in a petridish and why?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Relative density.",
+   "[1 mark] Counting the total number (absolute density) is not practical because the population is huge."
+  ],
+  "finalAnswer": "Relative density. Counting the total number (absolute density) is not practical because the population is huge."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-2-07",
+  "source": "board",
+  "qNo": "Q7",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Different types of antibodies are produced in our body by the B-lymphocytes in response to a pathogen that enters in our blood. Name any two antibodies produced and draw a schematic representation of an antibody molecule and label its four parts.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] IgA.",
+   "[½ mark] IgM (IgE, IgG and IgD are other examples).",
+   "[2 marks] Diagram: antibody molecule labelled with heavy chains, light chains, antigen binding site and disulphide bonds."
+  ],
+  "finalAnswer": "IgA. IgM (IgE, IgG and IgD are other examples). Diagram: antibody molecule labelled with heavy chains, light chains, antigen binding site and disulphide bonds.",
+  "solutionFigure": "Y-shaped antibody with two heavy and two light chains joined by disulphide bonds and antigen binding sites at the two arms. Style of the NCERT Class 12 Biology Ch 7 antibody figure."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-2-10",
+  "source": "board",
+  "qNo": "Q10",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Human insulin and vaccine production",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain how recombinant human insulin was prepared in 1983 by Eli Lily an American company.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] A DNA sequence corresponding to chain A of human insulin was prepared.",
+   "[½ mark] A DNA sequence corresponding to chain B was prepared.",
+   "[½ mark] They were introduced separately into plasmids of E. coli.",
+   "[½ mark] Chains A and B were produced separately.",
+   "[½ mark] The chains were extracted.",
+   "[½ mark] They were combined by disulphide bonds to form human insulin."
+  ],
+  "finalAnswer": "A DNA sequence corresponding to chain A of human insulin was prepared. A DNA sequence corresponding to chain B was prepared. They were introduced separately into plasmids of E. coli. Chains A and B were produced separately. The chains were extracted. They were combined by disulphide bonds to form human insulin."
+ }
+]

@@ -29,6 +29,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-12; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-2-3-02",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q2",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Cloning vectors",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which one of the following is not used as a vector for rDNA technology ? (A) Plasmid (B) Bacterial cell (C) Bacteriophage (D) Retrovirus",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Plasmid",
+   "Bacterial cell",
+   "Bacteriophage",
+   "Retrovirus"
+  ],
+  "answer": "B",
+  "finalAnswer": "Bacterial cell",
+  "solutionSteps": [
+   "[1 mark] A bacterial cell is a host, not a vector. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-2-3-03",
   "source": "board",
   "session": "2024",
@@ -56,6 +84,34 @@
    "[1 mark] Monascus purpureus (a yeast) produces statins; citric acid is produced by Aspergillus niger. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-10; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-3-04",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q4",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Allergic reactions are countered by the administration of : (A) Glucagon (B) Insulin (C) Antihistamine (D) Oxytocin",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Glucagon",
+   "Insulin",
+   "Antihistamine",
+   "Oxytocin"
+  ],
+  "answer": "C",
+  "finalAnswer": "Antihistamine",
+  "solutionSteps": [
+   "[1 mark] Antihistamines reduce allergic symptoms. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-2-3-05",
@@ -87,6 +143,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-02; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-2-3-06",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q6",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The expected phenotypic ratio amongst the progeny of 60 individuals, obtained from a cross between heterozygous tall pea plant and dwarf pea plant is :",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies a test-cross ratio to a number of progeny",
+  "options": [
+   "45 tall and 15 dwarf",
+   "40 tall and 20 dwarf",
+   "30 tall and 30 dwarf",
+   "35 tall and 25 dwarf"
+  ],
+  "answer": "C",
+  "finalAnswer": "30 tall and 30 dwarf",
+  "solutionSteps": [
+   "[1 mark] Tt × tt gives 1 : 1, so 30 tall and 30 dwarf. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-2-3-07",
   "source": "board",
   "session": "2024",
@@ -116,6 +200,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-03; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-2-3-08",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q8",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Hardy-Weinberg's principle",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A population is in genetic equilibrium/Hardy-Weinberg equilibrium for a gene with 2 alleles (dominant allele is ‘A’ and recessive allele ‘a’). If the frequency of allele ‘A’ is 0·6, then the frequency of genotype ‘Aa’ is :",
+  "isCompetencyBased": true,
+  "competencyReason": "Calculates a genotype frequency from allele frequency",
+  "options": [
+   "0·21",
+   "0·42",
+   "0·48",
+   "0·32"
+  ],
+  "answer": "C",
+  "finalAnswer": "0·48",
+  "solutionSteps": [
+   "[1 mark] 2pq = 2 × 0·6 × 0·4 = 0·48. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-2-3-09",
   "source": "board",
   "session": "2024",
@@ -143,6 +255,34 @@
    "[1 mark] Homologous structures result from divergent evolution; convergent evolution gives analogous structures. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-04; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-3-10",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q10",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "In the absence of fertilization, corpus luteum :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "degenerates",
+   "produces more oestrogen",
+   "produces more progesterone",
+   "produces both oestrogen and progesterone in equal amount"
+  ],
+  "answer": "A",
+  "finalAnswer": "degenerates",
+  "solutionSteps": [
+   "[1 mark] It degenerates, leading to menstruation. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-2-3-11",
@@ -290,6 +430,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-13; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-2-3-16",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q16",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Selection of recombinants",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : A recombinant DNA which is inserted within the coding sequence of β-galactosidase does not produce blue coloured colonies when treated with a chromogenic substrate.\nReason (R) : Insertional inactivation occurs when a recombinant DNA is introduced in the coding sequence of the enzyme.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true and R explains A. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-2-3-17",
   "source": "board",
   "session": "2024",
@@ -410,6 +578,28 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-17B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-2-3-21",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q21",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Cloning vectors",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "How is Ti plasmid of Agrobacterium tumefaciens modified to act as a cloning vector ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Disarmed Ti plasmid carries the gene of interest.",
+  "solutionSteps": [
+   "[1 mark] The tumour-inducing (virulence) genes of the Ti plasmid are removed, so the plasmid is disarmed.",
+   "[1 mark] DNA carrying the gene of interest can then be inserted into that segment."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-2-3-22",
   "source": "board",
   "session": "2024",
@@ -461,6 +651,51 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-2-3-24",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q24",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Gene therapy",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The first clinical gene therapy was given in 1990 to a 4-year-old girl with ADA deficiency.\n(a) Mention the cause of this disorder.\n(b) List the possible treatments available for this disorder.\n(c) How can this disorder be cured permanently ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "ADA gene deletion; transplant or enzyme replacement; gene into early embryonic cells.",
+  "solutionSteps": [
+   "[1 mark] (a) Deletion of the gene coding for adenosine deaminase.",
+   "[1 mark] (b) Any two (½ + ½): bone marrow transplantation / enzyme replacement therapy / gene therapy.",
+   "[1 mark] (c) If the gene isolated from bone marrow cells producing ADA is introduced into cells at an early embryonic stage (½), it could be a permanent cure (½)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-3-25",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q25",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Infertility and assisted reproductive technologies",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Describe any three assisted reproductive techniques practised to treat infertility.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "e.g. IVF, ZIFT and ICSI.",
+  "solutionSteps": [
+   "[3 marks] Any three with explanation (1 × 3): IVF: ova and sperms from donors form a zygote under simulated laboratory conditions, followed by embryo transfer / ZIFT: zygote or embryo up to 8 blastomeres transferred into the fallopian tube / IUT: embryo with more than 8 blastomeres transferred into the uterus / GIFT: ovum from a donor transferred into the fallopian tube of a female who cannot produce one but can support development / ICSI: sperm injected directly into the ovum / artificial insemination: sperm from a male introduced into the female."
+  ],
+  "notes": "The scheme prints 'who can produce one' for GIFT; 'cannot produce one' is meant."
+ },
+ {
   "id": "C12B-PYQ-2024-57-2-3-26",
   "source": "board",
   "session": "2024",
@@ -507,6 +742,28 @@
    "[3 marks] DNA fingerprinting is the basis of paternity testing; DNA shows a high degree of polymorphism and these polymorphisms are inheritable (1 mark each). Alternative (½ each): isolation of DNA and amplification by PCR, digestion of DNA, separation of fragments by electrophoresis, blotting and hybridisation, detection of hybridised fragments by autoradiography, matching the bands of father and child."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-23B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-3-27",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q27",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Darwin's contribution and the modern synthetic theory",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) List the salient features of Darwin’s theory of natural selection.\n(b) Microbes have proved to be suitable examples to study evolution by natural selection. Justify giving reasons.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Competition, variation, survival of the fittest; microbes multiply fast enough to watch.",
+  "solutionSteps": [
+   "[2 marks] (a) Four points, ½ each: populations grow exponentially and compete for resources / only some survive and grow while weaker ones perish / organisms with favourable variations survive and reproduce (survival of the fittest) / favourable variations accumulate over time and are naturally selected, so new forms arise.",
+   "[1 mark] (b) Microbes divide fast and have short life spans (½), so variations can be observed in a large population within a short time (½)."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-2-3-28",
@@ -584,6 +841,58 @@
    "[½ mark] (c) Vasa efferentia."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-2-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-3-31",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q31",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Search for genetic material and DNA as genetic material",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Answer the following questions that are based on “Hershey and Chase” experiment using E. coli and bacteriophage :\n(a) (i) Why did they use radioactive sulphur ³⁵S and radioactive phosphorus ³²P in their respective culture media for growing E. coli population which subsequently were infected by bacteriophage ?\n(ii) State the purpose of their using the following :\n(1) Blender\n(2) Centrifuge\n(iii) Write the observations they made during the course of their experiment.\n(iv) Based on the results, write the conclusion they arrived at the end of their experiment.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Labelled DNA entered bacteria, protein did not: DNA is the genetic material.",
+  "solutionSteps": [
+   "[½ mark] (a)(i) Sulphur is a component of protein, so ³⁵S labelled the protein coat of the virus.",
+   "[½ mark] Phosphorus is a component of DNA, so ³²P labelled the DNA.",
+   "[1 mark] (ii)(1) Blender: to remove the viral coats from the bacteria by agitation.",
+   "[1 mark] (2) Centrifuge: to separate the viral particles from the bacteria by spinning.",
+   "[½ mark] (iii) With ³⁵S-labelled phage, radioactivity was not in the cells but in the supernatant.",
+   "[½ mark] With ³²P-labelled phage, radioactivity was in the cells and not in the supernatant.",
+   "[1 mark] (iv) DNA is the genetic material."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-3-31B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(b) (i) Describe the process of transcription in prokaryotes with respect to initiation, elongation and termination.\n(ii) Write how many types of RNA polymerases are used in transcription in\n(1) Prokaryotes,\n(2) Eukaryotes.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Sigma initiates, rho terminates; one polymerase in prokaryotes, three in eukaryotes.",
+  "solutionSteps": [
+   "[1 mark] (b)(i) Initiation: DNA-dependent RNA polymerase binds at the 3′ end of the template using the sigma factor.",
+   "[1 mark] Elongation: nucleotide triphosphates are used as substrates and polymerised in a template-dependent way following complementarity.",
+   "[1 mark] Termination: on reaching the terminator the polymerase binds the rho factor, and the nascent RNA and polymerase separate.",
+   "[1 mark] (ii)(1) Prokaryotes: one.",
+   "[1 mark] (2) Eukaryotes: three."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-2-3-32",

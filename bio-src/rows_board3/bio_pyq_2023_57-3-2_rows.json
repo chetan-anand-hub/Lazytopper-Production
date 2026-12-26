@@ -29,6 +29,34 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-02; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-3-2-02",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q2",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex determination in humans, birds and honey bee",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of the following statements are true about the males in a colony of honey bees ?\n(i) They have 16 chromosomes per cell.\n(ii) They produce sperms by meiosis.\n(iii) They have a grandfather but no father.\n(iv) All males in the colony are haploid except one.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i) and\n(iii) only",
+   "(ii) and\n(iii) only",
+   "(iii) and\n(iv) only",
+   "(ii) and\n(iv) only"
+  ],
+  "answer": "A",
+  "finalAnswer": "(i) and\n(iii) only",
+  "solutionSteps": [
+   "[1 mark] Drones develop from unfertilised eggs: 16 chromosomes, no father but a grandfather; they form sperm by mitosis. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-3-2-03",
   "source": "board",
   "session": "2023",
@@ -56,8 +84,35 @@
    "[1 mark] A placental mouse and a marsupial mouse have come to look alike in the same habitat although their ancestry differs: convergent evolution. (authored)"
   ],
   "figure": "drawings of two small animals side by side, labelled Mouse and Marsupial mouse",
-  "figurePage": 5,
-  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-03; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-03; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-3-1-03."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-04",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q4",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of seed and formation of fruit",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Match the correct Structures given in Column I with the Fruit in Column II in the chart given below :\nColumn I (Structure) | Column II (Fruit)\nP. Perisperm | i. Maize\nQ. Thalamus | ii. Black pepper\nR. Pericarp | iii. Strawberry\nS. Endosperm | iv. Mango",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "P-i, Q-ii, R-iii, S-ii",
+   "P-ii, Q-iii, R-iv, S-i",
+   "P-iii, Q-i, R-i, S-iii",
+   "P-iv, Q-i, R-ii, S-iv"
+  ],
+  "answer": "B",
+  "finalAnswer": "P-ii, Q-iii, R-iv, S-i",
+  "solutionSteps": [
+   "[1 mark] P-ii, Q-iii, R-iv, S-i. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2023-57-3-2-05",
@@ -89,6 +144,66 @@
   "figure": "diagram of the male reproductive system with points P, Q, R, S and T marked",
   "figurePage": 7,
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-04; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-06",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q6",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which of the following hormones are active during the ovulatory phase of menstrual cycle in a normal human female ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "FSH and LH",
+   "LH and Estrogen",
+   "FSH and Estrogen",
+   "Estrogen and Progesterone"
+  ],
+  "answer": "A",
+  "finalAnswer": "FSH and LH",
+  "solutionSteps": [
+   "[1 mark] FSH and LH (the official scheme also accepts LH and Estrogen, or FSH and Estrogen)."
+  ],
+  "keyNote": "Official CBSE key differs: the scheme accepts (a), (b) or (c).",
+  "pinEligible": false,
+  "pinNote": "two-correct-options",
+  "notes": "Scheme accepts three options."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-07",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q7",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes as bio-fertilisers",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which one of the following fixes the atmospheric nitrogen but is not an autotroph ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Oscillatoria",
+   "Rhizobium",
+   "Anabaena",
+   "Nostoc"
+  ],
+  "answer": "B",
+  "finalAnswer": "Rhizobium",
+  "solutionSteps": [
+   "[1 mark] Rhizobium is a heterotrophic, symbiotic nitrogen fixer. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2023-57-3-2-08",
@@ -149,8 +264,7 @@
    "[1 mark] Every band of the child X is present in individual 1 or individual 3, so they are the parents. (authored)"
   ],
   "figure": "DNA band patterns of child X and individuals 1, 2 and 3 side by side",
-  "figurePage": 11,
-  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-12; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-12; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-3-1-12."
  },
  {
   "id": "C12B-PYQ-2023-57-3-2-10",
@@ -185,6 +299,36 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-07; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-3-2-11",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q11",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Ecological pyramids",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Given below is a diagram of an ecological pyramid of numbers. Choose the correct food chain from the list of food chains given, that represents the given pyramid.",
+  "isCompetencyBased": true,
+  "competencyReason": "Matches a given pyramid shape to a food chain",
+  "options": [
+   "Grass → Goat → Fox → Tiger",
+   "Mice → Cat → Hyena → Cheetah",
+   "Grass → Rabbit → Fox → Flea",
+   "Grass → Insects → Sparrow → Snake"
+  ],
+  "answer": "C",
+  "finalAnswer": "Grass → Rabbit → Fox → Flea",
+  "solutionSteps": [
+   "[1 mark] Numbers narrow from grass to rabbit to fox and widen again for the many fleas. (authored)"
+  ],
+  "figure": "pyramid of numbers with four tiers: broad base, narrower second, very narrow third, broad top",
+  "figurePage": 13
+ },
+ {
   "id": "C12B-PYQ-2023-57-3-2-12",
   "source": "board",
   "session": "2023",
@@ -212,6 +356,118 @@
    "[1 mark] In a small patch large animals decline, biodiversity falls and competition from the surroundings rises; invasive species can still enter it. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-08; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-13",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q13",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : In a monohybrid cross between tall plants and dwarf plants, the F2 generation showed tall and dwarf plants in the ratio of 3 : 1.\nReason (R) : There is no blending of traits/characters in the F2 generation.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true and R explains A: factors do not blend, so the recessive trait reappears. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-14",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q14",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Human evolution",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Homo sapiens have evolved from chimpanzee-like ancestors.\nReason (R) : There is no difference between the two in the amino acid sequence of the protein Cytochrome-C.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Official key: both true and R is the correct explanation of A. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-15",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q15",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Lactation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Breast-feeding is advised by the doctor as it is essential for the new borns.\nReason (R) : Colostrum secreted by the mother during initial days of lactation has abundant antibodies containing IgE and IgG.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false because colostrum is rich in IgA antibodies. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-16",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q16",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: predation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : The Monarch butterfly is highly distasteful to the predators.\nReason (R) : The butterfly has a very rough skin which is not palatable.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false: the taste comes from a chemical stored from a poisonous weed eaten at the caterpillar stage. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2023-57-3-2-17",
@@ -291,6 +547,30 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-21B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-3-2-19",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q19",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population attributes: birth rate, death rate and age distribution",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "List and explain any two factors that lead to a decrease in the population density of an area.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Mortality and emigration.",
+  "solutionSteps": [
+   "[½ mark] Mortality (death rate):",
+   "[½ mark] the number of deaths in a population during a given period.",
+   "[½ mark] Emigration:",
+   "[½ mark] the number of individuals who left the habitat and went elsewhere during the period."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-3-2-20",
   "source": "board",
   "session": "2023",
@@ -314,6 +594,58 @@
    "[½ mark] (b) It forms the two male gametes."
   ],
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-17; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-21",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q21",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain the role of microorganisms in the following :\n(a) Reducing the sugar content in grape juice\n(b) Production of a fuel",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Yeast ferments sugar to alcohol; methanogens make biogas.",
+  "solutionSteps": [
+   "[½ mark] (a) Saccharomyces cerevisiae (yeast)",
+   "[½ mark] ferments the sugar in grape juice into ethanol.",
+   "[½ mark] (b) Methanogens act anaerobically on cellulosic material in cattle dung",
+   "[½ mark] to produce biogas, used as a fuel."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-22",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q22",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Oogenesis",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The diagram given below shows the events occurring in an ovary during Oogenesis in a human female.\n(a) Identify ‘X’. Mention the time when the process occurs in a human female.\n(b) Identify ‘Y’. When and how is it formed ?\n(c) Name the hormone produced by ‘Z’.",
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies stages in a given ovary diagram",
+  "finalAnswer": "X primary follicle (foetal life); Y secondary oocyte formed by unequal meiosis I; Z secretes progesterone.",
+  "solutionSteps": [
+   "[½ mark] (a) X: primary follicle.",
+   "[½ mark] It is formed during the foetal stage.",
+   "[½ mark] (b) Y: (the follicle carrying the) secondary oocyte.",
+   "[½ mark] It is formed at the follicular phase (between days 6 and 13 of the menstrual cycle).",
+   "[½ mark] The tertiary follicle grows and the primary oocyte completes meiosis I, an unequal division giving a large haploid secondary oocyte and a tiny first polar body.",
+   "[½ mark] (c) Progesterone."
+  ],
+  "figure": "section of a human ovary showing follicles in stages, with structures labelled X, Y and Z",
+  "figurePage": 19
  },
  {
   "id": "C12B-PYQ-2023-57-3-2-23",
@@ -530,6 +862,86 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-3-2-30",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q30",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The following pedigree chart shows the inheritance of a genetic disorder up to three generations of a family. Observe the chart and answer the questions that follow.\n(i) Is the disease sex-linked or autosomal as per the chart ? Give reasons in support of your answer.\n(ii) Is it a recessive or a dominant disorder ?\n(iii) Write the genotypes of the individuals ‘C’, ‘D’ and ‘H’.\n(iv) (a) If the female ‘D’ marries a normal man, what will be the probability of their daughter being a sufferer of this disease ?\nOR\n(iv) (b) If the mother ‘B’ is a carrier of the disease, what will be the probability of their daughter being a sufferer of this disease ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a pedigree and predicts probabilities",
+  "finalAnswer": "X-linked recessive; C, D, H are XXc; (a) 0% OR (b) 50%.",
+  "solutionSteps": [
+   "[½ mark] (i) Sex-linked disorder.",
+   "[½ mark] More males are affected: males have only one X chromosome, so an affected X is expressed.",
+   "[1 mark] (ii) Recessive disorder.",
+   "[1 mark] (iii) C: XXᶜ, D: XXᶜ, H: XXᶜ (any two correct genotypes earn the mark).",
+   "[1 mark] (iv) (a) 0%. OR (b) 50%."
+  ],
+  "figure": "pedigree of three generations with individuals A to I, affected males shaded",
+  "figurePage": 27
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-31",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q31",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA replication",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) (i) Draw a labelled diagram of a replication fork in a prokaryote indicating the process of DNA replication.\n(ii) Differentiate between the two newly synthesised DNA strands within the fork.\n(iii) Name the enzymes involved in the process of DNA replication.\n(iv) Name the eukaryote where the semi-conservative mode of replication was experimentally proved.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Fork with leading and lagging strands; DNA polymerase and ligase; Vicia faba.",
+  "solutionSteps": [
+   "[2½ marks] (a)(i) Diagram of the replication fork, ½ per correct label: template (parental) strands, continuous synthesis / leading strand, discontinuous synthesis / lagging strand (Okazaki fragments), newly synthesised strands, arrows showing direction (polarity).",
+   "[1 mark] (ii) The strand on the 3′→5′ template is synthesised continuously; the strand on the 5′→3′ template is synthesised discontinuously.",
+   "[1 mark] (iii) Any two (½ + ½): DNA-dependent DNA polymerase, ligase, helicase, topoisomerase, primase.",
+   "[½ mark] (iv) Vicia faba (faba bean)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-31B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "(b) You are given a tall pea plant with green seeds. The genotype of this plant is unknown. You are allowed to do only ‘selfing’ of these plants to find out the genotype of the given plant.\nWork out all possible crosses and show how you would determine the genotype of the given plant.",
+  "isCompetencyBased": true,
+  "competencyReason": "Designs selfing crosses to deduce a genotype",
+  "finalAnswer": "Self it: all tall = TTyy; 3 tall : 1 dwarf = Ttyy.",
+  "solutionSteps": [
+   "[1 mark] Possible genotypes: TTyy (½) and Ttyy (½).",
+   "[½ mark] Case 1: TTyy selfed; gametes Ty and Ty.",
+   "[½ mark] Punnett square: all TTyy.",
+   "[½ mark] F1: all tall with green seeds.",
+   "[½ mark] Conclusion: the plant is homozygous dominant for height and homozygous recessive for seed colour (TTyy).",
+   "[½ mark] Case 2: Ttyy selfed; gametes Ty, ty.",
+   "[½ mark] Punnett square: TTyy, Ttyy, Ttyy, ttyy.",
+   "[½ mark] F1: tall green : dwarf green = 3 : 1.",
+   "[½ mark] Conclusion: the plant is heterozygous for height and homozygous recessive for seed colour (Ttyy)."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-3-2-32",
   "source": "board",
   "session": "2023",
@@ -557,8 +969,7 @@
    "[1½ marks] (iii) When a sperm contacts the zona pellucida, it induces changes in the membrane that block the entry of additional sperms."
   ],
   "figure": "diagram of a human ovum with parts labelled a, b, c and d",
-  "figurePage": 29,
-  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-33; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-33; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-3-1-33."
  },
  {
   "id": "C12B-PYQ-2023-57-3-2-32B",

@@ -1,5 +1,120 @@
 [
  {
+  "id": "C12B-PYQ-2025-57-2-3-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Outbreeding devices",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Some flowers are unisexual, this property of unisexuality of flowers prevents which kind of pollination ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Deduces the effect of unisexuality on pollination types",
+  "options": [
+   "Both Autogamy and Geitonogamy",
+   "Both Geitonogamy and Xenogamy",
+   "Geitonogamy but not Xenogamy",
+   "Autogamy but not Geitonogamy"
+  ],
+  "answer": "D",
+  "finalAnswer": "Autogamy but not Geitonogamy",
+  "solutionSteps": [
+   "[1 mark] Autogamy is prevented but not geitonogamy. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-02",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q2",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Spermatogenesis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Given below is the schematic representation of spermatogenesis in human males.\nChoose the option that shows the correct labelling of ‘I’, ‘II’, ‘III’ and ‘IV’ in the given diagram (given as I, II, III, IV).",
+  "isCompetencyBased": false,
+  "competencyReason": "Identifies stages in a schematic diagram",
+  "options": [
+   "spermatozoa, spermatid, sec. spermatocyte, spermatogonia",
+   "spermatid, spermatogonia, sec. spermatocyte, spermatozoa",
+   "spermatogonia, sec. spermatocyte, spermatozoa, spermatid",
+   "spermatogonia, sec. spermatocyte, spermatid, spermatozoa"
+  ],
+  "answer": "D",
+  "finalAnswer": "spermatogonia, sec. spermatocyte, spermatid, spermatozoa",
+  "solutionSteps": [
+   "[1 mark] I spermatogonia, II secondary spermatocyte, III spermatid, IV spermatozoa. (authored)"
+  ],
+  "figure": "schematic of spermatogenesis from puberty with stages I to IV",
+  "figurePage": 5
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-03",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q3",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which one of the following options shows the correct evolutionary order of the plants mentioned below ?\n(i) Ferns (ii) Ginkgo (iii) Zosterophyllum (iv) Gnetales",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i), (iii), (ii), (iv)",
+   "(iii), (i), (ii), (iv)",
+   "(i), (ii), (iii), (iv)",
+   "(iv), (ii), (i), (iii)"
+  ],
+  "answer": "B",
+  "finalAnswer": "(iii), (i), (ii), (iv)",
+  "solutionSteps": [
+   "[1 mark] Zosterophyllum, ferns, Ginkgo, Gnetales. (authored)"
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-2-06; answer, marking points and tags carried from that row."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-04",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q4",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Central Dogma",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "In molecular biology, who proposed that genetic information flows in one direction ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Hargobind Khorana",
+   "Francis Crick",
+   "Watson and Crick",
+   "Marshall Nirenberg"
+  ],
+  "answer": "B",
+  "finalAnswer": "Francis Crick",
+  "solutionSteps": [
+   "[1 mark] Francis Crick (central dogma). (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-2-3-05",
   "source": "board",
   "session": "2025",
@@ -27,8 +142,93 @@
    "[1 mark] The seven loops are introns and the eight stretches between and beside them are exons. (authored)"
   ],
   "figure": "a single hnRNA strand from 5′ to 3′ drawn with seven small loops along it",
-  "figurePage": 7,
-  "notes": "Same printed question as C12B-PYQ-2025-57-2-1-07; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-1-07; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-2-1-07."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-06",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q6",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex determination in humans, birds and honey bee",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of the following features correctly show the mechanism of sex-determination in honey-bees ?\n(i) A zygote formed from the union of a sperm and an egg develops into a male.\n(ii) Males have half the number of chromosomes as that of females.\n(iii) The females are diploid having 32 chromosomes.\n(iv) Males have a father and can produce sons.",
+  "isCompetencyBased": true,
+  "competencyReason": "Evaluates statements on haplodiploidy",
+  "options": [
+   "(i) and (ii)",
+   "(ii) and (iii)",
+   "(i) and (iv)",
+   "(ii) and (iv)"
+  ],
+  "answer": "B",
+  "finalAnswer": "(ii) and (iii)",
+  "solutionSteps": [
+   "[1 mark] (ii) and (iii): haplodiploidy. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-07",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q7",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Study the items of Column-I and those of Column-II :\nColumn-I : (a) RNA polymerase I (b) RNA polymerase II (c) RNA polymerase III\nColumn-II : (i) 18s rRNA (ii) SnRNAs (iii) hnRNA\nChoose the option that correctly matches the items of Column-I with those of Column-II.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(a)-(i), (b)-(ii), (c)-(iii)",
+   "(a)-(iii), (b)-(ii), (c)-(i)",
+   "(a)-(ii), (b)-(iii), (c)-(i)",
+   "(a)-(i), (b)-(iii), (c)-(ii)"
+  ],
+  "answer": "D",
+  "finalAnswer": "(a)-(i), (b)-(iii), (c)-(ii)",
+  "solutionSteps": [
+   "[1 mark] (a)-(i), (b)-(iii), (c)-(ii). (authored)"
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-2-07; answer, marking points and tags carried from that row."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-08",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q8",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Multiple alleles and inheritance of blood groups",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A child with blood group A has father with blood group B and the mother with blood group AB. Choose the option that gives the correct genotypes of father, mother and the child (given as Father, Mother, Child).",
+  "isCompetencyBased": true,
+  "competencyReason": "Deduces genotypes from blood groups",
+  "options": [
+   "IA i, IB i, IA i",
+   "IA IB, IA i, IA IA",
+   "IB i, IA IB, IA i",
+   "IB IB, IA IB, IA IA"
+  ],
+  "answer": "C",
+  "finalAnswer": "IB i, IA IB, IA i",
+  "solutionSteps": [
+   "[1 mark] Father IBi, mother IAIB, child IAi. (authored)"
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-2-05; answer, marking points and tags carried from that row."
  },
  {
   "id": "C12B-PYQ-2025-57-2-3-09",
@@ -271,6 +471,122 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-2-1-16; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-2-3-17",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollination: types, agencies and examples",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Comment upon the mode of pollination in Vallisneria and Zostera.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Vallisneria pollinates at the water surface; Zostera under water.",
+  "solutionSteps": [
+   "[1 mark] Vallisneria: the female flower reaches the surface of water and the male flower or pollen grains are released on the surface of water.",
+   "[1 mark] Zostera: the female flower remains submerged in water and pollen grains are released inside water."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-17B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17 OR",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Outbreeding devices",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "Mention any four strategies adopted by flowering plants to prevent self-pollination.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Unsynchronised maturity, different positions, self-incompatibility, unisexual flowers.",
+  "solutionSteps": [
+   "[2 marks] Any four (½ × 4): pollen release and stigma receptivity are not synchronised; anther and stigma placed at different positions; self-incompatibility; production of unisexual flowers."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-18",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q18",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the given pedigree chart in which neither of the parents shows the trait but the trait is present in both male and female children.\nAnswer the following questions :\n(a) Write about the trait, also explain the inheritance of such trait in the progeny on the basis of given pedigree chart.\n(b) Give one example of such trait in human beings.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a pedigree to deduce inheritance",
+  "finalAnswer": "Autosomal recessive; e.g. sickle cell anaemia.",
+  "solutionSteps": [
+   "[½ mark] (a) It is an autosomal recessive trait.",
+   "[1 mark] Normal carrier (heterozygous) parents transfer the defective gene to both male and female progeny, producing affected homozygous recessive individuals (½ + ½) (or the same shown on the pedigree with genotypes: parents Aa, affected aa, others AA/Aa).",
+   "[½ mark] (b) Any one: sickle cell anaemia / cystic fibrosis / phenylketonuria / thalassemia."
+  ],
+  "figure": "pedigree with unaffected parents and affected son and daughter in generation I",
+  "figurePage": 13
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-19",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q19",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Vaccines",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Describe any two situations where a medical doctor would recommend injection of a pre-formed antibodies (antitoxins) into the body of a patient.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies passive immunity to clinical situations",
+  "finalAnswer": "Snakebite and tetanus, needing quick passive immunisation.",
+  "solutionSteps": [
+   "[1 mark] First situation (½ + ½): snakebite, where a quick response is required and natural production of antibodies takes time, so preformed antibodies against the venom are injected.",
+   "[1 mark] Second situation (½ + ½): tetanus, where preformed antibodies are injected because a quick immune response is required against deadly microbes (any other relevant example accepted)."
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-2-19; answer, marking points and tags carried from that row."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-19B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q19 OR",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The symptoms of malaria do not appear immediately after the entry of sporozoites into the human body when bitten by female Anopheles mosquito. Explain why it happens.",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains the delay using the life cycle",
+  "finalAnswer": "Parasite first multiplies in the liver; symptoms follow RBC rupture and haemozoin release.",
+  "solutionSteps": [
+   "[½ mark] The parasite initially multiplies within the liver cells.",
+   "[½ mark] It then attacks the red blood cells.",
+   "[½ mark] This results in the rupture of RBCs.",
+   "[½ mark] Rupture releases the toxic substance haemozoin, which causes the symptoms."
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-2-19B; answer, marking points and tags carried from that row."
+ },
+ {
   "id": "C12B-PYQ-2025-57-2-3-20",
   "source": "board",
   "session": "2025",
@@ -292,6 +608,28 @@
    "[1 mark] (b) It remains active at the high temperature used to denature DNA, so it need not be added again in every cycle."
   ],
   "notes": "Same printed question as C12B-PYQ-2023-57-5-1-21; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-21",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q21",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Importance of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "State the conclusions derived by David Tilman’s long term ecosystem experiments using outdoor plots.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "More diverse plots were more stable and more productive.",
+  "solutionSteps": [
+   "[1 mark] Plots with more species showed less year-to-year variation in total biomass.",
+   "[1 mark] Plots with increased diversity showed higher productivity."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-2-3-22",
@@ -394,6 +732,77 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-2-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-2-3-26",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q26",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Samples of blood and urine of a sportsperson are collected before any sports event for drug tests.\n(a) Why there is a need to conduct such tests ?\n(b) Name the drugs the authorities usually look for.\n(c) Write the generic names of two plants from which these drugs are obtained.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies knowledge of drug abuse to a sports situation",
+  "finalAnswer": "Drug abuse to boost performance; cocaine and cannabinoids; Erythroxylum and Cannabis.",
+  "solutionSteps": [
+   "[1 mark] (a) Sportspersons abuse certain drugs to increase muscle strength, bulk and aggressiveness for better performance.",
+   "[1 mark] (b) Any two (½ + ½): cocaine / coca alkaloids, cannabinoids, any other correct example.",
+   "[1 mark] (c) Any two (½ + ½): Erythroxylum, Cannabis, any other correct example."
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-2-26; answer, marking points and tags carried from that row."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-27",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q27",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "An application of biotechnology in agriculture involves the production of pest resistant plants, using “cry” gene from a bacterium, Bacillus thuringiensis.\n(a) Proteins coded by which specific Bt. toxin gene control corn borer ?\n(b) How does Bt. toxin produced by the bacterium kill the insect ? Explain.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "cryIAb; protoxin activated in alkaline gut, pores midgut cells, lysis and death.",
+  "solutionSteps": [
+   "[1 mark] (a) cryIAb.",
+   "[2 marks] (b) (½ × 4) The inactive protoxin ingested by the insect is converted into its active form by the alkaline pH of the gut, which solubilises the crystals; the active toxin binds to the surface of midgut epithelial cells; it creates pores; these cause cell swelling and lysis, eventually killing the insect."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-28",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q28",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Patterns of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the pie chart given below, representing the global biodiversity and proportionate number of species of major taxa.\nAnswer the following questions :\n(a) Identify ‘X’ and ‘Y’ in the given pie chart.\n(b) Which one of the two ‘X’ or ‘Y’, is the most species-rich taxonomic group and by what percentage ?\n(c) Name the level of Biodiversity represented by the following :\n(i) Estuaries and alpine meadows in India\n(ii) The medicinal plant Rauwolfia vomitoria.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a pie chart and classifies diversity levels",
+  "finalAnswer": "X insects, Y molluscs; insects over 70%; ecological and genetic diversity.",
+  "solutionSteps": [
+   "[1 mark] (a) X is Insects, Y is Molluscs (½ + ½).",
+   "[1 mark] (b) X (insects) is the most species-rich group, making up more than 70% of the total animals (½ + ½).",
+   "[1 mark] (c)(i) Ecological diversity; (ii) genetic diversity (½ + ½)."
+  ],
+  "figure": "pie chart of invertebrate species with sectors X, Y, crustaceans and other animal groups",
+  "figurePage": 17
+ },
+ {
   "id": "C12B-PYQ-2025-57-2-3-29",
   "source": "board",
   "session": "2025",
@@ -442,6 +851,53 @@
   "figure": "transcription unit with two DNA strands: the upper (A) running 3′ to 5′, the lower (B) 5′ to 3′, with regions C on the left and D on the right",
   "figurePage": 21,
   "notes": "Same printed question as C12B-PYQ-2025-57-2-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-31",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Oogenesis",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Give a schematic representation of oogenesis in human females.\n(ii) Mention the number of chromosomes at each stage. Correlate the life phases of the individual with the stages of the process.",
+  "isCompetencyBased": true,
+  "competencyReason": "Constructs a schematic and correlates stages with life phases",
+  "finalAnswer": "Oogonia and primary oocyte 46 (fetal), secondary oocyte and ovum 23 (after puberty).",
+  "solutionSteps": [
+   "[1 mark] (i) Schematic representation: oogonia → (mitosis, differentiation) primary oocyte → (first meiotic division) secondary oocyte and first polar body → ovum and second polar body.",
+   "[2 marks] (ii) Chromosome numbers (½ × 4): oogonia 2n = 46; primary oocyte 2n = 46; secondary oocyte n = 23; ovum n = 23.",
+   "[2 marks] Life phases (½ × 4): oogonia multiply and primary oocytes form in fetal life; at birth and through childhood primary oocytes remain; from puberty the first meiotic division is completed prior to ovulation; the secondary oocyte and ovum belong to adult reproductive life."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-31B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollination: types, agencies and examples",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Describe the three types of pollination that can occur in a chasmogamous bisexual flower.\n(ii) Draw the diagram of a mature pollen grain released at the two celled stage and label four parts in it.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Autogamy, geitonogamy, xenogamy; exine, intine, vegetative and generative cells.",
+  "solutionSteps": [
+   "[1 mark] (i) Autogamy: transfer of pollen grains from the anthers to the stigma of the same flower.",
+   "[1 mark] Geitonogamy: transfer of pollen grains from the anthers of a flower to the stigma of another flower of the same plant.",
+   "[1 mark] Xenogamy: transfer of pollen grains from the anthers of a flower to the stigma of a flower on a different plant of the same species.",
+   "[2 marks] (ii) Diagram of the two-celled pollen grain labelling exine, intine, vegetative cell and generative cell (½ × 4)."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-2-3-32",

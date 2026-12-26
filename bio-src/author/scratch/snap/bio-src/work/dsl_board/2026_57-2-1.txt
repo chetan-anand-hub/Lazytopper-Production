@@ -1,0 +1,230 @@
+## 1 | 5:DNA fingerprinting | E R n |
+L 56-61
+K D
+S 1 Repetitive DNA is separated from bulk genomic DNA as distinct satellite peaks by density gradient centrifugation.
+## 2 | 13:Patterns | E R n |
+Q Select the correct option :
+O: Tropics between 23.5° N – 23.5° S –– Higher biodiversity than temperate areas
+O: Columbia –– 105 bird species
+O: New York –– 1400 bird species
+O: India –– 2000 bird species
+K A
+S 1 Species diversity is higher in the tropics than in temperate regions. NCERT: Colombia has about 1,400 bird species, New York 105 and India more than 1,200.
+T The paper spells the country "Columbia".
+## 3 | 4:Mendelian inheritance | M P y | Applies the dihybrid ratio to a number of offspring
+L 112-117
+K B
+S 1 In the F₂ ratio 9:3:3:1 the parental types are 9 + 1 = 10 of 16; 2400 × 10/16 = 1500.
+## 4 | 13:Loss of biodiversity | M U n |
+L 119-124
+K D
+S 1 The Abingdon tortoise became extinct after goats were introduced, because of the greater browsing efficiency of the goats: interspecific competition.
+## 5 | 6:Biological evolution | E U n |
+L 126-131
+K B
+S 1 Similar anatomical structure (homology) indicates common ancestry.
+## 6 | 3:Birth control | M U n |
+L 166-178
+K B
+S 1 Nirodh is a male barrier contraceptive that also protects against STIs: (i) and (iii). It does not act chemically, cause phagocytosis of sperms or change cervical mucus.
+## 7 | 5:DNA replication | M P y | Works out label distribution after two generations of semi-conservative replication
+L 180-187
+K B
+S 1 Replication is semi-conservative: after two generations one bacterium gives 4, of which 2 carry an original labelled strand, that is 50%.
+## 8 | 7:Basic concepts | E R n |
+L 189-193
+K B
+S 1 Histamine released by mast cells produces the symptoms of allergy.
+## 9 | 9:Separation and isolation | E R n |
+L 195-200
+K C
+S 1 DNA stained with ethidium bromide is seen as orange bands under UV light.
+## 10 | 1:Development of male and female | M N y | Labels the divisions in a flow chart of embryo sac formation
+L 215-220
+K B
+S 1 MMC → dyad is meiosis I (a), dyad → tetrad is meiosis II (b), one megaspore becomes functional with no division (c), and the functional megaspore forms the embryo sac by mitosis (d).
+G flow chart: Megaspore Mother cell → (a) Megaspore Dyad → (b) Megaspore Tetrad → (c) Functional Megaspore → (d) 7-celled stage of Embryo Sac
+B 9 147,142,422,287
+## 11 | 10:Biotechnology in agriculture | M U n |
+L 221-227
+K B
+S 1 Agrobacterium tumefaciens infects several dicot plants and transfers the T-DNA of its Ti plasmid into them, which is used to deliver the nematode-specific genes.
+## 12 | 12:Decomposition | M N y | Reads a graph of soil composition to judge decomposition rate
+L 254-260
+K C
+S 1 Decomposition is faster when lignin and chitin are low and nitrogen and sugars are high; Soil Sample III has this composition.
+G bar graph of percentage content of four components (1 lignin, 2 chitin, 3 nitrogen, 4 sugar) in three soil samples A (I), B (II) and C (III)
+B 11 173,136,396,302
+## 13 | 1:Apomixis | E U n |
+L 270-274
+K C
+S 1 Apomixis forms seeds without fertilisation, so the offspring are clones: A is true and R is false.
+## 14 | 8:Microbes in industrial production | E U n |
+L 275-279
+K A
+S 1 Microbes such as Saccharomyces cerevisiae are used to produce alcoholic beverages because yeast ferments sugars to ethanol and CO₂; R explains A.
+## 15 | 13:Endangered organisms | E U n |
+L 305-308
+K A
+S 1 The IUCN Red List identifies endangered species because it lists the species facing the risk of extinction; R explains A.
+## 16 | 9:Genetic engineering | E R n |
+L 309-312
+K C
+S 1 DNA ligase joins DNA fragments by forming phosphodiester bonds, not glycosidic bonds: A is true, R is false.
+## 17 | 5:Genetic code | M N y | Predicts the effect of a base substitution from a sequence figure
+L 315-321
+S 1 (a)(i) Glutamic acid is replaced by valine at the sixth position of the beta globin chain of haemoglobin, and the haemoglobin polymerises under low oxygen tension.
+S ½ (a)(ii) Condition: sickle cell anaemia.
+S ½ (a)(ii) Effects: the RBCs change from biconcave to an elongated sickle shape / the oxygen carrying capacity of haemoglobin reduces.
+F The sixth amino acid of the β chain changes from Glu to Val, causing sickle cell anaemia with sickle-shaped RBCs.
+G part of a haemoglobin chain (Val His Leu Thr Pro Glu Glu), a blank mRNA strand and the DNA strand CAT GTA AAT TGA GGA CTT CTC with an asterisk on the middle base of CTT, with a key to the amino acids
+B 13 131,287,466,414
+## 17B | 5:Structure of DNA | M U n |
+L 324-325
+S 2 Any two (1 each): DNA is double stranded and its two complementary strands make it more stable than RNA / thymine in place of uracil confers additional stability / the reactive 2′-OH group in RNA makes it labile and easily degradable, so DNA is chemically less reactive / DNA being more stable mutates at a slower rate than RNA.
+F DNA is double stranded, has thymine and lacks the reactive 2′-OH group, so it is more stable.
+## 18 | 9:Genetic engineering | E U n |
+L 326
+S 1 Microinjection: recombinant DNA is directly injected into the nucleus of an animal cell.
+S 1 Gene gun: plant cells are bombarded with high velocity micro-particles of gold or tungsten coated with DNA.
+F Microinjection puts rDNA into an animal cell nucleus; the gene gun shoots DNA-coated gold or tungsten particles into plant cells.
+## 19 | 8:Microbes in sewage | M U n |
+L 327-329
+S ½ The effluent from the aeration tank is passed into settling tanks where the flocs settle, forming activated sludge.
+S ½ A small part of the activated sludge is pumped back into the aeration tank as inoculum and the major remaining part is pumped into large anaerobic sludge digesters.
+S ½ Anaerobic bacteria digest the sludge and produce a mixture of gases such as methane, hydrogen sulphide and carbon dioxide (biogas).
+S ½ One important outcome: the biogas produced can be used as a source of energy / the effluent from the secondary treatment plant is generally released into natural water bodies like rivers and streams.
+F Settling to activated sludge, then anaerobic sludge digestion giving biogas.
+## 20 | 11:Population attributes | M U n |
+L 362-364
+S 2 Any two parameters with justification (1 each): percent cover or biomass (in an area with 200 carrot grass or Parthenium plants and one huge banyan tree, calling the banyan's density low underestimates its enormous role) / relative density (laboratory culture in a petri dish; fish caught per trap) / indirect estimate (tiger census in national parks and tiger reserves based on pug marks and faecal pellets).
+F E.g. percent cover or biomass (banyan), and relative density (fish caught per trap).
+## 20B | 13:Patterns | E U n |
+L 367-368
+S 2 Any two (1 each): the Amazonian rain forests have remained relatively undisturbed for millions of years / the environment is less seasonal, more constant and predictable / more solar energy in the tropics contributes to higher productivity and greater diversity.
+F Long undisturbed history, constant climate and high solar energy.
+## 21 | 2:Pregnancy | E U n |
+L 370-374
+S ½ (i) Placenta.
+S ½ (ii) Nutrition: it facilitates the supply of nutrients to the embryo.
+S 1 (ii) Hormonal regulation: it acts as an endocrine gland and produces (any two, ½ each) hCG (human chorionic gonadotropin) / hPL (human placental lactogen) / estrogens / progestogens.
+F Placenta; supplies nutrients and secretes hCG, hPL, estrogens and progestogens.
+## 21B | 2:Spermatogenesis | M U n |
+L 377-380
+S 1 (i) Fertilisation can occur only if the ovum and sperms are transported simultaneously to the ampullary region / use of contraceptives / low sperm count or poor sperm quality / absence of ovulation / lactational amenorrhoea / coitus interruptus / periodic abstinence (any correct reason).
+S 1 (ii) Any one difference: meiosis I in spermatogenesis starts at puberty and gives two equal haploid secondary spermatocytes; in oogenesis it starts during the embryonic stage and gives an unequal division into a haploid secondary oocyte and the first polar body.
+F (i) Sperm and ovum must reach the ampulla together. (ii) Equal products from puberty in males; unequal, begun before birth in females.
+## 22 | 10:Biotechnology in agriculture | E R n |
+L 382-387
+S 2 (a) Any two advantages (1 each): propagation of a large number of plants in a short duration / the new plants are genetically identical to the original plants / production of disease-free plants.
+S 1 (b) Two examples (½ each): tomato / banana / apple (or any other correct examples).
+F (a) Many identical plants quickly; disease-free plants. (b) Tomato, banana.
+## 23 | 4:Chromosome theory | E R n |
+L 389-393
+S 1 (a) Drosophila melanogaster.
+S 2 (b) Any four reasons (½ each): could be grown on a simple synthetic medium in the laboratory / complete the life cycle in about two weeks / a single mating produces a large number of progeny flies / clear differentiation of the sexes, male and female flies are easily distinguishable / has many types of hereditary variations that can be seen with low power microscopes.
+F Drosophila melanogaster: easy to culture, short life cycle, many progeny, visible variations.
+## 24 | 1:Development of male and female | M R n |
+L 394-396
+S 2 Diagram: enlarged view of one microsporangium of a young anther (transverse section), wall layers labelled, ½ each: epidermis, endothecium, middle layers, tapetum.
+S ½ Function of the outermost layer, epidermis: protection / helps in dehiscence of the anther to release pollen.
+S ½ Function of the innermost layer, tapetum: nourishes the developing pollen grains.
+F Epidermis, endothecium, middle layers, tapetum; epidermis protects and helps dehiscence, tapetum nourishes pollen.
+X NCERT Class 12 Biology, Chapter 1 (Sexual Reproduction in Flowering Plants), figure of the structure of an anther: enlarged view of one microsporangium showing epidermis, endothecium, middle layers, tapetum and sporogenous tissue / microspore mother cells.
+## 25 | 3:Amniocentesis | M N y | Identifies a procedure from a diagram and weighs it
+L 414-420
+S ½ (a) Amniocentesis.
+S ½ (a) Some amniotic fluid of the developing foetus is taken to analyse the foetal cells and dissolved substances.
+S ½ (a) Advantage: it tests for certain genetic disorders such as Down syndrome, haemophilia, sickle cell anaemia / determines the survivability of the foetus.
+S ½ (a) Disadvantage: it can be used to determine the sex of the unborn child, which may lead to female foeticide.
+S ½ (b) Composition: Saheli is non-steroidal.
+S ½ (b) Advantage: once a week pill / few side effects / high contraceptive value.
+F Amniocentesis; detects genetic disorders but can be misused for sex determination. Saheli is non-steroidal, taken once a week.
+G procedure diagram: fluid withdrawn by syringe from the amniotic cavity around a foetus, centrifuged into fluid composition and cells, and the cells cultured
+B 17 136,103,434,306
+## 26 | 6:Origin of life | E R n |
+L 421-427
+S 1 (a) To prove that the formation of life was preceded by chemical evolution, that organic molecules can form spontaneously from inorganic molecules.
+S 1 (b) Gases: CH₄, NH₃, H₂ and water vapour.
+S 1 (b) Source of energy: electric discharge.
+F To show chemical evolution; CH₄, NH₃, H₂, water vapour with electric discharge.
+## 27 | 5:Genetic code | M U n |
+L 428-433
+S 1 (a) The genetic code is the sequence of three nitrogenous bases (codon) on mRNA that directs the sequence of amino acids during protein synthesis.
+S 1 (b) To provide complementarity between nucleotides and amino acids / to support the idea that changes in nucleic acids were responsible for changes in amino acids in proteins / to relate genetic information to protein synthesis / to find a combination of four bases that could code for twenty amino acids.
+S 1 (c) Because a codon codes for the same amino acid from bacteria to humans.
+F Triplet codons on mRNA; needed to link 4 bases with 20 amino acids; universal because a codon means the same amino acid from bacteria to humans.
+## 28 | 7:Basic concepts | M U n |
+L 434-438
+S 1 (a) Because of the immune response shown by the body, its ability to fight against foreign agents (pathogens).
+S 2 (b) Any two barriers, name (½) and description (½) each: physical barrier (skin prevents entry of pathogens; mucus coating of the respiratory, gastrointestinal and urogenital tracts traps microbes) / physiological barrier (acid in the stomach, saliva in the mouth, tears from the eyes prevent microbial growth) / cellular barrier (neutrophils, monocytes and macrophages phagocytose and destroy microbes) / cytokine barrier (virus-infected cells secrete interferons that protect non-infected cells).
+F Immunity; e.g. physical barriers (skin, mucus) and cellular barriers (phagocytes).
+## 29 | 9:Genetic engineering | M U y | Passage on recombinant DNA technology with questions on it
+L 463-480
+S 1 (a) Genetic engineering / recombinant DNA technology.
+S 1 (b) A plasmid is an autonomously replicating circular extra-chromosomal DNA.
+S 1 (b) Importance: it is used as a vector to transfer foreign genes into host cells.
+S 1 (c) Antibiotic resistance gene (½), from Salmonella typhimurium (½). OR (c) Exonucleases remove nucleotides from the ends of a DNA strand (½); endonucleases make cuts at specific positions within the DNA strand (½).
+F (a) Genetic engineering. (b) Plasmid: circular extra-chromosomal DNA used as a vector. (c) Antibiotic resistance gene from Salmonella typhimurium / exo cuts at ends, endo within.
+## 30 | 12:Ecosystem patterns | M U y | Uses a diagram of a pond ecosystem
+L 481-489,519-523
+S 1 (a) Any two (½ each): water / soil / sunlight / temperature / organic substances / inorganic substances.
+S 2 (b) Producers convert inorganic molecules into organic material with the help of sunlight by photosynthesis; decomposers break down dead and decayed organic material into simpler inorganic substances by decomposition.
+S 1 (c) Food chain: phytoplankton (producers, 1st trophic level) → zooplankton (primary consumers, 2nd trophic level) → fish (secondary consumers, 3rd trophic level). OR (c) Some energy is dissipated and lost as heat to the environment / only 10% of the energy is transferred to the next trophic level.
+F (a) Water, sunlight. (b) Producers make organic matter; decomposers break it down. (c) Phytoplankton → zooplankton → fish / energy is lost as heat.
+G pond ecosystem with sunlight above, labels primary consumers, decomposers, and inorganic or organic components
+B 19 114,464,456,614
+## 31 | 1:Double fertilisation | M U n |
+L 526-529
+S 1 (i) The stigma recognises the right (compatible) or wrong (incompatible) type of pollen.
+S 1 (ii) A compatible pollen grain germinates on the stigma and produces a pollen tube that grows through the stigma and style to the ovary.
+S 1 (ii) The generative cell divides into two male gametes as it moves through the style; the pollen tube enters the ovule through the micropyle and then one of the synergids through the filiform apparatus.
+S 1 (ii) The tube releases the two male gametes into the cytoplasm of the synergid; one moves to the egg cell and fuses with its nucleus forming the zygote (syngamy).
+S 1 (ii) The other male gamete fuses with the two polar nuclei of the central cell to form the primary endosperm nucleus (triple fusion); syngamy and triple fusion together are double fertilisation.
+F Stigma screens pollen; pollen tube delivers two male gametes: syngamy and triple fusion.
+## 31B | 2:Menstrual | M U n |
+L 533-539
+S 1 (i) Menstrual phase: the endometrial lining of the uterus and its blood vessels break down, forming liquid that comes out through the vagina; the flow lasts 3-5 days.
+S 1 (ii) Because the endometrium regenerates through proliferation in this phase.
+S 2 (iii) The Graafian follicle ruptures and releases the secondary oocyte (ovulation); the remaining part of the Graafian follicle transforms into the corpus luteum.
+S 1 (iv) Diagram: Graafian follicle with antrum (½) and secondary oocyte (½) labelled.
+F Menstrual shedding; proliferative because the endometrium regrows; ovulation then corpus luteum.
+X NCERT Class 12 Biology, Chapter 2 (Human Reproduction), figure of the section of ovary / Graafian follicle: label antrum and secondary oocyte.
+## 32 | 5:Transcription | M U y | Explains processing of a transcript shown in a figure
+L 541-549
+S 1 (i) Splicing: introns (non-coding sequences) are removed and exons (coding sequences) are joined.
+S 1 (i) Capping: an unusual nucleotide, methyl guanosine triphosphate, is added at the 5′ end of hnRNA.
+S 1 (i) Tailing: about 200-300 adenylate residues are added at the 3′ end in a template independent manner.
+S 2 (ii) The polypeptide will not be synthesised, as translation cannot take place: RNA polymerase I transcribes rRNAs, which play catalytic and structural roles in protein synthesis (1); RNA polymerase III transcribes tRNA, the adaptor molecule that carries amino acids to the site of protein synthesis (1).
+F Splicing, capping and tailing; without rRNA and tRNA no polypeptide is made.
+G a segment of mRNA from 5′ to 3′ with alternating exon and intron stretches, labelled Exon and Intron
+B 21 147,462,423,564
+T The figure is labelled "mRNA" although it still has introns.
+## 32B | 4:Co-dominance | M P y | Decides the inheritance type and works out crosses for a coat-colour case
+L 583-595
+S ½ (i) Co-dominance.
+S ½ (i) Reason: both alleles of the trait express themselves equally (red and white hairs in equal number).
+S ½ (ii)(1) Red dominant: P RR (red) × rr (white); gametes R and r; F₁ all Rr, red.
+S ½ (ii)(1) F₁ × F₁: Rr × Rr; gametes R, r from each parent.
+S ½ (ii)(1) F₂ Punnett square: RR red, Rr red; Rr red, rr white.
+S ½ (ii)(1) F₂ phenotypic ratio 3 red : 1 white.
+S ½ (ii)(2) Red incompletely dominant: P RR (red) × rr (white); F₁ all Rr, pink.
+S ½ (ii)(2) F₁ × F₁: Rr × Rr; gametes R, r from each parent.
+S ½ (ii)(2) F₂ Punnett square: RR red, Rr pink; Rr pink, rr white.
+S ½ (ii)(2) F₂ phenotypic ratio 1 red : 2 pink : 1 white.
+F Co-dominance. Dominance gives 3 red : 1 white in F₂; incomplete dominance gives 1 red : 2 pink : 1 white.
+T Official scheme text for case (2) is jumbled ("All with red coat" beside the F₁ Rr); F₁ is pink under incomplete dominance.
+## 33 | 7:HIV | M P y | Diagnoses a described patient and explains the infection
+L 597-604
+S 1 (i) Disease: acquired immuno deficiency syndrome (AIDS).
+S 1 (i) Causative agent: human immunodeficiency virus (HIV).
+S 2 (ii) After entering the body the virus enters macrophages (½); its RNA genome replicates to form viral DNA with the enzyme reverse transcriptase (½); the viral DNA gets incorporated into the host cell DNA and directs the cell to produce virus particles (½); HIV also enters helper T-lymphocytes (TH), where progeny viruses are produced that attack other T-lymphocytes, weakening the immune system (½).
+S 1 (iii) Any two modes (½ each): sexual contact with an infected person / transfusion of contaminated blood and blood products / sharing infected needles by intravenous drug abusers / infected mother to child through the placenta.
+F AIDS caused by HIV; it destroys helper T-lymphocytes; spread by sexual contact and contaminated blood.
+## 33B | 8:Microbes as bio-control | M U n |
+L 608-618
+S 1 (i) They reduce dependence on toxic chemicals and pesticides / create a system in which pests are not eradicated but kept at manageable levels by checks and balances / have no negative impact on plants, mammals, birds, fish or non-target insects (any correct reason).
+S 1½ (ii)(1) Bacterium: Bacillus thuringiensis (½) controls butterfly caterpillars (½); the larvae eat the spores, the toxin is released in their gut and kills them (½).
+S 1 (ii)(2) Fungus: Trichoderma, free-living fungi common in root ecosystems (½), effective against several plant pathogens (½).
+S 1½ (ii)(3) Virus: baculoviruses of the genus Nucleopolyhedrovirus (½), species-specific (½), narrow spectrum insecticidal applications (½).
+F Eco-friendly pest control: Bt against caterpillars, Trichoderma against plant pathogens, Nucleopolyhedrovirus against insects.

@@ -29,6 +29,66 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-2-1-02; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-2-2-02",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q2",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of seed and formation of fruit",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Given below is a diagram of T.S. of a monocot seed with parts I, II & III labelled.\nChoose the option where parts I, II and III are identified correctly (given as I, II, III).",
+  "isCompetencyBased": false,
+  "competencyReason": "Identifies labelled parts from a diagram",
+  "options": [
+   "Pericarp, Endosperm, Scutellum",
+   "Pericarp, Endosperm, Coleorhiza",
+   "Scutellum, Pericarp, Coleorhiza",
+   "Coleorhiza, Scutellum, Pericarp"
+  ],
+  "answer": "B",
+  "finalAnswer": "Pericarp, Endosperm, Coleorhiza",
+  "solutionSteps": [
+   "[1 mark] I pericarp, II endosperm, III coleorhiza. (authored)"
+  ],
+  "figure": "T.S. of a monocot seed with parts labelled I, II and III",
+  "figurePage": 5
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-03",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q3",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Given below is a heterogeneous RNA formed during Eukaryotic transcription :\nHow many introns and exons respectively are present in the hnRNA ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Counts introns and exons from a diagram",
+  "options": [
+   "7, 7",
+   "8, 7",
+   "8, 8",
+   "7, 8"
+  ],
+  "answer": "D",
+  "finalAnswer": "7, 8",
+  "solutionSteps": [
+   "[1 mark] 7 introns and 8 exons. (authored)"
+  ],
+  "figure": "hnRNA drawn as a strand from 5' to 3' with loops",
+  "figurePage": 5
+ },
+ {
   "id": "C12B-PYQ-2025-57-2-2-04",
   "source": "board",
   "session": "2025",
@@ -60,6 +120,90 @@
   "notes": "At 20 minutes per generation 80 minutes is four generations (0 : 1 : 7, not offered); only the words \"III generation\" give the key. Same printed question as C12B-PYQ-2025-57-2-1-10; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-2-2-05",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q5",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Multiple alleles and inheritance of blood groups",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A child with blood group A has father with blood group B and the mother with blood group AB. Choose the option that gives the correct genotypes of father, mother and the child (given as Father, Mother, Child).",
+  "isCompetencyBased": true,
+  "competencyReason": "Deduces genotypes from blood groups",
+  "options": [
+   "IA i, IB i, IA i",
+   "IA IB, IA i, IA IA",
+   "IB i, IA IB, IA i",
+   "IB IB, IA IB, IA IA"
+  ],
+  "answer": "C",
+  "finalAnswer": "IB i, IA IB, IA i",
+  "solutionSteps": [
+   "[1 mark] Father IBi, mother IAIB, child IAi. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-06",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q6",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which one of the following options shows the correct evolutionary order of the plants mentioned below ?\n(i) Ferns (ii) Ginkgo (iii) Zosterophyllum (iv) Gnetales",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i), (iii), (ii), (iv)",
+   "(iii), (i), (ii), (iv)",
+   "(i), (ii), (iii), (iv)",
+   "(iv), (ii), (i), (iii)"
+  ],
+  "answer": "B",
+  "finalAnswer": "(iii), (i), (ii), (iv)",
+  "solutionSteps": [
+   "[1 mark] Zosterophyllum, ferns, Ginkgo, Gnetales. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-07",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q7",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Study the items of Column-I and those of Column-II :\nColumn-I : (a) RNA polymerase I (b) RNA polymerase II (c) RNA polymerase III\nColumn-II : (i) 18s rRNA (ii) SnRNAs (iii) hnRNA\nChoose the option that correctly matches the items of Column-I with those of Column-II.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(a)-(i), (b)-(ii), (c)-(iii)",
+   "(a)-(iii), (b)-(ii), (c)-(i)",
+   "(a)-(ii), (b)-(iii), (c)-(i)",
+   "(a)-(i), (b)-(iii), (c)-(ii)"
+  ],
+  "answer": "D",
+  "finalAnswer": "(a)-(i), (b)-(iii), (c)-(ii)",
+  "solutionSteps": [
+   "[1 mark] (a)-(i), (b)-(iii), (c)-(ii). (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-2-2-08",
   "source": "board",
   "session": "2025",
@@ -87,8 +231,147 @@
    "[1 mark] A double line joining a female and a male shows consanguineous mating. (authored)"
   ],
   "figure": "pedigree symbol: a circle and a square joined by a double horizontal line",
-  "figurePage": 9,
-  "notes": "Same printed question as C12B-PYQ-2025-57-2-1-04; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-1-04; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-2-1-04."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-09",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q9",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The foetus receives some antibodies from their mother through the placenta during pregnancy. Choose the correct option that shows the type of immunity developed in the foetus.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Naturally acquired active immunity",
+   "Artificially acquired passive immunity",
+   "Naturally acquired passive immunity",
+   "Artificially acquired active immunity"
+  ],
+  "answer": "C",
+  "finalAnswer": "Naturally acquired passive immunity",
+  "solutionSteps": [
+   "[1 mark] Naturally acquired passive immunity. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-10",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q10",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A diploid organism is heterozygous for three loci, how many types of gametes can be produced by that organism ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Calculates gamete types",
+  "options": [
+   "4",
+   "8",
+   "16",
+   "32"
+  ],
+  "answer": "B",
+  "finalAnswer": "8",
+  "solutionSteps": [
+   "[1 mark] 2 raised to 3 = 8. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-11",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q11",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Separation and isolation of DNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "During gel electrophoresis migration of DNA fragments leading to their separation takes place on the agarose gel. Choose the correct option :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "The smaller the fragment size, the farther it moves.",
+   "Positively charged fragments moves to farther end.",
+   "The larger the fragment size, the farther it moves.",
+   "The negatively charged fragments do not move."
+  ],
+  "answer": "A",
+  "finalAnswer": "The smaller the fragment size, the farther it moves.",
+  "solutionSteps": [
+   "[1 mark] Smaller fragments move farther through the gel. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-12",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q12",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Identify the organism whose product has been commercialised as blood cholesterol lowering agent.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Trichoderma polysporum",
+   "Monascus purpureus",
+   "Saccharomyces cerevisiae",
+   "Aspergillus niger"
+  ],
+  "answer": "B",
+  "finalAnswer": "Monascus purpureus",
+  "solutionSteps": [
+   "[1 mark] Monascus purpureus (statins). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-13",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q13",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex determination in humans, birds and honey bee",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Assertion (A) : ‘XX – XY’ type of sex-determination mechanism is an example of male heterogamety.\nReason (R) : In birds male heterogamety is observed as males produce two different types of gametes.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false, since birds show female heterogamety. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-2-2-14",
@@ -120,6 +403,248 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-2-1-14; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-2-2-15",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q15",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Secondary immune response is quicker and stronger than the primary immune response.\nReason (R) : Our body appears to have the memory of the first encounter therefore response to the subsequent encounter with the same pathogen is quick.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true and R explains A. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-16",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q16",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Gene therapy",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : A patient of ADA-deficiency requires periodic or repeated infusion of genetically-engineered lymphocytes.\nReason (R) : Lymphocytes are not immortal, but have life span.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true and R explains A. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-17",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "(i) Identify ‘P’ and ‘Q’ labelled in the diagram of ovarian hormone levels during the menstrual cycle.\n(ii) Specify the source of the hormone ‘P’ and ‘Q’ marked in the diagram.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a hormone graph",
+  "finalAnswer": "P estrogen (growing follicles), Q progesterone (corpus luteum).",
+  "solutionSteps": [
+   "[1 mark] (i) P: estrogen, Q: progesterone (½ + ½).",
+   "[1 mark] (ii) Source of P: growing follicles; source of Q: corpus luteum (½ + ½)."
+  ],
+  "figure": "graph of ovarian hormone levels P and Q against days of the menstrual cycle (option A diagram)",
+  "figurePage": 13
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-17B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17 OR",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "(i) Identify ‘P’ and ‘Q’ labelled in the diagram of pituitary hormone levels during the menstrual cycle.\n(ii) Write down the role of hormone ‘P’ in both males and females.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a hormone graph and states roles",
+  "finalAnswer": "P LH, Q FSH; LH stimulates androgens in males and causes ovulation in females.",
+  "solutionSteps": [
+   "[1 mark] (i) P: luteinizing hormone (LH), Q: follicle stimulating hormone (FSH) (½ + ½).",
+   "[½ mark] (ii) In males: acts at the Leydig cells and stimulates synthesis and secretion of androgen.",
+   "[½ mark] In females: causes ovulation / rupturing of the Graafian follicle."
+  ],
+  "figure": "graph of pituitary hormone levels P and Q against days of the menstrual cycle (option B diagram)",
+  "figurePage": 13
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-18",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q18",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Write two closely linked genes that control α-thalassemia.\n(b) Differentiate between thalassemia and sickle cell anaemia on the basis of their effect on globin molecule of Haemoglobin.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "HBA1, HBA2; quantitative vs qualitative defect.",
+  "solutionSteps": [
+   "[1 mark] (a) HBA1 and HBA2 (½ + ½).",
+   "[1 mark] (b) Thalassemia is a quantitative problem of synthesising too few globin molecules; sickle cell anaemia is a qualitative problem of synthesising an incorrectly functioning globin molecule (½ + ½)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-19",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q19",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Vaccines",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Describe any two situations where a medical doctor would recommend injection of a pre-formed antibodies (antitoxins) into the body of a patient.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies passive immunity to clinical situations",
+  "finalAnswer": "Snakebite and tetanus, needing quick passive immunisation.",
+  "solutionSteps": [
+   "[1 mark] First situation (½ + ½): snakebite, where a quick response is required and natural production of antibodies takes time, so preformed antibodies against the venom are injected.",
+   "[1 mark] Second situation (½ + ½): tetanus, where preformed antibodies are injected because a quick immune response is required against deadly microbes (any other relevant example accepted)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-19B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q19 OR",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The symptoms of malaria do not appear immediately after the entry of sporozoites into the human body when bitten by female Anopheles mosquito. Explain why it happens.",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains the delay using the life cycle",
+  "finalAnswer": "Parasite first multiplies in the liver; symptoms follow RBC rupture and haemozoin release.",
+  "solutionSteps": [
+   "[½ mark] The parasite initially multiplies within the liver cells.",
+   "[½ mark] It then attacks the red blood cells.",
+   "[½ mark] This results in the rupture of RBCs.",
+   "[½ mark] Rupture releases the toxic substance haemozoin, which causes the symptoms."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-20",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q20",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Restriction enzymes",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Observe the given sequence of nitrogenous bases on a DNA fragment and answer the following questions :\n5' C A G A A T T C T T A 3'\n3' G T C T T A A G A A T 5'\n(a) Name the restriction enzyme which can recognise the DNA sequence.\n(b) Write the sequence after restriction enzyme cut the palindrome.\n(c) Why are the ends generated after digestion called as ‘Sticky Ends’ ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies enzyme specificity to a given sequence",
+  "finalAnswer": "EcoRI; cuts between G and A on each strand; sticky ends pair by hydrogen bonds.",
+  "solutionSteps": [
+   "[½ mark] (a) EcoRI.",
+   "[1 mark] (b) 5′ CAG 3′ / 3′ GTCTTAA 5′ and 5′ AATTCTTA 3′ / 3′ GAAT 5′ (½ + ½).",
+   "[½ mark] (c) They form hydrogen bonds with their complementary cut counterparts."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-21",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q21",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Ecological pyramids",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Creating",
+  "questionText": "Construct a pyramid of biomass starting with phytoplankton, label its three trophic levels. Is the pyramid upright or inverted ? Justify your answer.",
+  "isCompetencyBased": true,
+  "competencyReason": "Constructs a pyramid and justifies its shape",
+  "finalAnswer": "Inverted: fish biomass exceeds that of zooplankton and phytoplankton.",
+  "solutionSteps": [
+   "[1 mark] Pyramid with phytoplankton (PP) at the base, zooplankton (PC) above and fishes (SC) at the top, the bars widening upwards.",
+   "[½ mark] It is an inverted pyramid of biomass.",
+   "[½ mark] The biomass of fishes is much more than that of zooplankton and phytoplankton."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-21B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q21 OR",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Ecological pyramids",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Creating",
+  "questionText": "Draw a pyramid of number where a large population of insects feed upon a very big tree. The insects in turn, are eaten by small birds which in turn are fed upon by big birds.",
+  "isCompetencyBased": true,
+  "competencyReason": "Constructs a pyramid from a described food chain",
+  "finalAnswer": "Spindle shaped pyramid: one tree, many insects, fewer small birds, fewest big birds.",
+  "solutionSteps": [
+   "[1½ marks] Diagram: a narrow base (tree), a very wide bar of insects above it, then a narrower bar of small birds and a narrowest bar of big birds at the top.",
+   "[½ mark] Correct trophic levels: trees PP, insects PC, small birds SC, big birds TC."
+  ],
+  "solutionFigure": "Pyramid of numbers on one tree (NCERT ecological pyramids): four stacked bars from the base up, trees (narrow), insects (very wide), small birds (narrower), big birds (narrowest), labelled PP, PC, SC and TC."
+ },
+ {
   "id": "C12B-PYQ-2025-57-2-2-22",
   "source": "board",
   "session": "2025",
@@ -142,6 +667,32 @@
   ],
   "finalAnswer": "3200; intine of cellulose and pectin, exine of sporopollenin.",
   "notes": "Same printed question as C12B-PYQ-2025-57-2-1-22; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-23",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q23",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Infertility and assisted reproductive technologies",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "(a) Abbreviations used for the different modes of assisted reproductive technology are given below. Expand the abbreviations :\n(i) ZIFT (ii) ICSI (iii) IUT (iv) GIFT\n(b) Why is there a statutory ban on Amniocentesis ? Give at least two reasons.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "ZIFT, ICSI, IUT, GIFT expansions; ban prevents sex determination and female foeticide.",
+  "solutionSteps": [
+   "[2 marks] (a) ZIFT: Zygote Intra Fallopian Transfer; ICSI: Intra Cytoplasmic Sperm Injection; IUT: Intra Uterine Transfer; GIFT: Gamete Intra Fallopian Transfer (½ × 4).",
+   "[1 mark] (b) It is used to determine the sex of the baby; this may lead to female foeticide (½ + ½)."
+  ],
+  "keyNote": "Official CBSE key differs: the scheme expands IUT as ‘Intra Uterine Insemination’; NCERT uses IUT for Intra Uterine Transfer (IUI is intra-uterine insemination).",
+  "notes": "Scheme expansion of IUT conflicts with NCERT.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful"
  },
  {
   "id": "C12B-PYQ-2025-57-2-2-24",
@@ -167,6 +718,247 @@
   ],
   "finalAnswer": "All dominant if the female is GG; 1 : 1 if the female is gg.",
   "notes": "Same printed question as C12B-PYQ-2025-57-2-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-25",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q25",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Types of natural selection",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "How does the process of Natural Selection affect Hardy-Weinberg equilibrium ? Explain with the help of graphs.",
+  "isCompetencyBased": true,
+  "competencyReason": "Links selection to shifts in trait distribution graphs",
+  "finalAnswer": "Natural selection disturbs equilibrium by stabilising, directional or disruptive selection.",
+  "solutionSteps": [
+   "[1 mark] Stabilising selection: the peak gets higher and narrower, as medium-sized individuals are favoured (graph ½ + name ½).",
+   "[1 mark] Directional selection: the peak shifts in one direction (graph ½ + name ½).",
+   "[1 mark] Disruptive selection: two peaks form (graph ½ + name ½)."
+  ],
+  "notes": "Scheme: correct diagram with labelling, or correct explanation with diagram, to be considered."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-26",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q26",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Samples of blood and urine of a sportsperson are collected before any sports event for drug tests.\n(a) Why there is a need to conduct such tests ?\n(b) Name the drugs the authorities usually look for.\n(c) Write the generic names of two plants from which these drugs are obtained.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies knowledge of drug abuse to a sports situation",
+  "finalAnswer": "Drug abuse to boost performance; cocaine and cannabinoids; Erythroxylum and Cannabis.",
+  "solutionSteps": [
+   "[1 mark] (a) Sportspersons abuse certain drugs to increase muscle strength, bulk and aggressiveness for better performance.",
+   "[1 mark] (b) Any two (½ + ½): cocaine / coca alkaloids, cannabinoids, any other correct example.",
+   "[1 mark] (c) Any two (½ + ½): Erythroxylum, Cannabis, any other correct example."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-27",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q27",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Human insulin and vaccine production",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) The insulin synthesised in our body is different from that synthesised by Eli Lilly company using recombinant DNA technology. Differentiate between them.\n(b) Why the insulin extracted from an animal source is not in use these days ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Compares natural and recombinant insulin",
+  "finalAnswer": "Proinsulin has C-peptide, Eli Lilly insulin does not; animal insulin caused allergic reactions.",
+  "solutionSteps": [
+   "[2 marks] (a) In the body insulin is made as a prohormone (proinsulin) with an extra C-peptide besides the A and B chains (1); Eli Lilly synthesised insulin in the functional form with only the A and B peptides (1).",
+   "[1 mark] (b) Insulin from animal sources caused allergy or other immune reactions to the foreign protein / insulin can be easily obtained in large quantity from bacteria."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-28",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q28",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population growth",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Creating",
+  "questionText": "(a) Draw a graph for a population whose population density has reached the carrying capacity.\n(b) Out of the two population growth curves, which one is considered a more realistic for most populations ? Why ?\n(c) Draw a growth curve where resources are not limiting for the growth of a population and give its equation.",
+  "isCompetencyBased": true,
+  "competencyReason": "Draws and compares growth curves",
+  "finalAnswer": "Logistic curve is more realistic; exponential J curve, dN/dt = rN.",
+  "solutionSteps": [
+   "[1 mark] (a) Sigmoid curve of population density (N) against time, levelling off at the carrying capacity K.",
+   "[1 mark] (b) Verhulst-Pearl logistic (sigmoid) growth curve (½), since resources for growth of most animal populations are finite and become limiting sooner or later (½).",
+   "[½ mark] (c) Diagram: J-shaped exponential curve of population density against time.",
+   "[½ mark] Equation: dN/dt = rN / dN/dt = (b − d)N / Nt = N0 eʳᵗ."
+  ],
+  "solutionFigure": "Population growth curves (NCERT): population density N against time t. Curve 1 is sigmoid, levelling at the carrying capacity K (logistic). Curve 2 is J-shaped (exponential), rising without limit."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-29",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q29",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Read the passage and answer the questions that follow :\nImmunity in our body is of two types : (i) Innate immunity and (ii) acquired immunity. Innate immunity is a non-specific defence mechanism, whereas acquired immunity is pathogen-specific; it is called specific immunity too. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are different types of antibodies produced in our body : they are IgA, IgE, IgG and IgM. It shows primary response when it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same Antigen/Pathogen.\n(a) Name the two types of specialised cells which carry out the primary and secondary immune response.\n(b) Why is the antibody-mediated immunity also called as humoral immune response ?\nAttempt either sub-part (c) or (d) :\n(c) The organ transplants are often rejected if not taken from suitable compatible persons.\n(i) Mention the characteristic of our immune system that is responsible for the graft rejection.\n(ii) Name the type of immune response and the cell involved in it.\nOR\n(d) How is active immunity different from passive immunity ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage-based application of immunity concepts",
+  "finalAnswer": "B and T lymphocytes; antibodies are in blood; self/non-self, cell-mediated, or active versus passive.",
+  "solutionSteps": [
+   "[1 mark] (a) B-lymphocytes and T-lymphocytes (½ + ½).",
+   "[1 mark] (b) Because the antibodies are found in the blood.",
+   "[2 marks] (c)(i) The immune system can distinguish between ‘self’ and ‘non-self’ (1); (ii) cell-mediated immune response, T-lymphocytes (½ + ½). OR (d) Active immunity: antibodies are produced by B-cells within the body and it is comparatively slow; passive immunity: preformed antibodies are injected into the body and it provides a quick response (1 + 1)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-30",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q30",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The process of copying the genetic information from one strand of DNA into RNA is termed as transcription. The principle of complementarity of bases governs the process of transcription, also except that uracil comes in place of thymine.\nStudy the complete transcription unit given below and answer the following questions :\n(a) Name the main enzyme involved in the process of transcription.\n(b) Identify coding strand and template strand of DNA in the transcription unit.\nAttempt either sub-part (c) or (d) :\n(c) Identify (C) and (D) in the diagram, mention their significance in the process of transcription.\nOR\n(d) Describe the location of (C) and (D) in the transcription unit.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a transcription unit diagram",
+  "finalAnswer": "RNA polymerase; A template, B coding; C promoter, D terminator.",
+  "solutionSteps": [
+   "[1 mark] (a) DNA-dependent RNA polymerase.",
+   "[1 mark] (b) B is the coding strand, A is the template strand (½ + ½).",
+   "[2 marks] (c) C is the promoter, where DNA-dependent RNA polymerase binds to initiate transcription; D is the terminator, where transcription ends (½ × 4). OR (d) C is towards the 5′ end (upstream) of the coding strand and D is towards the 3′ end (downstream) of the coding strand (1 + 1)."
+  ],
+  "figure": "transcription unit with strands marked A and B and regions C and D",
+  "figurePage": 19
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-31",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Male and female reproductive systems",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Draw a diagrammatic sectional view of human seminiferous tubule (enlarged) and label the following :\n(a) cell that undergoes spermiogenesis\n(b) cell that nourish male gametes\n(c) cell which undergoes meiosis I and meiosis II.\n(ii) State what is seminal plasma. Mention two constituents of seminal plasma. How is it different from semen ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Draws and labels a structure and distinguishes fluids",
+  "finalAnswer": "Spermatid, Sertoli cell, spermatocytes; seminal plasma plus sperms is semen.",
+  "solutionSteps": [
+   "[2 marks] (i) Diagram of seminiferous tubule section labelling (a) spermatid, (b) Sertoli cell, (c) primary spermatocyte (meiosis I) and secondary spermatocyte (meiosis II) (½ × 4).",
+   "[1 mark] (ii) Seminal plasma is the secretion of the male accessory glands (prostate, bulbourethral glands and seminal vesicles).",
+   "[1 mark] Two constituents (½ + ½, any two): fructose, calcium, certain enzymes.",
+   "[1 mark] Semen is seminal plasma along with sperms."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-31B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Embryo development up to blastocyst formation and implantation",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Mention the event that induces the completion of the meiotic division of the secondary oocyte in humans.\n(ii) Trace the journey of the zygote until its implantation inside the uterus.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Cleavage, morula, blastocyst and implantation in the endometrium.",
+  "solutionSteps": [
+   "[1 mark] (i) Entry of the sperm into the cytoplasm of the ovum induces completion of the second meiotic division of the secondary oocyte.",
+   "[1 mark] (ii) The zygote moves through the fallopian tube and mitotic divisions (cleavage) start, giving 2 to 16 daughter cells called blastomeres (½ × 2 of eight points).",
+   "[1 mark] The embryo with 8 to 16 blastomeres is the morula, which keeps dividing to form the blastocyst that moves further into the uterus.",
+   "[1 mark] The blastomeres are arranged into an outer trophoblast and an inner cell mass; the trophoblast attaches to the endometrium and the inner cell mass differentiates as the embryo.",
+   "[1 mark] Uterine cells divide rapidly and cover the blastocyst, which becomes embedded in the endometrium: implantation."
+  ],
+  "notes": "Scheme awards ½ × 8 for the points of part (ii); a diagram may be used."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-32",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Polymerase chain reaction (PCR)",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Explain how is a bacterial cell made ‘competent’ to take up recombinant DNA from the medium.\n(ii) Explain the steps of amplification of gene of interest using PCR technique.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Calcium treatment gives competence; PCR: denaturation, annealing, extension.",
+  "solutionSteps": [
+   "[2 marks] (i) The bacterial cell is treated with a specific concentration of a divalent cation such as calcium (1), which increases the efficiency with which DNA enters through pores in its cell wall (1).",
+   "[1 mark] (ii) Denaturation: DNA is heated to a high temperature to separate the two strands (½ + ½).",
+   "[1 mark] Annealing: two primers are annealed to each of the single stranded template DNA (½ + ½).",
+   "[1 mark] Extension: Taq polymerase extends the primers using the nucleotides provided, with genomic DNA as template (½ + ½)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-32B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32 OR",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Transgenic animals",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) What are transgenic animals ?\n(ii) Why are these animals being produced ? Explain any four reasons.",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains purposes of transgenic animals",
+  "finalAnswer": "Animals carrying a foreign gene; used for physiology, disease models, products, vaccine and toxicity testing.",
+  "solutionSteps": [
+   "[1 mark] (i) Animals whose DNA has been manipulated to possess and express an extra (foreign) gene.",
+   "[1 mark] (ii) First reason (½ + ½), any four of: study of normal physiology and development, how genes are regulated; study of disease, as models for human diseases to investigate new treatments; biological products; vaccine safety testing (transgenic mice); chemical safety testing (more sensitive to toxic substances).",
+   "[1 mark] Second reason with explanation (½ + ½).",
+   "[1 mark] Third reason with explanation (½ + ½).",
+   "[1 mark] Fourth reason with explanation (½ + ½)."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-2-2-33",

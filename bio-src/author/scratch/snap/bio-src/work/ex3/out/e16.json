@@ -1,0 +1,548 @@
+{
+ "rows": {},
+ "aside": {
+  "bio_exemplar_old16_rows.json": [
+   {
+    "id": "C12B-EXEMP-x16-mcq-1",
+    "qNo": "MCQ 1",
+    "page": 1,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q1 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Non-biodegradable pollutants are created by:",
+    "options": [
+     "nature",
+     "excessive use of resources",
+     "humans",
+     "natural disasters"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-2",
+    "qNo": "MCQ 2",
+    "page": 1,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q2 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "According to the Central Pollution Control Board, the diameter of particles that are responsible for causing great harm to human health is:",
+    "options": [
+     "2.5 micrometer",
+     "5.0 micrometer",
+     "10.0 micrometer",
+     "7.5 micrometer"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-3",
+    "qNo": "MCQ 3",
+    "page": 1,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q3 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "The material generally used for sound proofing of rooms like a recording studio and auditorium is:",
+    "options": [
+     "cotton",
+     "coir",
+     "wood",
+     "styrofoam"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-4",
+    "qNo": "MCQ 4",
+    "page": 1,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q4 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Compressed Natural Gas (CNG) is:",
+    "options": [
+     "propane",
+     "methane",
+     "ethane",
+     "butane"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-5",
+    "qNo": "MCQ 5",
+    "page": 1,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q5 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "World’s most problematic aquatic weed is:",
+    "options": [
+     "Azolla",
+     "Wolffia",
+     "Eichhornia",
+     "Trapa"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-6",
+    "qNo": "MCQ 6",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q6 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Which of the following exhibits biomagnification?",
+    "options": [
+     "SO2",
+     "Mercury",
+     "DDT",
+     "Both b & c"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-7",
+    "qNo": "MCQ 7",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q7 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "The expanded form of DDT is:",
+    "options": [
+     "dichloro diphenyl trichloroethane",
+     "dichloro diethyl trichloroethane",
+     "dichloro dipyrydyl trichloroethane",
+     "dichloro diphenyl tetrachloroacetate"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-8",
+    "qNo": "MCQ 8",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q8 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Which of the following material takes the longest time for biodegradation?",
+    "options": [
+     "Cotton",
+     "Paper",
+     "Bone",
+     "Jute"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-9",
+    "qNo": "MCQ 9",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q9 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Choose the incorrect statement.",
+    "options": [
+     "The Montreal protocol is associated with the control of emission of ozone depleting substances",
+     "Methane and carbon dioxide are green house gases",
+     "Dobson units are used to measure oxygen content of air",
+     "Use of incinerators is crucial to disposal of hospital wastes"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-10",
+    "qNo": "MCQ 10",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q10 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Among the following which one causes maximum indoor chemical pollution?",
+    "options": [
+     "burning coal",
+     "burning cooking gas",
+     "burning mosquito coil",
+     "room spray"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-11",
+    "qNo": "MCQ 11",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q11 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "The green scum seen in the fresh water bodies is:",
+    "options": [
+     "and (c)",
+     "red algae",
+     "green algae",
+     "both"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-12",
+    "qNo": "MCQ 12",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q12 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "The loudness of a sound that a person can withstand without discomfort is about",
+    "options": [
+     "150 dB.",
+     "215 dB.",
+     "dB.",
+     "dB."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-13",
+    "qNo": "MCQ 13",
+    "page": 3,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q13 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "The major source of noise pollution world wide is due to:",
+    "options": [
+     "office equipment",
+     "transport system",
+     "sugar, textile and paper industries",
+     "oil refineries and thermal power plants."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-14",
+    "qNo": "MCQ 14",
+    "page": 3,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q14 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Match the following and choose the correct option\nColumn I\nColumn II\nA. Environment Protection Act\ni. 1974\nB. Air Prevention & Control of Pollution Act\nii. 1987\nC. Water Act\niii. 1986\nD. Amendment of Air Act to include noise\niv. 1981 as an air pollutant The correct matches is;",
+    "options": [
+     "A-iii, B-iv, C-i, D-ii",
+     "A-i, B-iii, C-ii, D-iv",
+     "A-iv, B-i, C-ii, D-iii",
+     "A-iii, B-iv, C-ii, D-i"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-15",
+    "qNo": "MCQ 15",
+    "page": 3,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q15 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Catalytic converters are fitted into automobiles to reduce emission of harmful gases. Catalytic converters change unburnt hydrocarbons into:",
+    "options": [
+     "carbon dioxide and water",
+     "carbon monoxide",
+     "methane",
+     "carbon dioxide and methane"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-16",
+    "qNo": "MCQ 16",
+    "page": 3,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q16 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Why is it necessary to remove sulphur from petroleum products?",
+    "options": [
+     "To reduce the emission of sulphur dioxide in exhaust fumes",
+     "To increase efficiency of automobiles engines",
+     "To use sulphur removed from petroleum for commercial purposes",
+     "To increase the life span of engine silencers"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-17",
+    "qNo": "MCQ 17",
+    "page": 3,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q17 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Which one of the following impurities is easiest to remove from wastewater?",
+    "options": [
+     "Bacteria",
+     "Colloids",
+     "Dissolved solids",
+     "Suspended solids"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-18",
+    "qNo": "MCQ 18",
+    "page": 3,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q18 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Which one of the following diseases is not caused due to contamination of water?",
+    "options": [
+     "Hepatitis-B",
+     "Jaundice",
+     "Cholera",
+     "Typhoid"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-19",
+    "qNo": "MCQ 19",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q19 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Nuisance growth of aquatic plants and bloom-forming algae in natural waters is generally due to high concentrations of:",
+    "options": [
+     "carbon",
+     "sulphur",
+     "calcium",
+     "phosphorus"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-20",
+    "qNo": "MCQ 20",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q20 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Algal blooms impart a distinct colour to water due to:",
+    "options": [
+     "their pigments",
+     "excretion of coloured substances",
+     "formation of coloured chemicals in water facilitated by physiological degradation of algae.",
+     "absorption of light by algal cell wall."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-21",
+    "qNo": "MCQ 21",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q21 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Match the items in column I and column II and choose the correct option:\nColumn I\nColumn II\nA. UV\ni. Biomagnification\nB. Biodegradable Organic matter\nii. Eutrophication\nC. DDT\niii. Snow blindness\nD. Phosphates\niv. BOD The correct match is:",
+    "options": [
+     "A-ii, B-i, C-iv, D-iii",
+     "A-iii, B-ii, C-iv, D-i",
+     "A-iii, B-iv, C-i, D-ii",
+     "A-iii, B-i, C-iv, D-ii"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-mcq-22",
+    "qNo": "MCQ 22",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q22 (MCQ)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "In the textbook you came across “Three Mile Island and Chernobyl disasters associated with accidental leakage of radioactive wastes.” In India we had Bhopal gas tragedy. It is associated with which of the following?",
+    "options": [
+     "CO2",
+     "Methyl Isocyanate",
+     "CFC",
+     "Methyl Cyanate"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-1",
+    "qNo": "VSA 1",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q1 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Use of lead-free petrol or diesel is recommended to reduce the pollutants emitted by automobiles. What role does lead play?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-2",
+    "qNo": "VSA 2",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q2 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "In which year was the Air (Prevention and Control of Pollution) Act amended to include noise as air pollution."
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-3",
+    "qNo": "VSA 3",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q3 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Name the city in our country where the entire public road transport runs on CNG."
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-4",
+    "qNo": "VSA 4",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q4 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "It is a common practice to undertake desilting of the overhead water tanks. What is the possible source of silt that gets deposited in the water tanks?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-5",
+    "qNo": "VSA 5",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q5 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "What is cultural eutrophication?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-6",
+    "qNo": "VSA 6",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q6 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "List any two adverse effects of particulate matter on human health."
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-7",
+    "qNo": "VSA 7",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q7 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "What is the raw material for polyblend?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-8",
+    "qNo": "VSA 8",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q8 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Blends of polyblend and bitumen, when used, help to increase road life by a factor of three. What is the reason?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-9",
+    "qNo": "VSA 9",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q9 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Mention any two examples of plants used as wind breakers in the agricultural fields."
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-10",
+    "qNo": "VSA 10",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q10 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Name an industry which can cause both air and thermal pollution and as well as eutrophication."
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-11",
+    "qNo": "VSA 11",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q11 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "What is an algal bloom?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-12",
+    "qNo": "VSA 12",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q12 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "What do you understand by biomagnificatron?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-13",
+    "qNo": "VSA 13",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q13 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "What are the three major kinds of impurities in domestic wastewater?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-14",
+    "qNo": "VSA 14",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q14 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "What is reforestation?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-vsa-15",
+    "qNo": "VSA 15",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q15 (VSA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "What is the best solution for the treatment of electronic wastes?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-sa-1",
+    "qNo": "SA 1",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q1 (SA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Is it true that carpets and curtains/drapes placed on the floor or wall surfaces can reduce noise level. Explain briefly?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-sa-2",
+    "qNo": "SA 2",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q2 (SA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "What is hybrid vehicle technology?. Explain its advantages with a suitable example?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-sa-3",
+    "qNo": "SA 3",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q3 (SA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Is it true that if the dissolved oxygen level drops to zero, the water will become septic. Give an example which could lower the dissolved oxygen content of an aquatic body."
+   },
+   {
+    "id": "C12B-EXEMP-x16-sa-4",
+    "qNo": "SA 4",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q4 (SA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Name any one green house gas and its possible source of production on a large scale. What are the harmful effects of it?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-sa-5",
+    "qNo": "SA 5",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q5 (SA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "It is a common practice to plant trees and shrubs near the boundary walls of buildings. What purpose do they serve?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-sa-6",
+    "qNo": "SA 6",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q6 (SA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Why has the National Forest Commission of India recommended a relatively larger forest cover for hills than for plains?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-sa-7",
+    "qNo": "SA 7",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q7 (SA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "How can slash and burn agriculture become environment friendly?\ni. The power generation by the above two methods is non-polluting True/False.\nii. List any two applications of solar energy\niii. What is a photovoltaic cell?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-la-1",
+    "qNo": "LA 1",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q1 (LA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Write a short note on electronic waste. List the various sources of e- wastes and the problems associated with its disposal."
+   },
+   {
+    "id": "C12B-EXEMP-x16-la-2",
+    "qNo": "LA 2",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q2 (LA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "What is organic farming? Discuss the benefits of organic farming as a viable practise in the context of developing nations like India."
+   },
+   {
+    "id": "C12B-EXEMP-x16-la-3",
+    "qNo": "LA 3",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q3 (LA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Water logging and soil salinity are some of the problems that have come in the wake of the Green Revolution. Discuss their causes and adverse effects to the environment."
+   },
+   {
+    "id": "C12B-EXEMP-x16-la-4",
+    "qNo": "LA 4",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q4 (LA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "What are multipurpose trees? Give the botanical and local names of any two multipurpose trees known to you and list their uses. 8. What is the main idea behind “Joint Forest Management Concept” introduced by the Government of India? 9. What do you understand by Snow-blindness? 10. How has DDT caused decline in bird population? 11. Observe the figure A and B given below and answer the following questions A B"
+   },
+   {
+    "id": "C12B-EXEMP-x16-la-5",
+    "qNo": "LA 5",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q5 (LA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "What are the basic characteristics of a modern landfil site. List any three and also mention the reasons for their use. Ans. Characteristics of a modern landfil include:\ni. methods to contain leachate such as lining clay or plastic liners.\niii. compaction and covering of the waste to prevent it from being blown by wind.\niv. installation of a landfill gas extraction system to extract the gas for use in generation of power."
+   },
+   {
+    "id": "C12B-EXEMP-x16-la-6",
+    "qNo": "LA 6",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q6 (LA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "How does an electrostatic precipitator work?"
+   },
+   {
+    "id": "C12B-EXEMP-x16-la-7",
+    "qNo": "LA 7",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 16, Q7 (LA)",
+    "reason": "Environmental Issues chapter is outside the 2026-27 syllabus",
+    "questionText": "Observe figure and answer the following questions.\ni. What ecological term is used to describe the DDT accumulation at different trophic levels?\nii. List any one effect of DDT accumulation on birds\niii. Will DDT accumulation lead to eutrophication?\niv. Does it affect the BOD?\nv. Name disease caused by accumulation of any heavy metal."
+   }
+  ]
+ },
+ "boxes": {}
+}

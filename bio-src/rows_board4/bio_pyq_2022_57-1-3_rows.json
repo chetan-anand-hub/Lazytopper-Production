@@ -1,0 +1,93 @@
+[
+ {
+  "id": "C12B-PYQ-2022-57-1-3-01",
+  "source": "board",
+  "qNo": "Q1",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Importance of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Give your interpretation of the message given by ecologist Paul Ehrlich through his analogy \"rivet popper hypothesis\" to human race.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] An ecosystem is made of thousands of species.",
+   "[½ mark] Extinction of a few species may not affect its functioning at first.",
+   "[1 mark] Loss of key species threatens the major ecosystem functions."
+  ],
+  "finalAnswer": "An ecosystem is made of thousands of species. Extinction of a few species may not affect its functioning at first. Loss of key species threatens the major ecosystem functions."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-3-02",
+  "source": "board",
+  "qNo": "Q2",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Cancer",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "What are proto oncogenes and why are they called so?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Proto-oncogenes (cellular oncogenes) are genes present in normal cells.",
+   "[1 mark] They are called so because, when activated under certain conditions, they can cause oncogenic transformation of the cells."
+  ],
+  "finalAnswer": "Proto-oncogenes (cellular oncogenes) are genes present in normal cells. They are called so because, when activated under certain conditions, they can cause oncogenic transformation of the cells."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-3-07",
+  "source": "board",
+  "qNo": "Q7",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Loss of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Read the account of a natural large forest area that underwent many changes from the year 2002 to 2014 and answer the question that follow: In 2002 there was a large area of natural forest habitat in a country. In 2007 a canal was built midway through this natural area. This was required to meet the irrigation demand of the nearby areas. In 2014, Ecologists suggested to create green corridors connecting two fragmented parts of the initial large natural forest habitat. Explain the reason behind such suggestion by ecologists.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies habitat fragmentation to a new case",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Building the canal caused habitat loss and fragmentation, a cause of biodiversity loss.",
+   "[1 mark] A green corridor lets mammals and birds move and interact between the two fragments.",
+   "[1 mark] This helps restore and increase biodiversity."
+  ],
+  "finalAnswer": "Building the canal caused habitat loss and fragmentation, a cause of biodiversity loss. A green corridor lets mammals and birds move and interact between the two fragments. This helps restore and increase biodiversity."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-3-11",
+  "source": "board",
+  "qNo": "Q11",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Name any three techniques used for introducing an alien DNA into a host cell and mention how?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Micro-injection: recombinant DNA is injected directly into the nucleus of an animal cell.",
+   "[1 mark] Biolistics (gene gun): plant cells are bombarded with high velocity micro-particles of gold or tungsten coated with DNA.",
+   "[1 mark] Heat shock: competent bacteria are kept with the DNA on ice, placed briefly at 42 degrees Celsius and returned to ice (disarmed pathogen vectors are another method)."
+  ],
+  "finalAnswer": "Micro-injection: recombinant DNA is injected directly into the nucleus of an animal cell. Biolistics (gene gun): plant cells are bombarded with high velocity micro-particles of gold or tungsten coated with DNA. Heat shock: competent bacteria are kept with the DNA on ice, placed briefly at 42 degrees Celsius and returned to ice (disarmed pathogen vectors are another method)."
+ }
+]

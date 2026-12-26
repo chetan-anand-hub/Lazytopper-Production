@@ -240,6 +240,34 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-4-1-12; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-4-2-09",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q9",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Homologous organs indicate",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Convergent evolution",
+   "Divergent evolution",
+   "Adaptive radiation",
+   "Natural selection"
+  ],
+  "answer": "B",
+  "finalAnswer": "Divergent evolution",
+  "solutionSteps": [
+   "[1 mark] Divergent evolution. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-4-2-10",
   "source": "board",
   "session": "2024",
@@ -269,6 +297,62 @@
   "pinEligible": false,
   "pinNote": "two-correct-options",
   "notes": "Restriction enzymes are themselves endonucleases, so option (B) is also loosely true; the official answer is (D). Same printed question as C12B-PYQ-2024-57-4-1-11; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-11",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q11",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genome, Human and Rice Genome Projects",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which of the chromosome in a human possesses the least number of genes ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "21st chromosome",
+   "16th chromosome",
+   "X-chromosome",
+   "Y-chromosome"
+  ],
+  "answer": "D",
+  "finalAnswer": "Y-chromosome",
+  "solutionSteps": [
+   "[1 mark] The Y chromosome has the fewest genes (231). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-12",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q12",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Given below is a list of some commercially important products in column A, whereas in column B are names of source organisms :\nColumn – A (Bioactive Products) | Column – B (Source Organisms)\nA. Cyclosporin – A | (i) Streptococcus\nB. Statins | (ii) Trichoderma polysporum\nC. Streptokinase | (iii) Penicillium notatum\nD. Penicillin | (iv) Monascus purpureus\nSelect the option where the product and their source organisms are correctly matched.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "A – (i), B – (ii), C – (iii), D – (iv)",
+   "A – (iii), B – (ii), C – (iv), D – (i)",
+   "A – (iv), B – (iii), C – (iv), D – (i)",
+   "A – (ii), B – (iv), C – (i), D – (iii)"
+  ],
+  "answer": "D",
+  "finalAnswer": "A – (ii), B – (iv), C – (i), D – (iii)",
+  "solutionSteps": [
+   "[1 mark] A-ii, B-iv, C-i, D-iii. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-4-2-13",
@@ -389,6 +473,51 @@
   "notes": "R is doubtful: less energy, not more, is available at higher trophic levels and R is not a textbook statement, so (C) is arguable. Official key (B) kept. Same printed question as C12B-PYQ-2024-57-4-1-16; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-4-2-17",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q17",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Infertility and assisted reproductive technologies",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "What is artificial insemination in ART ? Under what conditions is the person medically advised to go for it ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Semen placed in vagina or uterus; for inability to inseminate or low sperm count.",
+  "solutionSteps": [
+   "[1 mark] Transfer of semen collected from the husband or a male donor into the vagina or uterus of the female.",
+   "[½ mark] Advised when the male partner is unable to inseminate the female,",
+   "[½ mark] or the sperm count in the ejaculate is low."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-18",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q18",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Gene therapy",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Why does a patient of ADA – deficiency require repeated infusions of genetically engineered lymphocytes ? Suggest a possible permanent remedy.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Lymphocytes are mortal; put the ADA gene into early embryonic cells.",
+  "solutionSteps": [
+   "[1 mark] The genetically engineered lymphocytes are mortal (have a limited life span), so periodic infusion is needed.",
+   "[1 mark] Permanent cure: introduce the gene isolated from ADA-producing bone marrow cells into cells at an early embryonic stage."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-4-2-19",
   "source": "board",
   "session": "2024",
@@ -486,6 +615,29 @@
    "[½ mark] The cuckoo's egg resembles the crow's in size and colour, reducing the chance of its being detected and ejected."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-4-1-20B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-22",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q22",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Incomplete dominance",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "With reference to flower colour two independent crosses were made, one between true breeding garden pea plants and another between true breeding Antirrhinum plants. Write the phenotypes of their F1-progeny. Justify your answer giving reason.",
+  "isCompetencyBased": true,
+  "competencyReason": "Predicts and compares two crosses",
+  "finalAnswer": "Pea F1 violet (dominance); Antirrhinum F1 pink (incomplete dominance).",
+  "solutionSteps": [
+   "[1½ marks] Garden pea: all F1 violet (½); violet is completely dominant over white, so the heterozygote looks like the dominant parent (1). (authored)",
+   "[1½ marks] Antirrhinum: all F1 pink (½); red is incompletely dominant over white, so the heterozygote is intermediate (1). (authored)"
+  ],
+  "notes": "The scheme's answer is a drawing that carries no text; the answer is from NCERT, split as the scheme's ½ × 3 + ½ × 3."
  },
  {
   "id": "C12B-PYQ-2024-57-4-2-23",
@@ -588,6 +740,56 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-4-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-4-2-26",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q26",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Restriction enzymes",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The schematic representation as above is showing the linking of two DNA fragments.\n(The diagram shows ‘A’ DNA and ‘B’ DNA being joined after cutting with EcoRI.)\n(a) Name ‘A’ and ‘B’ fragments.\n(b) Write the ‘palindrom’ recognised by EcoRI.\n(c) Where does EcoRI cut the palindrome ? Write the events followed thereafter to form a recombinant DNA.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a diagram of DNA joining",
+  "finalAnswer": "Vector and foreign DNA; GAATTC cut between G and A; ligase joins sticky ends.",
+  "solutionSteps": [
+   "[½ mark] (a) A: vector DNA.",
+   "[½ mark] B: foreign / desired / alien DNA.",
+   "[1 mark] (b) 5′ GAATTC 3′ / 3′ CTTAAG 5′.",
+   "[½ mark] (c) It cuts between the bases G and A only, giving sticky ends on both ‘A’ and ‘B’ DNA,",
+   "[½ mark] which are joined by DNA ligase to form recombinant DNA."
+  ],
+  "figure": "schematic of ‘A’ DNA and ‘B’ DNA cut by EcoRI with sticky ends being joined",
+  "figurePage": 15
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-27",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q27",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes as bio-fertilisers",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "How do the following organisms act as bio-fertilisers ? Explain.\n(a) Mycorrhiza\n(b) Anabaena\n(c) Rhizobium",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Phosphorus uptake; nitrogen fixation by Anabaena and Rhizobium.",
+  "solutionSteps": [
+   "[1 mark] (a) Mycorrhiza (the fungal symbiont) absorbs phosphorus from soil and passes it to the host plant.",
+   "[1 mark] (b) Anabaena fixes atmospheric nitrogen and adds organic matter to the soil, increasing fertility.",
+   "[1 mark] (c) Rhizobium fixes atmospheric nitrogen in leguminous plants into an organic form used by the plant."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-4-2-28",
   "source": "board",
   "session": "2024",
@@ -613,10 +815,9 @@
    "[½ mark] (b)(ii) Ramapithecus."
   ],
   "figure": "three skulls labelled ‘A’, ‘B’ and ‘C’",
-  "figurePage": 17,
   "pinEligible": false,
   "pinNote": "key-doubtful",
-  "notes": "The paper prints \"1.5 million years ago\"; NCERT dates Dryopithecus and Ramapithecus to about 15 million years ago. Same printed question as C12B-PYQ-2024-57-4-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "The paper prints \"1.5 million years ago\"; NCERT dates Dryopithecus and Ramapithecus to about 15 million years ago. Same printed question as C12B-PYQ-2024-57-4-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2024-57-4-1-24."
  },
  {
   "id": "C12B-PYQ-2024-57-4-2-29",
@@ -677,6 +878,55 @@
   "figure": "graph of population density (N) against time with curves ‘A’ and ‘B’, their growth equations, and a dotted horizontal line marked K",
   "figurePage": 19,
   "notes": "Same printed question as C12B-PYQ-2024-57-4-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-31",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q31",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) (i) Explain the following phases in the menstrual cycle of a human female :\n(1) Menstruation\n(2) Follicular phase\n(3) Luteal phase\n(ii) ‘A proper understanding of the menstrual cycle can help immensely in family planning.’ Do you agree with the statement ? Provide reasons for your answer.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Three phases; avoiding coitus on days 10–17 prevents fertilisation.",
+  "solutionSteps": [
+   "[1 mark] (a)(i)(1) Menstruation: flow due to breakdown of the endometrium and its blood vessels with the unfertilised ovum, for 3–5 days, when the ovum is not fertilised.",
+   "[1 mark] (2) Follicular (proliferative) phase: the follicle matures into a Graafian follicle and the endometrium regenerates; it lasts about 10 days.",
+   "[1 mark] (3) Luteal (secretory) phase: lasts about 10–14 days; the corpus luteum forms and secretes much progesterone, needed to maintain pregnancy.",
+   "[1 mark] (ii) Yes.",
+   "[1 mark] Chances of fertilisation are nil if coitus is avoided from day 10 to 17 of the cycle."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-31B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of endosperm and embryo",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) (i) Why does endosperm development precede embryo development in angiosperm seeds ? State the role of endosperm in mature albuminous seeds.\n(ii) Draw a labelled diagram showing the different embryonic stages of a dicot plant, upto a fully mature embryo.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Endosperm first to feed the embryo; zygote → proembryo → globular → heart-shaped → mature embryo.",
+  "solutionSteps": [
+   "[1 mark] (b)(i) The embryo develops only after some endosperm is formed, an adaptation that assures nutrition to the developing embryo.",
+   "[1 mark] In mature albuminous seeds the endosperm provides nutrition to the embryo.",
+   "[3 marks] (ii) Labelled diagram of the stages (½ × 6): zygote, proembryo, globular, heart-shaped and mature embryo with their labels. (authored)"
+  ],
+  "notes": "The scheme answers (b)(ii) with a drawing only; the label list is authored."
  },
  {
   "id": "C12B-PYQ-2024-57-4-2-32",
@@ -766,8 +1016,7 @@
    "[1 mark] (iii) Charging is needed so that the activated amino acid has the energy to form a peptide bond."
   ],
   "figure": "ribosome on an mRNA running from X to X̅ with its base sequence, tRNAs, and a growing polypeptide chain",
-  "figurePage": 21,
-  "notes": "Same printed question as C12B-PYQ-2024-57-4-1-32; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2024-57-4-1-32; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2024-57-4-1-32."
  },
  {
   "id": "C12B-PYQ-2024-57-4-2-33B",

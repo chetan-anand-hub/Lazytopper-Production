@@ -1,0 +1,94 @@
+[
+ {
+  "id": "C12B-PYQ-2022-57-5-3-01",
+  "source": "board",
+  "qNo": "Q1",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes as bio-fertilisers",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Many members of genus Glomus form a mycorrhizial association with plants. Elaborate how is this association beneficial to the plants.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] The fungus absorbs phosphorus from the soil and passes it to the plant.",
+   "[1 mark] The plant becomes more resistant to root-borne pathogens and more tolerant to salinity and drought, with better growth."
+  ],
+  "finalAnswer": "The fungus absorbs phosphorus from the soil and passes it to the plant. The plant becomes more resistant to root-borne pathogens and more tolerant to salinity and drought, with better growth."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-3-06",
+  "source": "board",
+  "qNo": "Q6",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population attributes: birth rate, death rate and age distribution",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "What would be the best method to measure the total population density of the number of fishes in river and why?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Relative density, such as the number of fishes caught per trap.",
+   "[1 mark] Measuring the absolute population density is not practical because the population is huge."
+  ],
+  "finalAnswer": "Relative density, such as the number of fishes caught per trap. Measuring the absolute population density is not practical because the population is huge."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-3-07",
+  "source": "board",
+  "qNo": "Q7",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Many people experience allergic symptoms of sneezing or wheezing on exposure to certain substances in the environment. Give two examples of such substances. Which type of antibodies are produced by the body in response to these substances? Mention the role of mast cells in this kind of allergic response.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] Allergen: dust (mites).",
+   "[½ mark] Allergen: pollen (or animal dander).",
+   "[1 mark] IgE antibodies are produced.",
+   "[½ mark] Mast cells release histamine.",
+   "[½ mark] Mast cells release serotonin."
+  ],
+  "finalAnswer": "Allergen: dust (mites). Allergen: pollen (or animal dander). IgE antibodies are produced. Mast cells release histamine. Mast cells release serotonin."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-3-11",
+  "source": "board",
+  "qNo": "Q11",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Non viral and non vector methods are sometimes used to transfer genes or alien DNA into a plant cell. Explain one such method used in genetic engineering.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Biolistics (gene gun).",
+   "[1 mark] Micro-particles of gold or tungsten are coated with the DNA.",
+   "[1 mark] They are bombarded into plant cells at high velocity."
+  ],
+  "finalAnswer": "Biolistics (gene gun). Micro-particles of gold or tungsten are coated with the DNA. They are bombarded into plant cells at high velocity."
+ }
+]

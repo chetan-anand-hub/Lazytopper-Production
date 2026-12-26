@@ -1,0 +1,532 @@
+{
+ "C12B-SQP-2023-24-08": {
+  "pdf": "SQP_2023-24.pdf",
+  "figures": [
+   {
+    "page": 2,
+    "bbox": [
+     197.8,
+     475.5,
+     433.0,
+     629.9
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2023-24-10": {
+  "pdf": "SQP_2023-24.pdf",
+  "figures": [
+   {
+    "page": 3,
+    "bbox": [
+     99.5,
+     168.3,
+     410.5,
+     359.0
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2023-24-12": {
+  "pdf": "SQP_2023-24.pdf",
+  "figures": [
+   {
+    "page": 3,
+    "bbox": [
+     195.7,
+     530.4,
+     411.6,
+     704.4
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2023-24-18": {
+  "pdf": "SQP_2023-24.pdf",
+  "figures": [
+   {
+    "page": 4,
+    "bbox": [
+     163.2,
+     562.8,
+     463.0,
+     709.6
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2023-24-19": {
+  "pdf": "SQP_2023-24.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     149.2,
+     182.2,
+     455.2,
+     323.2
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2023-24-20": {
+  "pdf": "SQP_2023-24.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     142.5,
+     407.8,
+     462.3,
+     641.3
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2023-24-22": {
+  "pdf": "SQP_2023-24.pdf",
+  "figures": [
+   {
+    "page": 6,
+    "bbox": [
+     168.2,
+     487.4,
+     433.8,
+     688.3
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2023-24-25": {
+  "pdf": "SQP_2023-24.pdf",
+  "figures": [
+   {
+    "page": 7,
+    "bbox": [
+     101.0,
+     247.7,
+     494.1,
+     381.7
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2023-24-29": {
+  "pdf": "SQP_2023-24.pdf",
+  "figures": [
+   {
+    "page": 8,
+    "bbox": [
+     173.0,
+     314.6,
+     301.4,
+     438.6
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2023-24-30": {
+  "pdf": "SQP_2023-24.pdf",
+  "figures": [
+   {
+    "page": 9,
+    "bbox": [
+     148.3,
+     123.6,
+     456.6,
+     310.8
+    ]
+   },
+   {
+    "page": 9,
+    "bbox": [
+     101.0,
+     491.7,
+     428.8,
+     702.4
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2024-25-04": {
+  "pdf": "SQP_2024-25.pdf",
+  "figures": [
+   {
+    "page": 2,
+    "bbox": [
+     191.4,
+     105.8,
+     411.0,
+     290.0
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2024-25-08": {
+  "pdf": "SQP_2024-25.pdf",
+  "figures": [
+   {
+    "page": 3,
+    "bbox": [
+     106,
+     405.5,
+     240,
+     434
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2024-25-18": {
+  "pdf": "SQP_2024-25.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     121.8,
+     299.8,
+     480.6,
+     460.6
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2024-25-18B": {
+  "pdf": "SQP_2024-25.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     126.0,
+     564.1,
+     475.9,
+     627.1
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2024-25-19": {
+  "pdf": "SQP_2024-25.pdf",
+  "figures": [
+   {
+    "page": 6,
+    "bbox": [
+     120.5,
+     98.4,
+     481.2,
+     317.4
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2024-25-22": {
+  "pdf": "SQP_2024-25.pdf",
+  "figures": [
+   {
+    "page": 7,
+    "bbox": [
+     154.8,
+     131.8,
+     447.6,
+     348.4
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2024-25-24": {
+  "pdf": "SQP_2024-25.pdf",
+  "figures": [
+   {
+    "page": 8,
+    "bbox": [
+     162.5,
+     84.4,
+     440.0,
+     229.8
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2024-25-28": {
+  "pdf": "SQP_2024-25.pdf",
+  "figures": [
+   {
+    "page": 9,
+    "bbox": [
+     136.8,
+     50.8,
+     465.6,
+     265.6
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2024-25-30": {
+  "pdf": "SQP_2024-25.pdf",
+  "figures": [
+   {
+    "page": 10,
+    "bbox": [
+     155.0,
+     62.8,
+     447.4,
+     224.2
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2024-25-31": {
+  "pdf": "SQP_2024-25.pdf",
+  "figures": [
+   {
+    "page": 11,
+    "bbox": [
+     160,
+     49,
+     440,
+     162
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2025-26-21": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "page": 5,
+    "bbox": [
+     110,
+     239,
+     326,
+     431
+    ]
+   },
+   {
+    "page": 5,
+    "bbox": [
+     327,
+     300,
+     484,
+     431
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2025-26-23": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "page": 6,
+    "bbox": [
+     161.9,
+     402.4,
+     436.0,
+     551.9
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2025-26-25": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "page": 7,
+    "bbox": [
+     106.0,
+     110.0,
+     455.8,
+     236.5
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2025-26-28": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "page": 7,
+    "bbox": [
+     124,
+     534,
+     507,
+     727
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2025-26-30": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "page": 9,
+    "bbox": [
+     158.2,
+     62.4,
+     440.2,
+     237.0
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2025-26-31": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "page": 9,
+    "bbox": [
+     131.0,
+     685.1,
+     336.8,
+     733.7
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2025-26-31B": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "page": 10,
+    "bbox": [
+     133.3,
+     322.2,
+     464.5,
+     487.8
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2026-27-04": {
+  "pdf": "SQP_2026-27.pdf",
+  "figures": [
+   {
+    "page": 2,
+    "bbox": [
+     180.0,
+     162.7,
+     399.8,
+     279.7
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2026-27-05": {
+  "pdf": "SQP_2026-27.pdf",
+  "figures": [
+   {
+    "page": 2,
+    "bbox": [
+     127.2,
+     576.4,
+     453.2,
+     694.6
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2026-27-06": {
+  "pdf": "SQP_2026-27.pdf",
+  "figures": [
+   {
+    "page": 3,
+    "bbox": [
+     150,
+     278,
+     432,
+     478
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2026-27-08": {
+  "pdf": "SQP_2026-27.pdf",
+  "figures": [
+   {
+    "page": 4,
+    "bbox": [
+     134.2,
+     72.6,
+     446.1,
+     227.1
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ },
+ "C12B-SQP-2026-27-23": {
+  "pdf": "SQP_2026-27.pdf",
+  "figures": [
+   {
+    "page": 8,
+    "bbox": [
+     209.2,
+     162.5,
+     334.1,
+     356.7
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "image box of the official PDF; crop reviewed by eye on a contact sheet (BIO-INFRA-1)"
+ }
+}

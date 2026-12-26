@@ -10,11 +10,16 @@ def pep(m):
     m=m.replace(' ',''); return ' '.join(T3[CODE[m[i:i+3]]] for i in range(0,len(m)-2,3))
 AR=["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).","Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).","Assertion (A) is true but Reason (R) is false.","Assertion (A) is false but Reason (R) is true."]
 FMT={1:'MCQ',2:'VSA',3:'SA',4:'CASE',5:'LA'}
-IMAGINARY={'MBI':{27,31,43,44,57,58},'HHD':{2,26,27,28,35,36,43,46,50,54,58,59}}
+IMAGINARY={'MBI':{1,2,4,10,15,18,19,23,25,26,27,30,31,34,40,42,43,44,47,51,52,54,57,58,59,60},'HHD':{1,2,6,8,10,13,14,15,16,17,18,22,23,24,25,26,27,28,30,35,36,38,43,46,47,50,54,55,57,58,59}}
+MARK='(The data are imaginary.)'
 def tag(text):
+    """Puts MARK after the lead-in: at the end of the first line, or in a one-line stem after the sentence that names the data."""
+    assert 'imaginary' not in text,text[:80]
     L=text.split('\n'); i=1 if L[0].startswith('Read the following passage') else 0
-    assert 'imaginary' not in text
-    L[i]+=' (The data are imaginary.)'; return '\n'.join(L)
+    if len(L)>1: L[i]+=' '+MARK; return '\n'.join(L)
+    m=re.search(r'\b(graph|figure|table)\b.*?[.?!](?= [A-Z]|$)',text)
+    if m: return text[:m.end()]+' '+MARK+text[m.end():]
+    k=re.search(r'.*[.](?= )',text); return text[:k.end()]+' '+MARK+text[k.end():]
 class Ch:
     def __init__(s,code,chapter,stem): s.code,s.chapter,s.stem,s.rows=code,chapter,stem,[]
     def q(s,no,marks,sub,text,steps,final,why,idea,diff='Medium',bloom='Analysing',opts=None,key=None,fig=None,fam=None,solfig=None,ar=False):

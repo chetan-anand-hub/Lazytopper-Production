@@ -1,0 +1,648 @@
+== p2
+1 011111111111111111111111111111112
+2 57/4/1      _________
+3 [ ]
+4 (i)
+5 (ii)
+6 (iii)
+7 (iv)
+8 (v)
+9 (vi)
+10 (ix)
+11 (x)
+12 161=16
+13 1.
+14 (A)
+15 325
+16 (B)
+17 650
+18 (C)
+19 1300
+20 (D)
+21 975
+== p3
+22 011111111111111111111111111111112
+23 57/4/1       _________
+24 General Instructions :
+25 Read the following instructions carefully and follow them :
+26 (i)
+27 This question paper contains 33 questions. All questions are compulsory.
+28 (ii)
+29 Question paper is divided into five sections – Sections A, B, C, D and E.
+30 (iii)
+31 Section A – questions number 1 to 16 are Multiple Choice Type Questions.
+32 Each question carries 1 mark.
+33 (iv)
+34 Section B – questions number 17 to 21 are Very Short Answer Type Questions.
+35 Each question carries 2 marks.
+36 (v)
+37 Section C – questions number 22 to 28 are Short Answer Type Questions.
+38 Each question carries 3 marks.
+39 (vi)
+40 Section D – questions number 29 and 30 are Case-Based questions. Each
+41 question carries 4 marks. Each question has subparts with internal choice in
+42 one of the subparts.
+43 (vii)
+44 Section E – questions number 31 to 33 are Long Answer Type Questions. Each
+45 question carries 5 marks.
+46 (viii) There is no overall choice. However, an internal choice has been provided in
+47 Sections B, C, D and E of the question paper. A candidate has to write answer
+48 for only one of the alternatives in such questions.
+49 (ix)
+50 Kindly note that there is a separate question paper for Visually Impaired
+51 candidates.
+52 (x)
+53 Wherever necessary, neat and properly labelled diagrams should be drawn.
+54 SECTION A
+55 Questions no. 1 to 16 are Multiple Choice Type Questions, carrying 1 mark
+56 each. Choose the best option.
+57 161=16
+58 1.
+59 Choose the option that gives the correct number of pollen grains that will
+60 be formed after 325 microspore mother cells undergo microsporogenesis.
+61 (A)
+62 325
+63 (B)
+64 650
+65 (C)
+66 1300
+67 (D)
+68 975
+== p4
+69 011111111111111111111111111111112
+70 57/4/1      _________
+71 [ ]
+72 2.
+73 (A)
+74 (B)
+75 (C)
+76 (D)
+77 3.
+78 (A)
+79 (B)
+80 (C)
+81 (D)
+82 4.
+83 (A)
+84 (B)
+85 (C)
+86 (D)
+87 5.
+88 (i)
+89 (ii)
+90 (iii)
+91 (iv)
+92 (A)
+93 (B)
+94 (C)
+95 (D)
+== p5
+96 011111111111111111111111111111112
+97 57/4/1       _________
+98 2.
+99 Select the phase of menstrual cycle in which the remaining parts of
+100 Graafian follicle transform into the corpus luteum.
+101 (A)
+102 Secretory phase
+103 (B)
+104 Proliferative phase
+105 (C)
+106 Menstrual phase
+107 (D)
+108 Ovulatory phase
+109 3.
+110 A female undergoing IVF treatment has blocked fallopian tube. The
+111 technique by which the embryo with more than 8 blastomeres will be
+112 transferred into the female for further development is :
+113 (A)
+114 ZIFT
+115 (B)
+116 GIFT
+117 (C)
+118 IUT
+119 (D)
+120 AI
+121 4.
+122 Select the correct statement.
+123 All genes located on the same chromosome :
+124 (A)
+125 form different groups depending upon their relative distance.
+126 (B)
+127 form one linkage group.
+128 (C)
+129 will not form linkage groups.
+130 (D)
+131 form interactive groups that affect the phenotype.
+132 5.
+133 Choose the correct statements :
+134 (i)
+135 Polycistronic mRNA is generally found in eukaryotes.
+136 (ii)
+137 The RNA polymerase II transcribes precursor of mRNA, the
+138 hnRNA.
+139 (iii)
+140 The process of translation of mRNA begins when the mRNA
+141 encounters the large subunit of ribosomes.
+142 (iv)
+143 Stop codons do not have any tRNAs.
+144 Options :
+145 (A)
+146 (i) and (ii)
+147 (B)
+148 (ii) and (iii)
+149 (C)
+150 (ii) and (iv)
+151 (D)
+152 (i), (ii) and (iv)
+== p6
+153 011111111111111111111111111111112
+154 57/4/1      _________
+155 [ ]
+156 6.
+157 (A)
+158 (B)
+159 (C)
+160 (D)
+161 7.
+162 (i)
+163 (ii)
+164 (iii)
+165 (iv)
+166 (A)
+167 (B)
+168 (C)
+169 (D)
+170 8.
+171 (A)
+172 (B)
+173 (C)
+174 (D)
+== p7
+175 011111111111111111111111111111112
+176 57/4/1       _________
+177 6.
+178 Name the extinct ancestor of humans who ate only fruits and hunted
+179 with stone weapons.
+180 (A)
+181 Ramapithecus
+182 (B)
+183 Australopithecus
+184 (C)
+185 Dryopithecus
+186 (D)
+187 Homo erectus
+188 7.
+189 Nicotine affects blood pressure and heart rate due to release of certain
+190 adrenal hormones. Following are some of the adrenal hormones :
+191 (i)
+192 Adrenaline
+193 (ii)
+194 Cortisol
+195 (iii)
+196 Noradrenaline
+197 (iv)
+198 Aldosterone
+199 Select the correct option :
+200 (A)
+201 (i) and (ii)
+202 (B)
+203 (i) and (iv)
+204 (C)
+205 (ii) and (iii)
+206 (D)
+207 (i) and (iii)
+208 8.
+209 Microbes used for biocontrol of pest butterfly caterpillars is :
+210 (A)
+211 Saccharomyces cerevisiae
+212 (B)
+213 Bacillus thuringiensis
+214 (C)
+215 Streptococcus sp.
+216 (D)
+217 Trichoderma
+== p8
+218 011111111111111111111111111111112
+219 57/4/1      _________
+220 [ ]
+221 9.
+222 A
+223 B
+224 (A)
+225 (B)
+226 (C)
+227 (D)
+228 10.
+229 (A)
+230 (B)
+231 (C)
+232 (D)
+233 11.
+234 (A)
+235 (B)
+236 (C)
+237 (D)
+238 12.
+239 (A)
+240 (B)
+241 (C)
+242 (D)
+== p9
+243 011111111111111111111111111111112
+244 57/4/1       _________
+245 9.
+246 The given diagram shows the skulls of two different mammals.
+247 A
+248 B
+249 Which of the following options accurately describes the differences
+250 between these skulls ?
+251 (A)
+252 Skull B is the ancestor of skull A.
+253 (B)
+254 Skull A has more brain capacity than skull B.
+255 (C)
+256 Skull A is of a human and skull B is of an adult chimpanzee.
+257 (D)
+258 Skull A is of an adult chimpanzee and skull B is of a human.
+259 10.
+260 In RNAi, genes are silenced using which of the following biomolecules ?
+261 (A)
+262 ssDNA
+263 (B)
+264 dsDNA
+265 (C)
+266 dsRNA
+267 (D)
+268 ssRNA
+269 11.
+270 Connell’s elegant field experiments on the rocky seacoast of Scotland,
+271 found that larger barnacles Balanus dominated the intertidal area and
+272 removed the smaller barnacles Chathamalus. This happened due to :
+273 (A)
+274 Parasitism
+275 (B)
+276 Predation
+277 (C)
+278 Mutualism
+279 (D)
+280 Competition
+281 12.
+282 Protein encoded by gene Cry-I Ab controls the infestation of which of the
+283 following ?
+284 (A)
+285 Cotton bollworms
+286 (B)
+287 Mosquitoes
+288 (C)
+289 Corn borer
+290 (D)
+291 Agrobacterium
+== p10
+292 011111111111111111111111111111112
+293 57/4/1      _________
+294 [ ]
+295 (A)
+296 (B)
+297 (C)
+298 (D)
+299 13.
+300 14.
+301 15.
+302 16.
+== p11
+303 011111111111111111111111111111112
+304 57/4/1       _________
+305 For Questions number 13 to 16, two statements are given – one labelled as
+306 Assertion (A) and the other labelled as Reason (R). Select the correct answer to
+307 these questions from the codes (A), (B), (C) and (D) as given below.
+308 (A)
+309 Both Assertion (A) and Reason (R) are true and Reason (R) is the
+310 correct explanation of the Assertion (A).
+311 (B)
+312 Both Assertion (A) and Reason (R) are true, but Reason (R) is not
+313 the correct explanation of the Assertion (A).
+314 (C)
+315 Assertion (A) is true, but Reason (R) is false.
+316 (D)
+317 Assertion (A) is false, but Reason (R) is true.
+318 13.
+319 Assertion (A) : Cleistogamous flowers have assured seed set.
+320 Reason (R) :
+321 Cleistogamous flowers are invariably autogamous and do
+322 not depend on any pollinating agents.
+323 14.
+324 Assertion (A) : The human blood group ‘AB’ exemplifies co-dominance.
+325 Reason (R) :
+326 The gene for human blood group trait exists in three
+327 allelic forms IA, IB and i.
+328 15.
+329 Assertion (A) : Nucleopolyhedrovirus are useful as they are good
+330 biocontrol agents.
+331 Reason (R) :
+332 They
+333 are
+334 species-specific,
+335 narrow
+336 spectrum
+337 bioinsecticides.
+338 16.
+339 Assertion (A) : The pyramid of biomass in a pond aquatic ecosystem is
+340 always inverted.
+341 Reason (R) :
+342 The biomass of consumers like fishes far exceeds that of
+343 the producers like phytoplanktons.
+== p12
+344 011111111111111111111111111111112
+345 57/4/1      _________
+346 [ ]
+347 17.
+348 18.
+349 19.
+350 20.
+351 21.
+352 (i)
+353 (ii)
+== p13
+354 011111111111111111111111111111112
+355 57/4/1       _________
+356 SECTION B
+357 17.
+358 How do ‘implants’ act as an effective method of contraception in human
+359 females ? Mention one advantage of implants over contraceptive pills.
+360 18.
+361 (a)
+362 Write one way by which apomictic seeds can be developed.
+363 (b)
+364 Why do farmers prefer apomictic seeds over hybrid seeds ?
+365 19.
+366 A laboratory assistant collected three water samples, namely river water,
+367 untreated sewage water and secondary effluent discharged from a sewage
+368 treatment plant. But the laboratory attendant did not note which was
+369 which. The samples were labelled A, B and C and subjected to a BOD
+370 test. The BOD values of the three samples A, B and C were recorded as
+371 30 mg/L, 8 mg/L and 400 mg/L respectively.
+372 (a)
+373 Which sample of the water is most polluted ?
+374 (b)
+375 Can you assign the correct label to each, assuming the river water
+376 is relatively clean ?
+377 20.
+378 Write the role of ‘ori’ and ‘restriction’ site in a cloning vector pBR322.
+379 21.
+380 (a)
+381 Biodiversity must be conserved as it plays an important role in
+382 many ecosystem services that nature provides. Explain any two
+383 ecosystem services.
+384 OR
+385 (b)
+386 (i)
+387 State, what does ‘standing crop’ of a trophic level represent.
+388 (ii)
+389 List any two ways of measuring the standing crop of a
+390 trophic level.
+== p14
+391 011111111111111111111111111111112
+392 57/4/1      _________
+393 [ ]
+394 22.
+395 23.
+396 A  T  G  C  A  T  G  C  A  T  A  G
+397 24.
+398 25.
+399 26.
+400 27.
+401 (i)
+== p15
+402 011111111111111111111111111111112
+403 57/4/1       _________
+404 SECTION C
+405 22.
+406 Differentiate between wind-pollinated and insect-pollinated flowers. Give
+407 an example of each type.
+408 23.
+409 (a)
+410 Construct a complete transcription unit with promoter and
+411 terminator on the basis of the hypothetical coding strand given
+412 below :
+413 A  T  G  C  A  T  G  C  A  T  A  G
+414 (b)
+415 Write the RNA strand transcribed from the above transcription
+416 unit along with its polarity.
+417 24.
+418 Explain the three different ways in which natural selection operates.
+419 Explain with the help of graphs.
+420 25.
+421 (a)
+422 How do some viruses cause cancer in humans ?
+423 (b)
+424 How do benign tumours turn malignant ? How do malignant
+425 tumours harm the human body ?
+426 26.
+427 (a)
+428 How is insulin different from proinsulin ?
+429 (b)
+430 Explain all the stages of how human insulin is produced through
+431 rDNA technology.
+432 27.
+433 (a)
+434 Study the graph given below and answer the questions that
+435 follow :
+436 (i)
+437 Write the status of food and space in the curves a and b.
+== p16
+438 011111111111111111111111111111112
+439 57/4/1      _________
+440 [ ]
+441 (ii)
+442 (iii)
+443 (i)
+444 (ii)
+445 (iii)
+446 28.
+447 +2+ 1
+448 =3
+449 29.
+== p17
+450 011111111111111111111111111111112
+451 57/4/1       _________
+452 (ii)
+453 In the absence of predators, which one of the two curves
+454 would appropriately depict the prey population ?
+455 (iii)
+456 ‘Time’ has been shown on x-axis and there is a parallel
+457 dotted line above it. Give the significance of this dotted line.
+458 OR
+459 (b)
+460 Answer the following questions :
+461 (i)
+462 Define ‘predation’.
+463 (ii)
+464 Why is predation required in a community of different
+465 organisms ? Give any two points.
+466 (iii)
+467 Why are predators ‘prudent’ in nature ?
+468 28.
+469 There are many animals, which have become extinct in the wild, but
+470 continue to be maintained in zoological parks. Answer the questions that
+471 follow :
+472 +2+ 1
+473 =3
+474 (a)
+475 What type of bio-diversity conservation is observed in this case ?
+476 (b)
+477 Explain any other two ways which help in this type of
+478 conservation.
+479 (c)
+480 Besides zoological parks, mention one place that serves this
+481 purpose.
+482 SECTION D
+483 Questions No. 29 and 30 are Case-Based questions. Each question has
+484 3 sub-questions with internal choice in one sub-question.
+485 29.
+486 Read the following passage and answer the questions that follow :
+487 Gene expresses itself in a cell system as a protein/enzyme. How an
+488 expression of gene occurs in a cell system, when it needs to occur and
+489 how the gene expression is regulated in prokaryotic cell system was
+490 studied by the combined efforts of Francois Jacob, a geneticist and
+491 Jacques Monod, a biochemist. For their work on lactose metabolism in
+492 E. coli and introducing the concept of ‘lac operon’, they were awarded the
+493 Nobel Prize in 1965.
+494 (a)
+495 It is said that ‘lac operon’ has to be operational at a very low level in
+496 the bacterial cell all the time. Justify.
+== p18
+497 011111111111111111111111111111112
+498 57/4/1      _________
+499 [ ]
+500 (i)
+501 (ii)
+502 30.
+503 (i)
+504 (ii)
+== p19
+505 011111111111111111111111111111112
+506 57/4/1       _________
+507 (b)
+508 (i) How are the structural genes activated in the lac operon in
+509 E. coli ?
+510 OR
+511 (b)    (ii) Why is the regulation of operon called negative regulation ?
+512 (c)
+513 Why is lac operon said to be a transcriptionally regulated system ?
+514 30.
+515 Read the following passage and answer the questions that follow :
+516 Immunity in our body is of two types (i) Innate immunity, and
+517 (ii) Acquired immunity. Innate immunity is a non-specific defence
+518 mechanism, whereas Acquired immunity is pathogen specific. Acquired
+519 immunity is characterised by memory. Antibodies are specific to
+520 antigens and there are four types of antibodies produced in our
+521 body — IgA, IgE, IgG and IgM. It shows primary response where it
+522 encounters the pathogen for the first time and secondary response
+523 during the subsequent encounters with the same antigen/pathogen.
+524 These immune responses are carried out with the help of two special
+525 types of lymphocytes present in the blood.
+526 (a)
+527 Name the two types of specialised cells which carry out the primary
+528 and secondary responses.
+529 (b)
+530 (i) Name any two barriers present in our body that provide innate
+531 immunity.
+532 OR
+533 (b)    (ii) The organ transplants (grafts) are often rejected if not taken
+534 from suitable compatible persons. Mention the characteristic of
+535 our immune system that is responsible for the rejection.
+536 (c)
+537 How is active immunity different from passive immunity ? Write any
+538 two differences.
+== p20
+539 011111111111111111111111111111112
+540 57/4/1      _________
+541 [ ]
+542 31.
+543 (i)
+544 (ii)
+545 32.
+546 (i)
+547 (ii)
+548 (iii)
+== p21
+549 011111111111111111111111111111112
+550 57/4/1       _________
+551 SECTION E
+552 31.
+553 (a)
+554 Study the flow chart given below. Name the hormones involved at
+555 each stage and explain their functions.
+556 Hypothalamus
+557 Pituitary
+558 Ovary
+559 Pregnancy
+560 OR
+561 (b)
+562 (i)
+563 Draw a diagram of L.S. of maize grain and label its any six
+564 parts.
+565 (ii)
+566 Differentiate between perisperm and endosperm giving one
+567 example of each.
+568 32.
+569 (a)
+570 Write the types and locations of the genes causing thalassemia in
+571 humans. State the cause and symptoms of the disease. How is
+572 sickle-cell anemia different from this disease ?
+573 OR
+574 (b)
+575 (i)
+576 Enlist any four prime goals of the Human Genome Project
+577 (HGP).
+578 (ii)
+579 List the two methodologies which were involved in the
+580 human genome project. Mention how they were used.
+581 (iii)
+582 Expand ‘YAC’ and mention what it was used for.
+== p22
+583 011111111111111111111111111111112
+584 57/4/1      _________
+585 [ ]
+586 33.
+587 (i)
+588 (I)
+589 (II)
+590 (ii)
+591 (i)
+592 (ii)
+593 (iii)
+== p23
+594 011111111111111111111111111111112
+595 57/4/1       _________
+596 33.
+597 (a)
+598 (i)
+599 EcoR I has played a very important role in rDNA technology.
+600 (I)
+601 Explain the convention for naming EcoR I.
+602 (II)
+603 Write the recognition site of this endonuclease
+604 restriction enzyme.
+605 (ii)
+606 Name the overhanging stretches of DNA produced by these
+607 restriction enzymes. Describe their role in the formation of
+608 rDNA.
+609 OR
+610 (b)
+611 (i)
+612 Insertional
+613 inactivation
+614 is
+615 a
+616 method
+617 to
+618 detect
+619 the
+620 recombinant DNA. Explain this method.
+621 (ii)
+622 Name the commonly used vector for transferring genes in
+623 plants from bacteria.
+624 (iii)
+625 How is this able to transform a normal plant cell into a
+626 tumour ?

@@ -1,5 +1,259 @@
 [
  {
+  "id": "C12B-PYQ-2024-57-3-2-01",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q1",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Apomixis, parthenocarpy and polyembryony",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The ploidy of the apomictic embryos developing from the integument cells and synergids respectively would be : (A) n, 2n (B) 2n, n (C) 3n, 2n (D) 2n, 3n",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "n, 2n",
+   "2n, n",
+   "3n, 2n",
+   "2n, 3n"
+  ],
+  "answer": "B",
+  "finalAnswer": "2n, n",
+  "solutionSteps": [
+   "[1 mark] Integument cells are diploid (2n) and synergids haploid (n). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-02",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q2",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Structure of DNA and RNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A DNA fragment has 2500 nucleotides, out of which 240 are Guanine. How many bases having double hydrogen bonds between them does this DNA fragment possess ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies base-pairing rules to numbers",
+  "options": [
+   "480",
+   "720",
+   "1010",
+   "2020"
+  ],
+  "answer": "D",
+  "finalAnswer": "2020",
+  "solutionSteps": [
+   "[1 mark] G + C = 480, so A + T = 2500 − 480 = 2020. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-03",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q3",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Apomixis, parthenocarpy and polyembryony",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The mechanism to produce seeds without fertilisation has evolved in the given family of the flowering plants : (A) Asteraceae (B) Solanaceae (C) Malvaceae (D) Liliaceae",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Asteraceae",
+   "Solanaceae",
+   "Malvaceae",
+   "Liliaceae"
+  ],
+  "answer": "A",
+  "finalAnswer": "Asteraceae",
+  "solutionSteps": [
+   "[1 mark] Some species of Asteraceae form seeds without fertilisation. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-04",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q4",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Origin of life",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Louis Pasteur dismissed the theory of spontaneous generation by his experiments using pre-sterilised flasks and : (A) Live yeast (B) Killed yeast (C) Live bacteria (D) Killed bacteria",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Live yeast",
+   "Killed yeast",
+   "Live bacteria",
+   "Killed bacteria"
+  ],
+  "answer": "B",
+  "finalAnswer": "Killed yeast",
+  "solutionSteps": [
+   "[1 mark] Pasteur used killed yeast. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-05",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q5",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Mechanism of evolution: variation and natural selection",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "After the 1850s in the post-industrialization era in England, the expected effect of natural selection on the number of white-winged moths as compared to the dark-winged moths was : (A) Less in number (B) More in number (C) Both were less in number (D) Both were more in number",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Less in number",
+   "More in number",
+   "Both were less in number",
+   "Both were more in number"
+  ],
+  "answer": "A",
+  "finalAnswer": "Less in number",
+  "solutionSteps": [
+   "[1 mark] Dark trunks exposed white moths to predators, so they became fewer than dark moths. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-06",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q6",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Incomplete dominance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "A Snapdragon plant bearing red colour flowers was crossed with a Snapdragon plant bearing white colour flowers. The F1 progeny on selfing produced the progeny in the ratio of : (A) 50% Red : 50% White (B) 25% Pink : 50% White : 25% Red (C) 50% Red : 50% Pink (D) 25% Red : 50% Pink : 25% White",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "50% Red : 50% White",
+   "25% Pink : 50% White : 25% Red",
+   "50% Red : 50% Pink",
+   "25% Red : 50% Pink : 25% White"
+  ],
+  "answer": "D",
+  "finalAnswer": "25% Red : 50% Pink : 25% White",
+  "solutionSteps": [
+   "[1 mark] Incomplete dominance gives 1 : 2 : 1 in F2. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-07",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q7",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "In which of the following chromosomal disorders do individuals have short stature, underdeveloped feminine character and sterile ovaries ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Down’s syndrome",
+   "Turner’s syndrome",
+   "Klinefelter’s syndrome",
+   "Patau’s syndrome"
+  ],
+  "answer": "B",
+  "finalAnswer": "Turner’s syndrome",
+  "solutionSteps": [
+   "[1 mark] Turner’s syndrome (44 + XO). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-08",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q8",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Polymerase chain reaction (PCR)",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which one of the following represents the correct annealing of primers to the DNA to be amplified in the PCR ?\n(Options are diagrams of two template strands with two primers.)",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets diagrams of primer annealing",
+  "options": [
+   "diagram (A)",
+   "diagram (B)",
+   "diagram (C)",
+   "diagram (D)"
+  ],
+  "answer": "B",
+  "finalAnswer": "diagram (B)",
+  "solutionSteps": [
+   "[1 mark] Official key: diagram (B), where each primer is antiparallel to its template and the two face each other. (authored)"
+  ],
+  "figure": "four diagrams (A) to (D) of primers annealed to separated DNA strands with 5′ and 3′ ends marked",
+  "figurePage": 7
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-09",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q9",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "A patient is suffering from fever, chills, cough, headache and bluish finger nails and lips. These symptoms are of the disease : (A) Malaria (B) Typhoid (C) Common cold (D) Pneumonia",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Malaria",
+   "Typhoid",
+   "Common cold",
+   "Pneumonia"
+  ],
+  "answer": "D",
+  "finalAnswer": "Pneumonia",
+  "solutionSteps": [
+   "[1 mark] Bluish lips and nails with fever and cough indicate pneumonia. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-3-2-10",
   "source": "board",
   "session": "2024",
@@ -27,6 +281,64 @@
    "[1 mark] After 6 generations there are 64 molecules from one; 2 keep an original ¹⁴N strand (hybrid) and 62 are heavy: hybrid : heavy = 1 : 31. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-3-1-08; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-11",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q11",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "For the replication of the first recombinant DNA, Stanley Cohen and Herbert Boyer used the DNA polymerase of :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Thermus aquaticus",
+   "Salmonella typhimurium",
+   "Escherichia coli",
+   "Haemophilus influenzae"
+  ],
+  "answer": "C",
+  "finalAnswer": "Escherichia coli",
+  "solutionSteps": [
+   "[1 mark] The recombinant plasmid replicated in E. coli using its DNA polymerase. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-12",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q12",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population growth",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "The population growth curve applicable for a population growing in nature with limited resources available to them will be :\n(Options are graphs of population density against time.)",
+  "isCompetencyBased": false,
+  "competencyReason": "Selects the graph for a growth condition",
+  "options": [
+   "a straight falling line",
+   "a J-shaped curve",
+   "an S-shaped (sigmoid) curve",
+   "a straight rising line"
+  ],
+  "answer": "C",
+  "finalAnswer": "an S-shaped (sigmoid) curve",
+  "solutionSteps": [
+   "[1 mark] Limited resources give logistic, sigmoid growth. (authored)"
+  ],
+  "figure": "four graphs (A) to (D) of population density against time",
+  "figurePage": 9
  },
  {
   "id": "C12B-PYQ-2024-57-3-2-13",
@@ -214,6 +526,28 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-3-1-18; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-3-2-19",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q19",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Amniocentesis",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "State the procedure followed in the technique of amniocentesis. List any two advantages of this technique.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Analysis of foetal cells in amniotic fluid; detects genetic disorders.",
+  "solutionSteps": [
+   "[1 mark] Some amniotic fluid of the developing foetus is taken to analyse the foetal cells and dissolved substances.",
+   "[1 mark] Advantages, any two (½ + ½): detects genetic disorders such as sickle-cell anaemia, Down syndrome, haemophilia / helps determine the survivability of the foetus."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-3-2-20",
   "source": "board",
   "session": "2024",
@@ -262,6 +596,32 @@
   "figure": "three gel electrophoresis set-ups A, B and C: A and B with wells, electrodes and direction of current marked; C showing two groups of bands marked I and II",
   "figurePage": 13,
   "notes": "Same printed question as C12B-PYQ-2024-57-3-1-20; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-22",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q22",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Male and female reproductive systems",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) Draw a diagram of a human sperm. Label the following parts in it :\n(i) Which helps in the motility of the sperm\n(ii) Which helps in penetrating through the corona radiata and zona pellucida\n(iii) Which enters into the cytoplasm of the human egg\n(b) Mention how is polyspermy prevented during the course of fertilization in humans.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Tail and middle piece, acrosome, head; zona changes block other sperms.",
+  "solutionSteps": [
+   "[½ mark] (a)(i) Labelled: middle piece and tail.",
+   "[½ mark] (ii) Labelled: acrosome.",
+   "[½ mark] (iii) Labelled: head (nucleus).",
+   "[½ mark] (b) The sperm comes in contact with the zona pellucida of the ovum",
+   "[½ mark] and induces changes in the membrane",
+   "[½ mark] that block the entry of additional sperms, so only one sperm fertilises the ovum."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-3-2-23",
@@ -342,6 +702,31 @@
   "notes": "The last entry of row (a) is printed \"2/16 violet, axial\"; it should read \"violet, terminal\". Stored as printed. In cross (c) only one parent needs to be AA (VvAA × VvAa also fits). Same printed question as C12B-PYQ-2024-57-3-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-3-2-25",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q25",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Infertility and assisted reproductive technologies",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(a) Mention the advantages of ‘ART’.\n(b) Explain the ‘ICSI’ and ‘AI’ methods of assisted reproductive technologies.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "ART helps infertile couples; ICSI injects sperm into ovum; AI places semen in vagina or uterus.",
+  "solutionSteps": [
+   "[1 mark] (a) ART helps infertile couples to have children.",
+   "[½ mark] (b) ICSI (intra cytoplasmic sperm injection):",
+   "[½ mark] a sperm is injected directly into the ovum.",
+   "[½ mark] AI (artificial insemination):",
+   "[½ mark] semen from the husband or a healthy donor is artificially introduced into the vagina or uterus (IUI) of the female."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-3-2-26",
   "source": "board",
   "session": "2024",
@@ -366,6 +751,29 @@
    "[½ mark] (b) This causes swelling, lysis and death of the caterpillar."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-3-1-27; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-27",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q27",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: mutualism",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Describe the mutualistic relationship that exists between the Mediterranean orchid Ophrys and a bee species.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Ophrys mimics a female bee and is pollinated by pseudocopulation.",
+  "solutionSteps": [
+   "[1 mark] The flower of Ophrys bears an uncanny resemblance to the female bee in size, colour and markings.",
+   "[1 mark] The male bee takes it for a female and ‘pseudocopulates’ with the flower, getting dusted with pollen.",
+   "[1 mark] When it pseudocopulates with another flower it transfers the pollen and pollinates it."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-3-2-28",
@@ -394,6 +802,31 @@
   "figure": "drawings of two snake populations on sand, Population-one and Population-two (labelled Migration of Birds, with birds drawn above), snakes of darker and lighter shades",
   "figurePage": 19,
   "notes": "Same printed question as C12B-PYQ-2024-57-3-1-25; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-29",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q29",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population attributes: birth rate, death rate and age distribution",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the figures given below that depict the comparative age distribution of human populations in Sweden and Rwanda. (International Data Base 2003) and answer the questions that follow :\n(a) What can be inferred from the very broad base of Rwanda’s age pyramid ? Support your answer with the data provided in the figure.\n(b) Sweden has an age distribution that is approximately of the same width near its base as at the apex. What does this indicate ?\n(c) Name the type of age pyramid shown above for Sweden.\nOR\n(c) Name the type of age pyramid shown above for Rwanda.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets real age pyramids of two countries",
+  "finalAnswer": "Rwanda expanding; similar young and old numbers; Sweden declining OR Rwanda expanding.",
+  "solutionSteps": [
+   "[2 marks] (a) Rwanda’s very broad base shows a rapidly growing / expanding population (1), because a large number of individuals are in the pre-reproductive age group (1).",
+   "[1 mark] (b) The numbers in the pre-reproductive and post-reproductive age groups are about the same.",
+   "[1 mark] (c) Declining age pyramid. OR (c) Expanding age pyramid."
+  ],
+  "figure": "age pyramids of Sweden and Rwanda showing percentage of males and females in each age group",
+  "figurePage": 21
  },
  {
   "id": "C12B-PYQ-2024-57-3-2-30",
@@ -528,5 +961,52 @@
    "[½ mark] (iii) Ovarian: primary follicles start maturing and developing under FSH."
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-3-1-31B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-33",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q33",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Co-dominance",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) “The influence of both the alleles in a heterozygous state is clearly expressed in codominance.” Explain with the help of inheritance of ABO blood group in humans.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Iᴬ and Iᴮ are both expressed in AB group.",
+  "solutionSteps": [
+   "[1 mark] The plasma membrane of red blood cells has sugar polymers, and the kind of sugar is controlled by gene I.",
+   "[1 mark] Gene I has three alleles: Iᴬ, Iᴮ and i.",
+   "[1 mark] Iᴬ and Iᴮ produce slightly different forms of the sugar.",
+   "[1 mark] Iᴬ and Iᴮ are completely dominant over i.",
+   "[1 mark] When Iᴬ and Iᴮ are together (group AB) both express their own sugars: co-dominance. (Marks are also given if these points are shown as a table or cross.)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-33B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q33 OR",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Gene expression and regulation: lac operon",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) “A group of genes are regulated and expressed together as a unit in lac operon.”\n(i) Explain the mechanism of switching ‘on’ of the structural genes of lac operon.\n(ii) “Regulation of ‘lac operon’ is referred to be negatively regulated.” Justify giving a reason.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Inducer inactivates the repressor so z, y, a are transcribed; negative because a repressor switches it off.",
+  "solutionSteps": [
+   "[4 marks] (b)(i) Eight points, ½ each (a diagram with the same points is accepted): the operon has one regulatory and three structural genes (z, y, a) / the i gene codes for the repressor / z codes for β-galactosidase, which hydrolyses lactose / y codes for permease / the repressor binds the operator and stops RNA polymerase transcribing / lactose is the inducer / the inducer (lactose or allolactose) inactivates the repressor / RNA polymerase then reaches the promoter and transcription proceeds.",
+   "[1 mark] (ii) The repressor binds to the operator to inhibit gene expression."
+  ]
  }
 ]

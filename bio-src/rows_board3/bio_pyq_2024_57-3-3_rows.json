@@ -1,5 +1,257 @@
 [
  {
+  "id": "C12B-PYQ-2024-57-3-3-01",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q1",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Apomixis, parthenocarpy and polyembryony",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "Embryo formation without fertilization is observed in some species of : (A) Maize (B) Rose (C) Mango (D) Rice",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Maize",
+   "Rose",
+   "Mango",
+   "Rice"
+  ],
+  "answer": "C",
+  "finalAnswer": "Mango",
+  "solutionSteps": [
+   "[1 mark] Mango shows embryos without fertilisation (from nucellus). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-02",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q2",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Origin of life",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The origin of life according to the early Greek philosophers was transfer of unit of life from outer space to the different planets in the form of : (A) seeds (B) spores (C) gemmules (D) gametes >",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "seeds",
+   "spores",
+   "gemmules",
+   "gametes"
+  ],
+  "answer": "B",
+  "finalAnswer": "spores",
+  "solutionSteps": [
+   "[1 mark] Spores (panspermia). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-03",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q3",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Apomixis, parthenocarpy and polyembryony",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The ploidy of apomictic embryos developing from the nucellus and antipodal cells respectively would be : (A) 2n, 3n (B) 2n, n (C) 3n, 2n (D) n, 2n",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "2n, 3n",
+   "2n, n",
+   "3n, 2n",
+   "n, 2n"
+  ],
+  "answer": "B",
+  "finalAnswer": "2n, n",
+  "solutionSteps": [
+   "[1 mark] Nucellus is diploid and antipodals are haploid. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-04",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q4",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Structure of DNA and RNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A DNA fragment has 3000 nucleotides, out of which 160 are Guanine. How many bases having double hydrogen bonds between them does this DNA fragment possess ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies base-pairing rules to numbers",
+  "options": [
+   "160",
+   "320",
+   "1340",
+   "2680"
+  ],
+  "answer": "D",
+  "finalAnswer": "2680",
+  "solutionSteps": [
+   "[1 mark] G + C = 320, so A + T = 3000 − 320 = 2680. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-05",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q5",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Mechanism of evolution: variation and natural selection",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "After the 1850s in the post-industrialisation era in England, the expected effect of natural selection on the number of white-winged moths as compared to the dark-winged moths was : (A) Less in number (B) More in number (C) Both were less in number (D) Both were more in number",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Less in number",
+   "More in number",
+   "Both were less in number",
+   "Both were more in number"
+  ],
+  "answer": "A",
+  "finalAnswer": "Less in number",
+  "solutionSteps": [
+   "[1 mark] Dark trunks exposed white moths to predators, so they became fewer than dark moths. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-06",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q6",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "In which of the following chromosomal disorders do the individuals have short stature, small head, furrowed tongue and partially open mouth ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Turner’s syndrome",
+   "Down’s syndrome",
+   "Klinefelter’s syndrome",
+   "Edwards’ syndrome"
+  ],
+  "answer": "B",
+  "finalAnswer": "Down’s syndrome",
+  "solutionSteps": [
+   "[1 mark] Down’s syndrome. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-07",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q7",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Incomplete dominance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A Snapdragon plant bearing pink colour flowers is crossed with a Snapdragon plant bearing white colour flowers. Their F1 progeny will show :",
+  "isCompetencyBased": true,
+  "competencyReason": "Predicts progeny of a new cross",
+  "options": [
+   "25% Red : 50% Pink : 25% White",
+   "50% Red : 50% White",
+   "50% Pink : 50% White",
+   "25% Pink : 50% Red : 25% White"
+  ],
+  "answer": "C",
+  "finalAnswer": "50% Pink : 50% White",
+  "solutionSteps": [
+   "[1 mark] Rr × rr gives half Rr (pink) and half rr (white). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-08",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q8",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "A patient is suffering from the infection of the alveoli of lungs and is showing the symptoms of fever, chills, cough, headache and bluish coloured lips and finger nails. The patient was diagnosed to be suffering from the infection of :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Epidermophyton",
+   "Entamoeba histolytica",
+   "Haemophilus influenzae",
+   "Salmonella typhi"
+  ],
+  "answer": "C",
+  "finalAnswer": "Haemophilus influenzae",
+  "solutionSteps": [
+   "[1 mark] Haemophilus influenzae causes pneumonia. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-09",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q9",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "The linking of the antibiotic resistance gene with the plasmid vector of Salmonella typhimurium by Stanley Cohen and Herbert Boyer was made possible by the enzyme :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Taq polymerase",
+   "DNA ligase",
+   "Restriction endonuclease",
+   "β-galactosidase"
+  ],
+  "answer": "B",
+  "finalAnswer": "DNA ligase",
+  "solutionSteps": [
+   "[1 mark] DNA ligase joins the gene to the cut plasmid. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-3-3-10",
   "source": "board",
   "session": "2024",
@@ -27,6 +279,66 @@
    "[1 mark] After 6 generations there are 64 molecules from one; 2 keep an original ¹⁴N strand (hybrid) and 62 are heavy: hybrid : heavy = 1 : 31. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-3-1-08; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-11",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q11",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population growth",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "The population growth curve applicable for a population of beetles growing in nature under unlimited resource conditions available to them will be :\n(Options are graphs of population density against time.)",
+  "isCompetencyBased": false,
+  "competencyReason": "Selects the graph for a growth condition",
+  "options": [
+   "a straight falling line",
+   "an S-shaped (sigmoid) curve",
+   "a J-shaped curve",
+   "a straight rising line"
+  ],
+  "answer": "C",
+  "finalAnswer": "a J-shaped curve",
+  "solutionSteps": [
+   "[1 mark] Unlimited resources give exponential, J-shaped growth. (authored)"
+  ],
+  "figure": "four graphs (A) to (D) of population density against time",
+  "figurePage": 9
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-12",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q12",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Polymerase chain reaction (PCR)",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which one of the following represents the correct annealing of primers to the DNA to be amplified in the PCR ?\n(Options are diagrams of two template strands with two primers.)",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets diagrams of primer annealing",
+  "options": [
+   "diagram (A)",
+   "diagram (B)",
+   "diagram (C)",
+   "diagram (D)"
+  ],
+  "answer": "B",
+  "finalAnswer": "diagram (B)",
+  "solutionSteps": [
+   "[1 mark] Official key: diagram (B), where each primer is antiparallel to its template and the two face each other. (authored)"
+  ],
+  "figure": "four diagrams (A) to (D) of primers annealed to separated DNA strands with 5′ and 3′ ends marked",
+  "figurePage": 9
  },
  {
   "id": "C12B-PYQ-2024-57-3-3-13",
@@ -143,6 +455,28 @@
    "[1 mark] Both are true, but family distress does not explain why chronic alcohol use damages the liver. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2024-57-3-1-14; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-17",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q17",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Amniocentesis",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "“Amniocentesis is a very useful and important technique, but due to some reason there is a statutory ban on amniocentesis.” Justify this statement.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Useful for diagnosis but misused for sex determination and female foeticide.",
+  "solutionSteps": [
+   "[1 mark] Amniocentesis is very useful for detecting chromosomal disorders in the foetus.",
+   "[1 mark] It is misused for female foeticide, so there is a ban on it."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-3-3-18",
@@ -264,6 +598,29 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-3-1-18; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-3-3-22",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q22",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of male and female gametophytes",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Draw a T.S. of a mature anther of an angiosperm. Label its any three wall layers and mention their functions.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Epidermis, endothecium, middle layers protect and aid dehiscence; tapetum nourishes pollen.",
+  "solutionSteps": [
+   "[1½ marks] Diagram of a T.S. of a mature anther showing any three wall layers (½ each: epidermis / endothecium, middle layers, tapetum).",
+   "[1 mark] Functions of the outer layers (½ + ½): protection and help in dehiscence of the anther.",
+   "[½ mark] Tapetum, the innermost layer, nourishes the developing pollen grains."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-3-3-23",
   "source": "board",
   "session": "2024",
@@ -343,6 +700,29 @@
   "notes": "Same printed question as C12B-PYQ-2024-57-3-1-26B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2024-57-3-3-25",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q25",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Spermatogenesis",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Differentiate between spermatogenesis and oogenesis in humans on the basis of the following :\n(a) When the process is initiated.\n(b) Number of functional gametes produced per primary spermatocyte/oocyte.\n(c) Specific site at which meiosis II is completed.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Puberty vs foetal life; 4 vs 1; seminiferous tubules vs fallopian tube.",
+  "solutionSteps": [
+   "[1 mark] (a) Spermatogenesis starts at puberty; oogenesis starts in foetal life.",
+   "[1 mark] (b) Spermatogenesis gives four; oogenesis gives one.",
+   "[1 mark] (c) Meiosis II is completed in the seminiferous tubules of the testis; in oogenesis in the fallopian tube, when the secondary oocyte is contacted by the sperm."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2024-57-3-3-26",
   "source": "board",
   "session": "2024",
@@ -368,6 +748,29 @@
   "pinEligible": false,
   "pinNote": "key-doubtful",
   "notes": "The last entry of row (a) is printed \"2/16 violet, axial\"; it should read \"violet, terminal\". Stored as printed. In cross (c) only one parent needs to be AA (VvAA × VvAa also fits). Same printed question as C12B-PYQ-2024-57-3-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-27",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q27",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: predation",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain any three roles of predation in an ecosystem with the help of suitable examples.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Energy transfer, diversity maintenance, population control.",
+  "solutionSteps": [
+   "[1 mark] Conduit of energy (½), e.g. grass–goat–lion: the predator passes on energy fixed by plants (½).",
+   "[1 mark] Maintains species diversity by reducing competition among prey (½), e.g. removal of the starfish Pisaster led to extinction of more than 10 invertebrate species (½).",
+   "[1 mark] Keeps prey population under control (½), e.g. a cactus-feeding moth controlled prickly pear (½)."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-3-3-28",
@@ -449,6 +852,53 @@
   "pinEligible": false,
   "pinNote": "key-doubtful",
   "notes": "The scheme calls Sweden's pyramid \"declining\", but it also says pre- and post-reproductive groups are the same and Sweden's near-uniform pyramid is closer to NCERT's \"stable\" shape. Scheme's answer kept. Same printed question as C12B-PYQ-2024-57-3-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-31",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q31",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Co-dominance",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) “The influence of both the alleles in a heterozygous state is clearly expressed in codominance.” Explain with the help of inheritance of ABO blood group in humans.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Iᴬ and Iᴮ are both expressed in AB group.",
+  "solutionSteps": [
+   "[1 mark] The plasma membrane of red blood cells has sugar polymers, and the kind of sugar is controlled by gene I.",
+   "[1 mark] Gene I has three alleles: Iᴬ, Iᴮ and i.",
+   "[1 mark] Iᴬ and Iᴮ produce slightly different forms of the sugar.",
+   "[1 mark] Iᴬ and Iᴮ are completely dominant over i.",
+   "[1 mark] When Iᴬ and Iᴮ are together (group AB) both express their own sugars: co-dominance. (Marks are also given if these points are shown as a table or cross.)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-31B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Gene expression and regulation: lac operon",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) “A group of genes are regulated and expressed together as a unit in lac operon.”\n(i) Explain the mechanism of switching ‘on’ of the structural genes of lac operon.\n(ii) “Regulation of ‘lac operon’ is referred to be negatively regulated.” Justify giving a reason.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Inducer inactivates the repressor so z, y, a are transcribed; negative because a repressor switches it off.",
+  "solutionSteps": [
+   "[4 marks] (b)(i) Eight points, ½ each (a diagram with the same points is accepted): the operon has one regulatory and three structural genes (z, y, a) / the i gene codes for the repressor / z codes for β-galactosidase, which hydrolyses lactose / y codes for permease / the repressor binds the operator and stops RNA polymerase transcribing / lactose is the inducer / the inducer (lactose or allolactose) inactivates the repressor / RNA polymerase then reaches the promoter and transcription proceeds.",
+   "[1 mark] (ii) The repressor binds to the operator to inhibit gene expression."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-3-3-32",

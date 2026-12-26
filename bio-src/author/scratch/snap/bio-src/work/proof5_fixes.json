@@ -1,0 +1,705 @@
+[
+ {
+  "id": "C12B-PYQ-2023-57-1-1-09",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Lippes loop increases phagocytosis of sperms, Multiload 375 (as keyed) makes the cervix hostile, Norplant thickens cervical mucus and Saheli inhibits ovulation. (authored)",
+  "to": "[1 mark] Lippes loop increases phagocytosis of sperms, Norplant thickens cervical mucus and Saheli inhibits ovulation, which leaves Multiload 375 with making the cervix hostile to sperms. (authored)",
+  "why": "student-facing step said \"(as keyed)\""
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-33B",
+  "field": "solutionSteps[7]",
+  "from": "[½ mark] (ii)(2) The pituitary hormones (LH surge) rupture the Graafian follicle and release the ovum.",
+  "to": "[½ mark] (ii)(2) The pituitary hormones (LH surge) rupture the Graafian follicle and release the ovum. (authored)",
+  "why": "LH surge is NCERT detail, not in the scheme"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-1-18",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Calotropis produces highly poisonous cardiac glycosides.",
+  "to": "[1 mark] Calotropis produces highly poisonous substances.",
+  "why": "scheme pays 1 + 1 for \"highly poisonous\" and \"cardiac glycosides\"; the row paid both in one step and gave a mark to an unscored line"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-1-18",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] This chemical defence against grazing keeps cattle and goats away from it. (authored)",
+  "to": "[1 mark] These are cardiac glycosides, a chemical defence that keeps cattle and goats from browsing the plant.",
+  "why": "as above"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-1-33B",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] (i)(I) R: the strain (RY13).",
+  "to": "[½ mark] (i)(I) R: the strain (RY13). (authored)",
+  "why": "RY13 is NCERT detail, not in the scheme"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-20B",
+  "field": "solutionSteps[0]",
+  "from": "[2 marks] Organic farmers hold that complete eradication of pests is not only impossible but also undesirable, because without them the beneficial predatory and parasitic insects that depend on them as food or hosts will not survive / a key belief is that biodiversity furthers health: greater biodiversity leads to a more sustainable ecosystem.",
+  "to": "[2 marks] Organic farmers hold that complete eradication of pests is not only possible but also undesirable, because without them the beneficial predatory and parasitic insects that depend on them as food or hosts will not survive / a key belief is that biodiversity furthers health: greater biodiversity leads to a more sustainable ecosystem.",
+  "why": "NCERT Ch 8 prints exactly the scheme wording \"is not only possible, but also undesirable\"; the row wrongly treated it as a misprint"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-20B",
+  "field": "notes",
+  "from": "The scheme prints \"not only possible but also undesirable\"; \"possible\" is a misprint for \"impossible\" (NCERT: not only possible is replaced here). One total of 2 marks for the explanation.",
+  "to": "The scheme follows NCERT Ch 8 word for word (\"not only possible, but also undesirable\"). One total of 2 marks for the explanation.",
+  "why": "note claimed a misprint that is not one"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-20B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: textbook account of organic farming"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-20B",
+  "field": "competencyReason",
+  "from": "Reasons about an organic farming position",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: textbook account of organic farming"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-03",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT states day 10 to 17 as the fertile period: recall"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-03",
+  "field": "competencyReason",
+  "from": "Applies the fertile window to a family planning decision",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT states day 10 to 17 as the fertile period: recall"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-1-26",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT figure and NCERT account of RNAi in tobacco: the photograph is not needed"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-1-26",
+  "field": "competencyReason",
+  "from": "Explains RNAi protection from a photograph of roots",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT figure and NCERT account of RNAi in tobacco: the photograph is not needed"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-1-30",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] (a) The virus replicates inside: its RNA genome is copied to viral DNA, incorporated into host DNA and directs production of virus particles.",
+  "to": "[½ mark] (a) The virus replicates inside: its RNA genome is copied to viral DNA, incorporated into host DNA and directs production of virus particles. (authored)",
+  "why": "replication detail is not in the scheme"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-1-32",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] Iᴬ and Iᴮ produce slightly different forms of the sugar (i produces none).",
+  "to": "[1 mark] Iᴬ and Iᴮ produce slightly different forms of the sugar (i produces none). (authored)",
+  "why": "\"i produces none\" is NCERT detail, not in the scheme"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-03",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] The pill inhibits ovulation, the condom keeps sperm from the cervix, vasectomy leaves semen without sperm and the Copper-T (as keyed) prevents implantation. (authored)",
+  "to": "[1 mark] The pill inhibits ovulation, the condom keeps sperm from the cervix and vasectomy leaves semen without sperm, which leaves the Copper-T with preventing implantation. (authored)",
+  "why": "student-facing step said \"(as keyed)\""
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-16",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] A is true; R, as keyed, is true but does not explain the inverted pyramid, which is due to the small standing biomass of fast-multiplying phytoplankton. (authored)",
+  "to": "[1 mark] A is true; R is taken as true in the official key but does not explain the inverted pyramid, which is due to the small standing biomass of fast-multiplying phytoplankton. (authored)",
+  "why": "student-facing step said \"as keyed\""
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-19",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] (b) The C-peptide is absent in the Eli Lilly insulin (A and B chains made separately and joined).",
+  "to": "[½ mark] (b) The C-peptide is absent in the Eli Lilly insulin (A and B chains made separately and joined). (authored)",
+  "why": "\"A and B chains made separately and joined\" is NCERT detail, not in the scheme"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-02",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-02",
+  "field": "competencyReason",
+  "from": "Identifies stages on a diagram of the female tract",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-06",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-06",
+  "field": "competencyReason",
+  "from": "Identifies parts on a section of an anther",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-08",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-08",
+  "field": "competencyReason",
+  "from": "Reads an illustration of the central dogma",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-24",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-24",
+  "field": "competencyReason",
+  "from": "Compares drawings of three skulls",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-25",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-25",
+  "field": "competencyReason",
+  "from": "Recognises a drug group from its skeletal structure",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-27",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-27",
+  "field": "competencyReason",
+  "from": "Interprets a flow diagram of PCR",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-31",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-31",
+  "field": "competencyReason",
+  "from": "Reads a section of a seminiferous tubule",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-31B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-31B",
+  "field": "competencyReason",
+  "from": "Compares two flower types from a drawing",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-32B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: every part, the cross included, is the NCERT account of sickle-cell anaemia"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-32B",
+  "field": "competencyReason",
+  "from": "Works out a cross for sickle-cell anaemia",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: every part, the cross included, is the NCERT account of sickle-cell anaemia"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-17",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-17",
+  "field": "competencyReason",
+  "from": "Identifies an embryonic stage from a diagram",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-19",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-19",
+  "field": "competencyReason",
+  "from": "Identifies vectors from drawings",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-33",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-33",
+  "field": "competencyReason",
+  "from": "Reads a diagram of three modes of pollen transfer",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-03",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-03",
+  "field": "competencyReason",
+  "from": "Interprets a picture of two animals from the same habitat",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-24",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-24",
+  "field": "competencyReason",
+  "from": "Reads a section of a seminiferous tubule",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-26",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-26",
+  "field": "competencyReason",
+  "from": "Identifies a drug class from its chemical structure",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-30",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-30",
+  "field": "competencyReason",
+  "from": "Traces a parasite life cycle from a diagram",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-33",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-33",
+  "field": "competencyReason",
+  "from": "Reads a diagram of a human ovum",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-1-12",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-1-12",
+  "field": "competencyReason",
+  "from": "Identifies the parts of a developing embryo",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-1-27",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-1-27",
+  "field": "competencyReason",
+  "from": "Completes a pie chart of vertebrate diversity",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-08",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-08",
+  "field": "competencyReason",
+  "from": "Labels the parts of a fertilised embryo sac from a figure",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-16",
+  "field": "chapter",
+  "from": "Chapter-12: Ecosystem",
+  "to": "Chapter-13: Biodiversity and its Conservation",
+  "why": "NCERT Ch 13 \"Importance of species diversity to the ecosystem\" (Tilman); not an Ecosystem topic"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-16",
+  "field": "subtopic",
+  "from": "Ecosystem patterns and components",
+  "to": "Importance of biodiversity",
+  "why": "as above"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-16",
+  "field": "notes",
+  "from": "Tilman's work is in the Biodiversity chapter; filed here under community structure.",
+  "to": null,
+  "why": "note explained the wrong filing"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-26",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a) Replication is energetically very expensive (needs much energy), and the long strands cannot be separated along the entire length at once.",
+  "to": "[1 mark] (a) Replication is energetically very expensive (needs much energy), and the long strands cannot be separated along the entire length at once. (authored)",
+  "why": "the second reason is from NCERT, not the scheme"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-27",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] (a) Meloidogyne incognita.",
+  "to": "[½ mark] (a) Meloidegyne incognitia.",
+  "why": "spelling of the scheme and of NCERT Ch 10 (Meloidegyne incognitia); the contract forbids correcting species names"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-27",
+  "field": "finalAnswer",
+  "from": "Meloidogyne incognita, roots; RNAi silences the nematode mRNA",
+  "to": "Meloidegyne incognitia, roots; RNAi silences the nematode mRNA",
+  "why": "spelling of the scheme and of NCERT Ch 10 (Meloidegyne incognitia); the contract forbids correcting species names"
+ },
+ {
+  "id": "C12B-PYQ-2024-COMPTT-57-S-1-19",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-COMPTT-57-S-1-19",
+  "field": "competencyReason",
+  "from": "Reads a schematic of the central dogma",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-COMPTT-57-S-1-22",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2024-COMPTT-57-S-1-22",
+  "field": "competencyReason",
+  "from": "Identifies parts on a diagram of the female reproductive system",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-02",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-02",
+  "field": "competencyReason",
+  "from": "Identifies parts of an ovule from a diagram",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-07",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-07",
+  "field": "competencyReason",
+  "from": "Reads a photograph of DNA spooling",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-18",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-18",
+  "field": "competencyReason",
+  "from": "Labels a transverse section of an apple",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-19B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-19B",
+  "field": "competencyReason",
+  "from": "Reads a diagram of the lac operon",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-20",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-20",
+  "field": "competencyReason",
+  "from": "Interprets a gel electrophoresis illustration",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-21B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-21B",
+  "field": "competencyReason",
+  "from": "Reads a pie chart of vertebrate taxa",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-31B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-31B",
+  "field": "competencyReason",
+  "from": "Reads a diagram of a biogas plant",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-02",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-02",
+  "field": "competencyReason",
+  "from": "Reads a schematic of prokaryotic transcription",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names parts or facts of a standard NCERT figure, no new data (same ruling as BIO-PROOF-2/3)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-33B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: the days are printed in the question; every mark is NCERT recall of phases and hormones"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-33B",
+  "field": "competencyReason",
+  "from": "Reads a day wheel of the menstrual cycle",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: the days are printed in the question; every mark is NCERT recall of phases and hormones"
+ },
+ {
+  "id": "C12B-PYQ-2026-COMPTT-57-7-1-29",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] (c) (i) Individual 2: XXʰ. OR (ii) It is due to a mutation in a single gene.",
+  "to": "[½ mark] (c) (i) Individual 2: XXʰ. OR (ii) It is caused by an alteration (mutation)",
+  "why": "scheme pays the whole mark for \"alteration or mutation in a single gene\"; the row paid half for a line the scheme does not have"
+ },
+ {
+  "id": "C12B-PYQ-2026-COMPTT-57-7-1-29",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] (c) (i) Individual 5: XʰY. OR (ii) It is inherited following Mendel’s principles.",
+  "to": "[½ mark] (c) (i) Individual 5: XʰY. OR (ii) of a single gene.",
+  "why": "as above"
+ },
+ {
+  "id": "C12B-PYQ-2024-COMPTT-57-S-1-18",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Implants release progestogen alone or with estrogen under the skin, which inhibits ovulation and implantation and thickens cervical mucus to stop or slow the entry of sperms.",
+  "to": "[1 mark] Implants release progestogen alone or with estrogen under the skin, which inhibits ovulation and implantation and thickens cervical mucus to stop or slow the entry of sperms. (authored)",
+  "why": "\"under the skin\" is NCERT detail, not in the scheme"
+ },
+ {
+  "id": "C12B-PYQ-2026-COMPTT-57-7-1-31",
+  "field": "solutionFigure",
+  "from": "Flow chart of the hormonal control of spermatogenesis (NCERT Class 12 Biology, Ch 2 Human Reproduction).",
+  "to": "Flow chart, not an NCERT figure (built from the NCERT Class 12 Biology, Ch 2 Human Reproduction text on spermatogenesis): Hypothalamus → GnRH → anterior pituitary → LH and FSH; LH → Leydig cells → testosterone → spermatogenesis; FSH → Sertoli cells → factors → spermiogenesis.",
+  "why": "NCERT Ch 2 has no such figure; parts were not listed"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-21",
+  "field": "solutionFigure",
+  "from": "Inverted pyramid of numbers (NCERT Class 12 Biology, Ch 12 Ecosystem): tree at the base, many insects above it.",
+  "to": "Inverted pyramid of numbers, not an NCERT figure (NCERT Class 12 Biology, Ch 12 Ecosystem only asks about it in the text): one tree (PP) as the narrow lower bar, many insects (PC) as the wide upper bar.",
+  "why": "NCERT Ch 12 has no such figure"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-27B",
+  "field": "solutionFigure",
+  "from": "Action of restriction enzyme EcoRI (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): 5′-G↓AATTC-3′ / 3′-CTTAA↑G-5′, enzyme cuts both strands between G and A, fragments with sticky ends AATT.",
+  "to": "Steps in formation of recombinant DNA by action of restriction endonuclease enzyme - EcoRI (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): 5′-G↓AATTC-3′ / 3′-CTTAA↑G-5′, enzyme cuts both strands between G and A, fragments with sticky ends AATT.",
+  "why": "figure title checked in the NCERT book"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-31",
+  "field": "solutionFigure",
+  "from": "Mature pollen grain at the three-celled stage (NCERT Class 12 Biology, Ch 1, stages of a microspore maturing into a pollen grain): exine, intine, germ pore, vegetative cell with nucleus, two male gametes.",
+  "to": "Three-celled pollen grain, drawn on from Stages of a microspore maturing into a pollen grain (NCERT Class 12 Biology, Ch 1), which stops at the two-celled stage: exine, intine, germ pore, vegetative cell with nucleus, two male gametes.",
+  "why": "figure title checked in the NCERT book: the NCERT figure shows only the vegetative and generative cell"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-22",
+  "field": "solutionFigure",
+  "from": "Mature 2-celled pollen grain (NCERT Class 12 Biology, Ch 1, mature pollen grain): exine, intine, germ pore, vegetative cell, generative cell, nuclei, vacuoles.",
+  "to": "Stages of a microspore maturing into a pollen grain, last stage (NCERT Class 12 Biology, Ch 1): exine, intine, germ pore, vegetative cell, generative cell, nuclei, vacuoles.",
+  "why": "figure title checked in the NCERT book"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-1-27",
+  "field": "solutionFigure",
+  "from": "Pie chart of global biodiversity of vertebrates (NCERT Class 12 Biology, Ch 13 Biodiversity and Conservation): Mammals, Birds, Reptiles, Amphibians and Fishes, fishes the largest.",
+  "to": "Representing global biodiversity: proportionate number of species of major taxa, vertebrates pie (NCERT Class 12 Biology, Ch 13 Biodiversity and Conservation): Mammals, Birds, Reptiles, Amphibians and Fishes, fishes the largest.",
+  "why": "figure title checked in the NCERT book"
+ },
+ {
+  "id": "C12B-PYQ-2024-COMPTT-57-S-1-24",
+  "field": "solutionFigure",
+  "from": "Charged initiator tRNA (NCERT Class 12 Biology, Ch 5): Met at the 3′ end, 5′ end, anticodon UAC, codon AUG on mRNA.",
+  "to": "tRNA - the adapter molecule (NCERT Class 12 Biology, Ch 5), drawn as the charged initiator tRNA: Met at the 3′ end, 5′ end, anticodon UAC, codon AUG on mRNA.",
+  "why": "figure title checked in the NCERT book"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-32B",
+  "field": "solutionFigure",
+  "from": "Clover leaf tRNA (NCERT Class 12 Biology, Ch 5): amino acid acceptor end with Tyr, 5′ end, anticodon loop with AUG read 3′ to 5′, mRNA codon UAC.",
+  "to": "tRNA - the adapter molecule (NCERT Class 12 Biology, Ch 5), drawn as a clover leaf: amino acid acceptor end with Tyr, 5′ end, anticodon loop with AUG read 3′ to 5′, mRNA codon UAC.",
+  "why": "figure title checked in the NCERT book"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-29",
+  "field": "box[0]",
+  "from": [
+   99.8,
+   180.8,
+   447.0,
+   497.6
+  ],
+  "to": [
+   95.8,
+   180.8,
+   447.0,
+   497.6
+  ],
+  "why": "the D of \"Days\" is cut at the left edge"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-1-22",
+  "field": "solutionFigure",
+  "from": "Longitudinal section of a flower (pistil) showing path of pollen tube growth (NCERT Class 12 Biology, Ch 1): stigma, style, ovary, ovule, micropyle, pollen tube, synergid.",
+  "to": "L.S. of pistil showing path of pollen tube growth (NCERT Class 12 Biology, Ch 1): stigma, style, ovary, ovule, micropyle, pollen tube, synergid.",
+  "why": "figure title checked in the NCERT book"
+ }
+]

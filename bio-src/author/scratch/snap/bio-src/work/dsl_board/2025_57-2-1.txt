@@ -1,0 +1,338 @@
+## 1 | 1:Development of seed | M N y | Identifies parts of a monocot seed from a figure
+Q Given below is a diagram of T.S. of a monocot seed with parts I, II & III labelled :
+Choose the option where parts I, II and III are identified correctly.
+Columns: I | II | III
+O: Pericarp | Endosperm | Scutellum
+O: Pericarp | Endosperm | Coleorhiza
+O: Scutellum | Pericarp | Coleorhiza
+O: Coleorhiza | Scutellum | Pericarp
+K B
+S 1 I is the pericarp, II the endosperm and III the coleorhiza.
+G section of a monocot seed with parts I (outer wall), II (large storage tissue) and III (sheath at the lower end of the embryo)
+B 5 222,180,362,345
+## 2 | 2:Spermatogenesis | E P y | Counts autosomes in a cell produced by meiosis I
+Q The number of autosomes present in a human secondary spermatocyte
+O: 44
+O: 22
+O: 23
+O: 46
+K B
+S 1 A secondary spermatocyte is haploid with 23 chromosomes: 22 autosomes and one sex chromosome.
+## 3 | 4:Multiple alleles | M P y | Deduces genotypes of a family from blood groups
+Q A child with blood group A has father with blood group B and the mother with blood group AB. Choose the option that gives the correct genotypes of father, mother and the child :
+Columns: Father | Mother | Child
+O: Iᴬi | Iᴮi | Iᴬi
+O: IᴬIᴮ | Iᴬi | IᴬIᴬ
+O: Iᴮi | IᴬIᴮ | Iᴬi
+O: IᴮIᴮ | IᴬIᴮ | IᴬIᴬ
+K C
+S 1 The child gets Iᴬ from the mother (IᴬIᴮ) and i from the father (Iᴮi), giving Iᴬi.
+## 4 | 4:Mendelian disorders | E R n |
+Q In a pedigree chart ‘○═□’ represents :
+O: unrelated mating
+O: affected individuals
+O: mating between relatives (consanguineous mating)
+O: Non-identical twins
+K C
+S 1 A double line joining a female and a male shows consanguineous mating.
+G pedigree symbol: a circle and a square joined by a double horizontal line
+B 7 90,90,330,116
+## 5 | 6:Biological evolution | M U n |
+Q Which one of the following options shows the correct evolutionary order of the plants mentioned below?
+(i) Ferns
+(ii) Ginkgo
+(iii) Zosterophyllum
+(iv) Gnetales
+Choose the correct option.
+O: (i), (iii), (ii), (iv)
+O: (iii), (i), (ii), (iv)
+O: (i), (ii), (iii), (iv)
+O: (iv), (ii), (i), (iii)
+K B
+S 1 Zosterophyllum came first, followed by ferns, Ginkgo and Gnetales.
+## 6 | 5:Structure of DNA | M R n |
+Q The phosphoester linkage in the nucleotides is between
+O: phosphate group and OH of 3′C of a nucleoside.
+O: phosphate group and OH of 5′C of a nucleoside.
+O: phosphate group and H of 3′C of a nucleoside.
+O: phosphate group and H of 5′C of a nucleoside.
+K B
+S 1 A nucleotide is formed when a phosphate group links to the OH of the 5′C of a nucleoside.
+## 7 | 5:Transcription | M N y | Counts introns and exons in a drawn hnRNA
+Q Given below is a heterogeneous RNA formed during Eukaryotic transcription :
+How many introns and exons respectively are present in the hnRNA?
+O: 7, 7
+O: 8, 7
+O: 8, 8
+O: 7, 8
+K D
+S 1 The seven loops are introns and the eight stretches between and beside them are exons.
+G a single hnRNA strand from 5′ to 3′ drawn with seven small loops along it
+B 7 188,598,380,646
+## 8 | 5:Transcription | M U n |
+Q Study the items of Column-I and those of Column-II :
+Column-I | Column-II
+(a) RNA polymerase I | (i) 18s rRNA
+(b) RNA polymerase II | (ii) SnRNAs
+(c) RNA polymerase III | (iii) hnRNA
+Choose the option that correctly matches the items of Column-I with those of Column-II :
+O: (a)-(i), (b)-(ii), (c)-(iii)
+O: (a)-(iii), (b)-(ii), (c)-(i)
+O: (a)-(ii), (b)-(iii), (c)-(i)
+O: (a)-(i), (b)-(iii), (c)-(ii)
+K D
+S 1 RNA polymerase I makes rRNAs (18S), II makes hnRNA and III makes snRNAs (with tRNA and 5S rRNA).
+## 9 | 8:Microbes in industrial | E R n |
+Q For commercial and industrial production of citric acid, which one of the following microbes is used?
+O: Aspergillus niger
+O: Lactobacillus sp.
+O: Clostridium butylicum
+O: Saccharomyces cerevisiae
+K A
+S 1 Citric acid is produced using the fungus Aspergillus niger.
+## 10 | 5:DNA replication | H P y | Calculates the ratio of DNA types after successive generations
+Q If Meselson and Stahl’s experiment is continued for 80 minutes (till III generation) then what would be the ratio of DNA containing N¹⁵/N¹⁵ : N¹⁵/N¹⁴ : N¹⁴/N¹⁴ in the medium?
+O: 1 : 1 : 0
+O: 0 : 1 : 3
+O: 0 : 1 : 8
+O: 1 : 4 : 0
+K B
+S 1 After three generations there are 8 DNA molecules: 2 hybrid and 6 light, a ratio of 0 : 1 : 3.
+T At 20 minutes per generation 80 minutes is four generations (0 : 1 : 7, not offered); only the words "III generation" give the key.
+P key-doubtful
+## 11 | 9:Cloning vectors | M U n |
+Q Select the correct statement from the following biotechnological procedures :
+O: The polymerase enzyme joins the gene of interest and the vector DNA.
+O: Gel electrophoresis is used for amplification of a DNA segment.
+O: PCR is used for isolation and separation of gene of interest.
+O: Plasmid DNA acts as vector to transfer the piece of DNA attached to it.
+K D
+S 1 A plasmid acts as a vector carrying the attached DNA into the host.
+## 12 | 7:Basic concepts | E U n |
+Q The decrease in the T-Lymphocytes count in human blood will finally result in
+O: decrease in antigens
+O: decrease in antibodies
+O: increase in antibodies
+O: increase in antigens
+K B
+S 1 Helper T-lymphocytes are needed by B-cells to make antibodies, so antibodies decrease; the scheme also accepts (D).
+P two-correct-options
+T The scheme accepts both (B) and (D).
+## 13 | 2:Menstrual | E U n |
+L 115-118
+K A
+S 1 The corpus luteum secretes progesterone, which is essential to maintain the endometrium.
+## 14 | 6:Mechanism of evolution | M U n |
+Q Assertion (A): The number of white winged moths decreased after industrialisation in England.
+Reason (R): Effects of industrialisation were more marked in rural areas of England.
+K C
+S 1 A is true; R is false because industrialisation affected urban, not rural, areas more.
+## 15 | 7:Pathogens | M U n |
+Q Assertion (A): Streptococcus pneumoniae and Haemophilus influenzae are responsible for causing infectious disease in human beings.
+Reason (R): A healthy person acquires the infection by inhaling the aerosols released by an infected person.
+K A
+S 1 Both bacteria cause pneumonia, which spreads when a healthy person inhales aerosols from an infected person.
+P key-doubtful
+T Key is A, but the mode of spread does not strictly explain why these bacteria cause disease; B is arguable.
+## 16 | 9:Restriction enzymes | M U n |
+Q Assertion (A): Restriction endonuclease recognises palindromic sequence in DNA and cuts them.
+Reason (R): Palindromic sequence has two unique recognition sites PstI and PvuI recognised by restriction endonuclease.
+K C
+S 1 A is true; R is false because PstI and PvuI are two different enzymes' sites and not a property of every palindrome.
+## 17 | 1:Development of seed | M R n |
+Q (i) Write two crucial changes, the seed undergoes while reaching maturity that enable them to be in a viable state until the onset of favourable conditions.
+(ii) Name the oldest viable seed excavated from Arctic Tundra as per the records.
+S 1 (i) The moisture content is reduced and the seed becomes relatively dry (½); the metabolic activity of the embryo slows down, i.e. dormancy (½).
+S 1 (ii) The lupine, Lupinus arcticus.
+F Drying and dormancy; Lupinus arcticus.
+## 17B | 1:Apomixis | M P y | Applies ploidy of cell origin to polyembryony
+Q (i) Pea flower produce assured seed sets. Give reason.
+(ii) In case of Polyembryony, an embryo ‘P’ develops from a synergid and the embryo ‘Q’ develops from the nucellus. State the ploidy of embryo ‘P’ and ‘Q’.
+S 1 (i) Pea flowers are self pollinating (cleistogamous condition, autogamy), so seed set does not depend on pollinators.
+S 1 (ii) P is haploid, n (½); Q is diploid, 2n (½).
+F Assured self pollination; P haploid, Q diploid.
+## 18 | 4:Mendelian disorders | M N y | Infers inheritance from a pedigree
+Q Study the given pedigree chart in which neither of the parents shows the trait but the trait is present in both male and female children.
+Answer the following questions :
+(a) Write about the trait, also explain the inheritance of such trait in the progeny on the basis of given pedigree chart.
+(b) Give one example of such trait in human beings.
+S ½ (a) It is an autosomal recessive trait.
+S 1 (a) Both parents are heterozygous carriers (½); each passes the defective allele to male and female children alike, and homozygous recessive children are affected (½).
+S ½ (b) Any one: sickle cell anaemia / cystic fibrosis / phenylketonuria / thalassemia.
+F Autosomal recessive; carrier parents; e.g. sickle cell anaemia.
+G pedigree: unaffected parents with five children, of whom one son and one daughter are affected
+B 13 115,137,448,220
+## 19 | 7:Basic concepts | M P y | Applies passive immunisation to clinical situations
+Q Describe any two situations where a medical doctor would recommend injection of a pre-formed antibodies (antitoxins) into the body of a patient.
+S 1 Snakebite (½): a quick response is needed, and natural antibody production would take too long, so preformed antibodies against the venom are injected (½).
+S 1 Tetanus (½): a quick immune response is needed against the deadly microbe, so preformed antitoxin is injected (½).
+F Snakebite and tetanus, where a quick response is needed.
+## 19B | 7:Pathogens | M U n |
+Q The symptoms of malaria do not appear immediately after the entry of sporozoites into the human body when bitten by female Anopheles mosquito. Explain why it happens.
+S 2 Four points (½ each): the parasite first multiplies within the liver cells / then attacks the red blood cells / which rupture / releasing the toxic substance haemozoin, which causes the chill and fever.
+F The parasite multiplies in the liver first; symptoms begin when RBCs rupture and release haemozoin.
+## 20 | 9:Restriction enzymes | M P y | Cuts a given DNA sequence at the EcoRI site
+Q Observe the given sequence of nitrogenous bases on a DNA fragment and answer the following questions :
+5′ C A G A A T T C T T A 3′
+3′ G T C T T A A G A A T 5′
+(a) Name the restriction enzyme which can recognise the DNA sequence.
+(b) Write the sequence after restriction enzyme cut the palindrome.
+(c) Why are the ends generated after digestion called as ‘Sticky Ends’?
+S ½ (a) EcoRI.
+S ½ (b) First fragment: 5′ CAG 3′ / 3′ GTCTTAA 5′.
+S ½ (b) Second fragment: 5′ AATTCTTA 3′ / 3′ GAAT 5′.
+S ½ (c) They form hydrogen bonds with their complementary cut counterparts.
+F EcoRI; CAG/GTCTTAA and AATTCTTA/GAAT; they stick by base pairing.
+## 21 | 11:Population attributes | M N y | Reads an age pyramid figure
+Q Identify the type of pyramid given below and write two identifying features of such a pyramid :
+S 1 Expanding age pyramid.
+S ½ The number of pre-reproductive individuals is more than that of reproductive individuals.
+S ½ The number of post-reproductive individuals is less than that of reproductive individuals.
+F Expanding; pre-reproductive > reproductive > post-reproductive.
+G age pyramid with a broad base narrowing upwards, drawn in three differently shaded tiers
+B 15 182,160,388,268
+## 21B | 12:Ecological pyramids | M P y | Constructs an energy pyramid from given energy input
+Q (i) Construct an ideal pyramid of energy when 10,00,000 Joules of sunlight is available.
+(ii) Mention the energy obtained by the fourth level of this pyramid.
+S 1½ (i) Diagram: upright pyramid of energy above 10,00,000 J of sunlight: producers 10,000 J, primary consumers 1,000 J, secondary consumers 100 J, tertiary consumers 10 J (½ pyramid, ½ trophic levels, ½ energy values).
+S ½ (ii) 10 J.
+F Producers 10,000 J → 1,000 J → 100 J → 10 J; fourth level 10 J.
+X NCERT Class 12 Biology, Chapter 12, figure of an ideal pyramid of energy.
+## 22 | 1:Development of male | M P y | Calculates the number of male gametophytes from an anther
+Q (a) A bilobed dithecous anther has 200 microspore mother cells per microsporangium. How many male gametophytes can be produced by this anther?
+(b) Write the composition of intine and exine layers of a pollen grains.
+S 1 (a) 3200 male gametophytes (4 microsporangia × 200 mother cells × 4 pollen grains).
+S 1 (b) Intine: cellulose (½) and pectin (½).
+S 1 (b) Exine: sporopollenin.
+F 3200; intine of cellulose and pectin, exine of sporopollenin.
+## 23 | 3:Birth control | E U n |
+Q (a) List two reasons that make copper releasing IUDs as effective contraceptives.
+(b) Explain how the intake of oral contraceptive pills prevent pregnancy in humans.
+S 2 (a) Any two (1 each): the copper ions released suppress sperm motility / they suppress the fertilising capacity of sperms / IUDs increase phagocytosis of sperms.
+S 1 (b) The pills inhibit ovulation and implantation, or alter the quality of cervical mucus to prevent or retard entry of sperms.
+F Cu ions suppress sperms; pills stop ovulation and implantation.
+## 24 | 4:Mendelian inheritance | M P y | Works a monohybrid cross with a Punnett square
+Q Using a Punnett square workout the distribution of an autosomal phenotypic feature in the first filial generation after a cross between a homozygous female and a heterozygous male for a single locus.
+S 1 Parents: homozygous dominant female GG (½) × heterozygous male Gg (½). Or homozygous recessive female gg × male Gg.
+S ½ Gametes: female G (or g); male G and g.
+S 1 Punnett square: GG × Gg gives GG, Gg, GG, Gg. Or gg × Gg gives Gg, gg, Gg, gg.
+S ½ Distribution: all progeny show the dominant feature (GG × Gg); or 50% dominant and 50% recessive (gg × Gg).
+F All dominant if the female is GG; 1 : 1 if the female is gg.
+## 25 | 6:Hardy | H U n |
+Q How does the process of Natural Selection affect Hardy-Weinberg equilibrium? Explain with the help of graphs.
+S 1 Natural selection changes allele frequencies, so it disturbs Hardy-Weinberg equilibrium and leads to evolution. (authored)
+S ½ Selection can be stabilising, directional or disruptive.
+S ½ Diagram: stabilising selection, the peak gets higher and narrower as medium-sized individuals are favoured.
+S ½ Diagram: directional selection, the peak shifts in one direction.
+S ½ Diagram: disruptive selection, two peaks form.
+F It disturbs the equilibrium by stabilising, directional or disruptive change.
+X NCERT Class 12 Biology, Chapter 6, figure of the operation of natural selection on different traits: stabilising, directional and disruptive.
+## 26 | 7:Adolescence | M U n |
+Q Samples of blood and urine of a sportsperson are collected before any sports event for drug tests.
+(a) Why there is a need to conduct such tests?
+(b) Name the drugs the authorities usually look for.
+(c) Write the generic names of two plants from which these drugs are obtained.
+S 1 (a) Some sportspersons abuse drugs to increase muscle strength and bulk and aggressiveness for better performance.
+S 1 (b) Any two (½ each): cocaine (coca alkaloids) / cannabinoids.
+S 1 (c) Erythroxylum (½) and Cannabis (½).
+F To detect doping; cocaine and cannabinoids; Erythroxylum and Cannabis.
+## 27 | 10:Human insulin | M U n |
+Q (a) The insulin synthesised in our body is different from that synthesised by Eli Lilly company using recombinant DNA technology. Differentiate between them.
+(b) Why the insulin extracted from an animal source is not in use these days?
+S 1 (a) Insulin in our body is made as a prohormone (proinsulin) with an extra stretch, the C-peptide, besides the A and B chains.
+S 1 (a) Eli Lilly made insulin in the functional form with only the A and B chains.
+S 1 (b) Animal insulin caused allergy or other immune reactions to the foreign protein (and insulin is easily obtained in large quantity from bacteria).
+F Body insulin starts with a C-peptide; recombinant insulin has only A and B chains; animal insulin can cause allergy.
+## 28 | 11:Population growth | M U n |
+Q (a) Draw a graph for a population whose population density has reached the carrying capacity.
+(b) Out of the two population growth curves, which one is considered a more realistic for most populations? Why?
+(c) Draw a growth curve where resources are not limiting for the growth of a population and give its equation.
+S 1 (a) Diagram: sigmoid (logistic) curve of population density against time, levelling off at K.
+S ½ (b) The logistic (Verhulst-Pearl, sigmoid) growth curve.
+S ½ (b) Resources for growth of most animal populations are finite and become limiting sooner or later.
+S ½ (c) Diagram: J-shaped exponential growth curve.
+S ½ (c) Equation: dN/dt = rN, or Nₜ = N₀eʳᵗ.
+F Logistic curve is realistic since resources are finite; exponential: dN/dt = rN.
+X NCERT Class 12 Biology, Chapter 11, figure of population growth curve.
+## 29 | 7:Basic concepts | M U n |
+Q Immunity in our body is of two types : (i) Innate immunity and (ii) acquired immunity. Innate immunity is a non-specific defence mechanism, whereas acquired immunity is pathogen-specific; it is called specific immunity too. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are different types of antibodies produced in our body : they are IgA, IgE, IgG and IgM. It shows primary response when it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same Antigen/Pathogen.
+(a) Name the two types of specialised cells which carry out the primary and secondary immune response.
+(b) Why is the antibody-mediated immunity also called as humoral immune response?
+Attempt either sub-part (c) or (d) :
+(c) The organ transplants are often rejected if not taken from suitable compatible persons.
+(i) Mention the characteristic of our immune system that is responsible for the graft rejection.
+(ii) Name the type of immune response and the cell involved in it.
+OR
+(d) How is active immunity different from passive immunity?
+S 1 (a) B-lymphocytes (½) and T-lymphocytes (½).
+S 1 (b) The antibodies are found in the blood, so it is called humoral immune response.
+S 2 (c)(i) The ability to differentiate self from non-self (1). (ii) Cell-mediated immune response (½), by T-lymphocytes (½). OR (d) Active immunity: antibodies are produced in the body's own cells, and the response is slow (1); passive immunity: preformed antibodies are given, and the response is quick (1).
+F B and T cells; antibodies are in blood; self/non-self, cell-mediated T cells / active versus passive.
+## 30 | 5:Transcription | M N y | Reads a diagram of a transcription unit
+Q The process of copying the genetic information from one strand of DNA into RNA is termed as transcription. The principle of complementarity of bases governs the process of transcription, also except that uracil comes in place of thymine.
+Study the complete transcription unit given below and answer the following questions :
+(a) Name the main enzyme involved in the process of transcription.
+(b) Identify coding strand and template strand of DNA in the transcription unit.
+Attempt either sub-part (c) or (d) :
+(c) Identify (C) and (D) in the diagram, mention their significance in the process of transcription.
+OR
+(d) Describe the location of (C) and (D) in the transcription unit.
+S 1 (a) DNA-dependent RNA polymerase.
+S 1 (b) B is the coding strand (½); A is the template strand (½).
+S 2 (c) C is the promoter, where RNA polymerase binds to start transcription (1); D is the terminator, where transcription ends (1). OR (d) C lies towards the 5′ end (upstream) of the coding strand (1); D lies towards its 3′ end (downstream) (1).
+F RNA polymerase; B coding, A template; promoter upstream and terminator downstream.
+G transcription unit with two DNA strands: the upper (A) running 3′ to 5′, the lower (B) 5′ to 3′, with regions C on the left and D on the right
+B 19 160,462,405,528
+## 31 | 1:Development of male | M R n |
+Q (i) Describe the process of megasporogenesis in an angiosperm.
+(ii) Draw a diagram of a mature embryo sac of an angiosperm. Label its any four parts.
+S 3 (i) Six points (½ each): a megaspore mother cell differentiates in the nucellus near the micropylar end / it is diploid and undergoes meiosis / forming a tetrad of four haploid megaspores / three megaspores degenerate and one remains functional / its nucleus undergoes three free nuclear mitotic divisions to give the 8-nucleate stage / cell walls then form a 7-celled, 8-nucleate embryo sac.
+S 2 (ii) Diagram: mature embryo sac with any four parts labelled (antipodals, polar nuclei, central cell, egg, synergids, filiform apparatus) (½ × 4).
+F Meiosis of the MMC gives four megaspores; one forms the 7-celled embryo sac.
+X NCERT Class 12 Biology, Chapter 1, figure of a mature embryo sac.
+## 31B | 2:Menstrual | M U n |
+Q The reproductive cycle in the female primates is called menstrual cycle. The first menstruation begins at puberty.
+Answer the following questions :
+(i) Name the four phases of menstrual cycle in a proper sequence.
+(ii) How long does the menstrual phase last in a menstrual cycle?
+(iii) When and why hormones estrogen and progesterone reach their peak levels respectively, in the menstrual cycle?
+(iv) Give the significance of LH surge.
+S 2 (i) Menstrual → follicular (proliferative) → ovulatory → luteal (secretory) phase (½ × 4).
+S ½ (ii) 3-5 days.
+S 1 (iii) Oestrogen peaks in the follicular phase just before ovulation (½), because it is secreted by the growing follicles (½).
+S 1 (iii) Progesterone peaks in the luteal phase (½), because it is secreted by the corpus luteum (½).
+S ½ (iv) The LH surge induces rupture of the Graafian follicle and release of the ovum (ovulation).
+F Four phases; 3-5 days; oestrogen before ovulation, progesterone in the luteal phase; LH surge causes ovulation.
+## 32 | 9:Polymerase chain | M U n |
+Q (i) Explain how is a bacterial cell made ‘competent’ to take up recombinant DNA from the medium.
+(ii) Explain the steps of amplification of gene of interest using PCR technique.
+S 1 (i) The cell is treated with a specific concentration of a divalent cation such as calcium.
+S 1 (i) This increases the efficiency with which DNA enters the cell through pores in its cell wall.
+S 1 (ii) Denaturation (½): the DNA is heated to a high temperature, separating the two strands (½).
+S 1 (ii) Annealing (½): two primers anneal to each of the single stranded template DNA (½).
+S 1 (ii) Extension (½): Taq polymerase extends the primers using the nucleotides provided and the genomic DNA as template (½).
+F Calcium ions make cells competent; PCR cycles of denaturation, annealing and extension.
+## 32B | 10:Transgenic | M R n |
+Q (i) What are transgenic animals?
+(ii) Why are these animals being produced? Explain any four reasons.
+S 1 (i) Animals that have had their DNA manipulated to possess and express an extra (foreign) gene.
+S 4 (ii) Any four reasons, explained (½ for the heading, ½ for the explanation): normal physiology and development – to study how genes are regulated and affect body functions and development / study of disease – they serve as models for human diseases so that new treatments can be investigated / biological products – they can be made to produce useful biological products / vaccine safety – transgenic mice test vaccines before use on humans / chemical safety testing – they carry genes that make them more sensitive to toxic substances.
+F Animals with a foreign gene; for physiology, disease models, products and safety testing.
+## 33 | 13:Patterns | M U n |
+Q (i) Explain giving three reasons why tropics show greatest levels of species diversity.
+(ii) Draw a graph showing species-area relationship. Name the naturalist who studied such relationship. Write the observation made by him.
+S 1 (i) Tropical latitudes have remained relatively undisturbed for millions of years and so had a long evolutionary time for species diversification.
+S 1 (i) Tropical environments are less seasonal, more constant and predictable, which promotes niche specialisation and greater species diversity.
+S 1 (i) More solar energy is available in the tropics, giving higher productivity, which leads to greater diversity.
+S 1 (ii) Diagram: species richness against area, a rising curve (straight line on a log-log scale).
+S ½ (ii) Alexander von Humboldt.
+S ½ (ii) Within a region species richness increased with increasing explored area, but only up to a limit.
+F Long undisturbed time, constant climate, more solar energy; Humboldt's species-area curve.
+X NCERT Class 12 Biology, Chapter 13, figure showing the species area relationship.
+## 33B | 13:Loss of biodiversity | M U n |
+Q (i) The world is facing the accelerated rate of species extinctions due to human activities. Explain any three major causes of biodiversity losses.
+(ii) Describe ‘Ex situ’ approach for conserving biodiversity. Give any two examples.
+S 3 (i) Any three causes, named and explained (½ + ½ each): habitat loss and fragmentation – deforestation and breaking large habitats into fragments cause population decline and extinction / over-exploitation – e.g. Steller's sea cow and passenger pigeon became extinct, and many marine fishes are over-harvested / alien species invasion – introduced species turn invasive and cause decline of indigenous species, e.g. Parthenium, Lantana, water hyacinth / co-extinctions – when a species becomes extinct, those obligatorily associated with it also become extinct, e.g. its parasites or a pollinator partner.
+S 1 (ii) Threatened animals and plants are taken out of their natural habitat and placed in a special setting where they can be protected and given special care.
+S 1 (ii) Any two examples (½ each): zoological parks / botanical gardens / wildlife safari parks / seed banks / pollen banks.
+F Habitat loss, over-exploitation, alien invasion; ex situ protection in zoos and botanical gardens.

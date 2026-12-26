@@ -1,0 +1,319 @@
+=== PAGE 1 images=3 drawings=238
+1|CBSE
+2|Additional Practice Questions- Marking Scheme
+3|Subject: Biology (044)
+4|Class: XII 2023-24
+5|Max. marks: 70 Time: 3 hours
+6|General Instructions:
+7|Mark
+8|Q.No. Answers s
+9|Section A
+10|1 (a) n 1
+11|2 (d) only P, Q and R 1
+12|3 (b) Yes, as the genetic code is degenerate. 1
+13|4 (d) Sperms that have an O chromosome will give rise to a male cricket. 1
+14|5 (c) disruptive 1
+15|6 (d) Australopithecines 1
+16|7 (d) S 1
+17|8 (b) 50% 1
+18|9 (c) distillation 1
+19|10 (b) It is the first enzyme isolated from strain S2 of the bacterium. 1
+20|11 (a) only Sumi 1
+21|12 (a) No, because every level still gets 10% of the energy from the lower 1
+22|level.
+23|13 (a) Both A and R are true, and R is the correct explanation for A. 1
+24|14 (a) Both A and R are true, and R is the correct explanation for A. 1
+25|15 (d) A is false, but R is true. 1
+26|16 (c) A is true, but R is false. 1
+27|Section B
+28|17 (a) 0.5 marks each for the following: 1.0
+29|- No she is not correct.
+30|- Relaxin is produced by the ovaries and not the placenta.
+31|(b) 0.5 marks each for any two of the following: 1.0
+32|- human chorionic gonadotropin (hCG)
+33|- human placental lactogen (hPL)
+34|- estrogens
+35|- progestogens
+=== PAGE 2 images=3 drawings=68
+36|18 (a) 0.5 marks for each of the following: 1.0
+37|- Genotypic ratio: 1:1 ratio of carriers:affected
+38|- Phenotypic ratio: 50% will not show major symptoms while 50% will
+39|show the symptoms.
+40|(b) 0.5 marks for each of the following:
+41|1.0
+42|- Yes
+43|- Since both proteins are produced/both types of RBCs are visible, it is
+44|codominance.
+45|[Accept any other valid answer.]
+46|19 1 mark each of any two of the following: 2.0
+47|- HIV has a high mutation rate and genetic variability making it difficult to
+48|target.
+49|- HIV can be latent for more extended periods of time, making it difficult to
+50|diagnose the disease.
+51|- HIV replicates in immune cells of the human body and targeting them
+52|might pose a risk to the individual's immune system and safety.
+53|20 (a) 0.5 marks each for the following: 1.0
+54|- The air inlet/sparger should be absent.
+55|- Since lactobacillus is anaerobic, it may not thrive well if oxygen is
+56|present.
+57|(b) 0.5 marks each for any two quantities such as:
+58|1.0
+59|- A sensor should monitor temperature as bacteria are likely to die if the
+60|temperature fluctuates.
+61|- Dissolved oxygen should be measured to ensure anaerobic conditions
+62|are maintained.
+63|[Accept any other valid answer.]
+64|21 (a) 0.5 marks for each of the following: 1.0
+65|- B to C will be slower than A to B
+66|- Since millipedes contain chitin, their decomposition will be slower than
+67|that of leaves which have cellulose.
+68|(b) The flow of energy is A to B to C to D.
+69|1.0
+70|OR
+71|1.0
+=== PAGE 3 images=3 drawings=66
+72|a) 0.5 marks for any TWO of the following:
+73|- A coral is a self-regulating and stable system.
+74|- It has a variety of biotic (living) components, including corals, fish,
+75|invertebrates, algae, bacteria, plants, animals, and other organisms.
+76|- It has a variety of abiotic (non-living) components, including water,
+77|sunlight, nutrients, and soil.
+78|- The biotic and abiotic components interact with each other for life to
+79|sustain.
+80|- Flow of energy and nutrients occurs in the system.
+81|- It is a self-sustaining system as corals and other organisms that live on
+82|the reef produce their own food through photosynthesis, and the reef itself
+83|provides a stable habitat for the organisms that live there.
+84|[Accept any other valid answers]
+85|1.0
+86|(b) GPP - R = NPP [0.5 marks]
+87|4000 - R = 2000
+88|R = 2000 g C/m²/year [0.5 marks]
+89|Section C
+90|22 (a) 0.5 marks for each type of cell: 2.0
+91|- Leydig cells
+92|- Sertoli cells
+93|- Spermatogonium
+94|- Primary spermatocyte
+95|(b) 0.5 marks for each of the following: 1.0
+96|- Leydig cells
+97|- produces androgens
+98|23 (a) 5th July 1.0
+99|(b) 0.5 marks for each for the following: 2.0
+100|Estrogen - The highest level
+101|Progesterone - The lowest level
+102|FSH - The highest level
+103|LH - The highest level
+104|[Do not award marks if the level is not mentioned.]
+105|24 (a) 0.5 marks for each of the following: 1.0
+106|- For less than 8 cells, blastomere is transferred to the fallopian tube.
+107|- For more than 8 cells, blastomere is transferred to the uterus.
+108|(b) Embryos with more than 8 cells are generally considered healthier and
+=== PAGE 4 images=3 drawings=55
+109|have a better chance of successful implantation and further development 1.0
+110|and hence are placed in the uterus and not the fallopian tube.
+111|(c) 0.5 marks for each of the following:
+112|- For less than 8 cells, zygote intra-fallopian transfer is done. 1.0
+113|- For more than 8 cells, the intra-2 uterine transfer is done.
+114|25 (a) 0.5 marks for any FOUR of the following: 2.0
+115|- gene migration
+116|- genetic drift
+117|- mutation
+118|- genetic recombination
+119|- natural selection
+120|(b) For the population to be in Hardy-Weinberg equilibrium, the expected
+121|1.0
+122|frequency of the heterozygous genotype (Aa) has to be
+123|2pq = 2*0.7*0.3 = 0.42 [0.5 marks]
+124|Since the frequency of the heterozygous genotype (Aa) is 49%, it deviates
+125|from the Hardy-Weinberg equilibrium/the population is not in Hardy-
+126|Weinberg equilibrium. [0.5 marks]
+127|26 (a) - False [0.5 marks] 1.5
+128|- Flocs reduce pollution by decomposing the organic matter present in
+129|water and decreasing its BOD. [1 mark]
+130|(b) - False [0.5 marks] 1.5
+131|- Mycorrhiza is a type of symbiotic relationship in which both plants
+132|benefit from fungi and vice versa. [1 mark]
+133|27 0.5 marks each for the following: 3.0
+134|- Use the sequence of exons to form a dsDNA molecule in vitro.
+135|- Insert the dsDNA molecule into an appropriate vector.
+136|- Introduce the recombinant vectors in bacterial hosts and select cells
+137|containing the recombinant vector with the gene of interest.
+138|- Purify the vector and amplify it using PCR.
+139|- Using a gene gun or any appropriate technique introduce the
+140|recombinant vector into host human cells/Namalwa cells.
+141|- Grow these cells in bioprocessors and extract and purify the glycoprotein
+142|from the culture.
+143|[Award marks if the answer is presented as a flowchart or diagram]
+144|OR
+145|(a) 1 mark each for the following: 2.0
+=== PAGE 5 images=3 drawings=55
+146|- Polymerase Chain Reaction (PCR)
+147|- It can be used to detect very small quantities of nucleic acid sequences as
+148|would be the case with DNA from a single cell.
+149|1.0
+150|(b) 0.5 marks each for the following:
+151|- Yes, it can be used.
+152|- PCR can be used to amplify/detect any nucleotide sequence.
+153|[Accept any other valid answer.]
+154|28 (a) 1 mark for the formula and 0.5 marks for the S value of each region: 2.0
+155|S = CAz,
+156|where
+157|S = Species richness
+158|A = Area
+159|Z = Regression coefficient
+160|C = Y-intercept
+161|- For Antarctica, S = 5*(14*106)(1) = 70*106
+162|- For Asia, S = 10*(44*106)(1) = 44*107
+163|1.0
+164|(b) 0.5 marks each for the following:
+165|- Asia
+166|- Since the species richness of Asia is more they have more species and so
+167|greater biodiversity than Antarctica
+168|Section D
+169|29 (a) 0.5 marks each for the following: 1.0
+170|- It helps the vector replicate in different hosts.
+171|- When adding bacterial genes of interest into plant vectors, having ori's
+172|that help the same plasmid replicate in both bacteria and plants would
+173|help simplify the process of gene cloning.
+174|[Accept any other valid answer.]
+175|OR
+176|1.0
+177|The uncut vector without the gene of interest [1 mark]
+178|[Deduct 0.5 marks if a student writes the religated vector without gene of
+179|interest]
+180|2.0
+181|(b) EcoRI would be ideal to use [1 mark]
+182|0.5 marks each for any TWO advantages such as:
+183|- It has a single restriction site, meaning that only two products will be
+184|obtained - either with the gene of interest or without it and will not give
+185|multiple products.
+=== PAGE 6 images=3 drawings=56
+186|- The restriction site is within the chloramphenicol resistance gene, which
+187|on insertional inactivation will help select recombinant vectors.
+188|[Accept any other valid answer.]
+189|1.0
+190|(c) Using ScaI and/or HindIII would lead to multiple end
+191|products/fragments being formed which would make selection of the
+192|recombinant vector complicated.
+193|30 (a) 0.5 marks each for the following: 2.0
+194|- Since prey X is the primary food for prey Y, as the prey population
+195|increases, so does the predator population.
+196|- More predators consume the prey causing the prey population to drop.
+197|- As the prey population drops, predators do not have enough prey and so
+198|their population also drops.
+199|- When this happens, the prey population increases again.
+200|1.0
+201|(b) The vegetation will also slowly disappear.
+202|Internal choice within question (c)
+203|1.0
+204|(c) 0.5 marks each for the following:
+205|- The two species will compete for the same prey and the inferior one is
+206|likely to be eliminated over time.
+207|- Since they both feed on the same prey, resources are limited causing the
+208|elimination of the inferior predator.
+209|[Accept any other valid answer.]
+210|OR 1.0
+211|0.5 marks each for the following:
+212|- amensalism
+213|- The black walnut is neither harmed nor benefitted while the plants
+214|surrounding it are harmed.
+215|Section E
+216|31 (a) 15-24 years 1.0
+217|[Accept any other valid answer which includes a nearby age group]
+218|(b) 1 mark each for the following: 2.0
+219|- Chronic pain and discomfort in various body organs
+220|- Infertility in some STDs
+221|- Lower immunity levels and increased risk of other infections
+222|- Higher risk of transmitting the diseases to others.
+=== PAGE 7 images=3 drawings=33
+223|[Accept any other valid answer] 1.0
+224|(c) 0.5 marks each for the following:
+225|- condoms
+226|- They act as a barrier preventing the mixing of body fluids.
+227|1.0
+228|(d) 0.5 marks each for any two of the following:
+229|- Oral Contraceptive Pills
+230|- Vasectomy or Tubectomy
+231|- IUDs
+232|OR
+233|1.0
+234|(a) Amniocentesis - It involves taking a sample of the amniotic fluid and
+235|testing it for genetic abnormalities.
+236|1.0
+237|[0.5 marks each for suggesting the name of the method and explaining it]
+238|(b) Medical Termination of Pregnancy (MTP)
+239|2.0
+240|(c) Yes, it is currently safe [1 mark]
+241|This option should be considered before the completion of the first
+242|1.0
+243|trimester, as it might be riskier after this period. [1 mark]
+244|(d) MTP is illegal in cases involving determining the gender of the unborn
+245|child and female foeticide.
+246|32 (a) 0.5 marks each for the following: 1.0
+247|- X-chromosome
+248|- recessive
+249|(b) 1 mark each for the following: 2.0
+250|- It is appearing in both males and females but more in males which need
+251|only one X chromosome for the trait to be expressed.
+252|- The trait is being expressed in only in some children/small fraction and
+253|so is likely to be recessive.
+254|[Accept any other valid answer.]
+255|2.0
+256|(c) 0.5 marks each for the following:
+257|- P: XY
+258|- Q: XoX
+=== PAGE 8 images=3 drawings=33
+259|- R: XoX
+260|- S: XY
+261|OR 1.0
+262|(a) TYR ALA SER GLU HIS [1 mark]
+263|2.0
+264|(b) Correct drawing with anticodon 3' -AGA - 5' [1 mark]
+265|Reason: The mRNA sequence is translated in the 5' to 3' direction so the
+266|0.5
+267|anticodon has to be in the 3' to 5' direction [1 mark]
+268|1.5
+269|(c) point mutation [0.5 marks]
+270|(d) 0.5 marks each for the following:
+271|- mRNA will be formed
+272|- protein will not be formed
+273|- The first codon is a stop codon due to which translation will not happen
+274|33 (a) 0.5 marks each for mentioning the type of immunity and 0.5 marks 3.0
+275|each for the reason:
+276|(i) Passive immunity
+277|Pre-formed antibodies are being transferred from the mother to the fetus
+278|as the fetus does not make its own antibodies.
+279|(ii) Active immunity
+280|A tetanus shot, which contains inactivated tetanus toxin, will stimulate the
+281|person's immune system to produce his own specific antibodies against
+282|tetanus.
+283|(iii) Passive immunity
+284|The person receiving the blood transfusion is passively acquiring
+285|antibodies from the vaccinated donor that were made by the donor's body
+286|and not the recipient's body.
+287|2.0
+288|(b) - Zaheer is not likely/less likely get malaria. [1 mark]
+289|- Since Zoya has been bitten by an infected mosquito and the process of
+290|infection of the liver cells and red blood cells takes more than 5 days, the
+291|non-infected second mosquito is not likely/ less likely to get infected by
+292|biting Zoya, and thus cannot/less likely to transfer the Plasmodium to
+293|Zaheer. [1 mark]
+294|OR
+295|1.0
+=== PAGE 9 images=3 drawings=22
+296|(a) Malignant tumour/ Cancer 2.0
+297|(b) 0.5 marks each for any four causes such as:
+298|- genetic factors/family history
+299|- carcinogens
+300|- high energy ionising radiations (e.g. X-rays, gamma rays, etc.)
+301|- non-ionizing radiations (e.g., UV)
+302|- infection by oncogenic viruses
+303|2.0
+304|0.5 marks each for any four diagnosis techniques such as:
+305|- X-rays
+306|- CT scans
+307|- MRI scans
+308|- Blood tests
+309|- Biopsies
+310|[Accept any other valid answer]

@@ -1,0 +1,251 @@
+=== PAGE 1 images=0 drawings=340
+1|MARKING SCHEME (2023-24)
+2|Class XII
+3|044 Biology
+4|Q. no Marks
+5|Section - A
+6|1 a) Collection of ovum 1
+7|2 b) A-Antipodals; B-Egg apparatus 1
+8|3 d) IV and VI 1
+9|4 b) I and III 1
+10|5 c) Graph C 1
+11|6 b) Adaptive radiation 1
+12|7 d) X linked Recessive 1
+13|8 a) A. DNA, B. H1 histone, C. Histone octamer 1
+14|9 b) anopheles 1
+15|10 b) I, III and V 1
+16|11 c) Recombinant DNA Technology, PCR, ELISA 1
+17|12 d) Upright Inverted Upright 1
+18|13 d) A is False but R is true. 1
+19|14 a) Both A and R are true and R is the correct explanation of A. 1
+20|15 c) A is true but R is false. 1
+21|16 c) A is true but R is false. 1
+22|Section - B
+23|17 • The mother’s milk during the initial days after delivery is 2
+24|called colostrum. It contains abundant antibodies (IgA) that
+25|protect the neonate against many diseases. (1)
+26|• It thus provides passive immunity to the new born infant. (1)
+27|18 • RNA polymerase is capable of catalysing the process of 2
+28|elongation. (1)
+29|• It associates transiently with initiation factor (sigma factor) and
+30|termination factor (rho factor) to initiate and terminate the
+31|transcription respectively. (1)
+32|19 • The symptoms indicate Pneumonia. 2
+33|• Causal organisms– Streptococcus pneumoniae, Haemophilus
+34|influenzae
+35|• Bacteria (0.5 x 4 = 2)
+=== PAGE 2 images=0 drawings=126
+36|20 (a) A: reverse transcriptase; B: DNA polymerase; C: restriction 2
+37|enzyme
+38|(b) viral DNA/phage DNA/ Agrobacterium tumefaciens (0.5 x 4 = 2)
+39|21 a) The first law of thermodynamics states that energy is neither 2
+40|created, nor destroyed; it can only be converted from one form to
+41|another. In the ecosystem also solar energy is converted to
+42|chemical energy. It is neither created nor destroyed. (1)
+43|b) The second law states that there is a natural tendency of any
+44|isolated system to move towards entropy, thus, there is some loss
+45|of energy at each step of energy flow in the form of heat. This law
+46|also stands true in ecosystem as transfer of energy in an
+47|ecosystem follows the 10 percent law. Only 10 percent of the
+48|energy is transferred to each trophic level from the lower trophic
+49|level. Some energy is lost at each step in the form of heat and
+50|some energy is also used for life processes. (1)
+51|OR
+52|a) In a food chain, secondary consumers feed on primary consumers.
+53|In the given ecological pyramid, secondary consumers are more
+54|than primary consumers, this is possible in case secondary
+55|consumers are parasites/small size/have a rapid reproductive
+56|cycle. (1)
+57|b) Transfer of energy follows the 10 percent law and only 10 percent
+58|of the energy is transferred to each trophic level from the lower
+59|trophic level.
+60|The percentage of energy transferred gets lowered as we move in
+61|a food chain from one trophic level to the other because some
+62|energy is lost via Heat/respiration; some energy is also used for
+63|life processes. (1)
+64|Section – C
+65|22 a) In males, LH acts on Leydig cells and causes them to release 3
+66|androgens, which stimulate the process of spermatogenesis (1);
+67|while the FSH acts on the Sertoli cells, which helps in
+68|spermiogenesis. (1)
+69|b) (i) Primary spermatocyte – 46 chromosomes
+70|(ii) Spermatid – 23 chromosomes. (1)
+71|23 a) Ovulation - LH (1) 3
+72|b) Graafian Follicle- Estrogen (1)
+73|c) Corpus Luteum- produces progesterone (1)
+74|24 a) Genes y and w are tightly linked as they show only 1.3 % 3
+75|recombination so chances of crossing over/ independent
+76|assortment are low. (1)
+77|b) Alfred Sturtevant used the frequency of recombination between
+78|gene pairs on the same chromosome as a measure of the distance
+79|between genes and ‘mapped’ their position on the chromosome.
+80|(1)
+=== PAGE 3 images=0 drawings=93
+81|c) Genetic maps are used as a starting point in the sequencing of
+82|whole genomes as in the case of Human Genome Sequencing
+83|Project. (1)
+84|25  In a collection of moths in unpolluted area, more white-winged 3
+85|moths on trees would survive than dark-winged or melanised
+86|moths. However, in the polluted area, more dark-winged moths
+87|would survive i.e., the proportion will be reversed.
+88| The predators will spot a moth against a contrasting background.
+89|In a polluted area, the tree trunks become dark due to industrial
+90|smoke and soot. Under this condition the white-winged moth
+91|cannot survive due to predators, dark-winged or melanised moth
+92|will survive. In unpolluted area, thick growth of almost white-
+93|coloured lichen will cover the trees - in that background the white
+94|winged moth will survive but the dark-coloured moth will be picked
+95|out by predators.
+96| Lichens cannot grow in areas that are polluted. Hence, moths that
+97|will be able to camouflage themselves, i.e., hide in the
+98|background, will survive. No variant will be completely wiped out.
+99|It is an example of process of Evolution by natural selection.
+100|26 a) The BOD test measures the rate of uptake of oxygen by 3
+101|microorganisms in a sample of water. It is thus an indicator of
+102|pollution level of the water. (1)
+103|Biological treatment or Secondary treatment (1)
+104|b) Sample C is most polluted because it has highest BOD level
+105|among the three samples of water. (1)
+106|27 a) Bt toxin gene can be isolated from bacterium Bacillus 3
+107|thuringiensis and using rDNA techniques it is introduced in the
+108|genome of the conventional variety. The gene would express an
+109|insecticidal protein. This would provide the plant resistance to the
+110|corn borer, without the need of insecticide. Spray of insecticide
+111|will not be needed. (1)
+112|b) cryIAb – It is a Bt toxin gene isolated from Bacillus thruingiensis
+113|which codes for toxic insecticidal protein. The activated toxin due
+114|to alkaline pH of the gut solubilizes the crystals. The active toxin
+115|binds to the surface of mid -gut epithelial cells and creates pores
+116|that cause swelling and lysis and eventually cause death of the
+117|insect. (1)
+118|c) This toxic insecticidal protein exists as an inactive protoxin form
+119|in the bacterium but once an insect ingests the inactive toxin, it
+120|is converted into an active form of toxin due to alkaline pH of the
+121|gut which solubilizes the crystals. (1)
+122|OR
+123|a) Haemophilia (1)
+124|b) Factor VIII received from donor’s blood may carry pathogens
+125|leading to infection and may elicit immune response/allergy which
+126|can be overcome by recombinant human factor VIII. (1)
+127|c) Haemophilia is a X- chromosome linked recessive genetic
+128|disorder and it follows criss- cross pattern of inheritance. (1)
+=== PAGE 4 images=1 drawings=134
+129|28 Ex-situ. (1) 3
+130| Ex-situ conservation is conservation of biological diversity outside
+131|their natural areas and is done through different methods like
+132|captive breeding, botanical garden, zoos, aquaria and gene bank
+133|etc. (1)
+134| It differs from the other strategy called In situ conservation. In-situ
+135|conservation is the conservation and protection of genetic
+136|resources of plant and animal species in their natural habitats
+137|itself, as in Biosphere reserves, National Parks and sanctuaries
+138|etc. (1)
+139|Section – D
+140|29 a) Using Agrobacterium vectors (1) 4
+141|b) Infection by viruses having RNA genomes or mobile genetic
+142|elements (transposons) (1)
+143|c) Being complimentary, one RNA strand of the newly introduced ds
+144|RNA will bind to already existing mRNA of the host cell which will
+145|result in silencing of this mRNA of for translational purposes. (RNA
+146|interference)
+147|Parasite will thus not be able to survive in the transgenic host. (1)
+148|OR
+149|c) It is used for development of pest resistant plants. A nematode
+150|Meloidegyne incognita infects the roots of Tobacco plants and
+151|causes a great reduction in yield. To prevent this infestation RNA
+152|interference technique is used which involves silencing of mRNA
+153|due to a complimentary dsRNA molecule that binds to and
+154|prevents translation of the mRNA.
+155|30 a) Exponential or geometric growth pattern (1) 4
+156|b) Nt = N0 ert (1)
+157|Where Nt = population density after time t
+158|N0 = Population density at time zero
+159|r = intrinsic rate of natural increase
+160|e = the base of natural logarithms
+161|c)
+162|J – shaped growth curve (1+1)
+163|OR
+164|c) Logistic growth - sigmoid shape, will be obtained. (1)
+165|In the logistic growth, the population increases at the onset and
+166|continues exponentially till the mid when the resources are utilized
+167|at maximum level. The graph becomes stationary when the
+168|population exceeds its carrying capacity.
+=== PAGE 5 images=1 drawings=82
+169|(1)
+170|31 i) Administration of progestogens or progestogen estrogen 5
+171|combinations or IUDs within 72 hours of coitus. (1)
+172|ii) Progestogens alone or in combination with estrogen inhibit
+173|implantation as well as alter the quality of cervical mucus to
+174|prevent the entry of sperms. (1)
+175|IUDs increase the phagocytosis of sperms within the uterus,
+176|suppress sperm motility and fertilising capacity of sperms. (1)
+177|iii) No, STDs can be prevented by use of condoms. (1)
+178|iv) Gonads are endocrine glands and thus cannot be removed from
+179|the body. (1)
+180|OR
+181|a)
+182|i) Inability to produce a normal egg. - GIFT (Gamete Intra
+183|Fallopian Transfer): This technique involves the transfer of
+184|an ovum collected from a donor into the fallopian tube of
+185|another female who cannot produce one. (1)
+186|ii) Low Count of Sperm. - ICSI (Intra Cytoplasmic Sperm
+187|Injection): In this technique, sperm is directly injected into
+188|the ovum; in the laboratory. (1)
+189|iii) Blocked Fallopian tube- ET (Embryo Transfer): it involves
+190|transferring blastocyst into the uterus and this is called Intra-
+191|Uterine Transfer (IUT). (1)
+192|b) MTPS are essential in certain cases where continuation of
+193|pregnancy could be harmful or even fatal either to mother or to
+194|the foetus both. (1) It is also permissible in cases of rapes. (1)
+195|32 a) 3’ RNA- AUG UUA GGG UUU UAG 5’ (1) 5
+196|Polypeptide chain - methionine- leucine -glycine –phenylalanine
+197|(1)
+198|b) because introns are spliced off during the processing of HnRNA.
+199|(1)
+200|c) From bacteria to human a genetic code will code for same amino
+201|acid e.g. UUU will code for Phenylalanine in all organisms. Some
+202|exceptions to this rule have been found in mitochondrial codons
+203|and in some protozoans. (1)
+204|d) Glycine has two codons because the genetic code is
+205|degenerate, that means a single amino acid can be coded by
+206|more than one codon. (1)
+207|e) Presence of 2’ – OH groups at every nucleotide and Uracil
+208|instead of thymine makes RNA less stable. (1)
+209|OR
+=== PAGE 6 images=1 drawings=73
+210|a) ABO blood group in humans is an example of multiple allelism
+211|and codominance because the blood group is controlled by three
+212|alleles IA, IB, and i. IA and IB alleles are dominant alleles and i is
+213|a recessive allele. So when IA and IB come together in the
+214|offspring they both are expressed co-dominantly. (2)
+215|b) A cross is carried out between heterozygous father (for blood
+216|group B) and heterozygous mother (of blood group A) to get four
+217|children with different blood groups. (3)
+218|33 a) 5
+219|• Physical barriers- skin, mucus, digestive tract.
+220|• Physiological barriers- sweat, saliva, tears, and acid secreted in
+221|the stomach.
+222|• Cellular barriers- leukocytes, monocytes, natural killer cells, and
+223|macrophages.
+224|• Cytokine barriers- interferons. (2)
+225|b) Benign tumors and malignant tumors
+226|Benign tumors- remain confined to their original location and do
+227|not spread to other parts of the body and cause little damage.
+228|Malignant tumor cells grow very rapidly, invading and damaging
+229|the surrounding normal tissues of other organs.
+230|Malignant tumors are lethal as cancer cells move from the tumor
+231|to new sites through the blood to form secondary tumors.
+232|This invasion of cancer cells from one part to other parts by the
+233|body fluids is called metastasis. (3)
+234|OR
+235|a) The characteristics of acquired immunity are:
+236|• Antigenic specificity - It is the ability of the host cells to
+237|recognize an antigen specifically as a unique molecular entity
+238|and distinguishing it from another antigen.
+239|• Immunological memory - It is the ability of the host cells to
+240|remember antigens or pathogens, tumor cells, tissues of
+241|immunological self.
+242|• It is of two types – antibody mediated and cell mediated. (3)
+243|b) It can be acquired from
+244|• a vaccine
+245|• exposure to an infection or disease (2)

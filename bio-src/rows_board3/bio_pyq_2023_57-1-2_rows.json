@@ -1,5 +1,33 @@
 [
  {
+  "id": "C12B-PYQ-2023-57-1-2-01",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q1",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Linkage and crossing over",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Three genes R, S and T are located on the same chromosome. If the recombinant percentage between R and S is 20%, R and T is 35% and S and T is 15% respectively, can you predict the correct order of these genes on the chromosome ? Which of the following shows the correct sequence of the genes on the chromosome ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Deduces gene order from recombination frequencies",
+  "options": [
+   "R – T – S",
+   "R – S – T",
+   "S – R – T",
+   "S – T – R"
+  ],
+  "answer": "B",
+  "finalAnswer": "R – S – T",
+  "solutionSteps": [
+   "[1 mark] R–S (20) plus S–T (15) equals R–T (35), so the order is R – S – T. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-1-2-02",
   "source": "board",
   "session": "2023",
@@ -27,10 +55,9 @@
    "[1 mark] At point (i) dissolved oxygen is at its lowest and mineral ions at their highest, marking the entry of sewage, after which the river recovers downstream. (authored)"
   ],
   "figure": "graph of the levels of dissolved oxygen and mineral ions against distance along a river, with points (i) to (iv) marked",
-  "figurePage": 5,
   "pinEligible": false,
   "pinNote": "key-doubtful",
-  "notes": "In the printed graph oxygen is already low before (i) and starts to fall again around (iii)-(iv) while mineral ions rise, so (iv) can be argued. Official key (A) kept. Same printed question as C12B-PYQ-2023-57-1-1-04; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "In the printed graph oxygen is already low before (i) and starts to fall again around (iii)-(iv) while mineral ions rise, so (iv) can be argued. Official key (A) kept. Same printed question as C12B-PYQ-2023-57-1-1-04; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-1-1-04."
  },
  {
   "id": "C12B-PYQ-2023-57-1-2-03",
@@ -95,6 +122,34 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-03; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-1-2-05",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q5",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Transgenic animals",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which one of the following products was produced as a result of DNA manipulation in the first transgenic cow ‘Rosie’ ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "α-1-antitrypsin",
+   "α-lactalbumin",
+   "β-lactglucose",
+   "α-deaminase"
+  ],
+  "answer": "B",
+  "finalAnswer": "α-lactalbumin",
+  "solutionSteps": [
+   "[1 mark] Rosie’s milk contained human alpha-lactalbumin. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-1-2-06",
   "source": "board",
   "session": "2023",
@@ -129,6 +184,36 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-07; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-1-2-07",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q7",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA fingerprinting",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the DNA profiles obtained as a result of DNA fingerprinting of a child ‘X’ and three individuals 1, 2 and 3. Which one of the following options shows the possible parents of the child ‘X’ ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Compares band patterns in given DNA profiles",
+  "options": [
+   "1 and 2",
+   "2 and 3",
+   "1 and 3",
+   "Only individual 3"
+  ],
+  "answer": "C",
+  "finalAnswer": "1 and 3",
+  "solutionSteps": [
+   "[1 mark] Every band of the child is found in individual 1 or individual 3. (authored)"
+  ],
+  "figure": "DNA band profiles of child X and individuals 1, 2 and 3",
+  "figurePage": 9
+ },
+ {
   "id": "C12B-PYQ-2023-57-1-2-08",
   "source": "board",
   "session": "2023",
@@ -158,6 +243,146 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-08; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-1-2-09",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q9",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Given below are the steps carried out to construct a recombinant DNA. Which one of the following gives the correct sequence of these steps ?\n(i) Isolation of genetic material\n(ii) Insertion of recombinant DNA in the host cell / organism\n(iii) Obtaining the foreign gene product\n(iv) Amplification of gene of interest\n(v) Downstream processing",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i)\n(iii)\n(iv)\n(ii)\n(v)",
+   "(i)\n(iv)\n(ii)\n(iii)\n(v)",
+   "(ii)\n(i)\n(iii)\n(iv)\n(v)",
+   "(ii)\n(iv)\n(v)\n(iii) (i)"
+  ],
+  "answer": "B",
+  "finalAnswer": "(i)\n(iv)\n(ii)\n(iii)\n(v)",
+  "solutionSteps": [
+   "[1 mark] (i) → (iv) → (ii) → (iii) → (v). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-10",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q10",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Obtaining the foreign gene product: bioreactors and downstream processing",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "After the completion of biosynthetic stage in a bioreactor, the product undergoes a series of processes before it is ready for marketing. List of the processes is given below. Identify the option that gives the correct sequence of the processes carried out :\n(i) Purification of product\n(ii) Formulation with suitable preservative\n(iii) Separation of product\n(iv) Clinical trial of product\n(a)\n(ii)\n(iii)\n(i)\n(iv)\n(b)\n(iii)\n(ii)\n(i)\n(iv)\n(c)\n(iii)\n(i)\n(ii)\n(iv)\n(d)\n(i)\n(iii)\n(iv) (ii)",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(ii) → (iii) → (i) → (iv)",
+   "(iii) → (ii) → (i) → (iv)",
+   "(iii) → (i) → (ii) → (iv)",
+   "(i) → (iii) → (iv) → (ii)"
+  ],
+  "answer": "C",
+  "finalAnswer": "(iii) → (i) → (ii) → (iv)",
+  "solutionSteps": [
+   "[1 mark] Separation, purification, formulation with preservative, then clinical trial: (iii) → (i) → (ii) → (iv). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-11",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q11",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Pregnancy and placenta formation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which of the following hormones is not secreted by the human placenta ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Progesterone",
+   "Estrogen",
+   "Human Chorionic Gonadotropin (HCG)",
+   "Relaxin"
+  ],
+  "answer": "D",
+  "finalAnswer": "Relaxin",
+  "solutionSteps": [
+   "[1 mark] Relaxin is secreted by the ovary, not by the placenta. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-12",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q12",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Need for reproductive health and prevention of sexually transmitted diseases",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which of the following sexually transmitted disease is not caused by a virus ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Genital herpes",
+   "Gonorrhoea",
+   "Genital warts",
+   "Hepatitis-B"
+  ],
+  "answer": "B",
+  "finalAnswer": "Gonorrhoea",
+  "solutionSteps": [
+   "[1 mark] Gonorrhoea is caused by a bacterium. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-13",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q13",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Crystal protein Bt toxin does not kill the Bacillus but kills the insects.\nReason (R) : Bt toxin exists in inactive form in Bacillus but when ingested by the insect, the acidic pH of its gut changes it into an active form.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false because the protoxin is activated by the alkaline pH of the insect gut. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-1-2-14",
   "source": "board",
   "session": "2023",
@@ -185,6 +410,62 @@
    "[1 mark] A is true; R is false because castor is an albuminous seed. (authored)"
   ],
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-15; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-15",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q15",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Gene expression and regulation: lac operon",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : In an operon, the regulator and operator genes are not associated with the constitutive genes.\nReason (R) : Constitutive genes need not be repressed.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Constitutive genes are always expressed, so they need no regulator or operator. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-16",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q16",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: predation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Cattle and goats are never seen browsing on Calotropis growing in abandoned fields.\nReason (R) : Cattle and goats avoid grazing on Calotropis because of the offensive smell of its flowers.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false because the plant produces highly poisonous cardiac glycosides. (authored)"
+  ]
  },
  {
   "id": "C12B-PYQ-2023-57-1-2-17",
@@ -235,6 +516,77 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-21; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-1-2-19",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q19",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Cloning vectors",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(a) Vectors are DNA molecules that can carry a foreign DNA segment into the host cell.\n(i) Write the significance of ‘ori’ in this vector.\n(ii) Give one example each of vectors used for cloning genes in plants and animals.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "ori starts replication and controls copy number; Agrobacterium (plants), retrovirus (animals).",
+  "solutionSteps": [
+   "[1 mark] (a)(i) ‘ori’: the sequence from where replication starts; any DNA linked to it replicates in the host cell; it also controls the copy number of the linked DNA (any one).",
+   "[½ mark] (ii) Plants: Agrobacterium tumefaciens.",
+   "[½ mark] Animals: retrovirus (or any other correct example)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-19B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q19 OR",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "(b) Write how can an alien DNA be introduced into\n(i) an animal cell\n(ii) a plant cell.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Micro-injection / disarmed retrovirus for animal cells; gene gun / Agrobacterium for plant cells.",
+  "solutionSteps": [
+   "[½ mark] (b)(i) Animal cell: micro-injection (or retrovirus).",
+   "[½ mark] Recombinant DNA is injected directly into the nucleus (or animal cells are infected with a disarmed retrovirus).",
+   "[½ mark] (ii) Plant cell: biolistics / gene gun (or Agrobacterium tumefaciens).",
+   "[½ mark] Cells are bombarded with high-velocity micro-particles of gold or tungsten coated with DNA (or the gene is delivered by the disarmed pathogen)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-20",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q20",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Energy flow",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Plants capture only 2 10 percent of the photosynthetically active radiation of the Sun and this small amount of energy is able to sustain the entire living world. During this process, ecosystems are in consonance with the two laws of thermodynamics. Explain.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Unidirectional flow from sun through producers (first law); constant energy supply counters disorder (second law).",
+  "solutionSteps": [
+   "[½ mark] First law: all organisms depend directly or indirectly on producers, which capture PAR, for food.",
+   "[½ mark] Energy flows in one direction from the sun to producers and then to consumers.",
+   "[½ mark] Second law: organisms need a constant supply of energy to synthesise the molecules they require.",
+   "[½ mark] This counteracts the universal tendency towards increasing disorderliness."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2023-57-1-2-21",
   "source": "board",
   "session": "2023",
@@ -258,8 +610,7 @@
    "[½ mark] (c) Y (inner cell mass): differentiates into the embryo."
   ],
   "figure": "diagram of a human embryonic stage with two parts labelled X and Y",
-  "figurePage": 17,
-  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-17; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-17; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2023-57-1-1-17."
  },
  {
   "id": "C12B-PYQ-2023-57-1-2-22",
@@ -437,6 +788,33 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-26; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2023-57-1-2-28",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q28",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the pedigree chart given below and answer the questions that follow :\n(i) Is this trait recessive or dominant ? Give reason.\n(ii) Is this trait sex-linked or autosomal ? Give reason.\n(iii) Among individuals 3, 4 and 7, which one is homozygous for the trait ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a pedigree chart",
+  "finalAnswer": "Autosomal recessive; individual 7 is homozygous.",
+  "solutionSteps": [
+   "[½ mark] (i) Recessive trait.",
+   "[½ mark] Individuals 3 and 4 do not show the trait but have passed it to their offspring 7 (unaffected parents transmit it).",
+   "[½ mark] (ii) Autosomal.",
+   "[½ mark] Both sexes have an equal chance of having the trait.",
+   "[1 mark] (iii) Individual 7 is homozygous."
+  ],
+  "figure": "pedigree of three generations, individuals 1 to 9, with affected members shaded",
+  "figurePage": 21
+ },
+ {
   "id": "C12B-PYQ-2023-57-1-2-29",
   "source": "board",
   "session": "2023",
@@ -489,6 +867,60 @@
   ],
   "solutionFigure": "The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): p i p o z y a; in absence of inducer the repressor binds the operator; in presence of inducer the repressor is inactive and lac mRNA gives β-galactosidase, permease and transacetylase.",
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-31",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q31",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Parturition",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) (i) When and how does foetal ejection reflex begin ?\n(ii) Pituitary gland and uterine muscles play an important role during parturition. Explain.\n(iii) A functional mammary gland is a characteristic of all female mammals. Given below is a diagrammatic sectional view of a mammary gland. Identify the parts 1, 2 and 3, and mention one function of each of them.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Reflex from foetus and placenta releases oxytocin; 1 mammary lobe, 2 alveolus, 3 lactiferous duct.",
+  "solutionSteps": [
+   "[½ mark] (i) When the foetus is fully mature / on completion of the gestation period.",
+   "[½ mark] Mild uterine contractions originate in response to signals from the fully developed foetus and the placenta.",
+   "[½ mark] (ii) The foetal ejection reflex triggers release of oxytocin from the maternal pituitary.",
+   "[½ mark] Oxytocin acts on uterine muscles, causing contractions and expulsion of the baby.",
+   "[1 mark] (iii) 1: mammary lobe, containing clusters of cells called alveoli.",
+   "[1 mark] 2: mammary alveolus, which secretes milk.",
+   "[1 mark] 3: lactiferous duct, through which milk is sucked out."
+  ],
+  "figure": "sectional view of a mammary gland with parts labelled 1, 2 and 3",
+  "figurePage": 25
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-31B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollination: types, agencies and examples",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(b) (i) How are the characteristic features of pollen, anther and stigma of a maize plant suited for pollination by wind ?\n(ii) How do you justify that :\n(1) Pollen grains are recovered from fossils ?\n(2) Micropyle remains as a small pore in the seed coat of a fully developed seed ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Light pollen, exposed anthers, feathery stigma; sporopollenin preserves pollen; micropyle admits water and oxygen.",
+  "solutionSteps": [
+   "[1 mark] (b)(i) Pollen: light and non-sticky so it travels easily through air / produced in enormous amounts to compensate for wastage (feature with reason).",
+   "[1 mark] Anther: well exposed, so pollen is easily dispersed into wind currents.",
+   "[1 mark] Stigma: large, often feathery, to easily trap air-borne pollen.",
+   "[1 mark] (ii)(1) The hard outer layer exine is made of sporopollenin, one of the most resistant organic materials known; no enzyme degrades it.",
+   "[1 mark] (ii)(2) It allows the entry of water and oxygen into the seed during germination."
+  ]
  },
  {
   "id": "C12B-PYQ-2023-57-1-2-32",

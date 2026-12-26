@@ -1,0 +1,209 @@
+@m1 E R 6 d
+w Bt cotton carries a bacterial insect-resistance gene, but it is not resistant to all pesticides or pests; the statement it is not is (d).
+@m2 E R 1 c
+w The C peptide is removed when pro-insulin matures into insulin.
+@m3 E R 6 c
+w GEAC is the Genetic Engineering Approval Committee.
+@m4 E R 1 d
+w α-1-antitrypsin is used to treat emphysema.
+@m5 M U 4 c
+w A probe is a single-stranded DNA or RNA tagged with a radioactive molecule.
+@m6 E R 3 a
+w A retrovirus is an RNA virus that makes DNA from its RNA during infection.
+@m7 M R 3 b
+w ADA is normally made in lymphocytes, which is why patients' lymphocytes are used in gene therapy.
+@m8 E R 6 d
+w A protoxin is the inactive form of a toxin.
+@m9 E R 4 c
+w Pathophysiology is the study of the altered physiology of a diseased host.
+@m10 E R 6 c
+w The alkaline pH of the insect gut solubilises the crystals and activates the toxin.
+@m11 E R 6 c
+w Golden rice is a transgenic rice enriched with β-carotene (vitamin A).
+@m12 E R 6 c
+w RNAi silences an mRNA by a complementary dsRNA molecule.
+@m13 E R 3 d
+w The first gene therapy, in 1990, was given to a child with ADA deficiency (SCID).
+@m14 E R 3 b
+w ADA stands for adenosine deaminase.
+@m15 M U 6 c
+w Both antisense RNA and RNAi can silence a gene by pairing with its mRNA.
+@v1 2 M U 6
+a1 It increased yield mainly through improved varieties that needed large amounts of agrochemicals, which are too expensive for many farmers and pollute soil and water.
+a1 Further increases with conventional breeding of existing varieties were limited, so food supply is again falling short.
+@v2 2 E U 6
+p1 GMO stands for Genetically Modified Organism.
+p1 A hybrid comes from a cross between the whole genomes of two species or strains; in a GMO only a foreign gene(s) is introduced, which is kept extra-chromosomally or integrated into the genome.
+@v3 2 E U 4
+p1 A diagnostic technique identifies a disease, for example ELISA to test for HIV.
+p1 A therapeutic agent helps in treating a disease, for example antibiotics for bacterial infections.
+@v4 2 E U 4
+a½ ELISA: Enzyme Linked Immuno-Sorbent Assay.
+a½ It is used, for example, to detect AIDS (HIV infection).
+a1 It is based on antigen–antibody interaction: infection is detected by the presence of the pathogen's antigens (proteins) or of antibodies made against it.
+@v5 2 E U 4
+a1 Yes. Techniques such as PCR, recombinant DNA technology and ELISA can detect the pathogen or a faulty gene very early.
+a1 PCR amplifies even a very small amount of the pathogen's nucleic acid so that it can be detected before symptoms appear.
+@v6 2 E U 8
+a1 Biopiracy is the use of bio-resources by multinational companies and other organisations without proper authorisation and compensatory payment to the countries and people concerned.
+a1 Industrialised nations are rich in money but poor in biodiversity and traditional knowledge, and often exploit those of developing countries through patents.
+@v7 2 E U 6
+p1 Many toxins are secreted in an inactive form and are activated only on a specific trigger (such as pH or temperature).
+p1 So the organism producing the toxin is not killed by its own protein.
+@v8 2 E V 8
+a1 Genes are moved across species that could never cross naturally, and the effects on other organisms are hard to predict.
+a1 Such organisms released into the ecosystem may spread the genes, disturb natural populations and pose unknown risks, so GEAC checks their safety.
+@v9 2 E R 8
+a2 The second amendment of the Indian Patents Bill takes care of patent terms, emergency provisions and research and development initiatives, so as to stop unauthorised exploitation of our bio-resources and traditional knowledge.
+@v10 2 E U 8
+a1 Basmati rice has been grown and known in India for centuries, with 27 documented varieties, so it was not new or an invention.
+a1 The company only crossed Indian Basmati with semi-dwarf varieties, using Indian germplasm and traditional knowledge without authorisation.
+@v11 2 E U 1
+a1 It was extracted from the pancreas of slaughtered cattle and pigs.
+a1 It was limited in supply and caused allergy or other reactions in some patients to the foreign protein.
+@v12 2 E U 7
+a1 Transgenic animals are made as models of human diseases such as cancer, cystic fibrosis, rheumatoid arthritis and Alzheimer's.
+a1 They show how genes contribute to the disease, so that new treatments can be investigated.
+@v13 2 E R 7
+p1 The first transgenic cow was Rosie.
+p1 A human gene for alpha-lactalbumin was introduced, so her milk was nutritionally richer.
+@v14 2 E U 4
+p1 PCR amplifies a desired DNA from a very small amount of template.
+p1 So the pathogen can be detected in the patient at an early stage, even before it has multiplied to large numbers.
+@v15 2 E R 8
+a1 GEAC is the Genetic Engineering Approval Committee, an Indian government organisation.
+p½ It examines the validity of GM research.
+p½ It checks the safety of introducing GM organisms for public services.
+kk
+k The printed Exemplar answer expands GEAC as "Genetic Energy Approval Committee"; the correct name is Genetic Engineering Approval Committee.
+@v16 1 E R 8
+p1 Basmati rice: a new "variety" obtained by crossing Indian Basmati with a semi-dwarf variety was patented.
+@v17 2 E U 6
+a½ GM crops are more tolerant to abiotic stresses such as cold, drought, salt and heat.
+a½ They need less chemical pesticide and have lower post-harvest losses.
+a½ They use minerals more efficiently, preventing early exhaustion of soil fertility.
+a½ They can have enhanced nutritional value, such as vitamin A enriched rice.
+@s1 3 E U 6
+p1 RNA interference (RNAi), also called gene silencing, blocks the expression of a gene.
+p1 An RNA complementary to the gene's mRNA binds it to form double-stranded RNA, which stops translation.
+p1 Example: tobacco plants made resistant to the nematode Meloidogyne incognita.
+kk
+k The printed Exemplar answer says tomato; NCERT describes the RNAi resistance to Meloidogyne incognita in tobacco plants.
+@s2 3 E V 8
+a1 Traditional knowledge of plants and their uses is valuable for identifying medicines and crop varieties.
+a1 If it is ignored or not documented, others can patent these resources and earn from them without sharing benefits (for example turmeric, neem, Basmati).
+a1 The country then loses money and rights, so such knowledge must be recorded and protected by law.
+@s3 3 E R 6
+a1 Tolerance to abiotic stresses (cold, drought, salt, heat) and less reliance on chemical pesticides (pest resistance).
+a1 Reduced post-harvest losses and more efficient use of minerals.
+a1 Enhanced nutritional value of food, for example vitamin A enriched golden rice.
+@s4 3 E R 1
+a1 It is a vaccine produced by recombinant DNA technology, in which the gene for a pathogen's antigenic protein is expressed in a host such as yeast.
+a1 The purified protein is used to immunise.
+a1 Examples: hepatitis B vaccine and human papillomavirus (HPV) vaccine.
+@s5 3 E U 3
+a1 Infectious diseases are caused by pathogens, so they are treated with drugs such as antibiotics that kill the pathogen or with vaccines.
+a1 A genetic disease is due to a defective or missing gene within the patient's own cells.
+a1 So it needs replacement of the gene product or the gene itself (gene therapy).
+@s6 3 E U 4
+a1 A probe is a single-stranded DNA or RNA tagged with a radioactive molecule.
+a1 It is allowed to hybridise with its complementary DNA in a clone of cells, followed by autoradiography.
+a1 The clone with the mutated gene does not appear on the photographic film, because the probe is not complementary to the mutated gene.
+@s7 3 E U 3
+a1 The first gene therapy was given in 1990 to a four-year-old girl with adenosine deaminase (ADA) deficiency.
+a1 Her lymphocytes were grown in culture, a functional ADA cDNA was introduced by a retroviral vector and the cells were returned to her.
+a1 The lymphocytes are not immortal, so the infusion had to be repeated periodically.
+@s8 3 E U 1
+t Taking examples under each category, discuss upstream and downstream processing.
+a1 Upstream processing covers the steps before the product is made: identifying and isolating the gene, making the recombinant DNA and growing the host, for example making recombinant bacteria.
+a1 Downstream processing covers separation and purification of the product after the biosynthetic stage.
+a1 For example, the protein (such as insulin) is purified, formulated with preservatives, given clinical trials and quality control.
+note NCERT places upstream/downstream processing in Chapter 9
+@s9 3 E U 4
+p1 An antigen is a foreign substance that elicits the formation of antibodies.
+p1 An antibody is a protein made in response to an antigen; the two bind with high specificity.
+p1 Two diagnostic kits: ELISA for HIV and pregnancy test kits.
+@s10 3 M P 4
+p1 Yes. An antibody against the enzyme that metabolises phenylalanine can be used in an ELISA-based test.
+a1 ELISA detects the protein through antigen–antibody binding.
+p1 In a patient who lacks the enzyme the test is negative compared with a normal individual.
+c Applies a test principle to a genetic disorder
+@s11 3 E U 1
+p1 Pro-insulin, the pro-hormone, has an extra stretch called the C peptide.
+a1 It needs to be processed before it becomes fully mature and functional.
+p1 Mature insulin lacks the C peptide and has two chains, A and B, linked by disulphide bridges.
+@s12 3 E V 3
+p1 Gene therapy is the better option, as it can cure the patient.
+p1 The normal gene, once introduced, can continue to produce the correct enzyme.
+p1 Enzyme replacement therapy is not permanent: it must be given regularly and is expensive.
+@s13 3 E U 7
+p1 To study basic biological processes: how genes are regulated and how they affect normal body functions and development.
+a1 For example, transgenic animals used to study the role of insulin-like growth factor.
+p1 To obtain useful products: Rosie, the transgenic cow, whose milk had human alpha-lactalbumin.
+@s14 3 E U 1
+p1 The foreign gene is ligated into a plasmid vector and introduced into the host.
+p1 The plasmid replicates into many copies, so the foreign gene is also copied.
+p1 When the host divides, the progeny receives the plasmid carrying the foreign gene.
+@s15 2 M U 6
+p1 No. Bt cotton is made resistant only to certain specific taxa of pests, those affected by its Cry toxin.
+p1 Other pests can still infest the plants.
+@l1 5 M U 3
+a1 ADA deficiency is caused by deletion of the gene for adenosine deaminase, which is crucial for the immune system.
+a1 In some children it can be treated by bone marrow transplantation or by injections of functional ADA (enzyme replacement), but these are not completely curative.
+a1 Gene therapy: lymphocytes from the patient's blood are cultured.
+a1 A functional ADA cDNA is introduced using a retroviral vector and the cells are returned; since they are not immortal, this is repeated.
+a1 A permanent cure is possible if the gene from marrow cells producing ADA is introduced into cells at early embryonic stages.
+@l2 5 E U 7
+p1 Transgenic animals are animals whose DNA has been manipulated to possess and express an extra (foreign) gene.
+p1 Study of normal physiology and development: how genes are regulated and expressed at various stages of growth.
+p1 Study of diseases: they serve as models for human diseases such as cancer and Parkinson's disease.
+p1 Vaccine safety: transgenic mice are used to test vaccines such as polio vaccine before use on humans.
+p1 Chemical safety testing: animals made more sensitive to certain chemicals give toxicity results faster.
+@l3 5 E P 6
+p1 Identify the useful gene and isolate it using restriction endonucleases.
+p1 → Ligate the gene into a suitable vector to make a recombinant DNA molecule.
+p1 → Transfer the recombinant DNA into the target plant cells.
+p1 → Screen and select the transformed cells.
+p1 → Regenerate transgenic plants from the transformed cells.
+@l4 5 E U 1
+a1 Medicine: recombinant therapeutics such as human insulin and vaccines.
+a1 Gene therapy and molecular diagnosis (PCR, ELISA, probes).
+a1 Agriculture: GM crops such as Bt cotton, pest-resistant plants and golden rice.
+a1 Transgenic animals for disease models, vaccine and chemical safety testing and useful proteins.
+a1 Industry and environment: processed food, enzymes, bioremediation, waste treatment and energy production.
+@l5 5 E U 6
+a1 Tolerance to abiotic stresses such as cold, drought, salt and heat.
+a1 Pest resistance, so less loss to insects and less reliance on chemical pesticides.
+a1 Reduced post-harvest losses.
+a1 More efficient use of minerals, preventing early exhaustion of soil fertility.
+a1 Enhanced nutritional value and tailor-made plants for alternative resources such as starches, fuels and pharmaceuticals.
+@l6 5 E U 6
+a1 (a) Bt cotton carries cry genes from Bacillus thuringiensis.
+a1 The plant makes the Bt toxin, which is activated in the alkaline gut of the insect.
+a1 It binds the midgut cells and creates pores, killing the insect, so less chemical insecticide is needed.
+a1 (b) Golden rice carries genes for β-carotene synthesis.
+a1 It is rich in provitamin A and helps prevent vitamin A deficiency.
+@l7 5 E R 1
+p1 Insulin is made in very small amounts, so a large number of animals must be sacrificed to obtain a little.
+p1 This makes it very costly, since demand is far higher than supply.
+p1 Slaughtering animals is not ethical.
+p1 The animal insulin may cause an immune response (allergy) in humans.
+p1 Slaughtered animals may carry infectious micro-organisms that could contaminate it.
+@l8 5 E U 1
+a1 It is identical to human insulin, so it causes little or no immune reaction.
+a1 It can be produced in large quantities from bacteria such as E. coli.
+a1 It is cheaper and available to many patients.
+a1 No animals need to be slaughtered.
+a1 It is free of infectious agents from animal tissues.
+@l9 5 E U 6
+p1 A biopesticide is a non-chemical pesticide that is more specific and safer for the environment.
+p1 A popular one is Bt toxin, produced by Bacillus thuringiensis, whose gene has been expressed in plants.
+p1 When an insect eats it, the alkaline gut pH turns the inactive protoxin into the active toxin.
+p1 The toxin binds to the midgut epithelial cells and creates pores.
+p1 The cells swell and lyse, and the insect dies.
+@l10 5 E R 1
+p1 Restriction endonucleases cut DNA at specific recognition sites.
+p1 Gel electrophoresis separates the DNA fragments.
+p1 DNA ligase joins the gene and vector to make recombinant DNA.
+p1 Delivery systems such as microinjection, gene gun or heat shock put the DNA into the host.
+a1 Vectors (plasmids, bacteriophages) carry and replicate the gene, and a competent host expresses it.

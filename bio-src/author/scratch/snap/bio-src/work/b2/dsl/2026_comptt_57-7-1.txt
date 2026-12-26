@@ -1,0 +1,288 @@
+## 1 | 1:Development of endosperm and embryo | E R n
+@Q The undifferentiated sheath that encloses the radicle and root cap in a monocot embryo, is known as :
+@O Coleoptile ;; Coleorrhiza ;; Epiblast ;; Scutellum
+@K B
+@S 1 In a monocot embryo the radicle and root cap are enclosed in the coleorrhiza.
+## 2 | 2:Male and female reproductive | E R n
+@Q The path of the sperm transport is shown below. Identify P and Q and select the correct option.
+@O P – Vasa efferentia, Q – Ureter ;; P – Ejaculatory duct, Q – Vas deferens ;; P – Vasa efferentia, Q – Vas deferens ;; P – Vas deferens, Q – Vasa efferentia
+@K C
+@S 1 Sperms pass from rete testis through vasa efferentia (P) to the epididymis, then the vas deferens (Q) to the urethra.
+@G flow chart: Seminiferous tubules → Rete testis → P → Epididymis → Q → Urethra
+@B 5 99,62,504,188
+## 3 | 4:Linkage and crossing | M U n
+@Q Morgan hybridised Drosophila white-eyed and yellow-bodied female with red-eyed and brown-bodied male (wild type) and intercrossed their F₁ progeny. He observed that the two genes :
+@O Did not segregate independent of each other. ;; Showed very low percentage of parental gene combinations. ;; Segregated independently of each other. ;; Showed very high percentage of recombinations.
+@K A
+@S 1 The genes are linked on the X chromosome, so they did not segregate independently and the F₂ ratio deviated from 9 : 3 : 3 : 1.
+## 4 | 5:Genetic code | E R n
+@Q Select the option that has only termination codons.
+@O UAA, UGA, UAG ;; UAA, UUU, UGG ;; UAA, UAG, UAC ;; UUU, UCC, UGG
+@K A
+@S 1 The three stop codons are UAA, UAG and UGA.
+## 5 | 6:Adaptive radiation | E U n
+@Q Choose the correct option that refers to adaptive radiation.
+@O Evolution of different species from a common ancestor to other geographical areas ;; Migration of members of different species to a common geographical area ;; Power of adaptation in an individual to a variety of environments ;; Evolution by anthropogenic action
+@K A
+@S 1 Adaptive radiation is the evolution of different species from one ancestor, radiating from a point to other geographical areas.
+## 6 | 9:Polymerase chain reaction | M U n
+@Q ‘P’ and ‘Q’ are required in the extension step of PCR to extend the primer sequences from the 3′ end of each primer. Choose the option which correctly fills the blanks P and Q.
+@O P: Ribonucleoside triphosphate, Q: DNA polymerase ;; P: Deoxyribonucleotide triphosphate, Q: Thermolabile Taq-polymerase ;; P: Deoxynucleotides, Q: Thermostable DNA-polymerase ;; P: Deoxyribonucleoside monophosphate, Q: Thermostable DNA-polymerase
+@K C
+@S 1 Extension uses the deoxynucleotides of the reaction and a thermostable DNA polymerase (Taq).
+@T The blanks P and Q are printed as underlined letters; they are shown here in quotes.
+## 7 | 8:Microbes in food processing | E R n
+@Q Identify the microbe that is responsible for producing large-holes in Swiss cheese.
+@O Propionibacterium sharmanii ;; Saccharomyces cerevisiae ;; Penicillium notatum ;; Acetobacter aceti
+@K A
+@S 1 The large holes are due to CO₂ produced by Propionibacterium sharmanii.
+## 8 | 7:Basic concepts of immunology | E U n
+@Q Tetanus antitoxin, when injected into the human body, immediately provides which kind of immunity ? Choose the correct option.
+@O Innate immunity ;; Passive immunity ;; Autoimmunity ;; Active immunity
+@K B
+@S 1 Ready-made antibodies given to the body provide passive immunity.
+## 9 | 10:Genetically modified organisms | E R n
+@Q Cry proteins coded by the gene Cry IAb controls which one of the following pests ?
+@O Cotton bollworm ;; Corn borer ;; Tobacco budworm ;; Mosquito
+@K B
+@S 1 The protein coded by cryIAb controls the corn borer.
+## 10 | 11:Population growth | E U n
+@Q If a new habitat is being colonized, out of the four processes affecting population growth, which are the two factors that contribute to an increase in population density ?
+(i) Immigration
+(ii) Natality
+(iii) Emigration
+(iv) Mortality
+Options :
+@O (i) and (ii) ;; (ii) and (iii) ;; (iii) and (iv) ;; (i) and (iv)
+@K A
+@S 1 Immigration and natality add individuals; emigration and mortality remove them.
+## 11 | 12:Decomposition | M U n
+@Q During the decomposition process, mineralisation by micro-organisms leads to the release of which nutrients into the soil ?
+@O Inorganic nutrients from humus ;; Both organic and inorganic nutrients from detritus ;; Organic nutrients from humus ;; Inorganic nutrients from detritus and formation of humus
+@K A
+@S 1 In mineralisation microbes degrade humus and release inorganic nutrients.
+## 12 | 10:Genetically modified organisms | M U n
+@Q Genetically modified tobacco plants were produced using Agrobacterium vectors. Which properties of Agrobacterium help in carrying nematode-specific genes into the host plant ?
+@O Infectious for monocot plants; has Ti plasmid ;; Infectious for dicot plants; has Ti plasmid ;; Infectious for plants and animals; has Ti plasmid ;; Infectious for monocots and dicots; has cry genes
+@K B
+@S 1 Agrobacterium tumefaciens infects dicot plants and transfers T-DNA from its Ti plasmid into their cells.
+## 13 | 1:Apomixis | E U n
+@AR Apomictic embryos are genetically identical to the parent plant. || Apomixis is the production of seeds without fertilisation.
+@K A
+@S 1 As no fertilisation occurs, no new combination of genes arises, so apomictic embryos are identical to the parent.
+## 14 | 3:Amniocentesis | E U n
+@AR Determining the sex of an unborn child followed by MTP is an illegal practice. || Amniocentesis is a practice to test the presence of genetic disorders.
+@K B
+@S 1 Both are true, but the use of amniocentesis for genetic testing does not explain why sex determination with MTP is illegal.
+## 15 | 7:Basic concepts of immunology | E R n
+@AR Mucosa-associated lymphoid tissues are specialised immune barriers located on the skin. || MALT constitutes about 50 percent of the lymphoid tissue in a human body.
+@K D
+@S 1 MALT lies within the lining of the respiratory, digestive and urogenital tracts, not on the skin, so A is false; R is true.
+## 16 | 9:Restriction enzymes | E U n
+@AR Vector DNA and foreign DNA are cut by the same restriction enzyme. || Vector DNA and foreign DNA, cut with same enzyme, produces complimentary sticky ends.
+@K A
+@S 1 Cutting both with one enzyme gives complementary sticky ends that can be ligated, which is why the same enzyme is used.
+## 17 | 1:Pollination | M U n
+@Q How is it possible in Oxalis and Viola plants, to produce assured seed sets even in the absence of pollinators ?
+@S 1 Oxalis and Viola produce cleistogamous flowers, which do not open at all.
+@S 1 Their anthers and stigma lie close together, so self-pollination occurs and seed set is assured without pollinators.
+@F Cleistogamous flowers ensure self-pollination
+## 17B | 1:Development of male and female gametophytes | E R n
+@Q Write the ploidy of the cells of the nucellus, MMC (Megaspore Mother Cell), the functional megaspore and female gametophyte.
+@S ½ Nucellus: 2n (diploid).
+@S ½ Megaspore mother cell: 2n (diploid).
+@S ½ Functional megaspore: n (haploid).
+@S ½ Female gametophyte: n (haploid).
+@F Nucellus 2n, MMC 2n, functional megaspore n, female gametophyte n
+## 18 | 3:Infertility | M U n
+@Q How can childless couples get help by the following assisted reproductive technologies ?
+(a) GIFT
+(b) ICSI
+@S 1 (a) Gamete Intra Fallopian Transfer: an ovum from a donor is transferred into the fallopian tube of a female who cannot produce one but can provide the environment for fertilisation and development.
+@S 1 (b) Intra Cytoplasmic Sperm Injection: a sperm is injected directly into the cytoplasm of the ovum to form a zygote in the laboratory.
+@F GIFT: donor ovum into the fallopian tube; ICSI: sperm injected into the ovum
+## 19 | 5:Central Dogma | E R n
+@Q Name the scientist who proposed the central dogma in molecular biology. Give its schematic representation.
+@S ½ Francis Crick.
+@S 1½ Diagram: DNA replicates; DNA → (transcription) → mRNA → (translation) → protein (½ for each process).
+@F Francis Crick; DNA (replication) → mRNA → protein
+@X Central dogma (NCERT Class 12 Biology, Ch 5): replication loop on DNA, transcription to mRNA, translation to protein.
+## 19B | 5:Search for genetic material | M R n
+@Q Write four criteria to be fulfilled by a molecule to act as a genetic material.
+@S ½ It should be able to generate its replica (replication).
+@S ½ It should be chemically and structurally stable.
+@S ½ It should provide scope for slow changes (mutation) needed for evolution.
+@S ½ It should be able to express itself as Mendelian characters.
+@F Replication, stability, scope for mutation, expression as characters
+## 20 | 12:Ecosystem patterns | E U n
+@Q (a) Define stratification in an ecosystem.
+(b) How is stratification represented in a forest ecosystem ?
+@S ½ (a) Vertical distribution of different species occupying different levels.
+@S ½ (b) Trees occupy the top vertical stratum.
+@S ½ (b) Shrubs occupy the second.
+@S ½ (b) Herbs and grasses occupy the bottom layers.
+@F Vertical distribution of species; trees, shrubs, herbs and grasses
+## 21 | 7:Adolescence, drug | E U n
+@Q (i) Name the source plant of heroin drug. How is it obtained from the plant ?
+(ii) Write the effects of heroin on the human body.
+@S ½ (i) Papaver somniferum (poppy).
+@S ½ (i) Morphine is extracted from its latex and acetylated to give heroin.
+@S 1 (ii) It is a depressant and slows down body functions.
+@F Poppy; acetylation of morphine from latex; depressant
+## 21B | 7:Adolescence, drug | E U n
+@Q What is ‘withdrawal syndrome’ ? List any two symptoms it is characterised by.
+@S 1 The characteristic and unpleasant manifestations of an addict’s body when the regular dose of drugs or alcohol is abruptly stopped.
+@S ½ Symptom: anxiety or shakiness.
+@S ½ Second symptom: excess sweating or nausea.
+@F Unpleasant reaction on stopping the drug; anxiety, sweating
+## 22 | 1:Flower structure | M U n
+@Q (a) Draw a diagram of L.S. of an anatropous ovule of an angiosperm. Label the following parts :
+(i) Nucellus
+(ii) Outer integument
+(iii) Antipodal cells
+(iv) Polar nuclei
+(b) How does endosperm in angiosperms become triploid ?
+@S 2 (a) Diagram: L.S. of an anatropous ovule with nucellus, outer integument, antipodal cells and polar nuclei labelled (½ each).
+@S 1 (b) It develops after triple fusion of one male gamete with two polar nuclei, the fusion of three haploid nuclei.
+@F Labelled anatropous ovule; endosperm is 3n from triple fusion
+@X L.S. of an anatropous ovule (NCERT Class 12 Biology, Ch 1): outer integument, nucellus, antipodals, polar nuclei.
+## 23 | 4:Mendelian inheritance | M U n
+@Q Define test cross. How does test cross help to determine the genotype of an individual ? Explain with the help of an example.
+@S 1 A test cross is a cross of an individual showing the dominant trait, of unknown genotype, with a homozygous recessive one.
+@S 1 Violet flowered pea WW × ww: all progeny Ww, violet, so the unknown is homozygous dominant.
+@S 1 Ww × ww: progeny Ww and ww, 50% violet and 50% white, so the unknown is heterozygous.
+@F All dominant progeny: homozygous; 1 : 1: heterozygous
+@X Test cross in pea with violet (WW or Ww) and white (ww) flowers, two Punnett squares (NCERT Class 12 Biology, Ch 4).
+## 24 | 6:Hardy-Weinberg | M U n
+@Q Explain the Hardy-Weinberg principle with the help of an algebric equation.
+@S 1 Allele frequencies in a population are stable and remain constant from generation to generation (genetic equilibrium); any deviation indicates evolutionary change.
+@S ½ p is the frequency of allele A and p² that of AA.
+@S ½ q is the frequency of allele a and q² that of aa.
+@S ½ 2pq is the frequency of Aa.
+@S ½ Hence p² + 2pq + q² = 1.
+@F Constant allele frequencies; p² + 2pq + q² = 1
+## 25 | 7:Basic concepts of immunology | E U n
+@Q (a) How does the human body respond to an allergen ? Which type of antibody is produced during allergic reactions ?
+(b) Name the types of drugs that help in reducing the symptoms of allergic reactions.
+(c) Name the chemicals released in the body during an allergic reaction.
+@S ½ (a) The immune system gives an exaggerated response to the allergen.
+@S ½ (a) IgE antibodies are produced.
+@S ½ (b) Antihistamine.
+@S ½ (b) Adrenalin or steroids.
+@S ½ (c) Histamine.
+@S ½ (c) Serotonin.
+@F Exaggerated response with IgE; antihistamine, adrenalin, steroids; histamine and serotonin
+## 26 | 10:Gene therapy | M U n
+@Q Explain any three different approaches used in the treatment of a person suffering from Adenosine Deaminase deficiency.
+@S 1 Enzyme replacement therapy: functional adenosine deaminase is injected into the patient periodically.
+@S 1 Bone marrow transplantation from a normal donor, which can produce the functional enzyme.
+@S 1 Gene therapy: a functional ADA cDNA is put into the patient’s cultured lymphocytes with a retroviral vector and the cells are returned to the patient.
+@F Enzyme replacement, bone marrow transplant, gene therapy
+## 27 | 11:Population interactions: mutualism | E U n
+@Q (a) Name the type of interaction seen in each of the following examples.
+(i) An orchid growing on branch of mango tree
+(ii) Wasp pollinating fig inflorescence
+(b) Also explain the above interactions shown by (i) and (ii).
+@S 1 (a)(i) Commensalism.
+@S 1 (a)(ii) Mutualism.
+@S ½ (b)(i) One species benefits and the other is neither benefited nor harmed: the orchid grows as an epiphyte while the mango is unaffected.
+@S ½ (b)(ii) Both benefit: the wasp pollinates the fig, and the fig gives an egg laying site and developing seeds as food for the larvae.
+@F (i) commensalism (ii) mutualism
+## 28 | 13:Biodiversity conservation | M U n
+@Q ‘Indo-Burma’ is considered as a hotspot. What is meant by the term ‘hotspots’ in biodiversity ? List two criteria used for determining a ‘hotspot’. Name any two hotspots of India.
+@S 1 A hotspot is a region with very high species richness and a high degree of endemism.
+@S ½ Criterion: high species richness.
+@S ½ Criterion: high degree of endemism.
+@S ½ Western Ghats.
+@S ½ Eastern Himalayas (or Indo-Burma).
+@F High richness and endemism; Western Ghats, Eastern Himalaya, Indo-Burma
+## 29 | 4:Sex linked inheritance | M N y | Analyses a haemophilia pedigree
+@Q Read the following passage and answer the questions that follow :
+Haemophilia is a sex-linked recessive disease. Study the pedigree analysis given below showing the inheritance of the disease in a family and answer the questions that follow :
+(a) Analyse the given pedigree chart to explain why Haemophilia is considered a sex-linked recessive disorder.
+(b) (i) The possibility of a human female becoming a haemophilic is extremely rare. Explain.
+(ii) Why do the sons of a haemophilic father never suffer from this disease ?
+(c) (i) Write the possible genotype of the individuals 2 and 5.
+OR
+(c) (ii) Why is haemophilia categorised as a Mendelian disorder ?
+@S 1 (a) Only males (5, 10, 12) are affected, born to unaffected mothers: a male has one X, so a defective X from a carrier mother expresses itself.
+@S 1 (b) (i) Her father must be haemophilic (XʰY) and her mother at least a carrier (XʰX), and such males are often unviable in later life.
+@S 1 (b) (ii) The defect is on the X chromosome and a father passes only the Y to his sons.
+@S ½ (c) (i) Individual 2: XXʰ. OR (ii) It is due to a mutation in a single gene.
+@S ½ (c) (i) Individual 5: XʰY. OR (ii) It is inherited following Mendel’s principles.
+@F Affected males born to carrier mothers; 2: XXʰ, 5: XʰY (or single gene disorder)
+@G pedigree chart. First generation: male 1 married to female 2, both unaffected. Their children: female 4 (married to unaffected male 3), affected male 5, unaffected male 6, female 7 (married to unaffected male 8). Children of 3 and 4: unaffected male 9, affected male 10. Children of 7 and 8: unaffected female 11, affected male 12, unaffected female 13
+@B 17 51,525,519,685
+## 30 | 8:Microbes in sewage | M U y | Passage and flow chart on sewage treatment
+@Q Read the following passage and answer the questions that follow :
+Sewage is generated in large quantities in the urban areas. It is treated in sewage treatment-plants (STPs) to make it less polluted before discharging into any natural water body. Observe the flow chart given below and answer the questions that follow :
+(a) Name the two products obtained after primary treatment of sewage.
+(b) What happens to the activated sludge when it is passed into an anaerobic sludge digester ? Explain.
+(c) (i) Name the two groups of microbes present in the primary effluent after it is passed into large aeration tanks.
+OR
+(c) (ii) Define BOD. What happens to the BOD when organic matter present in the wastewater increases ?
+@S ½ (a) Primary sludge.
+@S ½ (a) Primary effluent.
+@S 1 (b) Anaerobic bacteria digest the bacteria and fungi (flocs) in the sludge.
+@S 1 (b) A mixture of gases, methane, hydrogen sulphide and CO₂ (biogas), is produced and can be used as a source of energy.
+@S ½ (c) (i) Aerobic bacteria. OR (ii) BOD is the oxygen needed by bacteria to oxidise the organic matter in one litre of water.
+@S ½ (c) (i) Fungi. OR (ii) BOD increases.
+@F Primary sludge and effluent; anaerobic digestion gives biogas; aerobic bacteria and fungi (or BOD rises)
+@G flow chart: Primary effluent is passed into large aeration tank → Effluent is passed into settling tank to form the sediment (activated sludge)
+@B 19 98,386,480,500
+## 31 | 2:Spermatogenesis | M U n
+@Q Draw a flow chart to show hormonal control of the human male reproductive system.
+@S 5 Diagram: flow chart Hypothalamus → GnRH → anterior pituitary → LH and FSH; LH → Leydig cells → testosterone → spermatogenesis; FSH → Sertoli cells → factors → spermiogenesis (½ for each of ten points).
+@F GnRH → LH, FSH; Leydig cells give testosterone, Sertoli cells give factors; spermatogenesis and spermiogenesis
+@X Flow chart of the hormonal control of spermatogenesis (NCERT Class 12 Biology, Ch 2 Human Reproduction).
+## 31B | 2:Oogenesis | M U n
+@Q Explain the changes that the primary oocyte undergoes while in different follicular stages before ovulation.
+@S 1 Each primary oocyte is surrounded by a layer of granulosa cells: the primary follicle.
+@S 1 With more layers of granulosa cells and a new theca it becomes the secondary follicle.
+@S 1 It becomes a tertiary follicle with a fluid filled cavity, the antrum.
+@S 1 Here the primary oocyte completes meiosis I, forming a large haploid secondary oocyte and a tiny first polar body.
+@S 1 The tertiary follicle grows into the mature (Graafian) follicle.
+@F Primary → secondary → tertiary (meiosis I completes) → Graafian follicle
+## 32 | 5:Translation | M U n
+@Q (i) How and why is charging of tRNA essential in the process of translation ?
+(ii) State the function of ribosome as a catalyst in translation in bacteria.
+(iii) Explain the process of binding of ribosomal units to mRNA during protein synthesis.
+(iv) Where are untranslated regions located in mRNA ? Mention their role.
+@S 1 (i) Amino acids are activated in the presence of ATP and linked to their cognate tRNA.
+@S 1 (i) This is needed because a peptide bond between two charged tRNAs brought close together is energetically favoured.
+@S 1 (ii) It catalyses the formation of the peptide bond.
+@S ½ (iii) The small subunit binds the mRNA at the start codon AUG, recognised by the initiator tRNA.
+@S ½ (iii) The large subunit’s two sites then hold the amino acids close for peptide bond formation.
+@S ½ (iv) At the 5′ end before the start codon and at the 3′ end after the stop codon.
+@S ½ (iv) They are required for efficient translation.
+@F Charging with ATP; ribozyme forms peptide bonds; small subunit binds at AUG; UTRs at both ends aid efficiency
+## 32B | 5:Gene expression | M U n
+@Q (i) State the arrangement of different genes, that in bacteria is referred to as ‘operon’.
+(ii) Draw a schematic labelled illustration of lac operon in a switched on state.
+(iii) Describe the role of lactose in lac operon.
+@S 1 (i) A regulatory gene, a promoter, an operator and the structural genes arranged together.
+@S 3 (ii) Diagram: lac operon switched on: p i p o z y a, repressor mRNA and repressor, inducer inactivating the repressor, lac mRNA, β-galactosidase, permease, transacetylase (½ for each of six labelled points).
+@S 1 (iii) Lactose is the inducer: it inactivates the repressor.
+@F Regulator, promoter, operator, structural genes; switched-on operon; lactose inactivates the repressor
+@X The lac operon in presence of inducer (NCERT Class 12 Biology, Ch 5): p i p o z y a, repressor, inducer, lac mRNA, β-galactosidase, permease, transacetylase.
+## 33 | 9:Cloning vectors | M U n
+@Q (I) (i) State the role of selectable markers in rDNA technology.
+(ii) Name two such selectable markers which are considered to be useful for E. coli cloning vector.
+(iii) State two significances of ‘Ori’ in E. coli cloning vector.
+(II) How have biotechnologists effectively used Agrobacterium tumefaciens in plants and retroviruses in animals ? Explain.
+@S 1 (I)(i) A selectable marker identifies and eliminates non-transformants and selectively permits the growth of transformants.
+@S ½ (I)(ii) Ampicillin resistance gene (ampᴿ).
+@S ½ (I)(ii) Tetracycline resistance gene (tetᴿ).
+@S ½ (I)(iii) Ori is the sequence from where replication starts.
+@S ½ (I)(iii) It controls the copy number of the linked DNA.
+@S 1 (II) The Ti plasmid of Agrobacterium tumefaciens is modified so that it is no longer pathogenic but still delivers genes of interest into plant cells.
+@S 1 (II) Retroviruses are disarmed and used to deliver genes of interest into animal cells.
+@F Markers select transformants (ampR, tetR); ori starts replication and sets copy number; disarmed Ti plasmid and retroviruses as vectors
+## 33B | 9:Genetic engineering | M U n
+@Q Name and describe the technique that helps in separation and isolation of DNA fragments after cutting of DNA by restriction endonucleases.
+@S 1 Gel electrophoresis.
+@S 1 Negatively charged DNA fragments are forced to move towards the anode under an electric field through an agarose matrix.
+@S 1 They separate by size: the smaller the fragment, the farther it moves.
+@S 1 Staining with ethidium bromide and UV exposure shows them as orange bands.
+@S 1 The separated bands are cut out and the DNA extracted from the gel: elution.
+@F Agarose gel electrophoresis, staining with EtBr under UV, elution

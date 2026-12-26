@@ -1,5 +1,343 @@
 [
  {
+  "id": "C12B-PYQ-2025-57-5-2-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA packaging",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The region of chromatin that are actively transcribed are thought to be :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Heterochromatin",
+   "Euchromatin",
+   "Scaffold chromatin",
+   "Solenoid chromatin"
+  ],
+  "answer": "B",
+  "finalAnswer": "Euchromatin",
+  "solutionSteps": [
+   "[1 mark] Euchromatin. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-02",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q2",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Male and female reproductive systems",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Given below are few statements with reference to the ovaries of the human female reproductive system :\n(i) It is 2 – 4 cm in length and is connected to the pelvic wall by tendons.\n(ii) It is covered by a thin epithelium which encloses the ovarian stroma.\n(iii) The stroma is divided into a peripheral medulla and an inner cortex.\n(iv) The ovaries are the primary female sex organs that produce the female gamete (ovum).\n(v) Ovaries are located one on each side of the lower abdomen.\nChoose the option with all true statements from the given options :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i), (ii) and (iv)",
+   "(ii), (iii) and (v)",
+   "(ii), (iv) and (v)",
+   "(i), (iii) and (iv)"
+  ],
+  "answer": "C",
+  "finalAnswer": "(ii), (iv) and (v)",
+  "solutionSteps": [
+   "[1 mark] Statements (ii), (iv) and (v) are true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-03",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q3",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genome, Human and Rice Genome Projects",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "The approach of sequencing the whole set of genome, including all the coding and non-coding sequences in HGP is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Expressed Sequence Tags",
+   "Bioinformatics",
+   "Sequence Annotation",
+   "DNA Polymorphism"
+  ],
+  "answer": "C",
+  "finalAnswer": "Sequence Annotation",
+  "solutionSteps": [
+   "[1 mark] Sequence annotation. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-04",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q4",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In the pedigree chart given below, what should be the genotype of the indicated member ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Deduces a genotype from a pedigree",
+  "options": [
+   "AA",
+   "Aa",
+   "XY",
+   "aa"
+  ],
+  "answer": "D",
+  "finalAnswer": "aa",
+  "solutionSteps": [
+   "[1 mark] The indicated affected member is homozygous recessive, aa. (authored)"
+  ],
+  "figure": "three-generation pedigree with one female member marked by a question mark",
+  "figurePage": 7
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-05",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q5",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The lobed organ located near the heart and beneath the breast bone in humans is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Liver",
+   "Spleen",
+   "Thymus",
+   "Lungs"
+  ],
+  "answer": "C",
+  "finalAnswer": "Thymus",
+  "solutionSteps": [
+   "[1 mark] Thymus. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-06",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q6",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Outbreeding devices",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Unisexuality of flowers prevents which process ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Deduces the effect of unisexuality on pollination types",
+  "options": [
+   "Both Geitonogamy and Xenogamy",
+   "Geitonogamy, but not Xenogamy",
+   "Autogamy and Geitonogamy",
+   "Autogamy, but not Geitonogamy"
+  ],
+  "answer": "D",
+  "finalAnswer": "Autogamy, but not Geitonogamy",
+  "solutionSteps": [
+   "[1 mark] Autogamy is prevented but not geitonogamy. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-07",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q7",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Adaptive radiation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of the following combinations is a correct example of convergent evolution in Placental mammals and Australian marsupials (given as placental mammal – marsupial) ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Anteater – Lemur",
+   "Numbat – Bobcat",
+   "Tasmanian tiger cat – Anteater",
+   "Lemur – Spotted cuscus"
+  ],
+  "answer": "D",
+  "finalAnswer": "Lemur – Spotted cuscus",
+  "solutionSteps": [
+   "[1 mark] Lemur and spotted cuscus. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-08",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q8",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Separation and isolation of DNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Isolation of DNA from a bacterial cell can be achieved by using :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Cellulase",
+   "Lysozyme",
+   "Protease",
+   "Ribonuclease"
+  ],
+  "answer": "B",
+  "finalAnswer": "Lysozyme",
+  "solutionSteps": [
+   "[1 mark] Lysozyme breaks the bacterial cell wall. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-09",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q9",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Pleiotropy",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Match the terms in Column-I with their description in Column-II and choose the correct option.\nColumn-I (Terms) : a. Dominance b. Codominance c. Pleiotropy d. Polygenic inheritance\nColumn-II (Descriptions) : (i) Many genes govern a single character. (ii) In a heterozygote organism, only one allele expresses itself. (iii) In a heterozygous organism, both alleles express themselves fully. (iv) A single gene influences many characters.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "a-(ii), b-(iii), c-(iv), d-(i)",
+   "a-(iv), b-(i), c-(ii), d-(iii)",
+   "a-(iv), b-(iii), c-(i), d-(ii)",
+   "a-(ii), b-(i), c-(iv), d-(iii)"
+  ],
+  "answer": "A",
+  "finalAnswer": "a-(ii), b-(iii), c-(iv), d-(i)",
+  "solutionSteps": [
+   "[1 mark] a-(ii), b-(iii), c-(iv), d-(i). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-10",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q10",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Gene expression and regulation: lac operon",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Which enzyme(s) will be produced in a bacterial cell in which ‘UAG’ is inserted in the ‘lac-y gene’ due to mutation ?\nChoose the correct option :",
+  "isCompetencyBased": true,
+  "competencyReason": "Predicts the effect of a mutation on operon products",
+  "options": [
+   "Transacetylase",
+   "Lactose permease",
+   "β-galactosidase",
+   "Lactose permease and transacetylase"
+  ],
+  "answer": "C",
+  "finalAnswer": "β-galactosidase",
+  "solutionSteps": [
+   "[1 mark] The stop codon in lac y stops permease; β-galactosidase from the upstream z gene is still made. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-11",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q11",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Large scale industrial production of citric acid for human welfare is done using the microbe :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Streptococcus sp.",
+   "Aspergillus sp.",
+   "Clostridium sp.",
+   "Trichoderma sp."
+  ],
+  "answer": "B",
+  "finalAnswer": "Aspergillus sp.",
+  "solutionSteps": [
+   "[1 mark] Aspergillus (niger). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-12",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q12",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Structure of DNA and RNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In a DNA, percentage of thymine is 20. What is the percentage of Guanine ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Applies Chargaff’s rule",
+  "options": [
+   "20%",
+   "30%",
+   "40%",
+   "60%"
+  ],
+  "answer": "B",
+  "finalAnswer": "30%",
+  "solutionSteps": [
+   "[1 mark] A = T = 20%, so G = C = 30%. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-5-2-13",
   "source": "board",
   "session": "2025",
@@ -87,6 +425,105 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-5-1-13; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-5-2-16",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q16",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Assertion (A) : Lymphocytes arise from bone marrow and present in the blood and lymph and serve as natural killer cells.\nReason (R) : Lymphocytes migrate to thymus, where they develop into T-cells and begin to mature.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "A",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Scheme key: both true and R explains A. (authored)"
+  ],
+  "keyNote": "Official CBSE key differs: the scheme gives (A), but the thymus maturation of T-cells does not explain lymphocytes serving as natural killer cells, so (B) is the arguable answer.",
+  "notes": "The scheme key is doubtful on NCERT grounds.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-17",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The basic scheme of the essential steps involved in the process of recombinant DNA technology is summarised below in the form of a flow diagram. Study the given flow diagram and answer the questions that follow :\nStep-1 : Plasmid DNA (cut using Restriction Enzyme EcoR I) + Foreign DNA (cut using Restriction Enzyme EcoR I), joined by DNA ligase\nStep-2 : Recombinant DNA molecule\nStep-3 : Transfer of recombinant DNA molecule to the host cell\nStep-4 : Replication of recombinant DNA molecule in the host cell\n(a) Name the specific enzyme that might have been used to make the multiple copies of foreign DNA before undergoing Step-1 of the process.\n(b) How does the use of restriction enzyme EcoR I in Step-1 facilitate the action of DNA ligase to form the recombinant DNA molecule ? Explain.\n(c) Name the most commonly used host in the above process.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a flow diagram of rDNA technology",
+  "finalAnswer": "Taq polymerase; sticky ends; E. coli.",
+  "solutionSteps": [
+   "[½ mark] (a) Taq polymerase.",
+   "[1 mark] (b) It forms overhanging stretches called sticky ends, which form hydrogen bonds with their complementary cut parts and help DNA ligase join them (½ + ½).",
+   "[½ mark] (c) Escherichia coli (E. coli)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-18",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q18",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Amniocentesis",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain what is meant by the term amniocentesis. How is this technique misused in India ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Analysis of amniotic fluid; misused for sex determination and female foeticide.",
+  "solutionSteps": [
+   "[1 mark] Amniocentesis: some of the amniotic fluid of the developing foetus is taken to analyse the foetal cells and dissolved substances.",
+   "[1 mark] Misuse: sex determination of the foetus, which leads to increase in female foeticide."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-18B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q18 OR",
+  "chapter": "Chapter-3: Reproductive Health",
+  "subtopic": "Need for reproductive health and prevention of sexually transmitted diseases",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "Name any two VDs which might occur in a human female. State any two complications in a female if it is left untreated.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "e.g. gonorrhoea, syphilis; PID and infertility.",
+  "solutionSteps": [
+   "[1 mark] Any two diseases (½ + ½): gonorrhoea, chlamydiasis, genital warts, trichomoniasis, syphilis, genital herpes, hepatitis-B, AIDS.",
+   "[1 mark] Any two complications (½ + ½): pelvic inflammatory diseases, abortions, still births, ectopic pregnancies, infertility, cancer of the reproductive tract."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-5-2-19",
   "source": "board",
   "session": "2025",
@@ -156,8 +593,7 @@
   ],
   "finalAnswer": "(ii): synthesis only 5′→3′, continuous on one template and discontinuous on the other; DNA ligase.",
   "figure": "three replication fork diagrams (i), (ii), (iii) with strand polarities and arrows showing the direction of new strand synthesis",
-  "figurePage": 15,
-  "notes": "Same printed question as C12B-PYQ-2025-57-5-1-18; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-5-1-18; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-5-1-18."
  },
  {
   "id": "C12B-PYQ-2025-57-5-2-21",
@@ -227,6 +663,34 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-5-1-27; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-5-2-23",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q23",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Multiple alleles and inheritance of blood groups",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the given table of genotypes, RBC surface antigens and phenotypes of the ABO blood groups and answer the following questions :\n(a) How many alleles are involved in blood grouping ?\n(b) A person having ‘AB’ blood group has both dominant alleles. What is this inheritance type called ?\n(c) A man with ‘A’ blood group marries a woman with ‘B’ blood group. Can they have a child with ‘O’ blood group ? Explain with the help of a cross.",
+  "isCompetencyBased": true,
+  "competencyReason": "Uses a table and a cross to predict offspring",
+  "finalAnswer": "Three alleles; co-dominance; yes, if parents are IAi and IBi (child ii).",
+  "solutionSteps": [
+   "[½ mark] (a) Three alleles.",
+   "[½ mark] (b) Co-dominance.",
+   "[½ mark] (c) Yes, they can have a child with ‘O’ blood group.",
+   "[½ mark] Parent genotypes IAi (father) and IBi (mother).",
+   "[½ mark] Gametes IA, i and IB, i.",
+   "[½ mark] Children IAIB (AB), IAi (A), IBi (B), ii (O)."
+  ],
+  "figure": "table of ABO genotypes with red cell antigens and phenotypes",
+  "figurePage": 17
+ },
+ {
   "id": "C12B-PYQ-2025-57-5-2-24",
   "source": "board",
   "session": "2025",
@@ -271,8 +735,30 @@
   ],
   "finalAnswer": "Avoids inbreeding depression; no geitonogamy as the flowers are on different plants.",
   "figure": "two flowers on different plants: one with a receptive stigma and anthers not shedding pollen, the other with a non-receptive stigma and anthers shedding pollen",
-  "figurePage": 19,
-  "notes": "Same printed question as C12B-PYQ-2025-57-5-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-5-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-5-1-28."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-26",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q26",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Name a blood related autosomal Mendelian disorder. Why is it called as Mendelian disorder ? How is the disorder transmitted from parents to offspring ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Sickle cell anaemia; single gene, Mendelian pattern; both parents carriers.",
+  "solutionSteps": [
+   "[1 mark] Sickle cell anaemia or thalassemia.",
+   "[1 mark] It is called Mendelian as (any two, ½ + ½): it is determined by alteration or mutation in a single gene; it is transmitted to offspring on the same lines as studied by Mendel in garden pea; it can be traced in a family by pedigree analysis.",
+   "[1 mark] It is transmitted from parents to offspring when both partners are carriers (heterozygous) for the disease."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-5-2-27",
@@ -297,6 +783,27 @@
   ],
   "finalAnswer": "Oxygen needed by bacteria to oxidise the organic matter in 1 L of water; higher BOD means more organic pollution.",
   "notes": "Same printed question as C12B-PYQ-2025-57-5-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-28",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q28",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "Enlist three advantages of genetically modified plants.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Stress tolerance, pest resistance and better nutrition, among others.",
+  "solutionSteps": [
+   "[3 marks] Any three (1 × 3): crops more tolerant to abiotic stresses (cold, drought, salt, heat); reduced reliance on chemical pesticides; reduced post-harvest losses; increased efficiency of mineral usage; enhanced nutritional value (e.g. golden rice); tailor-made plants supplying starches, fuels and pharmaceuticals."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-5-2-29",
@@ -394,6 +901,55 @@
   ],
   "finalAnswer": "Rete testis, vasa efferentia, epididymis, vas deferens; FSH acts on Sertoli cells to support spermiogenesis.",
   "notes": "Same printed question as C12B-PYQ-2025-57-5-1-33B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-32",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Explain why the insecticidal protein producing by Bacillus thuringiensis does not kill the bacteria itself.\n(ii) How has man exploited this protein to produce cotton bollworm resistant Bt cotton plant ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains a mechanism and its use in agriculture",
+  "finalAnswer": "Protoxin is inactive without alkaline pH; cry genes transferred into cotton.",
+  "solutionSteps": [
+   "[3 marks] (i) Bacillus thuringiensis produces protein crystals during a particular phase of growth that contain a toxic insecticidal protein; the Bt toxin exists as inactive protoxin; the alkaline pH needed to activate it is not available in the bacteria (1 × 3).",
+   "[2 marks] (ii) The proteins encoded by the genes cryIAc and cryIIAb control cotton bollworms; these specific Bt genes were isolated from Bacillus thuringiensis and incorporated into cotton plants."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-32B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32 OR",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Cloning vectors",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "(i) Identify the selectable markers labelled as ‘a’ and ‘b’ in the given diagram of E. coli vector.\n(ii) How is coding sequence of enzyme β-galactosidase considered a better marker than the ones identified by you in the diagram ? Explain.\n(iii) List any two uses of cloning vector in biotechnology.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a vector map and compares selection methods",
+  "finalAnswer": "ampR and tetR; blue-white selection is simpler; copying and transferring genes.",
+  "solutionSteps": [
+   "[1 mark] (i) ‘a’ is ampR and ‘b’ is tetR (½ + ½).",
+   "[1 mark] (ii) β-galactosidase helps differentiate recombinants from non-recombinants on the basis of their ability to produce colour in the presence of a chromogenic substrate.",
+   "[1 mark] Selection by inactivation of antibiotic resistance is cumbersome, as it needs simultaneous plating on two plates with different antibiotics.",
+   "[1 mark] (iii) First use: to make multiple copies of the desired DNA or gene.",
+   "[1 mark] Second use: to transfer the gene of interest into the host cell."
+  ],
+  "figure": "map of E. coli cloning vector pBR322 with markers labelled a and b",
+  "figurePage": 25
  },
  {
   "id": "C12B-PYQ-2025-57-5-2-33",

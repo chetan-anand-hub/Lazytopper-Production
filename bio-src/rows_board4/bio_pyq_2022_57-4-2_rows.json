@@ -1,0 +1,70 @@
+[
+ {
+  "id": "C12B-PYQ-2022-57-4-2-01",
+  "source": "board",
+  "qNo": "Q1",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "HIV and AIDS",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "How does Human Immuno deficiency Virus cause immuno deficiency in the human body?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] HIV attacks macrophages and helper T-lymphocytes.",
+   "[1 mark] The number of these cells falls progressively, so the person becomes immuno-deficient."
+  ],
+  "finalAnswer": "HIV attacks macrophages and helper T-lymphocytes. The number of these cells falls progressively, so the person becomes immuno-deficient."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-2-07",
+  "source": "board",
+  "qNo": "Q7",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Genetically modified organisms and Bt crops",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "\"Genetically modified plants are considered to be superior to non-genetically modified plants.\" Explain, giving three reasons why.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] They are more tolerant to abiotic stresses such as cold, drought, salt and heat.",
+   "[1 mark] Pest-resistant crops reduce reliance on chemical pesticides.",
+   "[1 mark] They enhance nutritional value (golden rice has vitamin A); they can also cut post-harvest losses and use minerals more efficiently."
+  ],
+  "finalAnswer": "They are more tolerant to abiotic stresses such as cold, drought, salt and heat. Pest-resistant crops reduce reliance on chemical pesticides. They enhance nutritional value (golden rice has vitamin A); they can also cut post-harvest losses and use minerals more efficiently."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-2-12",
+  "source": "board",
+  "qNo": "Q12",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Importance of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "With the help of three examples, explain the 'broadly utilitarian' argument for conservation of biodiversity.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Oxygen is supplied to all living beings through photosynthesis.",
+   "[1 mark] Pollinators are provided, without which plants cannot give fruits and seeds.",
+   "[1 mark] Aesthetic pleasure is derived from nature."
+  ],
+  "finalAnswer": "Oxygen is supplied to all living beings through photosynthesis. Pollinators are provided, without which plants cannot give fruits and seeds. Aesthetic pleasure is derived from nature."
+ }
+]

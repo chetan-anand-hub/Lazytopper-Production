@@ -1,0 +1,389 @@
+## 01 | 1:Development of seed | 1 | MCQ | Easy | Remembering | n | Recall
+Q: Remnants of nucellus are persistent during seed development in:
+O: pea
+O: groundnut
+O: wheat
+O: black pepper
+K: D
+S: [1 mark] In some seeds such as black pepper and beet, remnants of the nucellus are also persistent (perisperm). (authored)
+## 02 | 1:Development of male | 1 | MCQ | Easy | Remembering | n | Recall
+Q: The wall layer of microsporangium which nourishes the pollen grain is:
+O: epidermis
+O: endothecium
+O: middle layers
+O: tapetum
+K: D
+S: [1 mark] The tapetum, the innermost wall layer, nourishes the developing pollen grains. (authored)
+## 03 | 5:Structure of DNA | 1 | MCQ | Medium | Applying | y | Calculates base numbers from a table
+Q: A short piece of DNA, having 20 base pairs, was analyzed to find the number of nucleotide bases in each of the polynucleotide strands. Some of the results are shown in the table.
+Number of nucleotide bases | Adenine | Cytosine | Guanine | Thymine
+Strand 1 | 4 | 4 | – | –
+Strand 2 | – | 5 | – | –
+How many nucleotides containing Adenine were present in strand 2?
+O: 2
+O: 4
+O: 5
+O: 7
+K: D
+S: [1 mark] C in strand 2 = 5, so G in strand 1 = 5. Thymine in strand 1 = 20 − (4 + 4 + 5) = 7, and adenine in strand 2 pairs with it = 7. (authored)
+## 04 | 4:Sex determination | 1 | MCQ | Easy | Understanding | n | Recall of XO sex determination
+Q: In a certain species of insects, some have 13 chromosomes, and the others have 14 chromosomes. The 13 and 14 chromosome bearing organisms are
+O: males and females, respectively
+O: females and males, respectively
+O: all males
+O: all females
+K: A
+S: [1 mark] XO type of sex determination: males have one X chromosome (13) and females have a pair (14). (authored)
+## 05 | 6:Hardy | 1 | MCQ | Easy | Applying | y | Calculates heterozygote frequency
+Q: At a particular locus, the frequency of allele A is 0.8 and that of allele a is 0.2. What would be the frequency of heterozygotes in a random mating population at equilibrium?
+O: 0.32
+O: 0.16
+O: 0.24
+O: 0.48
+K: A
+S: [1 mark] 2pq = 2 × 0.8 × 0.2 = 0.32. (authored)
+## 06 | 6:Mechanism of evolution | 1 | MCQ | Easy | Remembering | n | Recall
+Q: Variations caused due to mutations are
+O: random and directionless
+O: random and directional
+O: random and small
+O: random, small and directional
+K: A
+S: [1 mark] Mutations are random and directionless, while Darwinian variations are small and directional. (authored)
+## 07 | 5:Genetic code | 1 | MCQ | Easy | Remembering | n | Recall
+Q: What is the smallest part of a DNA molecule that can be changed by a point mutation?
+O: Oligonucleotide
+O: Codon
+O: Gene
+O: Nucleotide
+K: D
+S: [1 mark] A point mutation changes a single base pair, i.e. one nucleotide. (authored)
+## 08 | 4:Mendelian disorders | 1 | MCQ | Medium | Analysing | y | Analyses a pedigree
+Q: What should be the genotype of the indicated member?
+O: AA
+O: Aa
+O: XY
+O: aa
+K: D
+S: [1 mark] Unaffected parents have an affected daughter, so the trait is autosomal recessive and the affected member is aa. (authored)
+G: three-generation pedigree: unaffected parents; second generation unaffected son, affected son, unaffected daughter (married to an unaffected man), affected daughter marked (?), unaffected son; third generation affected son and two unaffected daughters
+## 09 | 8:Microbes in industrial | 1 | MCQ | Easy | Applying | n | Recall of microbial products
+Q: A patient was advised to have a kidney transplant. To suppress the immune reaction, the doctor would administer him:
+O: statins produced from Monascus purpureus
+O: statins produced from Streptococcus thermophilus
+O: cyclosporin A produced from Trichoderma polysporum
+O: cyclosporin A produced from Clostridium butylicum
+K: C
+S: [1 mark] Cyclosporin A, an immunosuppressive agent used in organ-transplant patients, is produced by the fungus Trichoderma polysporum. (authored)
+## 10 | 9:Restriction enzymes | 1 | MCQ | Hard | Analysing | y | Distinguishes two enzyme activities in a figure
+Q: Identify the activity of endonuclease and exonuclease in the given image.
+O: Row a) of the image
+O: Row b) of the image
+O: Row c) of the image
+O: Row d) of the image
+K: D
+S: [1 mark] An endonuclease cuts at a specific position within the DNA and an exonuclease removes nucleotides from the ends, as shown in row d). (authored)
+G: table of four rows a) to d) showing the activity of endonuclease and exonuclease on a double strand with 5′ and 3′ ends marked
+P: two-correct-options
+T: Rows a) and d) both show an internal cut for the endonuclease and an end removal for the exonuclease; the official key is d). The paper prints the options only inside the image.
+## 11 | 10:Genetically modified | 1 | MCQ | Medium | Understanding | n | Recall
+Q: The main objective of production of pest resistant GM crops is to
+O: encourage eco-friendly pesticides
+O: reduce pesticide accumulation in food chain
+O: eliminate pests from the field without the use of manual labour
+O: retain maximum nutritional content in the crop that would be otherwise consumed by pest
+K: B
+S: [1 mark] Pest resistant crops reduce the need for chemical pesticides, so less pesticide accumulates in the food chain. (authored)
+## 12 | 12:Decomposition | 1 | MCQ | Medium | Analysing | y | Reads a graph to predict decomposition
+Q: Observe the contents 1,2,3 and 4 of soil samples A,B and C shown in the graph. If the temperature and soil moisture of all soil samples are identical, which soil sample (s) will show faster decomposition?
+O: Soil Sample A
+O: Soil Sample B
+O: Soil Samples A and B both
+O: Soil Sample C
+K: D
+S: [1 mark] Decomposition is slower if detritus is rich in lignin and chitin, and quicker if it is rich in nitrogen and water-soluble substances like sugars: sample C is low in lignin and chitin and high in nitrogen and sugar. (authored)
+G: bar graph of content (%) of 1 lignin, 2 chitin, 3 nitrogen and 4 sugar in Soil A, Soil B and Soil C
+## 13 | 1:Double fertilisation | 1 | AR | Easy | Understanding | n | Recall
+Q: Assertion: Primary endosperm nucleus is diploid.
+Reason: It is the product of double fertilisation.
+O: Both A and R are true and R is the correct explanation of A.
+O: Both A and R are true and R is not the correct explanation of A.
+O: A is true but R is false.
+O: A is false but R is true.
+K: D
+S: [1 mark] The primary endosperm nucleus is TRIPLOID (one male gamete and two polar nuclei), so the assertion is false; it is a product of double fertilisation, so the reason is true. (authored)
+## 14 | 5:Transcription | 1 | AR | Medium | Understanding | n | Recall
+Q: Assertion: Ribosomal RNA is synthesized in the nucleus of the cell.
+Reason: It is translated with the enzyme RNA polymerase III.
+O: Both A and R are true and R is the correct explanation of A.
+O: Both A and R are true and R is not the correct explanation of A.
+O: A is true but R is false.
+O: A is false but R is true.
+K: C
+S: [1 mark] rRNA is synthesised in the nucleus; it is transcribed (28S, 18S and 5.8S by RNA polymerase I), never translated, so the reason is false. (authored)
+## 15 | 7:Adolescence | 1 | AR | Easy | Understanding | n | Recall
+Q: Assertion: Smoking can raise blood pressure and increase heart rate.
+Reason: Nicotine stimulates adrenal glands to release adrenaline and nor-adrenaline into the blood circulation, both of which raise blood pressure and increase heart rate.
+O: Both A and R are true and R is the correct explanation of A.
+O: Both A and R are true and R is not the correct explanation of A.
+O: A is true but R is false.
+O: A is false but R is true.
+K: A
+S: [1 mark] Both are true, and the release of adrenaline and nor-adrenaline explains the rise in blood pressure and heart rate. (authored)
+## 16 | 9:Polymerase chain | 1 | AR | Easy | Understanding | n | Recall
+Q: Assertion: PCR is a powerful technique to identify genetic disorders.
+Reason: PCR can detect mutations in low amounts of DNA.
+O: Both A and R are true and R is the correct explanation of A.
+O: Both A and R are true and R is not the correct explanation of A.
+O: A is true but R is false.
+O: A is false but R is true.
+K: A
+S: [1 mark] PCR amplifies very low amounts of DNA, so mutations in genes can be detected; this is why it helps to identify genetic disorders. (authored)
+## 17 | 2:Spermatogenesis | 2 | VSA | Easy | Understanding | n | Recall
+Q: Explain the process of hormonal regulation of spermatogenesis.
+S: [½ mark] Spermatogenesis starts at the age of puberty due to a significant increase in the secretion of gonadotropin releasing hormone (GnRH), a hypothalamic hormone.
+S: [½ mark] GnRH acts at the anterior pituitary gland and stimulates secretion of two gonadotropins: luteinising hormone (LH) and follicle stimulating hormone (FSH).
+S: [½ mark] LH acts at the Leydig cells and stimulates synthesis and secretion of androgens, which stimulate spermatogenesis.
+S: [½ mark] FSH acts on the Sertoli cells and stimulates secretion of some factors which help in spermiogenesis.
+F: GnRH → LH and FSH; LH → Leydig cells → androgens; FSH → Sertoli cells → factors for spermiogenesis.
+## 18 | 4:Mendelian disorders | 2 | VSA | Medium | Analysing | y | Works out the effect of a base substitution
+Q: The diagram below shows the sequence of amino acids in part of a haemoglobin molecule.
+a) If the base T* was substituted with A, how would it affect the haemoglobin chain?
+b) Name the condition and the effects associated with the above substitution.
+S: [½ mark] a) CTT would become CAT, which codes for valine, so valine would replace glutamic acid at that point.
+S: [½ mark] b) Sickle cell anaemia.
+S: [½ mark] The mutant haemoglobin molecule undergoes polymerisation.
+S: [½ mark] The shape of the RBC changes from a biconcave disc to an elongated sickle like structure.
+F: a) Valine replaces glutamic acid. b) Sickle cell anaemia: haemoglobin polymerises and RBCs become sickle shaped.
+G: haemoglobin chain Val His Leu Thr Pro Glu Glu above mRNA codons and DNA triplets CAT GTA AAT TGA GGA CTT (starred T) CTC, with a key to the amino acids
+## 19 | 7:Vaccines | 2 | VSA | Medium | Analysing | y | Interprets a graph
+Q: The graph given below indicates the administration of the first (L) and second dose (M) of a vaccine. The corresponding response of the body is indicated by X and Y. Interpret the graph and explain the reason for such a response shown by the body.
+S: [1 mark] On the first dose (L) the body shows a response of low intensity (X), as the immune system meets the antigenic protein of the weakened/inactivated pathogen for the first time: the primary immune response.
+S: [1 mark] On the second dose (M) the body gives a highly intensified secondary response (Y): because of the memory of the first contact, it is faster and stronger than the primary response.
+F: X is the primary response (first contact, low intensity); Y is the secondary response (memory based, faster and stronger).
+G: graph of concentration of antibody against time with doses at L and M, a small peak X and a high peak Y
+## 20 | 9:Selection of recombinants | 2 | VSA | Medium | Analysing | y | Interprets plated bacteria in a figure
+Q: The image below shows the result of plating bacteria in chromogenic medium after incorporating the gene of interest in plasmid. Some plates had blue colonies; some plates had white colonies. A single bacterium extracted from Plate I, II, III is shown below: On the basis of your observations
+a) Identify the plate(s) which is/are white. Give a reason.
+b) Identify the plate(s) which is/are blue. Give a reason.
+S: [½ mark] a) Plate I is white: the gene is inserted in the β-galactosidase site of the plasmid, causing insertional inactivation of the enzyme, so no blue colour is made.
+S: [½ mark] Plate III is also white: the bacterium has no plasmid, so it has no plasmid-borne β-galactosidase gene.
+S: [1 mark] b) Plate II is blue: the plasmid has no insert, so β-galactosidase is made and acts on the chromogenic substrate.
+F: a) Plates I and III (enzyme inactivated; no plasmid). b) Plate II (plasmid without insert).
+G: bacterium + plasmid + gene of interest; bacteria from plate I (plasmid with the gene), plate II (plasmid without the gene) and plate III (no plasmid)
+N: only plate I is white; plate II (gene not inserted) and plate III (no plasmid) are blue
+P: key-doubtful
+## 21 | 12:Ecological pyramids | 2 | VSA | Medium | Applying | y | Constructs a pyramid from data
+Q: Biomass of a standing crop of phytoplankton is 4 kg/m² which supports a large standing crop of zooplankton having a biomass 11 kg/m². This is consumed by small fishes having biomass 25 kg/m² which are then consumed by large fishes with the biomass 37 kg/m². Draw an ecological pyramid indicating the biomass at each stage and also name the trophic levels. Mention whether it is an upright or inverted pyramid.
+S: [1 mark] Diagram: inverted pyramid of biomass, from the base: Phytoplankton 4 kg/m², Zooplankton 11 kg/m², Small Fishes 25 kg/m², Large Fishes 37 kg/m².
+S: [½ mark] Labels: trophic levels Primary producer, Primary consumer, Secondary consumer and Tertiary consumer, from the base.
+S: [½ mark] It is an inverted pyramid.
+F: Inverted pyramid of biomass: phytoplankton 4 (primary producer), zooplankton 11 (primary consumer), small fishes 25 (secondary consumer), large fishes 37 kg/m² (tertiary consumer).
+X: Inverted pyramid of biomass (NCERT Class 12 Biology, Ch 12 Ecosystem, ecological pyramids figure) with four steps widening upwards: Phytoplankton 4 kg/m² (Primary producer), Zooplankton 11 kg/m² (Primary consumer), Small Fishes 25 kg/m² (Secondary consumer), Large Fishes 37 kg/m² (Tertiary consumer); caption Inverted Pyramid of Biomass.
+## 21B | 12:Productivity | 2 | VSA | Medium | Analysing | y | Calculates and interprets data
+Q: Use the information provided in the table given below to answer the following questions:
+Trophic level | Net Production (KJ m⁻² y⁻¹) | Respiration (KJ m⁻² y⁻¹)
+Top Carnivore | 50 | 35
+Carnivores | 420 | 378
+Herbivores | 4490 | 4041
+Producers | 45000 | 40,367
+a) Calculate the gross primary productivity.
+b) Analyze the trend in the Net Production from Producers to Top Carnivore. Give a reason for your observation.
+S: [1 mark] a) GPP = NPP + R = 45000 + 40367 = 85367 KJ m⁻² y⁻¹.
+S: [1 mark] b) Net production gradually reduces from producers to top carnivore, due to heat loss / respiration / the 10% law.
+F: a) 85367 KJ m⁻² y⁻¹. b) It falls at each level, as energy is lost as heat in respiration.
+## 22 | 2:Fertilisation | 3 | SA | Medium | Analysing | y | Interprets a figure of sperms and ovum
+Q: The figure given below shows 3 sperms A, B and C.
+a) Which one of the three sperms will gain entry into the ovum?
+b) Describe the associated changes induced by it on P and Q.
+S: [½ mark] a) Sperm A.
+S: [½ mark] b) Sperm A has come in contact with the zona pellucida layer (P) of the ovum (Q); it induces changes in the membrane that block the entry of additional sperms (B and C), so only one sperm can fertilise the ovum.
+S: [1 mark] The secretions of the acrosome help sperm A to enter the cytoplasm of the ovum (Q) through the zona pellucida (P) and the plasma membrane; this induces completion of the meiotic division of the secondary oocyte (Q).
+S: [1 mark] The second meiotic division in Q is unequal and forms a second polar body and a haploid ovum; the haploid nucleus of sperm A then fuses with that of the ovum to form a diploid zygote.
+F: a) Sperm A. b) P (zona pellucida) blocks other sperms; Q (secondary oocyte) completes meiosis II, forming the ovum and a second polar body, and then the zygote.
+G: ovum surrounded by three sperms A, B and C; P, Q, R and the perivitelline space marked
+## 23 | 2:Embryo development | 3 | SA | Medium | Understanding | n | Recall
+Q: Explain the phases in embryonic development from the morula stage till the establishment of pregnancy in a human female.
+S: [½ mark] The embryo with 8 to 16 blastomeres is called a morula; it continues to divide and transforms into a blastocyst as it moves further into the uterus.
+S: [½ mark] The blastomeres in the blastocyst are arranged into an outer layer called trophoblast
+S: [½ mark] and an inner group of cells attached to the trophoblast called the inner cell mass.
+S: [½ mark] The trophoblast layer then gets attached to the endometrium and the inner cell mass gets differentiated as the embryo.
+S: [½ mark] After attachment, the uterine cells divide rapidly and cover the blastocyst.
+S: [½ mark] As a result, the blastocyst becomes embedded in the endometrium of the uterus: this is implantation and it leads to pregnancy.
+F: Morula → blastocyst (trophoblast and inner cell mass) → attachment to the endometrium → implantation → pregnancy.
+## 24 | 4:Chromosomal disorders | 3 | SA | Medium | Applying | y | Diagnoses a described case
+Q: A pregnant human female was advised to undergo MTP. It was diagnosed that the fetus she was carrying had developed from a zygote having 45 chromosomes with only one X chromosome.
+a) What is this condition called and how does it arise?
+b) Why was she advised to undergo MTP?
+S: [½ mark] a) Turner's syndrome, due to aneuploidy of the sex chromosome.
+S: [½ mark] It is caused by the absence of one of the X chromosomes, i.e. 45 with XO.
+S: [1 mark] b) Any one: the child will have rudimentary ovaries / poorly developed breasts / lack of other secondary sexual characters / delayed or no onset of the menstrual cycle and infertility.
+S: [1 mark] Any other one of these problems.
+F: a) Turner's syndrome (45, XO), from the absence of one X chromosome. b) The child would be sterile, with rudimentary ovaries and lacking secondary sexual characters.
+## 25 | 6:Types of natural selection | 3 | SA | Medium | Analysing | y | Interprets graphs and predicts results
+Q: The graphs below show three types of natural selection. The shaded areas marked with arrows show the individuals in the population which are not selected. The dotted vertical lines show the statistical means.
+a) What names are given to the types of selection shown in graphs A, B and C.
+b) After the selection has operated for several generations in the above populations indicated as Graph A, B and C, graphically illustrate the probable results.
+S: [½ mark] a) Graph A: stabilising selection.
+S: [½ mark] Graph B: directional selection.
+S: [½ mark] Graph C: disruptive selection.
+S: [½ mark] (b) Diagram: Graph A (stabilising): one narrower and higher peak at the same mean.
+S: [½ mark] Diagram: Graph B (directional): the peak shifts in one direction (to the right, away from the shaded side).
+S: [½ mark] Diagram: Graph C (disruptive): two peaks, one on each side of the original mean.
+F: a) A stabilising, B directional, C disruptive. b) A: higher, narrower peak; B: peak shifted to one side; C: two peaks.
+G: three bell curves of number of individuals against character: Graph A shaded at both ends, Graph B shaded at the left end, Graph C shaded in the middle; dotted line at the mean
+X: Operation of natural selection on different traits (NCERT Class 12 Biology, Ch 6 Evolution): (a) stabilising, a narrower and higher single peak at the mean; (b) directional, the peak shifted to the right; (c) disruptive, two peaks. Axes: number of individuals (y), character (x); dotted line at each mean.
+## 26 | 8:Microbes in sewage | 3 | SA | Medium | Applying | y | Predicts the result of a plant failure
+Q: The aeration tank of a sewage treatment plant is not functioning properly. Explain in detail the impact of this on the treatment of sewage and BOD of the effluent.
+S: [½ mark] It will adversely affect the secondary treatment or biological treatment of sewage.
+S: [½ mark] When the aeration tank is not functional, air will not be pumped into it.
+S: [½ mark] This will not allow the vigorous growth of useful aerobic microbes into flocs (masses of bacteria associated with fungal filaments to form mesh like structures).
+S: [½ mark] Thus the major part of the organic matter in the effluent will not be consumed by these bacteria.
+S: [½ mark] The BOD (biochemical oxygen demand) of the effluent will not be reduced; BOD is the amount of oxygen that would be consumed if all the organic matter in one litre of water were oxidised by bacteria.
+S: [½ mark] The greater the BOD of waste water, the more is its polluting potential, so the effluent will remain polluted with a high amount of organic matter.
+F: No aeration, no flocs: the organic matter is not consumed, the BOD stays high and the effluent remains polluting.
+## 27 | 10:Genetically modified | 3 | SA | Medium | Applying | y | Applies Bt technology to a field comparison
+Q: A farmer grew 2 varieties of corn crop in field A and B. He grew normal corn crops in field A and GM corn crops in field B. He observed corn borers attacked only in field A. To control it, spores of Bt were sprayed in field A.
+a) Name the gene in the spores responsible for the control of this pest.
+b) What effect will the spores of Bt have on the insect pest?
+c) How has field B developed resistance against this pest?
+S: [½ mark] a) cryIAb
+S: [½ mark] b) The spores of Bt contain a crystalline toxin which is inactive.
+S: [½ mark] The toxin protein becomes active in the alkaline pH of the insect gut.
+S: [½ mark] The mid gut epithelial cells become porous, swell and lyse, and the insect dies.
+S: [1 mark] c) The Bt toxin gene is cloned and inserted into the plant genome by recombinant DNA technology; these genetically modified plants express the Bt toxin gene and become pest resistant.
+F: a) cryIAb. b) The toxin is activated in the alkaline gut and lyses the gut cells. c) The corn in field B carries and expresses the Bt toxin gene.
+## 27B | 10:Gene therapy | 3 | SA | Medium | Applying | y | Applies ERT and gene therapy to an unfamiliar disorder
+Q: Lipoprotein lipase deficiency (LPLD) is a genetic disorder in which a person has a defective gene for lipase. This leads to high triglycerides, stomach pain, fat deposits under the skin. It may eventually affect the liver, pancreas and may also cause diabetes. The disorder occurs if a child acquires defective genes from both parents (autosomal recessive). ERT (enzyme replacement treatment) is one of the treatments offered to patients with LPLD.
+a) (i) What procedure is followed in ERT?
+(ii) What could be one possible drawback of ERT?
+b) How can LPLD be treated using Biotechnology? Elaborate.
+S: [½ mark] a) (i) The functional enzyme lipase is given to the patient by injection.
+S: [½ mark] (ii) This procedure is not completely curative.
+S: [½ mark] b) The disease can be treated by using gene therapy.
+S: [½ mark] Gene therapy is a collection of methods that allows correction of a gene defect that has been diagnosed in a child/embryo.
+S: [1 mark] Genes are inserted into a person's cells and tissues: a normal gene is delivered into the individual or embryo to take over the function of, and compensate for, the non-functional gene.
+F: a) (i) Injection of functional lipase; (ii) not completely curative. b) Gene therapy: a normal lipase gene is delivered to compensate for the defective one.
+## 28 | 13:Patterns of biodiversity | 3 | SA | Medium | Understanding | n | Recall
+Q: Give three reasons as to why the prokaryotes are not given any figures for their diversity by the ecologists.
+S: [1 mark] Classification and identification of the vast diversity of microbes is very difficult and cannot be done efficiently with currently available methods.
+S: [1 mark] Many microorganisms are difficult to culture under laboratory conditions.
+S: [1 mark] By current biochemical and molecular techniques, microbial diversity could range in billions, across habitats in air, water and soil; more advanced molecular and biochemical techniques are needed to classify it.
+F: Conventional methods cannot identify them; many cannot be cultured; molecular criteria put their diversity in billions.
+## 29 | 9:Cloning vectors | 4 | CASE | Medium | Applying | y | Case on two plasmids and a DNA segment
+Q: The structure below shows pUC18 which is similar to pBR322 in its function. However, they differ in some of their restriction sites and number of ori. The ori number for pBR322 is approximately 20.
+a) How are pUC18 and pBR322 used in biotechnological studies?
+OR
+What will be the impact if ori in the above structure gets damaged?
+b) The lac z gene has many recognition sites. Study the segment of DNA given below and answer the questions
+5′... ATC GTA AAG CTT CAT…3′
+3′... TAG CAT TTC GAA GTA…5′
+i) Applying your knowledge of palindrome sequences identify and mark the possible region where the restriction enzyme X will act.
+ii) Restriction enzyme Y was used to extract gene of interest from a plant. This gene needs to be inserted in the given DNA segment which has been treated with restriction enzyme X. Will there be a successful recombination? Explain with a reason.
+c) Which one of the two (pUC18 and pBR322) would you prefer for biotechnological studies? Justify.
+S: [1 mark] a) They are plasmids that act as vectors to transfer a gene of interest from a desired organism into the host. OR If the origin of replication (ori) is damaged, no replication will take place, resulting in no copies of the linked DNA.
+S: [1 mark] b) i) The palindrome is 5′ AAG CTT 3′ / 3′ TTC GAA 5′ (marked on both strands).
+S: [1 mark] ii) No, as the plasmid DNA and the gene of interest from the plant must be cut by the same restriction enzyme.
+S: [1 mark] c) pUC18, as it has a higher copy number (100 or more against about 20).
+F: a) As cloning vectors OR no replication, no copies of the linked DNA. b) i) 5′ AAG CTT 3′; ii) No, the same enzyme must cut both. c) pUC18, higher copy number.
+G: circular map of pUC18 with AmpR, lacZ and ori; ori more than or equal to 100
+## 30 | 11:Population interactions: competition | 4 | CASE | Medium | Analysing | y | Interprets growth curves
+Q: Observe the graph given below. The graph represents inter-specific interaction between two species of Paramecia competing for the same resource in a culture medium. Paramecium caudatum and Paramecium aurelia were grown in separate cultures as well as in mixed cultures. It was found that each species grew in numbers according to the logistic equation.
+a) Which species is competitively superior? Support it with the data provided in the graph.
+b) State the underlying principle for the above result and name the scientist associated with this principle.
+c) Explain the mechanism in which two or more species competing with each other can co-exist.
+OR
+Graphs A and B shown below depict interaction of two species. Which graph indicates Mutualism? Give reason.
+S: [1 mark] a) Paramecium aurelia is competitively superior.
+S: [1 mark] It grows in numbers more quickly and shows more individuals in the same volume of culture: about 100 P. aurelia in 6 days against about 60 P. caudatum in 8 days.
+S: [1 mark] b) Competitive Exclusion Principle (G.F. Gause): two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one will be eliminated.
+S: [1 mark] c) Resource partitioning: two species competing for the same resource avoid competition by choosing different times for feeding or different foraging patterns, and so co-exist. OR Graph A, as both species grow simultaneously.
+F: a) P. aurelia (about 100 in 6 days against 60 in 8 days). b) Competitive Exclusion Principle, Gause. c) Resource partitioning OR Graph A, both species increase.
+G: growth curves of Paramecium aurelia and Paramecium caudatum alone and in mixed culture (number against days); and graphs A and B of the population size of two species after one is introduced
+## 31 | 3:Infertility | 5 | LA | Hard | Applying | y | Recommends ART from test reports
+Q: Placed below are case studies of some couples who were not able to have kids. These couples are not ready for adoption or taking gametes from donors. After thoroughly examining the cases, which Assisted Reproductive Technology will you suggest to these couples as a medical expert? Explain briefly with justification of each case.
+Couple | Test reports of Female partner | Test reports of male partner
+Couple 1 | Normal reports | Normal sperms in testes, Missing connection in epididymis and Vas deferens
+Couple 2 | Blockage in the fallopian tube | Normal reports
+Couple 3 | Normal reports | Poor semen parameters in terms of count, motility and morphology
+Couple 4 | low ovarian reserve | Normal reports
+Couple 5 | Sterilization in male | Morphologically abnormal sperms
+S: [1 mark] Couple 1: the semen will be devoid of sperms, so in vitro fertilisation (IVF) with sperms collected from the epididymis, followed by ZIFT (up to 8 blastomeres, into the fallopian tube) or IUT (more than 8 blastomeres, into the uterus).
+S: [1 mark] Couple 2: the blocked fallopian tube does not allow sperms to reach the site of fertilisation, so IVF followed by IUT, transfer of the embryo with more than 8 blastomeres into the uterus.
+S: [1 mark] Couple 3: intracytoplasmic sperm injection (ICSI), in which a sperm is directly injected into the ovum, as the sperms are poor in count, motility and morphology.
+S: [1 mark] Couple 4: IVF with ova collected from the ovary, followed by ZIFT or IUT of the embryo.
+S: [1 mark] Couple 5: ICSI, in which a selected normal sperm is injected into the ovum, as the sperms are morphologically abnormal.
+F: Couple 1: IVF then ZIFT/IUT; couple 2: IVF then IUT; couple 3: ICSI; couple 4: IVF then ZIFT/IUT; couple 5: ICSI.
+N: it writes that blastocysts are taken from the ovary (couple 4) and that the sperm is injected into the blastocyst (couple 5); ova are meant
+P: key-doubtful
+T: The table prints "Sterilization in male" as the FEMALE partner's report of couple 5; the marking scheme reads it as poor ovarian reserve.
+## 31B | 3:Birth control | 5 | LA | Medium | Applying | y | Chooses a method for each situation
+Q: Given below are certain situations. Analyse the situation and suggest the name of suitable contraceptive device along with mode of action.
+Situation | Requirement of contraceptive for -
+1 | blocking the entry of sperms through cervix
+2 | spacing between children
+3 | effective emergency contraceptive
+4 | terminal method to prevent any more pregnancy in female
+5 | sterilization in male
+S: [1 mark] 1. Diaphragms / cervical caps / vaults (½): they cover the cervix during coitus (½).
+S: [1 mark] 2. Cu releasing or hormone releasing IUDs such as CuT / Cu7 / Multiload 375 / Progestasert / LNG-20 (½): Cu ions increase phagocytosis of sperms within the uterus and suppress sperm motility and fertilising capacity / hormone releasing IUDs make the uterus unsuitable for implantation (½).
+S: [1 mark] 3. Pills containing progestogens or progestogen-estrogen combinations, or IUDs, within 72 hours of coitus (½): pills inhibit ovulation and implantation and alter the quality of cervical mucus to prevent the entry of sperms (½).
+S: [1 mark] 4. Tubectomy (½): blocks gamete transport and prevents conception (½).
+S: [1 mark] 5. Vasectomy (½): blocks sperm transport (½).
+F: 1 diaphragm/cervical cap/vault; 2 IUDs (CuT, LNG-20); 3 emergency pills or IUD within 72 hours; 4 tubectomy; 5 vasectomy.
+## 32 | 5:Transcription | 5 | LA | Medium | Applying | y | Works from a given DNA sequence
+Q: Given below is a stretch of DNA showing the coding strand of a structural gene of a transcription unit?
+5′--ATG ACC GTA TTT TCT GTA GTG CCC GTA CTT CAG GCA TAA--3′
+a) Write the corresponding template strand and the mRNA strand that will be transcribed, along with its polarity.
+b) If GUA of the transcribed mRNA is an intron, depict the sequence involved in the formation of mRNA /the mature processed hnRNA strand.
+i. In a bacterium
+ii. In humans
+c) Upon translation, how many amino acids will the resulting polypeptide have? Justify.
+S: [1 mark] a) Template strand: 3′-TAC TGG CAT AAA AGA CAT CAC GGG CAT GAA GTC CGT ATT-5′.
+S: [1 mark] mRNA: 5′-AUG ACC GUA UUU UCU GUA GUG CCC GUA CUU CAG GCA UAA-3′.
+S: [1 mark] b) i. In a bacterium (no splicing): 5′-AUG ACC GUA UUU UCU GUA GUG CCC GUA CUU CAG GCA UAA-3′.
+S: [1 mark] ii. In humans (introns removed, capping and tailing): 5′-mGppp AUG ACC UUU UCU GUG CCC CUU CAG GCA UAA-Poly A tail-3′.
+S: [1 mark] c) 9 amino acids in the polypeptide (from the processed mRNA), because UAA is a stop/terminator codon and does not code for any amino acid.
+F: a) Template 3′-TAC TGG CAT AAA AGA CAT CAC GGG CAT GAA GTC CGT ATT-5′. b) Bacterium: unchanged mRNA; humans: GUA removed, 5′ cap and poly A tail added. c) 9 amino acids.
+## 32B | 4:Co-dominance | 5 | LA | Medium | Applying | y | Applies inheritance patterns to cattle coat colour
+Q: In shorthorn cattle, the coat colours red or white are controlled by a single pair of alleles. A calf which receives the allele for red coat from its mother and the allele for white coat from its father is called a 'roan'. It has an equal number of red and white hairs in its coat.
+a) Is this an example of codominance or of incomplete dominance?
+b) Give a reason for your answer.
+c) With the help of genetic cross explain what will be the consequent phenotype of the calf when
+i. red is dominant over white
+ii. red is incompletely dominant.
+S: [½ mark] a) Codominance.
+S: [½ mark] b) In codominance both alleles of a genetic trait are expressed: the calf receives one allele from each parent and shows both red and white hairs.
+S: [1 mark] c) i. Cross: RR (red) × rr (white); gametes R and r; every calf is Rr.
+S: [1 mark] If red is dominant over white, the Rr calf has a red coat (Rr × Rr would then give red : white = 3 : 1).
+S: [1 mark] ii. Cross: RR (red) × rr (white); gametes R and r; every calf is Rr.
+S: [1 mark] If red is incompletely dominant, the Rr calf has a pink (intermediate) coat (Rr × Rr would then give red : pink : white = 1 : 2 : 1).
+F: a) Codominance. b) Both alleles are expressed. c) i. Red coat (Rr); ii. pink, intermediate coat (Rr).
+N: it states 3 : 1 and 1 : 2 : 1 as the F1 result of RR × rr; those ratios belong to Rr × Rr, and the calf itself is Rr
+## 33 | 7:Basic concepts | 5 | LA | Medium | Understanding | n | Recall
+Q: Explain the role of Primary and Secondary Lymphoid organs with the help of suitable examples.
+S: [½ mark] Lymphoid organs are the organs where origin and/or maturation and proliferation of lymphocytes occur.
+S: [½ mark] The primary lymphoid organs are bone marrow and thymus, where immature lymphocytes differentiate into antigen-sensitive lymphocytes.
+S: [½ mark] After maturation the lymphocytes migrate to secondary lymphoid organs like spleen, lymph nodes, tonsils, Peyer's patches of small intestine and appendix.
+S: [½ mark] The secondary lymphoid organs provide the sites for interaction of lymphocytes with the antigen, which then proliferate to become effector cells.
+S: [½ mark] The bone marrow is the main lymphoid organ where all blood cells including lymphocytes are produced.
+S: [½ mark] The thymus is a lobed organ located near the heart and beneath the breastbone; bone marrow and thymus provide micro-environments for the development and maturation of T-lymphocytes.
+S: [½ mark] The spleen is a large bean shaped organ that mainly contains lymphocytes and phagocytes.
+S: [½ mark] It acts as a filter of the blood by trapping blood-borne micro-organisms, and has a large reservoir of erythrocytes.
+S: [½ mark] Lymph nodes trap the micro-organisms or other antigens which get into the lymph and tissue fluid; the trapped antigens activate the lymphocytes present there and cause the immune response.
+S: [½ mark] Mucosa-associated lymphoid tissue (MALT), within the lining of the major tracts, constitutes about 50 per cent of the lymphoid tissue in the human body.
+F: Primary (bone marrow, thymus): origin and maturation of lymphocytes. Secondary (spleen, lymph nodes, tonsils, Peyer's patches, appendix, MALT): lymphocytes meet antigens and proliferate.
+## 33B | 7:HIV and AIDS | 5 | LA | Medium | Understanding | n | Recall of a textbook figure
+Q: With the help of a flow chart illustrate how an infected animal cell can survive while viruses are being replicated or released.
+S: [½ mark] Diagram: flow chart that starts with the retrovirus outside the animal cell.
+S: [½ mark] The virus has a viral RNA core inside a viral protein coat.
+S: [½ mark] The virus infects a normal cell.
+S: [½ mark] Viral RNA is introduced into the cell.
+S: [½ mark] Viral DNA is produced by reverse transcriptase.
+S: [½ mark] Viral DNA incorporates into the host genome.
+S: [½ mark] The host DNA in the nucleus now carries the viral DNA.
+S: [½ mark] New viral RNA is produced by the infected cell.
+S: [½ mark] New viruses are produced.
+S: [½ mark] New viruses are released and can infect other cells, while the infected cell survives.
+F: Retrovirus → viral RNA enters the cell → viral DNA (reverse transcriptase) → joins the host genome → new viral RNA → new viruses → infect other cells; the infected cell survives.
+X: Replication of retrovirus (NCERT Class 12 Biology, Ch 7 Human Health and Disease): retrovirus with viral RNA core and protein coat → RNA introduced into the animal cell → viral DNA by reverse transcriptase → incorporated into the host genome in the nucleus → new viral RNA → new viruses → infect other cells.

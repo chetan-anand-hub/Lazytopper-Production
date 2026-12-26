@@ -1,0 +1,66 @@
+@e1 2 E U 5
+a1 The meristem (apical and axillary) is best suited.
+a1 Even in a virus-infected plant the meristem is free of virus, so it can be grown in vitro into virus-free plants.
+ref meristem
+@e2 1 E U 5
+a1 A very large number of genetically identical plants (somaclones) can be produced in a short time.
+ref micro-propagation
+@e3 x Find-out (collect information) activity
+@e4 1 E U 6
+t Crystals of Bt toxin produced by some bacteria do not kill the bacteria themselves because –
+o bacteria are resistant to the toxin | toxin is immature | toxin is inactive | bacteria encloses toxin in a special sac
+= c
+w In the bacterium the protein is an inactive protoxin; it is activated only by the alkaline pH of the insect gut.
+ref protoxin
+@e5 3 E U 7
+a1 Transgenic bacteria are bacteria that carry and express a foreign gene introduced by recombinant DNA technology.
+a1 Example: E. coli carrying DNA sequences for the A and B chains of human insulin.
+a1 The two chains are produced separately, extracted and joined by disulphide bonds to give human insulin.
+ref disulfide bonds
+@e6 5 M V 6
+a1 Advantages: tolerance to abiotic stresses and less reliance on chemical pesticides.
+a1 Lower post-harvest losses and more efficient use of minerals.
+a1 Better nutritional value, for example golden rice.
+a1 Disadvantages: possible unpredictable effects on other organisms and ecosystems, and risk of transfer of genes to wild relatives or resistance in pests.
+a1 Safety concerns, patents and costly seed; hence approval by GEAC is needed.
+ref geac
+ref post-harvest
+@e7 3 E U 6
+a1 Cry proteins are insecticidal proteins coded by cry genes.
+a1 They are produced by Bacillus thuringiensis.
+a1 The cry genes have been put into crops such as Bt cotton and Bt corn, which then resist insects and need less insecticide.
+ref bacillus thuringiensis
+ref cry
+@e8 5 E U 3
+a1 Gene therapy is the correction of a gene defect by delivering a normal gene into a person's cells or tissues.
+a1 ADA deficiency is caused by deletion of the gene for adenosine deaminase, needed by the immune system.
+a1 Lymphocytes from the patient's blood are grown in culture.
+a1 A functional ADA cDNA is introduced with a retroviral vector and the cells are returned; as they are not immortal, infusions are repeated.
+a1 Introducing the gene from marrow cells into early embryonic cells could give a permanent cure.
+ref retroviral
+ref adenosine deaminase
+@e9 5 M C 3
+t Digrammatically represent the experimental steps in cloning and expressing an human gene (say the gene for growth hormone) into a bacterium like E. coli?
+fig Flow chart of cloning a human gene in E. coli
+draw NCERT Class 12 Biology Ch 9, Figure 9.1 (formation of recombinant DNA and cloning in a host), extended as a flow chart: gene isolation, restriction cut, ligation into plasmid, transformation of E. coli, selection, bioreactor, purified growth hormone.
+a1 Diagram: flow chart: human DNA → gene isolated → plasmid cut → ligation → recombinant plasmid → E. coli → selection → bioreactor → purified hormone.
+a1 Isolate the gene (or its cDNA) and cut it and the plasmid with the same restriction enzyme.
+a1 Join them with DNA ligase to make a recombinant plasmid.
+a1 Transform competent E. coli (CaCl₂ and heat shock) and select recombinants using markers.
+a1 Grow the clone in a bioreactor, induce expression, then purify the growth hormone (downstream processing).
+ref human
+c Designs an experimental procedure
+@e10 3 H C 6
+a1 Seed oil is made of triglycerides formed from glycerol and fatty acids by specific enzymes.
+a1 Identify the gene for a key enzyme of this pathway.
+a1 Silence or knock it out using recombinant DNA methods such as antisense RNA or RNAi, so the seeds make little oil.
+ref rnai
+c Applies rDNA ideas to a new problem
+@e11 x Internet-based find-out activity
+@e12 2 M U 4
+a1 Yes. Blood contains proteases (for example thrombin and other clotting and complement proteins, mostly in inactive forms).
+a1 It also contains nucleases that degrade free DNA and RNA.
+ref protein
+note answered from general biology; NCERT does not discuss it directly
+pin key-doubtful not covered directly in the NCERT chapter
+@e13 x Internet-based find-out activity

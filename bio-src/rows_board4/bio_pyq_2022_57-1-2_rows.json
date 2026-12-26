@@ -1,0 +1,98 @@
+[
+ {
+  "id": "C12B-PYQ-2022-57-1-2-02",
+  "source": "board",
+  "qNo": "Q2",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Mention the two types of acquired immune responses present in our body. Give one major role of each.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] Humoral immune response.",
+   "[½ mark] It works through antibodies in the blood against pathogens.",
+   "[½ mark] Cell-mediated immune response.",
+   "[½ mark] T-cells identify non-self cells, as in rejection of a graft."
+  ],
+  "finalAnswer": "Humoral immune response. It works through antibodies in the blood against pathogens. Cell-mediated immune response. T-cells identify non-self cells, as in rejection of a graft."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-2-04",
+  "source": "board",
+  "qNo": "Q4",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Name the source organism (scientific name) that produces statins. Mention its use in medical field and how does it act.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] Monascus purpureus (a yeast).",
+   "[½ mark] Statins are used as blood cholesterol lowering agents.",
+   "[½ mark] They inhibit the enzyme responsible for the synthesis of cholesterol."
+  ],
+  "finalAnswer": "Monascus purpureus (a yeast). Statins are used as blood cholesterol lowering agents. They inhibit the enzyme responsible for the synthesis of cholesterol."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-2-07",
+  "source": "board",
+  "qNo": "Q7",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population growth",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) What does the equation dN/dt = rN express in terms of population growth?\n(b) Write the significance of 'r' in a population survey.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[1 mark] (a) It expresses exponential (geometric) growth.",
+   "[1 mark] (b) 'r' is the intrinsic rate of natural increase.",
+   "[1 mark] It is used to assess the impact of biotic and abiotic factors on population growth."
+  ],
+  "finalAnswer": "(a) It expresses exponential (geometric) growth. (b) 'r' is the intrinsic rate of natural increase. It is used to assess the impact of biotic and abiotic factors on population growth."
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-2-11",
+  "source": "board",
+  "qNo": "Q11",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Biotechnology in health: molecular diagnosis",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "(i) Name three molecular diagnostic techniques for diagnosis of a disease.\n(ii) List three advantages of molecular diagnostic techniques over conventional method of diagnosis.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "session": "2022",
+  "solutionSteps": [
+   "[½ mark] (i) Recombinant DNA technology.",
+   "[½ mark] Polymerase chain reaction (PCR).",
+   "[½ mark] ELISA.",
+   "[½ mark] (ii) Early diagnosis, before symptoms appear.",
+   "[½ mark] Effective treatment of the disease.",
+   "[½ mark] Identification of genetic disorders and understanding of pathophysiology."
+  ],
+  "finalAnswer": "(i) Recombinant DNA technology. Polymerase chain reaction (PCR). ELISA. (ii) Early diagnosis, before symptoms appear. Effective treatment of the disease. Identification of genetic disorders and understanding of pathophysiology."
+ }
+]

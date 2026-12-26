@@ -3,7 +3,7 @@
   "id": "C12B-LT-HHD-001",
   "marks": 1,
   "format": "MCQ",
-  "questionText": "The graph shows the evening body temperature of three patients. For which patient would a doctor first ask for a Widal test?",
+  "questionText": "The graph shows the evening body temperature of three patients. (The data are imaginary.) For which patient would a doctor first ask for a Widal test?",
   "options": [
    "Patient P",
    "Patient Q",
@@ -16,10 +16,10 @@
   "id": "C12B-LT-HHD-002",
   "marks": 1,
   "format": "MCQ",
-  "questionText": "The graph shows the number of cases of four diseases in a village in the year before and the year after one health programme. Which programme was most likely carried out? (The data are imaginary.)",
+  "questionText": "The graph shows the number of cases of four diseases in a village in the year before and the year after one health programme. (The data are imaginary.) Which programme was most likely carried out?",
   "options": [
    "Spraying insecticide in ditches and drains",
-   "Fixing fine wire mesh on doors and windows",
+   "Fixing fine wire mesh on the doors and windows of houses",
    "Safe disposal of excreta and clean drinking water",
    "Advice to keep away from closed, crowded places"
   ],
@@ -32,7 +32,7 @@
   "questionText": "A drug kills Plasmodium only inside liver cells. It is given to a person three days after the bite of an infected mosquito, while all the parasites are still in the liver. What is the most likely result?",
   "options": [
    "Fever will come every three to four days as usual.",
-   "Fever will appear, but the RBCs will not rupture.",
+   "Fever will appear as usual, but the RBCs will not rupture.",
    "The parasites will form sporozoites in the liver.",
    "The person will not have the chills and high fever."
   ]
@@ -45,7 +45,7 @@
   "options": [
    "Multiplication of parasites in liver cells",
    "Rupture of the infected red blood cells",
-   "Release of haemozoin into the blood",
+   "Release of haemozoin into the blood from ruptured cells",
    "Attack on fresh red blood cells"
   ]
  },
@@ -65,12 +65,12 @@
   "id": "C12B-LT-HHD-006",
   "marks": 1,
   "format": "MCQ",
-  "questionText": "A student grows human cells in three dishes. A fluid is added to each dish, as named in the graph, and a virus is added one day later. The graph shows the result. What does the fluid added to dish 3 most likely have?",
+  "questionText": "A student grows human cells in three dishes. A fluid is added to each dish, as named in the graph, and a virus is added one day later. (The data are imaginary.) The graph shows the result. What does the fluid added to dish 3 most likely have?",
   "options": [
    "Antibodies made by the infected cells",
    "Interferons made by the infected cells",
    "Phagocytes that destroy the virus",
-   "Weakened virus that acts as a vaccine"
+   "Weakened virus that acts as a vaccine in the dish"
   ],
   "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-006.svg"
  },
@@ -91,7 +91,7 @@
   "id": "C12B-LT-HHD-008",
   "marks": 1,
   "format": "MCQ",
-  "questionText": "A rabbit is injected with antigen A on day 0, and with antigens A and B together on day 40. In the graph, P is the level of antibodies against A, and Q the level of antibodies against B. After day 40, curve Q stays much lower than P because",
+  "questionText": "A rabbit is injected with antigen A on day 0, and with antigens A and B together on day 40. In the graph, P is the level of antibodies against A, and Q the level of antibodies against B. (The data are imaginary.) After day 40, curve Q stays much lower than P because",
   "options": [
    "antigen B is a weaker poison than antigen A.",
    "the antibodies against A destroy antigen B.",
@@ -108,7 +108,7 @@
   "options": [
    "he has too few helper T-cells to help his B-cells.",
    "his B-cells have been changed into macrophages.",
-   "his antibodies are used up in killing the virus.",
+   "his antibodies are all used up in killing the virus in his blood.",
    "HIV has destroyed the antigen in the vaccine."
   ]
  },
@@ -116,7 +116,7 @@
   "id": "C12B-LT-HHD-010",
   "marks": 1,
   "format": "MCQ",
-  "questionText": "To find the cause of a boy's allergy, small doses of different substances are put into his skin. The graph shows the swelling at each spot after some minutes. Why are salt water and histamine also used?",
+  "questionText": "To find the cause of a boy's allergy, small doses of different substances are put into his skin. The graph shows the swelling at each spot after some minutes. (The data are imaginary.) Why are salt water and histamine also used?",
   "options": [
    "To treat the swelling caused by the dust mite",
    "To make the boy immune to the dust mite",
@@ -154,7 +154,7 @@
   "id": "C12B-LT-HHD-013",
   "marks": 1,
   "format": "MCQ",
-  "questionText": "Two kinds of human cells, P and Q, are grown in similar dishes. The graph shows the number of cells. Which conclusion is correct?",
+  "questionText": "Two kinds of human cells, P and Q, are grown in similar dishes. The graph shows the number of cells. (The data are imaginary.) Which conclusion is correct?",
   "options": [
    "Q has lost contact inhibition; P has not.",
    "P has lost contact inhibition; Q has not.",
@@ -167,34 +167,34 @@
   "id": "C12B-LT-HHD-014",
   "marks": 1,
   "format": "MCQ",
-  "questionText": "A CT scan shows a lump in the lung of a patient. The doctor wants to know whether the cells of the lump are cancerous. Which test should come next?",
+  "questionText": "The table shows the findings in four patients. (The data are imaginary.)\nPatient | CT scan | Cells of the tissue or blood under the microscope\nP | lump of 5 cm in the arm | like normal cells, all inside a covering\nQ | lump of 1 cm in the lung | abnormal, rapidly dividing cells among normal tissue\nR | lump of 3 cm in the neck | like normal cells, none in the tissue around\nS | no lump | very high count of abnormal white cells in blood and bone marrow\nWhich patients have cancer?",
   "options": [
-   "An MRI scan of the same lung",
-   "A blood test for antibodies to HIV",
-   "A biopsy of a piece of the lump",
-   "An X-ray of the chest from the side"
+   "P and R only",
+   "Q only",
+   "Q and S only",
+   "P, Q and R only"
   ]
  },
  {
   "id": "C12B-LT-HHD-015",
   "marks": 1,
   "format": "MCQ",
-  "questionText": "A certain virus carries no cancer-causing gene of its own. When its DNA joins the DNA of a normal cell next to one particular gene of the cell, that gene becomes very active and the cell turns cancerous. The gene of the cell is",
+  "questionText": "A student compares four cultures of the same human cells. G is a gene of these cells. (The data are imaginary.)\nCulture | Treatment | Activity of gene G | Growth of cells\n1 | none | 1 | normal\n2 | viral DNA joined far from G | 1 | normal\n3 | viral DNA joined next to G | 40 | uncontrolled\n4 | X-rays that damaged the DNA near G; no virus | 35 | uncontrolled\nThe best description of gene G is",
   "options": [
-   "a viral oncogene.",
-   "a gene for an antibody.",
-   "a gene for interferon.",
-   "a proto-oncogene."
+   "a viral oncogene brought by the virus.",
+   "a gene that only infected cells have.",
+   "a gene that stops cells from dividing.",
+   "a proto-oncogene of the normal cell."
   ]
  },
  {
   "id": "C12B-LT-HHD-016",
   "marks": 1,
   "format": "MCQ",
-  "questionText": "The graph shows the dose of a drug that a person needs to get the same feeling after some weeks of daily use. The best explanation for the change is that",
+  "questionText": "The graph shows the dose of a drug that a person needs to get the same feeling after some weeks of daily use. (The data are imaginary.) The best explanation for the change is that",
   "options": [
    "the receptors now respond only to higher doses.",
-   "the receptors now respond to much lower doses.",
+   "the receptors now respond even to much lower doses.",
    "the body now makes this drug on its own.",
    "the drug no longer reaches the receptors."
   ],
@@ -204,24 +204,24 @@
   "id": "C12B-LT-HHD-017",
   "marks": 1,
   "format": "MCQ",
-  "questionText": "Two runners have the same age and training, but one of them smokes. He becomes breathless much sooner. Which effect of smoking explains this directly?",
+  "questionText": "Two runners have equal amounts of haemoglobin. If no carbon monoxide were present, 100 mL of the blood of each could carry 20 mL of oxygen. In runner P, who does not smoke, 1% of the haemoglobin is bound to carbon monoxide; in runner Q, a smoker, 9% is. (The data are imaginary.) How much less oxygen can 100 mL of Q's blood carry than that of P?",
   "options": [
-   "Nicotine stops the adrenal glands from working.",
-   "Less oxygen is carried bound to haemoglobin.",
-   "Less carbon monoxide is present in the blood.",
-   "Nicotine makes the heart beat more slowly."
+   "0.8 mL",
+   "1.6 mL",
+   "1.8 mL",
+   "8.0 mL"
   ]
  },
  {
   "id": "C12B-LT-HHD-018",
   "marks": 1,
   "format": "MCQ",
-  "questionText": "A woman weightlifter shows a sudden increase in muscle bulk. Her voice has become deep, hair is growing on her face, and her menstrual cycles are abnormal. She has most likely misused",
+  "questionText": "A sports body tests four male athletes twice, six months apart. The changes are given below. (The data are imaginary.)\nAthlete | Muscle mass | Sperm count | Urine passed in the last two days\nP | + 1 kg | no change | normal\nQ | + 9 kg | falls to one-fifth | normal\nR | no change | no change | three times the normal\nS | + 2 kg | no change | normal\nWhich athlete has most likely misused anabolic steroids, and which one diuretics?",
   "options": [
-   "cannabinoids.",
-   "diuretics.",
-   "anabolic steroids.",
-   "barbiturates."
+   "P and Q, in this order",
+   "R and Q, in this order",
+   "Q and R, in this order",
+   "S and R, in this order"
   ]
  },
  {
@@ -232,7 +232,7 @@
   "options": [
    "has yeast cells that kill the virus.",
    "has ready-made antibodies to the virus.",
-   "has live virus, but in a very small dose.",
+   "has the live virus, but only in a very small dose.",
    "has only an antigenic protein of the virus."
   ]
  },
@@ -264,7 +264,7 @@
   "id": "C12B-LT-HHD-022",
   "marks": 1,
   "format": "AR",
-  "questionText": "Assertion (A): A person who has only a common cold does not have alveoli filled with fluid.\nReason (R): The common cold spreads through droplets from the cough or sneezes of an infected person.",
+  "questionText": "Two patients, M and N, both have fever and cough. (The data are imaginary.)\nPatient | Nose | Alveoli of the lungs (X-ray) | Pathogen found\nM | blocked, running | clear | Rhino virus\nN | normal | filled with fluid | Haemophilus influenzae\nAssertion (A): If the illness becomes severe, the lips and finger nails of N, and not of M, may turn greyish-blue.\nReason (R): The pathogens of both M and N can pass to a healthy person in droplets from a cough.",
   "options": [
    "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
    "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -276,7 +276,7 @@
   "id": "C12B-LT-HHD-023",
   "marks": 1,
   "format": "AR",
-  "questionText": "Assertion (A): Removal of a benign tumour by surgery usually ends the problem.\nReason (R): Cells of a benign tumour travel in the blood and start new tumours in other organs.",
+  "questionText": "Two patients had a tumour removed by surgery. (The data are imaginary.)\nPatient | Size of the tumour | One year after surgery\nP | 6 cm | no tumour anywhere\nQ | 2 cm | tumours of the same kind of cells in liver and lungs\nAssertion (A): The tumour of Q was malignant, though it was smaller than that of P.\nReason (R): The larger a tumour is when it is found, the more likely it is that its cells have already spread, as the table shows.",
   "options": [
    "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
    "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -288,7 +288,7 @@
   "id": "C12B-LT-HHD-024",
   "marks": 1,
   "format": "AR",
-  "questionText": "Assertion (A): A student with HIV should be taught in a separate room so that the infection does not spread to others.\nReason (R): HIV is present in body fluids such as blood of an infected person.",
+  "questionText": "A health team followed people who were in close contact with persons having HIV for five years. (The data are imaginary.)\nKind of contact | People followed | People who became infected\nshared meals and a room | 120 | 0\nshared needles for drugs | 40 | 11\nAssertion (A): These data support the demand that a student with HIV should be kept out of the school hostel.\nReason (R): HIV passes from one person to another in body fluids such as blood.",
   "options": [
    "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
    "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -300,7 +300,7 @@
   "id": "C12B-LT-HHD-025",
   "marks": 2,
   "format": "VSA",
-  "questionText": "In a hostel, 14 of 60 students got typhoid within three weeks. The drinking water was tested and found safe. The cook felt perfectly well, but Salmonella typhi was found in his stools.\n(a) What is such a person called? How did he spread the disease? (1)\n(b) Write two steps the hostel should take at once. (1)"
+  "questionText": "In a hostel, 14 of 60 students got typhoid within three weeks. The drinking water was tested and found safe. The cook felt perfectly well, but Salmonella typhi was found in his stools. (The data are imaginary.)\n(a) What is such a person called? How did he spread the disease? (1)\n(b) Write two steps the hostel should take at once. (1)"
  },
  {
   "id": "C12B-LT-HHD-026",
@@ -332,7 +332,7 @@
   "id": "C12B-LT-HHD-030",
   "marks": 2,
   "format": "VSA",
-  "questionText": "A baby one day old has antibodies against tetanus in its blood, though it has never been given any injection. Its mother was vaccinated against tetanus during the pregnancy.\n(a) How did the baby get these antibodies? Name this type of immunity. (1)\n(b) Why must the baby still be vaccinated against tetanus later? (1)"
+  "questionText": "A baby has antibodies against tetanus at birth, though it has never been given any injection. Its mother was vaccinated during the pregnancy. The table shows the level in the baby's blood; the protective level is 10 units. (The data are imaginary.)\nAge (months) | 0 | 1 | 2 | 3 | 4\nAntibody level (units) | 60 | 30 | 15 | 7 | 3\n(a) Name the type of immunity the baby has. How do the data show that the baby is not making these antibodies itself? (1)\n(b) By what age should the first dose of the vaccine be given? Why will the vaccine protect for longer than the mother's antibodies? (1)"
  },
  {
   "id": "C12B-LT-HHD-031",
@@ -369,7 +369,7 @@
   "id": "C12B-LT-HHD-036",
   "marks": 3,
   "format": "SA",
-  "questionText": "The graph shows the rainfall and the number of dengue cases in a town from June to December. (The data are imaginary.)\n(a) Name the vector of dengue. Name one more disease that the same vector can spread. (1)\n(b) The rain is heaviest in July and August, but the cases are highest in September. Suggest a reason. (1)\n(c) In which months should the town work hardest to prevent dengue? Suggest one step for homes and one for the town. (1)",
+  "questionText": "The graph shows the rainfall and the number of dengue cases in a town from June to December. (The data are imaginary.)\n(a) Name the vector of dengue. Name one more disease that the same vector can spread. (1)\n(b) The rain is heaviest in July and August, but the cases are highest in September. Suggest a reason. (1)\n(c) In which months, before the peak, should the town work hardest to prevent dengue? Suggest one step for homes and one for the town. (1)",
   "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-036.svg"
  },
  {
@@ -382,7 +382,7 @@
   "id": "C12B-LT-HHD-038",
   "marks": 3,
   "format": "SA",
-  "questionText": "The table shows the lymphocytes in the blood of two children who fall ill very often.\nChild | B-lymphocytes | T-lymphocytes\nP | absent | normal\nQ | normal | absent\n(a) Which child would reject a skin graft from an unrelated person? Give a reason. (1)\n(b) Both children have very few antibodies in the blood. Explain the reason in each child. (1)\n(c) In which child is the thymus likely to be defective? Explain. (1)"
+  "questionText": "The table shows the lymphocytes in the blood of two children who fall ill very often. (The data are imaginary.)\nChild | B-lymphocytes | T-lymphocytes\nP | absent | normal\nQ | normal | absent\n(a) Which child would reject a skin graft from an unrelated person? Give a reason. (1)\n(b) Both children have very few antibodies in the blood. Explain the reason in each child. (1)\n(c) In which child is the thymus likely to be defective? Explain. (1)"
  },
  {
   "id": "C12B-LT-HHD-039",
@@ -453,14 +453,14 @@
   "id": "C12B-LT-HHD-047A",
   "marks": 4,
   "format": "CASE",
-  "questionText": "Read the following passage and answer the questions that follow.\nMice of one inbred strain are genetically alike. Pieces of skin were grafted on mice of strain A. The figure shows how long each graft survived. Grafts 2, 3 and 4 were made one after another on the same mouse; graft 1 was made on another mouse.\n(a) Why did graft 1 survive? (1)\n(b) Why was graft 3 rejected sooner than graft 2, though both came from strain B? (1)\n(c) What does graft 4 show about the immune response? Which cells are mainly responsible for rejection of the grafts, and what is this type of immunity called? (2)",
+  "questionText": "Read the following passage and answer the questions that follow.\nMice of one inbred strain are genetically alike. Pieces of skin were grafted on mice of strain A. The figure shows how long each graft survived. Grafts 2, 3 and 4 were made one after another on the same mouse; graft 1 was made on another mouse. (The data are imaginary.)\n(a) Why did graft 1 survive? (1)\n(b) Why was graft 3 rejected sooner than graft 2, though both came from strain B? (1)\n(c) What does graft 4 show about the immune response? Which cells are mainly responsible for rejection of the grafts, and what is this type of immunity called? (2)",
   "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-047A.svg"
  },
  {
   "id": "C12B-LT-HHD-047B",
   "marks": 4,
   "format": "CASE",
-  "questionText": "Read the following passage and answer the questions that follow.\nMice of one inbred strain are genetically alike. Pieces of skin were grafted on mice of strain A. The figure shows how long each graft survived. Grafts 2, 3 and 4 were made one after another on the same mouse; graft 1 was made on another mouse.\n(a) Why did graft 1 survive? (1)\n(b) Why was graft 3 rejected sooner than graft 2, though both came from strain B? (1)\n(c) A human patient needs a kidney. What two kinds of matching must be done before the transplant? Why will he have to take medicines even after good matching, and what is the danger of these medicines? (2)",
+  "questionText": "Read the following passage and answer the questions that follow.\nMice of one inbred strain are genetically alike. Pieces of skin were grafted on mice of strain A. The figure shows how long each graft survived. Grafts 2, 3 and 4 were made one after another on the same mouse; graft 1 was made on another mouse. (The data are imaginary.)\n(a) Why did graft 1 survive? (1)\n(b) Why was graft 3 rejected sooner than graft 2, though both came from strain B? (1)\n(c) A human patient needs a kidney. What two kinds of matching must be done before the transplant? Why will he have to take medicines even after good matching, and what is the danger of these medicines? (2)",
   "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-047B.svg"
  },
  {
@@ -491,14 +491,14 @@
   "id": "C12B-LT-HHD-050A",
   "marks": 4,
   "format": "CASE",
-  "questionText": "Read the following passage and answer the questions that follow.\nP and Q were infected with HIV at about the same time. P did not know it and took no treatment. Q was found to be infected during a check-up in the fourth year and has taken anti-retroviral drugs regularly since then. The graph shows the number of helper T-lymphocytes in their blood. (The data are imaginary.)\n(a) Why did the number of helper T-lymphocytes fall in both persons during the first four years? (1)\n(b) From the graph, find about when P began to get other infections often. Why did these infections attack him? (1)\n(c) Q feels healthy in the ninth year and wants to stop the drugs. Advise him, with reasons. (2)",
+  "questionText": "Read the following passage and answer the questions that follow.\nP and Q were infected with HIV at about the same time. P did not know it and took no treatment. Q was found to be infected during a check-up in the fourth year and has taken anti-retroviral drugs regularly since then. The graph shows the number of helper T-lymphocytes in their blood. Other infections become common when this number falls below 200 per mm³. (The data are imaginary.)\n(a) Why did the number of helper T-lymphocytes fall in both persons during the first four years? (1)\n(b) From the graph, find about when P began to get other infections often. Why did these infections attack him? (1)\n(c) Q feels healthy in the ninth year and wants to stop the drugs. Advise him, with reasons. (2)",
   "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-050A.svg"
  },
  {
   "id": "C12B-LT-HHD-050B",
   "marks": 4,
   "format": "CASE",
-  "questionText": "Read the following passage and answer the questions that follow.\nP and Q were infected with HIV at about the same time. P did not know it and took no treatment. Q was found to be infected during a check-up in the fourth year and has taken anti-retroviral drugs regularly since then. The graph shows the number of helper T-lymphocytes in their blood. (The data are imaginary.)\n(a) Why did the number of helper T-lymphocytes fall in both persons during the first four years? (1)\n(b) From the graph, find about when P began to get other infections often. Why did these infections attack him? (1)\n(c) Q wants to know whether he can pass on the virus to others now, and what he should do. Answer him, giving two precautions. (2)",
+  "questionText": "Read the following passage and answer the questions that follow.\nP and Q were infected with HIV at about the same time. P did not know it and took no treatment. Q was found to be infected during a check-up in the fourth year and has taken anti-retroviral drugs regularly since then. The graph shows the number of helper T-lymphocytes in their blood. Other infections become common when this number falls below 200 per mm³. (The data are imaginary.)\n(a) Why did the number of helper T-lymphocytes fall in both persons during the first four years? (1)\n(b) From the graph, find about when P began to get other infections often. Why did these infections attack him? (1)\n(c) Q wants to know whether he can pass on the virus to others now, and what he should do. Answer him, giving two precautions. (2)",
   "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-050B.svg"
  },
  {
@@ -557,7 +557,7 @@
   "id": "C12B-LT-HHD-055",
   "marks": 5,
   "format": "LA",
-  "questionText": "Five patients come to a health centre on the same day.\nPatient | Findings\nP | fever of 39–40 °C for eight days, stomach pain, constipation; Widal test positive\nQ | fever, chills and cough; lips and finger nails greyish-blue; alveoli filled with fluid\nR | dry, scaly, itching patches between the toes; shares socks and towels in a hostel\nS | chills and high fever on every third day; lives near a swamp\nT | muscular pain, anaemia, blockage of the intestinal passage; often eats unwashed vegetables\nFor each patient, name the disease with its pathogen (scientific name or genus), and state how the pathogen most likely reached the patient."
+  "questionText": "Five patients come to a health centre on the same day. (The data are imaginary.)\nPatient | Findings\nP | fever of 39–40 °C for eight days, stomach pain, constipation; Widal test positive\nQ | fever, chills and cough; lips and finger nails greyish-blue; alveoli filled with fluid\nR | dry, scaly, itching patches between the toes; shares socks and towels in a hostel\nS | chills and high fever on every third day; lives near a swamp\nT | muscular pain, anaemia, blockage of the intestinal passage; often eats unwashed vegetables\nFor each patient, name the disease with its pathogen (scientific name or genus), and state how the pathogen most likely reached the patient."
  },
  {
   "id": "C12B-LT-HHD-056",
@@ -569,7 +569,7 @@
   "id": "C12B-LT-HHD-057",
   "marks": 5,
   "format": "LA",
-  "questionText": "(a) Draw a labelled diagram of an antibody molecule. (2)\n(b) A chemical breaks all the S–S bonds of an antibody. How many separate polypeptide chains will be formed, and of what kinds? (1)\n(c) When antibodies are mixed with the bacteria they are specific to, the bacteria are often seen joined in clumps. Explain this with the help of the structure of the molecule. (1)\n(d) A person has plenty of antibodies against the typhoid bacterium. Why do these not protect him from pneumonia? (1)"
+  "questionText": "A student studies an antibody that is specific to a bacterium S. The mass of one antibody molecule is 150 units. (The data are imaginary.)\nTest | Result\n1. All S–S bonds are broken | only two kinds of chains are found, of 25 and 50 units, in equal numbers\n2. Whole antibody is mixed with bacteria S | the bacteria join in clumps\n3. Single arms, cut from the antibody, are mixed with bacteria S | they bind to the bacteria, but no clumps form\n4. Whole antibody is mixed with another bacterium, T | no binding\n(a) How many chains of each kind does one molecule have? Show your working. (1)\n(b) Draw a labelled diagram of the molecule to show these chains and its antigen-binding sites. Mark with an arrow a place where a single cut across the molecule would leave both binding sites on one piece. (2)\n(c) Explain the difference between the results of tests 2 and 3. (1)\n(d) What does test 4 show? A person with this antibody is infected by T. Will the antibody help him? (1)"
  },
  {
   "id": "C12B-LT-HHD-058",

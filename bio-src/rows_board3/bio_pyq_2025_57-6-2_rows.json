@@ -1,5 +1,317 @@
 [
  {
+  "id": "C12B-PYQ-2025-57-6-2-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Translation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Choose the correct option that indicates the enzyme, ribozyme in bacteria that acts as a catalyst.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "28S rRNA",
+   "5·8S rRNA",
+   "26S rRNA",
+   "23S rRNA"
+  ],
+  "answer": "D",
+  "finalAnswer": "23S rRNA",
+  "solutionSteps": [
+   "[1 mark] 23S rRNA is the ribozyme in bacteria. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-02",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q2",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "When a pure tall pea plant (Pisum sativum) with green pod is crossed with dwarf pea plant with yellow pod, how many dwarf pea plants, out of 16, will be produced in F2 generation ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Calculates a phenotype count in a dihybrid cross",
+  "options": [
+   "9",
+   "3",
+   "4",
+   "1"
+  ],
+  "answer": "C",
+  "finalAnswer": "4",
+  "solutionSteps": [
+   "[1 mark] One-fourth of 16, that is 4, will be dwarf. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-03",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q3",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genome, Human and Rice Genome Projects",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Some of the important goals of HGP are given below. Choose the correct goal of HGP.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Identify approximately 20,000 – 30,000 genes in human DNA.",
+   "Determine the sequence of two billion chemical base pairs of human DNA.",
+   "Trace human history and disease associated sequences.",
+   "Address the ethical, legal and social issues that may arise from the project."
+  ],
+  "answer": "D",
+  "finalAnswer": "Address the ethical, legal and social issues that may arise from the project.",
+  "solutionSteps": [
+   "[1 mark] Addressing the ethical, legal and social issues (ELSI). (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-04",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q4",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Inheritance of which of the following traits is shown in the cross given below ?\nXY (Normal man) × XXC (Carrier woman), giving XXC (Carrier daughter), XX (Normal daughter), XY (Normal son) and XCY (Genetic disorders, diseased son).\nChoose the correct option from the following :",
+  "isCompetencyBased": true,
+  "competencyReason": "Infers the inheritance pattern from a cross",
+  "options": [
+   "Autosomal recessive trait",
+   "X-linked dominant trait",
+   "X-linked recessive trait",
+   "Autosomal dominant trait"
+  ],
+  "answer": "C",
+  "finalAnswer": "X-linked recessive trait",
+  "solutionSteps": [
+   "[1 mark] An X-linked recessive trait. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-05",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q5",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Male and female reproductive systems",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Given below are few statements with reference to the human male reproductive system.\n(i) Paired seminal vesicles, prostate gland and bulbourethral gland constitute the male accessory glands.\n(ii) Secretions of the male accessory glands constitute the seminal plasma.\n(iii) Secretions of the bulbourethral glands help in the lubrication of the penis.\n(iv) Enlarged end of the penis is known as foreskin.\n(v) Seminal plasma is rich in fructose, calcium and certain enzymes.\nChoose the option with all true statements from the given options :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i), (ii) and (iv)",
+   "(ii), (iii) and (v)",
+   "(ii), (iv) and (v)",
+   "(i), (iii) and (iv)"
+  ],
+  "answer": "B",
+  "finalAnswer": "(ii), (iii) and (v)",
+  "solutionSteps": [
+   "[1 mark] Statements (ii), (iii) and (v) are true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-06",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q6",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Hardy-Weinberg's principle",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "If a natural population of 60 individuals is in Hardy-Weinberg equilibrium for a gene with two alleles B and b, with the gene frequency of allele B of 0·7, the genotype frequency of Bb will be :",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the Hardy-Weinberg equation",
+  "options": [
+   "0·21",
+   "0·42",
+   "0·48",
+   "0·56"
+  ],
+  "answer": "B",
+  "finalAnswer": "0·42",
+  "solutionSteps": [
+   "[1 mark] 2pq = 2 × 0·7 × 0·3 = 0·42. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-07",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q7",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Structure of DNA and RNA",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In a DNA, the percentage of thymine is 20. What is the percentage of guanine in it ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Applies Chargaff’s rule",
+  "options": [
+   "20%",
+   "40%",
+   "30%",
+   "60%"
+  ],
+  "answer": "C",
+  "finalAnswer": "30%",
+  "solutionSteps": [
+   "[1 mark] A = T = 20%, so G = C = 30%. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-08",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q8",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of endosperm and embryo",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Select the statements that are true for embryo of the flowering plants from the given options.\n(i) The zygote forms a proembryo and subsequently heart-shaped, globular and mature embryo.\n(ii) Most zygotes divide to form embryo only after a certain amount of endosperm is formed.\n(iii) The embryo develops at the micropylar end of the embryo sac.\n(iv) A typical dicotyledonous embryo consists of an embryonal axis and a scutellum.\nChoose the correct option from the following :",
+  "isCompetencyBased": true,
+  "competencyReason": "Evaluates statements on embryo development",
+  "options": [
+   "(i) and (ii)",
+   "(ii) and (iii)",
+   "(iii) and (iv)",
+   "(i) and (iv)"
+  ],
+  "answer": "B",
+  "finalAnswer": "(ii) and (iii)",
+  "solutionSteps": [
+   "[1 mark] (ii) and (iii) are true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-09",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q9",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "HIV and AIDS",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Human Immunodeficiency Virus is a member of the group of viruses known as :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Adenovirus",
+   "Retrovirus",
+   "Rhinovirus",
+   "Nucleopolyhedrovirus"
+  ],
+  "answer": "B",
+  "finalAnswer": "Retrovirus",
+  "solutionSteps": [
+   "[1 mark] HIV is a retrovirus. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-10",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q10",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "The animals that evolved into the first amphibians during evolutionary history were :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Archaeopteryx",
+   "Salamander",
+   "Coelacanth",
+   "Lobefins"
+  ],
+  "answer": "C",
+  "finalAnswer": "Coelacanth",
+  "solutionSteps": [
+   "[1 mark] Scheme key: Coelacanth. (authored)"
+  ],
+  "keyNote": "Official CBSE key differs: the scheme gives only (C) Coelacanth, but NCERT says the lobefins evolved into the first amphibians, so (D) is also correct.",
+  "notes": "NCERT names the coelacanth as one of the lobefins that evolved into the first amphibians.",
+  "pinEligible": false,
+  "pinNote": "two-correct-options"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-11",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q11",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Cloning vectors",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Remembering",
+  "questionText": "The cloning site present in the rop site of E. coli cloning vector pBR322 is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Pvu II",
+   "Pst I",
+   "EcoR I",
+   "BamH I"
+  ],
+  "answer": "A",
+  "finalAnswer": "Pvu II",
+  "solutionSteps": [
+   "[1 mark] Pvu II lies in the rop region. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-6-2-13",
   "source": "board",
   "session": "2025",
@@ -89,6 +401,34 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-6-1-13; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-6-2-16",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q16",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Apomixis, parthenocarpy and polyembryony",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Assertion (A) : In some species of asteraceae and grasses, seeds are formed without fertilization.\nReason (R) : Formation of fruit without fertilization is called parthenocarpy.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "B",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both true, but R does not explain A. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-6-2-17",
   "source": "board",
   "session": "2025",
@@ -112,8 +452,7 @@
   ],
   "finalAnswer": "6; 10 bp per turn, 0·34 nm apart; base stacking.",
   "figure": "double-stranded DNA segment of four base pairs (A–T, T–A, G–C, C–G) showing sugars, phosphates, hydrogen bonds and 5′ and 3′ ends",
-  "figurePage": 13,
-  "notes": "Same printed question as C12B-PYQ-2025-57-6-1-20; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-6-1-20; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-6-1-20."
  },
  {
   "id": "C12B-PYQ-2025-57-6-2-18",
@@ -351,6 +690,28 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-6-1-23; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-6-2-25",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q25",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex determination in humans, birds and honey bee",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Answer the following questions with respect to the sex determination mechanism in birds :\n(a) Name the type of heterogamety observed in most birds.\n(b) If the birds have 18 pairs of autosomal chromosomes and a pair of sex chromosomes, fill in the blanks (i), (ii), (iii) and (iv) : (i) total number of autosomes in a male bird (diploid cell), (ii) type of sex chromosomes in a male bird, (iii) total number of autosomes in a female bird (diploid cell), (iv) type of sex chromosomes in a female bird. (Use symbols Z and W for sex chromosomes.)",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the sex determination mechanism to a given chromosome number",
+  "finalAnswer": "Female heterogamety; male 36 + ZZ, female 36 + ZW.",
+  "solutionSteps": [
+   "[1 mark] (a) Female heterogamety (ZW).",
+   "[2 marks] (b) (½ × 4) (i) 36, (ii) ZZ, (iii) 36, (iv) ZW."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-6-2-26",
   "source": "board",
   "session": "2025",
@@ -424,6 +785,31 @@
   ],
   "finalAnswer": "Rosie's milk with alpha-lactalbumin feeds babies better; α-1-antitrypsin treats emphysema.",
   "notes": "Same printed question as C12B-PYQ-2025-57-6-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-29",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q29",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million) ? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2 ? State the correlation between the two.\n(c) (i) Give the scientific name of (p) shown in Table No. 1.\nOR\n(c) (ii) Give the scientific name of (q) shown in Table No. 1.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets data from a drug use infographic",
+  "finalAnswer": "Treatment gap and rising use; needle sharing spreads HIV and hepatitis; Cannabis sativa / Papaver somniferum.",
+  "solutionSteps": [
+   "[1 mark] (a) Any two observations (½ + ½): more men than women were treated (1 in 7 men, 1 in 18 women); 1 in 11 is in treatment; drug users increased by 20% over 10 years; 292 million people used drugs in 2022.",
+   "[2 marks] (b) Sharing of contaminated needles between drug addicts transmits diseases like Hepatitis and HIV (1); both diseases are primarily caused by viruses (1).",
+   "[1 mark] (c)(i) Cannabis sativa OR (c)(ii) Papaver somniferum."
+  ],
+  "figure": "infographic of key drug use figures for 2022 with plants (p) and (q) in Table No. 1 and injection figures in Table No. 2",
+  "figurePage": 21
  },
  {
   "id": "C12B-PYQ-2025-57-6-2-30",
@@ -503,6 +889,52 @@
   "finalAnswer": "Sigmoid curve; dN/dt = rN[(K − N)/K], r intrinsic rate, K carrying capacity.",
   "solutionFigure": "NCERT Class 12 Biology, Chapter 11, figure of population growth curve: logistic S-shaped curve with asymptote K.",
   "notes": "Same printed question as C12B-PYQ-2025-57-6-1-33B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-32",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Gene therapy",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Describe the approach of gene therapy used for the treatment of a 4-year-old girl suffering from Adenosine Deaminase Deficiency.\n(ii) What is meant by microprogation ? Name any two important food plants grown commercially (on a large scale) by this method.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Ex vivo gene therapy of lymphocytes with ADA cDNA; micropropagation of tomato, banana, apple.",
+  "solutionSteps": [
+   "[3 marks] (i) Lymphocytes from the patient’s blood are grown in culture outside the body (1); a functional ADA cDNA, using a retroviral vector, is introduced into them (1); they are returned to the patient (1).",
+   "[1 mark] (ii) Micropropagation is the method of producing thousands of plants through tissue culture.",
+   "[1 mark] Any two food plants (½ + ½): tomato, banana, apple or other correct examples."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-32B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q32 OR",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Separation and isolation of DNA",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Describe the technique of a typical agarose gel electrophoresis used for the separation and isolation of DNA fragments.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Separation by size on agarose, ethidium bromide and UV, then elution.",
+  "solutionSteps": [
+   "[3 marks] (1 × 3) DNA fragments are negatively charged and are forced to move towards the anode under an electric field through a medium or matrix; they separate (resolve) according to size through the sieving effect; smaller fragments move farther.",
+   "[1 mark] The separated fragments are visualised after staining with ethidium bromide followed by exposure to UV radiation.",
+   "[1 mark] The bands are cut out from the agarose gel and the DNA is extracted from the gel piece (elution)."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-6-2-33",

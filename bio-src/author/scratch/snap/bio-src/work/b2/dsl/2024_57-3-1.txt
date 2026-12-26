@@ -1,0 +1,298 @@
+## 1 | 1:Development of seed | E R n
+@Q The part of the ovule that develops into protective coats of a seed after fertilization in a typical flowering plant is :
+@O embryo sac ;; nucellus ;; integuments ;; megaspore
+@K C
+@S 1 The integuments of the ovule harden into the protective seed coats.
+## 2 | 5:Structure of DNA | M P y | Uses base pairing rules to count bases
+@Q A DNA fragment has 2000 nucleotides, out of which 140 are Adenine. How many bases does this DNA segment possess that have triple hydrogen bonds between them ?
+@O 280 ;; 860 ;; 1720 ;; 1860
+@K C
+@S 1 A = T = 140, so G + C = 2000 − 280 = 1720 bases, the ones joined by three hydrogen bonds.
+## 3 | 6:Mechanism of evolution | E U n
+@Q During the 1850s in the pre-industrialisation era in England, the expected effect of natural selection on the number of dark-winged moths as compared to white-winged moths was :
+@O more in number ;; less in number ;; both were equal in number ;; both were less in number
+@K B
+@S 1 Before industrialisation the trunks were covered with pale lichens, so dark-winged moths were picked off by predators and were fewer.
+## 4 | 1:Apomixis | E R n
+@Q In which one of the following floral plants are many embryos formed in the seeds without fertilisation of the egg cell ?
+@O Black pepper ;; Mustard ;; Groundnut ;; Citrus
+@K D
+@S 1 Citrus shows apomictic polyembryony: nucellar cells form many embryos without fertilisation.
+## 5 | 4:Incomplete dominance | M P y | Works out the offspring of an incomplete dominance cross
+@Q A Snapdragon plant bearing pink colour flowers is crossed with a Snapdragon plant bearing white colour flowers. The expected phenotypic percentage of the offspring is :
+@O 50% Red : 50% White ;; 25% Red : 50% Pink : 25% White ;; 50% Pink : 50% White ;; 25% Pink : 50% Red : 25% White
+@K C
+@S 1 Rr × rr gives Rr and rr in equal numbers: 50% pink and 50% white.
+## 6 | 4:Chromosomal | E R n
+@Q In which of the given chromosomal disorders does the individual have tall stature with feminised character ?
+@O Klinefelter’s syndrome ;; Down’s syndrome ;; Turner’s syndrome ;; Edwards’ syndrome
+@K A
+@S 1 Klinefelter’s syndrome (47, XXY) gives a tall male with feminised characters.
+## 7 | 6:Origin of life | E R n
+@Q S.L. Miller in 1953, to support the theory of chemical evolution, created conditions in the closed flask that included :
+@O CH₃, O₂, NH₃, H₂O vapour at 1800°C ;; CH₄, H₂, NH₃, H₂O vapour at 800°C ;; CH₄, CO₂, H₂, H₂O vapour at 1800°C ;; CH₄, NH₄, SO₂, H₂O vapour at 800°C
+@K B
+@S 1 Miller used CH₄, H₂, NH₃ and water vapour at 800°C with an electric discharge.
+## 8 | 5:DNA replication | H P y | Works out band ratios after several generations in a new isotope medium
+@Q In an experiment, E. coli is grown in a medium containing ¹⁴NH₄Cl. (¹⁴N is the light isotope of Nitrogen) followed by growing it for six generations in a medium having heavy isotope of nitrogen (¹⁵N). After six generations, their DNA was extracted and subjected to CsCl density gradient centrifugation. Identify the correct density (Light/Hybrid/Heavy) and ratio of the bands of DNA in CsCl density gradient centrifugation.
+@O Hybrid : Heavy, 1 : 16 ;; Light : Heavy, 1 : 31 ;; Hybrid : Heavy, 1 : 31 ;; Light : Heavy, 1 : 05
+@K C
+@S 1 After 6 generations there are 64 molecules from one; 2 keep an original ¹⁴N strand (hybrid) and 62 are heavy: hybrid : heavy = 1 : 31.
+## 9 | 7:Pathogens | E P y | Diagnoses a disease from the listed symptoms
+@Q Which disease is the patient suffering from who is showing symptoms such as sustained high fever (39°C to 40°C), stomach pain, constipation, headache, loss of appetite and weakness ?
+@O Pneumonia ;; Malaria ;; Typhoid ;; Amoebiasis
+@K C
+@S 1 These are the symptoms of typhoid, caused by Salmonella typhi.
+## 10 | 9:Genetic engineering | M R n
+@Q Which native plasmid did Stanley Cohen and Herbert Boyer use for the construction of the first recombinant DNA ?
+@O Salmonella typhimurium ;; Streptococcus pneumoniae ;; Escherichia coli ;; Haemophilus influenzae
+@K A
+@S 1 They linked an antibiotic resistance gene into a native plasmid of Salmonella typhimurium.
+## 11 | 9:Polymerase chain | M U y | Judges primer orientation from drawings
+@Q Which one of the following represents the correct annealing of primers to the DNA to be amplified in the PCR ?
+@O Template 5′→3′ above and 3′→5′ below; a primer 5′–3′ under the left end of the upper strand and a primer 3′–5′ over the right end of the lower strand ;; Template 5′→3′ above and 3′→5′ below; a primer 3′–5′ under the right end of the upper strand and a primer 5′–3′ over the left end of the lower strand ;; Template 3′→5′ above and 5′→3′ below; a primer 3′–5′ under the left end of the upper strand and a primer 5′–3′ over the right end of the lower strand ;; Template 3′→5′ above and 5′→3′ below; a primer 3′–5′ under the right end of the upper strand and a primer 5′–3′ over the left end of the lower strand
+@K B
+@S 1 Each primer must pair antiparallel with its template strand, which is so only in the second drawing.
+@G four drawings, (A) to (D), of two template strands with two short primers paired to them, with 5′ and 3′ ends marked
+@B 9 55,112,325,455
+@T The options are drawings; the option texts here describe them.
+## 12 | 11:Population growth | E U y | Chooses the graph that fits unlimited resources
+@Q The population growth curve applicable for a population growing in a geometric fashion, when the resources are not limiting in the habitat will be :
+@O Graph of population density against time: a horizontal line ;; Graph of population density against time: a straight line rising from the origin ;; Graph of population density against time: a curve rising more and more steeply ;; Graph of population density against time: a curve that rises and then levels off
+@K C
+@S 1 With unlimited resources growth is geometric (exponential), giving a J-shaped curve.
+@G four graphs, (A) to (D), of population density against time with differently shaped lines
+@B 9 55,552,610,915
+@T The options are graphs; the option texts here describe them.
+## 13 | 5:Transcription | M U n
+@AR Primary transcripts in eukaryotes are subjected to splicing to remove the introns. || Primary transcripts contain both exons and introns and the introns are non-functional in eukaryotes.
+@K A
+@S 1 Both are true: the primary transcript carries non-functional introns, which is why splicing removes them.
+## 14 | 7:Adolescence | M U n
+@AR The chronic use of alcohol by a person leads to cirrhosis. || Alcohol addiction at times becomes the cause of mental and financial distress to the entire family of the addicted person.
+@K B
+@S 1 Both are true, but family distress does not explain why chronic alcohol use damages the liver.
+## 15 | 1:Development of endosperm | M U n
+@AR The zygote gives rise to heart-shaped embryo and subsequently proembryo in most angiosperms. || The zygote is present at the micropylar end of the embryo sac and develops into an embryo.
+@K D
+@S 1 A is false (the order is proembryo, then globular and heart-shaped embryo); R is true.
+## 16 | 9:Obtaining the foreign gene | M U n
+@AR The stirrer facilitates the even mixing of oxygen availability in a bioreactor. || Stirred-tank bioreactors generally have a flat base.
+@K C
+@S 1 A is true; R is false: a stirred-tank bioreactor is usually cylindrical or has a curved base to aid mixing.
+## 17 | 3:Birth control | E U n
+@Q Oral contraceptives are widely accepted for controlling the increasing rate of population. Name the two important components of oral contraceptives. Why is ‘Saheli’ considered a preferred contraceptive by women ?
+@S ½ Progestogens.
+@S ½ Progestogen–estrogen combinations (estrogen).
+@S 1 Saheli is a non-steroidal ‘once a week’ pill with very few side effects and high contraceptive value; it is easily available and cheaper (any one).
+@F Progestogen and estrogen; Saheli is a non-steroidal once-a-week pill with few side effects
+@T The scheme lists "Progesterone, Progestogen – Estrogen combination" with ½ x 2.
+## 18 | 7:Vaccines | E U n
+@Q What is a vaccine ? Write the basis on which it acts when administered in the body.
+@S 1 A vaccine is a preparation of antigenic proteins of the pathogen or of inactivated / weakened pathogen.
+@S 1 It works on the memory of the immune system: antibodies produced against these antigens neutralise the pathogenic agents and the body shows a quick (anamnestic) response.
+@F A preparation of antigens or weakened pathogen; acts through immunological memory
+## 19 | 5:Genetic code | M P y | Predicts the effect of codon changes on a given mRNA
+@Q Consider the given data of a hypothetical small portion of mRNA that codes for a functional polypeptide chain and answer the questions that follow :
+mRNA 5′ – UCAUUACCACGAUUCUUUAAAAGA – 3′
+(a) How many amino acids will be formed from the given codons, if substitution of ‘U’ by ‘C’ takes place at the 5th codon ? Explain your answer.
+(b) Write the number of amino acids that would be in the polypeptide synthesised by a similar mRNA as above, where in the fourth codon instead of ‘C’ there is ‘U’. Justify your answer.
+@S 1 (a) 8 amino acids: the code is read in triplets and the substitution does not change the number of triplets (no change in reading frame).
+@S 1 (b) 3 amino acids: the 4th codon (CGA) now reads UGA, a stop codon.
+@F (a) 8 amino acids; (b) 3 amino acids, as the 4th codon becomes the stop codon UGA
+## 20 | 9:Separation and isolation | M N y | Reads electrophoresis set-ups
+@Q With reference to the set-ups (A, B and C) given below, of the electrophoretic separation of a mixture of DNA fragments of varied lengths, answer the questions that follow :
+(a) In which one of the two Set-ups, A or B, would you see the DNA fragments separated and why ? Justify your answer.
+(b) In Set-up C, which one of the two, I / II, are the bands of longer fragments of DNA ? Justify your answer.
+@S ½ (a) Set-up A.
+@S ½ (a) DNA fragments are negatively charged and move towards the anode in the electric field.
+@S ½ (b) I.
+@S ½ (b) Smaller fragments move faster and farther than longer fragments, which stay nearer the wells.
+@F (a) Set-up A, DNA moves to the anode; (b) band I, longer fragments travel less
+@G three gel electrophoresis set-ups A, B and C: A and B with wells, electrodes and direction of current marked; C showing two groups of bands marked I and II
+@B 13 58,618,682,882
+## 21 | 12:Decomposition | M R n
+@Q Write important features of ‘humus’ formed during the decomposition cycle in a terrestrial ecosystem.
+@S 2 Any four (½ each): dark coloured / amorphous / highly resistant to microbial action / decomposes at an extremely slow rate / colloidal / reservoir of nutrients.
+@F Dark, amorphous, colloidal, resistant to microbes, slowly decomposing store of nutrients
+## 21B | 13:Patterns of biodiversity | M U y | Draws and states the species-area relationship
+@Q (i) Graphically represent the relationship between species richness and area on a log-log scale for bats and fishes.
+(ii) Write the equation for the relationship as on a logarithmic scale.
+@S 1 (i) Diagram: species richness against area on log-log scale, a straight line with positive slope, log S = log C + Z log A.
+@S 1 (ii) log S = log C + Z log A.
+@F Straight rising line on log-log axes; log S = log C + Z log A
+@X Species area relationship (NCERT Class 12 Biology, Ch 13 Biodiversity and Conservation): axes species richness and area; rectangular hyperbola S = CAᶻ, and on log scale the straight line log S = log C + Z log A.
+## 22 | 1:Pollen-pistil interaction | M U n
+@Q Draw a longitudinal section of pistil of a flower showing growth of the pollen tube. Label the part :
+(a) through which the pollen tube moves down.
+(b) the cell wherein the pollen tube releases its contents.
+@S 1 Diagram: L.S. of pistil with pollen germinating on the stigma and the pollen tube growing down through the style into the ovule.
+@S 1 (a) Label: style (or stigma).
+@S 1 (b) Label: synergid.
+@F L.S. of pistil with pollen tube; tube passes down the style and releases its contents into a synergid
+@X Longitudinal section of a flower (pistil) showing path of pollen tube growth (NCERT Class 12 Biology, Ch 1): stigma, style, ovary, ovule, micropyle, pollen tube, synergid.
+## 23 | 3:Infertility | M U n
+@Q Explain the IUI and IUT methods of assisted reproductive technologies.
+@S ½ IUI: intra-uterine insemination.
+@S 1 The semen collected from the husband or a healthy donor is artificially introduced into the vagina or uterus of the female.
+@S ½ IUT: intra-uterine transfer.
+@S 1 The embryo with more than 8 blastomeres is transferred into the uterus of the female.
+@F IUI places semen in the female tract; IUT transfers an embryo of more than 8 blastomeres into the uterus
+## 24 | 4:Mendelian inheritance | H N y | Deduces parental genotypes from progeny ratios
+@Q Three crosses were carried out in pea plants with respect to flower colour violet/white (V/v) and flower position axial/terminal (A/a). Study in the table the crosses ‘a’, ‘b’ and ‘c’ where parental phenotypes and their F₁ progeny phenotypes are given.
+Parental plants (Phenotypes) | F₁ Progeny (Phenotypes)
+(a) Violet, axial × white, axial | 6/16 white, axial; 2/16 white, terminal; 6/16 violet, axial; 2/16 violet, axial
+(b) Violet, axial × white, terminal | 1/4 violet, axial; 1/4 violet, terminal; 1/4 white, axial; 1/4 white, terminal
+(c) Violet, axial × violet, axial | 3/4 violet, axial; 1/4 white, axial
+Find the genotypes of each of the parental pairs of crosses ‘a’, ‘b’ and ‘c’.
+@S 1 (a) VvAa × vvAa (violet : white = 1 : 1 and axial : terminal = 3 : 1). (authored)
+@S 1 (b) VvAa × vvaa.
+@S 1 (c) VvAA × VvAA (heterozygous for flower colour, homozygous dominant for position).
+@F (a) VvAa × vvAa; (b) VvAa × vvaa; (c) VvAA × VvAA
+@N the scheme says the parents of cross (a) cannot be found and awards 1 mark to all who attempt it; with the last entry read as "violet, terminal" they are VvAa × vvAa
+@P key-doubtful
+@T The last entry of row (a) is printed "2/16 violet, axial"; it should read "violet, terminal". Stored as printed. In cross (c) only one parent needs to be AA (VvAA × VvAa also fits).
+## 25 | 6:Hardy-Weinberg | M P y | Calculates genotype frequencies and names the mechanism from a drawing
+@Q A population of snakes lived in a desert with brown sand. Study the drawings given below showing the change in the population from ‘one’ to ‘two’ over time and answer the question that follows. Brown snakes and Grey snakes are represented by alleles A/a (Dominant/recessive).
+(a) If the frequency of the recessive trait is 9% in population-one, work out the frequency of homozygous dominant and heterozygous dominant snakes.
+(b) Name the mechanism of evolution that must have operated so that population-two evolved from population-one.
+@S ½ (a) q² = 9% = 0.09, so q = 0.3.
+@S ½ (a) p + q = 1, so p = 0.7.
+@S ½ (a) Homozygous dominant p² = 0.49 (49%).
+@S ½ (a) Heterozygous 2pq = 2 × 0.7 × 0.3 = 0.42 (42%).
+@S 1 (b) Natural selection.
+@F AA 49%, Aa 42%; natural selection
+@G drawings of two snake populations on sand, Population-one and Population-two (labelled Migration of Birds, with birds drawn above), snakes of darker and lighter shades
+@B 19 68,168,646,525
+## 26 | 8:Microbes in energy | M U n
+@Q (i) List two major reasons for using cow-dung in a biogas plant instead of using domestic sewage.
+(ii) Mention one use of the unspent slurry of the biogas plant.
+@S 1 (i) Cow dung has methanogens (Methanobacterium).
+@S 1 (i) Cow dung is rich in cellulosic material, on which the bacteria grow anaerobically and produce large amounts of methane.
+@S 1 (ii) The slurry is used as (organic) manure / fertiliser.
+@F Cow dung brings methanogens and cellulose; spent slurry is manure
+## 26B | 8:Microbes in industrial | M R n
+@Q Name the bioactive molecule and its microbial source generally used by physicians to treat the patients for :
+(i) Myocardial infarction
+(ii) High blood cholesterol level
+(iii) Organ transplantation
+@S ½ (i) Streptokinase.
+@S ½ (i) Source: Streptococcus.
+@S ½ (ii) Statins.
+@S ½ (ii) Source: Monascus purpureus.
+@S ½ (iii) Cyclosporin A.
+@S ½ (iii) Source: Trichoderma polysporum.
+@F Streptokinase (Streptococcus); statins (Monascus purpureus); cyclosporin A (Trichoderma polysporum)
+## 27 | 10:Genetically modified | E U n
+@Q (a) Give the scientific name of the bacteria widely used in biotechnology to create a GM cotton crop resistant to bollworm attacks.
+(b) Explain how GM cotton crop is able to resist insect attacks.
+@S 1 (a) Bacillus thuringiensis.
+@S ½ (b) The GM cotton contains Bt toxin protein, which exists as an inactive protoxin.
+@S ½ (b) Once the bollworm ingests it, the alkaline pH of the gut solubilises the crystals and converts it into the active form.
+@S ½ (b) The activated toxin binds to the surface of the midgut epithelial cells and creates pores.
+@S ½ (b) This causes swelling, lysis and death of the caterpillar.
+@F Bacillus thuringiensis; its protoxin is activated in the insect's alkaline gut and makes pores in midgut cells
+## 28 | 11:Population interactions: mutualism | M U n
+@Q Describe how fig tree and wasp relationship is a spectacular example of mutualism.
+@S 1 The female wasp uses the fruit as an oviposition (egg-laying) site.
+@S 1 It uses the developing seeds within the fruit to nourish its larvae.
+@S 1 The wasp pollinates the fig inflorescence while searching for suitable egg-laying sites.
+@F The fig gives the wasp an egg-laying site and food for larvae; the wasp pollinates the fig
+@T The scheme prints "developing seeds without the fruit"; NCERT says "within the fruit", used here.
+## 29 | 9:Restriction | M P y | Applies restriction sites to a given DNA sequence
+@Q Read the passage given below and answer the questions that follow.
+In recombinant DNA technology, restriction enzymes are used as they recognize and cut DNA within a specific recognition sequence. BamH I is one such restriction enzyme which binds at the recognition sequence 5′ G-G-A-T-C-C 3′ and cleaves this sequence between G and G on each strand, whereas Alu I binds at the recognition sequence 5′ A-G-C-T 3′ and cleaves these sequences between G and C on each strand.
+(a) If Alu I is used to cut the given DNA strand, how many DNA fragments would be formed ? Write the sequence of each fragment formed with its polarity.
+5′ C–C–G–T–A–G–C–T–A–T–C–A–G–C–T–G–G 3′
+3′ G–G–C–A–T–C–G–A–T–A–G–T–C–G–A–C–C 5′
+(b) Which one of the two restriction enzymes BamH I or Alu I will preferably be used on the same given DNA strand to make a recombinant DNA molecule and why ?
+(c) After binding to the two strands of the double helix DNA, where specifically does the restriction enzyme act to cut the two strands of DNA ? Write the specific term used for the specific nucleotide sequences of DNA recognised by a restriction endonuclease.
+OR
+(c) Write the specific sequence of DNA segment recognised by the restriction endonuclease EcoRI.
+@S ½ (a) Three fragments.
+@S ½ (a) 5′-CCGTAG-3′ / 3′-GGCATC-5′; 5′-CTATCAG-3′ / 3′-GATAGTC-5′; 5′-CTGG-3′ / 3′-GACC-5′. (authored)
+@S 1 (b) Alu I, because its recognition site is present in the given sequence and the BamH I site is not.
+@S 1 (c) At the sugar-phosphate backbone. OR (c) 5′-GAATTC-3′ with 1 mark for polarity.
+@S 1 (c) The sequence is called a palindromic sequence / recognition site / restriction site. OR (c) 3′-CTTAAG-5′, 1 mark for the correct sequence.
+@F Three fragments with Alu I; Alu I as BamH I has no site; cuts the sugar-phosphate backbone at a palindromic site (or 5′-GAATTC-3′)
+@T The scheme's fragment sequences for (a) are an image; ours are worked from the given strand.
+## 30 | 11:Population attributes | M N y | Reads two age pyramids with data
+@Q Study the figures given below that depict the comparative age distribution of human populations in Sweden and Rwanda. (International Data Base 2003) and answer the questions that follow :
+(a) What can be inferred from the very broad base of Rwanda’s age pyramid ? Support your answer with the data provided in the figure.
+(b) Sweden has an age distribution that is approximately of the same width near its base as at the apex. What does this indicate ?
+(c) Name the type of age pyramid shown above for Sweden.
+OR
+(c) Name the type of age pyramid shown above for Rwanda.
+@S 1 (a) Rwanda has a rapidly growing (expanding) population / population explosion.
+@S 1 (a) A large number of individuals are in the pre-reproductive age group (for example 0–4 years: 8.2% males and 8.2% females).
+@S 1 (b) The numbers of individuals in the pre-reproductive and post-reproductive age groups are the same.
+@S 1 (c) Declining age pyramid. OR (c) Expanding age pyramid.
+@F Rwanda is rapidly growing, with many pre-reproductive individuals; Sweden declining (scheme), Rwanda expanding
+@G two age pyramids, Sweden and Rwanda, giving the percentage of males and females in each five-year age group from 0-4 to 85+
+@B 23 37,128,562,905
+@P key-doubtful
+@T The scheme calls Sweden's pyramid "declining", but it also says pre- and post-reproductive groups are the same and Sweden's near-uniform pyramid is closer to NCERT's "stable" shape. Scheme's answer kept.
+## 31 | 1:Outbreeding | M U n
+@Q (i) Explain any four devices that flowering plants have developed to encourage cross-pollination.
+(ii) Why do plants discourage self-pollination ? State any one reason.
+@S 1 (i) Pollen release and stigma receptivity are not synchronised (one matures before the other).
+@S 1 (i) Anther and stigma are placed at different positions, so pollen cannot reach the stigma of the same flower.
+@S 1 (i) Self-incompatibility: a genetic mechanism that prevents self-pollen from fertilising the ovules by inhibiting pollen germination or pollen tube growth.
+@S 1 (i) Production of unisexual flowers.
+@S 1 (ii) To prevent inbreeding depression / to have more variation for better adaptation.
+@F Asynchrony, different positions of anther and stigma, self-incompatibility, unisexual flowers; to avoid inbreeding depression
+## 31B | 2:Menstrual cycle | M U n
+@Q Explain the ovarian and uterine events taking place along with the role of pituitary and ovarian hormones, during menstrual cycle in a normal human female under the following phases :
+(i) Follicular phase/proliferative phase
+(ii) Luteal phase/secretory phase
+(iii) Menstrual phase
+@S 1 (i) Uterine: the endometrium regenerates through proliferation under the influence of estrogen from the follicles.
+@S 1 (i) Ovarian: primary follicles grow into Graafian follicles under FSH; the growing follicles secrete estrogens.
+@S 1 (ii) Uterine: the thickness of the endometrium is maintained in the presence of progesterone.
+@S 1 (ii) Ovarian: the ruptured Graafian follicle becomes the corpus luteum, which secretes large amounts of progesterone.
+@S ½ (iii) Uterine: the endometrium breaks down in the absence of progesterone from the corpus luteum.
+@S ½ (iii) Ovarian: primary follicles start maturing and developing under FSH.
+@F Estrogen rebuilds the endometrium as follicles grow; progesterone from the corpus luteum maintains it; its fall brings menstruation
+## 32 | 4:Co-dominance | M U n
+@Q “The influence of both the alleles in a heterozygous state is clearly expressed in codominance.” Explain with the help of inheritance of ABO blood group in humans.
+@S 1 The plasma membrane of red blood cells has sugar polymers protruding from its surface; the kind of sugar is controlled by the gene I.
+@S 1 The gene I has three alleles: Iᴬ, Iᴮ and i.
+@S 1 Iᴬ and Iᴮ produce slightly different forms of the sugar (i produces none).
+@S 1 Iᴬ and Iᴮ are completely dominant over i.
+@S 1 When Iᴬ and Iᴮ are present together (AB group), both express their own sugars: co-dominance.
+@F In IᴬIᴮ both alleles express their sugars, giving blood group AB
+## 32B | 5:Gene expression | M U n
+@Q “A group of genes are regulated and expressed together as a unit in lac operon.”
+(i) Explain the mechanism of switching ‘on’ of the structural genes of lac operon.
+(ii) “Regulation of ‘lac operon’ is referred to be negatively regulated.” Justify giving a reason.
+@S ½ (i) The lac operon has one regulatory gene (i) and three structural genes (z, y, a).
+@S ½ (i) The i gene codes for the repressor.
+@S ½ (i) z codes for β-galactosidase, which hydrolyses lactose into galactose and glucose.
+@S ½ (i) y codes for permease, which increases permeability of the cell to β-galactosides.
+@S ½ (i) The repressor binds to the operator and prevents RNA polymerase from transcribing the operon.
+@S ½ (i) Lactose is the inducer and regulates switching on and off.
+@S ½ (i) The inducer (lactose / allolactose) inactivates the repressor by interacting with it.
+@S ½ (i) RNA polymerase then has access to the promoter and transcription proceeds.
+@S 1 (ii) The repressor binds to the operator to inhibit gene expression, so the regulation is negative.
+@F The inducer inactivates the repressor, so z, y and a are transcribed; negative as the repressor switches genes off
+## 33 | 7:Pathogens | M U n
+@Q (i) Describe the life cycle of Plasmodium from the time it enters the human body till a female Anopheles mosquito bites an infected person.
+(ii) Mention the two events of Plasmodium life cycle that occur within the female Anopheles body.
+@S ½ (i) Plasmodium enters the human body as sporozoites through the bite of an infected female Anopheles.
+@S ½ (i) It first reproduces asexually in liver cells.
+@S ½ (i) It is released into the blood and attacks red blood cells.
+@S ½ (i) It reproduces asexually in the RBCs, which burst.
+@S ½ (i) Sexual stages (gametocytes) develop in RBCs.
+@S ½ (i) The female Anopheles takes up gametocytes with its blood meal.
+@S 1 (ii) Any two: fertilisation of male and female gametocytes.
+@S 1 (ii) Any two: development of sporozoites / their migration to the mosquito's salivary glands.
+@F Sporozoites, liver, RBCs, gametocytes, mosquito; fertilisation and sporozoite formation in the mosquito
+## 33B | 7:Cancer | M U n
+@Q (i) Write two differences between malignant tumor and benign tumor.
+(ii) Explain any three diagnostic techniques for the detection of cancer.
+@S 1 (i) Malignant tumour cells proliferate rapidly and spread to other parts of the body (metastasis); a benign tumour stays confined to its original location.
+@S 1 (i) Malignant tumours invade and damage normal tissues; benign tumours cause little damage.
+@S 1 (ii) Any three with explanation (1 mark each): biopsy and histopathology, a thin section of suspected tissue, blood or bone marrow is stained and examined by a pathologist.
+@S 1 (ii) Radiography (X-rays) / computed tomography, which gives a three-dimensional image of internal organs using X-rays / MRI, strong magnetic fields and non-ionising radiation detect pathological and physiological changes in living tissue.
+@S 1 (ii) Antibodies against specific antigens / molecular biology techniques to detect genes giving inherited susceptibility to certain cancers.
+@F Malignant spreads and damages, benign stays put; biopsy, imaging (X-ray, CT, MRI), antibody or molecular tests

@@ -1,5 +1,346 @@
 [
  {
+  "id": "C12B-PYQ-2025-57-4-3-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA packaging",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "In its extended ‘beads-on-string’ form of chromatin, the ‘string’ in the ‘beads-on-string’ represent :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Linker DNA",
+   "Histones",
+   "NHC proteins",
+   "200 bp of proteins"
+  ],
+  "answer": "A",
+  "finalAnswer": "Linker DNA",
+  "solutionSteps": [
+   "[1 mark] The string is the DNA linking the nucleosomes. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-02",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q2",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Oogenesis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Understanding",
+  "questionText": "Given below are few statements with reference to oogenesis in a human female :\n(i) An unequal division of the primary oocyte forms a large secondary oocyte and a tiny first polar body.\n(ii) A couple of thousands of oogonia are formed within each fetal ovary during embryonic development.\n(iii) Primary oocytes start meiosis-I but it gets arrested temporarily at prophase-I during fetal development.\n(iv) Fertilisation induces the completion of the meiotic division of the secondary oocyte.\n(v) A primary oocyte on meiosis forms an ovum and a polar body.\nChoose the option with all true statements from the given options :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i), (ii), (iv)",
+   "(ii), (iii), (v)",
+   "(ii), (iv), (v)",
+   "(i), (iii), (iv)"
+  ],
+  "answer": "D",
+  "finalAnswer": "(i), (iii), (iv)",
+  "solutionSteps": [
+   "[1 mark] Statements (i), (iii) and (iv) are true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-03",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q3",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Thalassemia and Sickle Cell Anaemia are both caused due to problem in globin molecule synthesis.\nSelect the correct statement :",
+  "isCompetencyBased": true,
+  "competencyReason": "Compares two blood disorders",
+  "options": [
+   "Both are due to a quantitative defect in globin chain synthesis.",
+   "Thalassemia is due to less synthesis of globin molecules.",
+   "Sickle cell anaemia is due to a quantitative problem of globin molecules.",
+   "Both are due to qualitative defect in globin chain synthesis."
+  ],
+  "answer": "B",
+  "finalAnswer": "Thalassemia is due to less synthesis of globin molecules.",
+  "solutionSteps": [
+   "[1 mark] Thalassemia is a quantitative defect: too little globin is made. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-04",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q4",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A pedigree chart in shown below for a disease that is autosomal dominant. The genetic make-up of the first generation is :",
+  "isCompetencyBased": true,
+  "competencyReason": "Infers genotypes from a pedigree",
+  "options": [
+   "AA, Aa",
+   "Aa, aa",
+   "Aa, AA",
+   "Aa, Aa"
+  ],
+  "answer": "B",
+  "finalAnswer": "Aa, aa",
+  "solutionSteps": [
+   "[1 mark] Affected mother Aa and unaffected father aa. (authored)"
+  ],
+  "figure": "three-generation pedigree of an autosomal dominant disease",
+  "figurePage": 7
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-05",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q5",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Allergy in humans is a result of release of the following chemicals from the mast cells :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Histamine and Serotonin",
+   "Adrenaline and Acetylcholine",
+   "Dopamine and Nor-adrenalin",
+   "Endorphins and GABA"
+  ],
+  "answer": "A",
+  "finalAnswer": "Histamine and Serotonin",
+  "solutionSteps": [
+   "[1 mark] Histamine and serotonin. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-06",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q6",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Outbreeding devices",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Select the statements that are true for outbreeding devices in the flowering plants.\n(i) They discourage cross-pollination and ensure self-pollination.\n(ii) They are advantageous as they lead to inbreeding depression.\n(iii) Self-incompatibility prevents self-pollen from fertilising the ovules.\n(iv) To prevent self-pollination in some species pollen release and stigma receptivity are not synchronised.",
+  "isCompetencyBased": true,
+  "competencyReason": "Evaluates statements on outbreeding devices",
+  "options": [
+   "(i) and (ii)",
+   "(ii) and (iii)",
+   "(iii) and (iv)",
+   "(i) and (iv)"
+  ],
+  "answer": "C",
+  "finalAnswer": "(iii) and (iv)",
+  "solutionSteps": [
+   "[1 mark] (iii) and (iv) are true. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-07",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q7",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Human evolution",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The first human-like homonid evolved during human evolution is supposed to be :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Neanderthal man",
+   "Homo habilis",
+   "Homo erectus",
+   "Homo sapiens"
+  ],
+  "answer": "B",
+  "finalAnswer": "Homo habilis",
+  "solutionSteps": [
+   "[1 mark] Homo habilis. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-08",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q8",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Translation",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Use the given information to select the amino acid attached to the 3′ end of tRNA during the process of translation, if the coding strand of the structural gene being transcribed has the nucleotide sequence ‘TCC’.\nCodons for the amino acids : AGG – Arginine, AAG – Lysine, UCC – Serine, GGA – Glycine",
+  "isCompetencyBased": true,
+  "competencyReason": "Derives the codon from the coding strand",
+  "options": [
+   "Arginine",
+   "Lysine",
+   "Serine",
+   "Glycine"
+  ],
+  "answer": "C",
+  "finalAnswer": "Serine",
+  "solutionSteps": [
+   "[1 mark] The mRNA codon is UCC, which codes for serine. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-09",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q9",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Transgenic animals",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The most widely used transgenic animal for testing the safety of vaccine before they are used in humans is :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Rabbits",
+   "Pigs",
+   "Sheep",
+   "Mice"
+  ],
+  "answer": "D",
+  "finalAnswer": "Mice",
+  "solutionSteps": [
+   "[1 mark] Transgenic mice. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-10",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q10",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA replication",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The correct depiction of the experiment performed by Matthew Meselson and Franklin Stahl to prove that DNA replicates semi-conservatively on separation of DNA by centrifugation after 40 minutes is (bands described from the open end of the tube towards its bottom) :",
+  "isCompetencyBased": true,
+  "competencyReason": "Predicts the band pattern after two generations",
+  "options": [
+   "two bands close together near the middle of the tube",
+   "one band at the bottom of the tube",
+   "two bands far apart, one near the open end and one at the bottom",
+   "one band a little below the middle of the tube"
+  ],
+  "answer": "A",
+  "finalAnswer": "two bands close together near the middle of the tube",
+  "solutionSteps": [
+   "[1 mark] After 40 minutes there are equal amounts of hybrid and light DNA: two bands. (authored)"
+  ],
+  "figure": "four centrifuge tubes (A) to (D) showing different DNA band positions",
+  "figurePage": 11,
+  "notes": "The printed options are drawings of tubes; they are described in words here. Same printed question as C12B-PYQ-2025-57-4-2-10; answer, marking points and tags carried from that row."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-11",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q11",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Bioactive molecule statins used for human welfare are derived from :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Trichoderma polysporum",
+   "Monascus purpureus",
+   "Propionibacterium shermanii",
+   "Aspergillus niger"
+  ],
+  "answer": "B",
+  "finalAnswer": "Monascus purpureus",
+  "solutionSteps": [
+   "[1 mark] Monascus purpureus. (authored)"
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-12",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q12",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In a pea plant (Pisum sativum) green pod colour is dominant over yellow pod colour. The expected ratio of phenotypes of the first generation offspring in a cross between both the parents with heterozygous green pod colour will be :",
+  "isCompetencyBased": false,
+  "competencyReason": "Applies a monohybrid cross",
+  "options": [
+   "0 : 1",
+   "1 : 1",
+   "2 : 1",
+   "3 : 1"
+  ],
+  "answer": "D",
+  "finalAnswer": "3 : 1",
+  "solutionSteps": [
+   "[1 mark] A monohybrid cross of heterozygotes gives 3 : 1. (authored)"
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-4-3-13",
   "source": "board",
   "session": "2025",
@@ -116,6 +457,76 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-4-1-15; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-4-3-17",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q17",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The basic scheme of the essential steps involved in the process of recombinant DNA technology is summarized below in the form of a flow diagram. Study the given flow diagram and answer the questions that follow.\nStep-1 : Vector DNA (cut using Restriction Enzyme EcoR I) + Alien DNA (cut using Restriction Enzyme EcoR I), joined by Enzyme A\nStep-2 : Recombinant DNA molecule\nStep-3 : Transfer of recombinant DNA molecule in E. coli (Host)\nStep-4 : Replication of recombinant DNA molecule in E. coli\n(a) Name the enzyme used in Step-1 to join the cut plasmid and alien DNA.\n(b) State the technical term used for Step-3.\n(c) Justify the use of same Restriction Enzyme EcoR I to cut both the vector DNA and the alien DNA.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a flow diagram of rDNA technology",
+  "finalAnswer": "DNA ligase; transformation; same enzyme gives complementary sticky ends.",
+  "solutionSteps": [
+   "[½ mark] (a) DNA ligase.",
+   "[½ mark] (b) Transformation.",
+   "[1 mark] (c) The same enzyme produces complementary overhangs (sticky ends), which help join the two DNA strands through hydrogen bonds."
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-4-2-17; answer, marking points and tags carried from that row."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-18",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q18",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: mutualism",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain how the interaction between sea anemone and clownfish is one of the best examples of commensalism in nature.",
+  "isCompetencyBased": true,
+  "competencyReason": "Explains why an example fits commensalism",
+  "finalAnswer": "Clownfish benefits (protection); sea anemone is unaffected.",
+  "solutionSteps": [
+   "[1 mark] The clownfish gets protection from predators due to the stinging tentacles and so benefits from the sea anemone.",
+   "[1 mark] The sea anemone neither derives any benefit nor is harmed by the clownfish."
+  ],
+  "notes": "Commensalism has no sub-topic label; filed under population interactions. Same printed question as C12B-PYQ-2025-57-4-2-18; answer, marking points and tags carried from that row."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-18B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q18 OR",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Ecological pyramids",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Creating",
+  "questionText": "Correctly depict (also indicate the trophic level) and describe the ecological pyramid of biomass in sea with 40 standing crop of phytoplankton supporting 90 standing crop of zooplankton which further supports 120 small fishes.",
+  "isCompetencyBased": true,
+  "competencyReason": "Constructs a pyramid from data",
+  "finalAnswer": "Inverted pyramid: PP 40, PC 90, SC 120.",
+  "solutionSteps": [
+   "[1 mark] Diagram of an inverted pyramid of biomass: phytoplankton 40 (narrowest, base), zooplankton 90 above, small fishes 120 (widest) on top.",
+   "[1 mark] Correct trophic levels: phytoplankton primary producers, zooplankton primary consumers, fishes secondary consumers."
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-4-2-18B; answer, marking points and tags carried from that row."
+ },
+ {
   "id": "C12B-PYQ-2025-57-4-3-19",
   "source": "board",
   "session": "2025",
@@ -186,6 +597,51 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-4-1-18; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
+  "id": "C12B-PYQ-2025-57-4-3-21",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q21",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Male and female reproductive systems",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Write the function of each of the following :\n(I) Seminal Plasma\n(II) Acrosome of human sperm\n(ii) Differentiate between menarche and menopause.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Seminal plasma nourishes and transports sperm; acrosome enzymes aid entry; menarche is the start and menopause the end of menstruation.",
+  "solutionSteps": [
+   "[½ mark] (i)(I) Any one function: provides nutrition as it is rich in fructose, calcium and enzymes / transport medium for sperm / maintains pH of semen / helps maturation and motility of sperms / lubrication of penis.",
+   "[½ mark] (II) Acrosome is filled with enzymes which help to fertilise the ovum / its secretions help the sperm enter the cytoplasm of the ovum.",
+   "[1 mark] (ii) Any one difference: menarche is the beginning of the first menstrual cycle at puberty; menopause marks the end of the menstrual cycle, around 50 years of age."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-21B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q21 OR",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Apomixis, parthenocarpy and polyembryony",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) How is apomixis different from parthenocarpy ?\n(ii) Why are apples and cashews not called true fruits ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Apomixis forms seeds, parthenocarpy forms fruits without fertilisation; thalamus contributes in apple and cashew.",
+  "solutionSteps": [
+   "[1 mark] (i) Apomixis is production of seeds without fertilisation, whereas parthenocarpy is formation of fruits without fertilisation.",
+   "[1 mark] (ii) Floral parts other than the ovary (the thalamus) also contribute to fruit formation."
+  ]
+ },
+ {
   "id": "C12B-PYQ-2025-57-4-3-22",
   "source": "board",
   "session": "2025",
@@ -207,6 +663,28 @@
   ],
   "finalAnswer": "Clearing the invasive weed restores forage, herbivores and so tigers.",
   "notes": "Same printed question as C12B-PYQ-2025-57-4-1-27; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-23",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q23",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Gregor Mendel used true-breeding pea lines to conduct his hybridisation experiments in garden pea.\n(a) Explain what is meant by true-breeding pea lines.\n(b) State the three important points of law of dominance as proposed by Gregor Mendel.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Stable traits under self-pollination; factors in pairs, one dominant.",
+  "solutionSteps": [
+   "[1½ marks] (a) A true-breeding line is one that, having undergone continuous self-pollination, shows stable trait inheritance and expression for several generations (½ × 3).",
+   "[1½ marks] (b) Characters are controlled by discrete units called factors; factors occur in pairs; in a dissimilar pair one member dominates (dominant) the other (recessive) (½ × 3)."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-4-3-24",
@@ -255,8 +733,7 @@
   ],
   "finalAnswer": "Wind pollination: feathery stigmas trap light, non-sticky pollen; showy petals are not needed.",
   "figure": "flower with feathery stigmas, versatile anthers, ovary and petals labelled",
-  "figurePage": 19,
-  "notes": "Same printed question as C12B-PYQ-2025-57-4-1-26; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-4-1-26; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-4-1-26."
  },
  {
   "id": "C12B-PYQ-2025-57-4-3-26",
@@ -381,6 +858,53 @@
   ],
   "finalAnswer": "Shared needles spread hepatitis B; overdose diseases; latex of Papaver somniferum.",
   "notes": "Same printed question as C12B-PYQ-2025-57-4-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-31",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "HIV and AIDS",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Give the full form of ‘ELISA’. Write the principle on which ELISA test is based.\n(ii) Describe all the methods used to treat or cure Adenosine deaminase deficiency in humans.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Antigen-antibody test; bone marrow transplant, enzyme replacement, gene therapy and early embryonic gene transfer.",
+  "solutionSteps": [
+   "[1 mark] (i) Enzyme Linked Immuno Sorbent Assay (½); principle: antigen-antibody interaction (½).",
+   "[1 mark] (ii) Bone marrow transplantation from a healthy donor.",
+   "[1 mark] Enzyme replacement therapy: functional ADA is given to the patient by injection (½ + ½).",
+   "[1½ marks] Gene therapy: lymphocytes from the patient’s blood are grown in culture; a functional ADA cDNA (using a retrovirus) is introduced into them; they are returned to the patient (½ × 3).",
+   "[½ mark] If the gene isolated from marrow cells producing ADA is introduced into cells at early embryonic stages, it could be a permanent cure."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-31B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q31 OR",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Separation and isolation of DNA",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain the process of separation and isolation of DNA fragments by a typical gel electrophoresis.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Agarose gel electrophoresis, ethidium bromide staining under UV, then elution.",
+  "solutionSteps": [
+   "[4 marks] (½ × 8) DNA fragments are negatively charged; they are forced to move towards the anode under an electric field through an agarose gel matrix; they separate according to size; smaller fragments move farther; they are stained with ethidium bromide; viewed under UV light; they are seen as bright orange bands.",
+   "[1 mark] The separated bands are cut out from the gel and the DNA is extracted by elution (½ + ½)."
+  ]
  },
  {
   "id": "C12B-PYQ-2025-57-4-3-32",
