@@ -14,6 +14,7 @@
  */
 import { useState } from "react";
 import { packChapterLabel, BUNDLE_NAME } from "../../lib/packs/packLabels";
+import { c12PayName } from "../../lib/testSeriesC12/c12PayNames";
 import { fetchAdmin, formatIstDateTime } from "./studentsAdminModel";
 import { adSourceLines, type AdSourceFields } from "./adSourceNames";
 
@@ -190,7 +191,7 @@ export interface PurchaseItem extends WhoFields {
   name: string | null;
   passType: string;
   packTarget: string | null;
-  kind: "premium" | "pack" | "topup" | "other";
+  kind: "premium" | "pack" | "series" | "topup" | "other";
   amountInr: number | null;
   /** GST-EXCL-1: present for an order created at/after 7 Nov 2026 (base + GST = amountInr before any pack credit). */
   baseInr?: number;
@@ -214,7 +215,7 @@ export interface AbandonedItem {
   name: string | null;
   passType: string;
   packTarget: string | null;
-  kind: "premium" | "pack" | "topup" | "other";
+  kind: "premium" | "pack" | "series" | "topup" | "other";
   amountInr: number | null;
   /** GST-EXCL-1: present for an order created at/after 7 Nov 2026 (base + GST = amountInr before any pack credit). */
   baseInr?: number;
@@ -240,6 +241,8 @@ interface Bucket {
 interface WindowTotals {
   premium: Bucket;
   packs: Bucket;
+  /** ADMIN-SERIES-TOTALS-1: Test Series sales, Class 10 and Class 12. Absent on an older server. */
+  series?: Bucket;
   topups: Bucket;
   /** GUEST-ABANDON-1: guest money received but not (yet) on an account. Absent on an older server. */
   guestUnclaimed?: Bucket;
@@ -309,7 +312,7 @@ export interface UnclaimedGuestItem extends WhoFields {
   phoneMasked: string;
   passType: string;
   packTarget: string | null;
-  kind: "premium" | "pack" | "topup" | "other";
+  kind: "premium" | "pack" | "series" | "topup" | "other";
   amountInr: number | null;
   /** GST-EXCL-1: present for an order created at/after 7 Nov 2026 (base + GST = amountInr before any pack credit). */
   baseInr?: number;
@@ -393,7 +396,8 @@ export function productLabel(p: Pick<PurchaseItem, "passType" | "packTarget">): 
     case "topup_149":
       return `Top-up ₹${p.passType.slice(6)}`;
     default:
-      return p.passType || "Unknown product";
+      // ADMIN-SERIES-TOTALS-1: a Class 12 Test Series by its product name.
+      return c12PayName(p.passType) ?? (p.passType || "Unknown product");
   }
 }
 
@@ -405,6 +409,7 @@ const amountWithGst = (r: { amountInr: number | null; baseInr?: number; gstInr?:
     : inr(r.amountInr);
 const line = (w: WindowTotals) =>
   `Premium ${w.premium.count} (${inr(w.premium.inr)}) · Packs ${w.packs.count} (${inr(w.packs.inr)})` +
+  (w.series ? ` · Test Series ${w.series.count} (${inr(w.series.inr)})` : "") +
   (w.topups.count ? ` · Top-ups ${w.topups.count} (${inr(w.topups.inr)})` : "") +
   (w.guestUnclaimed && w.guestUnclaimed.count ? ` · Guest paid, not yet on an account ${w.guestUnclaimed.count} (${inr(w.guestUnclaimed.inr)})` : "");
 
@@ -565,7 +570,7 @@ export default function PurchasesCard({ getToken }: { getToken: () => Promise<st
             {state.data.totals.guestUnclaimedKnown !== undefined && (
               <p className="sa-muted" data-testid="pu-guest-note">
                 {state.data.totals.guestUnclaimedKnown
-                  ? "\"Guest paid, not yet on an account\" is money received from a signed-out checkout that no account holds yet; once it lands on an account it counts under Premium or Packs instead, never both." +
+                  ? "\"Guest paid, not yet on an account\" is money received from a signed-out checkout that no account holds yet; once it lands on an account it counts under Premium, Packs or Test Series instead, never both." +
                     (state.data.totals.guestTruncated ? " May be incomplete: only the first 300 guest orders of a status were read." : "")
                   : "Guest payments not yet on an account could not be read, so they are not in these totals."}
               </p>
