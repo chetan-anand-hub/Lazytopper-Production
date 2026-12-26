@@ -1,0 +1,285 @@
+=== PAGE 1 images=0 drawings=256
+1|Practice Questions – Marking Scheme
+2|Session 2022-23
+3|CLASS XII
+4|BIOLOGY (044)
+5|Q.No Question Marks
+6|SECTION A
+7|1 (b) inhibiting ovulation and implantation 1
+8|2 (c) only Q, R and S 1
+9|3 (b) 30% 1
+10|4 (b) only Q 1
+11|5 (c) reduced levels of oxygen in the blood 1
+12|6 (c) only P and R 1
+13|7 (d) dead organic matter 1
+14|8 (a) only P 1
+15|9 (c) only Q and R 1
+16|10 (b) only P and R 1
+17|11 (b) Q 1
+18|12 (b) productivity 1
+19|Question No. 13 to 16 consist of two statements – Assertion (A) and Reason (R).
+20|Answer these questions selecting the appropriate option given below:
+21|A. Both A and R are true and R is the correct explanation of A
+22|B. Both A and R are true and R is not the correct explanation of A
+23|C. A is true but R is false
+24|D. A is False but R is true
+25|13 (c) A is true, but R is false. 1
+26|14 (d) A is false, but R is true. 1
+27|15 (a) Both A and R are true, and R is the correct explanation for A. 1
+28|16 (d) A is false, but R is true. 1
+29|SECTION B
+30|17 (a) 0.5 marks each for the following: 2
+31|- sterile females with rudimentary ovaries
+32|- short stature and underdeveloped feminine character
+33|(b) 0.5 marks each for the following:
+34|- category: chromosomal disorders/aneuploidy
+35|- cause: failure of segregation of chromatids during cell division cycle
+36|18 1 mark each for the following: 2
+37|(a) Well P contains the uncut vector whereas well Q contains the vector
+38|cut by a restriction enzyme.
+39|(b) The vector in well Q has been cut by a restriction enzyme that has two
+=== PAGE 2 images=0 drawings=77
+40|sites whereas the vector in well R has been cut either by different
+41|enzymes or by one enzyme that has more than two sites.
+42|19 (a) 0.5 marks each for the following: 2
+43|- metastasis
+44|- Pepsin is produced mainly by the stomach cells, so the tumor may have
+45|metastasised from the stomach to the liver.
+46|(b) malignant tumors [0.5 marks]
+47|(c) They will disrupt the normal functioning of the liver cells. [0.5 marks]
+48|[Accept any other valid answer]
+49|20 (a) bone marrow OR preserved embryonic stem cells from Reena's 2
+50|umbilical cord [1 mark]
+51|(b) 0.5 marks each for the following:
+52|- Stem cells are capable of differentiating into all types of tissues and
+53|organs.
+54|- Replacing the damaged nerve cells with healthy nerve cells that have
+55|differentiated from the stem cells can help in treating the diseased
+56|condition.
+57|21 1 mark each for: 2
+58|- dry weight
+59|- Water content, as part of fresh (or wet) weight can be different due to
+60|seasonal or ecosystem variations.
+61|OR
+62|1 mark each for the following:
+63|- Very few decomposers can break down chitin present in the hard outer
+64|coverings, so the decomposition would be slow.
+65|- Soil submergence in marshy areas would lead to anaerobic
+66|decomposition which is slower than aerobic decomposition.
+67|[Accept any other valid answer]
+68|SECTION C
+69|22 (a) 0.5 marks for each of the following: 3
+70|- Menstruation results in breakdown of the endometrial wall of the uterus.
+71|- In case of fertilisation, the foetus needs the endometrial wall as the
+72|womb and so in case of pregnancy continues to sustain and menstruation
+73|does not happen.
+74|(b) 1 mark for each correct answer as follows:
+=== PAGE 3 images=0 drawings=66
+75|- rupture of Graafian follicle
+76|- release of ovum
+77|23 (a) inbreeding depression [1 mark] 3
+78|(b) 1 mark each for correct name and explanation:
+79|- self incompatibility
+80|- The pollen of a plant is not allowed to germinate on the stigma of the
+81|same flower or on a different flower of the same plant due to pollen-pistil
+82|interaction.
+83|24 (a) that DNA is the genetic material and not proteins [1 mark] 3
+84|(b)
+85|- X: 35S amount in supernatant [0.5 marks]
+86|- Y: 32P amount in supernatant [0.5 marks]
+87|- Reason: When agitated in a blender, the bacteriophages separated from
+88|the cells. The supernatant so formed had a high content of 35S but there
+89|was also some 32P which may have not yet transferred their genetic
+90|material to bacterial cells. [1 mark]
+91|25 (a) 0.5 marks for each of the following steps: 3
+92|- q2 = 0.25, so q = 0.5
+93|- p + q = 1
+94|So, p = 1 - 0.5 = 0.5
+95|- So, population that consists of carriers (Ss) = 2pq = 2 x 0.5 x 0.5 = 0.5
+96|- Carrier individuals in a population of 1000 individuals = 0.5 x 1000 =
+97|500 individuals
+98|(b) 0.5 marks for each of the following:
+99|- No, it cannot be used.
+100|- The Hardy-Weinberg principle takes into account only diploid
+101|organisms/organisms with two alleles for a trait.
+102|26 (a) 0.5 marks for each of the following: 3
+103|- reverse transcription of the viral RNA to cDNA.
+104|- this is the only process that is not normally carried out by the animal cell
+105|(b) If the viral DNA continues to stay in the cytoplasm, it can get
+106|degraded by enzymes in the cytoplasm. [1 mark]
+107|(c) If the concentration of antigen/antibodies in the sample used is not
+108|sufficient to give a positive result. [1 mark]
+=== PAGE 4 images=0 drawings=66
+109|[Accept any other valid answer]
+110|OR
+111|1 mark each for the following:
+112|(a) Anaerobic bacteria would not use the oxygen in the wastewater, thus
+113|the BOD would not reduce.
+114|(b) Anaerobic conditions need to be maintained as biogas-producing
+115|bacteria are strict anaerobes.
+116|(c) The slurry will mainly be rich in nitrogen and phosphorus as the
+117|carbon in the sludge would be used in the formation of methane and
+118|carbon dioxide.
+119|27 (a) 0.5 marks for each of the following: 3
+120|- As the bacteria starts to grow, it uses up the oxygen in the system.
+121|- After a while, the oxygen gets used up and anaerobic respiration begins
+122|which leads to the formation of lactic acid, causing a decrease in the pH.
+123|(b) 0.5 marks for identification and 0.5 marks for the reason for any TWO
+124|of the following:
+125|- Oxygen delivery system: After the starter culture is added, oxygen is
+126|also added which will need a delivery system.
+127|- Stirrer: Once oxygen is added, the system would need to be mixed
+128|thoroughly so that oxygen is available throughout the bioreactor.
+129|- Sterilization unit: Milk needs to be sterilised before addition of the
+130|starter culture to remove any other microorganisms already present in it.
+131|[Accept any other valid answer]
+132|28 (a) 1 mark for any ONE of the following reasons such as: 3
+133|- low incident solar radiation results in low productivity
+134|- extremely cold conditions do not favour survival of many species
+135|(b) 1 mark for any ONE of the following reasons such as:
+136|- greater competition between species
+137|- greater climatic variations
+138|- harsh climatic conditions for many species
+139|(c) In cryopreservation, low temperature conditions are used to preserve
+140|biological constructs. [1 mark]
+141|SECTION D
+142|29 (a) 0.5 marks each for the following: 4
+=== PAGE 5 images=0 drawings=79
+143|- parent with purple kernel - Pp
+144|- parent with yellow kernel – pp
+145|(b) Complete answer:
+146|P p
+147|P PP Pp
+148|p Pp pp
+149|- 1 mark for correctly identifying genotypes of the parents in the cross
+150|- 1 mark for drawing the correct Punnett square.
+151|(c) 0.5 marks each for the following:
+152|- genotypic ratio: 1:2:1
+153|OR 1PP:2Pp:1pp
+154|- phenotypic ratio: 3:1
+155|OR 3 plants with purple kernel: 1 plant with yellow kernel
+156|OR
+157|(c) 0.5 marks each for the following:
+158|- test cross with a plant having yellow kernels/homozygous recessive.
+159|- The percentage of dominant and recessive phenotypes in the progeny of
+160|a test cross can help identify the unknown genotype of the parent.
+161|30 (a) 1 mark each for the following: 4
+162|- active immunity
+163|- Since he used matter from lesions, it is likely to be the antigen which
+164|was then inoculated into the boy for protection against cowpox and
+165|building a memory response against smallpox
+166|(b) 0.5 marks each for the following:
+167|- Vaccination can provide active immunity if antigenic proteins of a
+168|pathogen or the inactivated/weakened pathogen (vaccine) are introduced
+169|into the body.
+170|- For example, the COVID-19 vaccine or polio vaccine contains an
+171|antigen that when injected in the body initiates an antibody response.
+172|- Vaccination can also provide passive immunity if pre-formed antibodies
+173|or antitoxins are injected into an individual.
+174|- For example, in case of snake bites, patients are injected with antibodies
+175|against the snake venom.
+176|[Accept any other valid examples]
+=== PAGE 6 images=0 drawings=44
+177|OR
+178|(b) 1 mark each for the following:
+179|- passive immunization
+180|- Passive immunization involves injecting an individual with pre-formed
+181|antibodies rather than the antigen itself which is responsible for the
+182|generation of a memory response.
+183|SECTION E
+184|31 (a) 0.5 marks each for the following: 5
+185|- The viral RNA is isolated and converted to a dsDNA structure.
+186|- The dsDNA so formed is inserted into an appropriate
+187|vector (Agrobacterium or viral vector).
+188|- The vectors are then introduced into the host plant where it transcribes
+189|the mRNA for this gene.
+190|- Whenever the virus infects the plant and injects its RNA into the host
+191|plant, the host plant transcribes the viral RNA.
+192|- The mRNA produced from the vector binds to the transcribed viral
+193|RNA.
+194|- This prevents the viral RNA from being transcribed and therefore
+195|survives in the host plant without infecting the plant.
+196|(b) 1 mark each for the following:
+197|- RNAi or RNA interference
+198|- RNAi helps in in-vitro silencing of a gene/set of genes so that they lose
+199|their function.
+200|OR
+201|(a) 1 mark each for each of the following step explained in a diagram:
+202|- From the amino acid sequence, the gene for growth hormone needs to be
+203|synthesized chemically.
+204|- The gene of interest is cut using a restriction enzyme and the same
+205|restriction enzyme is used to cut the vector within the lac gene.
+206|- The gene obtained is inserted into the vector using a ligase.
+207|- These are transformed into E.coli cells/host cells for production.
+208|(b) 0.5 marks each for the following:
+209|- In recombinants, since the lac gene is inactivated, after insertion of the
+210|gene of interest, it does not produce the β-galactosidase enzyme which
+211|results in colourless colonies when a chromogenic substrate is added.
+212|- In non-recombinants, since the lac gene is still active, it produced the
+213|enzyme β-galactosidase which results in blue colonies when a
+214|chromogenic substrate is added.
+=== PAGE 7 images=0 drawings=33
+215|32 (a) 1 mark for the following: 5
+216|- AUG UAC GGC AUG ACA UGG -
+217|(b) 0.5 marks each for the following:
+218|- yes
+219|- since the mRNA begins with a start codon
+220|[No marks are to be awarded if the reason is not mentioned]
+221|(c) 0.5 marks each for the following:
+222|- MET-TYR-GLY-MET-THR-TRP
+223|- tRNA sequence: UAC
+224|(d) Only methionine will remain in the amino acid sequence as the second
+225|codon will get converted to a stop codon. [1 mark]
+226|[No marks to be awarded if stop codon is not mentioned]
+227|(e) 0.5 marks each for the following:
+228|- point mutation
+229|- guanine is getting converted to another base, thymine, resulting in the
+230|loss of the gene
+231|OR
+232|(a) 1 mark for each of the following:
+233|- man R
+234|- The percentage of similarity of DNA fragments between the child and
+235|the men is highest in man R.
+236|(b) DNA profiling/DNA fingerprinting
+237|(c) 1 mark each for the following:
+238|- Each individual has a unique pattern of mini-satellites or repeated DNA
+239|called VNTRs.
+240|- This can be used to identify an individual using DNA from any body
+241|part/fluid.
+242|(d)
+243|- twins/monozygotic twins [0.5 marks]
+244|- The DNA profiles of men Q and S are the same which is possible only if
+245|they come from the same zygote/if they are identical twins. [1 mark]
+246|33 (a) 0.5 marks for each correct name: 5
+247|- embryo
+248|- endosperm
+=== PAGE 8 images=0 drawings=22
+249|(b) 1 mark for each correct answer:
+250|- The embryo is represented by the entire pea seed.
+251|- The endosperm is consumed by the developing embryo and cannot be
+252|identified as such.
+253|(c) 1 mark each for mentioning the following:
+254|- The pollen grain needs to be transferred to the stigma. Hence, the
+255|smaller size of the male gametophyte makes movement easier.
+256|- The ovule develops into the seed and supports the growing embryo. The
+257|supporting cells provide nourishment to the growing embryo.
+258|OR
+259|(a) 0.5 marks each for the following:
+260|- After 1st meiotic division - 23 chromosomes
+261|- Reason - 1st meiosis/reductional division results in halving of the
+262|chromosome content in the primary spermatocytes.
+263|- After 2nd meiotic division - 23 chromosomes
+264|- Reason - The 2nd meiotic division is similar to mitosis/equational
+265|division where there is no reduction in the number of chromosomes.
+266|[Accept any other valid answer]
+267|(b) (i) formation of the sperm from secondary spermatocytes does not
+268|happen
+269|OR
+270|differentiation of the spermatocyte into head, neck, tail and middle piece
+271|does not happen
+272|(b) (ii) low sperm count
+273|(c)
+274|- degenerate/degrade [0.5 marks]
+275|- Since the secondary oocyte and the ovum retain bulk of the cytoplasm
+276|that contains the nutrients for survival, the polar bodies are not likely to
+277|survive for long and therefore degenerate. [1 mark]

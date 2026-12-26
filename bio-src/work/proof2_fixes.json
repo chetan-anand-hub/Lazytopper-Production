@@ -1,0 +1,618 @@
+[
+ {
+  "id": "C12B-CFPQ1-022",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] (b) Pollen grains are stored (b) in liquid nitrogen at very low temperature conditions",
+  "to": "[1 mark] (b) Pollen grains are stored in liquid nitrogen at very low temperature conditions",
+  "why": "Stray second \"(b)\" in the middle of the step"
+ },
+ {
+  "id": "C12B-CFPQ1-046",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] D. iv) and (v: the placenta is expelled after the baby is delivered and before lactation. (authored)",
+  "to": "[1 mark] D. (iv) and (v): the placenta is expelled after the baby is delivered and before lactation. (authored)",
+  "why": "Broken brackets in the authored step"
+ },
+ {
+  "id": "C12B-CFPQ1-175",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] D. B) and (D) are true and (D) is the reason for (B: a higher BOD means more organic matter, so more polluting potential. (authored)",
+  "to": "[1 mark] D. (B) and (D) are true and (D) is the reason for (B): a higher BOD means more organic matter, so more polluting potential. (authored)",
+  "why": "Broken brackets in the authored step"
+ },
+ {
+  "id": "C12B-CFPQ1-119",
+  "field": "solutionSteps[1]",
+  "from": "[4 marks] Any four: Angiosperms adapt widely, from deserts to rainforests and from high altitudes to water / Flowers and fruits attract diverse pollinators, giving efficient reproduction and genetic variety / Selfand cross-pollination help them thrive in diverse conditions / Co-evolution with pollinators improves pollination / Short life cycles let them reproduce and spread rapidly",
+  "to": "[4 marks] Any four: Angiosperms adapt widely, from deserts to rainforests and from high altitudes to water / Flowers and fruits attract diverse pollinators, giving efficient reproduction and genetic variety / Self and cross-pollination help them thrive in diverse conditions / Co-evolution with pollinators improves pollination / Short life cycles let them reproduce and spread rapidly",
+  "why": "Two words run together"
+ },
+ {
+  "id": "C12B-CFPQ1-081",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] (ii) Frameshift mutation / insertion",
+  "to": "[½ mark] (ii) Insertion mutation (in-frame: one whole codon is added, so the reading frame does not shift) (authored)",
+  "why": "A 3-base insertion at a codon boundary is not a frameshift; the step must not teach the wrong term"
+ },
+ {
+  "id": "C12B-CFPQ1-081",
+  "field": "keyNote",
+  "from": null,
+  "to": "Official CBSE key differs: (b)(ii) also calls the added codon GCU a \"frameshift mutation\"; three added bases do not shift the reading frame, so it is an in-frame insertion.",
+  "why": "Needed once step 4 departs from the printed key"
+ },
+ {
+  "id": "C12B-CFPQ2-075",
+  "field": "questionText",
+  "from": "Kernel colour in wheat ranges from dark red to white depending on the number of dominant alleles in the genotype of the plant as shown below.\nkernel colour | no. of dominant alleles\ndark red | 4\nmedium red | 3\nintermediate red | 2\nlight red | 1\nwhite | 0\nAssuming that a cross is performed between a homozygous dominant male and a homozygous recessive female, answer the questions that follow.\nWhich of the following phenomenon is/are exhibited by alleles coding for kernel colour in wheat?",
+  "to": "Kernel colour in wheat ranges from dark red to white depending on the number of dominant alleles in the genotype of the plant as shown below.\nkernel colour | no. of dominant alleles\ndark red | 4\nmedium red | 3\nintermediate red | 2\nlight red | 1\nwhite | 0\nAssuming that a cross is performed between a homozygous dominant male and a homozygous recessive female, answer the questions that follow.\nWhich of the following phenomenon is/are exhibited by alleles coding for kernel colour in wheat?\nP) co-dominance\nQ) incomplete dominance\nR) polygenic inheritance",
+  "why": "Statements P, Q, R are printed (p. 41) but missing from the row; it cannot be answered without them"
+ },
+ {
+  "id": "C12B-CFPQ2-047",
+  "field": "questionText",
+  "from": "A scientist measured the BOD (biochemical oxygen demand) of water from the following sources.\nkitchen tap\nsewer pipe\nChoose the correct statement.",
+  "to": "A scientist measured the BOD (biochemical oxygen demand) of water from the following sources.\nP) kitchen tap\nQ) sewer pipe\nChoose the correct statement.",
+  "why": "Options speak of samples P and Q; labels lost in the print"
+ },
+ {
+  "id": "C12B-CFPQ2-119",
+  "field": "questionText",
+  "from": "Consider two statements.\nThe capacity to generate a whole plant from any cell is called totipotency.\nAny part of a diseased plant can be cultured in laboratory to recover healthy plants.\nChoose the correct option.",
+  "to": "Consider two statements.\nI. The capacity to generate a whole plant from any cell is called totipotency.\nII. Any part of a diseased plant can be cultured in laboratory to recover healthy plants.\nChoose the correct option.",
+  "why": "Options speak of statements I and II; labels lost in the print"
+ },
+ {
+  "id": "C12B-CFPQ2-037",
+  "field": "questionText",
+  "from": "ELISA is a test used for early detection of an infection.\nWhat components of a disease can be detected using ELISA?\nDescribe the components that can be checked if one wants to identify whether an individual is allergic to pollen or not.\nGiven below is an image of an ELISA test result with two of its cells marked P and Q. A coloured cell indicates a positive result whereas an uncoloured cell is a negative result.\n(c) The colour of P is darker than the colour of Q. What could this possibly indicate?",
+  "to": "ELISA is a test used for early detection of an infection.\n(a) What components of a disease can be detected using ELISA?\n(b) Describe the components that can be checked if one wants to identify whether an individual is allergic to pollen or not.\nGiven below is an image of an ELISA test result with two of its cells marked P and Q. A coloured cell indicates a positive result whereas an uncoloured cell is a negative result.\n(c) The colour of P is darker than the colour of Q. What could this possibly indicate?",
+  "why": "Part labels are lost in the print but the steps use them (same repair as rows 053 and 055)"
+ },
+ {
+  "id": "C12B-CFPQ2-058",
+  "field": "questionText",
+  "from": "State TWO points of similarity between the process of replication and transcription in humans.\nDescribe the fate of the products of replication and transcription with respect to the following:\nlocation of the product/s\nlifespan of the product/s\nIn which phase/s of the cell cycle do these processes occur?",
+  "to": "(a) State TWO points of similarity between the process of replication and transcription in humans.\n(b) Describe the fate of the products of replication and transcription with respect to the following:\nlocation of the product/s\nlifespan of the product/s\n(c) In which phase/s of the cell cycle do these processes occur?",
+  "why": "Part labels are lost in the print but the steps use them (same repair as rows 053 and 055)"
+ },
+ {
+  "id": "C12B-CFPQ2-059",
+  "field": "questionText",
+  "from": "Why is the enzyme ligase not required in DNA amplification using PCR?\nWhat will happen if DNA polymerase is used in PCR? Give a reason to support your answer.\nState one advantage of PCR over DNA replication.\nFor any given sequence of nucleotides, DNA replication is faster than PCR. Justify.",
+  "to": "(a) Why is the enzyme ligase not required in DNA amplification using PCR?\n(b) What will happen if DNA polymerase is used in PCR? Give a reason to support your answer.\n(c) State one advantage of PCR over DNA replication.\n(d) For any given sequence of nucleotides, DNA replication is faster than PCR. Justify.",
+  "why": "Part labels are lost in the print but the steps use them (same repair as rows 053 and 055)"
+ },
+ {
+  "id": "C12B-CFPQ2-062",
+  "field": "questionText",
+  "from": "What are the four properties needed in a molecule to function as genetic material?\nCompare these parameters between the DNA and RNA.",
+  "to": "(a) What are the four properties needed in a molecule to function as genetic material?\n(b) Compare these parameters between the DNA and RNA.",
+  "why": "Part labels are lost in the print but the steps use them (same repair as rows 053 and 055)"
+ },
+ {
+  "id": "C12B-CFPQ2-064",
+  "field": "questionText",
+  "from": "Given below is a DNA sequence.\n5' - TAACGATCGTACATGGAT - 3'\nIdentify the mRNA sequence that is transcribed from this DNA sequence.\nCan this sequence be translated? Give a reason to support your answer.\n[Note: Assume no post-transcriptional and post-translational modifications will take place.]",
+  "to": "Given below is a DNA sequence.\n5' - TAACGATCGTACATGGAT - 3'\n(a) Identify the mRNA sequence that is transcribed from this DNA sequence.\n(b) Can this sequence be translated? Give a reason to support your answer.\n[Note: Assume no post-transcriptional and post-translational modifications will take place.]",
+  "why": "Part labels are lost in the print but the steps use them (same repair as rows 053 and 055)"
+ },
+ {
+  "id": "C12B-CFPQ2-065",
+  "field": "questionText",
+  "from": "What does a translational unit comprise?\nIf a codon CGA that codes for arginine is present on the mRNA after codon AUG, describe how the translation process will be done step-wise.",
+  "to": "(a) What does a translational unit comprise?\n(b) If a codon CGA that codes for arginine is present on the mRNA after codon AUG, describe how the translation process will be done step-wise.",
+  "why": "Part labels are lost in the print but the steps use them (same repair as rows 053 and 055)"
+ },
+ {
+  "id": "C12B-CFPQ2-093",
+  "field": "questionText",
+  "from": "Sickle cell anemia (allele a) is a disorder where the RBCs stretch out and become thin as opposed to the round normal (allele A) RBCs. A person who is homozygous for normal RBCs marries a person who is heterozygous for sickle cell RBCs.\nWhat is the probability of the off-springs to be homozygous for the sickle cell trait?\nBlood from one of the off-springs was checked and the microscopic image of its RBCs is shown below.\nWhat is the genotype of this individual?\n(c) Based on the image shown, explain the type of dominance exhibited by the sickle cell allele?",
+  "to": "Sickle cell anemia (allele a) is a disorder where the RBCs stretch out and become thin as opposed to the round normal (allele A) RBCs. A person who is homozygous for normal RBCs marries a person who is heterozygous for sickle cell RBCs.\n(a) What is the probability of the off-springs to be homozygous for the sickle cell trait?\nBlood from one of the off-springs was checked and the microscopic image of its RBCs is shown below.\n(b) What is the genotype of this individual?\n(c) Based on the image shown, explain the type of dominance exhibited by the sickle cell allele?",
+  "why": "Part labels are lost in the print but the steps use them (same repair as rows 053 and 055)"
+ },
+ {
+  "id": "C12B-CFPQ2-094",
+  "field": "questionText",
+  "from": "Mia's family consists of her grandparents, brother, sister and parents. Her parents are the only off-springs of her paternal and maternal grandparents. She is the only one in her family who has thalassemia. Of her 4 grandparents, her maternal grandmother had thalassemia.\nDescribe the method she can use to analyse the inheritance of thalassemia in her family.\nDraw an illustration to show the pattern of inheritance.\nWhat is the mode of inheritance? Justify your answer.",
+  "to": "Mia's family consists of her grandparents, brother, sister and parents. Her parents are the only off-springs of her paternal and maternal grandparents. She is the only one in her family who has thalassemia. Of her 4 grandparents, her maternal grandmother had thalassemia.\n(a) Describe the method she can use to analyse the inheritance of thalassemia in her family.\n(b) Draw an illustration to show the pattern of inheritance.\n(c) What is the mode of inheritance? Justify your answer.",
+  "why": "Part labels are lost in the print but the steps use them (same repair as rows 053 and 055)"
+ },
+ {
+  "id": "C12B-CFPQ2-095",
+  "field": "questionText",
+  "from": "A roan cattle is an animal that has both red (R) and white (R') hair on its coat.\nConsider that two cows - one pure line for white hair and one pure line for red hair are crossed.\nWhat would be the genotype and phenotype of the F1 and F2 generations?\nWhat kind of dominance does the gene for hair colour exhibit? Give a reason to support your answer.",
+  "to": "A roan cattle is an animal that has both red (R) and white (R') hair on its coat.\nConsider that two cows - one pure line for white hair and one pure line for red hair are crossed.\n(a) What would be the genotype and phenotype of the F1 and F2 generations?\n(b) What kind of dominance does the gene for hair colour exhibit? Give a reason to support your answer.",
+  "why": "Part labels are lost in the print but the steps use them (same repair as rows 053 and 055)"
+ },
+ {
+  "id": "C12B-CFPQ2-098",
+  "field": "questionText",
+  "from": "Given below is the pedigree of a family for a trait.\nIdentify the mode of inheritance of the trait. Give a reason(s) to support your answer.\nChoose the correct answer to complete the following sentence:\nColour blindness is a sex-linked condition. However, a\n(heterozygous/homozygous) | (male/female) will always have normal vision.",
+  "to": "Given below is the pedigree of a family for a trait.\n(a) Identify the mode of inheritance of the trait. Give a reason(s) to support your answer.\n(b) Choose the correct answer to complete the following sentence:\nColour blindness is a sex-linked condition. However, a ______ (heterozygous/homozygous) ______ (male/female) will always have normal vision.",
+  "why": "Part labels are lost in the print but the steps use them (same repair as rows 053 and 055); stray table bar in the blank"
+ },
+ {
+  "id": "C12B-CFPQ2-099",
+  "field": "questionText",
+  "from": "Cystic fibrosis is a condition in which a defective cf gene (consider allele c) produces faulty transport channels that causes mucus to build up in the ducts of different organs leading to vitamin deficiency diseases, respiratory infections and excessive loss of salt through sweat.\nGiven below is a pedigree chart for a family. The great-grandmother, represented as I- 1, suffers from cystic fibrosis.\nIdentify the type of expression of the cystic fibrosis gene. Give a reason to support your answer.\nFrom the pedigree, deduce the pattern of inheritance exhibited by the gene. Justify your answer.\nIdentify the genotypes of II-2 and III-2.",
+  "to": "Cystic fibrosis is a condition in which a defective cf gene (consider allele c) produces faulty transport channels that causes mucus to build up in the ducts of different organs leading to vitamin deficiency diseases, respiratory infections and excessive loss of salt through sweat.\nGiven below is a pedigree chart for a family. The great-grandmother, represented as I- 1, suffers from cystic fibrosis.\n(a) Identify the type of expression of the cystic fibrosis gene. Give a reason to support your answer.\n(b) From the pedigree, deduce the pattern of inheritance exhibited by the gene. Justify your answer.\n(c) Identify the genotypes of II-2 and III-2.",
+  "why": "Part labels are lost in the print but the steps use them (same repair as rows 053 and 055)"
+ },
+ {
+  "id": "C12B-CFPQ1-230",
+  "field": "questionText",
+  "from": "The following table contains values of the population of bacteria growing over time.\nTime (in days) Population (×10⁶ cells/mL)\n0 | 0.5\n2 | 0.6\n4 | 1.0\n7 | 3.2\n9 | 5.2\n11 | 5.3\n14 | 5.3\nBased on the values in the table above,\n(a) Construct a population growth curve.\n(b) Indicate the carrying capacity in the graph.\n(c) Give reason for the position of the carrying capacity.",
+  "to": "The following table contains values of the population of bacteria growing over time.\nTime (in days) | Population (×10⁶ cells/mL)\n0 | 0.5\n2 | 0.6\n4 | 1.0\n7 | 3.2\n9 | 5.2\n11 | 5.3\n14 | 5.3\nBased on the values in the table above,\n(a) Construct a population growth curve.\n(b) Indicate the carrying capacity in the graph.\n(c) Give reason for the position of the carrying capacity.",
+  "why": "Header row has no column bar"
+ },
+ {
+  "id": "C12B-CFPQ1-234",
+  "field": "questionText",
+  "from": "The following table contains values of the population of seals inhabiting Alaska.\nYear Number of seals\n1975 | 1500\n1980 | 3000\n1985 | 5500\n1990 | 7400\n1995 | 7200\n2000 | 7100\n2005 | 7050\n2010 | 7100\n(a) Based on the values in the table above, construct a population growth curve.\n(b) Name and describe the type of growth as seen in the curve plotted.",
+  "to": "The following table contains values of the population of seals inhabiting Alaska.\nYear | Number of seals\n1975 | 1500\n1980 | 3000\n1985 | 5500\n1990 | 7400\n1995 | 7200\n2000 | 7100\n2005 | 7050\n2010 | 7100\n(a) Based on the values in the table above, construct a population growth curve.\n(b) Name and describe the type of growth as seen in the curve plotted.",
+  "why": "Header row has no column bar"
+ },
+ {
+  "id": "C12B-CFPQ1-239",
+  "field": "questionText",
+  "from": "Stratification in ecology refers to the vertical layering of habitat. This layering is dependent on several factors. For example, in an aquatic ecosystem, layers are formed based on the temperature required by organisms.\nWhich of the following is TRUE about the need of organisms that live in the uppermost layer of an ocean ecosystem?\ntemperature requirement oxygen requirement\nP | warmer | high\nQ | colder | high\nR | warmer | low\nS | colder | low",
+  "to": "Stratification in ecology refers to the vertical layering of habitat. This layering is dependent on several factors. For example, in an aquatic ecosystem, layers are formed based on the temperature required by organisms.\nWhich of the following is TRUE about the need of organisms that live in the uppermost layer of an ocean ecosystem?\nOption | temperature requirement | oxygen requirement\nP | warmer | high\nQ | colder | high\nR | warmer | low\nS | colder | low",
+  "why": "Header row has no column bars"
+ },
+ {
+  "id": "C12B-CFPQ1-254",
+  "field": "questionText",
+  "from": "Given below is the approximate percentage content of cellulose, hemicellulose and lignin composition of the same mass of dried grass and coconut husks.\ncellulose hemicellulose lignin\ndried grass | 40% | 40% | 20%\ncoconut husks 25% | 20% | 50%\n(a) Considering ambient climatic conditions, which of these will take longer to decompose and why?\n(b) If these materials are found in marshy soils, would overall decomposition be faster? Justify.",
+  "to": "Given below is the approximate percentage content of cellulose, hemicellulose and lignin composition of the same mass of dried grass and coconut husks.\nMaterial | cellulose | hemicellulose | lignin\ndried grass | 40% | 40% | 20%\ncoconut husks | 25% | 20% | 50%\n(a) Considering ambient climatic conditions, which of these will take longer to decompose and why?\n(b) If these materials are found in marshy soils, would overall decomposition be faster? Justify.",
+  "why": "Table broken: header without bars and a missing bar that shifts the coconut values one column left"
+ },
+ {
+  "id": "C12B-CFPQ2-086",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] ",
+  "to": "[1 mark] Reason: each parent forms 8 types of gametes, so the cross gives 8 × 8 = 64 combinations.",
+  "why": "Empty 1-mark step; the printed reason was dropped"
+ },
+ {
+  "id": "C12B-CFPQ2-011",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] B. only P and R: like sexual reproduction, rDNA technology produces new gene combinations, which needs DNA ligation and leads to genetic variation. (authored)",
+  "to": "[1 mark] B. only P and R: both sexual reproduction and rDNA technology change the genetic make-up and so bring genetic variation; neither makes replication faster, and DNA ligation is a tool of rDNA technology, not something it shares as an outcome with sexual reproduction. (authored)",
+  "why": "The old explanation argued for ligation (S), which the answer excludes, and said nothing for P"
+ },
+ {
+  "id": "C12B-CFPQ2-021",
+  "field": "solutionSteps[4]",
+  "from": "[1 mark] (c) The thermal jacket helps (c) to maintain temperature throughout the process (authored)",
+  "to": "[1 mark] (c) The thermal jacket helps to maintain temperature throughout the process (authored)",
+  "why": "Stray second \"(c)\""
+ },
+ {
+  "id": "C12B-CFPQ2-026",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] (a) ADA is caused due to the deletion of the gene coding for adenosine deaminase.",
+  "to": "[½ mark] (a) ADA deficiency is caused due to the deletion of the gene coding for adenosine deaminase.",
+  "why": "ADA is the enzyme; it is the deficiency that is caused by the deletion"
+ },
+ {
+  "id": "C12B-CFPQ2-033",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] This prevents the viral RNA from being expressed, so it cannot survive in the host plant without infecting the plant.",
+  "to": "[½ mark] This prevents the viral RNA from being expressed, so the virus cannot survive in the host plant or infect it. (authored)",
+  "why": "\"cannot survive in the host plant without infecting the plant\" says the opposite of what is meant"
+ },
+ {
+  "id": "C12B-CFPQ2-048",
+  "field": "options[3]",
+  "from": "Each new DNA strand has half the number of nucleotides compared to the parent DNA strand\"",
+  "to": "Each new DNA strand has half the number of nucleotides compared to the parent DNA strand",
+  "why": "Stray closing quotation mark"
+ },
+ {
+  "id": "C12B-CFPQ2-079",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] He would have arrived at a 1:1 ratio in the F1 generation",
+  "to": "[1 mark] (c) He would have arrived at a 1:1 ratio in the F1 generation",
+  "why": "Label (c) sits on the wrong step"
+ },
+ {
+  "id": "C12B-CFPQ2-079",
+  "field": "solutionSteps[3]",
+  "from": "[1 mark] (c) A trait would not disappear in F1 and reappear in F2.",
+  "to": "[1 mark] A trait would not disappear in F1 and reappear in F2.",
+  "why": "Label (c) sits on the wrong step"
+ },
+ {
+  "id": "C12B-CFPQ2-113",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] (b) Similarity: Both are asexual modes of reproduction.",
+  "to": "[1 mark] (b) Similarity: Both take place without fertilisation. (authored)",
+  "why": "Parthenocarpy forms fruit, not offspring, so it is not asexual reproduction; row CFPQ1-010 already says so"
+ },
+ {
+  "id": "C12B-CFPQ2-113",
+  "field": "finalAnswer",
+  "from": "Parthenocarpy and apomixis; both asexual, only apomixis forms seeds.",
+  "to": "Parthenocarpy and apomixis; both without fertilisation, only apomixis forms seeds.",
+  "why": "As step 3"
+ },
+ {
+  "id": "C12B-CFPQ2-113",
+  "field": "keyNote",
+  "from": null,
+  "to": "Official CBSE key differs: (b) gives \"both are asexual modes of reproduction\" as the similarity; parthenocarpy is not a mode of reproduction.",
+  "why": "Step 3 now departs from the key"
+ },
+ {
+  "id": "C12B-CFPQ2-099",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Expression of the trait is skipping generations so it cannot be dominant.",
+  "to": "[½ mark] Expression of the trait skips generations, so it cannot be dominant; the affected daughter IV-1 has an unaffected father, so it is not X-linked recessive but autosomal.",
+  "why": "The step claims autosomal but never rules out X-linked (contract rule 4)"
+ },
+ {
+  "id": "C12B-CFPQ1-186",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] 3. The primary effluent is taken for secondary treatment.",
+  "to": "[½ mark] 4. The primary effluent is taken for secondary treatment.",
+  "why": "Correction belongs to statement 4 of the stem"
+ },
+ {
+  "id": "C12B-CFPQ1-186",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] 4. Anaerobic sludge digesters degrade bacteria and fungi in the sludge and produce methane, hydrogen sulphide, and carbon dioxide.",
+  "to": "[½ mark] 5. Anaerobic sludge digesters degrade bacteria and fungi in the sludge and produce methane, hydrogen sulphide, and carbon dioxide.",
+  "why": "Correction belongs to statement 5 of the stem"
+ },
+ {
+  "id": "C12B-CFPQ1-032",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Diagram: transverse section of a bilobed, dithecous anther showing four lobes with a microsporangium in each",
+  "to": "[1 mark] Diagram: transverse section of a bilobed, dithecous anther: two lobes, two thecae in each lobe, a microsporangium (pollen sac) at each of the four corners",
+  "why": "A bilobed anther has two lobes and four microsporangia (NCERT 1.2.1), not four lobes"
+ },
+ {
+  "id": "C12B-CFPQ1-032",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] Labels: four lobes, lines of dehiscence, pollen sacs, pollen grains",
+  "to": "[1 mark] Labels: two lobes (four corners), lines of dehiscence, pollen sacs, pollen grains",
+  "why": "As step 1"
+ },
+ {
+  "id": "C12B-CFPQ1-032",
+  "field": "finalAnswer",
+  "from": "Four-lobed T.S. with pollen sacs, lines of dehiscence and pollen grains.",
+  "to": "Bilobed, four-cornered T.S. with four pollen sacs, lines of dehiscence and pollen grains.",
+  "why": "As step 1"
+ },
+ {
+  "id": "C12B-CFPQ1-044",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "NCERT 2.6: prolactin is raised several-fold in pregnancy, so it is present in non-pregnant women too; B is also right"
+ },
+ {
+  "id": "C12B-CFPQ1-044",
+  "field": "pinNote",
+  "from": null,
+  "to": "two-correct-options",
+  "why": "As above"
+ },
+ {
+  "id": "C12B-CFPQ1-044",
+  "field": "notes",
+  "from": null,
+  "to": "Prolactin (B) is also present in women who are not pregnant; NCERT says its level only rises in pregnancy.",
+  "why": "As above"
+ },
+ {
+  "id": "C12B-CFPQ1-156",
+  "field": "pinEligible",
+  "from": false,
+  "to": null,
+  "why": "Remove: no doubt remains. The label lines show David = shoot apex, Firoz = leaf axil (axillary bud), Tejas = root tip, all meristems; Sneha = internode. NCERT 10.1: apical and axillary meristems are virus-free"
+ },
+ {
+  "id": "C12B-CFPQ1-156",
+  "field": "pinNote",
+  "from": "two-correct-options",
+  "to": null,
+  "why": "Remove with pinEligible"
+ },
+ {
+  "id": "C12B-CFPQ1-156",
+  "field": "notes",
+  "from": "The booklet gives only the letter. Leaf cells (Firoz) would carry the virus as much as stem cells (Sneha); only the meristem is reliably virus-free.",
+  "to": null,
+  "why": "Remove: the note rests on reading Firoz as leaf cells"
+ },
+ {
+  "id": "C12B-CFPQ1-156",
+  "field": "figure",
+  "from": "tomato plant with the parts taken by four students marked: David (shoot tip), Firoz (leaf), Sneha (stem), Tejas (root)",
+  "to": "tomato plant with the parts taken by four students marked: David (shoot apex), Firoz (leaf axil, axillary bud), Sneha (stem between the nodes), Tejas (root tip)",
+  "why": "Firoz points at the leaf axil, not the leaf"
+ },
+ {
+  "id": "C12B-CFPQ1-156",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] C. Sneha: the cells Sneha took are from the virus-infected part of the plant, not from a virus-free meristem, so her plantlets carry the virus. (authored)",
+  "to": "[1 mark] C. Sneha: she took ordinary stem tissue, which carries the virus; David (shoot apex), Firoz (axillary bud) and Tejas (root tip) took meristems, which are free of virus. (authored)",
+  "why": "Gives the real reason and rules out the other three"
+ },
+ {
+  "id": "C12B-CFPQ1-071",
+  "field": "figure",
+  "from": "strip of 21-day oral contraceptive pills (levonorgestrel and ethinyloestradiol) with dosage instructions",
+  "to": "printed pack of 21-day oral contraceptive pills (levonorgestrel and ethinyloestradiol) with dosage instructions",
+  "why": "The picture is the pack, not a strip"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S1-32",
+  "field": "figure",
+  "from": "three-generation pedigree of ocular albinism with individuals P, Q, R, S and the affected individual X",
+  "to": "four-generation pedigree of ocular albinism: I affected male married to unaffected female R; II unaffected son P, unaffected daughter Q, affected daughter married to unaffected male S; III affected son and two unaffected daughters, each married to an unaffected male; IV unaffected son and unaffected daughter of the first, affected son X of the second",
+  "why": "The pedigree has four generations, not three; contract rule 4 asks for each generation"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S2-23",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] (b) B is the Graafian follicle; estrogen",
+  "to": "[1 mark] (b) B is the Graafian follicle; FSH (with LH) (authored)",
+  "why": "keyNote says the key (estrogen) is wrong, yet the step still marked estrogen as right and FSH as wrong"
+ },
+ {
+  "id": "C12B-APQ-2022-23-32",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] First tRNA anticodon: UAC",
+  "to": "[½ mark] First tRNA anticodon: 3′-UAC-5′ (5′-CAU-3′)",
+  "why": "Polarity missing; bare UAC contradicts row CFPQ1-082, which reads it 5′-CAU-3′"
+ },
+ {
+  "id": "C12B-CFPQ2-035",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "Curd bacteria (Lactobacillus) are anaerobic, as APQ 2023-24 Set 1 Q20 itself says, so the \"oxygen delivery system\" in the key is doubtful."
+ },
+ {
+  "id": "C12B-CFPQ2-035",
+  "field": "pinNote",
+  "from": null,
+  "to": "key-doubtful",
+  "why": "As above"
+ },
+ {
+  "id": "C12B-CFPQ2-035",
+  "field": "notes",
+  "from": null,
+  "to": "Curd bacteria (Lactobacillus) are anaerobic, as APQ 2023-24 Set 1 Q20 itself says, so the \"oxygen delivery system\" in the key is doubtful.",
+  "why": "As above"
+ },
+ {
+  "id": "C12B-APQ-2022-23-27",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "Curd bacteria (Lactobacillus) are anaerobic, as APQ 2023-24 Set 1 Q20 itself says, so the \"oxygen delivery system\" in the key is doubtful."
+ },
+ {
+  "id": "C12B-APQ-2022-23-27",
+  "field": "pinNote",
+  "from": null,
+  "to": "key-doubtful",
+  "why": "As above"
+ },
+ {
+  "id": "C12B-APQ-2022-23-27",
+  "field": "notes",
+  "from": null,
+  "to": "Curd bacteria (Lactobacillus) are anaerobic, as APQ 2023-24 Set 1 Q20 itself says, so the \"oxygen delivery system\" in the key is doubtful.",
+  "why": "As above"
+ },
+ {
+  "id": "C12B-CFPQ1-040",
+  "field": "chapter",
+  "from": "Chapter-2: Human Reproduction",
+  "to": "Chapter-4: Principles of Inheritance and Variation",
+  "why": "Sex chromosomes and who carries which is NCERT 4.6 sex determination, not spermatogenesis"
+ },
+ {
+  "id": "C12B-CFPQ1-040",
+  "field": "subtopic",
+  "from": "Spermatogenesis",
+  "to": "Sex determination in humans, birds and honey bee",
+  "why": "As above"
+ },
+ {
+  "id": "C12B-CFPQ1-054",
+  "field": "chapter",
+  "from": "Chapter-2: Human Reproduction",
+  "to": "Chapter-4: Principles of Inheritance and Variation",
+  "why": "Sex chromosomes and who carries which is NCERT 4.6 sex determination, not spermatogenesis"
+ },
+ {
+  "id": "C12B-CFPQ1-054",
+  "field": "subtopic",
+  "from": "Spermatogenesis",
+  "to": "Sex determination in humans, birds and honey bee",
+  "why": "As above"
+ },
+ {
+  "id": "C12B-CFPQ1-202",
+  "field": "subtopic",
+  "from": "Selection of recombinants",
+  "to": "Genetic engineering (recombinant DNA technology)",
+  "why": "About making host cells competent (heat shock), not selecting recombinants"
+ },
+ {
+  "id": "C12B-CFPQ1-035",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "NCERT describes this pollen-germination slide"
+ },
+ {
+  "id": "C12B-CFPQ1-035",
+  "field": "competencyReason",
+  "from": "Applies the concept to a new situation",
+  "to": "Textbook explanation or comparison; no new context",
+  "why": "NCERT describes this pollen-germination slide"
+ },
+ {
+  "id": "C12B-CFPQ1-051",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "Four recall questions on the labelled NCERT sperm"
+ },
+ {
+  "id": "C12B-CFPQ1-051",
+  "field": "competencyReason",
+  "from": "Interprets a given diagram or image",
+  "to": "Textbook explanation or comparison; no new context",
+  "why": "Four recall questions on the labelled NCERT sperm"
+ },
+ {
+  "id": "C12B-CFPQ1-250",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "Plain comparison, no case or data"
+ },
+ {
+  "id": "C12B-CFPQ1-250",
+  "field": "competencyReason",
+  "from": "Applies the concept to a new situation",
+  "to": "Textbook explanation or comparison; no new context",
+  "why": "Plain comparison, no case or data"
+ },
+ {
+  "id": "C12B-CFPQ2-017",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "NCERT chapter 10 tells the Basmati patent case"
+ },
+ {
+  "id": "C12B-CFPQ2-017",
+  "field": "competencyReason",
+  "from": "Applies the concept to a new situation",
+  "to": "Textbook explanation or comparison; no new context",
+  "why": "NCERT chapter 10 tells the Basmati patent case"
+ },
+ {
+  "id": "C12B-CFPQ2-057",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "Textbook account of nucleoside, nucleotide and base pair"
+ },
+ {
+  "id": "C12B-CFPQ2-057",
+  "field": "competencyReason",
+  "from": "Applies the concept to a new situation",
+  "to": "Textbook explanation or comparison; no new context",
+  "why": "Textbook account of nucleoside, nucleotide and base pair"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S1-17",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "Recall of which organ makes relaxin"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S1-17",
+  "field": "competencyReason",
+  "from": "Applies the concept to a new situation",
+  "to": "Textbook explanation or comparison; no new context",
+  "why": "Recall of which organ makes relaxin"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S2-02",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "Naming parts of the standard embryo sac"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S2-02",
+  "field": "competencyReason",
+  "from": "Interprets a given diagram or image",
+  "to": "Textbook explanation or comparison; no new context",
+  "why": "Naming parts of the standard embryo sac"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S2-08",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "Naming parts of the NCERT nucleosome figure"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S2-08",
+  "field": "competencyReason",
+  "from": "Interprets a given diagram or image",
+  "to": "Textbook explanation or comparison; no new context",
+  "why": "Naming parts of the NCERT nucleosome figure"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S2-23",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "Naming parts of the standard ovary section"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S2-23",
+  "field": "competencyReason",
+  "from": "Interprets a given diagram or image",
+  "to": "Textbook explanation or comparison; no new context",
+  "why": "Naming parts of the standard ovary section"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S2-25",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "NCERT figure and account of the peppered moth"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S2-25",
+  "field": "competencyReason",
+  "from": "Interprets a given diagram or image",
+  "to": "Textbook explanation or comparison; no new context",
+  "why": "NCERT figure and account of the peppered moth"
+ },
+ {
+  "id": "C12B-CFPQ1-144",
+  "field": "isCompetencyBased",
+  "from": false,
+  "to": true,
+  "why": "Judges a new clinical case (Rh immunoglobulin)"
+ },
+ {
+  "id": "C12B-CFPQ1-144",
+  "field": "competencyReason",
+  "from": "Judges textbook statements; no new context",
+  "to": "Applies the concept to a new situation",
+  "why": "Judges a new clinical case (Rh immunoglobulin)"
+ },
+ {
+  "id": "C12B-CFPQ1-185",
+  "field": "isCompetencyBased",
+  "from": false,
+  "to": true,
+  "why": "Applies BOD to a new water sample"
+ },
+ {
+  "id": "C12B-CFPQ1-185",
+  "field": "competencyReason",
+  "from": "Judges textbook statements; no new context",
+  "to": "Applies the concept to a new situation",
+  "why": "Applies BOD to a new water sample"
+ }
+]

@@ -1,0 +1,348 @@
+=== PAGE 1 images=0 drawings=78
+1|Practice Questions
+2|Session 2022-23
+3|Class XII
+4|BIOLOGY (044)
+5|Max. Marks: 70 Time Allowed: 3 hours
+6|General Instructions:
+7|(i) All questions are compulsory.
+8|(ii) The question paper has five sections and 33 questions. All questions are compulsory.
+9|(iii) Section–A has 16 questions of 1 mark each; Section–B has 5 questions of 2 marks each;
+10|Section– C has 7 questions of 3 marks each; Section– D has 2 case-based questions of 4
+11|marks each; and Section–E has 3 questions of 5 marks each.
+12|(iv) There is no overall choice. However, internal choices have been provided in some questions.
+13|A student has to attempt only one of the alternatives in such questions.
+14|(v) Wherever necessary, neat and properly labelled diagrams should be drawn.
+15|SECTION A
+16|Q. No Question Marks
+17|1 Birth control tablets in females, popularly referred to as pills, prevent pregnancy by 1
+18|__________.
+19|A. delaying menstruation
+20|B. inhibiting ovulation and implantation
+21|C. suppressing sperm motility and fertility
+22|D. blocking the entry of sperms during coitus
+23|2 Which of the following statements is/are correct about ZIFT and GIFT as methods of 1
+24|helping conception in cases of infertility?
+25|P) ZIFT can help where the female is unable to form a viable ovum.
+26|Q) ZIFT uses methods of in vitro fertilisation.
+27|R) GIFT involves the injection of one's own ovum into the body.
+28|S) GIFT uses in vivo fertilisation method.
+29|A. only P
+30|B. only P and R
+31|C. only Q, R and S
+32|D. all - P, Q, R and S
+33|3 A DNA sequence consisted of 20% adenine nucleotides. 1
+34|What would be the percentage of cytosine nucleotides in the same DNA sequence?
+35|A. 20%
+36|B. 30%
+37|C. 60%
+38|D. 80%
+39|1
+=== PAGE 2 images=1 drawings=58
+40|4 Comparative anatomy and morphology studies deepened the understanding of 1
+41|evolution. The presence of analogous and homologous structures provides important
+42|evidence in the favour of evolution.
+43|Which of the following is/are examples of HOMOLOGOUS structures found in
+44|plants?
+45|A. only Q
+46|B. only R
+47|C. only P and Q
+48|D. only Q and R
+49|5 In certain diseased conditions such as pneumonia, the fingernails of an individual 1
+50|turn blue.
+51|What could be the reason for this?
+52|A. blood does not reach fingernails due to an increase in fat content around the
+53|fingernails
+54|B. nails become cold due to a decrease in fat content around the fingernails
+55|C. reduced levels of oxygen in the blood
+56|D. increase in oxygen levels in the blood
+57|6 In which of the following diseases is/are the parasites transmitted to a healthy 1
+58|individual through the bite of a female mosquito?
+59|P) malaria
+60|Q) ascariasis
+61|R) filariasis
+62|A. only P
+63|2
+=== PAGE 3 images=1 drawings=69
+64|B. only P and Q
+65|C. only P and R
+66|D. all - P, Q and R
+67|7 A substrate is the surface on which an organism lives or survives on. 1
+68|Which of the following acts as the substrate that provides energy in a detritus food
+69|chain?
+70|A. sunlight
+71|B. green plants
+72|C. decomposers
+73|D. dead organic matter
+74|8 Given below are two statements about polymerase chain reactions. 1
+75|P) It mimics DNA replication that happens in a cell.
+76|Q) It cannot be used to amplify RNA molecules.
+77|Which of these is/are TRUE?
+78|A. only P
+79|B. only Q
+80|C. both P and Q
+81|D. neither P nor Q
+82|9 Given below is a food web representative of the Arctic region. 1
+83|Increasing temperatures have been causing changes in the ocean ecosystem. These
+84|changes have caused the population of Arctic cod to decline rapidly.
+85|3
+=== PAGE 4 images=0 drawings=137
+86|Which of the following statement/s is/are most likely to be TRUE based on this
+87|information?
+88|P) The population of arctic birds will increase.
+89|Q) The ringed seal will slowly become extinct.
+90|R) The harbour seal will be dependent on capelins alone.
+91|A. only P
+92|B. only R
+93|C. only Q and R
+94|D. all - P, Q and R
+95|10 In which of the following is competition MOST LIKELY to occur? 1
+96|P) related species in the same environment
+97|Q) related species in different environments
+98|R) unrelated species in the same environment
+99|S) unrelated species in different environments
+100|A. only P and Q
+101|B. only P and R
+102|C. only Q and S
+103|D. only P, Q and R
+104|11 Which of the following is most likely to be true about the percentage of energy 1
+105|received by a horse and a crow from the producers in different food chains?
+106|Horse Crow
+107|P always the same always the same
+108|Q always the same can be different
+109|R can be different always the same
+110|S can be different can be different
+111|A. P
+112|B. Q
+113|C. R
+114|D. S
+115|12 A stable community is usually resistant to invasion by alien species. 1
+116|Which of the following would NOT be affected in a stable community due to this
+117|resistance?
+118|A. species richness
+119|B. productivity
+120|C. co-extinction
+121|D. total biomass
+122|4
+=== PAGE 5 images=1 drawings=115
+123|Question No. 13 to 16 consist of two statements – Assertion (A) and Reason (R). Answer these
+124|questions selecting the appropriate option given below:
+125|A. Both A and R are true and R is the correct explanation of A.
+126|B. Both A and R are true and R is not the correct explanation of A.
+127|C. A is true but R is false.
+128|D. A is False but R is true.
+129|13 Assertion (A): Apomixis and parthenocarpy are both asexual modes of reproduction. 1
+130|Reason (R): Seeds are not produced in both apomixis and parthenocarpy.
+131|14 Assertion (A): A colour-blind father will always have a colour-blind son. 1
+132|Reason (R): Genes causing colour blindness are passed through a sex chromosome.
+133|15 Assertion (A): Gene therapy is a method of treating a disorder but cannot cure it. 1
+134|Reason (R): Cells are drawn from a patient and the functional gene is introduced into
+135|these cells and transferred back to the patient.
+136|16 Assertion (A): In the absence of a predator, the prey population growth will always 1
+137|be exponential.
+138|Reason (R): Exponential growth is when the resources and the environment allow an
+139|organism to realise fully its innate potential to grow in numbers.
+140|SECTION B
+141|17 Given below is the karyotype of an individual. 2
+142|(a) What are the characteristic reproductive and physical features of such an
+143|individual?
+144|(b) What is the category of such disorders called? How is it caused?
+145|18 Nidhi performed gel electrophoresis after treating one vector with restriction 2
+146|enzymes. She added one mixture in well Q and another mixture in well R. Given
+147|below is an image of the results.
+148|5
+=== PAGE 6 images=1 drawings=99
+149|(a) What can be concluded about the mixtures loaded in wells P and Q?
+150|(b) What is the likely reason that the fragments in wells Q and R are different?
+151|19 In a patient, a mass of cells removed from the liver was found to be producing large 2
+152|amounts of the enzyme pepsin. In the same patient, a tumor was found in the
+153|stomach.
+154|(a) What property of a tumor can be identified based on the statements above? Give
+155|a reason to support your answer.
+156|(b) What are tumors exhibiting the property identified in (a) called?
+157|(c) How will the tumors identified in (b) affect liver cells?
+158|20 As reported by numerous medical sources, Reema Sandhu, is an account manager, 2
+159|lives in Bracknell, Berkshire, with husband and young son. She was diagnosed with
+160|multiple sclerosis in November 2015 after burning her face on a lamp. Multiple
+161|sclerosis is the most common demyelinating disease in which the insulating covers
+162|of nerve cells in the brain and spinal cord are damaged. This damage disrupts the
+163|ability of parts of the nervous system to transmit signals. As per reports, she regained
+164|much of her brain function including her vision through stem cell therapy.
+165|(a) Which part of Reema's body could these stem cells have been sourced from?
+166|(b) Why would stem cell therapy have helped Reema?
+167|21 Biomass is expressed in terms of dry weight and / or fresh weight. 2
+168|Which of the weights is more accurate as a unit of standing crop? Justify your
+169|answer with a reason.
+170|OR
+171|Marshy areas often consist of hard outer coverings as detritus that are remains of
+172|organisms such as crabs.
+173|State TWO reasons why decomposition would be limited in such areas.
+174|SECTION C
+175|22 (a) Explain why non-occurrence of menstrual cycle could be indicative of 3
+176|pregnancy.
+177|(b) The menstrual cycle can be divided into 4 phases: menstrual phase, follicular
+178|6
+=== PAGE 7 images=1 drawings=69
+179|phase, ovulation phase, luteal phase. During the follicular phase, hormones like FSH
+180|and LH are released in good amounts. State TWO events that are triggered by LH.
+181|23 Outbreeding helps in the maintenance of an organism's ability to survive and 3
+182|perpetuate its genetic material. This is termed as biological fitness.
+183|(a) What is the term used to signify reduction of such biological fitness?
+184|(b) Explain one method of outbreeding devised by plants that requires a chemical
+185|intervention by the reproductive apparatus of a plant.
+186|24 Hershey and Chase performed several experiments to find the chemical nature of the 3
+187|genetic material that is present in all organisms. The graph below shows the results
+188|of one such experiment. It tracks the amount of 32P and 35S found in the supernatant
+189|after the bacterial cell suspension was agitated in a blender.
+190|The Y-axis represents the percentage of radioactivity from 32P and 35S each as
+191|compared to all radioactivity detected in the supernatant.
+192|[Source: Hershey A.D., Chase M. Independent functions of viral protein and nucleic
+193|acid in growth of bacteriophage. J Gen Physiol. 1952 May;36(1):39-56.]
+194|(a) What did Hershey and Chase want to verify using this experiment?
+195|(b) What do curves X and Y represent? Give a reason to support your answer.
+196|25 In a population of 1000 individuals, 25% of individuals show the phenotype for 3
+197|sickle cell anaemia (genotype - ss).
+198|(a) Assuming the population meets Hardy-Weinberg equilibrium, how many
+199|individuals would be carriers of the sickle cell allele but will not show the sickle cell
+200|phenotype?
+201|(b) Can the Hardy-Weinberg principle be used to predict the frequency of the
+202|presence of the sickle cell allele in a sperm cell? Why or why not?
+203|7
+=== PAGE 8 images=1 drawings=47
+204|26 AIDS is a disease caused by the Human Immunodeficiency Virus (HIV) and, over 3
+205|time, this causes an individual to become immuno-deficient. The virus attaches itself
+206|to an animal cell where the viral genome replicates and produces more virus
+207|particles.
+208|(a) Drugs that exist to treat AIDS are only partially effective. What process, after a
+209|virus has infected an animal cell, are these drugs most likely to target? Give a reason
+210|to support your answer.
+211|(b) Why is the integration of the viral genome with the host genome important for
+212|the virus to form new virus particles?
+213|(c) ELISA is a test commonly used in the detection of an HIV infection. State one
+214|situation in which a false negative result can be obtained.
+215|OR
+216|The primary effluent in the treatment of sewage is sent to tanks for secondary
+217|treatment in the presence of aerobic bacteria.
+218|(a) How would the BOD of the effluent be affected if anaerobic bacteria are used for
+219|secondary treatment?
+220|(b) Name one condition that should be maintained in a sludge digester where biogas
+221|is produced.
+222|(c) The slurry formed after biogas production is recommended as manure for plants.
+223|Which nutrients will the slurry be rich in and why?
+224|27 Given below is the step-by-step process in the formation of yoghurt (curd) in a 3
+225|bioreactor.
+226|8
+=== PAGE 9 images=0 drawings=123
+227|(a) Why does the pH start decreasing a while after the mixture is incubated at 37-44
+228|°C?
+229|(b) From the flowchart, identify two systems that the bioreactor would have. Give a
+230|reason to support your answer.
+231|28 Latitudinal gradients have an impact on species diversity. While species diversity is 3
+232|highest at the tropics and lowest at the poles, loss of biodiversity also is highest in
+233|the tropics and lowest at the poles.
+234|(a) Mention ONE possible reason for the low species diversity at the poles.
+235|(b) Mention ONE possible reason for loss of biodiversity being higher in the tropics.
+236|(c) How have humans used temperature conditions to conserve biodiversity in ex situ
+237|conditions?
+238|SECTION D
+239|Q.no 29 and 30 are case based questions. Each question has subparts with internal choice in one
+240|subpart.
+241|29 In maize, the trait for the purple kernel (P) is dominant over the yellow kernel (p). A 4
+242|plant with purple kernels is crossed with another plant with yellow kernels and
+243|produces 2 offspring with purple kernels and 2 offspring with yellow kernels.
+244|(a) What is the genotype of the parental maize plants?
+245|(b) Draw a Punnett square to depict the cross between the two offspring with purple
+246|kernels.
+247|(c) Identify the genotypic and phenotypic ratios obtained from the cross in (b).
+248|OR
+249|(c) Describe a method that can definitely help with the identification of an unknown
+250|genotype of a plant with purple kernels.
+251|30 In the late 18th century, smallpox was a widely spreading disease causing the death 4
+252|of several affected individuals in Britain. Edward Jenner, who pioneered the concept
+253|of vaccination, inoculated matter from the cowpox lesions of a dairymaid into an 8-
+254|year-old boy. Post-inoculation, the boy developed a mild fever, loss of appetite and
+255|discomfort but was better after a few days. Next, he was inoculated with matter from
+256|a smallpox lesion and he did not develop any disease.
+257|(a) What form of immunity, now known, did Edward Jenner provide the boy with?
+258|Give a reason to support your answer.
+259|(b) Describe the form/s of immunity that is provided when an individual is
+260|vaccinated/immunised? Use an appropriate example/s to justify your answer.
+261|OR
+262|(b) Which form of immunization does not generate a memory response? Give a
+263|reason to support your answer.
+264|SECTION E
+265|31 Papaya is a widely cultivated crop in several regions. However, its production was 5
+266|limited by papaya ringspot disease which is caused by the Papaya ringspot virus
+267|(PRSV). Papaya plants infected by PRSV show symptoms of yellowing,
+268|9
+=== PAGE 10 images=1 drawings=47
+269|discolouration of leaves and 'ringspots' on the fruit. PRSV belongs to the genus
+270|Potyvirus which has a single-stranded RNA as its genetic material.
+271|(a) Explain the step-by-step process to inhibit the viral RNA from surviving in the
+272|papaya plants thus creating disease-resistance varieties of papaya.
+273|(b) Name the biotechnological process described in (a) and give a reason why it is
+274|the appropriate process to be used in this case.
+275|OR
+276|Growth hormone injection treatment is prescribed for children who have been
+277|diagnosed with growth hormone (GH) deficiency and other conditions causing short
+278|stature and insufficient growth. This hormone is produced by the pituitary gland in
+279|humans so the gene for this hormone was isolated from the pituitary gland and
+280|introduced into phGH407 vectors for production. However, a problem with this was
+281|that the protein so produced was 26 amino acids longer than the active growth
+282|hormone (24 amino acids long) and so this method could not be used.
+283|(a) Given that the amino acid sequence of the active growth hormone was known,
+284|use a diagram to explain how human growth hormone could be produced outside the
+285|body.
+286|(b) The vector consists of a lac gene which codes for the enzyme β-galactosidase.
+287|Describe how this gene can help with the selection of colonies containing the
+288|transgene.
+289|32 Given below is a DNA sequence and the genetic code. Answer the questions based 5
+290|on these, assuming no post-transcriptional or post-translations modifications will
+291|take place.
+292|- TACATGCCGTACTGTACC -
+293|(a) Write the nucleotide sequence that will be obtained on transcription of this DNA
+294|sequence.
+295|(b) Will translation of this sequence take place? Give a reason to support your
+296|10
+=== PAGE 11 images=1 drawings=47
+297|answer.
+298|(c) What is the amino acid sequence that will be formed? Identify the sequence of
+299|the first tRNA.
+300|(d) If the first guanine base in the DNA sequence gets replaced by thymine, how will
+301|the amino acid sequence change?
+302|(e) Name and describe the mutation that occurred in (d).
+303|OR
+304|The image below shows the DNA profile of four men, a mother and her child.
+305|(a) Which man is most probably the father of the child? Give a reason to support
+306|your answer.
+307|(b) Which technique, commonly used in forensic studies such as paternal testing, is
+308|depicted in the image?
+309|(c) What is the basic principle that the technique identified in (b) is based on?
+310|(d) What is the most likely relationship, if any, between men Q and S? Justify your
+311|answer.
+312|33 Angiosperms such as pea plants undergo double fertilisation. The male gametophyte 5
+313|has a simple structure while the female gametophyte has a much more complex
+314|structure with multiple supporting cells in it.
+315|(a) What is/are the product/s of double fertilisation?
+316|(b) If you are given a pea pod, how can you identify the product/s of double
+317|fertilisation in it?
+318|(c) How does a structural difference help each gametophyte perform its functions
+319|better?
+320|OR
+321|Gametogenesis is the process of production of gametes. In males, it is
+322|spermatogenesis and in females it is oogenesis. The cells in the germline that
+323|undergo meiosis, primary spermatocytes or primary oocytes, are derived from the
+324|zygote by a long series of mitosis before the onset of the two meiotic cycles to form
+325|11
+=== PAGE 12 images=0 drawings=36
+326|the mature gametes. Testosterone is an androgen that plays an important role in the
+327|formation and release of sperm from the seminiferous tubules.
+328|(a) What is the count of chromosomes after the first and second meiotic divisions in
+329|the formation of sperms? Give a reason to support your answer.
+330|(b) In an individual with low testosterone levels -
+331|(i) which process in spermatogenesis is likely to not happen?
+332|(ii) if the semen sample of such an individual is collected, what is likely to be
+333|observed?
+334|(c) What is likely to happen to the polar bodies formed after each meiotic cycle in
+335|oogenesis? Give a reason to support your answer.
+336|12

@@ -778,7 +778,10 @@
   "isCompetencyBased": true,
   "competencyReason": "Interprets a given diagram or image",
   "figure": "flowchart: milk, treated at 85-95 °C, homogenised, cooled, starter culture added, incubated at 37-44 °C, pH decreases, cooled, packed at 4 °C",
-  "figurePage": 8
+  "figurePage": 8,
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "Curd bacteria (Lactobacillus) are anaerobic, as APQ 2023-24 Set 1 Q20 itself says, so the \"oxygen delivery system\" in the key is doubtful."
  },
  {
   "id": "C12B-APQ-2022-23-28",
@@ -961,7 +964,10 @@
   "finalAnswer": "Synthesise, cut, ligate, transform; white colonies are recombinant.",
   "isCompetencyBased": true,
   "competencyReason": "Applies the concept to a new situation",
-  "solutionFigure": "Flow diagram: chemically synthesised GH gene and vector cut within the lac gene by the same restriction enzyme, ligated, transformed into E. coli, hormone produced."
+  "solutionFigure": "Flow diagram: chemically synthesised GH gene and vector cut within the lac gene by the same restriction enzyme, ligated, transformed into E. coli, hormone produced.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "The stem gives the active growth hormone as 24 amino acids; human growth hormone has 191."
  },
  {
   "id": "C12B-APQ-2022-23-32",
@@ -982,7 +988,7 @@
    "[½ mark] (b) Yes",
    "[½ mark] The mRNA begins with a start codon",
    "[½ mark] (c) Met-Tyr-Gly-Met-Thr-Trp",
-   "[½ mark] First tRNA anticodon: UAC",
+   "[½ mark] First tRNA anticodon: 3′-UAC-5′ (5′-CAU-3′)",
    "[1 mark] (d) Only methionine remains, as the second codon becomes a stop codon",
    "[½ mark] (e) Point mutation",
    "[½ mark] Guanine is replaced by thymine, creating a premature stop codon, so the protein is lost"

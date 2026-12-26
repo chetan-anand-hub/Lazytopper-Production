@@ -298,7 +298,7 @@
   ],
   "answer": "B",
   "solutionSteps": [
-   "[1 mark] B. only P and R: like sexual reproduction, rDNA technology produces new gene combinations, which needs DNA ligation and leads to genetic variation. (authored)"
+   "[1 mark] B. only P and R: both sexual reproduction and rDNA technology change the genetic make-up and so bring genetic variation; neither makes replication faster, and DNA ligation is a tool of rDNA technology, not something it shares as an outcome with sexual reproduction. (authored)"
   ],
   "finalAnswer": "B. only P and R",
   "isCompetencyBased": false,
@@ -462,8 +462,8 @@
    "[½ mark] Implementing laws for issues such as patent terms emergency provisions and research and development initiative."
   ],
   "finalAnswer": "(a) Biopiracy; (b) loss of authorisation and compensation; (c) benefit sharing and patent laws.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies the concept to a new situation"
+  "isCompetencyBased": false,
+  "competencyReason": "Textbook explanation or comparison; no new context"
  },
  {
   "id": "C12B-CFPQ2-018",
@@ -552,7 +552,7 @@
    "[½ mark] Reason - since the aerator ensures supply of oxygen for aerobic organisms to respire and function, anaerobic organisms will not need this to carry out life processes.",
    "[½ mark] (b) Q - stirrer/agitator",
    "[½ mark] Purpose - The stirrer facilitates even mixing and oxygen availability throughout the bio-reactor.",
-   "[1 mark] (c) The thermal jacket helps (c) to maintain temperature throughout the process (authored)"
+   "[1 mark] (c) The thermal jacket helps to maintain temperature throughout the process (authored)"
   ],
   "finalAnswer": "(a) Anaerobic organisms; (b) Q is the stirrer, for even mixing and oxygen availability; (c) maintains temperature.",
   "isCompetencyBased": true,
@@ -663,7 +663,7 @@
   "bloomSkill": "Remembering",
   "questionText": "(a) What causes adenosine deaminase (ADA) deficiency?\n(b) What are the THREE methods that are currently used for the treatment of ADA?\n(c) What is the problem with the methods described in (b)? How can this problem be overcome?",
   "solutionSteps": [
-   "[½ mark] (a) ADA is caused due to the deletion of the gene coding for adenosine deaminase.",
+   "[½ mark] (a) ADA deficiency is caused due to the deletion of the gene coding for adenosine deaminase.",
    "[½ mark] (b) bone marrow transplantation",
    "[½ mark] enzyme replacement therapy",
    "[½ mark] gene therapy",
@@ -831,7 +831,7 @@
    "[½ mark] The vectors are then introduced into the host plant where it transcribes the mRNA for this gene.",
    "[½ mark] Whenever the virus infects the plant and injects its RNA into the host plant, the host plant transcribes the viral RNA.",
    "[½ mark] The mRNA produced from the vector binds to the transcribed viral RNA.",
-   "[½ mark] This prevents the viral RNA from being expressed, so it cannot survive in the host plant without infecting the plant.",
+   "[½ mark] This prevents the viral RNA from being expressed, so the virus cannot survive in the host plant or infect it. (authored)",
    "[1 mark] (b) RNA interference (RNAi)",
    "[1 mark] RNAi silences the specific viral gene so that it loses its function. (authored)"
   ],
@@ -867,7 +867,9 @@
   "isCompetencyBased": true,
   "competencyReason": "Applies the concept to a new situation",
   "solutionFigure": "Flow diagram: amino acid sequence → chemically synthesised GH gene → restriction cut of gene and of vector inside lac gene → DNA ligase → recombinant vector → E. coli → colourless colonies selected → human growth hormone (on the lines of NCERT Class 12 Biology, insulin production and insertional inactivation).",
-  "notes": "Official scheme gives 1 mark per diagram step (4) and 0.5+0.5 for (b); diagram marks re-split between drawing and labels."
+  "notes": "Official scheme gives 1 mark per diagram step (4) and 0.5+0.5 for (b); diagram marks re-split between drawing and labels. The stem gives the active growth hormone as 24 amino acids; human growth hormone has 191.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful"
  },
  {
   "id": "C12B-CFPQ2-035",
@@ -894,7 +896,10 @@
   "isCompetencyBased": true,
   "competencyReason": "Interprets a given diagram or image",
   "figure": "flow chart of curd making: milk, heat treatment, homogenisation, cooling, starter culture, incubation at 37-44 °C (pH decreases), cooling, packing",
-  "figurePage": 15
+  "figurePage": 15,
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "Curd bacteria (Lactobacillus) are anaerobic, as APQ 2023-24 Set 1 Q20 itself says, so the \"oxygen delivery system\" in the key is doubtful."
  },
  {
   "id": "C12B-CFPQ2-036",
@@ -931,7 +936,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "ELISA is a test used for early detection of an infection.\nWhat components of a disease can be detected using ELISA?\nDescribe the components that can be checked if one wants to identify whether an individual is allergic to pollen or not.\nGiven below is an image of an ELISA test result with two of its cells marked P and Q. A coloured cell indicates a positive result whereas an uncoloured cell is a negative result.\n(c) The colour of P is darker than the colour of Q. What could this possibly indicate?",
+  "questionText": "ELISA is a test used for early detection of an infection.\n(a) What components of a disease can be detected using ELISA?\n(b) Describe the components that can be checked if one wants to identify whether an individual is allergic to pollen or not.\nGiven below is an image of an ELISA test result with two of its cells marked P and Q. A coloured cell indicates a positive result whereas an uncoloured cell is a negative result.\n(c) The colour of P is darker than the colour of Q. What could this possibly indicate?",
   "solutionSteps": [
    "[1 mark] (a) Presence of antigen/antibodies to an antigen can be detected using ELISA.",
    "[½ mark] (b) antigen from pollen",
@@ -964,6 +969,29 @@
   "finalAnswer": "Insertion inactivates the marker, so recombinants are identified by its absence.",
   "isCompetencyBased": false,
   "competencyReason": "Textbook explanation or comparison; no new context"
+ },
+ {
+  "id": "C12B-CFPQ2-042",
+  "source": "cbse-practice",
+  "qNo": "Q42",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in sewage treatment",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Impurities in domestic sewage account for 0.1% of the total waste water. Such impurities include:\nA: suspended solids like sand, silt and clay\nB: colloidal material like faecal matter, bacteria\nC: dissolved materials like nutrients (nitrates, ammonia, phosphate, sodium, calcium etc).\nAs a project manager for treatment of domestic sewage in a town, Shivam thought of recycling of the sewage water into other processes in the area.\n(a) How can Shivam remove the suspended solids from the sewage water?\n(b) How can the colloidal impurities be used in any other process in the town?\n(c) If the domestic sewage is allowed to enter a pond or a lake without being treated,\nwhat can be ONE impact it has on the quality of water in the water body?",
+  "solutionSteps": [
+   "[1 mark] (a) Sedimentation / filtration (authored)",
+   "[1 mark] (b) Used in agricultural fields as organic manure (authored)",
+   "[1 mark] (c) Any one: increase in BOD / eutrophication (authored)"
+  ],
+  "finalAnswer": "Sedimentation and filtration; organic manure; higher BOD or eutrophication.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the concept to a new situation",
+  "notes": "Printed under Environmental Issues; filed under microbes in sewage treatment."
  },
  {
   "id": "C12B-CFPQ2-043",
@@ -1084,7 +1112,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Applying",
-  "questionText": "A scientist measured the BOD (biochemical oxygen demand) of water from the following sources.\nkitchen tap\nsewer pipe\nChoose the correct statement.",
+  "questionText": "A scientist measured the BOD (biochemical oxygen demand) of water from the following sources.\nP) kitchen tap\nQ) sewer pipe\nChoose the correct statement.",
   "options": [
    "The BOD of sample P will be lesser than sample Q.",
    "The BOD of sample P will be greater than sample Q.",
@@ -1116,7 +1144,7 @@
    "Chromosome number becomes half in the gametes.",
    "Each chromosome has half DNA and half RNA.",
    "Parental characters are found in each chromosome.",
-   "Each new DNA strand has half the number of nucleotides compared to the parent DNA strand\""
+   "Each new DNA strand has half the number of nucleotides compared to the parent DNA strand"
   ],
   "answer": "C",
   "solutionSteps": [
@@ -1362,8 +1390,8 @@
    "[1 mark] Finally, adenine forms two hydrogen bonds with thymine and cytosine forms three hydrogen bonds with guanine to form the dinucleotide base pairs."
   ],
   "finalAnswer": "Base + sugar → nucleoside; + phosphate → nucleotide; 3′-5′ phosphodiester bond; A=T and C≡G pairs.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies the concept to a new situation"
+  "isCompetencyBased": false,
+  "competencyReason": "Textbook explanation or comparison; no new context"
  },
  {
   "id": "C12B-CFPQ2-058",
@@ -1377,7 +1405,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "State TWO points of similarity between the process of replication and transcription in humans.\nDescribe the fate of the products of replication and transcription with respect to the following:\nlocation of the product/s\nlifespan of the product/s\nIn which phase/s of the cell cycle do these processes occur?",
+  "questionText": "(a) State TWO points of similarity between the process of replication and transcription in humans.\n(b) Describe the fate of the products of replication and transcription with respect to the following:\nlocation of the product/s\nlifespan of the product/s\n(c) In which phase/s of the cell cycle do these processes occur?",
   "solutionSteps": [
    "[1 mark] (a) Both processes involve the copying of a DNA molecule.",
    "[1 mark] Both processes take place in the nucleus of the cell.",
@@ -1402,7 +1430,7 @@
   "format": "LA",
   "difficulty": "Hard",
   "bloomSkill": "Evaluating",
-  "questionText": "Why is the enzyme ligase not required in DNA amplification using PCR?\nWhat will happen if DNA polymerase is used in PCR? Give a reason to support your answer.\nState one advantage of PCR over DNA replication.\nFor any given sequence of nucleotides, DNA replication is faster than PCR. Justify.",
+  "questionText": "(a) Why is the enzyme ligase not required in DNA amplification using PCR?\n(b) What will happen if DNA polymerase is used in PCR? Give a reason to support your answer.\n(c) State one advantage of PCR over DNA replication.\n(d) For any given sequence of nucleotides, DNA replication is faster than PCR. Justify.",
   "solutionSteps": [
    "[1 mark] (a) Since no Okazaki fragments are formed in PCR amplification, ligase is not required in the process.",
    "[1 mark] (b) In PCR, heat is used to denature/separate the dsDNA.",
@@ -1472,7 +1500,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "What are the four properties needed in a molecule to function as genetic material?\nCompare these parameters between the DNA and RNA.",
+  "questionText": "(a) What are the four properties needed in a molecule to function as genetic material?\n(b) Compare these parameters between the DNA and RNA.",
   "solutionSteps": [
    "[½ mark] (a) can replicate",
    "[½ mark] should be stable",
@@ -1520,7 +1548,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Given below is a DNA sequence.\n5' - TAACGATCGTACATGGAT - 3'\nIdentify the mRNA sequence that is transcribed from this DNA sequence.\nCan this sequence be translated? Give a reason to support your answer.\n[Note: Assume no post-transcriptional and post-translational modifications will take place.]",
+  "questionText": "Given below is a DNA sequence.\n5' - TAACGATCGTACATGGAT - 3'\n(a) Identify the mRNA sequence that is transcribed from this DNA sequence.\n(b) Can this sequence be translated? Give a reason to support your answer.\n[Note: Assume no post-transcriptional and post-translational modifications will take place.]",
   "solutionSteps": [
    "[1 mark] (a) Complementary strand: 3’-ATTGCTAGCATGTACCTA-5’",
    "[1 mark] mRNA: 5’-UAA CGA UCG UAC AUG GAU-3’",
@@ -1546,7 +1574,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "What does a translational unit comprise?\nIf a codon CGA that codes for arginine is present on the mRNA after codon AUG, describe how the translation process will be done step-wise.",
+  "questionText": "(a) What does a translational unit comprise?\n(b) If a codon CGA that codes for arginine is present on the mRNA after codon AUG, describe how the translation process will be done step-wise.",
   "solutionSteps": [
    "[1 mark] (a) A translation unit is the sequence of mRNA that codes for an amino acid sequence (polypeptide) with a start codon on one end and a stop codon on the other.",
    "[½ mark] (b) Charging of tRNA: Arginine is charged in the presence of ATP and linked to its specific tRNA molecule.",
@@ -1759,7 +1787,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Kernel colour in wheat ranges from dark red to white depending on the number of dominant alleles in the genotype of the plant as shown below.\nkernel colour | no. of dominant alleles\ndark red | 4\nmedium red | 3\nintermediate red | 2\nlight red | 1\nwhite | 0\nAssuming that a cross is performed between a homozygous dominant male and a homozygous recessive female, answer the questions that follow.\nWhich of the following phenomenon is/are exhibited by alleles coding for kernel colour in wheat?",
+  "questionText": "Kernel colour in wheat ranges from dark red to white depending on the number of dominant alleles in the genotype of the plant as shown below.\nkernel colour | no. of dominant alleles\ndark red | 4\nmedium red | 3\nintermediate red | 2\nlight red | 1\nwhite | 0\nAssuming that a cross is performed between a homozygous dominant male and a homozygous recessive female, answer the questions that follow.\nWhich of the following phenomenon is/are exhibited by alleles coding for kernel colour in wheat?\nP) co-dominance\nQ) incomplete dominance\nR) polygenic inheritance",
   "options": [
    "only P",
    "only R",
@@ -1873,12 +1901,14 @@
   "solutionSteps": [
    "[2 marks] (a) Cross II × ii: F1 all Ii (inflated). F1 × F1, Ii × Ii, Punnett square: II, Ii, Ii, ii, giving 3 inflated : 1 constricted (1 II : 2 Ii : 1 ii). (authored)",
    "[1 mark] (b) Since the recessive parental trait is expressed without any blending in the F2 generation, the alleles from the parental pair separate or segregate from each other and only one allele is transmitted to the offspring.",
-   "[1 mark] He would have arrived at a 1:1 ratio in the F1 generation",
-   "[1 mark] (c) A trait would not disappear in F1 and reappear in F2."
+   "[1 mark] (c) He would have arrived at a 1:1 ratio in the F1 generation",
+   "[1 mark] A trait would not disappear in F1 and reappear in F2."
   ],
   "finalAnswer": "F1 all inflated, F2 3 : 1; alleles separate into gametes; without segregation no 3 : 1 reappearance.",
   "isCompetencyBased": false,
-  "competencyReason": "Textbook explanation or comparison; no new context"
+  "competencyReason": "Textbook explanation or comparison; no new context",
+  "pinEligible": false,
+  "pinNote": "key-doubtful"
  },
  {
   "id": "C12B-CFPQ2-080",
@@ -2030,7 +2060,7 @@
   "solutionSteps": [
    "[1 mark] (a) Gametes: ABC, ABc, AbC, aBC, Abc, aBc, abC, abc (authored)",
    "[1 mark] (b) Number of offspring (Punnett square combinations): 64",
-   "[1 mark] ",
+   "[1 mark] Reason: each parent forms 8 types of gametes, so the cross gives 8 × 8 = 64 combinations.",
    "[1 mark] (c) 8 of the 64 are homozygous for all three traits (AABBCC, AABBcc, AAbbCC, AAbbcc, aaBBCC, aaBBcc, aabbCC, aabbcc). (authored)",
    "[1 mark] Their phenotypes are all eight combinations of inflated/constricted pod, green/yellow pod and round/wrinkled seed. (authored)"
   ],
@@ -2191,7 +2221,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Sickle cell anemia (allele a) is a disorder where the RBCs stretch out and become thin as opposed to the round normal (allele A) RBCs. A person who is homozygous for normal RBCs marries a person who is heterozygous for sickle cell RBCs.\nWhat is the probability of the off-springs to be homozygous for the sickle cell trait?\nBlood from one of the off-springs was checked and the microscopic image of its RBCs is shown below.\nWhat is the genotype of this individual?\n(c) Based on the image shown, explain the type of dominance exhibited by the sickle cell allele?",
+  "questionText": "Sickle cell anemia (allele a) is a disorder where the RBCs stretch out and become thin as opposed to the round normal (allele A) RBCs. A person who is homozygous for normal RBCs marries a person who is heterozygous for sickle cell RBCs.\n(a) What is the probability of the off-springs to be homozygous for the sickle cell trait?\nBlood from one of the off-springs was checked and the microscopic image of its RBCs is shown below.\n(b) What is the genotype of this individual?\n(c) Based on the image shown, explain the type of dominance exhibited by the sickle cell allele?",
   "solutionSteps": [
    "[1 mark] (a) Probability of offspring being homozygous for sickle cell anemia - 0%",
    "[1 mark] (b) Heterozygous (Aa) for sickle cell anemia.",
@@ -2218,7 +2248,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Creating",
-  "questionText": "Mia's family consists of her grandparents, brother, sister and parents. Her parents are the only off-springs of her paternal and maternal grandparents. She is the only one in her family who has thalassemia. Of her 4 grandparents, her maternal grandmother had thalassemia.\nDescribe the method she can use to analyse the inheritance of thalassemia in her family.\nDraw an illustration to show the pattern of inheritance.\nWhat is the mode of inheritance? Justify your answer.",
+  "questionText": "Mia's family consists of her grandparents, brother, sister and parents. Her parents are the only off-springs of her paternal and maternal grandparents. She is the only one in her family who has thalassemia. Of her 4 grandparents, her maternal grandmother had thalassemia.\n(a) Describe the method she can use to analyse the inheritance of thalassemia in her family.\n(b) Draw an illustration to show the pattern of inheritance.\n(c) What is the mode of inheritance? Justify your answer.",
   "solutionSteps": [
    "[½ mark] (a) Pedigree analysis can be done to analyse the inheritance of thalassemia in her family.",
    "[½ mark] It is the study and representation of the family history with respect to inheritance of a particular trait.",
@@ -2247,7 +2277,7 @@
   "format": "SA",
   "difficulty": "Easy",
   "bloomSkill": "Applying",
-  "questionText": "A roan cattle is an animal that has both red (R) and white (R') hair on its coat.\nConsider that two cows - one pure line for white hair and one pure line for red hair are crossed.\nWhat would be the genotype and phenotype of the F1 and F2 generations?\nWhat kind of dominance does the gene for hair colour exhibit? Give a reason to support your answer.",
+  "questionText": "A roan cattle is an animal that has both red (R) and white (R') hair on its coat.\nConsider that two cows - one pure line for white hair and one pure line for red hair are crossed.\n(a) What would be the genotype and phenotype of the F1 and F2 generations?\n(b) What kind of dominance does the gene for hair colour exhibit? Give a reason to support your answer.",
   "solutionSteps": [
    "[½ mark] (a) F1 generation genotype: all RR'",
    "[½ mark] F1 generation phenotype: all roan cows",
@@ -2318,7 +2348,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Given below is the pedigree of a family for a trait.\nIdentify the mode of inheritance of the trait. Give a reason(s) to support your answer.\nChoose the correct answer to complete the following sentence:\nColour blindness is a sex-linked condition. However, a\n(heterozygous/homozygous) | (male/female) will always have normal vision.",
+  "questionText": "Given below is the pedigree of a family for a trait.\n(a) Identify the mode of inheritance of the trait. Give a reason(s) to support your answer.\n(b) Choose the correct answer to complete the following sentence:\nColour blindness is a sex-linked condition. However, a ______ (heterozygous/homozygous) ______ (male/female) will always have normal vision.",
   "solutionSteps": [
    "[1 mark] (a) X-linked recessive disorder",
    "[1 mark] The affected mother has all affected male children but female children are not affected.",
@@ -2343,12 +2373,12 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Cystic fibrosis is a condition in which a defective cf gene (consider allele c) produces faulty transport channels that causes mucus to build up in the ducts of different organs leading to vitamin deficiency diseases, respiratory infections and excessive loss of salt through sweat.\nGiven below is a pedigree chart for a family. The great-grandmother, represented as I- 1, suffers from cystic fibrosis.\nIdentify the type of expression of the cystic fibrosis gene. Give a reason to support your answer.\nFrom the pedigree, deduce the pattern of inheritance exhibited by the gene. Justify your answer.\nIdentify the genotypes of II-2 and III-2.",
+  "questionText": "Cystic fibrosis is a condition in which a defective cf gene (consider allele c) produces faulty transport channels that causes mucus to build up in the ducts of different organs leading to vitamin deficiency diseases, respiratory infections and excessive loss of salt through sweat.\nGiven below is a pedigree chart for a family. The great-grandmother, represented as I- 1, suffers from cystic fibrosis.\n(a) Identify the type of expression of the cystic fibrosis gene. Give a reason to support your answer.\n(b) From the pedigree, deduce the pattern of inheritance exhibited by the gene. Justify your answer.\n(c) Identify the genotypes of II-2 and III-2.",
   "solutionSteps": [
    "[½ mark] (a) Pleiotropy",
    "[½ mark] One gene is affecting multiple organs and therefore contributing to multiple phenotypes.",
    "[½ mark] (b) Recessive disorder (autosomal)",
-   "[½ mark] Expression of the trait is skipping generations so it cannot be dominant.",
+   "[½ mark] Expression of the trait skips generations, so it cannot be dominant; the affected daughter IV-1 has an unaffected father, so it is not X-linked recessive but autosomal.",
    "[½ mark] (c) II-2 is Cc.",
    "[½ mark] III-2 is Cc."
   ],
@@ -2639,12 +2669,13 @@
   "solutionSteps": [
    "[½ mark] (a) Banana: parthenocarpy",
    "[½ mark] Citrus fruits: apomixis",
-   "[1 mark] (b) Similarity: Both are asexual modes of reproduction.",
+   "[1 mark] (b) Similarity: Both take place without fertilisation. (authored)",
    "[1 mark] Difference: Apomixis is a process of seed formation while parthenocarpy creates seedless fruits."
   ],
-  "finalAnswer": "Parthenocarpy and apomixis; both asexual, only apomixis forms seeds.",
+  "finalAnswer": "Parthenocarpy and apomixis; both without fertilisation, only apomixis forms seeds.",
   "isCompetencyBased": false,
-  "competencyReason": "Textbook explanation or comparison; no new context"
+  "competencyReason": "Textbook explanation or comparison; no new context",
+  "keyNote": "Official CBSE key differs: (b) gives \"both are asexual modes of reproduction\" as the similarity; parthenocarpy is not a mode of reproduction."
  },
  {
   "id": "C12B-CFPQ2-114",
@@ -2669,29 +2700,6 @@
   "figurePage": 61
  },
  {
-  "id": "C12B-CFPQ2-042",
-  "source": "cbse-practice",
-  "qNo": "Q42",
-  "chapter": "Chapter-8: Microbes in Human Welfare",
-  "subtopic": "Microbes in sewage treatment",
-  "inSyllabus2026_27": true,
-  "section": "C",
-  "marks": 3,
-  "format": "SA",
-  "difficulty": "Medium",
-  "bloomSkill": "Applying",
-  "questionText": "Impurities in domestic sewage account for 0.1% of the total waste water. Such impurities include:\nA: suspended solids like sand, silt and clay\nB: colloidal material like faecal matter, bacteria\nC: dissolved materials like nutrients (nitrates, ammonia, phosphate, sodium, calcium etc).\nAs a project manager for treatment of domestic sewage in a town, Shivam thought of recycling of the sewage water into other processes in the area.\n(a) How can Shivam remove the suspended solids from the sewage water?\n(b) How can the colloidal impurities be used in any other process in the town?\n(c) If the domestic sewage is allowed to enter a pond or a lake without being treated,\nwhat can be ONE impact it has on the quality of water in the water body?",
-  "solutionSteps": [
-   "[1 mark] (a) Sedimentation / filtration (authored)",
-   "[1 mark] (b) Used in agricultural fields as organic manure (authored)",
-   "[1 mark] (c) Any one: increase in BOD / eutrophication (authored)"
-  ],
-  "finalAnswer": "Sedimentation and filtration; organic manure; higher BOD or eutrophication.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies the concept to a new situation",
-  "notes": "Printed under Environmental Issues; filed under microbes in sewage treatment."
- },
- {
   "id": "C12B-CFPQ2-119",
   "source": "cbse-practice",
   "qNo": "Q119",
@@ -2703,7 +2711,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "Consider two statements.\nThe capacity to generate a whole plant from any cell is called totipotency.\nAny part of a diseased plant can be cultured in laboratory to recover healthy plants.\nChoose the correct option.",
+  "questionText": "Consider two statements.\nI. The capacity to generate a whole plant from any cell is called totipotency.\nII. Any part of a diseased plant can be cultured in laboratory to recover healthy plants.\nChoose the correct option.",
   "options": [
    "Statement I is true, and II is the reason.",
    "Statement II is true, and I is the reason.",
@@ -2717,5 +2725,35 @@
   "finalAnswer": "C. Statement I is true, but statement II is false.",
   "isCompetencyBased": false,
   "competencyReason": "Judges textbook statements; no new context"
+ },
+ {
+  "source": "cbse-practice",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Biotechnology in agriculture: tissue culture",
+  "pinEligible": false,
+  "pinNote": "syllabus-depth",
+  "notes": "Somatic hybridisation: taught in NCERT Class 12 chapter 10 (tissue culture), not named in the 2026-27 syllabus line; practice only.",
+  "id": "C12B-CFPQ2-121",
+  "qNo": "Q121",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "inSyllabus2026_27": true,
+  "questionText": "Somatic hybridisation is the artificial technique of creating a hybrid plant combining the desirable characteristics of two plants.\nWhich of the following conditions MUST be satisfied by the two cells used for somatic hybridisation?",
+  "options": [
+   "They are gametes.",
+   "They lack cell wall.",
+   "They contain chlorophyll.",
+   "They belong to same species."
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Only cells without a cell wall (protoplasts) can fuse to form a somatic hybrid. (authored)"
+  ],
+  "finalAnswer": "They lack cell wall.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of protoplast fusion"
  }
 ]

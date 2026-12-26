@@ -280,6 +280,37 @@
   "competencyReason": "Applies the concept to a new situation"
  },
  {
+  "source": "cbse-practice",
+  "session": "2023-24",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Biotechnology in agriculture: tissue culture",
+  "pinEligible": false,
+  "pinNote": "syllabus-depth",
+  "notes": "Somatic hybridisation: taught in NCERT Class 12 chapter 10 (tissue culture), not named in the 2026-27 syllabus line; practice only.",
+  "id": "C12B-APQ-2023-24-S1-11",
+  "qNo": "Q11",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "inSyllabus2026_27": true,
+  "questionText": "Sumi and Nisha said the following about somatic hybridization in plants.\nSumi: Gametes are not required for hybridization.\nNisha: The resultant plant that grows after the fusion of the cells is genetically identical to the parent plants.\nWho among them is/are CORRECT?",
+  "options": [
+   "only Sumi",
+   "only Nisha",
+   "both Sumi and Nisha",
+   "neither Sumi nor Nisha"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] Somatic cells are fused, not gametes, so Sumi is correct. The hybrid carries genetic material of both parents, so it is identical to neither. (authored)"
+  ],
+  "finalAnswer": "only Sumi",
+  "isCompetencyBased": true,
+  "competencyReason": "Judges two given statements"
+ },
+ {
   "id": "C12B-APQ-2023-24-S1-12",
   "source": "cbse-practice",
   "session": "2023-24",
@@ -440,8 +471,8 @@
    "[1 mark] (b) Any two (½ mark each): human chorionic gonadotropin (hCG) / human placental lactogen (hPL) / estrogens / progestogens"
   ],
   "finalAnswer": "No, relaxin comes from the ovary; hCG and hPL.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies the concept to a new situation"
+  "isCompetencyBased": false,
+  "competencyReason": "Textbook explanation or comparison; no new context"
  },
  {
   "id": "C12B-APQ-2023-24-S1-18",
@@ -956,7 +987,7 @@
   "finalAnswer": "X-linked recessive; P XY, Q XᵒX, R XᵒX, S XY.",
   "isCompetencyBased": true,
   "competencyReason": "Interprets a given diagram or image",
-  "figure": "three-generation pedigree of ocular albinism with individuals P, Q, R, S and the affected individual X",
+  "figure": "four-generation pedigree of ocular albinism: I affected male married to unaffected female R; II unaffected son P, unaffected daughter Q, affected daughter married to unaffected male S; III affected son and two unaffected daughters, each married to an unaffected male; IV unaffected son and unaffected daughter of the first, affected son X of the second",
   "figurePage": 10
  },
  {

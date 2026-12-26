@@ -52,8 +52,8 @@
    "[1 mark] B. A-Antipodals; B-Egg apparatus: A marks the three antipodal cells at one end and B the egg apparatus at the other. (authored)"
   ],
   "finalAnswer": "B. A-Antipodals; B-Egg apparatus",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a given diagram or image",
+  "isCompetencyBased": false,
+  "competencyReason": "Textbook explanation or comparison; no new context",
   "figure": "diagram of a mature embryo sac with structures marked A and B",
   "figurePage": 1
  },
@@ -226,8 +226,8 @@
    "[1 mark] A. A. DNA, B. H1 histone, C. Histone octamer: in a nucleosome the DNA wraps the histone octamer and H1 histone sits outside, so A is DNA, B is H1 and C is the octamer. (authored)"
   ],
   "finalAnswer": "A. A. DNA, B. H1 histone, C. Histone octamer",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a given diagram or image",
+  "isCompetencyBased": false,
+  "competencyReason": "Textbook explanation or comparison; no new context",
   "figure": "diagram of a nucleosome with parts marked A, B and C",
   "figurePage": 2
  },
@@ -635,12 +635,12 @@
   "questionText": "The figure below shows the sequence of changes within the ovary that occur during the menstrual cycle.\na) Name the process A. Name the hormone that plays an important role during this event.\nb) Identify B and name the hormone that regulates the maturation of B.\nc) Identify and write the function of C.",
   "solutionSteps": [
    "[1 mark] (a) A is ovulation; LH",
-   "[1 mark] (b) B is the Graafian follicle; estrogen",
+   "[1 mark] (b) B is the Graafian follicle; FSH (with LH) (authored)",
    "[1 mark] (c) C is the corpus luteum, which produces progesterone"
   ],
   "finalAnswer": "Ovulation (LH); Graafian follicle; corpus luteum (progesterone).",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a given diagram or image",
+  "isCompetencyBased": false,
+  "competencyReason": "Textbook explanation or comparison; no new context",
   "figure": "section of an ovary showing follicle stages, with A, B and C marked",
   "figurePage": 5,
   "keyNote": "Official CBSE key differs: (b) names estrogen as the hormone that regulates maturation of the follicle. Follicle maturation is regulated by FSH (with LH); the follicle secretes estrogen.",
@@ -693,8 +693,8 @@
    "[1 mark] Moths that can camouflage survive, an example of natural selection; neither variant is wiped out completely"
   ],
   "finalAnswer": "White in unpolluted, dark in polluted; camouflage and natural selection.",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a given diagram or image",
+  "isCompetencyBased": false,
+  "competencyReason": "Textbook explanation or comparison; no new context",
   "figure": "white-winged and dark-winged moths on tree trunks in (a) an unpolluted and (b) a polluted area",
   "figurePage": 5,
   "notes": "The scheme gives no split of the 3 marks; apportioned by us."

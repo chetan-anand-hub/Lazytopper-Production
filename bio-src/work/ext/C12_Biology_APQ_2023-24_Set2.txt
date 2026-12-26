@@ -1,0 +1,311 @@
+=== PAGE 1 images=1 drawings=110
+1|Additional Practice Question Paper
+2|Class XII (044 Biology)
+3|2023-24
+4|Maximum Marks: 70 Time: 3 hours
+5|General Instructions:
+6|(i) All questions are compulsory.
+7|(ii) The question paper has five sections and 33 questions. All questions are compulsory.
+8|(iii) Section – A has 16 questions of 1 mark each; Section–B has 5 questions of 2 marks
+9|each; Section – C has 7 questions of 3 marks each; Section – D has 2 case-based
+10|questions of 4 marks each; and Section – E has 3 questions of 5 marks each.
+11|(iv) There is no overall choice. However, internal choices have been provided in some
+12|questions. A student has to attempt only one of the alternatives in such questions.
+13|(v) Wherever necessary, neat and properly labeled diagrams should be drawn
+14|Section - A
+15|Q. Question Mar
+16|no ks
+17|1 The fimbriae help in: 1
+18|a) Collection of ovum
+19|b) Collection of sperm
+20|c) Fertilization of sperm and ovum
+21|d) Maturation of sperm
+22|Study the given diagram and choose the correct option against ‘A’
+23|2 1
+24|and ‘B’
+25|a) A-Egg apparatus; B-Polar body
+26|b) A-Antipodals; B-Egg apparatus
+27|c) A-Synergids; B- Egg apparatus
+28|d) A-Central cell; B-Antipodals
+29|Which of the following statements about Untranslated regions is/are
+30|3 1
+31|true?
+32|I. present on rRNA
+33|II. present on mRNA at 3’ position only
+34|III. present on mRNA at 5’ position only
+35|IV. present on mRNA at both 3’ and 5’position
+36|V. not required in translation process.
+37|VI. required for efficient translation process.
+38|a) I only
+39|b) II and V
+40|c) III and VI
+41|d) IV and VI
+42|Which of the following statements regarding sex determination are true?
+43|4 1
+44|In addition to autosomes –
+45|I. Male grass hoppers have one less sex chromosome than females.
+46|II. Male birds have one more sex chromosome than female.
+47|III. Number of sex chromosomes is equal in male and female birds.
+48|IV. Male grass hoppers have one additional sex chromosome than
+49|females.
+=== PAGE 2 images=3 drawings=105
+50|V. Male and female grass hoppers have the same number of sex
+51|chromosomes.
+52|a) I and II
+53|b) I and III
+54|c) II and IV
+55|d) III and V
+56|Fossil records show that the size of the black bears in Europe increased
+57|5 1
+58|during each glacial period. Which of the following graphs represents this
+59|case?
+60|a) Graph A
+61|b) Graph B
+62|c) Graph C
+63|d) None of the above
+64|6 The process of evolution of different species in a geographical area 1
+65|starting from a point and radiating to other areas of geography is called
+66|–
+67|a) Founder effect
+68|b) Adaptive radiation
+69|c) Convergent evolution
+70|d) Saltation
+71|The family tree below shows the inheritance of Duchenne Muscular
+72|7 1
+73|Dystrophy (DMD) in a family. The pattern of inheritance in DMD is
+74|a) Autosomal Dominant
+75|b) Autosomal Recessive
+76|c) X linked Dominant
+77|d) X linked Recessive
+78|Identify A, B and C in the given diagram.
+79|8 1
+80|a) A. DNA, B. H1 histone, C. Histone octamer
+81|b) A. Histone octamer, B. DNA, C.H1 histone
+82|c) A. DNA, B. Histone octamer, C. H1 histone
+83|d) A. Histone octamer, B. H1 histone, C. DNA
+=== PAGE 3 images=0 drawings=216
+84|Introduction of Gambusia fish in a pond checks the growth of:
+85|9 1
+86|a) water hyacinth
+87|b) anopheles
+88|c) dragonfly
+89|d) house-fly
+90|Restriction enzymes cut the strand of DNA –
+91|10 1
+92|I. a little away from the centre of palindrome sites
+93|II. closer to the centre of palindrome sites
+94|III. between the same two bases on the opposite strands
+95|IV. between the different bases on the same strands
+96|V. and leave single stranded portions at the ends
+97|VI. and do not leave the single stranded portions at the ends
+98|a) I, III and VI
+99|b) I, III and V
+100|c) I, IV and VI
+101|d) II, IV and V
+102|Which of the following techniques serves the purpose of early
+103|11 1
+104|diagnosis of a disease?
+105|a) Recombinant DNA Technology, Serum Analysis, ELISA
+106|b) Urine analysis, Serum Analysis, ELISA
+107|c) Recombinant DNA Technology, PCR, ELISA
+108|d) PCR, Serum Analysis, Urine analysis
+109|Which of the following is possible in an aquatic ecosystem?
+110|12 1
+111|Pyramid of Pyramid of Pyramid of
+112|numbers biomass energy
+113|a) Inverted Upright Inverted
+114|b) Upright Upright Upright
+115|c) Inverted Inverted Inverted
+116|d) Upright Inverted Upright
+117|Question No. 13 to 16 consist of two statements – Assertion (A) and Reason (R).
+118|Answer these questions selecting the appropriate option given below:
+119|a) Both A and R are true and R is the correct explanation of A.
+120|b) Both A and R are true and R is not the correct explanation of A.
+121|c) A is true but R is false.
+122|d) A is False but R is true.
+123|13 Assertion: Perisperm is the protective covering of seed which helps in 1
+124|its dispersal.
+125|Reason: A ripened ovary wall forms a pericarp which functions as a fruit
+126|wall.
+127|14 Assertion: In the process of transcription, template strand with polarity 1
+128|3′ → 5′ plays a major role.
+129|Reason: DNA dependent RNA polymerase catalyses the
+130|polymerization in only one direction, that is 5′ → 3′.
+131|15 1
+132|Assertion: Sickle cell anemia is an autosomal recessive trait.
+133|Reason: It is transmitted from parents to the offsprings even when one
+134|partner is the carrier for the disease.
+=== PAGE 4 images=2 drawings=126
+135|16 1
+136|Assertion: Plasmids and bacteriophages are used as cloning vectors in
+137|rDNA technology.
+138|Reason: They have low copy number of their genome within the
+139|bacterial cell.
+140|Section B
+141|17 Consuming mother’s milk for the first few days is important for the baby 2
+142|not just for energy, but also for other reasons. Elaborate.
+143|18 In bacteria, how are all three steps of transcription catalyzed by a single 2
+144|RNA polymerase?
+145|A patient was complaining of fever, chills, cough and headache. His lips
+146|19 2
+147|and fingernails turned grey. What diagnosis would you make? Name the
+148|two causal organisms and state the category to which these pathogens
+149|belong.
+150|In an effort to mass produce a useful protein, scientists extracted a
+151|20 2
+152|precise section of mRNA from the cytoplasm of cells which naturally
+153|produced the protein. The mRNA strand was then used as a template to
+154|enzymatically synthesise a strand of complementary DNA (cDNA).
+155|a) Identify the enzymes A, B and C.
+156|b) Plasmid was used as a vector in this investigation. Name another
+157|vector that can be used here.
+158|Explain how the ecosystem follows the first and the second law of
+159|21 2
+160|thermodynamics.
+161|OR
+162|a) Study the ecological pyramid of numbers given below and
+163|suggest some situations in which it is applicable.
+164|b) Give two reasons why the percentage of energy transferred to
+165|consumers generally gets lowered as we move in a food chain
+166|from one trophic level to the other.
+=== PAGE 5 images=4 drawings=100
+167|Section – C
+168|a) Explain how pituitary hormones influence the activity of Leydig cells
+169|22 3
+170|and Sertoli cells present in human testes.
+171|b) The Spermatogonia has 46 chromosomes in a human male. Give
+172|the number of chromosomes in a (i) Primary spermatocyte and (ii)
+173|Spermatid.
+174|The figure below shows the sequence of changes within the ovary
+175|23 3
+176|that occur during the menstrual cycle.
+177|a) Name the process A. Name the hormone that plays an
+178|important role during this event.
+179|b) Identify B and name the hormone that regulates the maturation of
+180|B.
+181|c) Identify and write the function of C.
+182|24 3
+183|Above figure indicates the percentage of recombination between 2
+184|pairs of genes – y and w; w and m. On the basis of this data what
+185|conclusion can you draw -
+186|a) Which two of these genes are tightly linked? Justify your answer.
+187|b) Which scientist used such data of the frequency of recombination
+188|between gene pairs on the same chromosome to prepare genetic
+189|maps and how?
+190|c) How are genetic maps useful?
+191|The figure given below shows white winged and dark winged moth
+192|25 3
+193|present on a tree trunk with variable lichen growth (a) in unpolluted
+194|area and (b) in polluted area. Which variety of moth is likely to
+195|survive in these two conditions? Justify your answer.
+=== PAGE 6 images=1 drawings=104
+196|a) Why is it important to measure biochemical oxygen demand (BOD)
+197|26 3
+198|of the effluent? At what stage of sewage treatment is this testing
+199|done?
+200|b) BOD level of three samples of water labelled as A, B and C are 60
+201|mg/L, 20 mg/L and 500 mg/L respectively. Which sample of water is
+202|most polluted?
+203|When two different varieties– a conventional variety and a GM crop of
+204|27 3
+205|corn crop were grown in a field, it was noticed that corn borers
+206|attacked only the conventional variety.
+207|a) Suggest a suitable treatment using genetic engineering approach
+208|for damage control in the conventional variety. Justify your
+209|approach.
+210|b) Name the gene associated for development of GM crop for the
+211|control of this pest. Explain its impact on the insect pest?
+212|c) How does it not harm the source from which it is taken?
+213|OR
+214|Factor VIII protein is a very useful protein for blood clotting in the human
+215|body. If deficient, it can either be plasma derived or can be made as a
+216|genetically engineered recombinant protein.
+217|a) Name a genetic disease that may be treated using recombinant
+218|human factor VIII.
+219|b) Before recombinant human factor VIII was available, this disease
+220|was treated with factor VIII received from donated blood. Give two
+221|possible advantages of using recombinant human factor VIII instead
+222|of it being obtained from donated blood, to treat this disease.
+223|c) What is unique feature in inheritance pattern of the disease as
+224|mentioned in part (a) above.
+225|28 Which bio conservation strategy is used when the endangered species 3
+226|are removed from the unsafe or threatened habitat and placed under
+227|human care? How is this strategy different from the other strategy of
+228|bio-conservation?
+229|Section – D
+230|Given below is an image showing a special situation in which a
+231|29 4
+232|dsRNA from a source has been introduced into a host cell.
+233|a) How can dsRNA of nematode specific gene be introduced into the
+234|host cell as shown in the figure given above?
+235|b) What can be the source of dsRNA for this process?
+236|c) What will be the impact of this interaction between dsRNA and
+237|mRNA on the mRNA and entire cellular machinery of host plant?
+=== PAGE 7 images=1 drawings=104
+238|OR
+239|c) What is the economic importance of the technique shown in the
+240|above figure? Justify your statement.
+241|30 In a huge culture flask with unlimited supply of nutrient medium, 4
+242|bacteria were grown. Their population kept on increasing as they were
+243|dividing by binary fission.
+244|a) What type of growth pattern will be seen in this population?
+245|b) Write the equation which can be used to calculate the population
+246|size after time t, when the initial population size of the bacteria is
+247|represented by N and population size after time t is represented by
+248|Nt.
+249|c) Draw a growth curve to depict the growth in the population size
+250|when growth in the population size is plotted over time. What will be
+251|the shape of this growth curve?
+252|OR
+253|c) If instead of providing the unlimited supply of culture medium in a
+254|huge flask, it is provided only in a very small test tube, then what will
+255|be the pattern of growth and the shape of the growth curve? Depict
+256|diagrammatically also.
+257|Section - E
+258|31 A couple had unprotected intercourse. 5
+259|i) Which are the two possible emergency contraceptives that can be
+260|used to avoid pregnancy in such a case?
+261|ii) What is the basic principle of each of these?
+262|iii) Will these contraceptive devices provide protection to the couple
+263|from STDs as well? Justify your answer.
+264|iv) Removal of gonads cannot be considered as a contraceptive
+265|option. Justify.
+266|OR
+267|Consider the following three possible diagnoses for infertility and
+268|answer the trailing questions.
+269|(i) Inability to produce a normal egg.
+270|(ii) Low Count of Sperm.
+271|(iii) Blocked Fallopian tube
+272|a) Suggest and explain different methods of ART based on clinical
+273|examination for the above cases.
+274|b) What are the legally acceptable reasons that allow MTPs to be
+275|carried out?
+276|The table below shows some of the 64 available codons and their
+277|32 5
+278|associated amino acids.
+=== PAGE 8 images=0 drawings=70
+279|The diagram below shows the coding strand of a length of DNA with
+280|its bases indicated.
+281|T A C A A T C C C A A A A TC
+282|a) Write down the base sequence of a length of the mature RNA that
+283|would be transcribed from this DNA.
+284|b) In a eukaryotic cell, the base sequence of the mRNA might be
+285|different from the sequence of the HnRNA. Explain why.
+286|c) ‘Genetic code is nearly universal’. Explain this statement.
+287|d) Explain why glycine has two codons in the above table.
+288|e) Give reasons why RNA is less stable than DNA.
+289|OR
+290|a) ABO blood group in humans is an example of multiple allelism and
+291|Co-dominance. Justify.
+292|b) A couple who has blood groups A and B have four children. Each
+293|child has a different blood group. Explain with the help of crosses to
+294|show how this is possible.
+295|a) Innate immunity is a non-speciﬁc type of defense and consists of
+296|33 5
+297|four types of barriers. Categorize these barriers and give one
+298|example for each.
+299|b) Differentiate between benign and malignant tumors? Which one
+300|is lethal and why?
+301|OR
+302|a) State three characteristics of acquired immunity.
+303|b) List the different ways by which it can be attained by humans.

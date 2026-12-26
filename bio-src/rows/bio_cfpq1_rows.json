@@ -1,5 +1,103 @@
 [
  {
+  "id": "C12B-CFPQ1-001",
+  "source": "cbse-practice",
+  "qNo": "Q1",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Mechanism of evolution: variation and natural selection",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of the following population definitely has/have a greater chance of survival in a stable habitat?\nP) Those with greater variation.\nQ) Those with a greater number of individuals expressing the dominant trait.\nR) Those living in environmental conditions that provide an advantage to the species.",
+  "options": [
+   "Only Q",
+   "Only R",
+   "Only P and R",
+   "All - P, Q and R"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] C. Only P and R: greater variation and an environment that favours the species both raise the chance of survival, while dominance of a trait by itself does not. (authored)"
+  ],
+  "finalAnswer": "C. Only P and R",
+  "isCompetencyBased": false,
+  "competencyReason": "Judges textbook statements; no new context",
+  "notes": "Printed under the old Reproduction in Organisms chapter; filed under Evolution (variation and natural selection)."
+ },
+ {
+  "id": "C12B-CFPQ1-002",
+  "source": "cbse-practice",
+  "qNo": "Q2",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Spermatogenesis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which of the following statements is TRUE about the gamete mother cells in human beings?",
+  "options": [
+   "They are diploid and undergo mitotic divisions.",
+   "They are diploid and undergo meiotic divisions.",
+   "They are haploid and undergo meiotic divisions.",
+   "They are haploid and do not undergo cell division."
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] B. They are diploid and undergo meiotic divisions: gamete mother cells are diploid and form gametes by meiosis. (authored)"
+  ],
+  "finalAnswer": "B. They are diploid and undergo meiotic divisions.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of an NCERT fact or definition"
+ },
+ {
+  "id": "C12B-CFPQ1-009",
+  "source": "cbse-practice",
+  "qNo": "Q9",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Spermatogenesis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A meiocyte has a chromosome number of 34.\nWhat would be the chromosome number of the gamete formed and why?",
+  "solutionSteps": [
+   "[½ mark] The chromosome number of its gamete would be 17.",
+   "[½ mark] Meiocytes undergo meiosis which results in the halving of the chromosome number in the daughter cells."
+  ],
+  "finalAnswer": "17, because meiosis halves the chromosome number.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the concept to a new situation"
+ },
+ {
+  "id": "C12B-CFPQ1-010",
+  "source": "cbse-practice",
+  "qNo": "Q10",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Apomixis, parthenocarpy and polyembryony",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "State whether the following statements are TRUE or FALSE and give a reason for each:\n(a) The embryo formed through apomixis is haploid because there is no fertilisation.\n(b) Parthenocarpy is an asexual method of reproduction.",
+  "solutionSteps": [
+   "[1 mark] (a) False. The diploid egg cell forms the embryo without undergoing meiosis, so the embryo is diploid (authored)",
+   "[1 mark] (b) False. Parthenocarpy forms fruit without fertilisation; it produces no offspring and so is not a method of reproduction (authored)"
+  ],
+  "finalAnswer": "(a) False; (b) False.",
+  "isCompetencyBased": false,
+  "competencyReason": "Judges textbook statements; no new context",
+  "keyNote": "Official CBSE key differs: (b) marked True. Parthenocarpy gives seedless fruit, not new individuals, so it is not a method of reproduction."
+ },
+ {
   "id": "C12B-CFPQ1-016",
   "source": "cbse-practice",
   "qNo": "Q16",
@@ -179,7 +277,7 @@
   "solutionSteps": [
    "[½ mark] (a) No.",
    "[½ mark] because pollen grains cannot remain viable for such a long time as that taken for fossilization.",
-   "[1 mark] (b) Pollen grains are stored (b) in liquid nitrogen at very low temperature conditions"
+   "[1 mark] (b) Pollen grains are stored in liquid nitrogen at very low temperature conditions"
   ],
   "finalAnswer": "No, viability is lost; stored in liquid nitrogen.",
   "isCompetencyBased": true,
@@ -409,10 +507,10 @@
   "bloomSkill": "Creating",
   "questionText": "\"A typical angiosperm anther is bilobed and dithecous\".\nDraw a labelled diagram to show how the anther would look like in a transverse section.",
   "solutionSteps": [
-   "[1 mark] Diagram: transverse section of a bilobed, dithecous anther showing four lobes with a microsporangium in each",
-   "[1 mark] Labels: four lobes, lines of dehiscence, pollen sacs, pollen grains"
+   "[1 mark] Diagram: transverse section of a bilobed, dithecous anther: two lobes, two thecae in each lobe, a microsporangium (pollen sac) at each of the four corners",
+   "[1 mark] Labels: two lobes (four corners), lines of dehiscence, pollen sacs, pollen grains"
   ],
-  "finalAnswer": "Four-lobed T.S. with pollen sacs, lines of dehiscence and pollen grains.",
+  "finalAnswer": "Bilobed, four-cornered T.S. with four pollen sacs, lines of dehiscence and pollen grains.",
   "isCompetencyBased": false,
   "competencyReason": "Textbook explanation or comparison; no new context",
   "solutionFigure": "Transverse section of a mature dehisced anther: two lobes (bilobed), four pollen sacs, line of dehiscence, pollen grains, connective (NCERT Class 12 Biology, Ch Sexual Reproduction in Flowering Plants, transverse section of a young anther / mature dehisced anther)."
@@ -453,7 +551,7 @@
   "questionText": "A farmer sowed tomatoes (plants with both sexes in the same flower) and bitter gourd (plants with both sexes in different flowers on the same plant) on his farmland.\n(a) To ensure cross-pollination, what should the farmer do in each of the cases?\n(b) If the male flowers from the tomato plant are removed and pollen is dusted, can the flower grow into a fruit? Why or why not?",
   "solutionSteps": [
    "[½ mark] (a) Emasculation will be required in tomato plants.",
-   "[½ mark] Removal of female flowers in the bitter gourd plant.",
+   "[½ mark] Removal of male flowers of the bitter gourd plant, so that its female flowers receive pollen from another plant. (authored)",
    "[½ mark] (b) Yes.",
    "[½ mark] The ovary needs to be present for fertilization to happen."
   ],
@@ -462,7 +560,8 @@
   "competencyReason": "Applies the concept to a new situation",
   "pinEligible": false,
   "pinNote": "key-doubtful",
-  "notes": "For bitter gourd the key removes female flowers, although cross-pollination would normally mean removing or excluding the plant’s own male flowers; part (b) speaks of male flowers on a tomato plant."
+  "notes": "For bitter gourd the key removes female flowers, although cross-pollination would normally mean removing or excluding the plant’s own male flowers; part (b) speaks of male flowers on a tomato plant.",
+  "keyNote": "Official CBSE key differs: removal of female flowers in the bitter gourd plant"
  },
  {
   "id": "C12B-CFPQ1-035",
@@ -483,8 +582,8 @@
    "[1 mark] allow the slide to rest for 10-15 minutes and observe under a microscope"
   ],
   "finalAnswer": "Pollen on a slide in sugar solution; observe after 10-15 minutes.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies the concept to a new situation"
+  "isCompetencyBased": false,
+  "competencyReason": "Textbook explanation or comparison; no new context"
  },
  {
   "id": "C12B-CFPQ1-036",
@@ -595,8 +694,8 @@
   "id": "C12B-CFPQ1-040",
   "source": "cbse-practice",
   "qNo": "Q40",
-  "chapter": "Chapter-2: Human Reproduction",
-  "subtopic": "Spermatogenesis",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex determination in humans, birds and honey bee",
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
@@ -724,7 +823,10 @@
   ],
   "finalAnswer": "C. Progesterone",
   "isCompetencyBased": false,
-  "competencyReason": "Judges textbook statements; no new context"
+  "competencyReason": "Judges textbook statements; no new context",
+  "pinEligible": false,
+  "pinNote": "two-correct-options",
+  "notes": "Prolactin (B) is also present in women who are not pregnant; NCERT says its level only rises in pregnancy."
  },
  {
   "id": "C12B-CFPQ1-045",
@@ -774,7 +876,7 @@
   ],
   "answer": "D",
   "solutionSteps": [
-   "[1 mark] D. iv) and (v: the placenta is expelled after the baby is delivered and before lactation. (authored)"
+   "[1 mark] D. (iv) and (v): the placenta is expelled after the baby is delivered and before lactation. (authored)"
   ],
   "finalAnswer": "D. (iv) and (v)",
   "isCompetencyBased": false,
@@ -903,8 +1005,8 @@
    "[½ mark] (d) The first sperm induces changes in the ovum membrane to block the entry of other sperms."
   ],
   "finalAnswer": "Haploid; energy; enzymes; membrane block.",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a given diagram or image",
+  "isCompetencyBased": false,
+  "competencyReason": "Textbook explanation or comparison; no new context",
   "figure": "human sperm with head (acrosome, nucleus), middle piece (collar of mitochondria) and tail (flagellum) labelled",
   "figurePage": 27
  },
@@ -954,8 +1056,8 @@
   "id": "C12B-CFPQ1-054",
   "source": "cbse-practice",
   "qNo": "Q54",
-  "chapter": "Chapter-2: Human Reproduction",
-  "subtopic": "Spermatogenesis",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex determination in humans, birds and honey bee",
   "inSyllabus2026_27": true,
   "section": "B",
   "marks": 2,
@@ -1398,7 +1500,7 @@
   "finalAnswer": "Ovulation and implantation; bleeding in the gap; no; condom.",
   "isCompetencyBased": true,
   "competencyReason": "Interprets a given diagram or image",
-  "figure": "strip of 21-day oral contraceptive pills (levonorgestrel and ethinyloestradiol) with dosage instructions",
+  "figure": "printed pack of 21-day oral contraceptive pills (levonorgestrel and ethinyloestradiol) with dosage instructions",
   "figurePage": 41
  },
  {
@@ -1636,7 +1738,7 @@
    "[1 mark] (a) Ala Ile Lys Tyr Leu",
    "[½ mark] (b) (i) Point mutation",
    "[½ mark] No change in the protein sequence (UAU also codes for tyrosine).",
-   "[½ mark] (ii) Frameshift mutation / insertion",
+   "[½ mark] (ii) Insertion mutation (in-frame: one whole codon is added, so the reading frame does not shift) (authored)",
    "[½ mark] An alanine amino acid gets added between isoleucine and lysine."
   ],
   "finalAnswer": "Ala-Ile-Lys-Tyr-Leu; (i) point mutation, no change; (ii) insertion adds Ala between Ile and Lys.",
@@ -1646,7 +1748,8 @@
   "figurePage": 49,
   "pinEligible": false,
   "pinNote": "key-doubtful",
-  "notes": "The key calls insertion of a whole codon (GCU) a frameshift; three bases added at a codon boundary do not shift the frame. Key calls the in-frame insertion of GCU a \"frameshift mutation\"."
+  "notes": "The key calls insertion of a whole codon (GCU) a frameshift; three bases added at a codon boundary do not shift the frame. Key calls the in-frame insertion of GCU a \"frameshift mutation\".",
+  "keyNote": "Official CBSE key differs: (b)(ii) also calls the added codon GCU a \"frameshift mutation\"; three added bases do not shift the reading frame, so it is an in-frame insertion."
  },
  {
   "id": "C12B-CFPQ1-082",
@@ -2569,7 +2672,7 @@
   "questionText": "Among plants, angiosperms, or flowering plants, stand out as the most diverse and numerous group of plants on Earth today, a reflection of their evolutionary triumph.\nMark this statement as TRUE/FALSE and give any FOUR reasons for your answer using the characteristic features of angiosperms.",
   "solutionSteps": [
    "[1 mark] True.",
-   "[4 marks] Any four: Angiosperms adapt widely, from deserts to rainforests and from high altitudes to water / Flowers and fruits attract diverse pollinators, giving efficient reproduction and genetic variety / Selfand cross-pollination help them thrive in diverse conditions / Co-evolution with pollinators improves pollination / Short life cycles let them reproduce and spread rapidly"
+   "[4 marks] Any four: Angiosperms adapt widely, from deserts to rainforests and from high altitudes to water / Flowers and fruits attract diverse pollinators, giving efficient reproduction and genetic variety / Self and cross-pollination help them thrive in diverse conditions / Co-evolution with pollinators improves pollination / Short life cycles let them reproduce and spread rapidly"
   ],
   "finalAnswer": "True: wide adaptation, flowers and fruits, pollination strategies, co-evolution.",
   "isCompetencyBased": false,
@@ -3174,8 +3277,8 @@
    "[1 mark] An Rh-negative pregnant woman does not produce any antibodies, but receives Rh immunoglobulin containing pre-formed antibodies against Rh-positive blood cells from an external source. This is not an example of active acquired immunity but is an example of passive acquired immunity"
   ],
   "finalAnswer": "False: Rh immunoglobulin gives passive immunity.",
-  "isCompetencyBased": false,
-  "competencyReason": "Judges textbook statements; no new context"
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the concept to a new situation"
  },
  {
   "id": "C12B-CFPQ1-145",
@@ -3285,7 +3388,9 @@
   ],
   "finalAnswer": "Vaccination: memory cells give a quick, strong response.",
   "isCompetencyBased": false,
-  "competencyReason": "Textbook explanation or comparison; no new context"
+  "competencyReason": "Textbook explanation or comparison; no new context",
+  "pinEligible": false,
+  "pinNote": "key-doubtful"
  },
  {
   "id": "C12B-CFPQ1-150",
@@ -3380,6 +3485,90 @@
   "isCompetencyBased": false,
   "competencyReason": "Textbook explanation or comparison; no new context",
   "notes": "The listed point about fewer immune cells in the lymphatic system is doubtful."
+ },
+ {
+  "id": "C12B-CFPQ1-155",
+  "source": "cbse-practice",
+  "qNo": "Q155",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Biotechnology in agriculture: tissue culture",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Two statements are given below - one labelled Assertion (A) and the other labelled Reason (R).\nAssertion (A): The micropropagation of the plants does not depend on reproductive structures.\nReason (R): Some plant parts have the property of totipotency.\nWhich of the following is correct?",
+  "options": [
+   "Both A and R are true, and R is a correct explanation for A.",
+   "Both A and R are true, but R is not a correct explanation for A.",
+   "A is true, but R is false.",
+   "A is false, but R is true."
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] A. Both A and R are true, and R is a correct explanation for A: cells of many plant parts are totipotent, so whole plants can be micropropagated from them without any reproductive structure. (authored)"
+  ],
+  "finalAnswer": "A. Both A and R are true, and R is a correct explanation for A.",
+  "isCompetencyBased": false,
+  "competencyReason": "Judges textbook statements; no new context"
+ },
+ {
+  "id": "C12B-CFPQ1-156",
+  "source": "cbse-practice",
+  "qNo": "Q156",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Biotechnology in agriculture: tissue culture",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Four students are artificially propagating a tomato plant using tissue culture. Shown below is a representation of the parent plant and particular parts from which the students isolated cells.\nAfter 10 days, the parent plant exhibited curling and yellowing of leaves which are symptoms of tobacco mosaic virus. The incubation period of the virus is approximately 1-3 weeks.\nWhich of the following student's tissue culture experiment will give rise to diseased plants?",
+  "options": [
+   "David",
+   "Firoz",
+   "Sneha",
+   "Tejas"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] C. Sneha: she took ordinary stem tissue, which carries the virus; David (shoot apex), Firoz (axillary bud) and Tejas (root tip) took meristems, which are free of virus. (authored)"
+  ],
+  "finalAnswer": "C. Sneha",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a given diagram or image",
+  "figure": "tomato plant with the parts taken by four students marked: David (shoot apex), Firoz (leaf axil, axillary bud), Sneha (stem between the nodes), Tejas (root tip)",
+  "figurePage": 88
+ },
+ {
+  "source": "cbse-practice",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Biotechnology in agriculture: tissue culture",
+  "pinEligible": false,
+  "pinNote": "syllabus-depth",
+  "notes": "Somatic hybridisation: taught in NCERT Class 12 chapter 10 (tissue culture), not named in the 2026-27 syllabus line; practice only.",
+  "id": "C12B-CFPQ1-168",
+  "qNo": "Q168",
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "inSyllabus2026_27": true,
+  "questionText": "The first successful wheat-rye somatic hybrid was created in 1968 by using protoplast fusion. The hybrid combined desirable traits from both wheat and rye, such as resistance to disease and cold temperatures.\n(a) Which part of the cell protected the integrity of the protoplasts from the wheat and rye plant?\n(b) The wheat and rye protoplasts each had one nuclei. How many nucleus/nuclei would the hybrid have?\n(c) A scientist is attempting the above experiment. He isolated pollen grains from the wheat plant and egg cell from the rye plant. The cells were subjected to a chemical treatment that turned them into protoplasts. The fusion of protoplast from wheat plant and rye plant will yield a somatic hybrid. Is the statement true or false? Give reason.\n(d) Name the artificial process by which the single-cell somatic hybrid would develop into a plant?\n(e) (i) Will the plants produced from the single hybrid cell be identical to each other?\n(ii) Will the hybrid plants be identical to the parents?",
+  "solutionSteps": [
+   "[½ mark] (a) The plasma membrane (cell membrane).",
+   "[½ mark] (b) Two.",
+   "[½ mark] (c) False.",
+   "[½ mark] Gametes cannot be used for somatic hybridisation.",
+   "[½ mark] (d) Tissue culture.",
+   "[½ mark] (e) (i) Yes, the plants from one hybrid cell are identical to each other. (ii) No, they are not identical to the parents."
+  ],
+  "finalAnswer": "(a) Plasma membrane. (b) Two. (c) False: gametes are not used. (d) Tissue culture. (e) (i) Yes; (ii) No.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies protoplast fusion to a described experiment"
  },
  {
   "id": "C12B-CFPQ1-170",
@@ -3537,7 +3726,7 @@
   ],
   "answer": "D",
   "solutionSteps": [
-   "[1 mark] D. B) and (D) are true and (D) is the reason for (B: a higher BOD means more organic matter, so more polluting potential. (authored)"
+   "[1 mark] D. (B) and (D) are true and (D) is the reason for (B): a higher BOD means more organic matter, so more polluting potential. (authored)"
   ],
   "finalAnswer": "D. (B) and (D) are true and (D) is the reason for (B)",
   "isCompetencyBased": false,
@@ -3764,8 +3953,8 @@
    "[1 mark] BOD is influenced by the presence of organic compounds that microbes need to break down and not by inorganic compounds and metals such as calcium chloride, potassium chloride, aluminium and copper."
   ],
   "finalAnswer": "False: BOD depends on biodegradable organic matter.",
-  "isCompetencyBased": false,
-  "competencyReason": "Judges textbook statements; no new context"
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the concept to a new situation"
  },
  {
   "id": "C12B-CFPQ1-186",
@@ -3783,8 +3972,8 @@
   "solutionSteps": [
    "[½ mark] 1. Agitation in the aeration tank leads to the formation of mesh-like structures of bacteria associated with fungal filaments called flocs.",
    "[½ mark] 2. During primary treatment, filtration and sedimentation are used for the physical removal of particles like debris and grit.",
-   "[½ mark] 3. The primary effluent is taken for secondary treatment.",
-   "[½ mark] 4. Anaerobic sludge digesters degrade bacteria and fungi in the sludge and produce methane, hydrogen sulphide, and carbon dioxide.",
+   "[½ mark] 4. The primary effluent is taken for secondary treatment.",
+   "[½ mark] 5. Anaerobic sludge digesters degrade bacteria and fungi in the sludge and produce methane, hydrogen sulphide, and carbon dioxide.",
    "[1 mark] Correct order: 2, 4, 1, 3, 5"
   ],
   "finalAnswer": "Order 2, 4, 1, 3, 5.",
@@ -3932,65 +4121,6 @@
   "competencyReason": "Textbook explanation or comparison; no new context"
  },
  {
-  "id": "C12B-CFPQ1-155",
-  "source": "cbse-practice",
-  "qNo": "Q155",
-  "chapter": "Chapter-10: Biotechnology and its Applications",
-  "subtopic": "Biotechnology in agriculture: tissue culture",
-  "inSyllabus2026_27": true,
-  "section": "A",
-  "marks": 1,
-  "format": "AR",
-  "difficulty": "Easy",
-  "bloomSkill": "Understanding",
-  "questionText": "Two statements are given below - one labelled Assertion (A) and the other labelled Reason (R).\nAssertion (A): The micropropagation of the plants does not depend on reproductive structures.\nReason (R): Some plant parts have the property of totipotency.\nWhich of the following is correct?",
-  "options": [
-   "Both A and R are true, and R is a correct explanation for A.",
-   "Both A and R are true, but R is not a correct explanation for A.",
-   "A is true, but R is false.",
-   "A is false, but R is true."
-  ],
-  "answer": "A",
-  "solutionSteps": [
-   "[1 mark] A. Both A and R are true, and R is a correct explanation for A: cells of many plant parts are totipotent, so whole plants can be micropropagated from them without any reproductive structure. (authored)"
-  ],
-  "finalAnswer": "A. Both A and R are true, and R is a correct explanation for A.",
-  "isCompetencyBased": false,
-  "competencyReason": "Judges textbook statements; no new context"
- },
- {
-  "id": "C12B-CFPQ1-156",
-  "source": "cbse-practice",
-  "qNo": "Q156",
-  "chapter": "Chapter-10: Biotechnology and its Applications",
-  "subtopic": "Biotechnology in agriculture: tissue culture",
-  "inSyllabus2026_27": true,
-  "section": "A",
-  "marks": 1,
-  "format": "MCQ",
-  "difficulty": "Medium",
-  "bloomSkill": "Applying",
-  "questionText": "Four students are artificially propagating a tomato plant using tissue culture. Shown below is a representation of the parent plant and particular parts from which the students isolated cells.\nAfter 10 days, the parent plant exhibited curling and yellowing of leaves which are symptoms of tobacco mosaic virus. The incubation period of the virus is approximately 1-3 weeks.\nWhich of the following student's tissue culture experiment will give rise to diseased plants?",
-  "options": [
-   "David",
-   "Firoz",
-   "Sneha",
-   "Tejas"
-  ],
-  "answer": "C",
-  "solutionSteps": [
-   "[1 mark] C. Sneha: the cells Sneha took are from the virus-infected part of the plant, not from a virus-free meristem, so her plantlets carry the virus. (authored)"
-  ],
-  "finalAnswer": "C. Sneha",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a given diagram or image",
-  "figure": "tomato plant with the parts taken by four students marked: David (shoot tip), Firoz (leaf), Sneha (stem), Tejas (root)",
-  "figurePage": 88,
-  "pinEligible": false,
-  "pinNote": "two-correct-options",
-  "notes": "The booklet gives only the letter. Leaf cells (Firoz) would carry the virus as much as stem cells (Sneha); only the meristem is reliably virus-free."
- },
- {
   "id": "C12B-CFPQ1-193",
   "source": "cbse-practice",
   "qNo": "Q193",
@@ -4060,7 +4190,7 @@
   "questionText": "The large-scale production of an organism is generally done in a bio-processor unit. Given below is the growth curve of a bacteria that is being used for the production of a recombinant molecule. Maintaining sterile conditions is of utmost importance in a bio-processor unit.\n(a) In which phase are the cells likely to be producing a larger concentration of the recombinant molecule? Why?\n(b) In cases where the culture in the bio-processor unit reaches the death phase, identify ONE strategy that can help revive the bio-processing to restart production of the recombinant molecule.\n(c) What does a sterile condition mean?\n(d) State ONE reason why the bacteria that are producing the recombinant molecule are not harmed during the process of sterilisation.",
   "solutionSteps": [
    "[1 mark] (a) Exponential (log) growth phase",
-   "[1 mark] It is the phase where biomass is highest, and each cell produces the recombinant molecule, so its concentration is highest",
+   "[1 mark] In this phase the cells are physiologically most active and biomass is made fastest, so each cell produces the most recombinant molecule. (authored)",
    "[1 mark] (b) Any one: addition of more microbes in the growth phase / adding fresh medium while removing the used-up medium",
    "[1 mark] (c) A sterile condition means the absence of contaminating organisms in a system",
    "[1 mark] (d) Any one: the bacterial culture of interest is added after sterilisation / the bacteria of interest are thermophilic and die only at a higher temperature than that used for sterilisation (authored)"
@@ -4070,7 +4200,10 @@
   "competencyReason": "Interprets a graph",
   "figure": "bacterial growth curve showing lag, exponential, stationary and death phases against time",
   "figurePage": 109,
-  "notes": "The printed (d) second point reads 'thermophilic/die at higher temperature'; reworded for sense. NCERT links maximum biomass in the log phase to continuous culture."
+  "notes": "The printed (d) second point reads 'thermophilic/die at higher temperature'; reworded for sense. NCERT links maximum biomass in the log phase to continuous culture.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "keyNote": "Official CBSE key differs: says biomass is highest in the exponential phase"
  },
  {
   "id": "C12B-CFPQ1-196",
@@ -4209,7 +4342,7 @@
   "source": "cbse-practice",
   "qNo": "Q202",
   "chapter": "Chapter-9: Biotechnology - Principles and Processes",
-  "subtopic": "Selection of recombinants",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
   "inSyllabus2026_27": true,
   "section": "E",
   "marks": 5,
@@ -4329,7 +4462,9 @@
   "finalAnswer": "D. A is false, but R is true.",
   "isCompetencyBased": false,
   "competencyReason": "Judges textbook statements; no new context",
-  "keyNote": "Official CBSE key differs: B. Both A and R true with R explaining A. A is true only for a clone carrying the mutated gene, which the assertion does not say."
+  "keyNote": "Official CBSE key differs: B. Both A and R true with R explaining A. A is true only for a clone carrying the mutated gene, which the assertion does not say.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful"
  },
  {
   "id": "C12B-CFPQ1-207",
@@ -4760,7 +4895,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "The following table contains values of the population of bacteria growing over time.\nTime (in days) Population (×10⁶ cells/mL)\n0 | 0.5\n2 | 0.6\n4 | 1.0\n7 | 3.2\n9 | 5.2\n11 | 5.3\n14 | 5.3\nBased on the values in the table above,\n(a) Construct a population growth curve.\n(b) Indicate the carrying capacity in the graph.\n(c) Give reason for the position of the carrying capacity.",
+  "questionText": "The following table contains values of the population of bacteria growing over time.\nTime (in days) | Population (×10⁶ cells/mL)\n0 | 0.5\n2 | 0.6\n4 | 1.0\n7 | 3.2\n9 | 5.2\n11 | 5.3\n14 | 5.3\nBased on the values in the table above,\n(a) Construct a population growth curve.\n(b) Indicate the carrying capacity in the graph.\n(c) Give reason for the position of the carrying capacity.",
   "solutionSteps": [
    "[½ mark] (a) X axis marked as time (authored)",
    "[½ mark] Y axis marked as population (authored)",
@@ -4863,7 +4998,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "The following table contains values of the population of seals inhabiting Alaska.\nYear Number of seals\n1975 | 1500\n1980 | 3000\n1985 | 5500\n1990 | 7400\n1995 | 7200\n2000 | 7100\n2005 | 7050\n2010 | 7100\n(a) Based on the values in the table above, construct a population growth curve.\n(b) Name and describe the type of growth as seen in the curve plotted.",
+  "questionText": "The following table contains values of the population of seals inhabiting Alaska.\nYear | Number of seals\n1975 | 1500\n1980 | 3000\n1985 | 5500\n1990 | 7400\n1995 | 7200\n2000 | 7100\n2005 | 7050\n2010 | 7100\n(a) Based on the values in the table above, construct a population growth curve.\n(b) Name and describe the type of growth as seen in the curve plotted.",
   "solutionSteps": [
    "[½ mark] (a) X axis marked as time (authored)",
    "[½ mark] Y axis marked as number of seals (authored)",
@@ -4981,7 +5116,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "Stratification in ecology refers to the vertical layering of habitat. This layering is dependent on several factors. For example, in an aquatic ecosystem, layers are formed based on the temperature required by organisms.\nWhich of the following is TRUE about the need of organisms that live in the uppermost layer of an ocean ecosystem?\ntemperature requirement oxygen requirement\nP | warmer | high\nQ | colder | high\nR | warmer | low\nS | colder | low",
+  "questionText": "Stratification in ecology refers to the vertical layering of habitat. This layering is dependent on several factors. For example, in an aquatic ecosystem, layers are formed based on the temperature required by organisms.\nWhich of the following is TRUE about the need of organisms that live in the uppermost layer of an ocean ecosystem?\nOption | temperature requirement | oxygen requirement\nP | warmer | high\nQ | colder | high\nR | warmer | low\nS | colder | low",
   "options": [
    "P",
    "Q",
@@ -5151,8 +5286,8 @@
    "[3 marks] Any three: Natural ecosystems are self-sustaining whereas man-made ecosystems require the assistance of humans. / The nutrient cycle starts and ends in the same ecosystem in natural ecosystems whereas in man-made ecosystems the nutrient cycle may begin in one place and end in another. / Individuals of a species may be scattered throughout the geography in natural ecosystems whereas species are present in close proximity in manmade ecosystems. / Interactions are spontaneous in natural ecosystems whereas they are controlled by humans in man-made ecosystems."
   ],
   "finalAnswer": "Self-sustaining, closed nutrient cycling, spontaneous interactions.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies the concept to a new situation"
+  "isCompetencyBased": false,
+  "competencyReason": "Textbook explanation or comparison; no new context"
  },
  {
   "id": "C12B-CFPQ1-251",
@@ -5232,7 +5367,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Given below is the approximate percentage content of cellulose, hemicellulose and lignin composition of the same mass of dried grass and coconut husks.\ncellulose hemicellulose lignin\ndried grass | 40% | 40% | 20%\ncoconut husks 25% | 20% | 50%\n(a) Considering ambient climatic conditions, which of these will take longer to decompose and why?\n(b) If these materials are found in marshy soils, would overall decomposition be faster? Justify.",
+  "questionText": "Given below is the approximate percentage content of cellulose, hemicellulose and lignin composition of the same mass of dried grass and coconut husks.\nMaterial | cellulose | hemicellulose | lignin\ndried grass | 40% | 40% | 20%\ncoconut husks | 25% | 20% | 50%\n(a) Considering ambient climatic conditions, which of these will take longer to decompose and why?\n(b) If these materials are found in marshy soils, would overall decomposition be faster? Justify.",
   "solutionSteps": [
    "[½ mark] (a) Coconut husks",
    "[½ mark] higher lignin content reduces the rate of decomposition",
@@ -5765,101 +5900,30 @@
   "competencyReason": "Textbook explanation or comparison; no new context"
  },
  {
-  "id": "C12B-CFPQ1-001",
   "source": "cbse-practice",
-  "qNo": "Q1",
-  "chapter": "Chapter-6: Evolution",
-  "subtopic": "Mechanism of evolution: variation and natural selection",
-  "inSyllabus2026_27": true,
-  "section": "A",
-  "marks": 1,
-  "format": "MCQ",
-  "difficulty": "Medium",
-  "bloomSkill": "Understanding",
-  "questionText": "Which of the following population definitely has/have a greater chance of survival in a stable habitat?\nP) Those with greater variation.\nQ) Those with a greater number of individuals expressing the dominant trait.\nR) Those living in environmental conditions that provide an advantage to the species.",
-  "options": [
-   "Only Q",
-   "Only R",
-   "Only P and R",
-   "All - P, Q and R"
-  ],
-  "answer": "C",
-  "solutionSteps": [
-   "[1 mark] C. Only P and R: greater variation and an environment that favours the species both raise the chance of survival, while dominance of a trait by itself does not. (authored)"
-  ],
-  "finalAnswer": "C. Only P and R",
-  "isCompetencyBased": false,
-  "competencyReason": "Judges textbook statements; no new context",
-  "notes": "Printed under the old Reproduction in Organisms chapter; filed under Evolution (variation and natural selection)."
- },
- {
-  "id": "C12B-CFPQ1-002",
-  "source": "cbse-practice",
-  "qNo": "Q2",
-  "chapter": "Chapter-2: Human Reproduction",
-  "subtopic": "Spermatogenesis",
+  "id": "C12B-CFPQ1-278",
+  "qNo": "Q278",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in sewage treatment",
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
   "format": "MCQ",
   "difficulty": "Easy",
-  "bloomSkill": "Remembering",
-  "questionText": "Which of the following statements is TRUE about the gamete mother cells in human beings?",
+  "bloomSkill": "Understanding",
+  "questionText": "What happens to the BOD of a water body with REMOVAL of effluents from it?",
   "options": [
-   "They are diploid and undergo mitotic divisions.",
-   "They are diploid and undergo meiotic divisions.",
-   "They are haploid and undergo meiotic divisions.",
-   "They are haploid and do not undergo cell division."
+   "Increases",
+   "Decreases",
+   "Remains the same",
+   "Increases and then stagnates"
   ],
   "answer": "B",
   "solutionSteps": [
-   "[1 mark] B. They are diploid and undergo meiotic divisions: gamete mother cells are diploid and form gametes by meiosis. (authored)"
+   "[1 mark] BOD measures the organic matter in the water. Removing effluents removes organic matter, so microbes use less oxygen and BOD decreases. (authored)"
   ],
-  "finalAnswer": "B. They are diploid and undergo meiotic divisions.",
+  "finalAnswer": "Decreases",
   "isCompetencyBased": false,
-  "competencyReason": "Recall of an NCERT fact or definition"
- },
- {
-  "id": "C12B-CFPQ1-009",
-  "source": "cbse-practice",
-  "qNo": "Q9",
-  "chapter": "Chapter-2: Human Reproduction",
-  "subtopic": "Spermatogenesis",
-  "inSyllabus2026_27": true,
-  "section": "A",
-  "marks": 1,
-  "format": "VSA",
-  "difficulty": "Easy",
-  "bloomSkill": "Applying",
-  "questionText": "A meiocyte has a chromosome number of 34.\nWhat would be the chromosome number of the gamete formed and why?",
-  "solutionSteps": [
-   "[½ mark] The chromosome number of its gamete would be 17.",
-   "[½ mark] Meiocytes undergo meiosis which results in the halving of the chromosome number in the daughter cells."
-  ],
-  "finalAnswer": "17, because meiosis halves the chromosome number.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies the concept to a new situation"
- },
- {
-  "id": "C12B-CFPQ1-010",
-  "source": "cbse-practice",
-  "qNo": "Q10",
-  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
-  "subtopic": "Apomixis, parthenocarpy and polyembryony",
-  "inSyllabus2026_27": true,
-  "section": "B",
-  "marks": 2,
-  "format": "VSA",
-  "difficulty": "Medium",
-  "bloomSkill": "Understanding",
-  "questionText": "State whether the following statements are TRUE or FALSE and give a reason for each:\n(a) The embryo formed through apomixis is haploid because there is no fertilisation.\n(b) Parthenocarpy is an asexual method of reproduction.",
-  "solutionSteps": [
-   "[1 mark] (a) False. The diploid egg cell forms the embryo without undergoing meiosis, so the embryo is diploid (authored)",
-   "[1 mark] (b) False. Parthenocarpy forms fruit without fertilisation; it produces no offspring and so is not a method of reproduction (authored)"
-  ],
-  "finalAnswer": "(a) False; (b) False.",
-  "isCompetencyBased": false,
-  "competencyReason": "Judges textbook statements; no new context",
-  "keyNote": "Official CBSE key differs: (b) marked True. Parthenocarpy gives seedless fruit, not new individuals, so it is not a method of reproduction."
+  "competencyReason": "Direct use of the meaning of BOD"
  }
 ]
