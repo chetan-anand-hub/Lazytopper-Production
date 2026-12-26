@@ -84,13 +84,15 @@ describe("Class 12 Biology (044) bank guards", () => {
   it("question figures (R4a/R5): bindings are rows, manifest == bindings, sha256 matches, every box reviewed", () => {
     const ids = new Set(class12BiologyBank.map((q) => q.id));
     expect(CLASS12_BIO_FIGURE_VISUALS.filter((f) => !ids.has(String(f.questionId))).map((f) => f.questionId)).toEqual([]);
-    const manifest = JSON.parse(readFileSync(join(PUBLIC, "figures/c12-bio/manifest.json"), "utf8")) as { entries: { rowId: string; file: string; sourcePdf?: string; sha256: string | null }[] };
+    const manifest = JSON.parse(readFileSync(join(PUBLIC, "figures/c12-bio/manifest.json"), "utf8")) as { entries: { rowId: string; kind: string; file: string; sourcePdf?: string; sourceSvg?: string; sha256: string | null }[] };
     expect(manifest.entries.map((e) => `${e.rowId} ${e.file}`).sort()).toEqual(CLASS12_BIO_FIGURE_VISUALS.map((f) => `${f.questionId} ${f.filePath}`).sort());
     for (const e of manifest.entries) {
       const abs = join(PUBLIC, e.file);
       expect(existsSync(abs), e.file).toBe(true);
       expect(createHash("sha256").update(readFileSync(abs)).digest("hex"), e.file).toBe(e.sha256);
-      expect(e.sourcePdf, e.file).toMatch(/\.pdf$/);
+      // an official figure is a crop of its PDF; an authored row (and only that) shows our own drawing
+      expect(e.kind === "svg", e.file).toBe(e.rowId.startsWith("C12B-LT-"));
+      expect(e.kind === "svg" ? e.sourceSvg : e.sourcePdf, e.file).toMatch(e.kind === "svg" ? /^figs\/.+\.svg$/ : /\.pdf$/);
     }
     const boxes = JSON.parse(readFileSync(join(APP, "scripts/c12bio/figureBoxes.json"), "utf8")) as Record<string, { reviewed: boolean }>;
     expect(Object.entries(boxes).filter(([, b]) => b.reviewed !== true).map(([id]) => id)).toEqual([]);

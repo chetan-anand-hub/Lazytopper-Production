@@ -13,6 +13,7 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cli, DIAGRAM_STEP, MAX_PAPERS_PER_ROW, PAPER_PATTERNS, PHYS_MIN_CBQ_MARKS, PHYSICS_PROFILE, readCurriculum, run } from "../c12phys/rowsToTs.mjs";
+import { authoredErrors } from "../c12phys/authored.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -56,12 +57,27 @@ export const LABELS_STEP = /^\s*\[[^\]]+\]\s*(?:\([^)]*\)\s*)*Labels\s*:/i;
 export const ASCII_NOTATION = /[A-Za-z0-9)]\^[-A-Za-z0-9({]|\b[A-Za-z]_[A-Za-z0-9{]/;
 
 const texts = (r) => [r.questionText, ...(r.options ?? []), ...(r.solutionSteps ?? []), r.finalAnswer].filter((x) => typeof x === "string");
-/** Biology-only errors. Authored rows wait for their own lane's rules (as PHYS-AUTHORED-INFRA-1 was for Physics). */
+/** BIO-AUTHOR-1: LazyTopper-authored rows (C12B-LT-<CH>-NNN) obey the Physics authored-row rules (../c12phys/authored.mjs) with this
+ *  subject side. Biology has no standard derivations. In words: class12/biology/AUTHORING_RULES.md. */
+export const BIOLOGY_AUTHORED = { prefix: "C12B-LT-", id: /^C12B-LT-(?:DGM-)?([A-Z]{3})-\d{3}[AB]?$/, derivation: null };
+/** An "OR" left inside a stem or a step. The paper builder takes no row with an internal choice (its key marks one side only), so a CBSE
+ *  choice in the last part of a case is two full rows of one passage, C12B-LT-<CH>-NNNA and -NNNB, each with its own parts and key. */
+export const INNER_OR = /\bOR\b/;
+export function biologyAuthoredErrors(rows) {
+  const errs = authoredErrors(rows, BIO_CHAPTER_CODES, { DRAW_ASK, DIAGRAM_STEP, FIGURE_REF }, BIOLOGY_AUTHORED);
+  for (const r of rows) {
+    if (r.source !== "authored") continue;
+    if ([r.questionText, r.finalAnswer, ...(r.solutionSteps ?? [])].some((t) => INNER_OR.test(String(t ?? "")))) errs.push(`${r.id}: no "OR" inside an authored row; store the choice as two rows, ${String(r.id).replace(/[AB]$/, "")}A and B`);
+    const pair = /[AB]$/.exec(String(r.id))?.[0];
+    if (pair && !rows.some((x) => x.id === r.id.slice(0, -1) + (pair === "A" ? "B" : "A"))) errs.push(`${r.id}: one half of an A / B pair; the other row is missing`);
+  }
+  return errs;
+}
+/** Biology-only errors. */
 export function biologyErrors(rows) {
-  const errs = [];
+  const errs = biologyAuthoredErrors(rows);
   for (const r of rows) {
     const at = `${r.id} (${r.__file ?? "?"})`;
-    if (r.source === "authored") errs.push(`${at}: authored Biology rows are not accepted yet (they need their own rules lane)`);
     if (texts(r).some((t) => ASCII_NOTATION.test(t))) errs.push(`${at}: ASCII notation (^ or _); write superscripts and subscripts in Unicode (10⁻⁹, Iᴬ, Xʰ, CO₂)`);
     const steps = Array.isArray(r.solutionSteps) ? r.solutionSteps : [];
     if (steps.some((s) => LABELS_STEP.test(s)) && !steps.some((s) => DIAGRAM_STEP.test(s))) errs.push(`${at}: a Labels step needs a Diagram step`);

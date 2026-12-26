@@ -31,19 +31,22 @@ export const RAY_ASK = /\bray\s+diagram\b|\btrace the path\b/i;
 export const LABELS_STEP = /^\s*\[[^\]]+\]\s*(?:\([^)]*\)\s*)*Labels\s*:/i;
 const present = (v) => v !== undefined && v !== null && v !== "";
 
+/** What the authored-row rules need to know about a subject (BIO-AUTHOR-1, 26 Dec 2026: scripts/c12bio/rowsToTs.mjs passes its own).
+ *  `derivation`: a stem ask that is never authored, or null. */
+export const PHYSICS_AUTHORED = { prefix: "C12P-LT-", id: AUTHORED_ID, derivation: DERIVATION_ASK };
 /**
  * Errors for the authored rows among `rows` (normalised rows, the generator's shape). `codeOf`: topicKey -> [codes]. Patterns the
  * generator owns (DRAW_ASK, DIAGRAM_STEP, FIGURE_REF) are passed in so this file never keeps a second copy of them.
  */
-export function authoredErrors(rows, codeOf, { DRAW_ASK, DIAGRAM_STEP, FIGURE_REF }) {
+export function authoredErrors(rows, codeOf, { DRAW_ASK, DIAGRAM_STEP, FIGURE_REF }, A = PHYSICS_AUTHORED) {
   const errs = [];
   for (const r of rows) {
-    const lt = AUTHORED_ID.exec(String(r.id));
-    const isLt = /^C12P-LT-/.test(String(r.id));
+    const lt = A.id.exec(String(r.id));
+    const isLt = String(r.id).startsWith(A.prefix);
     if (r.source !== "authored" && !isLt) continue;
     const at = `${r.id || "<no id>"} (${r.__file ?? "?"})`;
-    if (r.source !== "authored") { errs.push(`${at}: a C12P-LT- id is an authored row: source must be "authored"`); continue; }
-    if (!lt) { errs.push(`${at}: an authored row's id is C12P-LT-<CH>-NNN[A|B] (or C12P-LT-DGM-<CH>-NNN[A|B])`); continue; }
+    if (r.source !== "authored") { errs.push(`${at}: a ${A.prefix} id is an authored row: source must be "authored"`); continue; }
+    if (!lt) { errs.push(`${at}: an authored row's id is ${A.prefix}<CH>-NNN[A|B] (or ${A.prefix}DGM-<CH>-NNN[A|B])`); continue; }
     if (codeOf[r.topicKey] && !codeOf[r.topicKey].includes(lt[1])) errs.push(`${at}: chapter code ${lt[1]} is not ${r.topicKey}'s (${codeOf[r.topicKey].join("/")})`);
     if (r.inSyllabus2026_27 === false) errs.push(`${at}: an authored row is never out of syllabus (write it on an IN sub-topic)`);
     if (present(r.duplicateOf)) errs.push(`${at}: an authored row is never a duplicateOf (write a new question)`);
@@ -53,7 +56,7 @@ export function authoredErrors(rows, codeOf, { DRAW_ASK, DIAGRAM_STEP, FIGURE_RE
     const min = STEP_MINIMUM[r.marks];
     if (min && Array.isArray(r.solutionSteps) && r.solutionSteps.length < min) errs.push(`${at}: a ${r.marks}-mark row carries at least ${min} solution step(s) (CLAUDE.md §13), has ${r.solutionSteps.length}`);
     const text = String(r.questionText ?? "");
-    if (DERIVATION_ASK.test(text)) errs.push(`${at}: asks a standard derivation; derivations are NCERT text and only NCERT-sourced rows ask them (AUTHORING_RULES.md rule 7)`);
+    if (A.derivation?.test(text)) errs.push(`${at}: asks a standard derivation; derivations are NCERT text and only NCERT-sourced rows ask them (AUTHORING_RULES.md rule 7)`);
     const steps = Array.isArray(r.solutionSteps) ? r.solutionSteps.map(String) : [];
     if (DRAW_ASK.test(text)) {
       if (!steps.some((s) => DIAGRAM_STEP.test(s))) errs.push(`${at}: the stem asks to draw: a "[N mark] Diagram: ..." step is required on an authored row`);

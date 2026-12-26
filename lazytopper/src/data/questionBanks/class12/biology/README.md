@@ -9,7 +9,7 @@ pins, the refuse-on-change rule and the figure boxes; all of it holds here.** Th
   is only absent from the list. Evolution, heredity and sex determination are IN; the Class 10 guard is not used here.
 - **Generator** `scripts/c12bio/rowsToTs.mjs`: the Physics generator's code run with a Biology profile (ids `C12B-`, 044, own figure and
   draw patterns). It adds four rules: Unicode notation only (Iᴬ, Xʰ, 10⁻⁹, never `^` or `_`), a `Labels:` step needs a `Diagram:` step,
-  a `Diagram:` step needs `solutionFigure`, and authored rows are refused until their own rules lane exists. The Physics symbol fixer is
+  a `Diagram:` step needs `solutionFigure`, and authored rows obey AUTHORING_RULES.md. The Physics symbol fixer is
   not applied: species names, sequences and genotypes are stored as delivered.
 
 ```
@@ -63,7 +63,13 @@ Chapter exercises of NCERT (13 chapters) and the NCERT Exemplar with its model p
 Neither prints marks, so the marks are ours. NCERT prints no answers: those steps are ours, checked against the book by a second person,
 and end up in `authoredStepIdx`. Exemplar chapter 1 (old "Reproduction in Organisms", removed) was not read: the PDF is broken.
 
+## LazyTopper-authored rows (BIO-AUTHOR-1, 26 Dec 2026)
+
+`C12B-LT-<CH>-NNN`, all competency-based, rules in AUTHORING_RULES.md. First batch: Molecular Basis of Inheritance and Human Health and Diseases, 60
+questions each (24 / 10 / 10 / 10 / 6 of 1 / 2 / 3 / 4 / 5 marks). Each of the 20 case passages is two rows, A and B, which differ in the last part: 140 rows.
+Figures are our own SVG drawings (`scripts/c12bio/authoredFigures.py`). Not yet solved blind by a second person.
+
 ## Guards
 
-`index.test.ts`, `pipeline.test.ts` (fixture `scripts/c12bio/fixtures/booklet_rows.json`), `solveTime/solveTime.guard.test.ts` and
+`index.test.ts`, `authoredOriginality.guard.test.ts`, `authoredKeyBalance.guard.test.ts`, `pipeline.test.ts` (fixture `scripts/c12bio/fixtures/booklet_rows.json`), `solveTime/solveTime.guard.test.ts` and
 `src/curriculum/registry.test.ts`.

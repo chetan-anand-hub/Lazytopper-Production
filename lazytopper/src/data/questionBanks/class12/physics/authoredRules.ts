@@ -53,21 +53,30 @@ const DRAW_ASK = /\b(?:draw|sketch|plot|redraw|trace the path)\b|\bshow graphica
 const DIAGRAM_STEP = /^\s*\[[^\]]+\]\s*(?:\([^)]*\)\s*)*Diagram\s*:/i;
 
 export const isAuthored = (q: Pick<C12PRow, "id">): boolean => /^C12P-LT-/.test(q.id);
+type IsAuthored = (q: Pick<C12PRow, "id">) => boolean;
+/** The subject side of the authored-row rules (BIO-AUTHOR-1: ../biology/authoredRules.ts passes its own; Physics is the default). */
+export interface AuthoredSubject {
+  readonly prefix: string;
+  readonly id: RegExp;
+  readonly derivation: RegExp | null;
+  readonly drawAsk: RegExp;
+}
+const PHYSICS_AUTHORED: AuthoredSubject = { prefix: "C12P-LT-", id: AUTHORED_ID, derivation: DERIVATION_ASK, drawAsk: DRAW_ASK };
 
 /** The authored-row rules on stored rows. `figureCount(id)` = question figures bound to the row. Empty = PASS. */
-export function authoredRowErrors(rows: readonly C12PRow[], figureCount: (id: string) => number = () => 0): string[] {
+export function authoredRowErrors(rows: readonly C12PRow[], figureCount: (id: string) => number = () => 0, S: AuthoredSubject = PHYSICS_AUTHORED): string[] {
   const errs: string[] = [];
   for (const q of rows) {
-    if (!isAuthored(q)) continue;
+    if (!q.id.startsWith(S.prefix)) continue;
     const at = q.id;
-    if (!AUTHORED_ID.test(q.id)) errs.push(`${at}: an authored id is C12P-LT-<CH>-NNN[A|B]`);
+    if (!S.id.test(q.id)) errs.push(`${at}: an authored id is ${S.prefix}<CH>-NNN[A|B]`);
     if (!String(q.sourcePaper ?? "").startsWith("LazyTopper")) errs.push(`${at}: an authored row's sourcePaper starts "LazyTopper"`);
     if (typeof q.finalAnswer !== "string" || !q.finalAnswer.trim()) errs.push(`${at}: no finalAnswer (worked solution's result)`);
     const steps = q.solutionSteps ?? [];
     const min = STEP_MINIMUM[q.marks];
     if (min && steps.length < min) errs.push(`${at}: a ${q.marks}-mark row carries at least ${min} steps, has ${steps.length}`);
-    if (DERIVATION_ASK.test(q.questionText ?? "")) errs.push(`${at}: asks a standard derivation (NCERT text; never an authored row)`);
-    if (DRAW_ASK.test(q.questionText ?? "")) {
+    if (S.derivation?.test(q.questionText ?? "")) errs.push(`${at}: asks a standard derivation (NCERT text; never an authored row)`);
+    if (S.drawAsk.test(q.questionText ?? "")) {
       if (!steps.some((s) => DIAGRAM_STEP.test(s))) errs.push(`${at}: draw ask without a "[N mark] Diagram: ..." step`);
       if (LABELLED_ASK.test(q.questionText ?? "") && !steps.some((s) => LABELS_STEP.test(s))) errs.push(`${at}: labelled-diagram ask without a "[N mark] Labels: ..." step`);
       if (!q.solutionFigureSpec?.trim()) errs.push(`${at}: draw ask without solutionFigureSpec`);
@@ -325,11 +334,11 @@ export function fullReference(rows: readonly C12PRow[], fixture: readonly PhysRe
 export interface PhysHit { authored: string; other: string; rules: string[] }
 type RowLike = Pick<C12PRow, "id" | "questionText" | "topicKey"> & { diagramDescription?: string };
 /** Every flagged (authored row, other row / reference entry) pair; an authored pair is reported once. */
-export function findCopies(rows: readonly RowLike[], reference: readonly PhysReferenceEntry[] = []): PhysHit[] {
+export function findCopies(rows: readonly RowLike[], reference: readonly PhysReferenceEntry[] = [], authored: IsAuthored = isAuthored): PhysHit[] {
   const F = rows.map((q) => physFeatures(q.questionText ?? "", q.topicKey, q.diagramDescription ?? ""));
   const R = reference.map((r) => physFeatures(r.text, r.topicKey));
   const hits: PhysHit[] = [];
-  const auth = rows.map((q) => isAuthored(q as Pick<C12PRow, "id">));
+  const auth = rows.map((q) => authored(q as Pick<C12PRow, "id">));
   for (let i = 0; i < rows.length; i++) {
     if (!auth[i]) continue;
     for (let j = 0; j < R.length; j++) {
@@ -370,10 +379,10 @@ export function keyBalance(rows: readonly C12PRow[]) {
   return { n: mcqs.length, counts, max, ok: mcqs.length < MIN_MCQS || max <= limitFor(mcqs.length) };
 }
 /** Every authored MCQ / A-R names one key: the answer is an option, and a "(X)" finalAnswer or "Correct option: (X)" step names it. */
-export function keyReferenceErrors(rows: readonly C12PRow[]): string[] {
+export function keyReferenceErrors(rows: readonly C12PRow[], authored: IsAuthored = isAuthored): string[] {
   const bad: string[] = [];
   for (const q of rows) {
-    if (!isAuthored(q) || !(q.format === "MCQ" || q.format === "Assertion-Reasoning")) continue;
+    if (!authored(q) || !(q.format === "MCQ" || q.format === "Assertion-Reasoning")) continue;
     const L = keyLetter(q);
     if (!L) { bad.push(`${q.id}: answer is not an option`); continue; }
     const fl = /^\s*\(([A-D])\)/.exec(q.finalAnswer ?? "");

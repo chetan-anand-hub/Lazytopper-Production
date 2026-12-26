@@ -53,7 +53,7 @@ describe("BIO-INFRA-1 generator (Biology profile)", () => {
     with0({ questionText: "Genotypes I^A i" });
     expect(() => runBiology(args(file, "x1"))).toThrow(/ASCII notation/);
     with0({ source: "authored" });
-    expect(() => runBiology(args(file, "x2"))).toThrow(/not accepted yet/);
+    expect(() => runBiology(args(file, "x2"))).toThrow(/an authored row's id is C12B-LT-/);
     with0({ subtopic: "Ecological succession" });
     expect(() => runBiology(args(file, "x3"))).toThrow(/not an IN sub-topic[\s\S]*class12BiologyBanned/);
   });
