@@ -60,16 +60,68 @@ test('the whole mark stays lost where the rest of the step is not shown right', 
   for (const [name, over] of lose) assert.equal(run(s4(over)).annotatedSteps[3].marksAwarded, 0, name);
 });
 
-test('never more than one ½ a later line, never above ½ short of the step', () => {
-  const two = run([...A.slice(0, 1), step(2, '(b)', 2, 0, SLIP + '\n' + LENS, '× slip: 15 - 6.25 is 8.75', 'calculation')], { marks: 3 });
-  assert.equal(two.annotatedSteps[1].marksAwarded, 0.5);
-  const half = run(s4({ marksAwarded: 0.5, marksDeducted: 0.5, status: 'partial' }));
-  assert.equal(half.annotatedSteps[3].marksAwarded, 0.5, 'a slip already at ½ is unchanged');
+// Independent review of #2251 (26 Dec 2026): each of these was given ½ by the first version of the rule.
+const S = 'R = 4 + 8 = 13'; const L = 'V = 13 x 2 = 26'; const OK = '× 4 + 8 is 12, not 13';
+const Q3 = { qNumber: 14, marks: 3, questionText: 'Find the potential difference.', finalAnswer: 'V = 24 V' };
+const one = (work, ann = OK, { avail = 1, got = 0, before = [], q = {}, type = 'calculation' } = {}) => {
+  const n = before.length + 1;
+  const pad = 3 - avail - before.reduce((a, t) => a + t.marksAvailable, 0);
+  const steps = [...before, step(n, '(a)', avail, got, work, ann, type)];
+  if (pad > 0) steps.push(step(n + 1, '(c)', pad, pad, 'Kirchhoff loop rule stated', '✓ correct'));
+  return run(steps, { ...Q3, ...q }).annotatedSteps[before.length];
+};
+
+test('the plain slip that is followed correctly is given ½, once', () => {
+  const s = one(S + '\n' + L);
+  assert.equal(s.marksAwarded, 0.5);
+  assert.equal(s.teacherAnnotation, '½ 4 + 8 is 12, not 13. The rest of this step follows correctly from your value, so only ½ is lost.');
+  assert.equal(one(S + '\n' + L + '\n' + L + '\n' + L).marksAwarded, 0.5, 'a repeated line earns nothing more');
+  const tail = one(S + '\n' + L, '× 4 + 8 is 12, not 13, so no marks for this step.');
+  assert.equal(tail.marksAwarded, 0.5);
+  assert.doesNotMatch(tail.teacherAnnotation, /no marks/);
 });
 
-test('slipThenCorrect: one false equality, used later in a true line', () => {
-  assert.equal(slipThenCorrect(SLIP + '\n' + LENS).follows, 1);
-  assert.equal(slipThenCorrect('R = 4 + 8 = 13\nV = 13 * 2 = 26').follows, 1);
+test('a wrong set-up earlier in the part keeps the 0 (owner ruling, 12 Dec 2026)', () => {
+  const setUp = step(1, '(a)', 1, 0, 'R = R1 + R2', '× Wrong formula: the resistors are in parallel', 'conceptual');
+  assert.equal(one(S + '\n' + L, OK, { before: [setUp] }).marksAwarded, 0);
+  assert.equal(one(S + '\n' + L, '× built on the value of part (a); 4 + 8 is 12', { before: [setUp] }).marksAwarded, 0);
+});
+
+test('a comment that is about anything but this slip keeps the mark', () => {
+  for (const ann of ['× The resistors are in parallel, not in series; 1/R = 1/4 + 1/8', '× Should use 1/R = 1/4 + 1/8 for a parallel combination',
+    '× Applied series rule to parallel resistors', '× Method error: resistances added directly', '× 4+8 is 12; sign convention not followed for u',
+    '× 4 + 8 is 12; the power was not calculated', '× 4 + 8 is 12; no unit', '× Calculation error', '']) assert.equal(one(S + '\n' + L, ann).marksAwarded, 0, ann);
+});
+
+test('any later line that is false, unreadable or not derived keeps the mark', () => {
+  for (const work of [S + '\n1/u = 1/13 - 1/2 = -0.423\nu = -3.52 cm', S + '\n' + L + '\n1/u = 1/13 - 1/2 = -0.123', S + '\n' + L + '\nP = V^2 R = 676 W',
+    'x = 3 + 4 = 8, y = 2 / R = 5 x 6 = 31 / V = 31 x 2 = 62', S + '\nR = 13 + 0 = 13', S + '\nR = 13 x 1 = 13', S + '\nR = 13/100 = 0.13 m',
+    S + '\n(ii) W = 13 x 9.8 = 127.4', S + '\nV = 2^13 = 8192', S, S + '\nV = 26']) assert.equal(one(work).marksAwarded, 0, work);
+  assert.equal(one('x = 2 - 9 = -8\ny = 8 x 3 = 24', '× 2 - 9 is -7, not -8').marksAwarded, 0, 'sign lost');
+  assert.equal(one('R = 2 + 2 = 5\nI = 10/5 = 2', '× 2 + 2 is 4, not 5', { q: { questionText: 'A 5 V cell drives the circuit.' } }).marksAwarded, 0, 'the question prints 5');
+});
+
+test('only a loss of exactly 1: ½ comes back once, and what the comment says is true', () => {
+  assert.equal(one(S + '\n' + L, OK, { avail: 2, got: 0 }).marksAwarded, 0);
+  const big = one(S + '\n' + L, OK, { avail: 2, got: 1 });
+  assert.equal(big.marksAwarded, 1.5);
+  assert.doesNotMatch(big.teacherAnnotation, /^½/);
+  assert.equal(one(S + '\n' + L, OK, { got: 0.5 }).marksAwarded, 0.5, 'a slip already at ½ is unchanged');
+  const objective = run([step(1, '', 1, 0, S + '\n' + L, OK, 'calculation')], { ...Q3, marks: 1 });
+  assert.equal(objective.marksAwarded, 0);
+  assert.doesNotMatch(objective.annotatedSteps[0].teacherAnnotation, /only ½ is lost/);
+});
+
+test('a step zeroed below a departure, or itself a departure, is not given ½', () => {
+  const dep = { ...step(1, '(a)', 1, 0, 'R = R1 - R2', '× departs here', 'calculation'), isDeparture: true };
+  assert.equal(one(S + '\n' + L, OK, { before: [dep] }).marksAwarded, 0);
+  const self = { ...step(1, '(a)', 1, 0, S + '\n' + L, OK, 'calculation'), isDeparture: true };
+  assert.equal(run([self, step(2, '(c)', 2, 2, 'Kirchhoff loop rule stated', '✓ correct')], Q3).annotatedSteps[0].marksAwarded, 0);
+});
+
+test('slipThenCorrect: one false equality, every later line shown right from it', () => {
+  assert.ok(slipThenCorrect(SLIP + '\n' + LENS));
+  assert.ok(slipThenCorrect('R = 4 + 8 = 13\nV = 13 * 2 = 26'));
   assert.equal(slipThenCorrect('R = 4 + 8 = 12\nV = 12 * 2 = 24'), null, 'no slip');
   assert.equal(slipThenCorrect('x = 5 - 4 = 2\ny = 2 * 3 = 6'), null, 'a wrong 2 is not evidence');
   assert.equal(slipThenCorrect(''), null);

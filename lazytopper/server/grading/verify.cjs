@@ -258,41 +258,50 @@ function falseEqualities(text, opts = {}) {
 }
 
 /**
- * C12-SLIP-HALF-1 · ONE arithmetic slip inside a step that goes on correctly. Reads the model's QUOTE of the step: exactly one plain numeric
- * equality is false ("v₀ = 15 − 6.25 = 9.75"), and a LATER line of the same step computes with the wrong value and is itself true
- * ("1/u₀ = 1/9.75 − 1/2 = −0.397"). Returns { bad, follows } (follows = how many such later lines), or null when the reading is not certain
- * (no or several false equalities, the wrong value never used, a later line that cannot be evaluated is simply not counted). PURE.
+ * C12-SLIP-HALF-1 · ONE arithmetic slip inside a step whose every later line is shown right from the wrong value. Reads the model's QUOTE of
+ * the step. Returns { bad } or null; null whenever ANYTHING after the slip is false, unreadable, or not derived from what is already on the
+ * page, so a caller may truthfully say "the rest follows". PURE.
+ *   "v₀ = 15 − 6.25 = 9.75; 1/u₀ = 1/9.75 − 1/2 = −0.397, u₀ = −2.52" -> the slip is 9.75; line 2 holds; −2.52 is 1/(−0.397).
  */
+const SLIP_LINE = /\n|;|,(?!\d{3}\b)|⇒|=>|→|∴|\s\/\s|\bso\b|\btherefore\b|\bhence\b|\band\b/i;
+const roundingOf = (raw) => [...String(raw).matchAll(/\d*\.(\d+)|\d+/g)].reduce((r, m) => (m[1] && Number(m[0]) > 0 ? r + (0.5 * Math.pow(10, -m[1].length)) / Number(m[0]) : r), 0);
+const nearly = (x, y, rel) => Math.abs(x - y) <= rel * Math.max(Math.abs(x), Math.abs(y)) + 1e-9 * Math.max(1, Math.abs(x), Math.abs(y));
 function slipThenCorrect(text, opts = {}) {
-  const work = String(text == null ? '' : text);
-  const bad = falseEqualities(work, { quoted: true, source: opts.source });
-  if (bad.length !== 1) return null;
-  const wrong = Math.abs(bad[0].rightValue);
-  if (!(wrong > 0) || (Number.isInteger(wrong) && wrong < 3)) return null; // 1 and 2 turn up in any formula: no evidence of use
-  const lines = work.split(/\n|;|,|⇒|=>|→|∴|\bso\b|\btherefore\b|\bhence\b|\band\b/i);
-  const at = lines.findIndex((l) => falseEqualities(l, { quoted: true, source: opts.source }).length > 0);
-  if (at < 0) return null;
-  const uses = (raw) => [...raw.matchAll(/(?<![\d.])\d+(?:\.\d+)?(?![\d.]*\d)/g)].some((m) => Math.abs(Number(m[0]) - wrong) <= 1e-9 * Math.max(1, wrong));
-  let follows = 0;
-  for (const line of lines.slice(at + 1)) {
-    const sides = line.split(/[=≈]/);
-    for (let k = 0; k + 1 < sides.length; k += 1) {
-      const left = normaliseExpr(sides[k]);
-      const right = normaliseExpr(k + 1 === sides.length - 1 ? withoutTrailingUnit(sides[k + 1]) : sides[k + 1]);
-      if (!left || !right || !PLAIN.test(left) || !PLAIN.test(right) || !hasOperator(left) || !uses(sides[k])) continue;
-      const va = evaluate(left);
-      const vb = evaluate(right);
-      if (va === null || vb === null || ambiguousRadical(left)) continue;
-      // read as written ("1/9.75 − 1/2" is skipped by falseEqualities as a possibly flattened fraction), so it is checked HERE: it must hold
-      let rel = 0;
-      for (const m of (sides[k] + ' ' + sides[k + 1]).matchAll(/\d*\.(\d+)/g)) if (Number(m[0]) > 0) rel += (0.5 * Math.pow(10, -m[1].length)) / Number(m[0]);
-      const scale = Math.max(Math.abs(va), Math.abs(vb));
-      if (Math.abs(va - vb) > rel * scale + 1e-9 * Math.max(1, scale)) continue;
-      follows += 1;
-      break;
+  const lines = String(text == null ? '' : text).split(SLIP_LINE).map((l) => l.trim()).filter(Boolean);
+  const falseIn = lines.map((l) => falseEqualities(l, { quoted: true, source: opts.source }));
+  const all = falseIn.flat();
+  if (all.length !== 1) return null;
+  const bad = all[0];
+  const wrong = bad.rightValue;
+  // 1 and 2 turn up in any formula (no evidence of use); a negative value could be reused with its sign lost; a value the question prints is not evidence
+  if (!(wrong > 0) || (Number.isInteger(wrong) && wrong < 3)) return null;
+  if ([...String(opts.question || '').matchAll(/\d+(?:\.\d+)?/g)].some((m) => nearly(Number(m[0]), wrong, 0))) return null;
+  const known = []; // { value, raw, reciprocal } shown right after the slip
+  let used = false;
+  for (const line of lines.slice(falseIn.findIndex((f) => f.length > 0) + 1)) {
+    if (/^\(?(?:[a-e]|[ivx]+)\)/i.test(line)) return null; // another part begins
+    if (!/\d/.test(line)) { if (/=/.test(line)) return null; continue; }
+    const sides = line.split(/[=≈]/).map((x) => x.trim());
+    const norm = sides.map((x, k) => normaliseExpr(k === sides.length - 1 ? withoutTrailingUnit(x) : x));
+    const first = norm.findIndex((x) => x && PLAIN.test(x));
+    if (sides.length < 2 || first < 0 || norm.slice(first).some((x) => !x || !PLAIN.test(x) || ambiguousRadical(x))) return null;
+    const values = norm.slice(first).map(evaluate);
+    if (values.some((v) => v === null || !Number.isFinite(v))) return null;
+    const raws = sides.slice(first);
+    const label = first > 0 ? sides[first - 1] : '';
+    if (!hasOperator(norm[first])) { // a bare value ("u₀ = −2.52 cm") must be one already shown, or the reciprocal of a shown "1/u₀"
+      if (first === 0 || !known.some((e) => nearly(e.value, values[0], roundingOf(e.raw) + roundingOf(raws[0]))
+        || (e.reciprocal && e.value !== 0 && nearly(1 / e.value, values[0], roundingOf(e.raw) + roundingOf(raws[0]))))) return null;
+    } else {
+      const nums = [...raws[0].matchAll(/(?<![\d.\w^])\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+      const others = nums.filter((n) => !nearly(n, wrong, 0) && n !== 0 && !Number.isInteger(Math.log10(n))); // +0, ×1, /100 prove nothing
+      const slot = nums.some((n) => nearly(n, wrong, 0));
+      if (slot && others.length > 0 && values.length > 1) used = true;
     }
+    for (let k = 1; k < values.length; k += 1) if (!nearly(values[k - 1], values[k], roundingOf(raws[k - 1]) + roundingOf(raws[k]))) return null;
+    known.push({ value: values[values.length - 1], raw: raws[raws.length - 1], reciprocal: /^1\s*\/\s*[^\d\s]/.test(label) });
   }
-  return follows > 0 ? { bad: bad[0], follows } : null;
+  return used ? { bad } : null;
 }
 
 /** Every FALSE plain numeric equality among already-split clauses (the body of falseEqualities). */

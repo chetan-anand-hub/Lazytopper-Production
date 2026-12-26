@@ -83,10 +83,12 @@ A Class 12 Full Mock sends its 18 subjective questions (60 marks) to the grader.
 equation worked correctly from 9.75. One reply split the scheme's 1-mark point (4.5/5), the other kept it whole (4/5).
 
 - The arithmetic check already charges ½ for a slip the model missed. This holds the model to the same ½ for a slip it found.
-- It applies when exactly one plain numeric line of the step is false, and a later line of that step uses the wrong value and is true.
-- It gives back ½ for each such later line, and always leaves at least ½ lost.
-- It never applies to a wrong set-up, a zeroed or flagged step, or a comment that names a second fault.
+- It applies only when all of these hold: the step lost exactly 1 mark; exactly one plain numeric line of it is false; the wrong value is used
+  afterwards; every later line is shown right from it; and the marker's comment is about that slip and nothing else.
+- It gives back ½, once. A later line that is false, unreadable or not derived keeps the marker's mark.
+- It never applies to a wrong set-up, to a step standing on a wrong set-up or departure earlier in its part (owner ruling, 12 Dec 2026), to a
+  zeroed or flagged step, or to a 1-mark question.
 - Source: "No marks to be deducted for the cumulative effect of an error. It should be penalized only once." (P24a p.2, M25 p.2).
 - Switch off: `GRADER_C12_SLIP_HALF_DISABLED=1`.
 
-Not covered: slips in symbolic working, which the arithmetic check cannot read. Class 10 is unchanged.
+Not covered (the marker's own mark stands): slips in symbolic working, sums written with units inside, fractions or powers of ten, and comments worded beyond the slip. Class 10 is unchanged.

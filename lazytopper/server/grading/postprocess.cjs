@@ -1532,8 +1532,22 @@ const C12_STATEMENT = /^\s*(?:stat(?:e|es|ed|ing|ement)|conclu\w*|final statemen
 const C12_SETUP_LATER_ANNOTATION = (n) => 'Uses the wrong set-up from step ' + n + ', so no marks (CBSE: cumulative error from a wrong method earns nothing).';
 /** C12-SLIP-HALF-1: said on a step whose slip is charged once, ½, the rest of the step being right from the student's own value. */
 const C12_SLIP_HALF_ANNOTATION = 'The rest of this step follows correctly from your value, so only ½ is lost.';
-/** C12-SLIP-HALF-1: the comment names another fault beside the slip — the mark is left as the model gave it. */
-const C12_SECOND_FAULT = /\b(?:also|as well|in addition|moreover|furthermore|both|another|second(?:ly)?)\b|\b(?:wrong|incorrect|missing) (?:sign|unit|formula|relation|law|method|conversion)s?\b|\bunits? (?:is |are )?(?:missing|wrong|not)\b/i;
+/** C12-SLIP-HALF-1: a tail the comment may carry that says nothing about a second fault; it is dropped when the ½ is given back. */
+const C12_SLIP_TAIL = /[,;.:]?\s*(?:\bso\b\s*)?\b(?:no marks?(?: for this (?:step|point|part))?|(?:the )?(?:rest|remaining working|method)(?: of (?:the|this) step)? (?:is|follows) correct(?:ly)?)\b/gi;
+/** The only words a comment about ONE arithmetic slip needs (whole list, so that any other fault, method or dependence named refuses the rule). */
+const C12_SLIP_WORDS = new Set(('arithmetic arithmetical calculation calculating computation computational numerical subtraction addition multiplication division '
+  + 'subtracting adding multiplying dividing slip error mistake miscalculated wrong wrongly incorrect incorrectly value answer result sum difference product quotient '
+  + 'the and not are was should have been but equals equal gives give comes out you your got wrote written instead here this correct correctly actually for ohm ohms volt volts mol').split(' '));
+/** True when the comment is about this slip and nothing else: it states the true value, every number in it belongs to the slip, every word is on the list. */
+function c12OnlyThisSlip(comment, bad) {
+  const text = String(comment || '').replace(/^\s*(?:[×✗✘½✓]|[xX](?=\s))\s*/, '').replace(C12_SLIP_TAIL, ' ').replace(/−|–/g, '-');
+  const nums = [...text.matchAll(/(?<![A-Za-z_\d.])\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+  const own = [...String(bad.left).matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0])).concat(Math.abs(bad.leftValue), Math.abs(bad.rightValue));
+  const near = (x, y) => Math.abs(x - y) <= 0.005 * Math.max(Math.abs(x), Math.abs(y));
+  if (!nums.some((n) => near(n, Math.abs(bad.leftValue))) || !nums.every((n) => own.some((o) => near(n, o)))) return false;
+  if (/\d\s*\/\s*[A-Za-z]|[A-Za-z]\s*\/\s*\d/.test(text)) return false; // 1/R … is a formula, not the slip
+  return (text.match(/[A-Za-z]+(?:_\w+)?/g) || []).every((w) => (w.length <= 2 && !/^(?:no|kg)$/i.test(w)) || /_/.test(w) || C12_SLIP_WORDS.has(w.toLowerCase()));
+}
 const c12SlipHalfDisabled = () => process.env.GRADER_C12_SLIP_HALF_DISABLED === '1';
 const C12_KEY_FINAL_ANNOTATION = 'Your final values do not match the correct answer — re-check this step.';
 const C12_ENDED = ['unattempted', 'missing', 'withdrawn'];
@@ -2593,15 +2607,16 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     // Live Physics CT-18 Q14(b), one sheet graded twice: "v₀ = 15 − 6.25 = 9.75; 1/u₀ = 1/9.75 − 1/2 = −0.397" is one 1-mark point of
     // the scheme. One reply split it (slip 0 of ½, the lens equation ½ by ECF), the other kept it whole and lost the full mark. C4.1 above
     // already charges ½ — the value point every examiner-verified key charges — for the same slip when the MODEL misses it; this holds the
-    // model to that ½ when it finds the slip itself, for each later line of the step worked correctly from the wrong value (½ a line).
-    // Gives back only; never on a set-up error, a zeroed or flagged step, or where the comment names a second fault.
-    if (c12Question && !c12SlipHalfDisabled()) steps.forEach((s, i) => {
-      if (zeroedBy.has(i) || s._flagged || s._restore || depIdx.has(i) || !VALUE_SLIPS.has(s.mistakeType)) return;
-      if (['withdrawn', 'unattempted', 'missing'].includes(s.status)) return;
-      const lostHere = half(s._available - s.marksAwarded);
-      if (!(lostHere > 0.5) || c12TechniqueError(s) || c12Format.SETUP_WRONG.test(String(s.teacherAnnotation || '')) || C12_SECOND_FAULT.test(String(s.teacherAnnotation || ''))) return;
-      const slip = slipThenCorrect(s.studentWork, { source: q.textAnswer });
-      if (slip) s._restore = { amount: half(Math.min(lostHere - 0.5, 0.5 * slip.follows)), why: 'c12SlipHalf' };
+    // model to that ½ when it finds the slip itself. Only a loss of EXACTLY 1 on a step whose every later line is shown right from the wrong
+    // value, whose comment is about this slip and nothing else, and which does not stand on a wrong set-up earlier in its part (12 Dec
+    // ruling: that earns nothing). Anything uncertain keeps the model's mark. Gives back ½ once; never to a zeroed or flagged step.
+    if (c12Question && totalMarks > 1 && !c12SlipHalfDisabled()) steps.forEach((s, i) => {
+      if (zeroedBy.has(i) || s._flagged || s._restore || depIdx.has(i) || s.isDeparture || !VALUE_SLIPS.has(s.mistakeType)) return;
+      if (['withdrawn', 'unattempted', 'missing'].includes(s.status) || half(s._available - s.marksAwarded) !== 1 || c12TechniqueError(s)) return;
+      const mine = partKey(s.part);
+      if (steps.some((t, j) => j < i && (!mine || !partKey(t.part) || partKey(t.part) === mine) && (zeroedBy.has(j) || t.isDeparture || t.mistakeType === 'conceptual'))) return;
+      const slip = slipThenCorrect(s.studentWork, { source: q.textAnswer, question: q.questionText });
+      if (slip && c12OnlyThisSlip(s.teacherAnnotation, slip.bad)) s._restore = { amount: 0.5, why: 'c12SlipHalf' };
     });
   }
   // C3 · a corrected version that is itself arithmetically false is not shown.
@@ -2687,8 +2702,9 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
           s.teacherAnnotation = C12_PHYS_PRECISION_ANNOTATION;
           if (s.marksAwarded >= s._available) { s.mistakeType = null; s.correctedWorking = null; }
         }
-        if (s._restore.why === 'c12SlipHalf') {
-          s.teacherAnnotation = (s.marksAwarded >= 0.5 ? '½ ' : '× ') + String(s.teacherAnnotation || '').replace(/^\s*(?:[×✗✘½]|[xX](?=\s))\s*/, '') + ' ' + C12_SLIP_HALF_ANNOTATION;
+        if (s._restore.why === 'c12SlipHalf' && half(s._available - s.marksAwarded) === 0.5) { // said only where exactly ½ is lost
+          const said = String(s.teacherAnnotation || '').replace(/^\s*(?:[×✗✘½]|[xX](?=\s))\s*/, '').replace(C12_SLIP_TAIL, '').replace(/[\s.,;:]+$/, '');
+          s.teacherAnnotation = (s.marksAwarded === 0.5 ? '½ ' : '') + said + '. ' + C12_SLIP_HALF_ANNOTATION;
         }
         if (s._restore.why === 'formatOnce') {
           s.teacherAnnotation = String(s.teacherAnnotation || '').replace(/\s*$/, '') + ' ' + FORMAT_ONCE_ANNOTATION;
