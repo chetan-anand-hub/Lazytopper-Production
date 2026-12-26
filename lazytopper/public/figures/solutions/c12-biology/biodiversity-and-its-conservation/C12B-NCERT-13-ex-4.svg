@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
-<title>Extra help, not needed for marks: Species-area relationship on a log-log scale</title>
+<title>Species-area relationship on a log-log scale</title>
 <desc>Graph of log species richness against log area: a straight line with positive slope Z, log S = log C + Z log A, as for bats and fishes.</desc>
 <rect width="420" height="262" fill="#ffffff"/>
 <line x1="62" y1="218" x2="380" y2="218" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>

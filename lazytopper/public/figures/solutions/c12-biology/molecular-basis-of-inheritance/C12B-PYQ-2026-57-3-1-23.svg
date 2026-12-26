@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="330" viewBox="0 0 420 330" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
-<title>Extra help, not needed for marks: Translation on a ribosome</title>
+<title>Translation on a ribosome</title>
 <desc>An mRNA runs from 5′ to 3′ between the small and large subunits of a ribosome, from the start codon AUG to the stop codon UAA, with a UTR at each end. Two charged tRNAs sit side by side with their anticodons on codons AUG and CGA, and a peptide bond joins Met and Arg. The next charged tRNA is on its way.</desc>
 <rect width="420" height="330" fill="#ffffff"/>
 <path d="M 96 240 C 96 233.67 97.33 227 110 224 C 122.67 221 151 222 172 222 C 193 222 223 221 236 224 C 249 227 250 233.67 250 240 C 250 246.33 249 257.33 236 262 C 223 266.67 193 268 172 268 C 151 268 122.67 266.67 110 262 C 97.33 257.33 96 246.33 96 240 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>

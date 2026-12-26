@@ -147,7 +147,7 @@ export function biologyRowProblems(id: string, row: BioRow, bound: readonly { st
 }
 
 /** BIO-SOLUTION-FIGURES-2 - every reason a HELP figure is not acceptable: it is display only, for a row that does not ask for a drawing. */
-export function biologyHelpProblems(row: (BioRow & { marks?: number }) | undefined, b: { filePath: string; caption: string; slot: string; step?: number }, prefix: string): string[] {
+export function biologyHelpProblems(row: (BioRow & { marks?: number }) | undefined, b: { filePath: string; caption: string; slot: string; step?: number; help?: true }): string[] {
   if (!row) return ["row not found"];
   const out: string[] = [];
   if (row.solutionSteps?.some((s) => /\bDiagram:/.test(s))) out.push("the row has a marked Diagram: step, so its drawing belongs in ROWS");
@@ -155,7 +155,8 @@ export function biologyHelpProblems(row: (BioRow & { marks?: number }) | undefin
   if (!b.filePath.startsWith(`/figures/solutions/c12-biology/${String(row.topicKey ?? "").replace("c12-bio-", "")}/`)) out.push("not in the row's chapter folder");
   if (b.step !== undefined) out.push("names a step");
   if (b.slot !== "solution") out.push("not in the solution slot");
-  if (!b.caption.startsWith(prefix) || b.caption.length <= prefix.length) out.push("the caption does not say it is only a help");
+  if (b.help !== true) out.push("not marked as only a help");
+  if (!b.caption) out.push("no caption");
   return out;
 }
 

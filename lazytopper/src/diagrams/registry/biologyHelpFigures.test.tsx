@@ -30,7 +30,8 @@ import type { PersistedWorksheet } from "../../services/worksheetSessionStore";
 import type { PracticeQuestion } from "../../data/predictionDataService";
 import type { StepSolutionResponse } from "../../ai/aiClient";
 import { renderPrintSolutionFigure } from "../printSolutionFigure";
-import { BIOLOGY_HELP_FIGURES, HELP_CAPTION } from "./biologySolutionFigures";
+import { SOLUTION_AUTHORED_CAPTION, SOLUTION_HELP_CAPTION } from "../SolutionFigure";
+import { BIOLOGY_HELP_FIGURES } from "./biologySolutionFigures";
 import { getSolutionFigures } from "./index";
 
 afterEach(cleanup);
@@ -64,7 +65,8 @@ describe("Biology help figures are shown only with the model solution", () => {
     closed.unmount();
     card(true);
     await vi.waitFor(() => expect(shown().join()).toContain(B.filePath), { timeout: 10000 });
-    expect(document.body.textContent).toContain(HELP_CAPTION.trim());
+    expect(document.body.textContent).toContain(SOLUTION_HELP_CAPTION);
+    expect(document.body.textContent).not.toContain(SOLUTION_AUTHORED_CAPTION);
   });
 
   it("printed sheet: nothing on the question paper even with the renderer passed in, the figure in the answer key", () => {
@@ -77,7 +79,8 @@ describe("Biology help figures are shown only with the model solution", () => {
     cleanup();
     render(<WorksheetPrintDoc ws={ws} kind="answers" renderSolutionFigure={renderPrintSolutionFigure} />);
     expect(shown().join()).toContain(B.filePath);
-    expect(document.body.textContent).toContain(HELP_CAPTION.trim());
+    expect(document.body.textContent).toContain(SOLUTION_HELP_CAPTION);
+    expect(document.body.textContent).not.toContain(SOLUTION_AUTHORED_CAPTION);
   });
 
   it("only these files read the solution-figure bindings: display components, and the paper assembler (Physics rows with a Diagram: step)", () => {

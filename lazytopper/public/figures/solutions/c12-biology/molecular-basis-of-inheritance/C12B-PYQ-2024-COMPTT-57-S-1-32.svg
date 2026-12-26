@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="236" viewBox="0 0 420 236" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
-<title>Extra help, not needed for marks: The lac operon in the absence of inducer (switched off)</title>
+<title>The lac operon in the absence of inducer (switched off)</title>
 <desc>Genes p, i, p, o, z, y and a in a row. The i gene gives repressor mRNA and the repressor. The repressor binds the operator, so RNA polymerase cannot transcribe z, y and a and no lac mRNA is made.</desc>
 <rect width="420" height="236" fill="#ffffff"/>
 <path d="M 24 66 H 50 V 92 H 24 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
-<title>Extra help, not needed for marks: Species-area relationship</title>
+<title>Species-area relationship</title>
 <desc>Graph of species richness against area: the solid curve S = CAᶻ rises and then levels off. The dashed straight line is the same relationship on a log-log scale, log S = log C + Z log A.</desc>
 <rect width="420" height="262" fill="#ffffff"/>
 <line x1="62" y1="218" x2="380" y2="218" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>

@@ -160,4 +160,21 @@ describe("SolutionFigure", () => {
     expect(container.querySelector(".lt-pfig__cap")!.textContent).toMatch(/Reference diagram.*Feasible region and corner points \(step 1\)/);
     expect(renderPrintSolutionFigure(UNBOUND)).toBeNull();
   });
+
+  // BIO-SOLUTION-FIGURES-2 — only a binding marked `help` gets the help line; every other figure keeps the line it had.
+  it("the help line is shown for help figures only: every other file figure keeps its caption exactly", async () => {
+    const { assetFigureCaption, SOLUTION_HELP_CAPTION } = await import("./SolutionFigure");
+    const { ALL_ASSET_FIGURE_BINDINGS } = await import("./registry");
+    const before = (b: (typeof ALL_ASSET_FIGURE_BINDINGS)[number]) => ({
+      main: b.source.kind === "ncert" ? `Source figure: ${b.source.ref}` : b.source.kind === "cbse-ms" ? `CBSE marking scheme figure: ${b.source.ref}` : "Reference diagram, drawn exactly from this question's data",
+      extra: [b.caption, b.step ? `(step ${b.step})` : ""].filter(Boolean).join(" "),
+    });
+    const rest = ALL_ASSET_FIGURE_BINDINGS.filter((b) => !b.help);
+    const help = ALL_ASSET_FIGURE_BINDINGS.filter((b) => b.help);
+    expect(rest.length).toBeGreaterThan(0);
+    expect(help.length).toBeGreaterThan(0);
+    for (const b of rest) expect(assetFigureCaption(b), b.questionId).toEqual(before(b));
+    for (const b of help) expect(assetFigureCaption(b), b.questionId).toEqual({ main: "Extra help: you don't need to draw this for marks", extra: b.caption });
+    expect(SOLUTION_HELP_CAPTION).toBe("Extra help: you don't need to draw this for marks");
+  });
 });

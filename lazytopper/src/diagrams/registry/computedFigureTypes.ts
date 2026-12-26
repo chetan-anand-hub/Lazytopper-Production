@@ -176,6 +176,8 @@ export interface AssetFigureBinding {
   /** One line under the figure, e.g. "Feasible region and corner points". */
   caption: string;
   source: SolutionFigureSource;
+  /** An authored figure added only to make the answer clearer: the question does not ask for a drawing, so its first caption line says so. */
+  help?: true;
   /** 1-based index into the row's solutionSteps of the step the figure illustrates (a "Diagram:" step). */
   step?: number;
   /** Set when the figure covers one part / one alternative of the row. */

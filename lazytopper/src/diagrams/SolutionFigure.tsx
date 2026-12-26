@@ -31,13 +31,17 @@ export const SOLUTION_CASE_CAPTION = "Standard ray diagram for the position this
 /** SOLUTION-DIAGRAMS-1 — a reference diagram file's caption names where it came from (never passes an authored figure off
  *  as an official one), what it shows, and the step it illustrates. Shared by the screen card and the PDF. */
 export const SOLUTION_AUTHORED_CAPTION = "Reference diagram, drawn exactly from this question's data";
+/** BIO-SOLUTION-FIGURES-2: an authored figure the question does not ask for (binding.help). */
+export const SOLUTION_HELP_CAPTION = "Extra help: you don't need to draw this for marks";
 export function assetFigureCaption(b: AssetFigureBinding): { main: string; extra: string } {
   const main =
     b.source.kind === "ncert"
       ? `Source figure: ${b.source.ref}`
       : b.source.kind === "cbse-ms"
         ? `CBSE marking scheme figure: ${b.source.ref}`
-        : SOLUTION_AUTHORED_CAPTION;
+        : b.help
+          ? SOLUTION_HELP_CAPTION
+          : SOLUTION_AUTHORED_CAPTION;
   const extra = [b.caption, b.step ? `(step ${b.step})` : ""].filter(Boolean).join(" ");
   return { main, extra };
 }
