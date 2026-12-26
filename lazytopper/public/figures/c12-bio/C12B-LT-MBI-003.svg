@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Gel of DNA cut in chromatin</title>
+<desc>A gel with one lane of size marker and one lane of the treated chromatin, whose bands are at 200, 400, 600 and 800 base pairs.</desc>
+<rect width="420" height="262" fill="#ffffff"/>
+<line x1="67" y1="228.34" x2="72" y2="228.34" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="177.94" x2="72" y2="177.94" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="127.55" x2="72" y2="127.55" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="98.07" x2="72" y2="98.07" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="77.15" x2="72" y2="77.15" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="60.93" x2="72" y2="60.93" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="83.25" y="40" width="102.5" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="93.25" y="225.34" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="93.25" y="174.94" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="93.25" y="145.46" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="93.25" y="124.55" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="93.25" y="108.33" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="93.25" y="95.07" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="93.25" y="83.86" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="93.25" y="74.15" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="93.25" y="57.93" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="208.25" y="40" width="102.5" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="218.25" y="174.94" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="218.25" y="124.55" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="218.25" y="95.07" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="218.25" y="74.15" width="82.5" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<line x1="336" y1="52" x2="336" y2="238" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 336 238 L 339.26 230.7 L 332.74 230.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="64" y="232.84" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="64" y="182.44" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">200</text>
+<text x="64" y="132.05" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">400</text>
+<text x="64" y="102.57" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">600</text>
+<text x="64" y="81.65" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">800</text>
+<text x="64" y="65.43" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1000</text>
+<text x="64" y="34" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">bp</text>
+<text x="134.5" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Marker</text>
+<text x="259.5" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">DNA from</text>
+<text x="259.5" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">treated chromatin</text>
+<text x="354" y="145" font-size="12" text-anchor="middle" fill="#111111" transform="rotate(-90 354 145)">DNA moves</text>
+</svg>

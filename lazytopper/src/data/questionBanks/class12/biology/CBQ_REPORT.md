@@ -10,6 +10,7 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 
 | Paper | Main questions | Marks | CBQ marks | CBQ % |
 |---|---|---|---|---|
+| authored | 60 | 144 | 144 | 100% |
 | CBSE 2023 57/1/1 | 33 | 70 | 21 | 30% |
 | CBSE 2023 57/3/1 | 32 | 69 | 9 | 13% |
 | CBSE 2023 57/5/1 | 32 | 69 | 16 | 23% |
@@ -80,11 +81,11 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
-| A (1 mark) | 930 | 175 | 175 | 151 |
-| B (2 marks) | 494 | 159 | 318 | 12 |
-| C (3 marks) | 530 | 140 | 420 | 20 |
-| D (4 marks) | 68 | 62 | 248 | 12 |
-| E (5 marks) | 340 | 95 | 475 | 11 |
+| A (1 mark) | 954 | 199 | 199 | 151 |
+| B (2 marks) | 504 | 169 | 338 | 12 |
+| C (3 marks) | 540 | 150 | 450 | 20 |
+| D (4 marks) | 88 | 82 | 328 | 12 |
+| E (5 marks) | 346 | 101 | 505 | 11 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
@@ -92,7 +93,7 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 | Human Reproduction | VI | 185 | 31 | 91 |
 | Reproductive Health | VI | 117 | 21 | 66 |
 | Principles of Inheritance and Variation | VII | 219 | 104 | 269 |
-| Molecular Basis of Inheritance | VII | 258 | 84 | 189 |
+| Molecular Basis of Inheritance | VII | 328 | 154 | 373 |
 | Evolution | VII | 169 | 56 | 132 |
 | Human Health and Diseases | VIII | 238 | 57 | 156 |
 | Microbes in Human Welfare | VIII | 167 | 35 | 84 |
@@ -108,18 +109,18 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
-| A (1 mark) | 16 | 779 | 158 | 158 |
-| B (2 marks) | 5 | 425 | 140 | 280 |
-| C (3 marks) | 7 | 496 | 125 | 375 |
-| D (4 marks) | 2 | 51 | 49 | 196 |
-| E (5 marks) | 3 | 244 | 76 | 380 |
+| A (1 mark) | 16 | 803 | 182 | 182 |
+| B (2 marks) | 5 | 435 | 150 | 300 |
+| C (3 marks) | 7 | 506 | 135 | 405 |
+| D (4 marks) | 2 | 61 | 59 | 236 |
+| E (5 marks) | 3 | 250 | 82 | 410 |
 
-Pinnable families (an OR pair is one): 1995; CBQ families: 548 (1389 marks).
+Pinnable families (an OR pair is one): 2055; CBQ families: 608 (1533 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
-The same conditions hold up to 306 papers (headroom).
+The same conditions hold up to 366 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).
 
 ## Diagram questions
 
-Pinnable question groups that show a figure or ask for a drawing: 298 (99 ask for a drawing).
+Pinnable question groups that show a figure or ask for a drawing: 332 (100 ask for a drawing).
 Upper bound on full papers with 2 diagram questions each (a row on at most 12 papers): **50 of 50**.

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="286" viewBox="0 0 420 286" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Colonies after mixing with live R cells</title>
+<desc>Bar graph of the number of smooth colonies after the extract was treated with nothing, protease, RNase or DNase.</desc>
+<rect width="420" height="286" fill="#ffffff"/>
+<line x1="58" y1="220" x2="62" y2="220" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="154.67" x2="392" y2="154.67" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="154.67" x2="62" y2="154.67" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="89.33" x2="392" y2="89.33" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="89.33" x2="62" y2="89.33" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="24" x2="392" y2="24" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="24" x2="62" y2="24" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="220" x2="406" y2="220" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 220 L 398.7 216.74 L 398.7 223.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="220" x2="62" y2="10" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 10 L 58.74 17.3 L 65.26 17.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="80.25" y="50.13" width="46" height="169.87" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="162.75" y="56.67" width="46" height="163.33" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="245.25" y="43.6" width="46" height="176.4" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="224.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="159.17" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="93.83" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="28.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="227" y="256" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"></text>
+<text x="18" y="122" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 122)">Number of smooth (S) colonies</text>
+<text x="103.25" y="46.13" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">52</text>
+<text x="103.25" y="237" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">No</text>
+<text x="103.25" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">enzyme</text>
+<text x="185.75" y="52.67" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="185.75" y="237" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Protease</text>
+<text x="268.25" y="39.6" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">54</text>
+<text x="268.25" y="237" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">RNase</text>
+<text x="350.75" y="216" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="350.75" y="237" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">DNase</text>
+<text x="227" y="278" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Enzyme added to the extract of heat-killed S cells</text>
+</svg>

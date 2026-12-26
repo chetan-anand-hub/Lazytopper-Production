@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="196" viewBox="0 0 420 196" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>A VNTR locus on two homologous chromosomes</title>
+<desc>Chromosome from the father: 100 base pairs, three repeats, 100 base pairs. Chromosome from the mother: 100 base pairs, seven repeats, 100 base pairs. Cutting sites at both ends.</desc>
+<rect width="420" height="196" fill="#ffffff"/>
+<line x1="24" y1="54" x2="254" y2="54" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="100" y="45" width="26" height="18" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<rect x="126" y="45" width="26" height="18" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<rect x="152" y="45" width="26" height="18" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<line x1="40" y1="78" x2="40" y2="57" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 40 57 L 36.74 64.3 L 43.26 64.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="238" y1="34" x2="238" y2="51" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 238 51 L 241.26 43.7 L 234.74 43.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="24" y1="132" x2="358" y2="132" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="100" y="123" width="26" height="18" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<rect x="126" y="123" width="26" height="18" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<rect x="152" y="123" width="26" height="18" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<rect x="178" y="123" width="26" height="18" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<rect x="204" y="123" width="26" height="18" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<rect x="230" y="123" width="26" height="18" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<rect x="256" y="123" width="26" height="18" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<line x1="40" y1="156" x2="40" y2="135" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 40 135 L 36.74 142.3 L 43.26 142.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="342" y1="112" x2="342" y2="129" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 342 129 L 345.26 121.7 L 338.74 121.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="40" y="174" width="22" height="14" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<line x1="236" y1="172" x2="236" y2="188" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 236 188 L 239.26 180.7 L 232.74 180.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="40" y="32" font-size="12.5" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Chromosome from the father</text>
+<text x="70" y="71" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100 bp</text>
+<text x="208" y="71" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100 bp</text>
+<text x="40" y="110" font-size="12.5" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Chromosome from the mother</text>
+<text x="70" y="149" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100 bp</text>
+<text x="312" y="149" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100 bp</text>
+<text x="68" y="185.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">one repeat = 50 bp</text>
+<text x="244" y="185.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">cut by the enzyme</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="196" viewBox="0 0 420 196" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Chromosomes at metaphase</title>
+<desc>Stage 1: two chromosomes, both chromatids of each dark. Stage 2: two chromosomes, in each one chromatid dark and the other white.</desc>
+<rect width="420" height="196" fill="#ffffff"/>
+<path d="M 44 29 A 7 7 0 0 1 58 29 V 55 A 7 7 0 0 1 44 55 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 44 73 A 7 7 0 0 1 58 73 V 99 A 7 7 0 0 1 44 99 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 29 A 7 7 0 0 1 76 29 V 55 A 7 7 0 0 1 62 55 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 73 A 7 7 0 0 1 76 73 V 99 A 7 7 0 0 1 62 99 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="60" cy="65" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<path d="M 106 29 A 7 7 0 0 1 120 29 V 55 A 7 7 0 0 1 106 55 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 106 73 A 7 7 0 0 1 120 73 V 99 A 7 7 0 0 1 106 99 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 124 29 A 7 7 0 0 1 138 29 V 55 A 7 7 0 0 1 124 55 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 124 73 A 7 7 0 0 1 138 73 V 99 A 7 7 0 0 1 124 99 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="122" cy="65" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<path d="M 244 29 A 7 7 0 0 1 258 29 V 55 A 7 7 0 0 1 244 55 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 244 73 A 7 7 0 0 1 258 73 V 99 A 7 7 0 0 1 244 99 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 262 29 A 7 7 0 0 1 276 29 V 55 A 7 7 0 0 1 262 55 Z" fill="#ffffff" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 262 73 A 7 7 0 0 1 276 73 V 99 A 7 7 0 0 1 262 99 Z" fill="#ffffff" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="260" cy="65" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<path d="M 306 29 A 7 7 0 0 1 320 29 V 55 A 7 7 0 0 1 306 55 Z" fill="#ffffff" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 306 73 A 7 7 0 0 1 320 73 V 99 A 7 7 0 0 1 306 99 Z" fill="#ffffff" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 324 29 A 7 7 0 0 1 338 29 V 55 A 7 7 0 0 1 324 55 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 324 73 A 7 7 0 0 1 338 73 V 99 A 7 7 0 0 1 324 99 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="322" cy="65" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<line x1="168" y1="64" x2="208" y2="64" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 208 64 L 200.7 60.74 L 200.7 67.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="100" y="170" width="14" height="14" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="230" y="170" width="14" height="14" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<text x="91" y="134" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Metaphase after one</text>
+<text x="91" y="148" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">replication (labelled)</text>
+<text x="291" y="134" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Next metaphase, after one</text>
+<text x="291" y="148" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">replication (unlabelled)</text>
+<text x="120" y="181.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">radioactive</text>
+<text x="250" y="181.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">not radioactive</text>
+</svg>

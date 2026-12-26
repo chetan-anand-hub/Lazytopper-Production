@@ -49,6 +49,7 @@ import { C12B_MOLECULAR_BASIS_OF_INHERITANCE_SQP } from "./molecular-basis-of-in
 import { C12B_MOLECULAR_BASIS_OF_INHERITANCE_CBQ } from "./molecular-basis-of-inheritance.cbq";
 import { C12B_MOLECULAR_BASIS_OF_INHERITANCE_NCERT } from "./molecular-basis-of-inheritance.ncert";
 import { C12B_MOLECULAR_BASIS_OF_INHERITANCE_EXEMPLAR } from "./molecular-basis-of-inheritance.exemplar";
+import { C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED } from "./molecular-basis-of-inheritance.authored";
 import { C12B_ORGANISMS_AND_POPULATIONS_PYQ } from "./organisms-and-populations.pyq";
 import { C12B_ORGANISMS_AND_POPULATIONS_SQP } from "./organisms-and-populations.sqp";
 import { C12B_ORGANISMS_AND_POPULATIONS_CBQ } from "./organisms-and-populations.cbq";
@@ -116,6 +117,7 @@ export const class12BiologyBank: C12BRow[] = [
   ...C12B_MOLECULAR_BASIS_OF_INHERITANCE_CBQ,
   ...C12B_MOLECULAR_BASIS_OF_INHERITANCE_NCERT,
   ...C12B_MOLECULAR_BASIS_OF_INHERITANCE_EXEMPLAR,
+  ...C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED,
   ...C12B_ORGANISMS_AND_POPULATIONS_PYQ,
   ...C12B_ORGANISMS_AND_POPULATIONS_SQP,
   ...C12B_ORGANISMS_AND_POPULATIONS_CBQ,

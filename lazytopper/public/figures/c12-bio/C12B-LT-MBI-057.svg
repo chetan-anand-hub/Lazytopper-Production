@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="290" viewBox="0 0 420 290" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Glow of three cultures</title>
+<desc>Line graph of the green glow per cell against time for flasks 1, 2 and 3. Lactose is added at 20 minutes to flasks 1 and 3. Flask 1 rises after 20 minutes, flask 2 stays near zero, flask 3 is high from the start.</desc>
+<rect width="420" height="290" fill="#ffffff"/>
+<line x1="58" y1="226" x2="62" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="181.45" x2="392" y2="181.45" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="181.45" x2="62" y2="181.45" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="136.91" x2="392" y2="136.91" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="136.91" x2="62" y2="136.91" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="92.36" x2="392" y2="92.36" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="92.36" x2="62" y2="92.36" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="47.82" x2="392" y2="47.82" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="47.82" x2="62" y2="47.82" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="226" x2="62" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="144.5" y1="226" x2="144.5" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="227" y1="226" x2="227" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="309.5" y1="226" x2="309.5" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="226" x2="392" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="226" x2="406" y2="226" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 226 L 398.7 222.74 L 398.7 229.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="226" x2="62" y2="16" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 16 L 58.74 23.3 L 65.26 23.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 222.44 L 64.75 222.44 L 67.5 222.44 L 70.25 222.44 L 73 222.44 L 75.75 222.44 L 78.5 222.44 L 81.25 222.44 L 84 222.44 L 86.75 222.44 L 89.5 222.44 L 92.25 222.44 L 95 222.44 L 97.75 222.44 L 100.5 222.44 L 103.25 222.44 L 106 222.44 L 108.75 222.44 L 111.5 222.44 L 114.25 222.44 L 117 222.44 L 119.75 222.44 L 122.5 222.44 L 125.25 222.44 L 128 222.44 L 130.75 222.44 L 133.5 222.44 L 136.25 222.44 L 139 222.44 L 141.75 222.44 L 144.5 222.44 L 147.25 222.23 L 150 221.62 L 152.75 220.65 L 155.5 219.36 L 158.25 217.78 L 161 215.94 L 163.75 213.89 L 166.5 211.66 L 169.25 209.28 L 172 206.78 L 174.75 204.22 L 177.5 201.61 L 180.25 199.01 L 183 196.43 L 185.75 193.93 L 188.5 191.34 L 191.25 188.49 L 194 185.43 L 196.75 182.16 L 199.5 178.72 L 202.25 175.12 L 205 171.4 L 207.75 167.58 L 210.5 163.67 L 213.25 159.72 L 216 155.73 L 218.75 151.73 L 221.5 147.75 L 224.25 143.82 L 227 139.95 L 229.75 136.18 L 232.5 132.52 L 235.25 128.99 L 238 125.64 L 240.75 122.47 L 243.5 119.51 L 246.25 116.79 L 249 114.3 L 251.75 111.84 L 254.5 109.39 L 257.25 106.96 L 260 104.54 L 262.75 102.16 L 265.5 99.81 L 268.25 97.51 L 271 95.25 L 273.75 93.06 L 276.5 90.92 L 279.25 88.86 L 282 86.87 L 284.75 84.97 L 287.5 83.15 L 290.25 81.44 L 293 79.83 L 295.75 78.33 L 298.5 76.96 L 301.25 75.7 L 304 74.58 L 306.75 73.6 L 309.5 72.76 L 312.25 72.02 L 315 71.32 L 317.75 70.65 L 320.5 70.01 L 323.25 69.4 L 326 68.82 L 328.75 68.26 L 331.5 67.74 L 334.25 67.23 L 337 66.75 L 339.75 66.28 L 342.5 65.83 L 345.25 65.4 L 348 64.98 L 350.75 64.57 L 353.5 64.17 L 356.25 63.78 L 359 63.39 L 361.75 63.01 L 364.5 62.63 L 367.25 62.25 L 370 61.86 L 372.75 61.48 L 375.5 61.09 L 378.25 60.69 L 381 60.28 L 383.75 59.86 L 386.5 59.42 L 389.25 58.98 L 392 58.51" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 222.44 L 392 222.44" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 47.82 L 392 47.82" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="144.5" y1="119.2" x2="144.5" y2="215.31" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 144.5 215.31 L 147.76 208 L 141.24 208 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="55" y="230.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="185.95" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">25</text>
+<text x="55" y="141.41" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="55" y="96.86" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">75</text>
+<text x="55" y="52.32" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="62" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="144.5" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="227" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="309.5" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="392" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">80</text>
+<text x="227" y="262" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Time (minutes)</text>
+<text x="18" y="128" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 128)">Green glow (units per cell)</text>
+<text x="142.5" y="103.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">lactose added to</text>
+<text x="142.5" y="117.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">flasks 1 and 3</text>
+<text x="307.25" y="103.71" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Flask 1</text>
+<text x="334.25" y="215.44" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Flask 2</text>
+<text x="334.25" y="40.82" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Flask 3</text>
+</svg>

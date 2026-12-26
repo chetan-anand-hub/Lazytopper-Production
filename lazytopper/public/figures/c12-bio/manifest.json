@@ -1444,6 +1444,279 @@
       "sha256": "f5364cd139eaa6a11139e2792743539ecda49789c9645ef8cd32513acaf0cd7c"
     },
     {
+      "rowId": "C12B-LT-MBI-001",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-001.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-001.svg",
+      "sha256": "c5300e190ac17d2e028ef96b69e1b2b44bfa2bf1127cd0fc481bce16197445bb"
+    },
+    {
+      "rowId": "C12B-LT-MBI-003",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-003.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-003.svg",
+      "sha256": "7743878662e8b28252a3b7bc8a175bbd86a96ca39639ef3e45a2c9646fba1713"
+    },
+    {
+      "rowId": "C12B-LT-MBI-004",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-004.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-004.svg",
+      "sha256": "72f563fb0dbb4eb903c39257aee6cf6a634e463b99efc6ee1396dbe6212262d9"
+    },
+    {
+      "rowId": "C12B-LT-MBI-005",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-005.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-005.svg",
+      "sha256": "e8f9e575000326bbc88295a8914f79c7b697647d930f3b2727bb41d41f86916c"
+    },
+    {
+      "rowId": "C12B-LT-MBI-007",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-007.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-007.svg",
+      "sha256": "d155af526a8853f0655dc87cfe4b4cc444e41466ea64b545b1621a52cfc2b65f"
+    },
+    {
+      "rowId": "C12B-LT-MBI-008",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-008.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-008.svg",
+      "sha256": "26035f58e12b7b6527ffba8de328ec6e746ce1cfc09dcda1761ab4a1ecf50fb7"
+    },
+    {
+      "rowId": "C12B-LT-MBI-010",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-010.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-010.svg",
+      "sha256": "feab58dcc1696ade8ec6b283bba221c90f1707086e453468c13336cda6173211"
+    },
+    {
+      "rowId": "C12B-LT-MBI-011",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-011.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-011.svg",
+      "sha256": "c223274819ee36bfaf9b0b00ce50a0b21b8824186a422127e5023fa2032ef701"
+    },
+    {
+      "rowId": "C12B-LT-MBI-015",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-015.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-015.svg",
+      "sha256": "c377abff9de0cc09f3225208887cead30cf966420ed3fbc6deb102155e831efe"
+    },
+    {
+      "rowId": "C12B-LT-MBI-019",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-019.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-019.svg",
+      "sha256": "3f2442447f6f750588fbfd0e226392f375770182f64995138af92c1b3e5b231a"
+    },
+    {
+      "rowId": "C12B-LT-MBI-020",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-020.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-020.svg",
+      "sha256": "7bfd8ae61008e674bdba3d86d7c73c9b3a270fb044e4a674430ad2da7f35e319"
+    },
+    {
+      "rowId": "C12B-LT-MBI-025",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-025.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-025.svg",
+      "sha256": "2930c7f4a1c21aca3619a48d1176265629de18baf8fa2c1e0ef384970bfdeaff"
+    },
+    {
+      "rowId": "C12B-LT-MBI-026",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-026.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-026.svg",
+      "sha256": "1ae561049564a5154cda1532a7c6dda54e3ff74f99090273f524ef0e215d1467"
+    },
+    {
+      "rowId": "C12B-LT-MBI-029",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-029.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-029.svg",
+      "sha256": "d4837262722b014e432c99da2332766219ff9f461b54b8b6848033c430113a05"
+    },
+    {
+      "rowId": "C12B-LT-MBI-030",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-030.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-030.svg",
+      "sha256": "fab83b15f416d4375154f6c19c629c0d19f6b3f81c9d0e3dbe18d3f2b148ba1d"
+    },
+    {
+      "rowId": "C12B-LT-MBI-033",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-033.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-033.svg",
+      "sha256": "f0bb4f1ca5a7833ecbcc587eeb73a42085e0431fab2f4928a5d23cd8f909474c"
+    },
+    {
+      "rowId": "C12B-LT-MBI-036",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-036.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-036.svg",
+      "sha256": "ef2ce1ff480daf7b3cbcf49700b09905ccfee6c4ab465aabd9f4a7fcac1cb5fc"
+    },
+    {
+      "rowId": "C12B-LT-MBI-037",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-037.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-037.svg",
+      "sha256": "6ab5ce1a5a1fe7525d6c33044ce707ca04367c7781bc571fde538f2af9dee52c"
+    },
+    {
+      "rowId": "C12B-LT-MBI-041",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-041.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-041.svg",
+      "sha256": "d249048cf28ffc51fffc01b43c51c200d16b20de745feec83fa8fef3c8368aa3"
+    },
+    {
+      "rowId": "C12B-LT-MBI-042",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-042.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-042.svg",
+      "sha256": "e077643ac7113ebd107ebf6aea9d0b60401b6c74a7261c2ab9eb38d897d21f3a"
+    },
+    {
+      "rowId": "C12B-LT-MBI-043",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-043.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-043.svg",
+      "sha256": "dde6460365e0fb366950226050378dace7df1c4a195deac56769ec1b619913d4"
+    },
+    {
+      "rowId": "C12B-LT-MBI-044",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-044.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-044.svg",
+      "sha256": "eef2ef0ea385f1f063bf6f55d8f07736dbf097ed18e3ee119ea1eaf5ed3ba461"
+    },
+    {
+      "rowId": "C12B-LT-MBI-046A",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-046A.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-046A.svg",
+      "sha256": "7ec7777003721701976479f342ed6ac0680c18e8e1b52d359c35f12979afc7ef"
+    },
+    {
+      "rowId": "C12B-LT-MBI-046B",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-046B.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-046B.svg",
+      "sha256": "7ec7777003721701976479f342ed6ac0680c18e8e1b52d359c35f12979afc7ef"
+    },
+    {
+      "rowId": "C12B-LT-MBI-048A",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-048A.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-048A.svg",
+      "sha256": "6efdb4ac309f9948543ff8ac87729fdd0b71f2670e8c4746627f066bf0b306f5"
+    },
+    {
+      "rowId": "C12B-LT-MBI-048B",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-048B.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-048B.svg",
+      "sha256": "6efdb4ac309f9948543ff8ac87729fdd0b71f2670e8c4746627f066bf0b306f5"
+    },
+    {
+      "rowId": "C12B-LT-MBI-051A",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-051A.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-051A.svg",
+      "sha256": "c3b83ecd4a95568cae2c7264f6cc3bbcb85d92229a5edb7a48c5f5bd4b509d79"
+    },
+    {
+      "rowId": "C12B-LT-MBI-051B",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-051B.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-051B.svg",
+      "sha256": "c3b83ecd4a95568cae2c7264f6cc3bbcb85d92229a5edb7a48c5f5bd4b509d79"
+    },
+    {
+      "rowId": "C12B-LT-MBI-052A",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-052A.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-052A.svg",
+      "sha256": "b1e1f61d67a722d7bc396201cfcb2eaad3e2b9c6a7068790d7a0328b828ff697"
+    },
+    {
+      "rowId": "C12B-LT-MBI-052B",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-052B.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-052B.svg",
+      "sha256": "b1e1f61d67a722d7bc396201cfcb2eaad3e2b9c6a7068790d7a0328b828ff697"
+    },
+    {
+      "rowId": "C12B-LT-MBI-053A",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-053A.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-053A.svg",
+      "sha256": "bbd77f58d74f2524879fd44473454a855fb3180a88c10e517bffce8fa20dc75d"
+    },
+    {
+      "rowId": "C12B-LT-MBI-053B",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-053B.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-053B.svg",
+      "sha256": "bbd77f58d74f2524879fd44473454a855fb3180a88c10e517bffce8fa20dc75d"
+    },
+    {
+      "rowId": "C12B-LT-MBI-054A",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-054A.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-054A.svg",
+      "sha256": "5c33912aa26b9f057177113ddaf46ccb72249845507dae845353f1d5ad4c14fb"
+    },
+    {
+      "rowId": "C12B-LT-MBI-054B",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-054B.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-054B.svg",
+      "sha256": "5c33912aa26b9f057177113ddaf46ccb72249845507dae845353f1d5ad4c14fb"
+    },
+    {
+      "rowId": "C12B-LT-MBI-055",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-055.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-055.svg",
+      "sha256": "97007d2e868d42c4a8d62c9b1f6d64d5d4ed12487970eda071074b31ac72a9ec"
+    },
+    {
+      "rowId": "C12B-LT-MBI-057",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-057.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-057.svg",
+      "sha256": "2815c69ecccfc48158075ce9c4a196db961614ad936697d0853e3425a96fa12e"
+    },
+    {
+      "rowId": "C12B-LT-MBI-058",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-058.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-058.svg",
+      "sha256": "aa6ca1ceabb96b5943258e937fcf2c8da5f1b6b7efa96a1b052522554c6e533c"
+    },
+    {
+      "rowId": "C12B-LT-MBI-059",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-059.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-059.svg",
+      "sha256": "d5c75841417c69c24d61900216186785b2c9276b0829ab85628d68808c9ddde3"
+    },
+    {
+      "rowId": "C12B-LT-MBI-060",
+      "kind": "svg",
+      "file": "/figures/c12-bio/C12B-LT-MBI-060.svg",
+      "sourceSvg": "figs/C12B-LT-MBI-060.svg",
+      "sha256": "fdc2d7bbf2f4d94a3ee4fd2c31e73ecd9186b6ffd687e047af2fae8c5fbe485b"
+    },
+    {
       "rowId": "C12B-PYQ-2023-57-1-1-02",
       "kind": "page-crop",
       "file": "/figures/c12-bio/C12B-PYQ-2023-57-1-1-02.webp",
