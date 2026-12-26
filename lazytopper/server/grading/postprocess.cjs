@@ -27,7 +27,7 @@ const {
   extractOptionPick,
 } = require('../routes/objectiveScoring.cjs');
 const R = require('./rules.cjs');
-const { falseEqualities, slipThenCorrect, compareFinalAnswer, fudgedFactorisation, equivalentFinalValue } = require('./verify.cjs');
+const { falseEqualities, slipThenCorrect, plainSymbol, evaluate, normaliseExpr, compareFinalAnswer, fudgedFactorisation, equivalentFinalValue } = require('./verify.cjs');
 // C12-TS-SERVER-1 (FU-C12-VERIFY-LATEX): the key comparisons read LaTeX only for a request graded as Class 12 (q.examClass, stamped server-side
 // from the manifest family in routes/checkSolution.cjs). Absent (every Class 10 question) -> {} -> the old call, byte for byte.
 const c12Opt = (q) => (q && q.examClass === 12 ? { examClass: 12 } : {});
@@ -1532,21 +1532,26 @@ const C12_STATEMENT = /^\s*(?:stat(?:e|es|ed|ing|ement)|conclu\w*|final statemen
 const C12_SETUP_LATER_ANNOTATION = (n) => 'Uses the wrong set-up from step ' + n + ', so no marks (CBSE: cumulative error from a wrong method earns nothing).';
 /** C12-SLIP-HALF-1: said on a step whose slip is charged once, ½, the rest of the step being right from the student's own value. */
 const C12_SLIP_HALF_ANNOTATION = 'The rest of this step follows correctly from your value, so only ½ is lost.';
-/** C12-SLIP-HALF-1: a tail the comment may carry that says nothing about a second fault; it is dropped when the ½ is given back. */
-const C12_SLIP_TAIL = /[,;.:]?\s*(?:\bso\b\s*)?\b(?:no marks?(?: for this (?:step|point|part))?|(?:the )?(?:rest|remaining working|method)(?: of (?:the|this) step)? (?:is|follows) correct(?:ly)?)\b/gi;
-/** The only words a comment about ONE arithmetic slip needs (whole list, so that any other fault, method or dependence named refuses the rule). */
-const C12_SLIP_WORDS = new Set(('arithmetic arithmetical calculation calculating computation computational numerical subtraction addition multiplication division '
-  + 'subtracting adding multiplying dividing slip error mistake miscalculated wrong wrongly incorrect incorrectly value answer result sum difference product quotient '
-  + 'the and not are was should have been but equals equal gives give comes out you your got wrote written instead here this correct correctly actually for ohm ohms volt volts mol').split(' '));
-/** True when the comment is about this slip and nothing else: it states the true value, every number in it belongs to the slip, every word is on the list. */
-function c12OnlyThisSlip(comment, bad) {
-  const text = String(comment || '').replace(/^\s*(?:[×✗✘½✓]|[xX](?=\s))\s*/, '').replace(C12_SLIP_TAIL, ' ').replace(/−|–/g, '-');
-  const nums = [...text.matchAll(/(?<![A-Za-z_\d.])\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
-  const own = [...String(bad.left).matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0])).concat(Math.abs(bad.leftValue), Math.abs(bad.rightValue));
+/** C12-SLIP-HALF-1: the one tail the comment may carry; it stops being true when ½ is given back, so it is dropped. */
+const C12_SLIP_TAIL = /[,;.]?\s*so no marks(?: for this (?:step|point|part))?\s*\.?\s*$/i;
+/* The whole comment, nothing beside it: "[arithmetic slip:] [v₀ = | v₀:] 15 − 6.25 is / = / should be 8.75 cm[, not 9.75 cm]", the sum optional
+   where the symbol is named. A fixed form and not a word list: any other fault, method or dependence the marker names fails to match. */
+const C12_SLIP_COMMENT = new RegExp('^(?:(?:(?:arithmetic(?:al)?|calculation|numerical|subtraction|addition|multiplication|division) )?(?:slip|error|mistake)\\s*[:,.–—-]\\s*)?'
+  + '(?:([A-Za-zα-ωΑ-Ω][\\w₀-₉{}]{0,5})\\s*(?:=|:|(?=(?:is|should be)\\b))\\s*)?([\\d.\\s()+*/x×÷·−-]*?)\\s*(?:=|is|equals|gives|should be)?\\s*'
+  + '(-?\\d+(?:\\.\\d+)?)\\s*([A-Za-zΩ°µ]{1,3})?(?:\\s*,?\\s*(?:and )?not\\s*(-?\\d+(?:\\.\\d+)?)\\s*([A-Za-zΩ°µ]{1,3})?)?\\s*\\.?$', 'i');
+const c12SlipSaid = (comment) => String(comment || '').replace(/^\s*(?:[×✗✘½]|[xX](?=\s))\s*/, '').replace(C12_SLIP_TAIL, '').trim();
+/** True when the comment is about this slip and nothing else. */
+function c12OnlyThisSlip(comment, { bad, symbol }) {
+  const m = C12_SLIP_COMMENT.exec(c12SlipSaid(comment).replace(/−/g, '-'));
+  if (!m) return false;
+  const [, named, sum, right, unit, wrong, wrongUnit] = m;
   const near = (x, y) => Math.abs(x - y) <= 0.005 * Math.max(Math.abs(x), Math.abs(y));
-  if (!nums.some((n) => near(n, Math.abs(bad.leftValue))) || !nums.every((n) => own.some((o) => near(n, o)))) return false;
-  if (/\d\s*\/\s*[A-Za-z]|[A-Za-z]\s*\/\s*\d/.test(text)) return false; // 1/R … is a formula, not the slip
-  return (text.match(/[A-Za-z]+(?:_\w+)?/g) || []).every((w) => (w.length <= 2 && !/^(?:no|kg)$/i.test(w)) || /_/.test(w) || C12_SLIP_WORDS.has(w.toLowerCase()));
+  if (named && plainSymbol(named) !== symbol) return false;
+  if (!near(Number(right), bad.leftValue) || near(Number(right), bad.rightValue) || (wrong && !near(Number(wrong), bad.rightValue))) return false;
+  if (unit && wrongUnit && unit !== wrongUnit) return false;
+  if (!sum.trim()) return Boolean(named || wrong);
+  const value = evaluate(normaliseExpr(sum));
+  return value !== null && near(value, bad.leftValue);
 }
 const c12SlipHalfDisabled = () => process.env.GRADER_C12_SLIP_HALF_DISABLED === '1';
 const C12_KEY_FINAL_ANNOTATION = 'Your final values do not match the correct answer — re-check this step.';
@@ -2616,7 +2621,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       const mine = partKey(s.part);
       if (steps.some((t, j) => j < i && (!mine || !partKey(t.part) || partKey(t.part) === mine) && (zeroedBy.has(j) || t.isDeparture || t.mistakeType === 'conceptual'))) return;
       const slip = slipThenCorrect(s.studentWork, { source: q.textAnswer, question: q.questionText });
-      if (slip && c12OnlyThisSlip(s.teacherAnnotation, slip.bad)) s._restore = { amount: 0.5, why: 'c12SlipHalf' };
+      if (slip && c12OnlyThisSlip(s.teacherAnnotation, slip)) s._restore = { amount: 0.5, why: 'c12SlipHalf' };
     });
   }
   // C3 · a corrected version that is itself arithmetically false is not shown.
@@ -2703,7 +2708,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
           if (s.marksAwarded >= s._available) { s.mistakeType = null; s.correctedWorking = null; }
         }
         if (s._restore.why === 'c12SlipHalf' && half(s._available - s.marksAwarded) === 0.5) { // said only where exactly ½ is lost
-          const said = String(s.teacherAnnotation || '').replace(/^\s*(?:[×✗✘½]|[xX](?=\s))\s*/, '').replace(C12_SLIP_TAIL, '').replace(/[\s.,;:]+$/, '');
+          const said = c12SlipSaid(s.teacherAnnotation).replace(/[\s.,;:]+$/, '');
           s.teacherAnnotation = (s.marksAwarded === 0.5 ? '½ ' : '') + said + '. ' + C12_SLIP_HALF_ANNOTATION;
         }
         if (s._restore.why === 'formatOnce') {
@@ -2788,6 +2793,9 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       }
     }
   }
+
+  // C12-SLIP-HALF-1: the ledger above may land another loss on this step; "only ½ is lost" is then no longer true and is not said.
+  for (const s of steps) if (s._restore && s._restore.why === 'c12SlipHalf' && s.marksDeducted !== 0.5) s.teacherAnnotation = String(s.teacherAnnotation || '').replace(' ' + C12_SLIP_HALF_ANNOTATION, '');
 
   // Types are owed only where marks were lost (owner: no type where none is due) — EXCEPT an
   // OBJECTIVE question with real working (MCQ-TYPE-2, owner ruling 23 Oct 2026): a RIGHT option

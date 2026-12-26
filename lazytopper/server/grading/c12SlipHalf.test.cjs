@@ -119,6 +119,33 @@ test('a step zeroed below a departure, or itself a departure, is not given ½', 
   assert.equal(run([self, step(2, '(c)', 2, 2, 'Kirchhoff loop rule stated', '✓ correct')], Q3).annotatedSteps[0].marksAwarded, 0);
 });
 
+// Second review of #2251 (27fa504c): each of these was still given ½.
+test('second review: a later line must be proved right, not merely look close', () => {
+  const v = '× 15 - 6.25 is 8.75, not 9.75';
+  for (const [work, ann] of [[S + '\nv^2 = 13 x 2 = 26\nv = 26'], [S + '\n2x = 13 x 4 = 52\nx = 52'], [S + '\n' + L + '\nI = 26 A'],
+    ['v = 15 - 6.25 = 9.75\n1/u = 1/9.75 - 1/2 = -0.397\nu = -0.397 cm', v], ['v = 15 - 6.25 = 9.75\n1/u = 1/9.75 - 1/2 = -0.397\nw = -2.52 cm', v],
+    [S + '\nV = 13 x 0.5 = 7.1'], [S + '\nV = 13 x 0.02 = 0.32'], [S + '\nV = R/I = 13 x 2 = 26'], [S + '\nP = V^2 R = 13 x 2 = 26'],
+    ['R = 4 + 8 = 13 = 14\n' + L], [S + '\n' + L + '\nV < E'], [S + '\n' + L + '\nso the lamp glows brighter'],
+    ['u = 15 - 6 = 8\nv = -8 x 3 = -24', '× 15 - 6 is 9, not 8'], [S + '\nb. W = 13 x 9.8 = 127.4'], [S + '\nPart (b) W = 13 x 9.8 = 127.4'],
+    [S + '\n(2) W = 13 x 9.8 = 127.4'], [S + '\n(f) W = 13 x 9.8 = 127.4'], [S + '\n13 - 9 = 4'], [S + '\nV = 13 x 2/2 = 13'], [S + '\nV = 13 + 5 - 5 = 13'],
+    ['R = 6 + 3 = 6\nV = 6 x 2 = 12', '× 6 + 3 is 9, not 6']]) assert.equal(one(work, ann).marksAwarded, 0, work);
+});
+
+test('second review: the comment must be the slip and nothing beside it', () => {
+  for (const ann of ['addition instead of multiplication; 4 + 8 is 12', 'product not sum; 4 + 8 is 12', '4 + 8 is 12 but should have been subtraction',
+    'R_parallel not R_series; 4 + 8 is 12', '4 + 8 is 12 and V is IR not I/R', '4 + 8 is 12; r² not r', '4 + 8 is 12; u is -ve', '4 + 8 is 12 and V is wrong',
+    '4 + 8 is 12; wrong value for I', '4 + 8 is 12; error in I', '4 + 8 is 12; सूत्र गलत है', '4 + 8 is 12; no marks for V', 'V should be 12, not 13',
+    '4 x 8 is 32, not 13', '4 + 8 is 12 V, not 13 A']) assert.equal(one(S + '\n' + L, '× ' + ann).marksAwarded, 0, ann);
+  for (const ann of ['4 + 8 is 12, not 13', 'arithmetic slip: 4 + 8 = 12 Ω, not 13 Ω', 'Addition error: 4 + 8 = 12', 'R should be 12, not 13', 'Calculation error: R = 4 + 8 = 12 Ω.',
+    'should be 12, not 13']) assert.equal(one(S + '\n' + L, '× ' + ann).marksAwarded, 0.5, ann);
+});
+
+test('where the ledger lands another loss on the step, "only ½ is lost" is not said', () => {
+  const r = run([step(1, '(a)', 1, 0, S + '\n' + L, OK, 'calculation'), step(2, '(c)', 1, 1, 'Kirchhoff loop rule stated', '✓ correct')], Q3);
+  const s = r.annotatedSteps[0];
+  assert.equal(/only ½ is lost/.test(s.teacherAnnotation), s.marksDeducted === 0.5);
+});
+
 test('slipThenCorrect: one false equality, every later line shown right from it', () => {
   assert.ok(slipThenCorrect(SLIP + '\n' + LENS));
   assert.ok(slipThenCorrect('R = 4 + 8 = 13\nV = 13 * 2 = 26'));

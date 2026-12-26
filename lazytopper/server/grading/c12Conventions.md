@@ -84,7 +84,8 @@ equation worked correctly from 9.75. One reply split the scheme's 1-mark point (
 
 - The arithmetic check already charges ½ for a slip the model missed. This holds the model to the same ½ for a slip it found.
 - It applies only when all of these hold: the step lost exactly 1 mark; exactly one plain numeric line of it is false; the wrong value is used
-  afterwards; every later line is shown right from it; and the marker's comment is about that slip and nothing else.
+  afterwards; every later line reads "symbol = sum = result" and is right to its last place; and the marker's comment is only
+  the corrected sum (a fixed form, e.g. "15 - 6.25 is 8.75 cm, not 9.75 cm").
 - It gives back ½, once. A later line that is false, unreadable or not derived keeps the marker's mark.
 - It never applies to a wrong set-up, to a step standing on a wrong set-up or departure earlier in its part (owner ruling, 12 Dec 2026), to a
   zeroed or flagged step, or to a 1-mark question.
