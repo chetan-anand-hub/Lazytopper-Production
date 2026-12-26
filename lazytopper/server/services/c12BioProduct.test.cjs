@@ -336,11 +336,12 @@ test('grading (single-question path): the Answer Checker never stamps Class 12 B
   assert.ok(h.text().length > 0 && !/CBSE Class 12 board examiner/.test(h.text()));
 });
 
-test('KNOWN GAP (pinned, not wanted): with no Biology rules in the grader, a Biology paper carries the Class 12 MATHS conventions block', async () => {
-  // prompt.cjs rulesText gives every Class 12 paper that is not Chemistry or Physics the Maths block. BIO-PRODUCT-1 may not change prompt
-  // text; the Biology grading lane replaces this. Until it lands, Biology must stay off sale. When it lands, this test turns red: update it.
+test('BIO-GRADER-1 closed the known gap: a c12-bio paper admitted by the REAL gate carries the Class 12 BIOLOGY conventions, never the Maths block', async () => {
   const admitted = await ask(setup('free', [pack(BIO)]), BODY.bio);
-  const h = gradingRoute();
-  await h.r.handleGradeWorksheet({ ...BODY.bio, subject: 'Biology', imageBase64: 'B', imageMimeType: 'application/pdf', lazytopperTestSeriesCheck: admitted.req.lazytopperTestSeriesCheck }, {});
-  assert.ok(h.text().includes('CLASS 12 PAPER — CBSE CLASS XII MARKING-SCHEME CONVENTIONS'));
+  for (const subject of ['Biology', 'Maths', '']) { // the client's subject string changes nothing
+    const h = gradingRoute();
+    await h.r.handleGradeWorksheet({ ...BODY.bio, subject, imageBase64: 'B', imageMimeType: 'application/pdf', lazytopperTestSeriesCheck: admitted.req.lazytopperTestSeriesCheck }, {});
+    assert.ok(h.text().includes('CLASS 12 BIOLOGY PAPER — CBSE CLASS XII BIOLOGY (044) MARKING-SCHEME CONVENTIONS'), subject);
+    assert.ok(!h.text().includes('CLASS 12 PAPER — CBSE CLASS XII MARKING-SCHEME CONVENTIONS'), subject);
+  }
 });
