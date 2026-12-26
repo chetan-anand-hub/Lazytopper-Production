@@ -27,7 +27,7 @@ const {
   extractOptionPick,
 } = require('../routes/objectiveScoring.cjs');
 const R = require('./rules.cjs');
-const { falseEqualities, compareFinalAnswer, fudgedFactorisation, equivalentFinalValue } = require('./verify.cjs');
+const { falseEqualities, slipThenCorrect, compareFinalAnswer, fudgedFactorisation, equivalentFinalValue } = require('./verify.cjs');
 // C12-TS-SERVER-1 (FU-C12-VERIFY-LATEX): the key comparisons read LaTeX only for a request graded as Class 12 (q.examClass, stamped server-side
 // from the manifest family in routes/checkSolution.cjs). Absent (every Class 10 question) -> {} -> the old call, byte for byte.
 const c12Opt = (q) => (q && q.examClass === 12 ? { examClass: 12 } : {});
@@ -1530,6 +1530,11 @@ const C12_DEPENDS = /\b(?:ECF|carr(?:y|ies|ied|ying)\b[^.;]{0,20}\bforward|carri
 const C12_CHECK = /\b(?:verif\w*|check(?:s|ed|ing)?|cross-check\w*)\b/i;
 const C12_STATEMENT = /^\s*(?:stat(?:e|es|ed|ing|ement)|conclu\w*|final statement|writing the (?:final )?(?:answer|conclusion|result)|hence\b)/i;
 const C12_SETUP_LATER_ANNOTATION = (n) => 'Uses the wrong set-up from step ' + n + ', so no marks (CBSE: cumulative error from a wrong method earns nothing).';
+/** C12-SLIP-HALF-1: said on a step whose slip is charged once, ½, the rest of the step being right from the student's own value. */
+const C12_SLIP_HALF_ANNOTATION = 'The rest of this step follows correctly from your value, so only ½ is lost.';
+/** C12-SLIP-HALF-1: the comment names another fault beside the slip — the mark is left as the model gave it. */
+const C12_SECOND_FAULT = /\b(?:also|as well|in addition|moreover|furthermore|both|another|second(?:ly)?)\b|\b(?:wrong|incorrect|missing) (?:sign|unit|formula|relation|law|method|conversion)s?\b|\bunits? (?:is |are )?(?:missing|wrong|not)\b/i;
+const c12SlipHalfDisabled = () => process.env.GRADER_C12_SLIP_HALF_DISABLED === '1';
 const C12_KEY_FINAL_ANNOTATION = 'Your final values do not match the correct answer — re-check this step.';
 const C12_ENDED = ['unattempted', 'missing', 'withdrawn'];
 /* Owner ruling 12 Dec 2026 (long-sheet eval TS12S-FM-01 Q35, both runs +2): a WRONG TECHNIQUE — a wrong integration / differentiation
@@ -2584,6 +2589,20 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       if (!laterEarns) return;
       s._restore = { amount: half(lostHere - 0.5), why: 'miscopyHalf' };
     });
+    // C12-SLIP-HALF-1 (owner, 26 Dec 2026: the same slip must not cost ½ in one run and 1 in the next) · CLASS 12 ONLY.
+    // Live Physics CT-18 Q14(b), one sheet graded twice: "v₀ = 15 − 6.25 = 9.75; 1/u₀ = 1/9.75 − 1/2 = −0.397" is one 1-mark point of
+    // the scheme. One reply split it (slip 0 of ½, the lens equation ½ by ECF), the other kept it whole and lost the full mark. C4.1 above
+    // already charges ½ — the value point every examiner-verified key charges — for the same slip when the MODEL misses it; this holds the
+    // model to that ½ when it finds the slip itself, for each later line of the step worked correctly from the wrong value (½ a line).
+    // Gives back only; never on a set-up error, a zeroed or flagged step, or where the comment names a second fault.
+    if (c12Question && !c12SlipHalfDisabled()) steps.forEach((s, i) => {
+      if (zeroedBy.has(i) || s._flagged || s._restore || depIdx.has(i) || !VALUE_SLIPS.has(s.mistakeType)) return;
+      if (['withdrawn', 'unattempted', 'missing'].includes(s.status)) return;
+      const lostHere = half(s._available - s.marksAwarded);
+      if (!(lostHere > 0.5) || c12TechniqueError(s) || c12Format.SETUP_WRONG.test(String(s.teacherAnnotation || '')) || C12_SECOND_FAULT.test(String(s.teacherAnnotation || ''))) return;
+      const slip = slipThenCorrect(s.studentWork, { source: q.textAnswer });
+      if (slip) s._restore = { amount: half(Math.min(lostHere - 0.5, 0.5 * slip.follows)), why: 'c12SlipHalf' };
+    });
   }
   // C3 · a corrected version that is itself arithmetically false is not shown.
   for (const s of steps) {
@@ -2667,6 +2686,9 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
           // marks carries no mistake type.
           s.teacherAnnotation = C12_PHYS_PRECISION_ANNOTATION;
           if (s.marksAwarded >= s._available) { s.mistakeType = null; s.correctedWorking = null; }
+        }
+        if (s._restore.why === 'c12SlipHalf') {
+          s.teacherAnnotation = (s.marksAwarded >= 0.5 ? '½ ' : '× ') + String(s.teacherAnnotation || '').replace(/^\s*(?:[×✗✘½]|[xX](?=\s))\s*/, '') + ' ' + C12_SLIP_HALF_ANNOTATION;
         }
         if (s._restore.why === 'formatOnce') {
           s.teacherAnnotation = String(s.teacherAnnotation || '').replace(/\s*$/, '') + ' ' + FORMAT_ONCE_ANNOTATION;

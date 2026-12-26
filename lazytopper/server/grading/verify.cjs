@@ -257,6 +257,44 @@ function falseEqualities(text, opts = {}) {
   return out;
 }
 
+/**
+ * C12-SLIP-HALF-1 · ONE arithmetic slip inside a step that goes on correctly. Reads the model's QUOTE of the step: exactly one plain numeric
+ * equality is false ("v₀ = 15 − 6.25 = 9.75"), and a LATER line of the same step computes with the wrong value and is itself true
+ * ("1/u₀ = 1/9.75 − 1/2 = −0.397"). Returns { bad, follows } (follows = how many such later lines), or null when the reading is not certain
+ * (no or several false equalities, the wrong value never used, a later line that cannot be evaluated is simply not counted). PURE.
+ */
+function slipThenCorrect(text, opts = {}) {
+  const work = String(text == null ? '' : text);
+  const bad = falseEqualities(work, { quoted: true, source: opts.source });
+  if (bad.length !== 1) return null;
+  const wrong = Math.abs(bad[0].rightValue);
+  if (!(wrong > 0) || (Number.isInteger(wrong) && wrong < 3)) return null; // 1 and 2 turn up in any formula: no evidence of use
+  const lines = work.split(/\n|;|,|⇒|=>|→|∴|\bso\b|\btherefore\b|\bhence\b|\band\b/i);
+  const at = lines.findIndex((l) => falseEqualities(l, { quoted: true, source: opts.source }).length > 0);
+  if (at < 0) return null;
+  const uses = (raw) => [...raw.matchAll(/(?<![\d.])\d+(?:\.\d+)?(?![\d.]*\d)/g)].some((m) => Math.abs(Number(m[0]) - wrong) <= 1e-9 * Math.max(1, wrong));
+  let follows = 0;
+  for (const line of lines.slice(at + 1)) {
+    const sides = line.split(/[=≈]/);
+    for (let k = 0; k + 1 < sides.length; k += 1) {
+      const left = normaliseExpr(sides[k]);
+      const right = normaliseExpr(k + 1 === sides.length - 1 ? withoutTrailingUnit(sides[k + 1]) : sides[k + 1]);
+      if (!left || !right || !PLAIN.test(left) || !PLAIN.test(right) || !hasOperator(left) || !uses(sides[k])) continue;
+      const va = evaluate(left);
+      const vb = evaluate(right);
+      if (va === null || vb === null || ambiguousRadical(left)) continue;
+      // read as written ("1/9.75 − 1/2" is skipped by falseEqualities as a possibly flattened fraction), so it is checked HERE: it must hold
+      let rel = 0;
+      for (const m of (sides[k] + ' ' + sides[k + 1]).matchAll(/\d*\.(\d+)/g)) if (Number(m[0]) > 0) rel += (0.5 * Math.pow(10, -m[1].length)) / Number(m[0]);
+      const scale = Math.max(Math.abs(va), Math.abs(vb));
+      if (Math.abs(va - vb) > rel * scale + 1e-9 * Math.max(1, scale)) continue;
+      follows += 1;
+      break;
+    }
+  }
+  return follows > 0 ? { bad: bad[0], follows } : null;
+}
+
 /** Every FALSE plain numeric equality among already-split clauses (the body of falseEqualities). */
 function falseEqualitiesIn(clauses, opts, typedSource) {
   const out = [];
@@ -940,4 +978,4 @@ function equivalentFinalValue(studentText, keyText, opts = {}) {
   return equivalentFinalValueBase(c12Plain(studentText), c12Plain(keyText), opts);
 }
 
-module.exports = { c12Plain, compareFinalAnswerRaw, normaliseExpr, evaluate, falseEqualities, compareFinalAnswer, numbersIn, fudgedFactorisation, parseQuadratic, parseFactorised, equivalentFinalValue };
+module.exports = { c12Plain, compareFinalAnswerRaw, normaliseExpr, evaluate, falseEqualities, slipThenCorrect, compareFinalAnswer, numbersIn, fudgedFactorisation, parseQuadratic, parseFactorised, equivalentFinalValue };

@@ -76,3 +76,17 @@ its 120 s cap, about 5 s per mark, so a 15-mark call should take about 75 s.
 
 A Class 12 Full Mock sends its 18 subjective questions (60 marks) to the grader. They are graded in 5 parallel calls of
 13, 15, 15, 13 and 4 marks.
+
+## One arithmetic slip costs half a mark (C12-SLIP-HALF-1, 26 Dec 2026)
+
+**Every Class 12 subject, server rule.** The same sheet was graded twice (Physics CT-18 Q14(b)): "v₀ = 15 − 6.25 = 9.75", then the lens
+equation worked correctly from 9.75. One reply split the scheme's 1-mark point (4.5/5), the other kept it whole (4/5).
+
+- The arithmetic check already charges ½ for a slip the model missed. This holds the model to the same ½ for a slip it found.
+- It applies when exactly one plain numeric line of the step is false, and a later line of that step uses the wrong value and is true.
+- It gives back ½ for each such later line, and always leaves at least ½ lost.
+- It never applies to a wrong set-up, a zeroed or flagged step, or a comment that names a second fault.
+- Source: "No marks to be deducted for the cumulative effect of an error. It should be penalized only once." (P24a p.2, M25 p.2).
+- Switch off: `GRADER_C12_SLIP_HALF_DISABLED=1`.
+
+Not covered: slips in symbolic working, which the arithmetic check cannot read. Class 10 is unchanged.
