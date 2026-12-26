@@ -1,3 +1,9 @@
+## 2026-12-26 (daily; covers 25 Dec + 26 Dec morning merges, written 26 Dec IST) - trunk #2242, #2243, #2245, #2244, #2246 (trunk `f6159c70`) - MERGED
+
+- DONE, Class 12: `#2243` phone entry, `#2245` marked sample, `#2244` Applied Maths trends, `#2246` PCM pack.
+- DONE, shared: `#2242` first page of new Google accounts.
+- NEXT: `[FU-ADMIN-SERIES-TOTALS]`, `[FU-GRADER-STEP-GROUPING]`, `[FU-NOTEBOOK-FIGURES]`, `[FU-PHYS-HELD-ROWS]`, `#2179`.
+
 ## 2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`) - MERGED
 
 - DONE: `#2232` independent sub-parts (Class 12 Physics, Chemistry).

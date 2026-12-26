@@ -1,3 +1,15 @@
+## [CURRENT - 2026-12-26 (daily; covers 25 Dec + 26 Dec morning merges, written 26 Dec IST) - trunk #2242, #2243, #2245, #2244, #2246 (trunk `f6159c70`)]
+
+**PROVENANCE.** PR facts [PR bodies]; merge SHAs [git]; live checks, funnel and ads [coordinator, cofounder handoff of 26 Dec]; rulings [owner].
+
+- **`#2242` GOOGLE-NEW-ACCOUNT-1 + C12-LOGO-HOME-1 (`9d3ff029`) MERGED and live.** Login waits up to 1.5 s for the Google redirect result, so a new Google account records its first page; the Class 12 logo and sign-in links stay in Class 12.
+- **`#2243` C12-PHONE-ENTRY-1 (`aed5eb91`) MERGED and live.** "Class 12" link on phone Home; the what-you-get list shows on phones.
+- **`#2245` C12-MARKED-SAMPLE-1 (`5287ea0d`) MERGED and live.** One real marked answer (4/5, our own test account's paper, and it says so) beside the Class 12 price.
+- **`#2244` C12-AMATH-TRENDS-1 (`6d608f1f`) MERGED and live.** Applied Maths (241) Exam Trends, computed from the bank.
+- **`#2246` C12-PCM-1 (`f6159c70`) MERGED and live.** PCM pack, Rs 2,500 + GST (Rs 2,950): `test_series_c12_pcm_std`, `test_series_c12_pcm_app`, till 31 Mar 2027. The combo record holds the money; the three subject records carry price 0. Independent money review: three rounds, approved. Off switches: `TS_C12_PCM_DISABLED=1` (orders), `VITE_C12_PCM_DISABLED=1` (card).
+- **Checked live:** the PCM card on phone and laptop, both Maths choices, Razorpay opens at Rs 2,950. **NOT checked live:** a real PCM payment, the account after it, the parent link.
+- Class 12 has no paid order yet. OPEN PR: `#2179` only (draft, conflicts, no independent review).
+
 ## [CURRENT - 2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`)]
 
 - **`#2232` C12-INDEPENDENT-PART-1 (`40cc47be`) MERGED and live** (owner, 18:29). A right sub-part (ii) keeps its marks after a wrong sub-part (i) of the same lettered part. Class 12 Physics and Chemistry, Chapter Test and Full Mock only; Maths, Class 10 and the other four surfaces unchanged. Two rounds of independent review; every must-fix applied with a test.

@@ -1,3 +1,12 @@
+## 2026-12-26 (daily; covers 25 Dec + 26 Dec morning merges, written 26 Dec IST) - trunk #2242, #2243, #2245, #2244, #2246 (trunk `f6159c70`): DECISIONS AND RULINGS
+
+- [owner] Class 12 PCM pack at Rs 2,500 + GST (25 Dec).
+- [owner] Class 12 sells the Test Series only for now; its ad budgets stay until the first paid order (25 Dec).
+- [owner] Merge when nobody is using the product online (25 Dec). Reason: a deploy must not disturb a test or a marking.
+- [coordinator] The combo opens the three existing series instead of a new product. Reason: marking, checks and paper pages for one subject stay unchanged.
+- [coordinator] PCM is not sold to an account owning two or more of the three. Reason: the one left costs less alone.
+- [coordinator] PCMB only once Biology is live; no ad for the PCM pack yet (a plan, not an owner ruling).
+
 ## 2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`): DECISIONS AND RULINGS
 
 - [owner] Fix the mark lost to an unrelated earlier error in this session (18:29).
