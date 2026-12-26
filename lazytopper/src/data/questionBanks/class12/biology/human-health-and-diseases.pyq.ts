@@ -180,7 +180,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "diagramDescription": "chemical structure of a drug molecule with fused rings, two HO groups and an N–CH₃ group"
   },
   {
-    "id": "C12B-PYQ-2023-57-3-1-30",
+    "id": "C12B-PYQ-2023-57-3-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -190,15 +190,42 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) (a) Trace the changes the parasite undergoes when the host ‘X’ takes its blood meal from infected host ‘Y’.\nOR\n(iv) (b) At which stage during the life cycle of the pathogen does the host ‘Y’ experience the symptoms of the disease ? Name the disease and the toxic substance responsible for these symptoms.",
+    "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) Trace the changes the parasite undergoes when the host ‘X’ takes its blood meal from infected host ‘Y’.",
     "solutionSteps": [
       "[1 mark] (i) Sporozoites.",
       "[1 mark] (ii) It reproduces asexually (and multiplies).",
       "[½ mark] (iii) In the RBCs it again multiplies asexually.",
       "[½ mark] (iii) Some parasites finally develop into gametocytes.",
-      "[1 mark] (iv) (a) Fertilisation and development take place in host ‘X’, ultimately forming the infective sporozoites. OR (b) At the bursting of the RBCs; the disease is malaria and the toxin is haemozoin (any two earn the mark)."
+      "[1 mark] (iv) Fertilisation and development take place in host ‘X’, ultimately forming the infective sporozoites."
     ],
-    "finalAnswer": "Sporozoites; asexual multiplication in liver and RBCs, then gametocytes; (a) fertilisation in mosquito to sporozoites OR (b) RBC rupture, malaria, haemozoin",
+    "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) Fertilisation and development in the mosquito to sporozoites.",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) At which stage during the life cycle of the pathogen does the host ‘Y’ experience the symptoms of the disease ? Name the disease and the toxic substance responsible for these symptoms.",
+    "solutionSteps": [
+      "[1 mark] (i) Sporozoites.",
+      "[1 mark] (ii) It reproduces asexually (and multiplies).",
+      "[½ mark] (iii) In the RBCs it again multiplies asexually.",
+      "[½ mark] (iii) Some parasites finally develop into gametocytes.",
+      "[1 mark] (iv) At the bursting of the RBCs; the disease is malaria and the toxin is haemozoin (any two earn the mark)."
+    ],
+    "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) RBC rupture; malaria; haemozoin.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "57/3/1",
@@ -598,7 +625,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "solutionFigureSpec": "Structure of an antibody molecule (NCERT Class 12 Biology, Ch 7 Human Health and Disease): two heavy and two light chains in a Y shape, antigen binding sites at the two arm tips, disulphide bonds, N and C termini."
   },
   {
-    "id": "C12B-PYQ-2024-57-2-1-30",
+    "id": "C12B-PYQ-2024-57-2-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -608,18 +635,46 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Read the following passage and answer the questions that follow.\nIn 1981, the health workers of United States of America had become aware of the increased frequency of Kaposi’s sarcoma, cancer of the skin and blood vessels and another disease pneumocystis pneumonia, a respiratory infection caused by a protozoan. Both these diseases were very rare in the general population, but occurred frequently in more severely “immunosuppressed” individuals. This led to the recognition of the immune system disorder that was named Acquired Immune Deficiency Syndrome (AIDS).\nIn 1983, virologists working in the USA and France had identified a causative agent for ‘AIDS’, now known as Human Immunodeficiency Virus (HIV). ‘HIV’ follows a set path to attack the human body to cause the disease.\n(a) Name the group of cells the HIV attacks after gaining entry into the human body and write the various events that occur within this cell.\n(b) Write the expanded form of the diagnostic test used for detecting AIDS. Write the possible treatment available for the disease at present.\n(c) Mention any two steps suggested by WHO for preventing the spread of this disease.\nOR\n(c) “A patient suffering from AIDS does not die of this disease but from some other infection.” Justify the statement.",
+    "questionText": "Read the following passage and answer the questions that follow.\nIn 1981, the health workers of United States of America had become aware of the increased frequency of Kaposi’s sarcoma, cancer of the skin and blood vessels and another disease pneumocystis pneumonia, a respiratory infection caused by a protozoan. Both these diseases were very rare in the general population, but occurred frequently in more severely “immunosuppressed” individuals. This led to the recognition of the immune system disorder that was named Acquired Immune Deficiency Syndrome (AIDS).\nIn 1983, virologists working in the USA and France had identified a causative agent for ‘AIDS’, now known as Human Immunodeficiency Virus (HIV). ‘HIV’ follows a set path to attack the human body to cause the disease.\n(a) Name the group of cells the HIV attacks after gaining entry into the human body and write the various events that occur within this cell.\n(b) Write the expanded form of the diagnostic test used for detecting AIDS. Write the possible treatment available for the disease at present.\n(c) Mention any two steps suggested by WHO for preventing the spread of this disease.",
     "solutionSteps": [
       "[½ mark] (a) Macrophages.",
       "[½ mark] (a) The virus replicates inside: its RNA genome is copied to viral DNA, incorporated into host DNA and directs production of virus particles.",
       "[½ mark] (b) Enzyme-linked immunosorbent assay (ELISA) / polymerase chain reaction (PCR).",
       "[½ mark] (b) Antiretroviral drugs, which are only partially effective as they only prolong the life of the patient.",
-      "[2 marks] (c) Any two (1 mark each): making blood in blood banks HIV safe / only disposable needles and syringes in hospitals / free distribution of condoms / controlling drug abuse / advocating safe sex / regular check-ups for HIV in susceptible populations. OR (c) There is a drastic reduction of helper T-lymphocytes that fight infections; the person becomes immune-deficient and cannot protect himself from other bacterial, viral, fungal or parasitic infections."
+      "[2 marks] (c) Any two (1 mark each): making blood in blood banks HIV safe / only disposable needles and syringes in hospitals / free distribution of condoms / controlling drug abuse / advocating safe sex / regular check-ups for HIV in susceptible populations."
     ],
     "authoredStepIdx": [
       1
     ],
-    "finalAnswer": "Macrophages, where the virus replicates; ELISA; antiretroviral drugs; safe blood and needles (or loss of helper T cells lets other infections kill)",
+    "finalAnswer": "(a) Macrophages, where the virus replicates. (b) ELISA; antiretroviral drugs. (c) Safe blood; disposable needles.",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q30"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "HIV and AIDS",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nIn 1981, the health workers of United States of America had become aware of the increased frequency of Kaposi’s sarcoma, cancer of the skin and blood vessels and another disease pneumocystis pneumonia, a respiratory infection caused by a protozoan. Both these diseases were very rare in the general population, but occurred frequently in more severely “immunosuppressed” individuals. This led to the recognition of the immune system disorder that was named Acquired Immune Deficiency Syndrome (AIDS).\nIn 1983, virologists working in the USA and France had identified a causative agent for ‘AIDS’, now known as Human Immunodeficiency Virus (HIV). ‘HIV’ follows a set path to attack the human body to cause the disease.\n(a) Name the group of cells the HIV attacks after gaining entry into the human body and write the various events that occur within this cell.\n(b) Write the expanded form of the diagnostic test used for detecting AIDS. Write the possible treatment available for the disease at present.\n(c) “A patient suffering from AIDS does not die of this disease but from some other infection.” Justify the statement.",
+    "solutionSteps": [
+      "[½ mark] (a) Macrophages.",
+      "[½ mark] (a) The virus replicates inside: its RNA genome is copied to viral DNA, incorporated into host DNA and directs production of virus particles.",
+      "[½ mark] (b) Enzyme-linked immunosorbent assay (ELISA) / polymerase chain reaction (PCR).",
+      "[½ mark] (b) Antiretroviral drugs, which are only partially effective as they only prolong the life of the patient.",
+      "[2 marks] (c) There is a drastic reduction of helper T-lymphocytes that fight infections; the person becomes immune-deficient and cannot protect himself from other bacterial, viral, fungal or parasitic infections."
+    ],
+    "authoredStepIdx": [
+      1
+    ],
+    "finalAnswer": "(a) Macrophages, where the virus replicates. (b) ELISA; antiretroviral drugs. (c) Loss of helper T cells lets other infections kill.",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "57/2/1",
@@ -933,7 +988,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q13"
   },
   {
-    "id": "C12B-PYQ-2024-57-5-1-30",
+    "id": "C12B-PYQ-2024-57-5-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -943,16 +998,42 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Read the following passage and answer the questions that follow :\n“Mosquitoes are drastically affecting the human health in almost all the developing tropical countries. Different species of mosquitoes cause very fatal diseases so much so that many humans loose their life and if they survive, are unable to put in productive hours to sustain their life. With the result the health index of the country goes down.”\n(a) Name the form in which Plasmodium gains entry into (i) human body (ii) the female Anopheles body.\n(b) Why do the symptoms of malaria not appear in a person immediately after being bitten by an infected female Anopheles ? Give one reason. Explain when and how do the symptoms of the disease would appear.\nOR\n(b) Explain the events which occur within a female Anopheles mosquito after it has sucked blood from a malaria patient.\n(c) Name a species of mosquito other than female Anopheles and the disease, for which it carries the pathogen.",
+    "questionText": "Read the following passage and answer the questions that follow :\n“Mosquitoes are drastically affecting the human health in almost all the developing tropical countries. Different species of mosquitoes cause very fatal diseases so much so that many humans loose their life and if they survive, are unable to put in productive hours to sustain their life. With the result the health index of the country goes down.”\n(a) Name the form in which Plasmodium gains entry into (i) human body (ii) the female Anopheles body.\n(b) Why do the symptoms of malaria not appear in a person immediately after being bitten by an infected female Anopheles ? Give one reason. Explain when and how do the symptoms of the disease would appear.\n(c) Name a species of mosquito other than female Anopheles and the disease, for which it carries the pathogen.",
     "solutionSteps": [
       "[½ mark] (a)(i) Sporozoites.",
       "[½ mark] (a)(ii) Gametocytes.",
-      "[1 mark] (b) Sporozoites entering the body must first undergo asexual reproduction in the liver and RBCs. OR (b) Male and female gametocytes enter with the blood meal; fertilisation occurs in the gut (stomach).",
-      "[1 mark] (b) When RBCs burst, haemozoin is released, causing chills and high fever recurring every 3–4 days. OR (b) Sporozoites escape from the gut and migrate into the salivary glands.",
+      "[1 mark] (b) Sporozoites entering the body must first undergo asexual reproduction in the liver and RBCs.",
+      "[1 mark] (b) When RBCs burst, haemozoin is released, causing chills and high fever recurring every 3–4 days.",
       "[½ mark] (c) Aedes (or Culex).",
       "[½ mark] (c) Aedes: dengue / chikungunya; Culex: filariasis (elephantiasis)."
     ],
-    "finalAnswer": "Sporozoites, gametocytes; symptoms after liver and RBC multiplication, from haemozoin; Aedes carries dengue",
+    "finalAnswer": "(a) Sporozoites; gametocytes. (b) Liver and RBC multiplication comes first; haemozoin causes the fever. (c) Aedes: dengue.",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q30"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\n“Mosquitoes are drastically affecting the human health in almost all the developing tropical countries. Different species of mosquitoes cause very fatal diseases so much so that many humans loose their life and if they survive, are unable to put in productive hours to sustain their life. With the result the health index of the country goes down.”\n(a) Name the form in which Plasmodium gains entry into (i) human body (ii) the female Anopheles body.\n(b) Explain the events which occur within a female Anopheles mosquito after it has sucked blood from a malaria patient.\n(c) Name a species of mosquito other than female Anopheles and the disease, for which it carries the pathogen.",
+    "solutionSteps": [
+      "[½ mark] (a)(i) Sporozoites.",
+      "[½ mark] (a)(ii) Gametocytes.",
+      "[1 mark] (b) Male and female gametocytes enter with the blood meal; fertilisation occurs in the gut (stomach).",
+      "[1 mark] (b) Sporozoites escape from the gut and migrate into the salivary glands.",
+      "[½ mark] (c) Aedes (or Culex).",
+      "[½ mark] (c) Aedes: dengue / chikungunya; Culex: filariasis (elephantiasis)."
+    ],
+    "finalAnswer": "(a) Sporozoites; gametocytes. (b) Fertilisation in the gut; sporozoites reach the salivary glands. (c) Aedes: dengue.",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "57/5/1",
@@ -1023,7 +1104,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "pinNote": "key-doubtful"
   },
   {
-    "id": "C12B-PYQ-2024-COMPTT-57-S-1-30",
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -1033,17 +1114,44 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nA senior student, sneezing very badly, with watery eyes and having difficulty in breathing was brought to the school medical room by his fellow friends. The medical room nurse enquired as to what had happened. One of the students said “after the football match we all were sweating profusely, one of our friends sprayed deodorant on us. Soon after the deodorant was sprayed on the senior boy, the symptoms appeared.”\n(a) What are the symptoms seen in the student indicative of ? Elaborate.\n(b) State how the cause of such responses can be confirmed.\n(c) (i) Name the cells in our body and the chemicals produced by them that are responsible for such reactions. Name any two drugs used to reduce these symptoms.\nOR\n(c) (ii) ‘In recent times there is a rise in such reactions amongst urban human population.’ Do you agree ? Give three reasons in support of your answer.",
+    "questionText": "Read the following passage and answer the questions that follow.\nA senior student, sneezing very badly, with watery eyes and having difficulty in breathing was brought to the school medical room by his fellow friends. The medical room nurse enquired as to what had happened. One of the students said “after the football match we all were sweating profusely, one of our friends sprayed deodorant on us. Soon after the deodorant was sprayed on the senior boy, the symptoms appeared.”\n(a) What are the symptoms seen in the student indicative of ? Elaborate.\n(b) State how the cause of such responses can be confirmed.\n(c) Name the cells in our body and the chemicals produced by them that are responsible for such reactions. Name any two drugs used to reduce these symptoms.",
     "solutionSteps": [
       "[½ mark] (a) Allergy.",
       "[½ mark] (a) It is the exaggerated response of the immune system to certain antigens present in the environment.",
       "[1 mark] (b) By testing for IgE antibodies, or by injecting very small doses of possible allergens and studying the reaction.",
-      "[½ mark] (c) (i) Mast cells. OR (ii) Yes: modern lifestyle has lowered immunity.",
-      "[½ mark] (c) (i) They release histamine and serotonin. OR (ii) People are more sensitive to allergens.",
-      "[½ mark] (c) (i) Drug: antihistamine. OR (ii) Children grow up in a protected environment.",
-      "[½ mark] (c) (i) Second drug: adrenalin or steroids. OR (ii) This early protection reduces exposure and so raises sensitivity."
+      "[½ mark] (c) Mast cells.",
+      "[½ mark] (c) They release histamine and serotonin.",
+      "[½ mark] (c) Drug: antihistamine.",
+      "[½ mark] (c) Second drug: adrenalin or steroids."
     ],
-    "finalAnswer": "Allergy; IgE test or skin test; mast cells, histamine and serotonin, antihistamine and adrenalin (or lifestyle reasons)",
+    "finalAnswer": "(a) Allergy. (b) IgE test or skin test. (c) Mast cells; histamine and serotonin; antihistamine and adrenalin.",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q30"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "Basic concepts of immunology",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nA senior student, sneezing very badly, with watery eyes and having difficulty in breathing was brought to the school medical room by his fellow friends. The medical room nurse enquired as to what had happened. One of the students said “after the football match we all were sweating profusely, one of our friends sprayed deodorant on us. Soon after the deodorant was sprayed on the senior boy, the symptoms appeared.”\n(a) What are the symptoms seen in the student indicative of ? Elaborate.\n(b) State how the cause of such responses can be confirmed.\n(c) ‘In recent times there is a rise in such reactions amongst urban human population.’ Do you agree ? Give three reasons in support of your answer.",
+    "solutionSteps": [
+      "[½ mark] (a) Allergy.",
+      "[½ mark] (a) It is the exaggerated response of the immune system to certain antigens present in the environment.",
+      "[1 mark] (b) By testing for IgE antibodies, or by injecting very small doses of possible allergens and studying the reaction.",
+      "[½ mark] (c) Yes: modern lifestyle has lowered immunity.",
+      "[½ mark] (c) People are more sensitive to allergens.",
+      "[½ mark] (c) Children grow up in a protected environment.",
+      "[½ mark] (c) This early protection reduces exposure and so raises sensitivity."
+    ],
+    "finalAnswer": "(a) Allergy. (b) IgE test or skin test. (c) Yes: lowered immunity and a protected childhood.",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "57/S/1",
@@ -1254,7 +1362,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/2/1 · Q26"
   },
   {
-    "id": "C12B-PYQ-2025-57-2-1-29",
+    "id": "C12B-PYQ-2025-57-2-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -1264,13 +1372,36 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Immunity in our body is of two types : (i) Innate immunity and (ii) acquired immunity. Innate immunity is a non-specific defence mechanism, whereas acquired immunity is pathogen-specific; it is called specific immunity too. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are different types of antibodies produced in our body : they are IgA, IgE, IgG and IgM. It shows primary response when it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same Antigen/Pathogen.\n(a) Name the two types of specialised cells which carry out the primary and secondary immune response.\n(b) Why is the antibody-mediated immunity also called as humoral immune response?\nAttempt either sub-part (c) or (d) :\n(c) The organ transplants are often rejected if not taken from suitable compatible persons.\n(i) Mention the characteristic of our immune system that is responsible for the graft rejection.\n(ii) Name the type of immune response and the cell involved in it.\nOR\n(d) How is active immunity different from passive immunity?",
+    "questionText": "Immunity in our body is of two types : (i) Innate immunity and (ii) acquired immunity. Innate immunity is a non-specific defence mechanism, whereas acquired immunity is pathogen-specific; it is called specific immunity too. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are different types of antibodies produced in our body : they are IgA, IgE, IgG and IgM. It shows primary response when it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same Antigen/Pathogen.\n(a) Name the two types of specialised cells which carry out the primary and secondary immune response.\n(b) Why is the antibody-mediated immunity also called as humoral immune response?\n(c) The organ transplants are often rejected if not taken from suitable compatible persons.\n(i) Mention the characteristic of our immune system that is responsible for the graft rejection.\n(ii) Name the type of immune response and the cell involved in it.",
     "solutionSteps": [
       "[1 mark] (a) B-lymphocytes (½) and T-lymphocytes (½).",
       "[1 mark] (b) The antibodies are found in the blood, so it is called humoral immune response.",
-      "[2 marks] (c)(i) The ability to differentiate self from non-self (1). (ii) Cell-mediated immune response (½), by T-lymphocytes (½). OR (d) Active immunity: antibodies are produced in the body's own cells, and the response is slow (1); passive immunity: preformed antibodies are given, and the response is quick (1)."
+      "[2 marks] (c) (i) The ability to differentiate self from non-self (1). (ii) Cell-mediated immune response (½), by T-lymphocytes (½)."
     ],
-    "finalAnswer": "B and T cells; antibodies are in blood; self/non-self, cell-mediated T cells / active versus passive.",
+    "finalAnswer": "(a) B and T cells. (b) Antibodies are in the blood. (c) (i) Self and non-self recognition. (ii) Cell-mediated, T-lymphocytes.",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2025 · 57/2/1 · Q29"
+  },
+  {
+    "id": "C12B-PYQ-2025-57-2-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "Basic concepts of immunology",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Immunity in our body is of two types : (i) Innate immunity and (ii) acquired immunity. Innate immunity is a non-specific defence mechanism, whereas acquired immunity is pathogen-specific; it is called specific immunity too. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are different types of antibodies produced in our body : they are IgA, IgE, IgG and IgM. It shows primary response when it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same Antigen/Pathogen.\n(a) Name the two types of specialised cells which carry out the primary and secondary immune response.\n(b) Why is the antibody-mediated immunity also called as humoral immune response?\n(c) How is active immunity different from passive immunity?",
+    "solutionSteps": [
+      "[1 mark] (a) B-lymphocytes (½) and T-lymphocytes (½).",
+      "[1 mark] (b) The antibodies are found in the blood, so it is called humoral immune response.",
+      "[2 marks] (c) Active immunity: antibodies are produced in the body's own cells, and the response is slow (1); passive immunity: preformed antibodies are given, and the response is quick (1)."
+    ],
+    "finalAnswer": "(a) B and T cells. (b) Antibodies are in the blood. (c) Active: own antibodies, slow; passive: preformed antibodies, quick.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "57/2/1",
@@ -1384,7 +1515,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/4/1 · Q17 OR"
   },
   {
-    "id": "C12B-PYQ-2025-57-4-1-30",
+    "id": "C12B-PYQ-2025-57-4-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -1394,13 +1525,36 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Read the following passage and answer the questions that follow. Deaths related to the use of drugs were estimated at about 5,00,000 in 2019, 17·5 percent more than in 2009. Liver diseases attributed to Hepatitis B are a major cause of drug-related deaths, according to UNODC, accounting for more than half of the total number of deaths attributed to the use of drugs. Drug overdoses account for a quarter of drug-related deaths. Opioids contribute to account for the most severe drug-related harm, including fatal overdoses, when used non-medically. At the global level, two-third of direct drug-related deaths are due to opioids, and in some sub-regions the proportion can be as high as three-quarters of such deaths.\n(a) Why are people taking opioids more prone to liver diseases attributed to Hepatitis B?\n(b) What is meant by direct drug-related disease?\n(c) (i) What is the scientific name of the plant from which the opioids are derived and from which part of the plant is it extracted?\nOR\n(c) (ii) State two common warning signs of drug abuse among the youth.",
+    "questionText": "Read the following passage and answer the questions that follow. Deaths related to the use of drugs were estimated at about 5,00,000 in 2019, 17·5 percent more than in 2009. Liver diseases attributed to Hepatitis B are a major cause of drug-related deaths, according to UNODC, accounting for more than half of the total number of deaths attributed to the use of drugs. Drug overdoses account for a quarter of drug-related deaths. Opioids contribute to account for the most severe drug-related harm, including fatal overdoses, when used non-medically. At the global level, two-third of direct drug-related deaths are due to opioids, and in some sub-regions the proportion can be as high as three-quarters of such deaths.\n(a) Why are people taking opioids more prone to liver diseases attributed to Hepatitis B?\n(b) What is meant by direct drug-related disease?\n(c) What is the scientific name of the plant from which the opioids are derived and from which part of the plant is it extracted?",
     "solutionSteps": [
       "[1 mark] (a) Opioids are generally taken intravenously, and use of contaminated needles or injections increases the chance of hepatitis B (liver disease).",
       "[1 mark] (b) Direct drug-related diseases are those caused by overdose of the drug, such as fatal overdoses of opioids.",
-      "[2 marks] (c)(i) Papaver somniferum (1); latex (1). OR (c)(ii) Any two warning signs (1 each): drop in academic performance, unexplained absence from school or college, lack of interest in personal hygiene, withdrawal and isolation, depression, fatigue, aggressive and rebellious behaviour, deteriorating relationships, loss of interest in hobbies, changes in sleeping and eating habits, fluctuations in weight or appetite, stealing."
+      "[2 marks] (c) Papaver somniferum (1); latex (1)."
     ],
-    "finalAnswer": "Shared needles spread hepatitis B; overdose diseases; latex of Papaver somniferum.",
+    "finalAnswer": "(a) Shared needles spread hepatitis B. (b) Diseases caused by overdose. (c) Papaver somniferum; latex.",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2025 · 57/4/1 · Q30"
+  },
+  {
+    "id": "C12B-PYQ-2025-57-4-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following passage and answer the questions that follow. Deaths related to the use of drugs were estimated at about 5,00,000 in 2019, 17·5 percent more than in 2009. Liver diseases attributed to Hepatitis B are a major cause of drug-related deaths, according to UNODC, accounting for more than half of the total number of deaths attributed to the use of drugs. Drug overdoses account for a quarter of drug-related deaths. Opioids contribute to account for the most severe drug-related harm, including fatal overdoses, when used non-medically. At the global level, two-third of direct drug-related deaths are due to opioids, and in some sub-regions the proportion can be as high as three-quarters of such deaths.\n(a) Why are people taking opioids more prone to liver diseases attributed to Hepatitis B?\n(b) What is meant by direct drug-related disease?\n(c) State two common warning signs of drug abuse among the youth.",
+    "solutionSteps": [
+      "[1 mark] (a) Opioids are generally taken intravenously, and use of contaminated needles or injections increases the chance of hepatitis B (liver disease).",
+      "[1 mark] (b) Direct drug-related diseases are those caused by overdose of the drug, such as fatal overdoses of opioids.",
+      "[2 marks] (c) Any two warning signs (1 each): drop in academic performance, unexplained absence from school or college, lack of interest in personal hygiene, withdrawal and isolation, depression, fatigue, aggressive and rebellious behaviour, deteriorating relationships, loss of interest in hobbies, changes in sleeping and eating habits, fluctuations in weight or appetite, stealing."
+    ],
+    "finalAnswer": "(a) Shared needles spread hepatitis B. (b) Diseases caused by overdose. (c) Any two warning signs, such as a drop in academic performance and withdrawal.",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/4/1",
@@ -1449,7 +1603,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/5/1 · Q17 OR"
   },
   {
-    "id": "C12B-PYQ-2025-57-5-1-30",
+    "id": "C12B-PYQ-2025-57-5-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -1459,13 +1613,36 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "In 2021, 5·3 percent of 15 to 16-year-olds worldwide (13·5 million individuals) had used Cannabis in the past year according to UNODC. The adolescent brain is still developing and drug use can have long-term negative effects. Early drug use initiation can lead to faster development of dependence than in adults and other problems in adulthood. Parts of the Amazon Basin are at the intersection of multiple forms of organised crimes that are accelerating devastation, with severe implications for the security, health and well-being of the population across the region. The direct impact of coca cultivation on deforestation is minimal, but indirectly it acts as a catalyst for “Narco-deforestation”. The laundering of drug trafficking profits into land speculation etc. is posing a growing danger to the world’s largest rainforest.\n(a) Which age group or period of growth people are more vulnerable to drug abuse?\n(b) Explain the negative impact of coca cultivation on the world’s largest rainforest.\n(c) (i) From which part of the plant are cannabinoids mainly obtained? Mention any one negative effect of this drug on adolescents.\nOR\n(c) (ii) State the scientific name of the plant from which coca alkaloids are derived and state one negative impact of use of excessive dosage of cocaine.",
+    "questionText": "In 2021, 5·3 percent of 15 to 16-year-olds worldwide (13·5 million individuals) had used Cannabis in the past year according to UNODC. The adolescent brain is still developing and drug use can have long-term negative effects. Early drug use initiation can lead to faster development of dependence than in adults and other problems in adulthood. Parts of the Amazon Basin are at the intersection of multiple forms of organised crimes that are accelerating devastation, with severe implications for the security, health and well-being of the population across the region. The direct impact of coca cultivation on deforestation is minimal, but indirectly it acts as a catalyst for “Narco-deforestation”. The laundering of drug trafficking profits into land speculation etc. is posing a growing danger to the world’s largest rainforest.\n(a) Which age group or period of growth people are more vulnerable to drug abuse?\n(b) Explain the negative impact of coca cultivation on the world’s largest rainforest.\n(c) From which part of the plant are cannabinoids mainly obtained? Mention any one negative effect of this drug on adolescents.",
     "solutionSteps": [
       "[1 mark] (a) Adolescence (12-18 years of age) / 15-16 years.",
       "[1 mark] (b) Clearing of forest / deforestation (narco-deforestation), leading to extinction of species and promoting monoculture.",
-      "[2 marks] (c)(i) Cannabinoids are mainly obtained from the inflorescence / flower tops, leaves and resin (1); they affect the cardiovascular system of the body (or any correct effect) (1). OR (c)(ii) Erythroxylum coca (1); excessive dosage of cocaine causes hallucinations (1)."
+      "[2 marks] (c) Cannabinoids are mainly obtained from the inflorescence / flower tops, leaves and resin (1); they affect the cardiovascular system of the body (or any correct effect) (1)."
     ],
-    "finalAnswer": "Adolescents; narco-deforestation; cannabis inflorescence affects the heart / Erythroxylum coca, hallucinations.",
+    "finalAnswer": "(a) Adolescents. (b) Narco-deforestation. (c) Cannabis inflorescence; affects the heart.",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2025 · 57/5/1 · Q30"
+  },
+  {
+    "id": "C12B-PYQ-2025-57-5-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In 2021, 5·3 percent of 15 to 16-year-olds worldwide (13·5 million individuals) had used Cannabis in the past year according to UNODC. The adolescent brain is still developing and drug use can have long-term negative effects. Early drug use initiation can lead to faster development of dependence than in adults and other problems in adulthood. Parts of the Amazon Basin are at the intersection of multiple forms of organised crimes that are accelerating devastation, with severe implications for the security, health and well-being of the population across the region. The direct impact of coca cultivation on deforestation is minimal, but indirectly it acts as a catalyst for “Narco-deforestation”. The laundering of drug trafficking profits into land speculation etc. is posing a growing danger to the world’s largest rainforest.\n(a) Which age group or period of growth people are more vulnerable to drug abuse?\n(b) Explain the negative impact of coca cultivation on the world’s largest rainforest.\n(c) State the scientific name of the plant from which coca alkaloids are derived and state one negative impact of use of excessive dosage of cocaine.",
+    "solutionSteps": [
+      "[1 mark] (a) Adolescence (12-18 years of age) / 15-16 years.",
+      "[1 mark] (b) Clearing of forest / deforestation (narco-deforestation), leading to extinction of species and promoting monoculture.",
+      "[2 marks] (c) Erythroxylum coca (1); excessive dosage of cocaine causes hallucinations (1)."
+    ],
+    "finalAnswer": "(a) Adolescents. (b) Narco-deforestation. (c) Erythroxylum coca; hallucinations.",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/5/1",
@@ -1557,7 +1734,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/6/1 · Q19 OR"
   },
   {
-    "id": "C12B-PYQ-2025-57-6-1-30",
+    "id": "C12B-PYQ-2025-57-6-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -1567,14 +1744,41 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) (i) Give the scientific name of (p) shown in Table No. 1.\nOR\n(c) (ii) Give the scientific name of (q) shown in Table No. 1.",
+    "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (p) shown in Table No. 1.",
     "solutionSteps": [
       "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
       "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
       "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
-      "[1 mark] (c)(i) Cannabis sativa. OR (c)(ii) Papaver somniferum."
+      "[1 mark] (c) Cannabis sativa."
     ],
-    "finalAnswer": "More men than women get treatment; needle sharing spreads HIV and hepatitis C; (p) Cannabis sativa, (q) Papaver somniferum.",
+    "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Cannabis sativa.",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/6/1",
+    "sourcePaper": "CBSE Board 2025 · 57/6/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "infographic: Table No. 1 with 292 million drug users, 20% rise over 10 years, treatment ratios and drawings (p) and (q) of two plants; Table No. 2 with people who inject drugs, living with HIV and with HIV and Hepatitis C",
+    "keyNote": "Official CBSE key differs: the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C."
+  },
+  {
+    "id": "C12B-PYQ-2025-57-6-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (q) shown in Table No. 1.",
+    "solutionSteps": [
+      "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
+      "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+      "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+      "[1 mark] (c) Papaver somniferum."
+    ],
+    "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Papaver somniferum.",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/6/1",
@@ -2112,7 +2316,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2026 · 57/3/1 · Q17 OR"
   },
   {
-    "id": "C12B-PYQ-2026-57-3-1-29",
+    "id": "C12B-PYQ-2026-57-3-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -2122,14 +2326,41 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) (i) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\nOR\n(a) (ii) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+    "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
     "solutionSteps": [
-      "[1 mark] (a)(i) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes. OR (a)(ii) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.",
+      "[1 mark] (a) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes.",
       "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
       "[1 mark] (c) Nicotine is an alkaloid.",
       "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
     ],
-    "finalAnswer": "(a) 45 mg/cm³ peak / CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+    "finalAnswer": "(a) Peak of 45 mg/cm³. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2026 · 57/3/1 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
+    "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here."
+  },
+  {
+    "id": "C12B-PYQ-2026-57-3-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+    "solutionSteps": [
+      "[1 mark] (a) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.",
+      "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
+      "[1 mark] (c) Nicotine is an alkaloid.",
+      "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
+    ],
+    "finalAnswer": "(a) CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "57/3/1",
@@ -2193,7 +2424,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2026 · 57/4/1 · Q25"
   },
   {
-    "id": "C12B-PYQ-2026-57-4-1-30",
+    "id": "C12B-PYQ-2026-57-4-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -2203,13 +2434,36 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Read the following passage and answer the questions that follow :\nImmunity in our body is of two types (i) Innate immunity, and (ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) (i) Name any two barriers present in our body that provide innate immunity.\nOR\n(b) (ii) The organ transplants (grafts) are often rejected if not taken from suitable compatible persons. Mention the characteristic of our immune system that is responsible for the rejection.\n(c) How is active immunity different from passive immunity? Write any two differences.",
+    "questionText": "Read the following passage and answer the questions that follow :\nImmunity in our body is of two types (i) Innate immunity, and (ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) Name any two barriers present in our body that provide innate immunity.\n(c) How is active immunity different from passive immunity? Write any two differences.",
     "solutionSteps": [
       "[1 mark] (a) B-lymphocytes (B cells) (½) and T-lymphocytes (T cells) (½).",
-      "[1 mark] (b)(i) Any two barriers (½ each): physical / physiological / cellular / cytokine barriers. OR (b)(ii) The immune system can distinguish between self and non-self cells or tissues.",
+      "[1 mark] (b) Any two barriers (½ each): physical / physiological / cellular / cytokine barriers.",
       "[2 marks] (c) Any two differences (1 each): in active immunity antibodies are produced in our body in response to an antigen, in passive immunity preformed antibodies are injected / active is slow to give its full response, passive is quick / active lasts longer, passive for a shorter period / memory cells are formed in active and not in passive immunity."
     ],
-    "finalAnswer": "(a) B and T cells. (b) Physical and cellular barriers / self versus non-self recognition. (c) Active: own antibodies, slow, lasting; passive: ready-made, quick, short.",
+    "finalAnswer": "(a) B and T cells. (b) Physical and cellular barriers. (c) Active: own antibodies, slow, lasting; passive: ready-made, quick, short.",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2026 · 57/4/1 · Q30"
+  },
+  {
+    "id": "C12B-PYQ-2026-57-4-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "Basic concepts of immunology",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nImmunity in our body is of two types (i) Innate immunity, and (ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) The organ transplants (grafts) are often rejected if not taken from suitable compatible persons. Mention the characteristic of our immune system that is responsible for the rejection.\n(c) How is active immunity different from passive immunity? Write any two differences.",
+    "solutionSteps": [
+      "[1 mark] (a) B-lymphocytes (B cells) (½) and T-lymphocytes (T cells) (½).",
+      "[1 mark] (b) The immune system can distinguish between self and non-self cells or tissues.",
+      "[2 marks] (c) Any two differences (1 each): in active immunity antibodies are produced in our body in response to an antigen, in passive immunity preformed antibodies are injected / active is slow to give its full response, passive is quick / active lasts longer, passive for a shorter period / memory cells are formed in active and not in passive immunity."
+    ],
+    "finalAnswer": "(a) B and T cells. (b) Self versus non-self recognition. (c) Active: own antibodies, slow, lasting; passive: ready-made, quick, short.",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "57/4/1",

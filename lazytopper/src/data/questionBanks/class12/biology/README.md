@@ -61,6 +61,14 @@ Marking notes (BIO-GRADER-1): a scheme's own "no mark if", "deduct ½" and "any 
 the row. Four rows whose scheme gives marks "to each student" or "if attempted" are faulty questions, `key-doubtful`, practice only, with the reason in
 `keyNote`: 2024 57/3/1 Q24, 57/1/1 Q30, 57/5/1 Q31, and 2026 57/5/1 Q17.
 
+## Case studies with an OR (BIO-CASES-1, 26 Dec 2026)
+
+Papers launch without internal choices, so 45 official case studies that print an OR in one part are two rows each, `<id>A` and `<id>B`
+(the Chemistry form): the same passage and figure, one alternative each, its own steps and answer. "Attempt either subpart C or D" is
+dropped and D is printed as C; nothing else in the stem changes. 2026 57/5/1 Q30A is practice only: its part (c) needs the other
+alternative. 2023-24 Q30A leaves out graphs A and B, which only the B alternative uses. Seven vetoed cases keep their OR. The split is in the raw
+rows (`work/cases1_fixes_*.json`, applied by `work/apply_fixes.py`).
+
 ## NCERT and Exemplar (BIO-INGEST-1)
 
 Chapter exercises of NCERT (13 chapters) and the NCERT Exemplar with its model paper; old Exemplar chapter numbers are mapped to the 2026-27 ones.

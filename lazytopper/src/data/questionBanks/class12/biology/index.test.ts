@@ -24,7 +24,8 @@ import {
 } from "./chapters";
 import { CLASS12_BIO_FIGURE_VISUALS, getClass12BioFiguresForQuestion } from "../../../figures/class12BiologyFigureVisuals";
 import { getFiguresForQuestion } from "../../../visualConceptRegistry";
-import { needsMissingFigure } from "../../../../lib/figureSafe";
+import { C12_BIO_TABLE_IN_STEM, needsMissingFigure } from "../../../../lib/figureSafe";
+import { familyIndex } from "../../../../lib/testSeriesC12/c12Eligibility";
 import { checkC12BRows } from "./guards";
 import { class12BiologyBank } from "./index";
 
@@ -108,9 +109,30 @@ describe("Class 12 Biology (044) bank guards", () => {
     for (const f of CLASS12_BIO_FIGURE_VISUALS) expect(served(String(f.questionId)), f.id).toContain(f.filePath);
     const cases = class12BiologyBank.filter((q) => q.format === "Case-Based");
     expect(cases.filter((q) => q.requiresDiagram && served(q.id).length === 0).map((q) => q.id)).toEqual([]);
-    // 2025 57/4/1 Q29 needs NO figure: "the table given below" is printed in full in its stem (five animals, five numbers), and the source
-    // page shows no picture. The shared phrase rule still flags it. Nothing is bound to it, because there is nothing to bind.
-    expect(cases.filter((q) => needsMissingFigure(q)).map((q) => q.id)).toEqual(["C12B-PYQ-2025-57-4-1-29"]);
+    expect(class12BiologyBank.filter((q) => needsMissingFigure(q)).map((q) => q.id)).toEqual([]);
+  });
+  it("BIO-CASES-1: a row released because its table is in the stem really prints that table, is flagged by Rule 5 and has no figure", () => {
+    const byId = new Map(class12BiologyBank.map((q) => [q.id, q]));
+    for (const id of C12_BIO_TABLE_IN_STEM) {
+      const q = byId.get(id)!;
+      expect(q, id).toBeDefined();
+      expect(q.requiresDiagram, id).toBeFalsy();
+      expect(q.questionText.split("\n").filter((l) => l.includes(" | ")).length, id).toBeGreaterThanOrEqual(3);
+      expect(getFiguresForQuestion(id), id).toEqual([]);
+      expect(needsMissingFigure({ ...q, id: `${id}-NOT-LISTED` }), id).toBe(true); // CONTROL: the phrase rule itself is not loosened
+    }
+  });
+  it("BIO-CASES-1: no pinnable case study prints an OR; each alternative is its own row, and a pair is one family (never both on a paper)", () => {
+    const cases = class12BiologyBank.filter((q) => q.format === "Case-Based");
+    expect(cases.filter((q) => q.pinEligible !== false && /(^|\s)OR(\s|$)/.test(`${q.questionText}\n${q.solutionSteps.join("\n")}`)).map((q) => q.id)).toEqual([]);
+    const fam = familyIndex(class12BiologyBank as never);
+    const pairs = cases.filter((q) => /\dA$/.test(q.id));
+    expect(pairs).toHaveLength(45);
+    for (const a of pairs) {
+      const b = `${a.id.slice(0, -1)}B`;
+      expect(cases.some((q) => q.id === b), b).toBe(true);
+      expect(fam.get(a.id), a.id).toBe(fam.get(b));
+    }
   });
   it("CBQ_REPORT.md is current for the bank (sections, full-paper capacity, diagram questions)", () => {
     const report = readFileSync(join(__dirname, "CBQ_REPORT.md"), "utf8");

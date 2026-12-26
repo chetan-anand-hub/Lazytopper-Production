@@ -5,7 +5,7 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_ORGANISMS_AND_POPULATIONS_SQP: C12BRow[] = [
   {
-    "id": "C12B-SQP-2023-24-30",
+    "id": "C12B-SQP-2023-24-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-organisms-and-populations",
@@ -15,14 +15,38 @@ export const C12B_ORGANISMS_AND_POPULATIONS_SQP: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Observe the graph given below. The graph represents inter-specific interaction between two species of Paramecia competing for the same resource in a culture medium. Paramecium caudatum and Paramecium aurelia were grown in separate cultures as well as in mixed cultures. It was found that each species grew in numbers according to the logistic equation.\na) Which species is competitively superior? Support it with the data provided in the graph.\nb) State the underlying principle for the above result and name the scientist associated with this principle.\nc) Explain the mechanism in which two or more species competing with each other can co-exist.\nOR\nGraphs A and B shown below depict interaction of two species. Which graph indicates Mutualism? Give reason.",
+    "questionText": "Observe the graph given below. The graph represents inter-specific interaction between two species of Paramecia competing for the same resource in a culture medium. Paramecium caudatum and Paramecium aurelia were grown in separate cultures as well as in mixed cultures. It was found that each species grew in numbers according to the logistic equation.\na) Which species is competitively superior? Support it with the data provided in the graph.\nb) State the underlying principle for the above result and name the scientist associated with this principle.\nc) Explain the mechanism in which two or more species competing with each other can co-exist.",
     "solutionSteps": [
       "[1 mark] a) Paramecium aurelia is competitively superior.",
       "[1 mark] It grows in numbers more quickly and shows more individuals in the same volume of culture: about 100 P. aurelia in 6 days against about 60 P. caudatum in 8 days.",
       "[1 mark] b) Competitive Exclusion Principle (G.F. Gause): two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one will be eliminated.",
-      "[1 mark] c) Resource partitioning: two species competing for the same resource avoid competition by choosing different times for feeding or different foraging patterns, and so co-exist. OR Graph A, as both species grow simultaneously."
+      "[1 mark] c) Resource partitioning: two species competing for the same resource avoid competition by choosing different times for feeding or different foraging patterns, and so co-exist."
     ],
-    "finalAnswer": "a) P. aurelia (about 100 in 6 days against 60 in 8 days). b) Competitive Exclusion Principle, Gause. c) Resource partitioning OR Graph A, both species increase.",
+    "finalAnswer": "a) P. aurelia (about 100 in 6 days against 60 in 8 days). b) Competitive Exclusion Principle, Gause. c) Resource partitioning.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "growth curves of Paramecium aurelia and Paramecium caudatum alone and in mixed culture (number against days)"
+  },
+  {
+    "id": "C12B-SQP-2023-24-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: competition",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Observe the graph given below. The graph represents inter-specific interaction between two species of Paramecia competing for the same resource in a culture medium. Paramecium caudatum and Paramecium aurelia were grown in separate cultures as well as in mixed cultures. It was found that each species grew in numbers according to the logistic equation.\na) Which species is competitively superior? Support it with the data provided in the graph.\nb) State the underlying principle for the above result and name the scientist associated with this principle.\nc) Graphs A and B shown below depict interaction of two species. Which graph indicates Mutualism? Give reason.",
+    "solutionSteps": [
+      "[1 mark] a) Paramecium aurelia is competitively superior.",
+      "[1 mark] It grows in numbers more quickly and shows more individuals in the same volume of culture: about 100 P. aurelia in 6 days against about 60 P. caudatum in 8 days.",
+      "[1 mark] b) Competitive Exclusion Principle (G.F. Gause): two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one will be eliminated.",
+      "[1 mark] c) Graph A, as both species grow simultaneously."
+    ],
+    "finalAnswer": "a) P. aurelia (about 100 in 6 days against 60 in 8 days). b) Competitive Exclusion Principle, Gause. c) Graph A, both species increase.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q30",
     "requiresDiagram": true,

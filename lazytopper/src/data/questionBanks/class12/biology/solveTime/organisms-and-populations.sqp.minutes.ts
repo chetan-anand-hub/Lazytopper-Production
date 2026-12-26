@@ -2,7 +2,8 @@
 /** Solve-time minutes for every row of ../organisms-and-populations.sqp.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
-  "C12B-SQP-2023-24-30": 6,
+  "C12B-SQP-2023-24-30A": 6,
+  "C12B-SQP-2023-24-30B": 6,
   "C12B-SQP-2024-25-28": 5,
   "C12B-SQP-2025-26-28": 5,
   "C12B-SQP-2025-26-33": 8,

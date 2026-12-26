@@ -135,7 +135,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_SQP: C12BRow[] = [
     "diagramDescription": "graph of concentration in blood against time (months, then years): T cell count and virus cultured from blood"
   },
   {
-    "id": "C12B-SQP-2024-25-30",
+    "id": "C12B-SQP-2024-25-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -145,14 +145,38 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_SQP: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Given below is the pattern of temperature in a person suffering from a non-viral disease transmitted by mosquitoes. Study the graph and answer the questions that follow:\nA. Explain the factor(s) responsible for this pattern of temperature. (1)\nB. How does this pathogen multiply in the human body? (2)\nAttempt either subpart C or D.\nC. How is this infection transmitted to humans? (1)\nOR\nD. Which stages of the life cycle of this pathogen are completed in the mosquito's gut? (1)",
+    "questionText": "Given below is the pattern of temperature in a person suffering from a non-viral disease transmitted by mosquitoes. Study the graph and answer the questions that follow:\nA. Explain the factor(s) responsible for this pattern of temperature. (1)\nB. How does this pathogen multiply in the human body? (2)\nC. How is this infection transmitted to humans? (1)",
     "solutionSteps": [
       "[1 mark] A. The rupture of RBCs releases a toxic substance, haemozoin, which is responsible for the chills and high fever recurring every three to four days.",
       "[1 mark] B. The parasite reproduces asexually in liver cells, bursting the cells and releasing into the blood.",
       "[1 mark] It further reproduces asexually in red blood cells; the released parasites infect new red blood cells, and sexual stages (gametocytes) develop in red blood cells.",
-      "[1 mark] C. By the bite of the female Anopheles mosquito, which introduces the sporozoites into the human body. OR D. Fertilisation and development take place in the mosquito's gut."
+      "[1 mark] C. By the bite of the female Anopheles mosquito, which introduces the sporozoites into the human body."
     ],
-    "finalAnswer": "A. Haemozoin released when RBCs rupture. B. Asexually, first in the liver cells and then in the RBCs. C. Bite of an infected female Anopheles (sporozoites) OR D. Fertilisation and development.",
+    "finalAnswer": "A. Haemozoin released when RBCs rupture. B. Asexually, first in the liver cells and then in the RBCs. C. Bite of an infected female Anopheles (sporozoites).",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "graph of body temperature (35 to 41 °C) against time (0 to 13 days) with recurring peaks"
+  },
+  {
+    "id": "C12B-SQP-2024-25-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Given below is the pattern of temperature in a person suffering from a non-viral disease transmitted by mosquitoes. Study the graph and answer the questions that follow:\nA. Explain the factor(s) responsible for this pattern of temperature. (1)\nB. How does this pathogen multiply in the human body? (2)\nC. Which stages of the life cycle of this pathogen are completed in the mosquito's gut? (1)",
+    "solutionSteps": [
+      "[1 mark] A. The rupture of RBCs releases a toxic substance, haemozoin, which is responsible for the chills and high fever recurring every three to four days.",
+      "[1 mark] B. The parasite reproduces asexually in liver cells, bursting the cells and releasing into the blood.",
+      "[1 mark] It further reproduces asexually in red blood cells; the released parasites infect new red blood cells, and sexual stages (gametocytes) develop in red blood cells.",
+      "[1 mark] C. Fertilisation and development take place in the mosquito's gut."
+    ],
+    "finalAnswer": "A. Haemozoin released when RBCs rupture. B. Asexually, first in the liver cells and then in the RBCs. C. Fertilisation and development.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q30",
     "requiresDiagram": true,
@@ -237,7 +261,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_SQP: C12BRow[] = [
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q19"
   },
   {
-    "id": "C12B-SQP-2025-26-30",
+    "id": "C12B-SQP-2025-26-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-health-and-diseases",
@@ -247,14 +271,38 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_SQP: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The graph below shows the Antibody concentration in young calves. Study the graph and answer the questions that follow:\nA. What do you think is the difference between passive and active immunity in this case? (1)\nB. What kind of immunity will be observed when a vaccine is administered to the calf and why? (2)\nAttempt either subpart C or D.\nC. What kind of trend does passive immunity show and why? (1)\nOR\nD. Why does active immunity start after 14 days as per the above graph?",
+    "questionText": "The graph below shows the Antibody concentration in young calves. Study the graph and answer the questions that follow:\nA. What do you think is the difference between passive and active immunity in this case? (1)\nB. What kind of immunity will be observed when a vaccine is administered to the calf and why? (2)\nC. What kind of trend does passive immunity show and why? (1)",
     "solutionSteps": [
       "[1 mark] A. Passive immunity: ready-made antibodies from colostrum, transient, no memory cells. Active immunity: antibodies made by the calf's own immune system, with a lag phase, memory based and long lasting.",
       "[1 mark] B. Active immunity: the vaccine contains a weakened or inactivated pathogen, harmless but recognised as foreign, so the calf's lymphocytes produce specific antibodies.",
       "[1 mark] Memory cells are also formed, which give long-term protection on a later exposure to the pathogen.",
-      "[1 mark] C. It peaks at day 1 and then declines, as the received antibodies are used up and there is no memory. OR D. Active immunity is slow and takes time to give its full effective response."
+      "[1 mark] C. It peaks at day 1 and then declines, as the received antibodies are used up and there is no memory."
     ],
-    "finalAnswer": "A. Passive: ready-made antibodies, short-lived; active: own antibodies, with memory. B. Active immunity. C. Peaks at day 1, then declines OR D. The active response is slow.",
+    "finalAnswer": "A. Passive: ready-made antibodies, short-lived; active: own antibodies, with memory. B. Active immunity. C. Peaks at day 1, then declines.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "graph of antibody concentration against time: passive immunity (colostrum) peaks at 1 day and falls; active immunity (immune system) rises after 14 days; a high risk period is marked between them"
+  },
+  {
+    "id": "C12B-SQP-2025-26-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-health-and-diseases",
+    "subtopic": "Basic concepts of immunology",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The graph below shows the Antibody concentration in young calves. Study the graph and answer the questions that follow:\nA. What do you think is the difference between passive and active immunity in this case? (1)\nB. What kind of immunity will be observed when a vaccine is administered to the calf and why? (2)\nC. Why does active immunity start after 14 days as per the above graph?",
+    "solutionSteps": [
+      "[1 mark] A. Passive immunity: ready-made antibodies from colostrum, transient, no memory cells. Active immunity: antibodies made by the calf's own immune system, with a lag phase, memory based and long lasting.",
+      "[1 mark] B. Active immunity: the vaccine contains a weakened or inactivated pathogen, harmless but recognised as foreign, so the calf's lymphocytes produce specific antibodies.",
+      "[1 mark] Memory cells are also formed, which give long-term protection on a later exposure to the pathogen.",
+      "[1 mark] C. Active immunity is slow and takes time to give its full effective response."
+    ],
+    "finalAnswer": "A. Passive: ready-made antibodies, short-lived; active: own antibodies, with memory. B. Active immunity. C. The active response is slow.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q30",
     "requiresDiagram": true,

@@ -323,7 +323,7 @@ export const C12B_MICROBES_IN_HUMAN_WELFARE_SQP: C12BRow[] = [
     "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q15"
   },
   {
-    "id": "C12B-SQP-2026-27-30",
+    "id": "C12B-SQP-2026-27-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-microbes-in-human-welfare",
@@ -333,14 +333,36 @@ export const C12B_MICROBES_IN_HUMAN_WELFARE_SQP: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A tribal farmer is cultivating Brassica oleracea (cabbage) in a forest region rich in pollinators and rare butterflies. Recently, his crops have been heavily damaged by cabbage looper caterpillars. To manage the pest outbreak, he applies Nucleopolyhedrovirus (NPV). After a few weeks, the pest population decreases significantly without affecting other insects or animals in the area.\nA. Justify with reasons why the use of Nucleopolyhedrovirus (NPV) was a suitable choice for controlling cabbage looper caterpillars. (1)\nB. Suggest another IPM strategy suitable for controlling caterpillar pests, and briefly describe its mode of action. (2)\nAttempt either subpart C or D.\nC. Name the group of pathogens to which Nucleopolyhedrovirus belong. (1)\nOR\nD. Justify why the use of NPV is considered a biocontrol method. (1)",
+    "questionText": "A tribal farmer is cultivating Brassica oleracea (cabbage) in a forest region rich in pollinators and rare butterflies. Recently, his crops have been heavily damaged by cabbage looper caterpillars. To manage the pest outbreak, he applies Nucleopolyhedrovirus (NPV). After a few weeks, the pest population decreases significantly without affecting other insects or animals in the area.\nA. Justify with reasons why the use of Nucleopolyhedrovirus (NPV) was a suitable choice for controlling cabbage looper caterpillars. (1)\nB. Suggest another IPM strategy suitable for controlling caterpillar pests, and briefly describe its mode of action. (2)\nC. Name the group of pathogens to which Nucleopolyhedrovirus belong. (1)",
     "solutionSteps": [
       "[1 mark] A. NPV is species-specific and narrow-spectrum: it affects only the target insect pests and causes no harm to plants, pollinators, mammals, birds, fish or non-target insects.",
       "[1 mark] B. Spray the spores of Bacillus thuringiensis (Bt) on the crop.",
       "[1 mark] B. The larvae eat the spores; in the gut of the larvae the bacterial toxin is released and the larvae get killed.",
-      "[1 mark] C. Baculovirus (Baculoviruses). OR D. It is a biological method for controlling plant diseases and pests."
+      "[1 mark] C. Baculovirus (Baculoviruses)."
     ],
-    "finalAnswer": "A. NPV is species-specific and harmless to non-target organisms. B. Bacillus thuringiensis spores; the toxin released in the gut kills the larvae. C. Baculoviruses OR D. A living agent controls the pest.",
+    "finalAnswer": "A. NPV is species-specific and harmless to non-target organisms. B. Bacillus thuringiensis spores; the toxin released in the gut kills the larvae. C. Baculoviruses.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q30"
+  },
+  {
+    "id": "C12B-SQP-2026-27-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes as bio-control agents",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A tribal farmer is cultivating Brassica oleracea (cabbage) in a forest region rich in pollinators and rare butterflies. Recently, his crops have been heavily damaged by cabbage looper caterpillars. To manage the pest outbreak, he applies Nucleopolyhedrovirus (NPV). After a few weeks, the pest population decreases significantly without affecting other insects or animals in the area.\nA. Justify with reasons why the use of Nucleopolyhedrovirus (NPV) was a suitable choice for controlling cabbage looper caterpillars. (1)\nB. Suggest another IPM strategy suitable for controlling caterpillar pests, and briefly describe its mode of action. (2)\nC. Justify why the use of NPV is considered a biocontrol method. (1)",
+    "solutionSteps": [
+      "[1 mark] A. NPV is species-specific and narrow-spectrum: it affects only the target insect pests and causes no harm to plants, pollinators, mammals, birds, fish or non-target insects.",
+      "[1 mark] B. Spray the spores of Bacillus thuringiensis (Bt) on the crop.",
+      "[1 mark] B. The larvae eat the spores; in the gut of the larvae the bacterial toxin is released and the larvae get killed.",
+      "[1 mark] C. It is a biological method for controlling plant diseases and pests."
+    ],
+    "finalAnswer": "A. NPV is species-specific and harmless to non-target organisms. B. Bacillus thuringiensis spores; the toxin released in the gut kills the larvae. C. A living agent controls the pest.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q30"
   }

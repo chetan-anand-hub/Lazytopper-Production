@@ -33,7 +33,8 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12B-PYQ-2025-57-6-1-11": 1,
   "C12B-PYQ-2025-57-6-1-27": 5,
   "C12B-PYQ-2025-57-7-1-13": 2,
-  "C12B-PYQ-2025-57-7-1-29": 6,
+  "C12B-PYQ-2025-57-7-1-29A": 6,
+  "C12B-PYQ-2025-57-7-1-29B": 6,
   "C12B-PYQ-2025-COMPTT-57-S-1-31B": 8,
   "C12B-PYQ-2026-57-1-1-15": 2,
   "C12B-PYQ-2026-57-1-1-33B": 8,
@@ -49,7 +50,8 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12B-PYQ-2026-57-5-1-15": 2,
   "C12B-PYQ-2026-57-5-1-25": 4,
   "C12B-PYQ-2026-COMPTT-57-7-1-07": 1,
-  "C12B-PYQ-2026-COMPTT-57-7-1-30": 6,
+  "C12B-PYQ-2026-COMPTT-57-7-1-30A": 6,
+  "C12B-PYQ-2026-COMPTT-57-7-1-30B": 6,
 };
 
 export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {};

@@ -43,6 +43,30 @@ export const RULE5_REVIEWED_NOT_NEEDED: Readonly<Record<string, string>> = {
   "LTG-M-ARC-272": "2026-10-10 B/D47c: radius, arc and angle data printed; blind re-solve agreed (300 deg, 110 m)",
 };
 
+/**
+ * BIO-CASES-1 (2026-12-26): Class 12 Biology rows that Rule 5 flags only because the stem says "the table given below" (or "the table
+ * below ..."). Each was read against its page in the official PDF: the exhibit is a plain table, printed in full in the row's own stem,
+ * and the page shows no picture for it. An ALLOW-LIST like the one above, kept apart because these rows live in the Class 12 bank and
+ * were checked against the source page, not blind re-solved. The Biology bank test fails on a stale entry or a stem without its table.
+ */
+export const C12_BIO_TABLE_IN_STEM: ReadonlySet<string> = new Set([
+  "C12B-PYQ-2025-57-4-1-29A",
+  "C12B-PYQ-2025-57-4-1-29B",
+  "C12B-SQP-2023-24-21B",
+  "C12B-SQP-2025-26-19",
+  "C12B-SQP-2025-26-33B",
+  "C12B-SQP-2026-27-20",
+  "C12B-SQP-2026-27-21",
+  "C12B-SQP-2026-27-21B",
+  "C12B-PYQ-2024-57-1-1-17",
+  "C12B-PYQ-2024-57-1-1-25",
+  "C12B-PYQ-2024-57-4-1-03",
+  "C12B-PYQ-2024-57-5-1-22",
+  "C12B-CFPQ1-063",
+  "C12B-CFPQ1-230",
+  "C12B-CFPQ1-234",
+]);
+
 /** The structural slice of a question this rule reads. */
 export interface FigureCheckable {
   id: string;
@@ -62,6 +86,7 @@ export function needsMissingFigure(
   hasBoundFigure: (id: string) => boolean = defaultHasBoundFigure,
 ): boolean {
   if (Object.prototype.hasOwnProperty.call(RULE5_REVIEWED_NOT_NEEDED, q.id)) return false; // D47c: reviewed false positive
+  if (C12_BIO_TABLE_IN_STEM.has(q.id)) return false; // BIO-CASES-1: the table is in the stem
   const figureScan = `${q.questionText}\n${q.answer ?? ""}`;
   return Boolean(q.requiresDiagram || demandsFigureForRow(q.id, figureScan)) && !hasBoundFigure(q.id);
 }

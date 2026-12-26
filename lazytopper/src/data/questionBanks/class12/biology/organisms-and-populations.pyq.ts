@@ -400,7 +400,7 @@ export const C12B_ORGANISMS_AND_POPULATIONS_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q20 OR"
   },
   {
-    "id": "C12B-PYQ-2024-57-4-1-29",
+    "id": "C12B-PYQ-2024-57-4-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-organisms-and-populations",
@@ -410,18 +410,48 @@ export const C12B_ORGANISMS_AND_POPULATIONS_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Populations evolve to maximise their reproductive fitness in the habitat in which they live. Ecologists suggest, the life history of organisms have evolved in relations to the constraints imposed by the biotic and abiotic components of the habitat in which they live. This gets reflected in the population growth pattern of all organisms including humans.\nStudy the population growth curves shown in the given graph and answer the questions that follow :\n(a) Identify the growth curves ‘A’ and ‘B’.\n(b) Mention what does the dotted line in the graph indicate and state its importance also.\nOR\n(b) Growth curve ‘B’ shows a different pattern from that of growth curve ‘A’. Justify giving one reason.\n(c) (i) Which one of the two curves is more “realistic” and why ?\n(ii) Which one of the two curves is relevant in present days with respect to human population in our country and why ?",
+    "questionText": "Populations evolve to maximise their reproductive fitness in the habitat in which they live. Ecologists suggest, the life history of organisms have evolved in relations to the constraints imposed by the biotic and abiotic components of the habitat in which they live. This gets reflected in the population growth pattern of all organisms including humans.\nStudy the population growth curves shown in the given graph and answer the questions that follow :\n(a) Identify the growth curves ‘A’ and ‘B’.\n(b) Mention what does the dotted line in the graph indicate and state its importance also.\n(c) (i) Which one of the two curves is more “realistic” and why ?\n(ii) Which one of the two curves is relevant in present days with respect to human population in our country and why ?",
     "solutionSteps": [
       "[½ mark] (a) A: exponential (J-shaped) growth curve.",
       "[½ mark] (a) B: logistic (S-shaped / sigmoid) growth curve.",
-      "[½ mark] (b) The line represents the carrying capacity (K). OR (b) B forms when resources (food and space) are limited, with environmental checks.",
-      "[½ mark] (b) It is the maximum possible number beyond which no growth of population is observed. OR (b) A forms when resources are unlimited, with no environmental checks.",
+      "[½ mark] (b) The line represents the carrying capacity (K).",
+      "[½ mark] (b) It is the maximum possible number beyond which no growth of population is observed.",
       "[½ mark] (c)(i) B, the logistic curve.",
       "[½ mark] (c)(i) Resources in nature are never infinite.",
       "[½ mark] (c)(ii) The J-shaped (exponential) curve.",
       "[½ mark] (c)(ii) The population is continuously growing."
     ],
-    "finalAnswer": "A exponential, B logistic; K = carrying capacity; B is realistic; A fits our still growing population",
+    "finalAnswer": "(a) A exponential, B logistic. (b) K, the carrying capacity. (c) (i) B is realistic; (ii) A fits our still growing population.",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "graph of population density (N) against time with curves ‘A’ and ‘B’, their growth equations, and a dotted horizontal line marked K"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population growth",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Populations evolve to maximise their reproductive fitness in the habitat in which they live. Ecologists suggest, the life history of organisms have evolved in relations to the constraints imposed by the biotic and abiotic components of the habitat in which they live. This gets reflected in the population growth pattern of all organisms including humans.\nStudy the population growth curves shown in the given graph and answer the questions that follow :\n(a) Identify the growth curves ‘A’ and ‘B’.\n(b) Growth curve ‘B’ shows a different pattern from that of growth curve ‘A’. Justify giving one reason.\n(c) (i) Which one of the two curves is more “realistic” and why ?\n(ii) Which one of the two curves is relevant in present days with respect to human population in our country and why ?",
+    "solutionSteps": [
+      "[½ mark] (a) A: exponential (J-shaped) growth curve.",
+      "[½ mark] (a) B: logistic (S-shaped / sigmoid) growth curve.",
+      "[½ mark] (b) B forms when resources (food and space) are limited, with environmental checks.",
+      "[½ mark] (b) A forms when resources are unlimited, with no environmental checks.",
+      "[½ mark] (c)(i) B, the logistic curve.",
+      "[½ mark] (c)(i) Resources in nature are never infinite.",
+      "[½ mark] (c)(ii) The J-shaped (exponential) curve.",
+      "[½ mark] (c)(ii) The population is continuously growing."
+    ],
+    "finalAnswer": "(a) A exponential, B logistic. (b) B has limited resources, A unlimited. (c) (i) B is realistic; (ii) A fits our still growing population.",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "57/4/1",
@@ -532,7 +562,7 @@ export const C12B_ORGANISMS_AND_POPULATIONS_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q21 OR"
   },
   {
-    "id": "C12B-PYQ-2025-57-1-1-30",
+    "id": "C12B-PYQ-2025-57-1-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-organisms-and-populations",
@@ -542,19 +572,43 @@ export const C12B_ORGANISMS_AND_POPULATIONS_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Read the following passage and answer the questions that follow :\nIn nature, we rarely find isolated, single individuals of any species; majority of them live in groups in a well-defined geographical area, share or compete for similar resources, potentially interbreed and thus constitute a population. The population has certain attributes whereas, an individual organism does not. A population at a given time is composed of individuals of different ages. The size of the population tells us a lot about its status in the habitat. Whatever ecological processes we wish to investigate in a population, be it the outcome of competition with another species, the impact of the predator or the effect of pesticide application, we always evaluate in terms of any change in the population size. The size, in nature, could be low or go into millions. Population size, technically called population density (N) need not necessarily be measured in numbers only. The size of a population for any species is not a static parameter. It keeps on changing with time depending on various factors including food availability, predation pressure and adverse weather.\n(a) The Monarch butterfly is highly distasteful to its predator because of a special chemical present in its body. How does the butterfly acquire this chemical?\n(b) If population density at a time t + 1 is 800, Emigration = 100, Immigration = 200, Natality = 200 and Mortality = 150, calculate the population density at time t and comment upon the type of age pyramid that will be formed in this case.\nStudent to attempt either sub-part (c) or (d) :\n(c) What is the difference in a method of measuring population density in an area if there are 200 carrot grass plants to only single huge banyan tree?\nOR\n(d) Name two methods to measure the population density of tigers.",
+    "questionText": "Read the following passage and answer the questions that follow :\nIn nature, we rarely find isolated, single individuals of any species; majority of them live in groups in a well-defined geographical area, share or compete for similar resources, potentially interbreed and thus constitute a population. The population has certain attributes whereas, an individual organism does not. A population at a given time is composed of individuals of different ages. The size of the population tells us a lot about its status in the habitat. Whatever ecological processes we wish to investigate in a population, be it the outcome of competition with another species, the impact of the predator or the effect of pesticide application, we always evaluate in terms of any change in the population size. The size, in nature, could be low or go into millions. Population size, technically called population density (N) need not necessarily be measured in numbers only. The size of a population for any species is not a static parameter. It keeps on changing with time depending on various factors including food availability, predation pressure and adverse weather.\n(a) The Monarch butterfly is highly distasteful to its predator because of a special chemical present in its body. How does the butterfly acquire this chemical?\n(b) If population density at a time t + 1 is 800, Emigration = 100, Immigration = 200, Natality = 200 and Mortality = 150, calculate the population density at time t and comment upon the type of age pyramid that will be formed in this case.\n(c) What is the difference in a method of measuring population density in an area if there are 200 carrot grass plants to only single huge banyan tree?",
     "solutionSteps": [
       "[1 mark] (a) The butterfly acquires the chemical during its caterpillar stage by feeding on a poisonous weed.",
       "[1 mark] (b) Nₜ₊₁ = Nₜ + [(B + I) − (D + E)]: 800 = Nₜ + [(200 + 200) − (150 + 100)] (½), so Nₜ = 800 − 150 = 650 (½).",
       "[1 mark] (b) The population is increasing, so the age pyramid will be that of an expanding population.",
-      "[1 mark] (c) The huge banyan tree is measured by biomass or percent cover (½); carrot grass by percent cover or number (½). OR (d) Pug marks (½) and faecal pellets (½)."
+      "[1 mark] (c) The huge banyan tree is measured by biomass or percent cover (½); carrot grass by percent cover or number (½)."
     ],
-    "finalAnswer": "From a poisonous weed as a caterpillar; 650, expanding pyramid; biomass or cover / pug marks and faecal pellets.",
+    "finalAnswer": "(a) From a poisonous weed as a caterpillar. (b) 650, expanding pyramid. (c) Banyan by biomass or percent cover, carrot grass by percent cover or number.",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/1/1",
     "sourcePaper": "CBSE Board 2025 · 57/1/1 · Q30",
     "keyNote": "Official CBSE key differs: the scheme says carrot grass is measured by percent cover; NCERT contrasts its number (200 plants) with the banyan's percent cover or biomass."
+  },
+  {
+    "id": "C12B-PYQ-2025-57-1-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population attributes: birth rate, death rate and age distribution",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following passage and answer the questions that follow :\nIn nature, we rarely find isolated, single individuals of any species; majority of them live in groups in a well-defined geographical area, share or compete for similar resources, potentially interbreed and thus constitute a population. The population has certain attributes whereas, an individual organism does not. A population at a given time is composed of individuals of different ages. The size of the population tells us a lot about its status in the habitat. Whatever ecological processes we wish to investigate in a population, be it the outcome of competition with another species, the impact of the predator or the effect of pesticide application, we always evaluate in terms of any change in the population size. The size, in nature, could be low or go into millions. Population size, technically called population density (N) need not necessarily be measured in numbers only. The size of a population for any species is not a static parameter. It keeps on changing with time depending on various factors including food availability, predation pressure and adverse weather.\n(a) The Monarch butterfly is highly distasteful to its predator because of a special chemical present in its body. How does the butterfly acquire this chemical?\n(b) If population density at a time t + 1 is 800, Emigration = 100, Immigration = 200, Natality = 200 and Mortality = 150, calculate the population density at time t and comment upon the type of age pyramid that will be formed in this case.\n(c) Name two methods to measure the population density of tigers.",
+    "solutionSteps": [
+      "[1 mark] (a) The butterfly acquires the chemical during its caterpillar stage by feeding on a poisonous weed.",
+      "[1 mark] (b) Nₜ₊₁ = Nₜ + [(B + I) − (D + E)]: 800 = Nₜ + [(200 + 200) − (150 + 100)] (½), so Nₜ = 800 − 150 = 650 (½).",
+      "[1 mark] (b) The population is increasing, so the age pyramid will be that of an expanding population.",
+      "[1 mark] (c) Pug marks (½) and faecal pellets (½)."
+    ],
+    "finalAnswer": "(a) From a poisonous weed as a caterpillar. (b) 650, expanding pyramid. (c) Pug marks and faecal pellets.",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2025 · 57/1/1 · Q30"
   },
   {
     "id": "C12B-PYQ-2025-57-2-1-21",
@@ -862,7 +916,7 @@ export const C12B_ORGANISMS_AND_POPULATIONS_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q27"
   },
   {
-    "id": "C12B-PYQ-2026-57-1-1-29",
+    "id": "C12B-PYQ-2026-57-1-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-organisms-and-populations",
@@ -872,13 +926,38 @@ export const C12B_ORGANISMS_AND_POPULATIONS_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The diagram below shows the distribution of two barnacle species, Chthamalus and Balanus on a rocky sea shore. When Balanus is experimentally removed, Chthamalus expands its range in lower intertidal zone.\n(a) Identify and define the ecological phenomenon demonstrated by this observation.\nOR\n(a) State the principle that explains the elimination of one species.\n(b) Two different species can compete for the same resource. Give another example of it.\n(c) How do species avoid competition in nature? Explain with an example.",
+    "questionText": "The diagram below shows the distribution of two barnacle species, Chthamalus and Balanus on a rocky sea shore. When Balanus is experimentally removed, Chthamalus expands its range in lower intertidal zone.\n(a) Identify and define the ecological phenomenon demonstrated by this observation.\n(b) Two different species can compete for the same resource. Give another example of it.\n(c) How do species avoid competition in nature? Explain with an example.",
     "solutionSteps": [
-      "[1 mark] (a) Competitive release (½): a species whose distribution is restricted to a small geographical area because of a competitively superior species expands its distributional range when the superior competitor is removed (½). OR (a) Gause's competitive exclusion principle: two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one is eventually eliminated (1).",
+      "[1 mark] (a) Competitive release (½): a species whose distribution is restricted to a small geographical area because of a competitively superior species expands its distributional range when the superior competitor is removed (½).",
       "[1 mark] (b) In shallow South American lakes, visiting flamingos and resident fishes compete for their common food, zooplankton (or any other correct example).",
       "[2 marks] (c) By resource partitioning (1): species choose different times for feeding or different foraging patterns, e.g. five closely related species of warblers avoid competition and co-exist due to behavioural differences in their foraging activities (1)."
     ],
-    "finalAnswer": "(a) Competitive release / Gause's competitive exclusion principle. (b) Flamingos and fishes competing for zooplankton. (c) Resource partitioning, e.g. warblers.",
+    "finalAnswer": "(a) Competitive release. (b) Flamingos and fishes competing for zooplankton. (c) Resource partitioning, e.g. warblers.",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2026 · 57/1/1 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "rocky shore showing Balanus balanoides and Chthamalus stellatus across upper, middle and lower intertidal zones, with a note for each zone (desiccation, competition, predation)"
+  },
+  {
+    "id": "C12B-PYQ-2026-57-1-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: competition",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The diagram below shows the distribution of two barnacle species, Chthamalus and Balanus on a rocky sea shore. When Balanus is experimentally removed, Chthamalus expands its range in lower intertidal zone.\n(a) State the principle that explains the elimination of one species.\n(b) Two different species can compete for the same resource. Give another example of it.\n(c) How do species avoid competition in nature? Explain with an example.",
+    "solutionSteps": [
+      "[1 mark] (a) Gause's competitive exclusion principle: two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one is eventually eliminated (1).",
+      "[1 mark] (b) In shallow South American lakes, visiting flamingos and resident fishes compete for their common food, zooplankton (or any other correct example).",
+      "[2 marks] (c) By resource partitioning (1): species choose different times for feeding or different foraging patterns, e.g. five closely related species of warblers avoid competition and co-exist due to behavioural differences in their foraging activities (1)."
+    ],
+    "finalAnswer": "(a) Gause's competitive exclusion principle. (b) Flamingos and fishes competing for zooplankton. (c) Resource partitioning, e.g. warblers.",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "57/1/1",

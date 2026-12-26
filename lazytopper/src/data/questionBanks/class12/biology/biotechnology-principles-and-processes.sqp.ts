@@ -93,7 +93,7 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_SQP: C12BRow[] = [
     "pinNote": "key-doubtful"
   },
   {
-    "id": "C12B-SQP-2023-24-29",
+    "id": "C12B-SQP-2023-24-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-biotechnology-principles-and-processes",
@@ -103,14 +103,38 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_SQP: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The structure below shows pUC18 which is similar to pBR322 in its function. However, they differ in some of their restriction sites and number of ori. The ori number for pBR322 is approximately 20.\na) How are pUC18 and pBR322 used in biotechnological studies?\nOR\nWhat will be the impact if ori in the above structure gets damaged?\nb) The lac z gene has many recognition sites. Study the segment of DNA given below and answer the questions\n5′... ATC GTA AAG CTT CAT…3′\n3′... TAG CAT TTC GAA GTA…5′\ni) Applying your knowledge of palindrome sequences identify and mark the possible region where the restriction enzyme X will act.\nii) Restriction enzyme Y was used to extract gene of interest from a plant. This gene needs to be inserted in the given DNA segment which has been treated with restriction enzyme X. Will there be a successful recombination? Explain with a reason.\nc) Which one of the two (pUC18 and pBR322) would you prefer for biotechnological studies? Justify.",
+    "questionText": "The structure below shows pUC18 which is similar to pBR322 in its function. However, they differ in some of their restriction sites and number of ori. The ori number for pBR322 is approximately 20.\na) How are pUC18 and pBR322 used in biotechnological studies?\nb) The lac z gene has many recognition sites. Study the segment of DNA given below and answer the questions\n5′... ATC GTA AAG CTT CAT…3′\n3′... TAG CAT TTC GAA GTA…5′\ni) Applying your knowledge of palindrome sequences identify and mark the possible region where the restriction enzyme X will act.\nii) Restriction enzyme Y was used to extract gene of interest from a plant. This gene needs to be inserted in the given DNA segment which has been treated with restriction enzyme X. Will there be a successful recombination? Explain with a reason.\nc) Which one of the two (pUC18 and pBR322) would you prefer for biotechnological studies? Justify.",
     "solutionSteps": [
-      "[1 mark] a) They are plasmids that act as vectors to transfer a gene of interest from a desired organism into the host. OR If the origin of replication (ori) is damaged, no replication will take place, resulting in no copies of the linked DNA.",
+      "[1 mark] a) They are plasmids that act as vectors to transfer a gene of interest from a desired organism into the host.",
       "[1 mark] b) i) The palindrome is 5′ AAG CTT 3′ / 3′ TTC GAA 5′ (marked on both strands).",
       "[1 mark] ii) No, as the plasmid DNA and the gene of interest from the plant must be cut by the same restriction enzyme.",
       "[1 mark] c) pUC18, as it has a higher copy number (100 or more against about 20)."
     ],
-    "finalAnswer": "a) As cloning vectors OR no replication, no copies of the linked DNA. b) i) 5′ AAG CTT 3′; ii) No, the same enzyme must cut both. c) pUC18, higher copy number.",
+    "finalAnswer": "a) As cloning vectors. b) i) 5′ AAG CTT 3′; ii) No, the same enzyme must cut both. c) pUC18, higher copy number.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "circular map of pUC18 with AmpR, lacZ and ori; ori more than or equal to 100"
+  },
+  {
+    "id": "C12B-SQP-2023-24-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Cloning vectors",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The structure below shows pUC18 which is similar to pBR322 in its function. However, they differ in some of their restriction sites and number of ori. The ori number for pBR322 is approximately 20.\na) What will be the impact if ori in the above structure gets damaged?\nb) The lac z gene has many recognition sites. Study the segment of DNA given below and answer the questions\n5′... ATC GTA AAG CTT CAT…3′\n3′... TAG CAT TTC GAA GTA…5′\ni) Applying your knowledge of palindrome sequences identify and mark the possible region where the restriction enzyme X will act.\nii) Restriction enzyme Y was used to extract gene of interest from a plant. This gene needs to be inserted in the given DNA segment which has been treated with restriction enzyme X. Will there be a successful recombination? Explain with a reason.\nc) Which one of the two (pUC18 and pBR322) would you prefer for biotechnological studies? Justify.",
+    "solutionSteps": [
+      "[1 mark] a) If the origin of replication (ori) is damaged, no replication will take place, resulting in no copies of the linked DNA.",
+      "[1 mark] b) i) The palindrome is 5′ AAG CTT 3′ / 3′ TTC GAA 5′ (marked on both strands).",
+      "[1 mark] ii) No, as the plasmid DNA and the gene of interest from the plant must be cut by the same restriction enzyme.",
+      "[1 mark] c) pUC18, as it has a higher copy number (100 or more against about 20)."
+    ],
+    "finalAnswer": "a) No replication, no copies of the linked DNA. b) i) 5′ AAG CTT 3′; ii) No, the same enzyme must cut both. c) pUC18, higher copy number.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q29",
     "requiresDiagram": true,

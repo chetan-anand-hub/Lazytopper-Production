@@ -71,7 +71,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "diagramDescription": "DNA band patterns of child X and individuals 1, 2 and 3 side by side"
   },
   {
-    "id": "C12B-PYQ-2023-57-1-1-29",
+    "id": "C12B-PYQ-2023-57-1-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-molecular-basis-of-inheritance",
@@ -81,19 +81,44 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Gene expresses itself in a cell system as a protein/enzyme. How does an expression of gene occur in a cell system and when does it need to occur, and how the gene expression is regulated in a prokaryote cell system was studied by the combined efforts of Jacque Monod, the biochemist and Francois Jacob, the geneticist. For their work on lactose metabolism in E. coli and introducing the concept of “lac operon” they were awarded the Nobel Prize in 1965.\n(a) Why is lac operon said to be a transcriptionally regulated system ?\n(b) It is said that “the lac operon has to be operational at a very low level in the bacterial cell all the time.” Justify.\n(c) Why is the regulator gene in lac operon marked as ‘i’ gene ?\n(d) Draw a schematic diagram of lac operon in absence of inducer in the culture medium of the bacteria.\nOR\n(d) Draw a schematic diagram of lac operon in the presence of inducer in the culture medium of the bacteria.",
+    "questionText": "Gene expresses itself in a cell system as a protein/enzyme. How does an expression of gene occur in a cell system and when does it need to occur, and how the gene expression is regulated in a prokaryote cell system was studied by the combined efforts of Jacque Monod, the biochemist and Francois Jacob, the geneticist. For their work on lactose metabolism in E. coli and introducing the concept of “lac operon” they were awarded the Nobel Prize in 1965.\n(a) Why is lac operon said to be a transcriptionally regulated system ?\n(b) It is said that “the lac operon has to be operational at a very low level in the bacterial cell all the time.” Justify.\n(c) Why is the regulator gene in lac operon marked as ‘i’ gene ?\n(d) Draw a schematic diagram of lac operon in absence of inducer in the culture medium of the bacteria.",
     "solutionSteps": [
       "[1 mark] (a) Regulation is at transcription: in the absence of lactose the repressor binds the operator and stops RNA polymerase transcribing the operon; in its presence the repressor does not bind and transcription occurs.",
       "[½ mark] (b) Permease coded by gene ‘y’ must be present to let lactose enter the cell to switch the operon on.",
       "[½ mark] (c) ‘i’ stands for inhibitor: it codes for the repressor, which binds the operator and switches the operon off.",
-      "[2 marks] (d) Diagram: p i p o z y a with repressor mRNA and repressor; absence of inducer: repressor bound to the operator. OR presence of inducer: inducer inactivates the repressor, lac mRNA, transcription, translation, β-galactosidase, permease, transacetylase (½ per labelled point)."
+      "[2 marks] (d) Diagram: p i p o z y a with repressor mRNA and repressor; absence of inducer: repressor bound to the operator (½ per labelled point)."
     ],
-    "finalAnswer": "Controlled at transcription by the repressor; basal permease needed for lactose entry; i = inhibitor; operon drawn without or with inducer",
+    "finalAnswer": "(a) Controlled at transcription by the repressor. (b) Basal permease is needed for lactose entry. (c) i = inhibitor. (d) Operon drawn without inducer (repressor on the operator).",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "57/1/1",
     "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q29",
-    "solutionFigureSpec": "The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): p i p o z y a; in absence of inducer the repressor binds the operator; in presence of inducer the repressor is inactive and lac mRNA gives β-galactosidase, permease and transacetylase."
+    "solutionFigureSpec": "The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): p i p o z y a; in absence of inducer the repressor binds the operator."
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Gene expresses itself in a cell system as a protein/enzyme. How does an expression of gene occur in a cell system and when does it need to occur, and how the gene expression is regulated in a prokaryote cell system was studied by the combined efforts of Jacque Monod, the biochemist and Francois Jacob, the geneticist. For their work on lactose metabolism in E. coli and introducing the concept of “lac operon” they were awarded the Nobel Prize in 1965.\n(a) Why is lac operon said to be a transcriptionally regulated system ?\n(b) It is said that “the lac operon has to be operational at a very low level in the bacterial cell all the time.” Justify.\n(c) Why is the regulator gene in lac operon marked as ‘i’ gene ?\n(d) Draw a schematic diagram of lac operon in the presence of inducer in the culture medium of the bacteria.",
+    "solutionSteps": [
+      "[1 mark] (a) Regulation is at transcription: in the absence of lactose the repressor binds the operator and stops RNA polymerase transcribing the operon; in its presence the repressor does not bind and transcription occurs.",
+      "[½ mark] (b) Permease coded by gene ‘y’ must be present to let lactose enter the cell to switch the operon on.",
+      "[½ mark] (c) ‘i’ stands for inhibitor: it codes for the repressor, which binds the operator and switches the operon off.",
+      "[2 marks] (d) Diagram: p i p o z y a; presence of inducer: inducer inactivates the repressor, lac mRNA, transcription, translation, β-galactosidase, permease, transacetylase (½ per labelled point)."
+    ],
+    "finalAnswer": "(a) Controlled at transcription by the repressor. (b) Basal permease is needed for lactose entry. (c) i = inhibitor. (d) Operon drawn with inducer (structural genes transcribed).",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q29",
+    "solutionFigureSpec": "The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): p i p o z y a; in presence of inducer the repressor is inactive and lac mRNA gives β-galactosidase, permease and transacetylase."
   },
   {
     "id": "C12B-PYQ-2023-57-1-1-31",
@@ -807,7 +832,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "diagramDescription": "flow drawing: DNA replication loop with DNA polymerase, then DNA to a molecule Q by step P, then Q to protein by step R"
   },
   {
-    "id": "C12B-PYQ-2024-57-4-1-30",
+    "id": "C12B-PYQ-2024-57-4-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-molecular-basis-of-inheritance",
@@ -817,7 +842,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Read the following passage :\nGenerally, in eukaryotic cells the average length of a transcription unit along a DNA molecule is about 8,000 nucleotides, so the RNA product of the transcription is also that long. But it only takes about 1200 nucleotides from the above RNA product to translate average sized polypeptide of 400 Amino acids.\n(a) Name this RNA product transcribed from the DNA that subsequently translates into a polypeptide of 400 amino acids. Mention the enzyme responsible for transcribing this type of RNA from the DNA.\n(b) Name and explain the process the RNA molecule transcribed from 8000 nucleotide long DNA undergoes to be able to translate a polypeptide of 400 amino acids.\n(c) Write the number of RNA polymerases involved in the transcription of DNA in a prokaryote and eukaryotes.\nOR\n(c) Mention the difference in the site of transcription in a prokaryote and eukaryote cell.",
+    "questionText": "Read the following passage :\nGenerally, in eukaryotic cells the average length of a transcription unit along a DNA molecule is about 8,000 nucleotides, so the RNA product of the transcription is also that long. But it only takes about 1200 nucleotides from the above RNA product to translate average sized polypeptide of 400 Amino acids.\n(a) Name this RNA product transcribed from the DNA that subsequently translates into a polypeptide of 400 amino acids. Mention the enzyme responsible for transcribing this type of RNA from the DNA.\n(b) Name and explain the process the RNA molecule transcribed from 8000 nucleotide long DNA undergoes to be able to translate a polypeptide of 400 amino acids.\n(c) Write the number of RNA polymerases involved in the transcription of DNA in a prokaryote and eukaryotes.",
     "solutionSteps": [
       "[½ mark] (a) hnRNA (heterogeneous nuclear RNA).",
       "[½ mark] (a) RNA polymerase II.",
@@ -825,10 +850,38 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
       "[½ mark] (b) Tailing: a poly-A tail is added at the 3′ end.",
       "[½ mark] (b) Splicing: the non-coding introns are removed.",
       "[½ mark] (b) The coding exons are joined together.",
-      "[½ mark] (c) Prokaryotes: one RNA polymerase. OR (c) In prokaryotes transcription occurs in the cytoplasm (cytosol).",
-      "[½ mark] (c) Eukaryotes: three. OR (c) In eukaryotes it occurs in the nucleus."
+      "[½ mark] (c) Prokaryotes: one RNA polymerase.",
+      "[½ mark] (c) Eukaryotes: three."
     ],
-    "finalAnswer": "hnRNA by RNA polymerase II; processed by capping, tailing and splicing; 1 polymerase in prokaryotes, 3 in eukaryotes (cytoplasm versus nucleus)",
+    "finalAnswer": "(a) hnRNA, by RNA polymerase II. (b) Capping, tailing and splicing. (c) One in prokaryotes, three in eukaryotes.",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q30"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Transcription",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following passage :\nGenerally, in eukaryotic cells the average length of a transcription unit along a DNA molecule is about 8,000 nucleotides, so the RNA product of the transcription is also that long. But it only takes about 1200 nucleotides from the above RNA product to translate average sized polypeptide of 400 Amino acids.\n(a) Name this RNA product transcribed from the DNA that subsequently translates into a polypeptide of 400 amino acids. Mention the enzyme responsible for transcribing this type of RNA from the DNA.\n(b) Name and explain the process the RNA molecule transcribed from 8000 nucleotide long DNA undergoes to be able to translate a polypeptide of 400 amino acids.\n(c) Mention the difference in the site of transcription in a prokaryote and eukaryote cell.",
+    "solutionSteps": [
+      "[½ mark] (a) hnRNA (heterogeneous nuclear RNA).",
+      "[½ mark] (a) RNA polymerase II.",
+      "[½ mark] (b) Capping: methyl guanosine triphosphate is added at the 5′ end.",
+      "[½ mark] (b) Tailing: a poly-A tail is added at the 3′ end.",
+      "[½ mark] (b) Splicing: the non-coding introns are removed.",
+      "[½ mark] (b) The coding exons are joined together.",
+      "[½ mark] (c) In prokaryotes transcription occurs in the cytoplasm (cytosol).",
+      "[½ mark] (c) In eukaryotes it occurs in the nucleus."
+    ],
+    "finalAnswer": "(a) hnRNA, by RNA polymerase II. (b) Capping, tailing and splicing. (c) Cytoplasm in prokaryotes, nucleus in eukaryotes.",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "57/4/1",
@@ -1375,7 +1428,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "pinNote": "key-doubtful"
   },
   {
-    "id": "C12B-PYQ-2025-57-2-1-30",
+    "id": "C12B-PYQ-2025-57-2-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-molecular-basis-of-inheritance",
@@ -1385,13 +1438,38 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The process of copying the genetic information from one strand of DNA into RNA is termed as transcription. The principle of complementarity of bases governs the process of transcription, also except that uracil comes in place of thymine.\nStudy the complete transcription unit given below and answer the following questions :\n(a) Name the main enzyme involved in the process of transcription.\n(b) Identify coding strand and template strand of DNA in the transcription unit.\nAttempt either sub-part (c) or (d) :\n(c) Identify (C) and (D) in the diagram, mention their significance in the process of transcription.\nOR\n(d) Describe the location of (C) and (D) in the transcription unit.",
+    "questionText": "The process of copying the genetic information from one strand of DNA into RNA is termed as transcription. The principle of complementarity of bases governs the process of transcription, also except that uracil comes in place of thymine.\nStudy the complete transcription unit given below and answer the following questions :\n(a) Name the main enzyme involved in the process of transcription.\n(b) Identify coding strand and template strand of DNA in the transcription unit.\n(c) Identify (C) and (D) in the diagram, mention their significance in the process of transcription.",
     "solutionSteps": [
       "[1 mark] (a) DNA-dependent RNA polymerase.",
       "[1 mark] (b) B is the coding strand (½); A is the template strand (½).",
-      "[2 marks] (c) C is the promoter, where RNA polymerase binds to start transcription (1); D is the terminator, where transcription ends (1). OR (d) C lies towards the 5′ end (upstream) of the coding strand (1); D lies towards its 3′ end (downstream) (1)."
+      "[2 marks] (c) C is the promoter, where RNA polymerase binds to start transcription (1); D is the terminator, where transcription ends (1)."
     ],
-    "finalAnswer": "RNA polymerase; B coding, A template; promoter upstream and terminator downstream.",
+    "finalAnswer": "(a) RNA polymerase. (b) B coding, A template. (c) C promoter (start), D terminator (end).",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2025 · 57/2/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "transcription unit with two DNA strands: the upper (A) running 3′ to 5′, the lower (B) 5′ to 3′, with regions C on the left and D on the right"
+  },
+  {
+    "id": "C12B-PYQ-2025-57-2-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Transcription",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The process of copying the genetic information from one strand of DNA into RNA is termed as transcription. The principle of complementarity of bases governs the process of transcription, also except that uracil comes in place of thymine.\nStudy the complete transcription unit given below and answer the following questions :\n(a) Name the main enzyme involved in the process of transcription.\n(b) Identify coding strand and template strand of DNA in the transcription unit.\n(c) Describe the location of (C) and (D) in the transcription unit.",
+    "solutionSteps": [
+      "[1 mark] (a) DNA-dependent RNA polymerase.",
+      "[1 mark] (b) B is the coding strand (½); A is the template strand (½).",
+      "[2 marks] (c) C lies towards the 5′ end (upstream) of the coding strand (1); D lies towards its 3′ end (downstream) (1)."
+    ],
+    "finalAnswer": "(a) RNA polymerase. (b) B coding, A template. (c) C upstream (5′ end), D downstream (3′ end) of the coding strand.",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/2/1",
@@ -2554,7 +2632,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "solutionFigureSpec": "NCERT Class 12 Biology, Chapter 5 (Molecular Basis of Inheritance), figure of the schematic structure of a transcription unit: promoter, structural gene, terminator, template strand 3′→5′, coding strand 5′→3′."
   },
   {
-    "id": "C12B-PYQ-2026-57-4-1-29",
+    "id": "C12B-PYQ-2026-57-4-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-molecular-basis-of-inheritance",
@@ -2564,14 +2642,38 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Read the following passage and answer the questions that follow :\nGene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify.\n(b) (i) How are the structural genes activated in the lac operon in E. coli?\nOR\n(b) (ii) Why is the regulation of operon called negative regulation?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
+    "questionText": "Read the following passage and answer the questions that follow :\nGene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify.\n(b) How are the structural genes activated in the lac operon in E. coli?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
     "solutionSteps": [
       "[1 mark] (a) A very low level of expression is necessary for lactose to enter the cell.",
-      "[1 mark] (b)(i) In the presence of lactose the repressor is inactivated by interaction with the inducer, which allows RNA polymerase access to the promoter, and transcription proceeds. OR (b)(ii) It is called negative regulation because the operon is switched off in the absence of the inducer, when transcription is prevented by the repressor.",
+      "[1 mark] (b) In the presence of lactose the repressor is inactivated by interaction with the inducer, which allows RNA polymerase access to the promoter, and transcription proceeds.",
       "[1 mark] (c) In the absence of the inducer the repressor binds to the operator and prevents transcription of the structural genes.",
       "[1 mark] (c) When the inducer (lactose) is present it prevents the repressor from binding to the operator; hence regulation is at the transcriptional level."
     ],
-    "finalAnswer": "(a) Needed for lactose entry. (b) Inducer inactivates the repressor / negative control by a repressor. (c) Control is exerted on transcription.",
+    "finalAnswer": "(a) Needed for lactose entry. (b) The inducer inactivates the repressor. (c) Control is exerted on transcription.",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2026 · 57/4/1 · Q29"
+  },
+  {
+    "id": "C12B-PYQ-2026-57-4-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nGene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify.\n(b) Why is the regulation of operon called negative regulation?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
+    "solutionSteps": [
+      "[1 mark] (a) A very low level of expression is necessary for lactose to enter the cell.",
+      "[1 mark] (b) It is called negative regulation because the operon is switched off in the absence of the inducer, when transcription is prevented by the repressor.",
+      "[1 mark] (c) In the absence of the inducer the repressor binds to the operator and prevents transcription of the structural genes.",
+      "[1 mark] (c) When the inducer (lactose) is present it prevents the repressor from binding to the operator; hence regulation is at the transcriptional level."
+    ],
+    "finalAnswer": "(a) Needed for lactose entry. (b) The repressor switches the operon off. (c) Control is exerted on transcription.",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "57/4/1",
@@ -2686,7 +2788,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "solutionFigureSpec": "NCERT Class 12 Biology, Chapter 5, figure of a replicating fork: template DNA, newly synthesised strands, continuous and discontinuous synthesis, 5′ and 3′ ends."
   },
   {
-    "id": "C12B-PYQ-2026-57-5-1-29",
+    "id": "C12B-PYQ-2026-57-5-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-molecular-basis-of-inheritance",
@@ -2696,14 +2798,38 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Read the following passage and answer the questions that follow :\nThe process of copying genetic information from template strand of DNA into RNA is called transcription. It is mediated by RNA polymerase. Transcription takes place in the nucleus of eukaryotic cells. In transcription, only a segment of DNA and only one of the strands is copied into RNA.\n(a) Why is the strand of DNA with 3′ → 5′ polarity transcribed and not the other strand of 5′ → 3′ polarity?\n(b) (i) Why is hnRNA required to undergo splicing?\nOR\n(b) (ii) Mention the two additional processes which hnRNA needs to undergo after splicing to become functional.\n(c) Why is only one strand of the DNA transcribed? Give two reasons.",
+    "questionText": "Read the following passage and answer the questions that follow :\nThe process of copying genetic information from template strand of DNA into RNA is called transcription. It is mediated by RNA polymerase. Transcription takes place in the nucleus of eukaryotic cells. In transcription, only a segment of DNA and only one of the strands is copied into RNA.\n(a) Why is the strand of DNA with 3′ → 5′ polarity transcribed and not the other strand of 5′ → 3′ polarity?\n(b) Why is hnRNA required to undergo splicing?\n(c) Why is only one strand of the DNA transcribed? Give two reasons.",
     "solutionSteps": [
       "[1 mark] (a) Because RNA polymerase carries out polymerisation only in the 5′→3′ direction.",
-      "[1 mark] (b)(i) hnRNA contains both exons (coding sequences) and introns (non-coding sequences); splicing removes the introns. OR (b)(ii) Capping: addition of methyl guanosine triphosphate at the 5′ end; tailing: 200-300 adenylate residues are added at the 3′ end as a poly-A tail in a template-independent manner.",
+      "[1 mark] (b) hnRNA contains both exons (coding sequences) and introns (non-coding sequences); splicing removes the introns.",
       "[1 mark] (c) If both strands acted as templates, the same segment would code for two different polypeptides, complicating the genetic information transfer machinery.",
       "[1 mark] (c) The two complementary RNA molecules produced simultaneously would form double stranded RNA, which would not be translated into polypeptides."
     ],
-    "finalAnswer": "(a) Polymerase works 5′→3′. (b) To remove introns / capping and tailing. (c) Two products and double stranded RNA would result.",
+    "finalAnswer": "(a) Polymerase works 5′→3′. (b) To remove introns. (c) Two products and double stranded RNA would result.",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q29"
+  },
+  {
+    "id": "C12B-PYQ-2026-57-5-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Transcription",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nThe process of copying genetic information from template strand of DNA into RNA is called transcription. It is mediated by RNA polymerase. Transcription takes place in the nucleus of eukaryotic cells. In transcription, only a segment of DNA and only one of the strands is copied into RNA.\n(a) Why is the strand of DNA with 3′ → 5′ polarity transcribed and not the other strand of 5′ → 3′ polarity?\n(b) Mention the two additional processes which hnRNA needs to undergo after splicing to become functional.\n(c) Why is only one strand of the DNA transcribed? Give two reasons.",
+    "solutionSteps": [
+      "[1 mark] (a) Because RNA polymerase carries out polymerisation only in the 5′→3′ direction.",
+      "[1 mark] (b) Capping: addition of methyl guanosine triphosphate at the 5′ end; tailing: 200-300 adenylate residues are added at the 3′ end as a poly-A tail in a template-independent manner.",
+      "[1 mark] (c) If both strands acted as templates, the same segment would code for two different polypeptides, complicating the genetic information transfer machinery.",
+      "[1 mark] (c) The two complementary RNA molecules produced simultaneously would form double stranded RNA, which would not be translated into polypeptides."
+    ],
+    "finalAnswer": "(a) Polymerase works 5′→3′. (b) Capping and tailing. (c) Two products and double stranded RNA would result.",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "57/5/1",

@@ -325,7 +325,7 @@ export const C12B_HUMAN_REPRODUCTION_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q3"
   },
   {
-    "id": "C12B-PYQ-2024-57-2-1-29",
+    "id": "C12B-PYQ-2024-57-2-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-reproduction",
@@ -335,16 +335,42 @@ export const C12B_HUMAN_REPRODUCTION_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Read the following passage and answer the questions that follow.\nSpermatogenesis is an important primary sex characteristic in humans and all other vertebrates. The process is coordinated and controlled under the influence of hormones. It starts with the onset of puberty in humans and thereafter continues. The primordial cells within the embryonic testis which differentiate into spermatogonia are the precursors of the sperms. These are located at the outer walls of the seminiferous tubules where the process of spermatogenesis proceeds.\n(a) State the site of action of FSH in the testes and describe its action thereafter.\nOR\n(a) Describe the role of LH in the process of spermatogenesis.\n(b) Name the cells and their products which undergo :\n(i) Mitosis and Differentiation\n(ii) Meiosis I and Meiosis II\nduring the process of spermatogenesis.\n(c) Name the accessory ducts that the sperms travel through from seminiferous tubules to reach the epididymis.",
+    "questionText": "Read the following passage and answer the questions that follow.\nSpermatogenesis is an important primary sex characteristic in humans and all other vertebrates. The process is coordinated and controlled under the influence of hormones. It starts with the onset of puberty in humans and thereafter continues. The primordial cells within the embryonic testis which differentiate into spermatogonia are the precursors of the sperms. These are located at the outer walls of the seminiferous tubules where the process of spermatogenesis proceeds.\n(a) State the site of action of FSH in the testes and describe its action thereafter.\n(b) Name the cells and their products which undergo :\n(i) Mitosis and Differentiation\n(ii) Meiosis I and Meiosis II\nduring the process of spermatogenesis.\n(c) Name the accessory ducts that the sperms travel through from seminiferous tubules to reach the epididymis.",
     "solutionSteps": [
-      "[1 mark] (a) FSH acts on the Sertoli cells of the seminiferous tubules. OR (a) LH acts on the Leydig cells.",
-      "[1 mark] (a) It induces the Sertoli cells to secrete factors which help spermiogenesis. OR (a) It stimulates synthesis and secretion of androgens, needed for spermatogenesis.",
+      "[1 mark] (a) FSH acts on the Sertoli cells of the seminiferous tubules.",
+      "[1 mark] (a) It induces the Sertoli cells to secrete factors which help spermiogenesis.",
       "[½ mark] (b)(i) Spermatogonia undergo mitosis and differentiation to give primary spermatocytes.",
       "[½ mark] (b)(ii) Primary spermatocytes undergo meiosis I to give secondary spermatocytes, which undergo meiosis II to give spermatids.",
       "[½ mark] (c) Rete testis.",
       "[½ mark] (c) Vasa efferentia."
     ],
-    "finalAnswer": "FSH on Sertoli cells (or LH on Leydig cells for androgens); spermatogonia → primary spermatocytes → secondary spermatocytes → spermatids; rete testis and vasa efferentia",
+    "finalAnswer": "(a) FSH acts on Sertoli cells, which help spermiogenesis. (b) Spermatogonia → primary spermatocytes → secondary spermatocytes → spermatids. (c) Rete testis and vasa efferentia.",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q29"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-reproduction",
+    "subtopic": "Spermatogenesis",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nSpermatogenesis is an important primary sex characteristic in humans and all other vertebrates. The process is coordinated and controlled under the influence of hormones. It starts with the onset of puberty in humans and thereafter continues. The primordial cells within the embryonic testis which differentiate into spermatogonia are the precursors of the sperms. These are located at the outer walls of the seminiferous tubules where the process of spermatogenesis proceeds.\n(a) Describe the role of LH in the process of spermatogenesis.\n(b) Name the cells and their products which undergo :\n(i) Mitosis and Differentiation\n(ii) Meiosis I and Meiosis II\nduring the process of spermatogenesis.\n(c) Name the accessory ducts that the sperms travel through from seminiferous tubules to reach the epididymis.",
+    "solutionSteps": [
+      "[1 mark] (a) LH acts on the Leydig cells.",
+      "[1 mark] (a) It stimulates synthesis and secretion of androgens, needed for spermatogenesis.",
+      "[½ mark] (b)(i) Spermatogonia undergo mitosis and differentiation to give primary spermatocytes.",
+      "[½ mark] (b)(ii) Primary spermatocytes undergo meiosis I to give secondary spermatocytes, which undergo meiosis II to give spermatids.",
+      "[½ mark] (c) Rete testis.",
+      "[½ mark] (c) Vasa efferentia."
+    ],
+    "finalAnswer": "(a) LH acts on Leydig cells, which secrete androgens. (b) Spermatogonia → primary spermatocytes → secondary spermatocytes → spermatids. (c) Rete testis and vasa efferentia.",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "57/2/1",
@@ -697,7 +723,7 @@ export const C12B_HUMAN_REPRODUCTION_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/1/1 · Q6"
   },
   {
-    "id": "C12B-PYQ-2025-57-1-1-29",
+    "id": "C12B-PYQ-2025-57-1-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-reproduction",
@@ -707,13 +733,38 @@ export const C12B_HUMAN_REPRODUCTION_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Study the graphs given below for Case 1 and Case 2 showing different levels of certain hormones and answer the question that follows :\n(a) Which hormone is responsible for the peak observed in Case 1 and Case 2? Write one function of that hormone.\n(b) Write changes that take place in the ovary and uterus during follicular phase.\nStudent to attempt either sub-part (c) or (d) :\n(c) Name the hormone Q of Case 2. Write one function of hormone Q.\nOR\n(d) Which structure in the ovary will remain functional in Case 2? How is it formed?",
+    "questionText": "Study the graphs given below for Case 1 and Case 2 showing different levels of certain hormones and answer the question that follows :\n(a) Which hormone is responsible for the peak observed in Case 1 and Case 2? Write one function of that hormone.\n(b) Write changes that take place in the ovary and uterus during follicular phase.\n(c) Name the hormone Q of Case 2. Write one function of hormone Q.",
     "solutionSteps": [
       "[1 mark] (a) Luteinising hormone (LH) (½); it induces rupture of the Graafian follicle and ovulation (½).",
       "[2 marks] (b) Ovary: the primary follicles mature into a Graafian follicle (1). Uterus: the endometrium proliferates (1).",
-      "[1 mark] (c) Q is progesterone (½); it maintains the endometrium and pregnancy (½). OR (d) The corpus luteum (½), formed by transformation of the ruptured Graafian follicle after ovulation (½)."
+      "[1 mark] (c) Q is progesterone (½); it maintains the endometrium and pregnancy (½)."
     ],
-    "finalAnswer": "LH causes ovulation; follicle maturation and endometrial proliferation; progesterone / corpus luteum.",
+    "finalAnswer": "(a) LH causes ovulation. (b) Follicle maturation and endometrial proliferation. (c) Progesterone; maintains the endometrium.",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2025 · 57/1/1 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "two hormone graphs, Case 1 and Case 2, each with a mid-cycle peak P at ovulation and a curve Q in the luteal phase; in Case 2 Q keeps rising and HCG appears"
+  },
+  {
+    "id": "C12B-PYQ-2025-57-1-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-reproduction",
+    "subtopic": "Menstrual cycle",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the graphs given below for Case 1 and Case 2 showing different levels of certain hormones and answer the question that follows :\n(a) Which hormone is responsible for the peak observed in Case 1 and Case 2? Write one function of that hormone.\n(b) Write changes that take place in the ovary and uterus during follicular phase.\n(c) Which structure in the ovary will remain functional in Case 2? How is it formed?",
+    "solutionSteps": [
+      "[1 mark] (a) Luteinising hormone (LH) (½); it induces rupture of the Graafian follicle and ovulation (½).",
+      "[2 marks] (b) Ovary: the primary follicles mature into a Graafian follicle (1). Uterus: the endometrium proliferates (1).",
+      "[1 mark] (c) The corpus luteum (½), formed by transformation of the ruptured Graafian follicle after ovulation (½)."
+    ],
+    "finalAnswer": "(a) LH causes ovulation. (b) Follicle maturation and endometrial proliferation. (c) Corpus luteum, from the ruptured Graafian follicle.",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/1/1",

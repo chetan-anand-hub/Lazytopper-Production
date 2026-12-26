@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="500" viewBox="0 0 420 500" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Life cycle of the malarial parasite, Plasmodium</title>
+<desc>Cycle between two hosts. Human host: a bite injects sporozoites; they multiply in liver cells, then in RBCs; gametocytes develop in RBCs. Female Anopheles mosquito: gametocytes are taken up with a blood meal; fertilisation and development take place in the gut; sporozoites migrate to the salivary glands and pass on with the next bite.</desc>
+<rect width="420" height="500" fill="#ffffff"/>
+<polygon points="4,48 196,48 196,494 4,494" fill="#f3f5f7" fill-opacity="1" stroke="none"/>
+<line x1="200" y1="48" x2="200" y2="494" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 212 58 H 408 V 96 H 212 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 287.52 112.74 C 287.38 113.11 286.84 113.4 286.1 113.5 C 285.36 113.59 284.2 113.53 283.05 113.32 C 281.89 113.11 280.43 112.71 279.18 112.26 C 277.93 111.8 276.55 111.17 275.53 110.59 C 274.51 110 273.59 109.31 273.08 108.76 C 272.57 108.2 272.35 107.64 272.48 107.26 C 272.62 106.89 273.16 106.6 273.9 106.5 C 274.64 106.41 275.8 106.47 276.95 106.68 C 278.11 106.89 279.57 107.29 280.82 107.74 C 282.07 108.2 283.45 108.83 284.47 109.41 C 285.49 110 286.41 110.69 286.92 111.24 C 287.43 111.8 287.65 112.36 287.52 112.74 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 309.73 107.93 C 309.83 108.32 309.56 108.86 309 109.37 C 308.45 109.87 307.47 110.48 306.4 110.97 C 305.34 111.46 303.91 111.97 302.62 112.32 C 301.33 112.66 299.84 112.94 298.67 113.04 C 297.51 113.15 296.35 113.11 295.62 112.95 C 294.88 112.79 294.38 112.46 294.27 112.07 C 294.17 111.68 294.44 111.14 295 110.63 C 295.55 110.13 296.53 109.52 297.6 109.03 C 298.66 108.54 300.09 108.03 301.38 107.68 C 302.67 107.34 304.16 107.06 305.33 106.96 C 306.49 106.85 307.65 106.89 308.38 107.05 C 309.12 107.21 309.62 107.54 309.73 107.93 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 331.88 111.39 C 331.81 111.78 331.33 112.16 330.61 112.38 C 329.9 112.61 328.75 112.75 327.58 112.74 C 326.41 112.74 324.9 112.6 323.58 112.36 C 322.27 112.13 320.8 111.75 319.7 111.35 C 318.6 110.95 317.57 110.44 316.97 109.98 C 316.37 109.52 316.05 109 316.12 108.61 C 316.19 108.22 316.67 107.84 317.39 107.62 C 318.1 107.39 319.25 107.25 320.42 107.26 C 321.59 107.26 323.1 107.4 324.42 107.64 C 325.73 107.87 327.2 108.25 328.3 108.65 C 329.4 109.05 330.43 109.56 331.03 110.02 C 331.63 110.48 331.95 111 331.88 111.39 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 353.52 107.26 C 353.65 107.64 353.43 108.2 352.92 108.76 C 352.41 109.31 351.49 110 350.47 110.59 C 349.45 111.17 348.07 111.8 346.82 112.26 C 345.57 112.71 344.11 113.11 342.95 113.32 C 341.8 113.53 340.64 113.59 339.9 113.5 C 339.16 113.4 338.62 113.11 338.48 112.74 C 338.35 112.36 338.57 111.8 339.08 111.24 C 339.59 110.69 340.51 110 341.53 109.41 C 342.55 108.83 343.93 108.2 345.18 107.74 C 346.43 107.29 347.89 106.89 349.05 106.68 C 350.2 106.47 351.36 106.41 352.1 106.5 C 352.84 106.6 353.38 106.89 353.52 107.26 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="310" y1="120" x2="310" y2="140" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="310,140 306.4,132 313.6,132" fill="#111111"/>
+<path d="M 212 141 H 408 V 179 H 212 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 276 200 C 277.67 195.67 290 189.67 300 188 C 310 186.33 327 188 336 190 C 345 192 353.33 196.33 354 200 C 354.67 203.67 346.67 209.33 340 212 C 333.33 214.67 322.33 215.67 314 216 C 305.67 216.33 296.33 216.67 290 214 C 283.67 211.33 274.33 204.33 276 200 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="296" cy="200" r="2.4" fill="#111111"/>
+<circle cx="312" cy="204" r="2.4" fill="#111111"/>
+<circle cx="328" cy="199" r="2.4" fill="#111111"/>
+<line x1="310" y1="220" x2="310" y2="240" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="310,240 306.4,232 313.6,232" fill="#111111"/>
+<path d="M 212 241 H 408 V 279 H 212 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="276" cy="299" r="13" fill="#e4e7eb" stroke="#111111" stroke-width="1.4"/>
+<circle cx="282.5" cy="299" r="1.8" fill="#111111"/>
+<circle cx="310" cy="299" r="13" fill="#e4e7eb" stroke="#111111" stroke-width="1.4"/>
+<circle cx="316.5" cy="299" r="1.8" fill="#111111"/>
+<circle cx="310" cy="305.5" r="1.8" fill="#111111"/>
+<circle cx="303.5" cy="299" r="1.8" fill="#111111"/>
+<circle cx="310" cy="292.5" r="1.8" fill="#111111"/>
+<circle cx="344" cy="299" r="13" fill="#e4e7eb" stroke="#111111" stroke-width="1.4"/>
+<circle cx="350.5" cy="299" r="1.8" fill="#111111"/>
+<circle cx="348.6" cy="303.6" r="1.8" fill="#111111"/>
+<circle cx="344" cy="305.5" r="1.8" fill="#111111"/>
+<circle cx="339.4" cy="303.6" r="1.8" fill="#111111"/>
+<circle cx="337.5" cy="299" r="1.8" fill="#111111"/>
+<circle cx="339.4" cy="294.4" r="1.8" fill="#111111"/>
+<circle cx="344" cy="292.5" r="1.8" fill="#111111"/>
+<circle cx="348.6" cy="294.4" r="1.8" fill="#111111"/>
+<line x1="310" y1="316" x2="310" y2="336" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="310,336 306.4,328 313.6,328" fill="#111111"/>
+<path d="M 212 337 H 408 V 375 H 212 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="286" cy="394" r="13" fill="#e4e7eb" stroke="#111111" stroke-width="1.4"/>
+<circle cx="286" cy="394" r="6" fill="#5b6572"/>
+<circle cx="334" cy="394" r="13" fill="#e4e7eb" stroke="#111111" stroke-width="1.4"/>
+<circle cx="334" cy="394" r="3" fill="#5b6572"/>
+<path d="M 310 412 C 305 417.67 291.67 438 280 446 C 268.33 454 254.67 457.67 240 460 C 225.33 462.33 200 460 192 460" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="192,460 200,456.4 200,463.6" fill="#111111"/>
+<path d="M 10 440 H 190 V 478 H 10 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="100" y1="440" x2="100" y2="385" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="100,385 103.6,393 96.4,393" fill="#111111"/>
+<path d="M 10 344 H 190 V 382 H 10 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="90" cy="322" r="11" fill="#e4e7eb" stroke="#111111" stroke-width="1.4"/>
+<circle cx="90" cy="322" r="4" fill="#5b6572"/>
+<path d="M 102 318 C 104 317 111 312 114 312 C 117 312 117.33 318 120 318 C 122.67 318 128.33 313 130 312" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="103" cy="317.5" r="2.6" fill="#111111"/>
+<line x1="100" y1="304" x2="100" y2="237" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="100,237 103.6,245 96.4,245" fill="#111111"/>
+<path d="M 10 196 H 190 V 234 H 10 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 70 150 C 73.67 145.33 84 139.33 92 138 C 100 136.67 111.67 138.67 118 142 C 124.33 145.33 130.33 152.67 130 158 C 129.67 163.33 123 171 116 174 C 109 177 95.67 177.33 88 176 C 80.33 174.67 73 170.33 70 166 C 67 161.67 66.33 154.67 70 150 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 93.25 155.38 C 93.08 155.74 92.52 155.98 91.77 156.02 C 91.02 156.05 89.88 155.88 88.75 155.57 C 87.62 155.27 86.19 154.74 84.99 154.18 C 83.78 153.61 82.46 152.86 81.5 152.19 C 80.53 151.52 79.67 150.76 79.21 150.16 C 78.76 149.56 78.58 148.98 78.75 148.62 C 78.92 148.26 79.48 148.02 80.23 147.98 C 80.98 147.95 82.12 148.12 83.25 148.43 C 84.38 148.73 85.81 149.26 87.01 149.82 C 88.22 150.39 89.54 151.14 90.5 151.81 C 91.47 152.48 92.33 153.24 92.79 153.84 C 93.24 154.44 93.42 155.02 93.25 155.38 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 111.52 157.26 C 111.65 157.64 111.43 158.2 110.92 158.76 C 110.41 159.31 109.49 160 108.47 160.59 C 107.45 161.17 106.07 161.8 104.82 162.26 C 103.57 162.71 102.11 163.11 100.95 163.32 C 99.8 163.53 98.64 163.59 97.9 163.5 C 97.16 163.4 96.62 163.11 96.48 162.74 C 96.35 162.36 96.57 161.8 97.08 161.24 C 97.59 160.69 98.51 160 99.53 159.41 C 100.55 158.83 101.93 158.2 103.18 157.74 C 104.43 157.29 105.89 156.89 107.05 156.68 C 108.2 156.47 109.36 156.41 110.1 156.5 C 110.84 156.6 111.38 156.89 111.52 157.26 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 118.13 155.14 C 117.87 155.45 117.27 155.54 116.54 155.37 C 115.8 155.21 114.74 154.75 113.73 154.16 C 112.72 153.57 111.48 152.7 110.46 151.84 C 109.44 150.98 108.36 149.92 107.6 149.02 C 106.84 148.13 106.21 147.16 105.92 146.47 C 105.63 145.77 105.61 145.16 105.87 144.86 C 106.13 144.55 106.73 144.46 107.46 144.63 C 108.2 144.79 109.26 145.25 110.27 145.84 C 111.28 146.43 112.52 147.3 113.54 148.16 C 114.56 149.02 115.64 150.08 116.4 150.98 C 117.16 151.87 117.79 152.84 118.08 153.53 C 118.37 154.23 118.39 154.84 118.13 155.14 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 97.97 165.3 C 98 165.7 97.64 166.19 97.01 166.59 C 96.37 166.99 95.3 167.42 94.17 167.72 C 93.03 168.02 91.54 168.27 90.21 168.39 C 88.88 168.51 87.36 168.52 86.2 168.42 C 85.03 168.32 83.9 168.09 83.2 167.8 C 82.51 167.51 82.07 167.1 82.03 166.7 C 82 166.3 82.36 165.81 82.99 165.41 C 83.63 165.01 84.7 164.58 85.83 164.28 C 86.97 163.98 88.46 163.73 89.79 163.61 C 91.12 163.49 92.64 163.48 93.8 163.58 C 94.97 163.68 96.1 163.91 96.8 164.2 C 97.49 164.49 97.93 164.9 97.97 165.3 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100 134 C 102.33 128.33 104.33 108.67 114 100 C 123.67 91.33 142 85.67 158 82 C 174 78.33 201.33 78.67 210 78" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="210,78 202.3,82.2 201.75,75.02" fill="#111111"/>
+<text x="100" y="24" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">In the female Anopheles</text>
+<text x="100" y="40" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">mosquito</text>
+<text x="310" y="26" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">In the human host</text>
+<text x="310" y="74.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Mosquito bites: sporozoites</text>
+<text x="310" y="88.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">are injected with the bite</text>
+<text x="310" y="157.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Sporozoites reach the liver and</text>
+<text x="310" y="171.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">multiply asexually in liver cells</text>
+<text x="310" y="257.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Parasites enter RBCs, multiply</text>
+<text x="310" y="271.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">asexually and burst them: fever</text>
+<text x="310" y="353.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gametocytes (sexual stages)</text>
+<text x="310" y="367.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">develop in RBCs</text>
+<text x="268" y="398" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">female</text>
+<text x="352" y="398" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">male</text>
+<text x="100" y="456.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Mosquito takes up</text>
+<text x="100" y="470.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">gametocytes with blood meal</text>
+<text x="100" y="360.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Fertilisation and development</text>
+<text x="100" y="374.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">in the mosquito gut</text>
+<text x="110" y="280" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">sporozoites</text>
+<text x="110" y="294" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">form</text>
+<text x="100" y="212.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Sporozoites migrate to the</text>
+<text x="100" y="226.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">salivary glands</text>
+<text x="12" y="100" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Next bite</text>
+</svg>

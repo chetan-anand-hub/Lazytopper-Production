@@ -27,7 +27,7 @@ export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q21"
   },
   {
-    "id": "C12B-PYQ-2023-57-1-1-30",
+    "id": "C12B-PYQ-2023-57-1-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-biodiversity-and-its-conservation",
@@ -37,15 +37,42 @@ export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.\nOR\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+    "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.",
     "solutionSteps": [
       "[1 mark] (a) Species diversity decreases from region A to region B.",
       "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
       "[1 mark] (a) Second reason from the list above.",
-      "[½ mark] (b) More than 1200 species of birds. OR (b) Amazonian rain forest (in South America).",
-      "[½ mark] (b) Much of India's land area is in the tropical latitudes. OR (b) It lies mainly in the tropical region."
+      "[½ mark] (b) More than 1200 species of birds.",
+      "[½ mark] (b) Much of India's land area is in the tropical latitudes."
     ],
-    "finalAnswer": "Diversity falls from A (tropics) to B; over 1200 bird species in India (or the Amazon rain forest)",
+    "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Over 1200 bird species.",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+    "solutionSteps": [
+      "[1 mark] (a) Species diversity decreases from region A to region B.",
+      "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
+      "[1 mark] (a) Second reason from the list above.",
+      "[½ mark] (b) Amazonian rain forest (in South America).",
+      "[½ mark] (b) It lies mainly in the tropical region."
+    ],
+    "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Amazonian rain forest.",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "57/1/1",
@@ -161,7 +188,7 @@ export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q28"
   },
   {
-    "id": "C12B-PYQ-2024-57-1-1-29",
+    "id": "C12B-PYQ-2024-57-1-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-biodiversity-and-its-conservation",
@@ -171,14 +198,40 @@ export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nIsn’t it incredible that India’s land area is only 2·4 per cent of the world’s total land area whereas its share of the global species diversity is an impressive 8·1 per cent ! However, in these estimates of species, prokaryotes do not figure anywhere.\nBiologists are always keen on collecting data with respect to species diversity observed in different regions of the world. The data collected based on the survey conducted for species richness of groups of mammals in three different regions of the world is shown in the bar graph given below :\n(a) Why is the species richness maximum in Region III in the bar graph ?\nOR\n(a) Why is the species richness minimum in Region I in the bar graph ?\n(b) Plants and animals do not have uniform diversity in the world but show rather uneven distribution. Mention what this kind of diversity is referred to as.\n(c) Why is it that prokaryotes do not have an estimated number of their species diversity as seen in plants and animals ? Explain.",
+    "questionText": "Read the following passage and answer the questions that follow.\nIsn’t it incredible that India’s land area is only 2·4 per cent of the world’s total land area whereas its share of the global species diversity is an impressive 8·1 per cent ! However, in these estimates of species, prokaryotes do not figure anywhere.\nBiologists are always keen on collecting data with respect to species diversity observed in different regions of the world. The data collected based on the survey conducted for species richness of groups of mammals in three different regions of the world is shown in the bar graph given below :\n(a) Why is the species richness maximum in Region III in the bar graph ?\n(b) Plants and animals do not have uniform diversity in the world but show rather uneven distribution. Mention what this kind of diversity is referred to as.\n(c) Why is it that prokaryotes do not have an estimated number of their species diversity as seen in plants and animals ? Explain.",
     "solutionSteps": [
-      "[1 mark] (a) Region III is less seasonal, with a more constant and predictable environment / more solar energy, so higher productivity and higher diversity / it represents tropical latitudes that remained relatively undisturbed for millions of years and had a long evolutionary time for species diversification. OR (a) Region I represents a temperate region subjected to frequent glaciation, with less evolutionary time for species diversification / more seasonal, less constant and less predictable environment / less solar energy, which reduces productivity and so diversity.",
+      "[1 mark] (a) Region III is less seasonal, with a more constant and predictable environment / more solar energy, so higher productivity and higher diversity / it represents tropical latitudes that remained relatively undisturbed for millions of years and had a long evolutionary time for species diversification.",
       "[1 mark] (b) Latitudinal gradient in diversity.",
       "[1 mark] (c) Conventional taxonomic methods are not suitable for identifying microbial species.",
       "[1 mark] (c) Many species are not culturable under laboratory conditions."
     ],
-    "finalAnswer": "Region III is tropical (stable, more solar energy, long evolutionary time); latitudinal gradient; microbes cannot be identified conventionally or cultured",
+    "finalAnswer": "(a) Region III is tropical: stable, more solar energy, long evolutionary time. (b) Latitudinal gradient in diversity. (c) Microbes cannot be identified conventionally or cultured.",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "bar graph of taxonomic richness (no values) for Region I, Region II and Region III, lowest in Region I and highest in Region III"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nIsn’t it incredible that India’s land area is only 2·4 per cent of the world’s total land area whereas its share of the global species diversity is an impressive 8·1 per cent ! However, in these estimates of species, prokaryotes do not figure anywhere.\nBiologists are always keen on collecting data with respect to species diversity observed in different regions of the world. The data collected based on the survey conducted for species richness of groups of mammals in three different regions of the world is shown in the bar graph given below :\n(a) Why is the species richness minimum in Region I in the bar graph ?\n(b) Plants and animals do not have uniform diversity in the world but show rather uneven distribution. Mention what this kind of diversity is referred to as.\n(c) Why is it that prokaryotes do not have an estimated number of their species diversity as seen in plants and animals ? Explain.",
+    "solutionSteps": [
+      "[1 mark] (a) Region I represents a temperate region subjected to frequent glaciation, with less evolutionary time for species diversification / more seasonal, less constant and less predictable environment / less solar energy, which reduces productivity and so diversity.",
+      "[1 mark] (b) Latitudinal gradient in diversity.",
+      "[1 mark] (c) Conventional taxonomic methods are not suitable for identifying microbial species.",
+      "[1 mark] (c) Many species are not culturable under laboratory conditions."
+    ],
+    "finalAnswer": "(a) Region I is temperate: glaciations, more seasonal, less solar energy. (b) Latitudinal gradient in diversity. (c) Microbes cannot be identified conventionally or cultured.",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "57/1/1",
@@ -710,7 +763,7 @@ export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ: C12BRow[] = [
     "diagramDescription": "pie chart of vertebrate taxa with sectors Fishes, Birds, Reptiles and two unnamed sectors (x) and (y)"
   },
   {
-    "id": "C12B-PYQ-2025-COMPTT-57-S-1-30",
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-biodiversity-and-its-conservation",
@@ -720,15 +773,43 @@ export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Biodiversity shows latitudinal and altitudinal gradients. There is little biodiversity at poles. It increases in temperate areas but reaches the maximum in tropics (latitudinal range of 23·5° N to 23·5° S). It is because the tropical rainforests have favourable environmental conditions not only for speciation, but also for supporting both variety and number of organisms. Harsh conditions exist in temperate areas during the cold season only. Number of vascular species is 118 – 236/0·1 ha in tropical forests and 21 – 48 species/0·1 ha in temperate forests. Their number would be 0·0 – 10·0 species/0·1 ha in arctic regions. Such a correlation occurs also in case of other taxonomic groups like ants, butterflies, birds, etc.\nBased on the above information and graph, answer the following questions :\n(a) What does the graph depict ?\n(b) With the help of graph, show the species-area relationship for a wide variety of taxa in a forest. Write an equation that shows this relationship on a logarithm scale.\n(c) (i) Explain the correlation between latitudinal gradient and number of plant species.\nOR\n(c) (ii) Tropics are considered to be more stable where species continue to flourish and evolve undisturbed for millions of years. Give any two reasons.",
+    "questionText": "Biodiversity shows latitudinal and altitudinal gradients. There is little biodiversity at poles. It increases in temperate areas but reaches the maximum in tropics (latitudinal range of 23·5° N to 23·5° S). It is because the tropical rainforests have favourable environmental conditions not only for speciation, but also for supporting both variety and number of organisms. Harsh conditions exist in temperate areas during the cold season only. Number of vascular species is 118 – 236/0·1 ha in tropical forests and 21 – 48 species/0·1 ha in temperate forests. Their number would be 0·0 – 10·0 species/0·1 ha in arctic regions. Such a correlation occurs also in case of other taxonomic groups like ants, butterflies, birds, etc.\nBased on the above information and graph, answer the following questions :\n(a) What does the graph depict ?\n(b) With the help of graph, show the species-area relationship for a wide variety of taxa in a forest. Write an equation that shows this relationship on a logarithm scale.\n(c) Explain the correlation between latitudinal gradient and number of plant species.",
     "solutionSteps": [
       "[1 mark] (a) The number of ant species falls as northern latitude increases from 0° to 80°: the latitudinal gradient of biodiversity.",
       "[1 mark] (b) Diagram: species richness against area, a curve that rises and levels off (rectangular hyperbola).",
       "[1 mark] (b) log S = log C + Z log A (S species richness, A area, Z slope, C y-intercept).",
-      "[½ mark] (c) (i) Plant species are most numerous at low latitudes. OR (ii) Tropical latitudes remained undisturbed for millions of years.",
-      "[½ mark] (c) (i) Their number decreases towards the poles. OR (ii) Tropics are less seasonal and constant, with more solar energy and productivity."
+      "[½ mark] (c) Plant species are most numerous at low latitudes.",
+      "[½ mark] (c) Their number decreases towards the poles."
     ],
-    "finalAnswer": "Latitudinal gradient; log S = log C + Z log A; species decrease from tropics to poles",
+    "finalAnswer": "(a) Latitudinal gradient. (b) log S = log C + Z log A. (c) Plant species decrease from the tropics to the poles.",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "graph of the number of ant species against northern latitude",
+    "solutionFigureSpec": "Species-area relationship (NCERT Class 12 Biology, Ch 13): species richness on the y-axis, area on the x-axis, rectangular hyperbola."
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Biodiversity shows latitudinal and altitudinal gradients. There is little biodiversity at poles. It increases in temperate areas but reaches the maximum in tropics (latitudinal range of 23·5° N to 23·5° S). It is because the tropical rainforests have favourable environmental conditions not only for speciation, but also for supporting both variety and number of organisms. Harsh conditions exist in temperate areas during the cold season only. Number of vascular species is 118 – 236/0·1 ha in tropical forests and 21 – 48 species/0·1 ha in temperate forests. Their number would be 0·0 – 10·0 species/0·1 ha in arctic regions. Such a correlation occurs also in case of other taxonomic groups like ants, butterflies, birds, etc.\nBased on the above information and graph, answer the following questions :\n(a) What does the graph depict ?\n(b) With the help of graph, show the species-area relationship for a wide variety of taxa in a forest. Write an equation that shows this relationship on a logarithm scale.\n(c) Tropics are considered to be more stable where species continue to flourish and evolve undisturbed for millions of years. Give any two reasons.",
+    "solutionSteps": [
+      "[1 mark] (a) The number of ant species falls as northern latitude increases from 0° to 80°: the latitudinal gradient of biodiversity.",
+      "[1 mark] (b) Diagram: species richness against area, a curve that rises and levels off (rectangular hyperbola).",
+      "[1 mark] (b) log S = log C + Z log A (S species richness, A area, Z slope, C y-intercept).",
+      "[½ mark] (c) Tropical latitudes remained undisturbed for millions of years.",
+      "[½ mark] (c) Tropics are less seasonal and constant, with more solar energy and productivity."
+    ],
+    "finalAnswer": "(a) Latitudinal gradient. (b) log S = log C + Z log A. (c) Undisturbed for millions of years; less seasonal, more solar energy.",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/S/1",
@@ -936,7 +1017,7 @@ export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2026 · 57/2/1 · Q20 OR"
   },
   {
-    "id": "C12B-PYQ-2026-57-3-1-30",
+    "id": "C12B-PYQ-2026-57-3-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-biodiversity-and-its-conservation",
@@ -946,14 +1027,40 @@ export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow :\nIndia is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) (i) Write two features of Biodiversity hotspots.\nOR\n(c) (ii) To which category do sacred groves belong and how do they help in bio-conservation?",
+    "questionText": "Read the following passage and answer the questions that follow :\nIndia is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) Write two features of Biodiversity hotspots.",
     "solutionSteps": [
       "[1 mark] (a) Wildlife sanctuaries conserve the highest number of species (½); this is in situ conservation (½).",
       "[1 mark] (b) Zoological parks and botanical gardens are the opposite (ex situ) methods.",
       "[1 mark] (b) Any one difference: in situ conservation protects the whole ecosystem, and so biodiversity at all levels, in the natural habitat; ex situ conservation takes threatened animals or plants out of their natural habitat to special settings where they are protected and given special care.",
-      "[1 mark] (c)(i) Biodiversity hotspots have a high level of species richness and a high degree of endemism. OR (c)(ii) Sacred groves belong to in situ conservation: tracts of forest were set aside and all trees and wildlife within were venerated and given total protection."
+      "[1 mark] (c) Biodiversity hotspots have a high level of species richness and a high degree of endemism."
     ],
-    "finalAnswer": "(a) Wildlife sanctuaries, in situ. (b) Zoos and botanical gardens, ex situ. (c) Hotspots: high richness and endemism / sacred groves: in situ protection.",
+    "finalAnswer": "(a) Wildlife sanctuaries, in situ. (b) Zoos and botanical gardens, ex situ. (c) High species richness and endemism.",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2026 · 57/3/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "bar graph \"Species Conserved under Different Biodiversity Conservation Methods\": National Parks 1100, Wildlife Sanctuaries 2500, Biosphere Reserves 1200, Zoological Parks 990, Botanical Gardens 1100"
+  },
+  {
+    "id": "C12B-PYQ-2026-57-3-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow :\nIndia is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) To which category do sacred groves belong and how do they help in bio-conservation?",
+    "solutionSteps": [
+      "[1 mark] (a) Wildlife sanctuaries conserve the highest number of species (½); this is in situ conservation (½).",
+      "[1 mark] (b) Zoological parks and botanical gardens are the opposite (ex situ) methods.",
+      "[1 mark] (b) Any one difference: in situ conservation protects the whole ecosystem, and so biodiversity at all levels, in the natural habitat; ex situ conservation takes threatened animals or plants out of their natural habitat to special settings where they are protected and given special care.",
+      "[1 mark] (c) Sacred groves belong to in situ conservation: tracts of forest were set aside and all trees and wildlife within were venerated and given total protection."
+    ],
+    "finalAnswer": "(a) Wildlife sanctuaries, in situ. (b) Zoos and botanical gardens, ex situ. (c) In situ conservation: total protection of the grove.",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "57/3/1",

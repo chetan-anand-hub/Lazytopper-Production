@@ -860,7 +860,7 @@ export const C12B_MICROBES_IN_HUMAN_WELFARE_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q13"
   },
   {
-    "id": "C12B-PYQ-2025-57-7-1-29",
+    "id": "C12B-PYQ-2025-57-7-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-microbes-in-human-welfare",
@@ -870,13 +870,38 @@ export const C12B_MICROBES_IN_HUMAN_WELFARE_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) (i) What changes take place in the settling tank?\nOR\n(c) (ii) How is BOD related to organic matter present in the water?",
+    "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) What changes take place in the settling tank?",
     "solutionSteps": [
       "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
       "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
-      "[1 mark] (c)(i) The bacterial flocs settle down to form activated sludge. OR (c)(ii) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential."
+      "[1 mark] (c) The bacterial flocs settle down to form activated sludge."
     ],
-    "finalAnswer": "Sewage treatment; air grows aerobic flocs; flocs settle as activated sludge / higher BOD means more organic matter.",
+    "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) Flocs settle as activated sludge.",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge"
+  },
+  {
+    "id": "C12B-PYQ-2025-57-7-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) How is BOD related to organic matter present in the water?",
+    "solutionSteps": [
+      "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
+      "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
+      "[1 mark] (c) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential."
+    ],
+    "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) The higher the BOD, the more the organic matter.",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/7/1",
@@ -1314,7 +1339,7 @@ export const C12B_MICROBES_IN_HUMAN_WELFARE_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q7"
   },
   {
-    "id": "C12B-PYQ-2026-COMPTT-57-7-1-30",
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-microbes-in-human-welfare",
@@ -1324,16 +1349,44 @@ export const C12B_MICROBES_IN_HUMAN_WELFARE_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Read the following passage and answer the questions that follow :\nSewage is generated in large quantities in the urban areas. It is treated in sewage treatment-plants (STPs) to make it less polluted before discharging into any natural water body. Observe the flow chart given below and answer the questions that follow :\n(a) Name the two products obtained after primary treatment of sewage.\n(b) What happens to the activated sludge when it is passed into an anaerobic sludge digester ? Explain.\n(c) (i) Name the two groups of microbes present in the primary effluent after it is passed into large aeration tanks.\nOR\n(c) (ii) Define BOD. What happens to the BOD when organic matter present in the wastewater increases ?",
+    "questionText": "Read the following passage and answer the questions that follow :\nSewage is generated in large quantities in the urban areas. It is treated in sewage treatment-plants (STPs) to make it less polluted before discharging into any natural water body. Observe the flow chart given below and answer the questions that follow :\n(a) Name the two products obtained after primary treatment of sewage.\n(b) What happens to the activated sludge when it is passed into an anaerobic sludge digester ? Explain.\n(c) Name the two groups of microbes present in the primary effluent after it is passed into large aeration tanks.",
     "solutionSteps": [
       "[½ mark] (a) Primary sludge.",
       "[½ mark] (a) Primary effluent.",
       "[1 mark] (b) Anaerobic bacteria digest the bacteria and fungi (flocs) in the sludge.",
       "[1 mark] (b) A mixture of gases, methane, hydrogen sulphide and CO₂ (biogas), is produced and can be used as a source of energy.",
-      "[½ mark] (c) (i) Aerobic bacteria. OR (ii) BOD is the oxygen needed by bacteria to oxidise the organic matter in one litre of water.",
-      "[½ mark] (c) (i) Fungi. OR (ii) BOD increases."
+      "[½ mark] (c) Aerobic bacteria.",
+      "[½ mark] (c) Fungi."
     ],
-    "finalAnswer": "Primary sludge and effluent; anaerobic digestion gives biogas; aerobic bacteria and fungi (or BOD rises)",
+    "finalAnswer": "(a) Primary sludge and primary effluent. (b) Anaerobic digestion gives biogas. (c) Aerobic bacteria and fungi.",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "flow chart: Primary effluent is passed into large aeration tank → Effluent is passed into settling tank to form the sediment (activated sludge)"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nSewage is generated in large quantities in the urban areas. It is treated in sewage treatment-plants (STPs) to make it less polluted before discharging into any natural water body. Observe the flow chart given below and answer the questions that follow :\n(a) Name the two products obtained after primary treatment of sewage.\n(b) What happens to the activated sludge when it is passed into an anaerobic sludge digester ? Explain.\n(c) Define BOD. What happens to the BOD when organic matter present in the wastewater increases ?",
+    "solutionSteps": [
+      "[½ mark] (a) Primary sludge.",
+      "[½ mark] (a) Primary effluent.",
+      "[1 mark] (b) Anaerobic bacteria digest the bacteria and fungi (flocs) in the sludge.",
+      "[1 mark] (b) A mixture of gases, methane, hydrogen sulphide and CO₂ (biogas), is produced and can be used as a source of energy.",
+      "[½ mark] (c) BOD is the oxygen needed by bacteria to oxidise the organic matter in one litre of water.",
+      "[½ mark] (c) BOD increases."
+    ],
+    "finalAnswer": "(a) Primary sludge and primary effluent. (b) Anaerobic digestion gives biogas. (c) Oxygen needed to oxidise the organic matter; BOD rises.",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "57/7/1",

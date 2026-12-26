@@ -78,7 +78,7 @@ export const NOT_LABELS: Record<string, readonly [string, string]> = {
   "C12B-PYQ-2026-57-2-1-24": ["wall", "'wall layers' is the group name of the four layers, each labelled"],
   "C12B-CFPQ1-032": ["corner", "the place of each pollen sac; the four corners are drawn"],
   "C12B-CFPQ1-057": ["outer layer group", "'outer layer of cells' is the trophoblast and 'inner group of cells' is the inner cell mass, which is labelled"],
-  "C12B-PYQ-2023-57-1-1-29": ["inactivate", "drawn as the inactive repressor with the inducer bound to it"],
+  "C12B-PYQ-2023-57-1-1-29B": ["inactivate", "drawn as the inactive repressor with the inducer bound to it"],
   "C12B-PYQ-2024-57-2-1-32B": ["gene sequence", "'gene sequence p, i, p, o, z, y, a': the seven genes are drawn and lettered"],
   "C12B-PYQ-2025-57-1-1-33B": ["gene inactivate transcribe translated", "drawn as the lettered gene i, the inactive repressor, and the arrows Transcription and Translation"],
   "C12B-PYQ-2026-57-4-1-23": ["end polarity", "the ends and the polarity are drawn as 5′ and 3′"],

@@ -278,7 +278,7 @@ export const C12B_HUMAN_REPRODUCTION_SQP: C12BRow[] = [
     "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q13"
   },
   {
-    "id": "C12B-SQP-2026-27-29",
+    "id": "C12B-SQP-2026-27-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-human-reproduction",
@@ -288,14 +288,36 @@ export const C12B_HUMAN_REPRODUCTION_SQP: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Madhuri, a 17-year-old girl, has been experiencing irregular periods for the past one year. Sometimes, her cycles are as short as 20 days and sometimes as long as 45 days. She occasionally has very heavy bleeding that lasts over a week, causing fatigue and weakness. A doctor reviews her menstrual diary and explains that these changes can be linked to hormonal fluctuations in the hypothalamic-pituitary-ovarian (HPO) axis. He shows Madhuri the lack of a clear ovulation peak and low progesterone levels in her recent cycles.\nA. Madhuri experiences heavy bleeding lasting over a week causing fatigue. What possible complication could arise from this condition? (1)\nB. Examine how the absence of a distinct LH (luteinizing hormone) surge in the menstrual cycle might explain both the irregularity and heaviness of Madhuri's periods. (2)\nAttempt either subpart C or D.\nC. Madhuri's cycles vary between 20 and 45 days. What might this irregularity indicate about her ovarian function? (1)\nOR\nD. If a doctor suspects hypothalamic-pituitary dysfunction in Madhuri, which hormone secretion pattern would you expect to be disrupted? (1)",
+    "questionText": "Madhuri, a 17-year-old girl, has been experiencing irregular periods for the past one year. Sometimes, her cycles are as short as 20 days and sometimes as long as 45 days. She occasionally has very heavy bleeding that lasts over a week, causing fatigue and weakness. A doctor reviews her menstrual diary and explains that these changes can be linked to hormonal fluctuations in the hypothalamic-pituitary-ovarian (HPO) axis. He shows Madhuri the lack of a clear ovulation peak and low progesterone levels in her recent cycles.\nA. Madhuri experiences heavy bleeding lasting over a week causing fatigue. What possible complication could arise from this condition? (1)\nB. Examine how the absence of a distinct LH (luteinizing hormone) surge in the menstrual cycle might explain both the irregularity and heaviness of Madhuri's periods. (2)\nC. Madhuri's cycles vary between 20 and 45 days. What might this irregularity indicate about her ovarian function? (1)",
     "solutionSteps": [
       "[1 mark] A. Anaemia due to excessive blood loss.",
       "[1 mark] B. Without a distinct LH surge, ovulation may not occur, so no corpus luteum forms to secrete progesterone.",
       "[1 mark] B. The endometrial lining grows excessively under unopposed estrogen and is then unpredictably or heavily shed, causing irregular and heavy periods.",
-      "[1 mark] C. It suggests lack of ovulation due to hormonal imbalance affecting ovarian function. OR D. GnRH secretion from the hypothalamus and the subsequent LH/FSH secretion from the pituitary would be disrupted."
+      "[1 mark] C. It suggests lack of ovulation due to hormonal imbalance affecting ovarian function."
     ],
-    "finalAnswer": "A. Anaemia. B. No LH surge: no ovulation, no corpus luteum, low progesterone, so the lining sheds irregularly and heavily. C. Lack of ovulation OR D. GnRH and LH/FSH secretion.",
+    "finalAnswer": "A. Anaemia. B. No LH surge: no ovulation, no corpus luteum, low progesterone, so the lining sheds irregularly and heavily. C. Lack of ovulation.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q29"
+  },
+  {
+    "id": "C12B-SQP-2026-27-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-human-reproduction",
+    "subtopic": "Menstrual cycle",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Madhuri, a 17-year-old girl, has been experiencing irregular periods for the past one year. Sometimes, her cycles are as short as 20 days and sometimes as long as 45 days. She occasionally has very heavy bleeding that lasts over a week, causing fatigue and weakness. A doctor reviews her menstrual diary and explains that these changes can be linked to hormonal fluctuations in the hypothalamic-pituitary-ovarian (HPO) axis. He shows Madhuri the lack of a clear ovulation peak and low progesterone levels in her recent cycles.\nA. Madhuri experiences heavy bleeding lasting over a week causing fatigue. What possible complication could arise from this condition? (1)\nB. Examine how the absence of a distinct LH (luteinizing hormone) surge in the menstrual cycle might explain both the irregularity and heaviness of Madhuri's periods. (2)\nC. If a doctor suspects hypothalamic-pituitary dysfunction in Madhuri, which hormone secretion pattern would you expect to be disrupted? (1)",
+    "solutionSteps": [
+      "[1 mark] A. Anaemia due to excessive blood loss.",
+      "[1 mark] B. Without a distinct LH surge, ovulation may not occur, so no corpus luteum forms to secrete progesterone.",
+      "[1 mark] B. The endometrial lining grows excessively under unopposed estrogen and is then unpredictably or heavily shed, causing irregular and heavy periods.",
+      "[1 mark] C. GnRH secretion from the hypothalamus and the subsequent LH/FSH secretion from the pituitary would be disrupted."
+    ],
+    "finalAnswer": "A. Anaemia. B. No LH surge: no ovulation, no corpus luteum, low progesterone, so the lining sheds irregularly and heavily. C. GnRH and LH/FSH secretion.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q29"
   }

@@ -736,7 +736,7 @@ export const C12B_EVOLUTION_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/4/1 · Q7"
   },
   {
-    "id": "C12B-PYQ-2025-57-4-1-29",
+    "id": "C12B-PYQ-2025-57-4-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-evolution",
@@ -746,14 +746,38 @@ export const C12B_EVOLUTION_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nThe most convincing evidence to trace evolutionary relationships between humans and different groups of animals come from the basic similarities seen at the molecular level. Study the table given below that depicts the number of amino acid differences between the haemoglobin polypeptide of few animals with that of humans and answer the questions that follow.\nS.No. | Animal | No. of amino acid differences in haemoglobin with that of humans\n1. | Macaque | 08\n2. | Dog | 32\n3. | Bird | 45\n4. | Frog | 67\n5. | Lamprey | 125\n(a) To which category of evolution (Divergent or Convergent) do the following evolutionary relationships belong to :\n(i) Humans and Macaque\n(ii) Humans and Frog\n(b) What do the biochemical similarities in haemoglobin suggest about the evolutionary relationship between humans, frog and lamprey?\n(c) (i) Which one of the two – lampreys’ or macaques’ evolution is more closely related to humans and why?\nOR\n(c) (ii) Which one of the two – frogs’ or dogs’ evolution is more closely related to humans and why?",
+    "questionText": "Read the following passage and answer the questions that follow.\nThe most convincing evidence to trace evolutionary relationships between humans and different groups of animals come from the basic similarities seen at the molecular level. Study the table given below that depicts the number of amino acid differences between the haemoglobin polypeptide of few animals with that of humans and answer the questions that follow.\nS.No. | Animal | No. of amino acid differences in haemoglobin with that of humans\n1. | Macaque | 08\n2. | Dog | 32\n3. | Bird | 45\n4. | Frog | 67\n5. | Lamprey | 125\n(a) To which category of evolution (Divergent or Convergent) do the following evolutionary relationships belong to :\n(i) Humans and Macaque\n(ii) Humans and Frog\n(b) What do the biochemical similarities in haemoglobin suggest about the evolutionary relationship between humans, frog and lamprey?\n(c) Which one of the two – lampreys’ or macaques’ evolution is more closely related to humans and why?",
     "solutionSteps": [
       "[½ mark] (a)(i) Humans and macaque: divergent evolution.",
       "[½ mark] (a)(ii) Humans and frog: divergent evolution.",
       "[1 mark] (b) The biochemical similarities in haemoglobin suggest common ancestry.",
-      "[2 marks] (c)(i) Macaque is more closely related to humans than lamprey (1), because it has fewer amino acid differences / more biochemical similarity in haemoglobin (1). OR (c)(ii) Dog is more closely related to humans than frog (1), because it has fewer amino acid differences (1)."
+      "[2 marks] (c) Macaque is more closely related to humans than lamprey (1), because it has fewer amino acid differences / more biochemical similarity in haemoglobin (1)."
     ],
-    "finalAnswer": "(a) Divergent. (b) Common ancestry. (c) Macaque / dog, fewer differences.",
+    "finalAnswer": "(a) Divergent. (b) Common ancestry. (c) Macaque, fewer differences.",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2025 · 57/4/1 · Q29"
+  },
+  {
+    "id": "C12B-PYQ-2025-57-4-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Biological evolution and its evidences",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nThe most convincing evidence to trace evolutionary relationships between humans and different groups of animals come from the basic similarities seen at the molecular level. Study the table given below that depicts the number of amino acid differences between the haemoglobin polypeptide of few animals with that of humans and answer the questions that follow.\nS.No. | Animal | No. of amino acid differences in haemoglobin with that of humans\n1. | Macaque | 08\n2. | Dog | 32\n3. | Bird | 45\n4. | Frog | 67\n5. | Lamprey | 125\n(a) To which category of evolution (Divergent or Convergent) do the following evolutionary relationships belong to :\n(i) Humans and Macaque\n(ii) Humans and Frog\n(b) What do the biochemical similarities in haemoglobin suggest about the evolutionary relationship between humans, frog and lamprey?\n(c) Which one of the two – frogs’ or dogs’ evolution is more closely related to humans and why?",
+    "solutionSteps": [
+      "[½ mark] (a)(i) Humans and macaque: divergent evolution.",
+      "[½ mark] (a)(ii) Humans and frog: divergent evolution.",
+      "[1 mark] (b) The biochemical similarities in haemoglobin suggest common ancestry.",
+      "[2 marks] (c) Dog is more closely related to humans than frog (1), because it has fewer amino acid differences (1)."
+    ],
+    "finalAnswer": "(a) Divergent. (b) Common ancestry. (c) Dog, fewer differences.",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/4/1",
@@ -791,7 +815,7 @@ export const C12B_EVOLUTION_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/5/1 · Q7"
   },
   {
-    "id": "C12B-PYQ-2025-57-5-1-29",
+    "id": "C12B-PYQ-2025-57-5-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-evolution",
@@ -801,15 +825,40 @@ export const C12B_EVOLUTION_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Highly conserved proteins such as Haemoglobin and Cytochrome-C provide the best biochemical evidences to trace evolutionary relationships between different groups. Cytochrome-C is formed of 104 amino acids. Cytochrome-C is the respiratory pigment present in all eukaryotic cells. It has evolved at a constant rate during evolution. In chimpanzees and humans, Cytochrome-C genes are identical. The given data shows the evolution of the Cytochrome-C gene in different mammals from kangaroos, cows, rodents to humans :\nGroups | Nucleotide substitution in the gene of Cytochrome-C | Millions of years ago\nHuman/Kangaroo | 100 | 125 mya\nHuman/Cow | 75 | 120 mya\nHuman/Rodent | 60 | 75 mya\n(a) Select the correct option for the time of separation of two groups and the number of nucleotide substitutions in the gene of Cytochrome-C :\nOptions | Time of separation of two groups during evolution | Number of nucleotide substitutions\n(i) | Lesser | Greater\n(ii) | Greater | Lesser\n(iii) | Greater | Greater\n(b) What do you infer about the type of evolution (convergent or divergent) for the given pair of groups and why?\n(i) Human and Kangaroo\n(ii) Human and Rodent\n(c) (i) Define convergent evolution.\nOR\n(c) (ii) Define divergent evolution.",
+    "questionText": "Highly conserved proteins such as Haemoglobin and Cytochrome-C provide the best biochemical evidences to trace evolutionary relationships between different groups. Cytochrome-C is formed of 104 amino acids. Cytochrome-C is the respiratory pigment present in all eukaryotic cells. It has evolved at a constant rate during evolution. In chimpanzees and humans, Cytochrome-C genes are identical. The given data shows the evolution of the Cytochrome-C gene in different mammals from kangaroos, cows, rodents to humans :\nGroups | Nucleotide substitution in the gene of Cytochrome-C | Millions of years ago\nHuman/Kangaroo | 100 | 125 mya\nHuman/Cow | 75 | 120 mya\nHuman/Rodent | 60 | 75 mya\n(a) Select the correct option for the time of separation of two groups and the number of nucleotide substitutions in the gene of Cytochrome-C :\nOptions | Time of separation of two groups during evolution | Number of nucleotide substitutions\n(i) | Lesser | Greater\n(ii) | Greater | Lesser\n(iii) | Greater | Greater\n(b) What do you infer about the type of evolution (convergent or divergent) for the given pair of groups and why?\n(i) Human and Kangaroo\n(ii) Human and Rodent\n(c) Define convergent evolution.",
     "solutionSteps": [
       "[1 mark] (a) Option (iii): greater time of separation, greater number of nucleotide substitutions.",
       "[½ mark] (b)(i) Human and kangaroo: divergent evolution.",
       "[½ mark] (b)(ii) Human and rodent: divergent evolution.",
       "[1 mark] (b) Both indicate common ancestry, as in both cases cytochrome C is the respiratory pigment.",
-      "[1 mark] (c)(i) Convergent evolution: different structures evolving for the same function and hence having similarity. OR (c)(ii) Divergent evolution: the same structure developing along different directions due to adaptations to different needs."
+      "[1 mark] (c) Convergent evolution: different structures evolving for the same function and hence having similarity."
     ],
-    "finalAnswer": "(iii); both divergent (common ancestry); definitions of convergent / divergent evolution.",
+    "finalAnswer": "(a) Option (iii). (b) Both divergent (common ancestry). (c) Different structures evolving for the same function.",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2025 · 57/5/1 · Q29"
+  },
+  {
+    "id": "C12B-PYQ-2025-57-5-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Biological evolution and its evidences",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Highly conserved proteins such as Haemoglobin and Cytochrome-C provide the best biochemical evidences to trace evolutionary relationships between different groups. Cytochrome-C is formed of 104 amino acids. Cytochrome-C is the respiratory pigment present in all eukaryotic cells. It has evolved at a constant rate during evolution. In chimpanzees and humans, Cytochrome-C genes are identical. The given data shows the evolution of the Cytochrome-C gene in different mammals from kangaroos, cows, rodents to humans :\nGroups | Nucleotide substitution in the gene of Cytochrome-C | Millions of years ago\nHuman/Kangaroo | 100 | 125 mya\nHuman/Cow | 75 | 120 mya\nHuman/Rodent | 60 | 75 mya\n(a) Select the correct option for the time of separation of two groups and the number of nucleotide substitutions in the gene of Cytochrome-C :\nOptions | Time of separation of two groups during evolution | Number of nucleotide substitutions\n(i) | Lesser | Greater\n(ii) | Greater | Lesser\n(iii) | Greater | Greater\n(b) What do you infer about the type of evolution (convergent or divergent) for the given pair of groups and why?\n(i) Human and Kangaroo\n(ii) Human and Rodent\n(c) Define divergent evolution.",
+    "solutionSteps": [
+      "[1 mark] (a) Option (iii): greater time of separation, greater number of nucleotide substitutions.",
+      "[½ mark] (b)(i) Human and kangaroo: divergent evolution.",
+      "[½ mark] (b)(ii) Human and rodent: divergent evolution.",
+      "[1 mark] (b) Both indicate common ancestry, as in both cases cytochrome C is the respiratory pigment.",
+      "[1 mark] (c) Divergent evolution: the same structure developing along different directions due to adaptations to different needs."
+    ],
+    "finalAnswer": "(a) Option (iii). (b) Both divergent (common ancestry). (c) The same structure developing in different directions for different needs.",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/5/1",

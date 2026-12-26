@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="236" viewBox="0 0 420 236" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>The lac operon in the absence of inducer (switched off)</title>
+<desc>Genes p, i, p, o, z, y and a in a row. The i gene gives repressor mRNA and the repressor. The repressor binds the operator, so RNA polymerase cannot transcribe z, y and a and no lac mRNA is made.</desc>
+<rect width="420" height="236" fill="#ffffff"/>
+<path d="M 24 66 H 50 V 92 H 24 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 50 66 H 112 V 92 H 50 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 112 66 H 140 V 92 H 112 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 140 66 H 168 V 92 H 140 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 168 66 H 260 V 92 H 168 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 260 66 H 312 V 92 H 260 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 312 66 H 346 V 92 H 312 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 132 58 C 132 59.83 131.09 61.91 129.59 63.5 C 128.09 65.09 125.6 66.61 123 67.53 C 120.4 68.44 117 69 114 69 C 111 69 107.6 68.44 105 67.53 C 102.4 66.61 99.91 65.09 98.41 63.5 C 96.91 61.91 96 59.83 96 58 C 96 56.17 96.91 54.09 98.41 52.5 C 99.91 50.91 102.4 49.39 105 48.47 C 107.6 47.56 111 47 114 47 C 117 47 120.4 47.56 123 48.47 C 125.6 49.39 128.09 50.91 129.59 52.5 C 131.09 54.09 132 56.17 132 58 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 137 58 C 137 54.5 141.33 49.17 145 47 C 148.67 44.83 154.33 45 159 45 C 163.67 45 169.33 44.83 173 47 C 176.67 49.17 181 54.5 181 58 C 181 61.5 175.67 66.5 173 68 C 170.33 69.5 167.33 68.33 165 67 C 162.67 65.67 161 60 159 60 C 157 60 155.33 65.67 153 67 C 150.67 68.33 147.67 69.5 145 68 C 142.33 66.5 137 61.5 137 58 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="108" y1="38" x2="112" y2="56" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="112" cy="56" r="1.7" fill="#111111"/>
+<line x1="196" y1="50" x2="171" y2="56" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="171" cy="56" r="1.7" fill="#111111"/>
+<line x1="81" y1="92" x2="81" y2="114" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="81,114 77.4,106 84.6,106" fill="#111111"/>
+<path d="M 41 124 C 41.56 124.59 43.22 126.7 44.33 127.54 C 45.44 128.37 46.56 129 47.67 129 C 48.78 129 49.89 128.37 51 127.54 C 52.11 126.7 53.22 125.18 54.33 124 C 55.44 122.82 56.56 121.3 57.67 120.46 C 58.78 119.63 59.89 119 61 119 C 62.11 119 63.22 119.63 64.33 120.46 C 65.44 121.3 66.56 122.82 67.67 124 C 68.78 125.18 69.89 126.7 71 127.54 C 72.11 128.37 73.22 129 74.33 129 C 75.44 129 76.56 128.37 77.67 127.54 C 78.78 126.7 79.89 125.18 81 124 C 82.11 122.82 83.22 121.3 84.33 120.46 C 85.44 119.63 86.56 119 87.67 119 C 88.78 119 89.89 119.63 91 120.46 C 92.11 121.3 93.22 122.82 94.33 124 C 95.44 125.18 96.56 126.7 97.67 127.54 C 98.78 128.37 99.89 129 101 129 C 102.11 129 103.22 128.37 104.33 127.54 C 105.44 126.7 106.56 125.18 107.67 124 C 108.78 122.82 109.89 121.3 111 120.46 C 112.11 119.63 113.22 119 114.33 119 C 115.44 119 116.56 119.63 117.67 120.46 C 118.78 121.3 120.44 123.41 121 124" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="81" y1="154" x2="81" y2="176" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="81,176 77.4,168 84.6,168" fill="#111111"/>
+<path d="M 59 192 C 59 188.5 63.33 183.17 67 181 C 70.67 178.83 76.33 179 81 179 C 85.67 179 91.33 178.83 95 181 C 98.67 183.17 103 188.5 103 192 C 103 195.5 97.67 200.5 95 202 C 92.33 203.5 89.33 202.33 87 201 C 84.67 199.67 83 194 81 194 C 79 194 77.33 199.67 75 201 C 72.67 202.33 69.67 203.5 67 202 C 64.33 200.5 59 195.5 59 192 Z" fill="#5b6572" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="105,191 154,191 154,102" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="154,95 157.6,103 150.4,103" fill="#111111"/>
+<text x="24" y="18" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">In absence of inducer (switched off)</text>
+<text x="37" y="84" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p</text>
+<text x="81" y="84" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i</text>
+<text x="126" y="84" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p</text>
+<text x="154" y="84" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">o</text>
+<text x="214" y="84" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z</text>
+<text x="286" y="84" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y</text>
+<text x="329" y="84" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">a</text>
+<text x="104" y="42.5" font-size="12.5" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">RNA polymerase</text>
+<text x="200" y="54.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Repressor bound to the operator</text>
+<text x="81" y="148" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Repressor mRNA</text>
+<text x="81" y="222" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Repressor</text>
+<text x="168" y="124" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">The repressor binds the operator</text>
+<text x="168" y="138.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">region (o) and prevents RNA</text>
+<text x="168" y="153" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">polymerase from transcribing</text>
+<text x="168" y="167.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">the operon: no lac mRNA</text>
+</svg>

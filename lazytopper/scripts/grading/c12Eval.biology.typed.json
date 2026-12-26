@@ -102,7 +102,7 @@
    "qNumber": 9
   },
   {
-   "questionId": "C12B-SQP-2024-25-29",
+   "questionId": "C12B-SQP-2024-25-29A",
    "studentAnswer": "A. q² = 0.4, so 40% beetles are red and q = 0.63\nB. p + q = 1\np = 1 − 0.63 = 0.47\n2pq = 2 × 0.47 × 0.63 = 0.59 = 59%\nC. p² = 0.47 × 0.47 = 0.22",
    "expected": {
     "marks": 3,
@@ -115,7 +115,7 @@
    "qNumber": 10
   },
   {
-   "questionId": "C12B-SQP-2024-25-29",
+   "questionId": "C12B-SQP-2024-25-29A",
    "studentAnswer": "A. q² = 0.4 = 40%, q = 0.63\nB. p = 1 − 0.63 = 0.37\nHeterozygous = pq = 0.37 × 0.63 = 0.23 = 23%\nC. p² = 0.37 × 0.37 = 0.14",
    "expected": {
     "marks": 3

@@ -1462,7 +1462,7 @@ export const C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q6"
   },
   {
-    "id": "C12B-PYQ-2025-57-7-1-30",
+    "id": "C12B-PYQ-2025-57-7-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
@@ -1472,14 +1472,40 @@ export const C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) (i) State one advantage and one disadvantage of the process occurring in Figure B.\nOR\n(c) (ii) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.",
+    "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) State one advantage and one disadvantage of the process occurring in Figure B.",
     "solutionSteps": [
       "[½ mark] (a) Figure A: geitonogamy.",
       "[½ mark] (a) Figure B: autogamy.",
       "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
-      "[1 mark] (c)(i) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½). OR (c)(ii) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½)."
+      "[1 mark] (c) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½)."
     ],
-    "finalAnswer": "Geitonogamy and autogamy; synchrony and closeness of anther and stigma; assured seeds but no variation.",
+    "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Assured seeds but no variation.",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower"
+  },
+  {
+    "id": "C12B-PYQ-2025-57-7-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.",
+    "solutionSteps": [
+      "[½ mark] (a) Figure A: geitonogamy.",
+      "[½ mark] (a) Figure B: autogamy.",
+      "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
+      "[1 mark] (c) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½)."
+    ],
+    "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Viola, Oxalis or Commelina: some flowers never open.",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/7/1",

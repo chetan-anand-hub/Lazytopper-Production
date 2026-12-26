@@ -83,24 +83,24 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 | A (1 mark) | 930 | 175 | 175 | 151 |
 | B (2 marks) | 494 | 159 | 318 | 13 |
 | C (3 marks) | 530 | 140 | 420 | 20 |
-| D (4 marks) | 68 | 62 | 248 | 12 |
+| D (4 marks) | 113 | 105 | 420 | 13 |
 | E (5 marks) | 340 | 95 | 475 | 12 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
-| Sexual Reproduction in Flowering Plants | VI | 214 | 46 | 108 |
-| Human Reproduction | VI | 185 | 31 | 91 |
+| Sexual Reproduction in Flowering Plants | VI | 216 | 48 | 116 |
+| Human Reproduction | VI | 188 | 34 | 103 |
 | Reproductive Health | VI | 117 | 21 | 66 |
-| Principles of Inheritance and Variation | VII | 219 | 104 | 269 |
-| Molecular Basis of Inheritance | VII | 258 | 84 | 189 |
-| Evolution | VII | 169 | 56 | 132 |
-| Human Health and Diseases | VIII | 238 | 57 | 156 |
-| Microbes in Human Welfare | VIII | 167 | 35 | 84 |
-| Biotechnology - Principles and Processes | IX | 204 | 65 | 177 |
+| Principles of Inheritance and Variation | VII | 223 | 108 | 285 |
+| Molecular Basis of Inheritance | VII | 263 | 89 | 209 |
+| Evolution | VII | 172 | 59 | 144 |
+| Human Health and Diseases | VIII | 250 | 67 | 196 |
+| Microbes in Human Welfare | VIII | 170 | 38 | 96 |
+| Biotechnology - Principles and Processes | IX | 209 | 70 | 197 |
 | Biotechnology and its Applications | IX | 200 | 26 | 79 |
-| Organisms and Populations | X | 118 | 45 | 132 |
+| Organisms and Populations | X | 122 | 49 | 148 |
 | Ecosystem | X | 128 | 37 | 87 |
-| Biodiversity and its Conservation | X | 145 | 24 | 66 |
+| Biodiversity and its Conservation | X | 149 | 28 | 82 |
 
 ## Full papers that can reach the CBQ floor
 

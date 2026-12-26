@@ -14,7 +14,8 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12B-SQP-2026-27-11": 1,
   "C12B-SQP-2026-27-12": 1,
   "C12B-SQP-2026-27-15": 2,
-  "C12B-SQP-2026-27-30": 6,
+  "C12B-SQP-2026-27-30A": 6,
+  "C12B-SQP-2026-27-30B": 6,
 };
 
 export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {};

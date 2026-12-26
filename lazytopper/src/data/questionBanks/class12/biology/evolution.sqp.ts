@@ -119,7 +119,7 @@ export const C12B_EVOLUTION_SQP: C12BRow[] = [
     "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q10"
   },
   {
-    "id": "C12B-SQP-2024-25-29",
+    "id": "C12B-SQP-2024-25-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-evolution",
@@ -129,14 +129,37 @@ export const C12B_EVOLUTION_SQP: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Assuming that within a population of beetles where Hardy Weinberg conditions are met, the colour black (B) is dominant over the colour red (b). 40% of all beetles are red (bb). Given this information, answer the questions below:\nA. What is the frequency of red beetles? (1)\nB. Calculate is the percentage of beetles in the population that are heterozygous. (2)\nAttempt either subpart C or D.\nC. What is the frequency of homozygous dominant individuals? (1)\nOR\nD. Assuming that Hardy Wienberg conditions are met in the beetle population consisting of 1500 beetles. How many beetles would you expect to be black and red in colour respectively? (1)",
+    "questionText": "Assuming that within a population of beetles where Hardy Weinberg conditions are met, the colour black (B) is dominant over the colour red (b). 40% of all beetles are red (bb). Given this information, answer the questions below:\nA. What is the frequency of red beetles? (1)\nB. Calculate is the percentage of beetles in the population that are heterozygous. (2)\nC. What is the frequency of homozygous dominant individuals? (1)",
     "solutionSteps": [
       "[1 mark] A. Frequency of red beetles (bb) = q² = 0.4, i.e. 40% (so the frequency of the allele b is q = √0.4 = 0.63).",
       "[1 mark] B. p + q = 1, so p = 1 − 0.63 = 0.37.",
       "[1 mark] Heterozygous beetles = 2pq = 2 × 0.37 × 0.63 = 0.47, i.e. about 47%.",
-      "[1 mark] C. Frequency of BB = p² = (0.37)² = 0.14. OR D. Red = 1500 × 0.4 = 600; black = 1500 − 600 = 900."
+      "[1 mark] C. Frequency of BB = p² = (0.37)² = 0.14."
     ],
-    "finalAnswer": "A. q² = 0.4 (q = 0.63). B. About 47%. C. 0.14 OR D. 900 black and 600 red.",
+    "finalAnswer": "A. q² = 0.4 (q = 0.63). B. About 47%. C. 0.14.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q29",
+    "keyNote": "Official CBSE key differs: 0.63, which is q, the frequency of the recessive allele, not of red beetles"
+  },
+  {
+    "id": "C12B-SQP-2024-25-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Hardy-Weinberg's principle",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Assuming that within a population of beetles where Hardy Weinberg conditions are met, the colour black (B) is dominant over the colour red (b). 40% of all beetles are red (bb). Given this information, answer the questions below:\nA. What is the frequency of red beetles? (1)\nB. Calculate is the percentage of beetles in the population that are heterozygous. (2)\nC. Assuming that Hardy Wienberg conditions are met in the beetle population consisting of 1500 beetles. How many beetles would you expect to be black and red in colour respectively? (1)",
+    "solutionSteps": [
+      "[1 mark] A. Frequency of red beetles (bb) = q² = 0.4, i.e. 40% (so the frequency of the allele b is q = √0.4 = 0.63).",
+      "[1 mark] B. p + q = 1, so p = 1 − 0.63 = 0.37.",
+      "[1 mark] Heterozygous beetles = 2pq = 2 × 0.37 × 0.63 = 0.47, i.e. about 47%.",
+      "[1 mark] C. Red = 1500 × 0.4 = 600; black = 1500 − 600 = 900."
+    ],
+    "finalAnswer": "A. q² = 0.4 (q = 0.63). B. About 47%. C. 900 black and 600 red.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q29",
     "keyNote": "Official CBSE key differs: 0.63, which is q, the frequency of the recessive allele, not of red beetles"

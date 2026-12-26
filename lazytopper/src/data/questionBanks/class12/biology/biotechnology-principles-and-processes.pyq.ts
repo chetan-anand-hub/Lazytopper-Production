@@ -690,7 +690,7 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "diagramDescription": "three gel electrophoresis set-ups A, B and C: A and B with wells, electrodes and direction of current marked; C showing two groups of bands marked I and II"
   },
   {
-    "id": "C12B-PYQ-2024-57-3-1-29",
+    "id": "C12B-PYQ-2024-57-3-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-biotechnology-principles-and-processes",
@@ -700,18 +700,46 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Read the passage given below and answer the questions that follow.\nIn recombinant DNA technology, restriction enzymes are used as they recognize and cut DNA within a specific recognition sequence. BamH I is one such restriction enzyme which binds at the recognition sequence 5′ G-G-A-T-C-C 3′ and cleaves this sequence between G and G on each strand, whereas Alu I binds at the recognition sequence 5′ A-G-C-T 3′ and cleaves these sequences between G and C on each strand.\n(a) If Alu I is used to cut the given DNA strand, how many DNA fragments would be formed ? Write the sequence of each fragment formed with its polarity.\n5′ C–C–G–T–A–G–C–T–A–T–C–A–G–C–T–G–G 3′\n3′ G–G–C–A–T–C–G–A–T–A–G–T–C–G–A–C–C 5′\n(b) Which one of the two restriction enzymes BamH I or Alu I will preferably be used on the same given DNA strand to make a recombinant DNA molecule and why ?\n(c) After binding to the two strands of the double helix DNA, where specifically does the restriction enzyme act to cut the two strands of DNA ? Write the specific term used for the specific nucleotide sequences of DNA recognised by a restriction endonuclease.\nOR\n(c) Write the specific sequence of DNA segment recognised by the restriction endonuclease EcoRI.",
+    "questionText": "Read the passage given below and answer the questions that follow.\nIn recombinant DNA technology, restriction enzymes are used as they recognize and cut DNA within a specific recognition sequence. BamH I is one such restriction enzyme which binds at the recognition sequence 5′ G-G-A-T-C-C 3′ and cleaves this sequence between G and G on each strand, whereas Alu I binds at the recognition sequence 5′ A-G-C-T 3′ and cleaves these sequences between G and C on each strand.\n(a) If Alu I is used to cut the given DNA strand, how many DNA fragments would be formed ? Write the sequence of each fragment formed with its polarity.\n5′ C–C–G–T–A–G–C–T–A–T–C–A–G–C–T–G–G 3′\n3′ G–G–C–A–T–C–G–A–T–A–G–T–C–G–A–C–C 5′\n(b) Which one of the two restriction enzymes BamH I or Alu I will preferably be used on the same given DNA strand to make a recombinant DNA molecule and why ?\n(c) After binding to the two strands of the double helix DNA, where specifically does the restriction enzyme act to cut the two strands of DNA ? Write the specific term used for the specific nucleotide sequences of DNA recognised by a restriction endonuclease.",
     "solutionSteps": [
       "[½ mark] (a) Three fragments.",
       "[½ mark] (a) 5′-CCGTAG-3′ / 3′-GGCATC-5′; 5′-CTATCAG-3′ / 3′-GATAGTC-5′; 5′-CTGG-3′ / 3′-GACC-5′.",
       "[1 mark] (b) Alu I, because its recognition site is present in the given sequence and the BamH I site is not.",
-      "[1 mark] (c) At the sugar-phosphate backbone. OR (c) 5′-GAATTC-3′ with 1 mark for polarity.",
-      "[1 mark] (c) The sequence is called a palindromic sequence / recognition site / restriction site. OR (c) 3′-CTTAAG-5′, 1 mark for the correct sequence."
+      "[1 mark] (c) At the sugar-phosphate backbone.",
+      "[1 mark] (c) The sequence is called a palindromic sequence / recognition site / restriction site."
     ],
     "authoredStepIdx": [
       1
     ],
-    "finalAnswer": "Three fragments with Alu I; Alu I as BamH I has no site; cuts the sugar-phosphate backbone at a palindromic site (or 5′-GAATTC-3′)",
+    "finalAnswer": "(a) Three fragments with Alu I. (b) Alu I, as BamH I has no site. (c) Sugar-phosphate backbone; palindromic sequence.",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q29"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Restriction enzymes",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the passage given below and answer the questions that follow.\nIn recombinant DNA technology, restriction enzymes are used as they recognize and cut DNA within a specific recognition sequence. BamH I is one such restriction enzyme which binds at the recognition sequence 5′ G-G-A-T-C-C 3′ and cleaves this sequence between G and G on each strand, whereas Alu I binds at the recognition sequence 5′ A-G-C-T 3′ and cleaves these sequences between G and C on each strand.\n(a) If Alu I is used to cut the given DNA strand, how many DNA fragments would be formed ? Write the sequence of each fragment formed with its polarity.\n5′ C–C–G–T–A–G–C–T–A–T–C–A–G–C–T–G–G 3′\n3′ G–G–C–A–T–C–G–A–T–A–G–T–C–G–A–C–C 5′\n(b) Which one of the two restriction enzymes BamH I or Alu I will preferably be used on the same given DNA strand to make a recombinant DNA molecule and why ?\n(c) Write the specific sequence of DNA segment recognised by the restriction endonuclease EcoRI.",
+    "solutionSteps": [
+      "[½ mark] (a) Three fragments.",
+      "[½ mark] (a) 5′-CCGTAG-3′ / 3′-GGCATC-5′; 5′-CTATCAG-3′ / 3′-GATAGTC-5′; 5′-CTGG-3′ / 3′-GACC-5′.",
+      "[1 mark] (b) Alu I, because its recognition site is present in the given sequence and the BamH I site is not.",
+      "[1 mark] (c) 5′-GAATTC-3′ with 1 mark for polarity.",
+      "[1 mark] (c) 3′-CTTAAG-5′, 1 mark for the correct sequence."
+    ],
+    "authoredStepIdx": [
+      1
+    ],
+    "finalAnswer": "(a) Three fragments with Alu I. (b) Alu I, as BamH I has no site. (c) 5′-GAATTC-3′ / 3′-CTTAAG-5′.",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "57/3/1",
@@ -953,7 +981,7 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q20"
   },
   {
-    "id": "C12B-PYQ-2024-COMPTT-57-S-1-29",
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-biotechnology-principles-and-processes",
@@ -963,15 +991,40 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Read the following passage and answer the questions that follow.\nRestriction endonuclease was isolated for the first time by W. Arber in 1962, in bacteria. DNA, the genetic material can be manipulated by addition or substitution of the desired gene by using a specific restriction endonuclease resulting in rDNA. This is one of the major steps in biotechnology.\n(a) Name the first isolated restriction endonuclease. Why are restriction endonucleases so called ?\n(b) Write the palindrome recognised by EcoRI.\n(c) (i) How does restriction endonuclease function ? Explain.\nOR\n(c) (ii) Write the convention for naming a restriction endonuclease with the help of an example.",
+    "questionText": "Read the following passage and answer the questions that follow.\nRestriction endonuclease was isolated for the first time by W. Arber in 1962, in bacteria. DNA, the genetic material can be manipulated by addition or substitution of the desired gene by using a specific restriction endonuclease resulting in rDNA. This is one of the major steps in biotechnology.\n(a) Name the first isolated restriction endonuclease. Why are restriction endonucleases so called ?\n(b) Write the palindrome recognised by EcoRI.\n(c) How does restriction endonuclease function ? Explain.",
     "solutionSteps": [
       "[½ mark] (a) Hind II.",
       "[½ mark] (a) They restrict the growth of bacteriophage in E. coli.",
       "[1 mark] (b) 5′-GAATTC-3′ with 3′-CTTAAG-5′.",
-      "[1 mark] (c) (i) It inspects the length of a DNA sequence and binds to its specific palindromic recognition sequence. OR (ii) In EcoRI, E stands for the genus Escherichia and co for the species coli.",
-      "[1 mark] (c) (i) It cuts each of the two strands at specific points in the sugar-phosphate backbone. OR (ii) R stands for strain RY13 and I for the order in which the enzyme was isolated from that strain."
+      "[1 mark] (c) It inspects the length of a DNA sequence and binds to its specific palindromic recognition sequence.",
+      "[1 mark] (c) It cuts each of the two strands at specific points in the sugar-phosphate backbone."
     ],
-    "finalAnswer": "Hind II, restricts phage growth; GAATTC; binds the palindrome and cuts both backbones (or naming from genus, species, strain, order)",
+    "finalAnswer": "(a) Hind II; restricts phage growth. (b) GAATTC. (c) Binds the palindrome and cuts both backbones.",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q29"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Restriction enzymes",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nRestriction endonuclease was isolated for the first time by W. Arber in 1962, in bacteria. DNA, the genetic material can be manipulated by addition or substitution of the desired gene by using a specific restriction endonuclease resulting in rDNA. This is one of the major steps in biotechnology.\n(a) Name the first isolated restriction endonuclease. Why are restriction endonucleases so called ?\n(b) Write the palindrome recognised by EcoRI.\n(c) Write the convention for naming a restriction endonuclease with the help of an example.",
+    "solutionSteps": [
+      "[½ mark] (a) Hind II.",
+      "[½ mark] (a) They restrict the growth of bacteriophage in E. coli.",
+      "[1 mark] (b) 5′-GAATTC-3′ with 3′-CTTAAG-5′.",
+      "[1 mark] (c) In EcoRI, E stands for the genus Escherichia and co for the species coli.",
+      "[1 mark] (c) R stands for strain RY13 and I for the order in which the enzyme was isolated from that strain."
+    ],
+    "finalAnswer": "(a) Hind II; restricts phage growth. (b) GAATTC. (c) Genus, species, strain and order of isolation.",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "57/S/1",
@@ -1858,7 +1911,7 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2026 · 57/2/1 · Q18"
   },
   {
-    "id": "C12B-PYQ-2026-57-2-1-29",
+    "id": "C12B-PYQ-2026-57-2-1-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-biotechnology-principles-and-processes",
@@ -1868,14 +1921,38 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Gene manipulation is a fast emerging science. It started with the development of recombinant DNA molecules. This technology which mostly involves cutting and pasting of desired DNA fragments is based on two most important discoveries in bacteria – presence of plasmid and restriction endonucleases. The science of r-DNA technology took birth when Cohen and Boyer (1973) were able to produce a piece of gene containing foreign DNA introduced into plasmid of E.coli.\n(a) Name one core technique of biotechnology that alters the genetic material.\n(b) What is a plasmid? Mention its importance in biotechnology.\n(c) Which gene was isolated by Cohen and Boyer and from which bacteria?\nOR\n(c) How is the action of exonuclease different from that of endonuclease?",
+    "questionText": "Gene manipulation is a fast emerging science. It started with the development of recombinant DNA molecules. This technology which mostly involves cutting and pasting of desired DNA fragments is based on two most important discoveries in bacteria – presence of plasmid and restriction endonucleases. The science of r-DNA technology took birth when Cohen and Boyer (1973) were able to produce a piece of gene containing foreign DNA introduced into plasmid of E.coli.\n(a) Name one core technique of biotechnology that alters the genetic material.\n(b) What is a plasmid? Mention its importance in biotechnology.\n(c) Which gene was isolated by Cohen and Boyer and from which bacteria?",
     "solutionSteps": [
       "[1 mark] (a) Genetic engineering / recombinant DNA technology.",
       "[1 mark] (b) A plasmid is an autonomously replicating circular extra-chromosomal DNA.",
       "[1 mark] (b) Importance: it is used as a vector to transfer foreign genes into host cells.",
-      "[1 mark] (c) Antibiotic resistance gene (½), from Salmonella typhimurium (½). OR (c) Exonucleases remove nucleotides from the ends of a DNA strand (½); endonucleases make cuts at specific positions within the DNA strand (½)."
+      "[1 mark] (c) Antibiotic resistance gene (½), from Salmonella typhimurium (½)."
     ],
-    "finalAnswer": "(a) Genetic engineering. (b) Plasmid: circular extra-chromosomal DNA used as a vector. (c) Antibiotic resistance gene from Salmonella typhimurium / exo cuts at ends, endo within.",
+    "finalAnswer": "(a) Genetic engineering. (b) Plasmid: circular extra-chromosomal DNA used as a vector. (c) Antibiotic resistance gene from Salmonella typhimurium.",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2026 · 57/2/1 · Q29"
+  },
+  {
+    "id": "C12B-PYQ-2026-57-2-1-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Gene manipulation is a fast emerging science. It started with the development of recombinant DNA molecules. This technology which mostly involves cutting and pasting of desired DNA fragments is based on two most important discoveries in bacteria – presence of plasmid and restriction endonucleases. The science of r-DNA technology took birth when Cohen and Boyer (1973) were able to produce a piece of gene containing foreign DNA introduced into plasmid of E.coli.\n(a) Name one core technique of biotechnology that alters the genetic material.\n(b) What is a plasmid? Mention its importance in biotechnology.\n(c) How is the action of exonuclease different from that of endonuclease?",
+    "solutionSteps": [
+      "[1 mark] (a) Genetic engineering / recombinant DNA technology.",
+      "[1 mark] (b) A plasmid is an autonomously replicating circular extra-chromosomal DNA.",
+      "[1 mark] (b) Importance: it is used as a vector to transfer foreign genes into host cells.",
+      "[1 mark] (c) Exonucleases remove nucleotides from the ends of a DNA strand (½); endonucleases make cuts at specific positions within the DNA strand (½)."
+    ],
+    "finalAnswer": "(a) Genetic engineering. (b) Plasmid: circular extra-chromosomal DNA used as a vector. (c) Exonuclease cuts at the ends, endonuclease within the DNA.",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "57/2/1",
@@ -2151,7 +2228,7 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q20 OR"
   },
   {
-    "id": "C12B-PYQ-2026-57-5-1-30",
+    "id": "C12B-PYQ-2026-57-5-1-30A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-biotechnology-principles-and-processes",
@@ -2161,13 +2238,40 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow :\nWe know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) (i) Identify :\n(I) The gene in the cloning vector that controls the copy number of the vector.\n(II) The restriction site – C in the ‘rop’ gene.\nOR\n(b) (ii) Identify and name two selectable markers shown in the diagram.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
+    "questionText": "Read the following passage and answer the questions that follow :\nWe know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) Identify :\n(I) The gene in the cloning vector that controls the copy number of the vector.\n(II) The restriction site – C in the ‘rop’ gene.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
     "solutionSteps": [
       "[1 mark] (a) Plasmids and bacteriophages can replicate within bacterial cells independently of the chromosomal DNA, so an alien piece of DNA linked to them is multiplied equal to their copy number.",
-      "[1 mark] (b)(i) (I) ori (½); (II) Pvu II (½). OR (b)(ii) G: ampᴿ, ampicillin resistance gene (½); H: tetᴿ, tetracycline resistance gene (½).",
+      "[1 mark] (b) (I) ori (½); (II) Pvu II (½).",
       "[2 marks] (c) Two sites in each selectable marker (½ each): ampᴿ – Pst I and Pvu I; tetᴿ – BamH I and Sal I."
     ],
-    "finalAnswer": "(a) Autonomous replication. (b) ori, Pvu II / ampᴿ and tetᴿ. (c) Pst I, Pvu I; BamH I, Sal I.",
+    "finalAnswer": "(a) Autonomous replication. (b) (I) ori, (II) Pvu II. (c) Pst I, Pvu I; BamH I, Sal I.",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "diagram of E. coli cloning vector pBR322 with Cla I and Hind III marked, restriction sites labelled A to F, genes G and H, ori and rop",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2026-57-5-1-30B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Cloning vectors",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow :\nWe know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) Identify and name two selectable markers shown in the diagram.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
+    "solutionSteps": [
+      "[1 mark] (a) Plasmids and bacteriophages can replicate within bacterial cells independently of the chromosomal DNA, so an alien piece of DNA linked to them is multiplied equal to their copy number.",
+      "[1 mark] (b) G: ampᴿ, ampicillin resistance gene (½); H: tetᴿ, tetracycline resistance gene (½).",
+      "[2 marks] (c) Two sites in each selectable marker (½ each): ampᴿ – Pst I and Pvu I; tetᴿ – BamH I and Sal I."
+    ],
+    "finalAnswer": "(a) Autonomous replication. (b) ampᴿ and tetᴿ. (c) Pst I, Pvu I; BamH I, Sal I.",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "57/5/1",

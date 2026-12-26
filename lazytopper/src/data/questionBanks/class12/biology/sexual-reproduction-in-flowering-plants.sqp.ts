@@ -322,7 +322,7 @@ export const C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_SQP: C12BRow[] = [
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q17 OR"
   },
   {
-    "id": "C12B-SQP-2025-26-29",
+    "id": "C12B-SQP-2025-26-29A",
     "classLevel": "12",
     "subject": "Biology",
     "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
@@ -332,14 +332,36 @@ export const C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_SQP: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Given below is a set of information about some fruits and seeds.\nFruit | Fruit and seed formation\nP | Nucellar cells surrounding the embryo sac develop into embryos.\nQ | Ovary develops into the fruit by the application of growth hormones.\nR | Thalamus contributes to fruit formation.\nS | Ovary matures into a fruit after fertilisation.\nOn the basis of the information provided above, answer the following questions with justification for each answer.\nA. How many embryo sacs will be present in each ovule of S before maturation and how many egg(s) will be present in each embryo sac when the embryo sac is developed from a single megaspore? (1)\nB. (i) Which of these fruits exhibits polyembryony? Will their embryos exhibit genetic variation? Justify.\n(ii) What will be ploidy of the embryonic cells in the above case? (2)\nAttempt either subpart C or D.\nC. Which of these fruits can be considered as parthenocarpic? Give a reason. (1)\nOR\nD. Which of the fruits P, Q, R or S is a true fruit with seeds? Give reason. (1)",
+    "questionText": "Given below is a set of information about some fruits and seeds.\nFruit | Fruit and seed formation\nP | Nucellar cells surrounding the embryo sac develop into embryos.\nQ | Ovary develops into the fruit by the application of growth hormones.\nR | Thalamus contributes to fruit formation.\nS | Ovary matures into a fruit after fertilisation.\nOn the basis of the information provided above, answer the following questions with justification for each answer.\nA. How many embryo sacs will be present in each ovule of S before maturation and how many egg(s) will be present in each embryo sac when the embryo sac is developed from a single megaspore? (1)\nB. (i) Which of these fruits exhibits polyembryony? Will their embryos exhibit genetic variation? Justify.\n(ii) What will be ploidy of the embryonic cells in the above case? (2)\nC. Which of these fruits can be considered as parthenocarpic? Give a reason. (1)",
     "solutionSteps": [
       "[1 mark] A. One embryo sac in each ovule and one egg in each embryo sac.",
       "[1 mark] B. (i) P exhibits polyembryony, as more than one embryo occurs in a seed. Embryos developed from nucellar cells by apomixis, a form of asexual reproduction, do not show genetic variation.",
       "[1 mark] (ii) Diploid (2n), as they develop from diploid nucellar cells.",
-      "[1 mark] C. Q, because this fruit develops without fertilisation and is seedless. OR D. S: a true fruit develops from the ripened ovary after fertilisation, and the fertilised ovules mature into seeds."
+      "[1 mark] C. Q, because this fruit develops without fertilisation and is seedless."
     ],
-    "finalAnswer": "A. One embryo sac, one egg. B. (i) P; no variation (apomixis). (ii) 2n. C. Q OR D. S.",
+    "finalAnswer": "A. One embryo sac, one egg. B. (i) P; no variation (apomixis). (ii) 2n. C. Q.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q29"
+  },
+  {
+    "id": "C12B-SQP-2025-26-29B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Apomixis, parthenocarpy and polyembryony",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Given below is a set of information about some fruits and seeds.\nFruit | Fruit and seed formation\nP | Nucellar cells surrounding the embryo sac develop into embryos.\nQ | Ovary develops into the fruit by the application of growth hormones.\nR | Thalamus contributes to fruit formation.\nS | Ovary matures into a fruit after fertilisation.\nOn the basis of the information provided above, answer the following questions with justification for each answer.\nA. How many embryo sacs will be present in each ovule of S before maturation and how many egg(s) will be present in each embryo sac when the embryo sac is developed from a single megaspore? (1)\nB. (i) Which of these fruits exhibits polyembryony? Will their embryos exhibit genetic variation? Justify.\n(ii) What will be ploidy of the embryonic cells in the above case? (2)\nC. Which of the fruits P, Q, R or S is a true fruit with seeds? Give reason. (1)",
+    "solutionSteps": [
+      "[1 mark] A. One embryo sac in each ovule and one egg in each embryo sac.",
+      "[1 mark] B. (i) P exhibits polyembryony, as more than one embryo occurs in a seed. Embryos developed from nucellar cells by apomixis, a form of asexual reproduction, do not show genetic variation.",
+      "[1 mark] (ii) Diploid (2n), as they develop from diploid nucellar cells.",
+      "[1 mark] C. S: a true fruit develops from the ripened ovary after fertilisation, and the fertilised ovules mature into seeds."
+    ],
+    "finalAnswer": "A. One embryo sac, one egg. B. (i) P; no variation (apomixis). (ii) 2n. C. S.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q29"
   },
