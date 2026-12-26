@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="290" viewBox="0 0 420 290" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Success of IVF by age of the woman</title>
+<desc>Line graph of births per 100 embryo transfers against the age of the woman. With her own ova: 42 at 28, 40 at 32, 32 at 36, 16 at 40, 4 at 44. With ova of donors aged about 25: 44, 43, 44, 42, 41.</desc>
+<rect width="420" height="290" fill="#ffffff"/>
+<line x1="58" y1="236" x2="62" y2="236" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="170.67" x2="392" y2="170.67" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="170.67" x2="62" y2="170.67" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="105.33" x2="392" y2="105.33" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="105.33" x2="62" y2="105.33" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="40" x2="392" y2="40" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="40" x2="62" y2="40" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="236" x2="62" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="144.5" y1="236" x2="144.5" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="227" y1="236" x2="227" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="309.5" y1="236" x2="309.5" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="236" x2="392" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="236" x2="406" y2="236" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 236 L 398.7 232.74 L 398.7 239.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="236" x2="62" y2="26" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 26 L 58.74 33.3 L 65.26 33.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="70" y1="12" x2="96" y2="12" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="83" cy="12" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<line x1="188.4" y1="12" x2="214.4" y2="12" stroke="#111111" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="201.4" cy="12" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 98.8 L 144.5 108.6 L 227 131.47 L 309.5 183.73 L 392 222.93" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="98.8" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="144.5" cy="108.6" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="227" cy="131.47" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="309.5" cy="183.73" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="222.93" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 85.73 L 144.5 89 L 227 85.73 L 309.5 92.27 L 392 95.53" fill="none" stroke="#111111" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="85.73" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="144.5" cy="89" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="227" cy="85.73" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="309.5" cy="92.27" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="95.53" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="240.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="175.17" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="109.83" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="44.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="62" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">28</text>
+<text x="144.5" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">32</text>
+<text x="227" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">36</text>
+<text x="309.5" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="392" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">44</text>
+<text x="227" y="272" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Age of the woman (years)</text>
+<text x="18" y="138" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 138)">Births per 100 transfers</text>
+<text x="102" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">her own ova</text>
+<text x="220.4" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">ova of a young donor</text>
+</svg>

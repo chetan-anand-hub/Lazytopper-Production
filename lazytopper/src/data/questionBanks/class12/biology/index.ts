@@ -67,6 +67,7 @@ import { C12B_REPRODUCTIVE_HEALTH_SQP } from "./reproductive-health.sqp";
 import { C12B_REPRODUCTIVE_HEALTH_CBQ } from "./reproductive-health.cbq";
 import { C12B_REPRODUCTIVE_HEALTH_NCERT } from "./reproductive-health.ncert";
 import { C12B_REPRODUCTIVE_HEALTH_EXEMPLAR } from "./reproductive-health.exemplar";
+import { C12B_REPRODUCTIVE_HEALTH_AUTHORED } from "./reproductive-health.authored";
 import { C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ } from "./sexual-reproduction-in-flowering-plants.pyq";
 import { C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_SQP } from "./sexual-reproduction-in-flowering-plants.sqp";
 import { C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_CBQ } from "./sexual-reproduction-in-flowering-plants.cbq";
@@ -137,6 +138,7 @@ export const class12BiologyBank: C12BRow[] = [
   ...C12B_REPRODUCTIVE_HEALTH_CBQ,
   ...C12B_REPRODUCTIVE_HEALTH_NCERT,
   ...C12B_REPRODUCTIVE_HEALTH_EXEMPLAR,
+  ...C12B_REPRODUCTIVE_HEALTH_AUTHORED,
   ...C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ,
   ...C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_SQP,
   ...C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_CBQ,

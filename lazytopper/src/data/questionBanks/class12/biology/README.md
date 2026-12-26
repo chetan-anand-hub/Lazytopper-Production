@@ -69,6 +69,9 @@ and end up in `authoredStepIdx`. Exemplar chapter 1 (old "Reproduction in Organi
 questions each (24 / 10 / 10 / 10 / 6 of 1 / 2 / 3 / 4 / 5 marks). Each of the 20 case passages is two rows, A and B, which differ in the last part: 140 rows.
 Figures are our own SVG drawings (`scripts/c12bio/authoredFigures.py`). Solved blind by a second person (48 of 48 keys agreed); that review's corrections are in.
 
+Second batch (BIO-AUTHOR-2, 26 Dec 2026): Human Reproduction 75 questions (30 / 13 / 12 / 12 / 8; 87 rows) and Reproductive Health 55 (22 / 9 / 9 / 9 / 6; 64 rows).
+Drawings: `scripts/c12bio/authoredFiguresRepro.py`. Indian law (MTP, amniocentesis) only as the NCERT 2026-27 text gives it. Not yet solved blind by a second person.
+
 ## Guards
 
 `index.test.ts`, `authoredOriginality.guard.test.ts`, `authoredKeyBalance.guard.test.ts`, `pipeline.test.ts` (fixture `scripts/c12bio/fixtures/booklet_rows.json`), `solveTime/solveTime.guard.test.ts` and

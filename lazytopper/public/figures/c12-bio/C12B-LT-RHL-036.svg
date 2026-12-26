@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="292" viewBox="0 0 420 292" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Progestogen in blood with two methods</title>
+<desc>Line graph of the level of progestogen against weeks. Injection P is 60 units after the first week and falls to 10, the dashed line of lowest effective level, at week 12 and to 4 at week 16. Implant Q stays at about 22 units.</desc>
+<rect width="420" height="292" fill="#ffffff"/>
+<line x1="58" y1="236" x2="62" y2="236" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="208" x2="392" y2="208" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="208" x2="62" y2="208" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="180" x2="392" y2="180" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="180" x2="62" y2="180" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="152" x2="392" y2="152" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="152" x2="62" y2="152" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="124" x2="392" y2="124" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="124" x2="62" y2="124" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="96" x2="392" y2="96" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="96" x2="62" y2="96" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="68" x2="392" y2="68" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="68" x2="62" y2="68" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="40" x2="392" y2="40" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="40" x2="62" y2="40" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="236" x2="62" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="103.25" y1="236" x2="103.25" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="144.5" y1="236" x2="144.5" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="185.75" y1="236" x2="185.75" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="227" y1="236" x2="227" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="268.25" y1="236" x2="268.25" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="309.5" y1="236" x2="309.5" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="350.75" y1="236" x2="350.75" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="236" x2="392" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="236" x2="406" y2="236" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 236 L 398.7 232.74 L 398.7 239.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="236" x2="62" y2="26" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 26 L 58.74 33.3 L 65.26 33.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="80" y1="12" x2="106" y2="12" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="230.4" y1="12" x2="256.4" y2="12" stroke="#111111" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 62 236 L 64.75 211.01 L 67.5 182.44 L 70.25 152.67 L 73 124.1 L 75.75 99.11 L 78.5 80.1 L 81.25 69.44 L 84 68.07 L 86.75 68.64 L 89.5 69.71 L 92.25 71.23 L 95 73.14 L 97.75 75.38 L 100.5 77.88 L 103.25 80.6 L 106 83.46 L 108.75 86.42 L 111.5 89.4 L 114.25 92.36 L 117 95.22 L 119.75 97.94 L 122.5 100.44 L 125.25 102.72 L 128 105 L 130.75 107.31 L 133.5 109.65 L 136.25 112 L 139 114.38 L 141.75 116.76 L 144.5 119.15 L 147.25 121.54 L 150 123.92 L 152.75 126.29 L 155.5 128.65 L 158.25 130.98 L 161 133.29 L 163.75 135.57 L 166.5 137.81 L 169.25 140.01 L 172 142.16 L 174.75 144.25 L 177.5 146.29 L 180.25 148.26 L 183 150.17 L 185.75 152 L 188.5 153.78 L 191.25 155.53 L 194 157.26 L 196.75 158.96 L 199.5 160.63 L 202.25 162.27 L 205 163.89 L 207.75 165.49 L 210.5 167.05 L 213.25 168.59 L 216 170.11 L 218.75 171.59 L 221.5 173.05 L 224.25 174.49 L 227 175.89 L 229.75 177.27 L 232.5 178.63 L 235.25 179.96 L 238 181.26 L 240.75 182.53 L 243.5 183.78 L 246.25 185 L 249 186.2 L 251.75 187.38 L 254.5 188.55 L 257.25 189.71 L 260 190.85 L 262.75 191.98 L 265.5 193.1 L 268.25 194.19 L 271 195.27 L 273.75 196.34 L 276.5 197.38 L 279.25 198.4 L 282 199.4 L 284.75 200.37 L 287.5 201.33 L 290.25 202.26 L 293 203.16 L 295.75 204.04 L 298.5 204.89 L 301.25 205.71 L 304 206.5 L 306.75 207.27 L 309.5 208 L 312.25 208.71 L 315 209.39 L 317.75 210.06 L 320.5 210.71 L 323.25 211.34 L 326 211.96 L 328.75 212.57 L 331.5 213.15 L 334.25 213.73 L 337 214.3 L 339.75 214.85 L 342.5 215.4 L 345.25 215.93 L 348 216.46 L 350.75 216.99 L 353.5 217.51 L 356.25 218.02 L 359 218.53 L 361.75 219.04 L 364.5 219.55 L 367.25 220.06 L 370 220.57 L 372.75 221.08 L 375.5 221.59 L 378.25 222.11 L 381 222.63 L 383.75 223.16 L 386.5 223.7 L 389.25 224.25 L 392 224.8" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 236 L 64.75 226.42 L 67.5 215.47 L 70.25 204.06 L 73 193.1 L 75.75 183.53 L 78.5 176.24 L 81.25 172.15 L 84 171.6 L 86.75 171.63 L 89.5 171.68 L 92.25 171.76 L 95 171.86 L 97.75 171.97 L 100.5 172.1 L 103.25 172.24 L 106 172.4 L 108.75 172.56 L 111.5 172.73 L 114.25 172.9 L 117 173.08 L 119.75 173.25 L 122.5 173.42 L 125.25 173.59 L 128 173.75 L 130.75 173.9 L 133.5 174.03 L 136.25 174.15 L 139 174.25 L 141.75 174.34 L 144.5 174.4 L 147.25 174.45 L 150 174.5 L 152.75 174.55 L 155.5 174.59 L 158.25 174.64 L 161 174.68 L 163.75 174.73 L 166.5 174.77 L 169.25 174.82 L 172 174.86 L 174.75 174.9 L 177.5 174.94 L 180.25 174.98 L 183 175.02 L 185.75 175.06 L 188.5 175.1 L 191.25 175.14 L 194 175.18 L 196.75 175.21 L 199.5 175.25 L 202.25 175.28 L 205 175.32 L 207.75 175.35 L 210.5 175.39 L 213.25 175.42 L 216 175.45 L 218.75 175.49 L 221.5 175.52 L 224.25 175.55 L 227 175.58 L 229.75 175.61 L 232.5 175.64 L 235.25 175.67 L 238 175.7 L 240.75 175.73 L 243.5 175.76 L 246.25 175.79 L 249 175.82 L 251.75 175.85 L 254.5 175.87 L 257.25 175.9 L 260 175.93 L 262.75 175.96 L 265.5 175.98 L 268.25 176.01 L 271 176.04 L 273.75 176.06 L 276.5 176.09 L 279.25 176.11 L 282 176.14 L 284.75 176.17 L 287.5 176.19 L 290.25 176.22 L 293 176.24 L 295.75 176.27 L 298.5 176.29 L 301.25 176.32 L 304 176.34 L 306.75 176.37 L 309.5 176.39 L 312.25 176.42 L 315 176.44 L 317.75 176.47 L 320.5 176.49 L 323.25 176.52 L 326 176.54 L 328.75 176.57 L 331.5 176.59 L 334.25 176.62 L 337 176.64 L 339.75 176.67 L 342.5 176.69 L 345.25 176.72 L 348 176.75 L 350.75 176.77 L 353.5 176.8 L 356.25 176.83 L 359 176.85 L 361.75 176.88 L 364.5 176.91 L 367.25 176.94 L 370 176.96 L 372.75 176.99 L 375.5 177.02 L 378.25 177.05 L 381 177.08 L 383.75 177.11 L 386.5 177.14 L 389.25 177.17 L 392 177.2" fill="none" stroke="#111111" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="62" y1="208" x2="392" y2="208" stroke="#555555" stroke-width="1.3" stroke-linecap="round"/>
+<text x="55" y="240.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="212.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="55" y="184.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="156.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="55" y="128.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="100.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="55" y="72.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="55" y="44.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">70</text>
+<text x="62" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="103.25" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="144.5" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="185.75" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="227" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="268.25" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="309.5" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
+<text x="350.75" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">14</text>
+<text x="392" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">16</text>
+<text x="227" y="272" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Weeks</text>
+<text x="18" y="138" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 138)">Progestogen in blood (units)</text>
+<text x="112" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P: one injection</text>
+<text x="262.4" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Q: implant</text>
+<text x="156.88" y="225" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">lowest level that works</text>
+</svg>

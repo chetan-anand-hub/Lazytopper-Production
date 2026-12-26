@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="286" viewBox="0 0 420 286" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Correct answers before and after a programme</title>
+<desc>Grouped bar graph of the percentage of correct answers on four topics before and after: menstrual hygiene 40 and 88, how HIV spreads 52 and 90, signs of STIs 22 and 46, legal age of marriage 60 and 92.</desc>
+<rect width="420" height="286" fill="#ffffff"/>
+<line x1="58" y1="242" x2="62" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="193" x2="392" y2="193" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="193" x2="62" y2="193" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="144" x2="392" y2="144" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="144" x2="62" y2="144" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="95" x2="392" y2="95" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="95" x2="62" y2="95" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="46" x2="392" y2="46" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="46" x2="62" y2="46" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="242" x2="406" y2="242" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 242 L 398.7 238.74 L 398.7 245.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="242" x2="62" y2="32" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 32 L 58.74 39.3 L 65.26 39.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="73.55" y="163.6" width="29.7" height="78.4" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="103.25" y="69.52" width="29.7" height="172.48" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="156.05" y="140.08" width="29.7" height="101.92" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="185.75" y="65.6" width="29.7" height="176.4" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="238.55" y="198.88" width="29.7" height="43.12" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="268.25" y="151.84" width="29.7" height="90.16" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="321.05" y="124.4" width="29.7" height="117.6" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="350.75" y="61.68" width="29.7" height="180.32" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="66" y="6" width="12" height="12" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<rect x="222" y="6" width="12" height="12" fill="#e4e7eb" stroke="#111111" stroke-width="1.1"/>
+<text x="55" y="246.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="197.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">25</text>
+<text x="55" y="148.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="55" y="99.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">75</text>
+<text x="55" y="50.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="227" y="278" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"></text>
+<text x="18" y="144" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 144)">Correct answers (%)</text>
+<text x="88.4" y="159.6" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="118.1" y="65.52" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">88</text>
+<text x="103.25" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Menstrual</text>
+<text x="103.25" y="273" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">hygiene</text>
+<text x="170.9" y="136.08" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">52</text>
+<text x="200.6" y="61.6" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">90</text>
+<text x="185.75" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">How HIV</text>
+<text x="185.75" y="273" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">spreads</text>
+<text x="253.4" y="194.88" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">22</text>
+<text x="283.1" y="147.84" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">46</text>
+<text x="268.25" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Early signs</text>
+<text x="268.25" y="273" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">of STIs</text>
+<text x="335.9" y="120.4" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="365.6" y="57.68" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">92</text>
+<text x="350.75" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Age of</text>
+<text x="350.75" y="273" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">marriage</text>
+<text x="83" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Before the programme</text>
+<text x="239" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">After it</text>
+</svg>
