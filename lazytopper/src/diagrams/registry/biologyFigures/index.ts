@@ -7,8 +7,9 @@ import { HEALTH } from "./health";
 import { HUMAN } from "./human";
 import { MOLECULAR } from "./molecular";
 import { PLANTS } from "./plants";
+import { REPRO } from "./repro";
 
-const ALL: Record<string, Draw> = { ...PLANTS, ...HUMAN, ...MOLECULAR, ...GENETICS, ...GRAPHS, ...BIOTECH, ...HEALTH };
+const ALL: Record<string, Draw> = { ...PLANTS, ...HUMAN, ...MOLECULAR, ...GENETICS, ...GRAPHS, ...BIOTECH, ...HEALTH, ...REPRO };
 export const BIOLOGY_DRAWING_KEYS: readonly string[] = Object.keys(ALL);
 
 export function drawBiology(key: string, title: string, desc: string): Fig {

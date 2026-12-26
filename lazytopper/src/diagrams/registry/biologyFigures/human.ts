@@ -238,7 +238,7 @@ const maleHormones: Draw = (m) => {
 };
 
 /** Outer ring of flat trophoblast cells and the inner cell mass at one side of the blastocoel. */
-function blastocystAt(f: Fig, x: number, y: number, r: number, k: number, mass: number, up: 1 | -1 = 1): void {
+export function blastocystAt(f: Fig, x: number, y: number, r: number, k: number, mass: number, up: 1 | -1 = 1): void {
   const c = pt(x, y);
   f.circle(c, r, { fill: SHADE, stroke: BLACK, width: 1.6 });
   f.circle(c, r * 0.83, { fill: WHITE, stroke: BLACK, width: 1.3 });
@@ -263,8 +263,8 @@ const blastocyst: Draw = (m) => {
   return f;
 };
 
-const male: Draw = (m) => {
-  const f = m(424);
+/** The male reproductive system without labels, midline at x = 206. */
+export function maleBody(f: Fig): void {
   const X = 206;
   const both = (fn: (s: 1 | -1, x: (k: number) => number) => void) => ([-1, 1] as const).forEach((s) => fn(s, (k) => X + s * k));
   // Scrotum, behind everything.
@@ -293,6 +293,11 @@ const male: Draw = (m) => {
     strand(f, [[x(11), 200], [x(5), 207]], { w: 1.2 });
   });
   tube(f, [[X, 138], [X, 200], [X, 300], [X, 382]], 5, WHITE, 1.2);
+}
+const male: Draw = (m) => {
+  const f = m(424);
+  const X = 206;
+  maleBody(f);
   lab(f, L, 104, 26, "Ureter", [X - 41, 30]);
   lab(f, L, 104, 128, "Vas deferens", [X - 88.5, 150]);
   lab(f, L, 104, 288, "Epididymis", [X - 74, 306]);
@@ -309,10 +314,8 @@ const male: Draw = (m) => {
   return f;
 };
 
-const female = (functions: boolean): Draw => (m) => {
-  const f = m(functions ? 422 : 398);
-  const X = 200;
-  const Y = functions ? 108 : 60;
+/** The female reproductive system without labels, midline at X, top of the uterus near Y; the vagina ends at Y + 294. */
+export function femaleBody(f: Fig, X: number, Y: number): void {
   const both = (fn: (x: (k: number) => number) => void) => ([-1, 1] as const).forEach((s) => fn((k) => X + s * k));
   const y = (v: number) => Y + v;
   const sym = (half: XY[]): XY[] => [...half, ...[...half].reverse().map(([a, b]): XY => [-a, b])].map(([a, b]) => [X + a, y(b)]);
@@ -337,6 +340,13 @@ const female = (functions: boolean): Draw => (m) => {
   // Vagina: two walls, open below; the cervix projects into it.
   both((x) => blob(f, [[x(31), y(200)], [x(43), y(196)], [x(46), y(230)], [x(44), y(300)], [x(33), y(300)], [x(35), y(240)]], { fill: LIGHT, w: 1.6 }));
   f.shape([pt(X - 48, y(294)), pt(X + 48, y(294)), pt(X + 48, y(314)), pt(X - 48, y(314))], WHITE);
+}
+const female = (functions: boolean): Draw => (m) => {
+  const f = m(functions ? 422 : 398);
+  const X = 200;
+  const Y = functions ? 108 : 60;
+  const y = (v: number) => Y + v;
+  femaleBody(f, X, Y);
   if (functions) {
     f.polyline([pt(22, 44), pt(22, 37), pt(154, 37), pt(154, 44)], { colour: BLACK, width: 1.1 });
     words(f, 88, 28, "Oviduct (fallopian tube)", { a: "middle" });

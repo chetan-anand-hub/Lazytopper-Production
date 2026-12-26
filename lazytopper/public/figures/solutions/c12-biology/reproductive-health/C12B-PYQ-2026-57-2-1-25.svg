@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: Amniocentesis</title>
+<desc>Section of a pregnant uterus with the foetus in amniotic fluid. The needle of a syringe passes through the wall and draws some fluid. Boxes below: foetal cells and dissolved substances in the fluid are analysed, and genetic disorders are detected.</desc>
+<rect width="420" height="420" fill="#ffffff"/>
+<path d="M 286 172 C 286 191.33 279.11 213.26 267.78 230 C 256.45 246.74 237.63 262.79 218 272.46 C 198.37 282.13 172.67 288 150 288 C 127.33 288 101.63 282.13 82 272.46 C 62.37 262.79 43.55 246.74 32.22 230 C 20.89 213.26 14 191.33 14 172 C 14 152.67 20.89 130.74 32.22 114 C 43.55 97.26 62.37 81.21 82 71.54 C 101.63 61.87 127.33 56 150 56 C 172.67 56 198.37 61.87 218 71.54 C 237.63 81.21 256.45 97.26 267.78 114 C 279.11 130.74 286 152.67 286 172 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 268 172 C 268 188.5 262.02 207.21 252.19 221.5 C 242.36 235.79 226.03 249.49 209 257.74 C 191.97 265.99 169.67 271 150 271 C 130.33 271 108.03 265.99 91 257.74 C 73.97 249.49 57.64 235.79 47.81 221.5 C 37.98 207.21 32 188.5 32 172 C 32 155.5 37.98 136.79 47.81 122.5 C 57.64 108.21 73.97 94.51 91 86.26 C 108.03 78.01 130.33 73 150 73 C 169.67 73 191.97 78.01 209 86.26 C 226.03 94.51 242.36 108.21 252.19 122.5 C 262.02 136.79 268 155.5 268 172 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 40 150 C 41.67 137.33 45.67 125.67 52 116 C 58.33 106.33 71.67 94 78 92 C 84.33 90 91 97 90 104 C 89 111 76 123.33 72 134 C 68 144.67 68.67 156 66 168 C 63.33 180 60 202 56 206 C 52 210 44.67 201.33 42 192 C 39.33 182.67 38.33 162.67 40 150 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 72 150 C 76 149.33 90.67 142.67 96 146 C 101.33 149.33 99 163.67 104 170 C 109 176.33 122.33 181.67 126 184" fill="none" stroke="#111111" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 72 150 C 76 149.33 90.67 142.67 96 146 C 101.33 149.33 99 163.67 104 170 C 109 176.33 122.33 181.67 126 184" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 150 128 C 155.33 122.33 169 117.33 178 118 C 187 118.67 198.33 125 204 132 C 209.67 139 213 151.33 212 160 C 211 168.67 201 176 198 184 C 195 192 198.67 200.33 194 208 C 189.33 215.67 179.33 226 170 230 C 160.67 234 147 235 138 232 C 129 229 120 220 116 212 C 112 204 111 191.67 114 184 C 117 176.33 128.67 171.33 134 166 C 139.33 160.67 143.33 158.33 146 152 C 148.67 145.67 144.67 133.67 150 128 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190" cy="152" r="2.6" fill="#111111"/>
+<path d="M 176 186 C 173 187 159.67 188.67 158 192 C 156.33 195.33 164.67 203.67 166 206" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 128 206 C 131 207.33 144 211 146 214 C 148 217 141 222.33 140 224" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="214" cy="114" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="232" cy="128" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="226" cy="100" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="238" cy="150" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="100" cy="214" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="212" cy="214" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="236" cy="186" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="122" cy="104" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="206" cy="98" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<line x1="226" y1="116" x2="268" y2="58" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="261.52,53.3 285,20.9 297.96,30.3 274.48,62.7" fill="#ffffff" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<polygon points="261.52,53.3 274.43,35.48 287.39,44.88 274.48,62.7" fill="#e4e7eb" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="280.91" y1="40.18" x2="302.05" y2="11.02" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="296.38" y1="6.91" x2="307.72" y2="15.13" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="318" y1="52" x2="277" y2="48" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="277" cy="48" r="1.7" fill="#111111"/>
+<line x1="300" y1="116" x2="238" y2="134" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="238" cy="134" r="1.7" fill="#111111"/>
+<line x1="300" y1="160" x2="200" y2="166" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="200" cy="166" r="1.7" fill="#111111"/>
+<line x1="44" y1="45" x2="76" y2="106" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="76" cy="106" r="1.7" fill="#111111"/>
+<line x1="300" y1="238" x2="251" y2="238" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="251" cy="238" r="1.7" fill="#111111"/>
+<line x1="150" y1="292" x2="150" y2="314" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="150,314 146.4,306 153.6,306" fill="#111111"/>
+<path d="M 14 316 H 406 V 356 H 14 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="356" x2="210" y2="376" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,376 206.4,368 213.6,368" fill="#111111"/>
+<path d="M 14 377 H 406 V 415 H 14 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="322" y="49" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Syringe with</text>
+<text x="322" y="64" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">amniotic fluid</text>
+<text x="304" y="120.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Amniotic fluid</text>
+<text x="304" y="164.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Foetus</text>
+<text x="44" y="40" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Placenta</text>
+<text x="304" y="242.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Wall of uterus</text>
+<text x="210" y="332" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Foetal cells and dissolved substances</text>
+<text x="210" y="347" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">in the fluid are analysed</text>
+<text x="210" y="392" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Genetic disorders are detected (e.g. Down</text>
+<text x="210" y="406.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">syndrome, haemophilia, sickle-cell anaemia)</text>
+</svg>

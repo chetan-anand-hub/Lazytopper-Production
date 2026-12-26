@@ -20,8 +20,8 @@ import { guardRowsById, isDiagramStep } from "./solutionFigureGuardRows";
 import { AUTHORED_BIOLOGY_FIGURES, AUTHORED_FIGURES, AUTHORED_PHYSICS_FIGURES, renderAuthored, type AuthoredFigure } from "../kit/authoredFigures";
 import { boundaryLabel, lppCorners, parseConstraint, parsePoints } from "../kit/lpp";
 import { drawBiology } from "./biologyFigures";
-import { NOT_LABELS as BIO_NOT_LABELS, biologyRowProblems, type BioRow } from "./biologyLabelCheck";
-import { BIOLOGY_COVERED_STEPS, BIOLOGY_SOLUTION_FIGURES } from "./biologySolutionFigures";
+import { NOT_LABELS as BIO_NOT_LABELS, biologyHelpProblems, biologyRowProblems, type BioRow } from "./biologyLabelCheck";
+import { BIOLOGY_COVERED_STEPS, BIOLOGY_HELP_FIGURES, BIOLOGY_SOLUTION_FIGURES, HELP_CAPTION } from "./biologySolutionFigures";
 import { drawPhysics } from "./physicsFigures";
 import { NOT_LABELS, physicsRowProblems, type PhysRow } from "./physicsLabelCheck";
 import { PHYSICS_COVERED_STEPS, PHYSICS_SOLUTION_FIGURES } from "./physicsSolutionFigures";
@@ -251,6 +251,14 @@ describe("solution figure ASSETS — Class 12 Biology drawings are generated and
   it("every Biology row with a Diagram: step is bound", () => {
     const missing = [...rows.values()].filter((r) => r.topicKey?.startsWith("c12-bio-") && r.solutionSteps?.some((s) => isDiagramStep(s)) && !ids.includes(r.id!)).map((r) => r.id);
     expect(missing).toEqual([]);
+  });
+
+  it("every help figure is display only: a 2+ mark row without a Diagram: step, no step number, solution slot, a caption that says it is not needed", () => {
+    expect(BIOLOGY_HELP_FIGURES.flatMap((b) => biologyHelpProblems(rows.get(b.questionId), b, HELP_CAPTION).map((p) => `${b.questionId}: ${p}`))).toEqual([]);
+    // CONTROL: the same check refuses a row that asks for a drawing, a step number, a question slot and a plain caption.
+    const b = { ...BIOLOGY_HELP_FIGURES[0], step: 1, slot: "question", caption: "Embryo sac" };
+    const p = biologyHelpProblems(rows.get("C12B-EXEMP-01-vsa-13"), b, HELP_CAPTION).join(" | ");
+    for (const w of [/marked Diagram: step/, /chapter folder/, /names a step/, /solution slot/, /only a help/]) expect(p).toMatch(w);
   });
 
   it("every committed Biology file is byte-identical to the generator's output", () => {

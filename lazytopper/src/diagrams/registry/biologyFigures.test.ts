@@ -6,7 +6,7 @@ import { LEADER, complement } from "./biologyFigures/bio";
 import { BAMHI, ECORI, digest } from "./biologyFigures/biotech";
 import { SQUARES, gametesOf, punnettCells } from "./biologyFigures/genetics";
 import { BACTERIA, SEALS, monotone } from "./biologyFigures/graphs";
-import { BIOLOGY_SOLUTION_FIGURES } from "./biologySolutionFigures";
+import { BIOLOGY_HELP_FIGURES, BIOLOGY_SOLUTION_FIGURES } from "./biologySolutionFigures";
 import { layoutProblems } from "./biologyLabelCheck";
 
 describe("Biology reference drawings", () => {
@@ -56,7 +56,7 @@ describe("Biology reference drawings", () => {
     }
   });
   it("every drawing is bound and every bound drawing exists", () => {
-    const used = new Set(BIOLOGY_SOLUTION_FIGURES.map((b) => b.drawing));
+    const used = new Set([...BIOLOGY_SOLUTION_FIGURES, ...BIOLOGY_HELP_FIGURES].map((b) => b.drawing));
     expect(BIOLOGY_DRAWING_KEYS.filter((k) => !used.has(k))).toEqual([]);
     expect([...used].filter((k) => !BIOLOGY_DRAWING_KEYS.includes(k))).toEqual([]);
   });

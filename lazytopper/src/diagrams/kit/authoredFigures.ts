@@ -8,7 +8,7 @@
  * Regenerate after an edit: LT_WRITE_SOLUTION_FIGURES=1 npx vitest run src/diagrams/registry/solutionFigureAssets.guard.test.ts
  */
 import { drawBiology } from "../registry/biologyFigures";
-import { BIOLOGY_SOLUTION_FIGURES } from "../registry/biologySolutionFigures";
+import { BIOLOGY_HELP_FIGURES, BIOLOGY_SOLUTION_FIGURES } from "../registry/biologySolutionFigures";
 import { drawPhysics } from "../registry/physicsFigures";
 import { PHYSICS_SOLUTION_FIGURES } from "../registry/physicsSolutionFigures";
 import { renderLpp, type LppFigureSpec } from "./lpp";
@@ -110,7 +110,7 @@ export const AUTHORED_PHYSICS_FIGURES: readonly AuthoredPhysicsFigure[] = PHYSIC
   spec: { drawing: b.drawing, title: b.caption, desc: b.alt },
 }));
 
-export const AUTHORED_BIOLOGY_FIGURES: readonly AuthoredBiologyFigure[] = BIOLOGY_SOLUTION_FIGURES.map((b) => ({
+export const AUTHORED_BIOLOGY_FIGURES: readonly AuthoredBiologyFigure[] = [...BIOLOGY_SOLUTION_FIGURES, ...BIOLOGY_HELP_FIGURES].map((b) => ({
   questionId: b.questionId,
   filePath: b.filePath,
   kit: "biology",
