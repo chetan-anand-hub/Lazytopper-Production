@@ -227,6 +227,11 @@ describe("/test-series — signed out", () => {
     expect(within(bp).getByTestId("ts-offer-bp-valid").textContent).toBe(TEST_SERIES_VALIDITY_LONG);
     expect(bp.textContent).toContain("Every answer checked everywhere (Answer Checker, worksheets)");
     expect(screen.getByTestId("ts-bp-link").getAttribute("href")).toBe("/board-pass");
+    // TS-BP-OFFER-1: the Board Pass is bought from its card, and named in one row under the hero card.
+    expect(within(bp).getByTestId("ts-bp-buy").getAttribute("href")).toBe("/pricing?buy=board_pass");
+    expect(within(bp).getByTestId("ts-bp-buy").textContent).toBe("Get the Board Pass · ₹1,917 + GST (₹2,262 total)");
+    expect(screen.getByTestId("ts-hero-bp").getAttribute("href")).toBe("/board-pass");
+    expect(screen.getByTestId("ts-hero-bp").textContent).toContain("Board Pass ₹1,917 + GST");
     expect(screen.queryByTestId("ts-packs")).toBeNull();
     expect(document.querySelector('a[href="/packs"]')).toBeNull();
     expect(document.body.textContent).not.toMatch(/PDF Pack|same papers|Mock Pack|printed/i);
@@ -433,6 +438,10 @@ describe("/test-series — TS-PAGE-2 owners and the neutral state", () => {
     await act(async () => toggle.click());
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByTestId("ts-cta-owner").textContent).toBe("You own the Test Series.");
+    // TS-BP-OFFER-1: an owner is charged the difference, so the full Board Pass total is never on the button; the hero row is not shown.
+    expect(screen.getByTestId("ts-bp-buy").textContent).toBe("Move up to the Board Pass →");
+    expect(screen.getByTestId("ts-bp-later").textContent).toContain("you pay only the difference");
+    expect(screen.queryByTestId("ts-hero-bp")).toBeNull();
   });
   it("signed in while ownership is unknown: a neutral CTA, neither buy nor continue, no price card", async () => {
     mockAuth.user = { uid: "u1" };

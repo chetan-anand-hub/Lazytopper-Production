@@ -6,13 +6,14 @@ import { useAuth } from "../context/AuthContext";
 import { useSubscription } from "../hooks/useSubscription";
 import { getSessionRecordsFromCloud } from "../services/sessionRecords";
 import { predictCbseExamDate } from "../services/cbseExamDate";
-import { boardPassPriceDisplay, FOUNDING_OFFER_LAST_DAY_LABEL, foundingOfferOpen } from "../config/pricing";
+import { boardPassPriceDisplay, buyDisplay, FOUNDING_OFFER_LAST_DAY_LABEL, foundingOfferOpen, tillBoardsPriceInr } from "../config/pricing";
 import { isPacksClientEnabled, isTestSeriesPackOffered, packBuyLabel, packPriceLabel, testSeriesFoundingClause, testSeriesPriceLine } from "../services/packs";
 import { isPaidPremium } from "../services/subscriptionService";
 import { useTestSeriesOwnership } from "../components/testSeries/testSeriesOwnership";
 import { freeWrittenCheckDisabled } from "../lib/testSeries/seriesAccess";
 import PublicLegalFooter from "../components/ux/PublicLegalFooter";
 import { TestSeriesExaminerLine, TestSeriesPerTest } from "../components/packs/TestSeriesPerTest";
+import { BOARD_PASS_BUY_PATH } from "../components/pricing/boardPassBuy";
 import { TsClockSlot } from "../components/packs/TestSeriesFoundingClause";
 import PacksShop, { warmPacksCheckout, type PacksShopApi } from "../components/packs/PacksShop";
 import { isCheckoutWarmDisabled } from "../lib/packs/packsMobilePreload";
@@ -576,9 +577,35 @@ export default function TestSeriesPage() {
           <li>Your personal tutor on every lost mark</li>
           <li>Mistake Intelligence across all your practice</li>
         </ul>
-        <Link className="lt-ts-btn lt-ts-btn--ghost lt-ts-offer__btn" to="/board-pass" data-testid="ts-bp-link">
-          {holdsPremium ? "Your Board Pass →" : "See the Board Pass →"}
-        </Link>
+        {!holdsPremium && (
+          <p className="lt-ts-offer__later" data-testid="ts-bp-later">
+            {ownsSeries
+              ? "You own the Test Series, so you pay only the difference. The amount shows before you pay."
+              : "Bought the Test Series first? Move up any time and pay only the difference."}
+          </p>
+        )}
+        {holdsPremium ? (
+          <Link className="lt-ts-btn lt-ts-btn--ghost lt-ts-offer__btn" to="/board-pass" data-testid="ts-bp-link">
+            Your Board Pass →
+          </Link>
+        ) : (
+          <>
+            {/* TS-BP-OFFER-1: the Board Pass can be BOUGHT from here (the shared one-tap checkout link), with the details one tap away. */}
+            <Link className="lt-ts-btn lt-ts-btn--primary lt-ts-offer__btn" to={BOARD_PASS_BUY_PATH} data-testid="ts-bp-buy">
+              {/* A Test Series owner is charged the difference (server-priced), so the full total is never named to them. */}
+              {ownsSeries ? (
+                "Move up to the Board Pass →"
+              ) : (
+                <span>
+                  Get the Board Pass · <TsClockSlot variant="buy">{buyDisplay(tillBoardsPriceInr(Date.now()))}</TsClockSlot>
+                </span>
+              )}
+            </Link>
+            <Link className="lt-ts-offer__more" to="/board-pass" data-testid="ts-bp-link">
+              See everything in the Board Pass →
+            </Link>
+          </>
+        )}
       </div>
     </div>
   );
@@ -645,6 +672,19 @@ export default function TestSeriesPage() {
                           </a>
                         )}
                       </div>
+                    )}
+                    {/* TS-BP-OFFER-1: one slim row under the Test Series card, so a visitor learns the Board Pass exists before the test picker.
+                        Nobody who already owns either plan sees it. */}
+                    {showOffer && (
+                      <Link className="lt-ts-bprow" to="/board-pass" data-testid="ts-hero-bp">
+                        <span className="lt-ts-bprow__txt">
+                          <strong>Want a personal tutor too?</strong>
+                          <span>
+                            Board Pass <TsClockSlot variant="amt">{boardPassPriceDisplay(Date.now())}</TsClockSlot> · all {totals.total} tests, plus any question marked
+                          </span>
+                        </span>
+                        <span className="lt-ts-bprow__go" aria-hidden="true">→</span>
+                      </Link>
                     )}
                     {/* Signed-in-only box with a reserved height. Not a <section>: the capture strip removes the sign-in pair only. */}
                     <div className="lt-ts-me" data-testid="ts-progress">
