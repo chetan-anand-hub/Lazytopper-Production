@@ -59,10 +59,10 @@ test('the block stays under the latency cap and carries the conventions that mat
 });
 
 test('every quotation in the block is in the evidence file, which names a paper, a question and a page for it', () => {
-  const md = fs.readFileSync(path.join(__dirname, 'c12BioConventions.md'), 'utf8');
+  const md = fs.readFileSync(path.join(__dirname, 'c12BioConventions.md'), 'utf8').replace(/−/g, '-');
   const quotes = [...BIO.matchAll(/"([^"]*)"/g)].map((m) => m[1]).filter((x) => x.length >= 12 && !/^(?:presentation|conceptual|Reference diagram|Compare and contrast|any other relevant example)/i.test(x));
   assert.ok(quotes.length > 12);
-  for (const x of quotes) for (const piece of x.split(' … ')) assert.ok(md.includes(piece), 'not in c12BioConventions.md: ' + piece);
+  for (const x of quotes) for (const piece of x.split(' … ')) assert.ok(md.includes(piece.replace(/−/g, '-')), 'not in c12BioConventions.md: ' + piece);
 });
 
 test('Class 10 and the other Class 12 papers never see any Biology text; the stamp needs BOTH server flags', () => {
@@ -166,6 +166,53 @@ test('units: a question that asks for the unit pays it once, however it is worde
     const value = short('BOD = 30', '½ Unit missing.', 1.5);
     for (const steps of [[value, own], [own, value]]) assert.equal(grade(steps, { ...bod, solutionSteps: ['[1½ marks] BOD = 30 mg/L', '[½ mark] Unit: mg/L'] }).marksAwarded, 1.5, description + ' ' + o.status);
   }
+});
+
+test('units: the shared fixed comment, word for word', () => {
+  const r = grade([right('GPP − R = NPP'), short('R = 4000 − 2000 = 2000', '½ Unit missing.')], NPP);
+  assert.equal(r.annotatedSteps[1].teacherAnnotation, R.unitComment('g C/m²/year'));
+});
+test('units: p, q, a ratio, a percentage and a count never owe one, even when the marker names a unit', () => {
+  for (const [work, key] of [['p = 0.37', 'p = 0.37'], ['q = 0.63', 'q = 0.63'], ['2pq = 0.48 = 48%', '2pq = 0.48 = 48%'], ['Ratio = 3 : 1', '3 : 1'], ['Black = 900', 'black = 1500 − 600 = 900']]) {
+    assert.equal(grade([right('point'), short(work, '½ Unit missing: write the unit (g).')], { marks: 1.5, questionText: 'Work it out.', solutionSteps: ['[½ mark] point', '[1 mark] ' + key], finalAnswer: key }).marksAwarded, 1.5, work);
+  }
+});
+
+/* The relation of a numerical (owner, 26 Dec 2026) */
+const noRelation = (o = {}) => step({ studentWork: '', description: 'Relation: GPP − R = NPP', marksAvailable: 0.5, marksAwarded: 0, marksDeducted: 0.5, status: 'missing', teacherAnnotation: '× Formula not written.', ...o });
+test('relation paid by the key: lost, as presentation, only when neither written nor applied', () => {
+  const lost = grade([noRelation(), right('R = 2000 g C/m²/year', 1)], NPP);
+  assert.equal(lost.marksAwarded, 1);
+  assert.equal(lost.annotatedSteps[0].mistakeType, 'presentation');
+  for (const status of ['missing', 'unattempted', 'incorrect']) {
+    const applied = grade([noRelation({ status }), right('4000 − 2000 = 2000, so R = 2000 g C/m²/year', 1)], NPP);
+    assert.equal(applied.marksAwarded, 1.5, status);
+    assert.equal(applied.annotatedSteps[0].mistakeType, null);
+  }
+});
+test('relation paid by the key: not given back beside a wrong value', () => {
+  assert.equal(grade([noRelation(), slip('R = 4000 − 2000 = 3000', 1, '× 4000 − 2000 is 2000.')], NPP).marksAwarded, 0);
+});
+test('relation the key does not pay: no deduction, as its own step or folded into the value', () => {
+  const key = { ...NPP, marks: 1, solutionSteps: ['[1 mark] R = 2000 g C/m²/year'] };
+  assert.equal(grade([noRelation(), right('R = 2000 g C/m²/year')], key).marksAwarded, 1);
+  assert.equal(grade([short('R = 2000 g C/m²/year', '½ Formula not written.')], { ...key, marks: 2, solutionSteps: ['[1 mark] R = 2000 g C/m²/year', '[1 mark] point'] }).annotatedSteps[0].marksAwarded, 1);
+});
+test('a question that asks for the equation: a blank one is an unanswered point, never given back', () => {
+  assert.equal(grade([noRelation(), right('4000 − 2000 = 2000', 1)], { ...NPP, questionText: 'Write the equation for NPP and find R.' }).marksAwarded, 1);
+});
+test('a right relation keeps its ½ when the later work is wrong', () => {
+  assert.equal(grade([right('GPP − R = NPP'), slip('R = 4000 − 2000 = 3000', 1, '× 4000 − 2000 is 2000.')], NPP, { finalAnswerCorrect: false, studentFinalAnswer: 'R = 3000' }).marksAwarded, 0.5);
+});
+test('a wrong relation earns nothing, nor do the values built on it; an independent point keeps its marks', () => {
+  assert.equal(grade([right('Biotic parts interact', 1), wrong('R = GPP + NPP', 0.5, '× Wrong relation.'), right('R = 4000 + 2000 = 6000', 0.5)], { ...NPP, marks: 2 }, { finalAnswerCorrect: false }).marksAwarded, 1);
+});
+test('what is a relation, and what is not', () => {
+  const B = require('./c12Bio.cjs');
+  for (const x of ['R = 2000', 'p = 0.47', 'R = 2000 g C/m²/year', '44 + XXY = Klinefelter', 'Tall : dwarf = 3 : 1']) assert.equal(B.isCalculation(x), false, x);
+  for (const x of ['Heterozygous = pq = 0.23', 'Zygote = 5+5 = 10', 'R = GPP + NPP']) assert.equal(B.isCalculation(x), true, x);
+  for (const x of ['GPP − R = NPP', '(b) GPP − R = NPP', 'p + q = 1', 'p² + 2pq + q² = 1', 'S = CAᶻ', 'dN/dt = rN', 'log S = log C + Z log A, where Z is the slope']) assert.equal(B.isRelation(x), true, x);
+  for (const x of ['R = 2000 g C/m²/year', 'Endosperm = 15 chromosomes', '1 = Klinefelter (44 + XXY)', 'p = 1 − 0.6 = 0.4', 'a = Autogamy', 'p + q = 1, so p = 0.4', 'Nucleosome', '2n = 46']) assert.equal(B.isRelation(x), false, x);
 });
 
 /* The exam-technique cap (item 4) and the printed caps (item 7) */

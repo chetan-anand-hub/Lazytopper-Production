@@ -201,9 +201,9 @@ function giveBack(step, amount) {
  * steps, any subject. Returns { charged, restored }.
  */
 function applyUnitRuling(steps, q) {
-  if (R.isC12Bio(q)) return c12Bio.unitRuling(steps, q, { UNIT_LOSS, giveBack, half });
+  const bio = R.isC12Bio(q) ? c12Bio.unitContext(steps, q) : null; // BIO-GRADER-1: which numbers of a Biology question owe a unit; null elsewhere
   const pure = PURE_NUMBER_Q.test(String((q && q.questionText) || ''));
-  let charged = 0;
+  let charged = bio && bio.ownCharged ? 1 : 0;
   let restored = 0;
   for (const s of steps) {
     if (s.status === 'withdrawn' || s.status === 'unattempted') continue;
@@ -211,10 +211,10 @@ function applyUnitRuling(steps, q) {
     const lostHere = half(Math.max(0, (s._available || 0) - s.marksAwarded));
     if (!(lostHere > 0) || !(s.marksDeducted > 0 || s.status !== 'correct')) continue;
     const why = [s.teacherAnnotation, s.correctedWorking, s.description].join(' . ');
-    if (!UNIT_LOSS.test(why)) continue;
+    if (!UNIT_LOSS.test(why) || (bio && !bio.measured(s, UNIT_LOSS))) continue;
     const mixed = OTHER_FORMAT_FAULT.test(why);
     const unitShare = mixed ? Math.min(0.5, lostHere) : lostHere;
-    const unit = pure ? '' : unitNamed(s, q);
+    const unit = bio ? (bio.owed(s) ? bio.named(s) || unitNamed(s, q) || 'its unit' : '') : pure ? '' : unitNamed(s, q);
     const rest = scrubSentences(String(s.teacherAnnotation || '').replace(/^\s*(?:✓|✔|×|✗|✘|½)\s*/, ''), UNIT_LOSS);
     if (!unit || charged > 0) {
       giveBack(s, unitShare);
@@ -2353,7 +2353,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
   const languageRestored = mediumRuling.restored;
 
   // BIO-GRADER-1 (B3, B6): no part, and no set of labels, earns more than the scheme prints for it.
-  if (!questionIsObjective && R.isC12Bio(q)) c12Bio.capPrinted(steps, q, { half, totalMarks });
+  if (!questionIsObjective && R.isC12Bio(q)) { c12Bio.relationPoints(steps, q, { giveBack, half }); c12Bio.capPrinted(steps, q, { half, totalMarks }); }
 
   // 6 · SUBJECTIVE marks
   let departures = [];

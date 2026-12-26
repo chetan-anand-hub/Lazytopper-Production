@@ -4,7 +4,6 @@
 // A Biology answer is a list of independent value points, so a line-to-line rule may act only where one line USES another's value.
 // When unsure, every function here leaves the marker's own mark. No model call.
 const { evaluate, normaliseExpr } = require('./verify.cjs');
-const R = require('./rules.cjs');
 
 const NUM = '\\d+(?:,\\d{2,3})*(?:\\.\\d+)?';
 const DASH = /[−–]/g;
@@ -15,7 +14,7 @@ const KARYOTYPE = /\b\d{2}\s*A{0,2}\s*\+\s*[XYO]{1,4}\b/g; // 44 + XXY is a chro
 const SUM = /\d\s*\)?\s*(?:[+*×÷/^²·]|-)\s*\(?\s*\d/;
 const TERM = '\\d{0,2}[A-Za-z]{1,3}[²₀-₉]?';
 const RELATION = new RegExp('(?:^|[\\s=(])' + TERM + '\\s*[-+]\\s*(?:' + TERM + '|' + NUM + ')(?=$|[\\s=)+-])');
-const PRODUCT = /(?:^|=)\s*(?:\d?[a-z]{1,2}²?|[A-Z]{1,3})\s*(?:$|=)/; // "Heterozygous = pq = ..."
+const PRODUCT = /=\s*(?:\d?[a-z]{1,2}²?|[A-Z]{1,3})\s*(?:$|=)/; // "Heterozygous = pq = ..."
 const flat = (l) => l.replace(DASH, '-').replace(KARYOTYPE, ' ');
 /** "=" with two numbers joined by an operator, or a relation of short symbols (NPP = GPP + R, Aa = pq). PURE. */
 const isCalculation = (work) => lines(work).some((l) => { const f = flat(l); return /[=≈]/.test(f) && (SUM.test(f) || RELATION.test(f) || PRODUCT.test(f)); });
@@ -114,37 +113,71 @@ function unitOwed(s, q) {
 }
 const unitText = (s) => noPhrase([s.teacherAnnotation, s.correctedWorking, s.description].join(' . '));
 const OWN_UNIT_POINT = /^\s*(?:\([a-z0-9]+\)\s*)?(?:(?:state|stating|write|writing|give|giving|name|naming|mention|correct|the|its|si|s\.i\.)\s+)*units?\b/i;
-/** The unit costs ½ ONCE per question: on the point the scheme pays for it, else on the first number that owes it. Anything else said about a unit is given back. */
-function unitRuling(steps, q, { UNIT_LOSS, giveBack, half }) {
-  const out = { charged: 0, restored: 0 };
-  const lostOf = (s) => half(Math.max(0, (s._available || 0) - s.marksAwarded));
-  const live = steps.filter((s) => s.status !== 'withdrawn' && lostOf(s) > 0);
-  const own = live.filter((s) => OWN_UNIT_POINT.test(noPhrase(s.description)));
-  const told = live.filter((s) => !own.includes(s) && s.status !== 'unattempted' && (!s.mistakeType || s.mistakeType === 'presentation')
-    && UNIT_LOSS.test(unitText(s)) && /\d/.test(String(s.studentWork || '')));
+/** What the SHARED unit ruling (postprocess.cjs applyUnitRuling: ½ once, its fixed comment) must know about a Biology question. A number owes a unit only
+ *  if its key value has one, or the question asks for the unit: never a frequency, a ratio, a percentage, a count or p and q. A lost scheme point for
+ *  the unit itself IS the one charge. "Transcription unit" and a worded point are not about a unit of measurement. */
+function unitContext(steps, q) {
   const asked = asksUnit(q);
-  const back = (s, amount, why) => {
-    giveBack(s, amount);
-    if (lostOf(s) === 0) { s.mistakeType = null; s.correctedWorking = null; }
-    s.teacherAnnotation = (s.status === 'correct' ? '✓ ' : '') + why;
-    out.restored += 1;
+  const own = (s) => OWN_UNIT_POINT.test(noPhrase(s.description));
+  return {
+    asked,
+    ownCharged: steps.some((s) => s.status !== 'withdrawn' && own(s) && (s._available || 0) > s.marksAwarded),
+    measured: (s, UNIT_LOSS) => !own(s) && /\d/.test(String(s.studentWork || '')) && UNIT_LOSS.test(unitText(s)),
+    owed: (s) => asked || unitOwed(s, q) !== '',
+    named: (s) => unitOwed(s, q),
   };
-  for (const s of [...own, ...told]) {
-    const mine = own.includes(s);
-    const unit = mine ? 'own' : unitOwed(s, q) || (asked ? 'asked' : '');
-    // only the unit's ½ is touched where the comment names another loss beside it
-    const share = Math.min(0.5, lostOf(s));
-    if (out.charged > 0) { back(s, mine ? lostOf(s) : share, R.UNIT_ALREADY_CHARGED_ANNOTATION); continue; }
-    if (!unit) { back(s, share, R.UNIT_NOT_OWED_ANNOTATION); continue; }
-    out.charged += 1;
-    if (mine) continue; // its own value point: the marker's comment and type stand
+}
+
+/* ── the relation of a numerical (B13) ── */
+const HAS_LETTERS = /[A-Za-z]/;
+/** A line that only states a relation: "GPP − R = NPP", "p + q = 1", "p² + 2pq + q² = 1", "S = CAᶻ", "dN/dt = rN". PURE. */
+function isRelation(text) {
+  const [head, ...rest] = String(text || '').replace(DASH, '-').replace(/^\s*\([^)]*\)\s*/, '').replace(/^\s*(?:formula|relation|equation)\s*:?\s*/i, '').split(/,|;|\bwhere\b/);
+  if (new RegExp('[=≈]\\s*-?' + NUM).test(rest.join(' '))) return false; // "p + q = 1, so p = 0.4" pays the value, not the relation
+  const l = head.trim().replace(/[.:]$/, '');
+  const sides = l.split('=');
+  if (sides.length !== 2 || !HAS_LETTERS.test(sides[0]) || SUM.test(l) || /[A-Za-z]{5,}/.test(l) || KARYOTYPE.test(l)) { KARYOTYPE.lastIndex = 0; return false; }
+  return /^\s*1\s*$/.test(sides[1]) || (HAS_LETTERS.test(sides[1]) && !new RegExp('^\\s*-?' + NUM + '(?:\\s|%|$)').test(sides[1]));
+}
+const RELATION_WORD = /\b(?:formula|relation(?:ship)?|equation)\b/i;
+const ASKS_RELATION = /\b(?:equations?|formulae?|formulas|expressions?|mathematical(?:ly)?)\b/i;
+const RELATION_MISSING = /\b(?:formula|relation(?:ship)?|equation)\b[^.;]*\b(?:not (?:written|stated|given|shown|mentioned)|missing|omitted|absent)\b|\b(?:missing|omitted|no|without|did not (?:write|state|give)|write|state)\s+(?:the\s+|a\s+)?(?:formula|relation(?:ship)?|equation)\b/i;
+const RELATION_OTHER_FAULT = /\b(?:wrong|incorrect|error|slip|unit|also|but|however)\b/i;
+const RELATION_APPLIED_ANNOTATION = '✓ The relation is applied in your substitution, so it earns its mark.';
+const RELATION_NOT_PAID_ANNOTATION = '✓ No mark is lost here: the scheme pays no separate mark for writing the relation.';
+/**
+ * A relation the student did not write (owner, 26 Dec 2026: ½ marks as in the other subjects). Where the key pays the relation its own point, the point is
+ * lost only if the relation is neither written nor visibly applied in a right substitution; it is then exam technique if the rest of the part is right.
+ * Where the key pays no separate point, nothing is lost. A question that ASKS for the equation is not this rule: the equation is then the answer. A WRONG relation is not this rule (bioSetUpDependents). Numericals only.
+ */
+function relationPoints(steps, q, { giveBack, half }) {
+  const keyed = (Array.isArray(q.solutionSteps) ? q.solutionSteps : []).map((l) => String(l).replace(/^\s*\[[^\]]*\]\s*/, ''));
+  if (!keyed.length || ASKS_RELATION.test(String(q.questionText || ''))) return 0;
+  const paid = keyed.some((l) => isRelation(l) || /^(?:\([^)]*\)\s*)?(?:formula|relation|equation)\b/i.test(l));
+  let n = 0;
+  steps.forEach((s, i) => {
+    const lost = half(Math.max(0, (s._available || 0) - s.marksAwarded));
+    if (!(lost > 0) || s.status === 'withdrawn') return;
+    const blank = !String(s.studentWork || '').trim();
+    const desc = String(s.description || '');
+    const point = blank && (isRelation(desc) || (RELATION_WORD.test(desc) && desc.length < 80));
+    const ann = String(s.teacherAnnotation || '');
+    const folded = !blank && isValueLine(s.studentWork) && lost <= 0.5 && (!s.mistakeType || s.mistakeType === 'presentation') && RELATION_MISSING.test(ann) && !RELATION_OTHER_FAULT.test(ann);
+    if (!point && !folded) return;
+    const here = steps.filter((t, j) => (point ? j !== i : j === i) && partOf(t) === partOf(s) && isValueLine(t.studentWork)
+      && (point ? (t.status === 'correct' || t._unitCharged) && !(t.mistakeType && t.mistakeType !== 'presentation') : true));
+    if (!here.length) return;
+    const applied = here.some((t) => isCalculation(t.studentWork) || lines(t.studentWork).some(isRelation));
+    if (!paid || applied) {
+      giveBack(s, lost);
+      s.teacherAnnotation = paid ? RELATION_APPLIED_ANNOTATION : RELATION_NOT_PAID_ANNOTATION;
+      n += 1;
+      return;
+    }
     s.mistakeType = 'presentation';
-    if (s.status === 'correct') s.status = s.marksAwarded > 0 ? 'partial' : 'incorrect';
-    const named = unit !== 'asked' ? unit : ((keyUnits(q)[0] || {}).unit || '');
-    if (named && lostOf(s) <= 0.5) s.teacherAnnotation = R.unitComment(named);
-    s._unitCharged = true;
-  }
-  return out;
+    if (point) { s.status = 'missing'; Object.defineProperty(s, '_relationPoint', { value: true, enumerable: false, configurable: true, writable: true }); }
+  });
+  return n;
 }
 
 /* ── the exam-technique cap, the medium ── */
@@ -203,4 +236,4 @@ function capPrinted(steps, q, { half, totalMarks }) {
   return n;
 }
 
-module.exports = { isCalculation, isValueLine, produces, uses, carriedForward, usedLater, oneNumberKey, asksUnit, keyUnits, unitOwed, unitRuling, formatLoss, languageText, capPrinted };
+module.exports = { isCalculation, isValueLine, produces, uses, carriedForward, usedLater, oneNumberKey, asksUnit, keyUnits, unitOwed, unitContext, isRelation, relationPoints, formatLoss, languageText, capPrinted };
