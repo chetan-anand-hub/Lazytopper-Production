@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="290" viewBox="0 0 420 290" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Living cells in two vessels</title>
+<desc>Line graph of living cells against hours. Vessel P rises to 9 units by hour 12, stays level to hour 20 and falls to 3 by hour 36. Vessel Q rises to 9 by hour 12 and stays at 9 up to hour 36.</desc>
+<rect width="420" height="290" fill="#ffffff"/>
+<line x1="58" y1="234" x2="62" y2="234" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="185" x2="392" y2="185" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="185" x2="62" y2="185" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="136" x2="392" y2="136" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="136" x2="62" y2="136" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="87" x2="392" y2="87" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="87" x2="62" y2="87" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="38" x2="392" y2="38" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="38" x2="62" y2="38" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="234" x2="62" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="117" y1="234" x2="117" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="172" y1="234" x2="172" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="227" y1="234" x2="227" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="282" y1="234" x2="282" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="337" y1="234" x2="337" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="234" x2="392" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="234" x2="406" y2="234" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 234 L 398.7 230.74 L 398.7 237.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="234" x2="62" y2="24" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 24 L 58.74 31.3 L 65.26 31.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 230.73 L 64.75 230.43 L 67.5 230.16 L 70.25 229.91 L 73 229.67 L 75.75 229.42 L 78.5 229.14 L 81.25 228.82 L 84 228.45 L 86.75 228 L 89.5 227.47 L 92.25 226.61 L 95 225.24 L 97.75 223.4 L 100.5 221.13 L 103.25 218.49 L 106 215.53 L 108.75 212.28 L 111.5 208.8 L 114.25 205.14 L 117 201.33 L 119.75 196.6 L 122.5 190.35 L 125.25 182.92 L 128 174.68 L 130.75 165.98 L 133.5 157.16 L 136.25 148.59 L 139 140.61 L 141.75 133.57 L 144.5 127.83 L 147.25 122.81 L 150 117.75 L 152.75 112.79 L 155.5 108.03 L 158.25 103.59 L 161 99.58 L 163.75 96.13 L 166.5 93.35 L 169.25 91.36 L 172 90.27 L 174.75 89.69 L 177.5 89.16 L 180.25 88.68 L 183 88.25 L 185.75 87.88 L 188.5 87.57 L 191.25 87.33 L 194 87.15 L 196.75 87.04 L 199.5 87 L 202.25 87.01 L 205 87.06 L 207.75 87.12 L 210.5 87.22 L 213.25 87.34 L 216 87.48 L 218.75 87.64 L 221.5 87.83 L 224.25 88.04 L 227 88.27 L 229.75 88.52 L 232.5 88.79 L 235.25 89.08 L 238 89.38 L 240.75 89.7 L 243.5 90.04 L 246.25 90.39 L 249 90.91 L 251.75 91.61 L 254.5 92.48 L 257.25 93.52 L 260 94.71 L 262.75 96.04 L 265.5 97.5 L 268.25 99.08 L 271 100.77 L 273.75 102.56 L 276.5 104.43 L 279.25 106.38 L 282 108.39 L 284.75 110.46 L 287.5 112.57 L 290.25 114.71 L 293 116.87 L 295.75 119.03 L 298.5 121.2 L 301.25 123.36 L 304 125.49 L 306.75 127.58 L 309.5 129.64 L 312.25 131.63 L 315 133.56 L 317.75 135.4 L 320.5 137.18 L 323.25 138.97 L 326 140.76 L 328.75 142.56 L 331.5 144.37 L 334.25 146.19 L 337 148.01 L 339.75 149.84 L 342.5 151.67 L 345.25 153.51 L 348 155.36 L 350.75 157.2 L 353.5 159.05 L 356.25 160.91 L 359 162.76 L 361.75 164.62 L 364.5 166.48 L 367.25 168.33 L 370 170.19 L 372.75 172.05 L 375.5 173.91 L 378.25 175.76 L 381 177.62 L 383.75 179.47 L 386.5 181.32 L 389.25 183.16 L 392 185" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 230.73 L 64.75 230.43 L 67.5 230.16 L 70.25 229.92 L 73 229.68 L 75.75 229.43 L 78.5 229.15 L 81.25 228.83 L 84 228.45 L 86.75 228.01 L 89.5 227.47 L 92.25 226.55 L 95 225.02 L 97.75 222.95 L 100.5 220.38 L 103.25 217.38 L 106 214.01 L 108.75 210.33 L 111.5 206.41 L 114.25 202.3 L 117 198.07 L 119.75 192.88 L 122.5 186.11 L 125.25 178.14 L 128 169.33 L 130.75 160.05 L 133.5 150.68 L 136.25 141.59 L 139 133.14 L 141.75 125.71 L 144.5 119.67 L 147.25 114.39 L 150 109.09 L 152.75 103.9 L 155.5 98.92 L 158.25 94.29 L 161 90.12 L 163.75 86.53 L 166.5 83.64 L 169.25 81.58 L 172 80.47 L 174.75 79.89 L 177.5 79.35 L 180.25 78.87 L 183 78.45 L 185.75 78.08 L 188.5 77.77 L 191.25 77.53 L 194 77.35 L 196.75 77.24 L 199.5 77.2 L 202.25 77.2 L 205 77.2 L 207.75 77.2 L 210.5 77.2 L 213.25 77.2 L 216 77.2 L 218.75 77.2 L 221.5 77.2 L 224.25 77.2 L 227 77.2 L 229.75 77.2 L 232.5 77.2 L 235.25 77.2 L 238 77.2 L 240.75 77.2 L 243.5 77.2 L 246.25 77.2 L 249 77.2 L 251.75 77.2 L 254.5 77.2 L 257.25 77.2 L 260 77.2 L 262.75 77.2 L 265.5 77.2 L 268.25 77.2 L 271 77.2 L 273.75 77.2 L 276.5 77.2 L 279.25 77.2 L 282 77.2 L 284.75 77.2 L 287.5 77.2 L 290.25 77.2 L 293 77.2 L 295.75 77.2 L 298.5 77.2 L 301.25 77.2 L 304 77.2 L 306.75 77.2 L 309.5 77.2 L 312.25 77.2 L 315 77.2 L 317.75 77.2 L 320.5 77.2 L 323.25 77.2 L 326 77.2 L 328.75 77.2 L 331.5 77.2 L 334.25 77.2 L 337 77.2 L 339.75 77.2 L 342.5 77.2 L 345.25 77.2 L 348 77.2 L 350.75 77.2 L 353.5 77.2 L 356.25 77.2 L 359 77.2 L 361.75 77.2 L 364.5 77.2 L 367.25 77.2 L 370 77.2 L 372.75 77.2 L 375.5 77.2 L 378.25 77.2 L 381 77.2 L 383.75 77.2 L 386.5 77.2 L 389.25 77.2 L 392 77.2" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="84" y1="12" x2="108" y2="12" stroke="#111111" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="196" y1="12" x2="220" y2="12" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<text x="55" y="238.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="189.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="55" y="140.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="55" y="91.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">9</text>
+<text x="55" y="42.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
+<text x="62" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="117" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="172" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
+<text x="227" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">18</text>
+<text x="282" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">24</text>
+<text x="337" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="392" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">36</text>
+<text x="227" y="270" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Time (hours)</text>
+<text x="18" y="136" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 136)">Living cells (× 10⁹ per mL)</text>
+<text x="114" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">vessel P</text>
+<text x="226" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">vessel Q</text>
+</svg>

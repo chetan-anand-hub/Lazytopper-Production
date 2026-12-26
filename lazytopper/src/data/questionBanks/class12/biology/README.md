@@ -69,7 +69,8 @@ and end up in `authoredStepIdx`. Exemplar chapter 1 (old "Reproduction in Organi
 questions each (24 / 10 / 10 / 10 / 6 of 1 / 2 / 3 / 4 / 5 marks). Each of the 20 case passages is two rows, A and B, which differ in the last part: 140 rows.
 Figures are our own SVG drawings (`scripts/c12bio/authoredFigures.py`). Solved blind by a second person (48 of 48 keys agreed); that review's corrections are in.
 
-Second batch, not yet solved blind: Biotechnology and its Applications, 70 questions (28 / 12 / 12 / 11 / 7), 81 rows.
+Second batch, not yet solved blind: Biotechnology and its Applications, 70 questions (28 / 12 / 12 / 11 / 7), 81 rows; Biotechnology: Principles and
+Processes, 60 questions (24 / 10 / 10 / 10 / 6), 70 rows.
 
 ## Guards
 

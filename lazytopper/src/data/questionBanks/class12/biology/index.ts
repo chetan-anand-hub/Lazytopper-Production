@@ -20,6 +20,7 @@ import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_SQP } from "./biotechnology
 import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_CBQ } from "./biotechnology-principles-and-processes.cbq";
 import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_NCERT } from "./biotechnology-principles-and-processes.ncert";
 import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_EXEMPLAR } from "./biotechnology-principles-and-processes.exemplar";
+import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED } from "./biotechnology-principles-and-processes.authored";
 import { C12B_ECOSYSTEM_PYQ } from "./ecosystem.pyq";
 import { C12B_ECOSYSTEM_SQP } from "./ecosystem.sqp";
 import { C12B_ECOSYSTEM_CBQ } from "./ecosystem.cbq";
@@ -90,6 +91,7 @@ export const class12BiologyBank: C12BRow[] = [
   ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_CBQ,
   ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_NCERT,
   ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_EXEMPLAR,
+  ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED,
   ...C12B_ECOSYSTEM_PYQ,
   ...C12B_ECOSYSTEM_SQP,
   ...C12B_ECOSYSTEM_CBQ,

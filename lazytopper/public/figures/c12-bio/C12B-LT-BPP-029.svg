@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="290" viewBox="0 0 420 290" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Activity of two restriction enzymes</title>
+<desc>Line graph of activity as a percentage of the highest against temperature. Enzyme P has its peak at 37 degrees and is zero at 60. Enzyme Q has its peak at 65 degrees and has 12 per cent at 37.</desc>
+<rect width="420" height="290" fill="#ffffff"/>
+<line x1="58" y1="234" x2="62" y2="234" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="189.45" x2="392" y2="189.45" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="189.45" x2="62" y2="189.45" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="144.91" x2="392" y2="144.91" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="144.91" x2="62" y2="144.91" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="100.36" x2="392" y2="100.36" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="100.36" x2="62" y2="100.36" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="55.82" x2="392" y2="55.82" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="55.82" x2="62" y2="55.82" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="234" x2="62" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="109.14" y1="234" x2="109.14" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="156.29" y1="234" x2="156.29" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="203.43" y1="234" x2="203.43" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="250.57" y1="234" x2="250.57" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="297.71" y1="234" x2="297.71" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="344.86" y1="234" x2="344.86" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="234" x2="392" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="234" x2="406" y2="234" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 234 L 398.7 230.74 L 398.7 237.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="234" x2="62" y2="24" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 24 L 58.74 31.3 L 65.26 31.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 219.75 L 64.75 216.98 L 67.5 214.29 L 70.25 211.65 L 73 209.06 L 75.75 206.5 L 78.5 203.94 L 81.25 201.38 L 84 198.8 L 86.75 196.19 L 89.5 193.53 L 92.25 190.79 L 95 187.98 L 97.75 185.07 L 100.5 182.05 L 103.25 178.89 L 106 175.6 L 108.75 172.14 L 111.5 168.41 L 114.25 164.26 L 117 159.73 L 119.75 154.89 L 122.5 149.79 L 125.25 144.49 L 128 139.04 L 130.75 133.51 L 133.5 127.94 L 136.25 122.39 L 139 116.92 L 141.75 111.58 L 144.5 106.44 L 147.25 101.54 L 150 96.95 L 152.75 92.72 L 155.5 88.9 L 158.25 85.38 L 161 81.76 L 163.75 78.1 L 166.5 74.46 L 169.25 70.93 L 172 67.58 L 174.75 64.5 L 177.5 61.77 L 180.25 59.46 L 183 57.65 L 185.75 56.42 L 188.5 55.85 L 191.25 56.17 L 194 57.77 L 196.75 60.55 L 199.5 64.34 L 202.25 69.02 L 205 74.43 L 207.75 80.44 L 210.5 86.9 L 213.25 93.66 L 216 100.59 L 218.75 107.54 L 221.5 114.37 L 224.25 120.94 L 227 127.09 L 229.75 133.44 L 232.5 140.56 L 235.25 148.24 L 238 156.28 L 240.75 164.47 L 243.5 172.62 L 246.25 180.51 L 249 187.94 L 251.75 194.72 L 254.5 200.63 L 257.25 205.48 L 260 209.05 L 262.75 211.9 L 265.5 214.68 L 268.25 217.37 L 271 219.95 L 273.75 222.38 L 276.5 224.65 L 279.25 226.74 L 282 228.61 L 284.75 230.24 L 287.5 231.61 L 290.25 232.69 L 293 233.47 L 295.75 233.91 L 298.5 234 L 301.25 234 L 304 234 L 306.75 234 L 309.5 234 L 312.25 234 L 315 234 L 317.75 234 L 320.5 234 L 323.25 234 L 326 234 L 328.75 234 L 331.5 234 L 334.25 234 L 337 234 L 339.75 234 L 342.5 234 L 345.25 234 L 348 234 L 350.75 234 L 353.5 234 L 356.25 234 L 359 234 L 361.75 234 L 364.5 234 L 367.25 234 L 370 234 L 372.75 234 L 375.5 234 L 378.25 234 L 381 234 L 383.75 234 L 386.5 234 L 389.25 234 L 392 234" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 234 L 64.75 233.8 L 67.5 233.6 L 70.25 233.41 L 73 233.23 L 75.75 233.05 L 78.5 232.87 L 81.25 232.7 L 84 232.51 L 86.75 232.33 L 89.5 232.14 L 92.25 231.94 L 95 231.73 L 97.75 231.51 L 100.5 231.28 L 103.25 231.03 L 106 230.76 L 108.75 230.48 L 111.5 230.17 L 114.25 229.82 L 117 229.43 L 119.75 229.01 L 122.5 228.56 L 125.25 228.08 L 128 227.57 L 130.75 227.05 L 133.5 226.5 L 136.25 225.93 L 139 225.35 L 141.75 224.76 L 144.5 224.15 L 147.25 223.55 L 150 222.93 L 152.75 222.32 L 155.5 221.7 L 158.25 221.1 L 161 220.5 L 163.75 219.91 L 166.5 219.31 L 169.25 218.69 L 172 218.04 L 174.75 217.35 L 177.5 216.61 L 180.25 215.81 L 183 214.94 L 185.75 213.98 L 188.5 212.94 L 191.25 211.75 L 194 210.34 L 196.75 208.71 L 199.5 206.88 L 202.25 204.86 L 205 202.66 L 207.75 200.3 L 210.5 197.8 L 213.25 195.17 L 216 192.42 L 218.75 189.57 L 221.5 186.63 L 224.25 183.62 L 227 180.55 L 229.75 177.22 L 232.5 173.46 L 235.25 169.34 L 238 164.89 L 240.75 160.17 L 243.5 155.25 L 246.25 150.17 L 249 144.98 L 251.75 139.75 L 254.5 134.52 L 257.25 129.35 L 260 124.3 L 262.75 119.41 L 265.5 114.75 L 268.25 110.36 L 271 106.31 L 273.75 102.64 L 276.5 99.18 L 279.25 95.62 L 282 91.97 L 284.75 88.29 L 287.5 84.62 L 290.25 80.99 L 293 77.45 L 295.75 74.04 L 298.5 70.79 L 301.25 67.76 L 304 64.98 L 306.75 62.49 L 309.5 60.33 L 312.25 58.54 L 315 57.17 L 317.75 56.26 L 320.5 55.84 L 323.25 56.12 L 326 57.5 L 328.75 59.88 L 331.5 63.11 L 334.25 67.08 L 337 71.65 L 339.75 76.68 L 342.5 82.05 L 345.25 87.62 L 348 93.26 L 350.75 98.84 L 353.5 104.22 L 356.25 109.5 L 359 115.18 L 361.75 121.24 L 364.5 127.63 L 367.25 134.29 L 370 141.19 L 372.75 148.26 L 375.5 155.45 L 378.25 162.72 L 381 170.01 L 383.75 177.27 L 386.5 184.45 L 389.25 191.5 L 392 198.36" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="84" y1="12" x2="108" y2="12" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="196" y1="12" x2="220" y2="12" stroke="#111111" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="55" y="238.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="193.95" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">25</text>
+<text x="55" y="149.41" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="55" y="104.86" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">75</text>
+<text x="55" y="60.32" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="62" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="109.14" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="156.29" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="203.43" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="250.57" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="297.71" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="344.86" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">70</text>
+<text x="392" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">80</text>
+<text x="227" y="270" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Temperature (°C)</text>
+<text x="18" y="136" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 136)">Activity (% of the highest)</text>
+<text x="114" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">enzyme P</text>
+<text x="226" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">enzyme Q</text>
+</svg>

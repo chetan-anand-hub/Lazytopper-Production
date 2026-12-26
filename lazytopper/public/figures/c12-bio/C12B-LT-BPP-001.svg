@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="248" viewBox="0 0 420 248" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Gel with a marker and four lanes</title>
+<desc>Lanes: marker 1, 2, 3, 5, 7, 10 kb; P 2 and 5; Q 2, 3 and 5; R 3 and 7; S 5 only.</desc>
+<rect width="420" height="248" fill="#ffffff"/>
+<line x1="67" y1="210.83" x2="72" y2="210.83" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="163.18" x2="72" y2="163.18" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="135.3" x2="72" y2="135.3" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="100.19" x2="72" y2="100.19" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="77.05" x2="72" y2="77.05" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="52.53" x2="72" y2="52.53" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="77.4" y="26" width="49.2" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="82.2" y="207.83" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="82.2" y="160.18" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="82.2" y="132.3" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="82.2" y="97.19" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="82.2" y="74.05" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="82.2" y="49.53" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="137.4" y="26" width="49.2" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="142.2" y="160.18" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="142.2" y="97.19" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="197.4" y="26" width="49.2" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="202.2" y="160.18" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="202.2" y="132.3" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="202.2" y="97.19" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="257.4" y="26" width="49.2" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="262.2" y="132.3" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="262.2" y="74.05" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="317.4" y="26" width="49.2" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="322.2" y="97.19" width="39.6" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<line x1="386" y1="38" x2="386" y2="224" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 386 224 L 389.26 216.7 L 382.74 216.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="64" y="215.33" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="64" y="167.68" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="64" y="139.8" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="64" y="104.69" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">5</text>
+<text x="64" y="81.55" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">7</text>
+<text x="64" y="57.03" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="64" y="20" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">kb</text>
+<text x="102" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Marker</text>
+<text x="162" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<text x="222" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Q</text>
+<text x="282" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">R</text>
+<text x="342" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">S</text>
+<text x="404" y="131" font-size="12" text-anchor="middle" fill="#111111" transform="rotate(-90 404 131)">DNA moves</text>
+</svg>
