@@ -223,10 +223,10 @@
   "finalAnswer": "5′ UAACGG 3′",
   "isCompetencyBased": true,
   "competencyReason": "Transcribes a given strand",
-  "figure": "the two DNA strands 3′ ATTGCC 5′ (template) and 5′ TAACGG 3′",
   "pinEligible": false,
   "pinNote": "key-doubtful",
-  "notes": "Options A and B are printed identical (a misprint in the paper); the key C is unaffected."
+  "notes": "Options A and B are printed identical (a misprint in the paper); the key C is unaffected.",
+  "figure": "the two DNA strands 3′ ATTGCC 5′ (template) and 5′ TAACGG 3′"
  },
  {
   "id": "C12B-SQP-2024-25-09",
@@ -473,8 +473,8 @@
    "[½ mark] Any other one of these hormones."
   ],
   "finalAnswer": "(i) No pregnancy; placenta. (ii) Any two of hPL, estrogens, progestogens, relaxin.",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a blood test"
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of hCG and placental hormones"
  },
  {
   "id": "C12B-SQP-2024-25-17B",

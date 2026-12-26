@@ -140,3 +140,16 @@ An OR between sub-parts of one case stays in ONE row: "C. … OR D. …" in the 
  }
 ]
 ```
+
+## Scope for the full Class 12 product (owner, 26 Dec 2026) - overrides anything narrower above
+The Test Series is Phase A. Phase B is the whole Class 12 product, same as Class 10: practice by topic, important questions, worksheets, custom tests, tutor, mistake notebook.
+So extract for the BANK, not only for papers. Target 5,000+ Biology rows over time, as for Physics.
+1. **Take every in-syllabus question**, recall ones too, however short or easy. Nothing is left out because "there are enough" or because a paper cannot use it.
+2. **Every OR option, every set** (57/x/1, /2 and /3), main and compartment. Deliver reprints; the generator merges them and `alsoIn` keeps each year (that drives "asked in" tags and Exam Trends).
+3. **Shapes no 2026-27 paper prints** (fill in the blank, true/false, match, one-word, 1-mark answer, 6-mark): keep the printed marks and use the nearest
+   format; the generator files them as `non-standard-pattern`: practice only, never pinned. Never pad or cut a question to fit a paper shape.
+   Where the source prints no marks (NCERT, Exemplar), set marks from what the answer needs, say `marks set by us` in `notes`.
+4. **Tag for practice, on every row:** one exact `subtopic`, honest `difficulty` (Hard = beyond usual board level) and `bloomSkill`, `variantFamily` when it is the same idea with other data.
+5. **Keep all marking points.** When a scheme lists more points than the marks need ("any two"), put every listed point in the step, e.g. "[1 mark] Any two: … / … / …".
+   When an official source explains why wrong options are wrong or names a common error, keep that in `notes` starting `Official:`.
+6. **Out of syllabus or unreadable:** not in the rows file. Put them in `/home/claude/bio-src/set_aside/<same name>.json` with a `reason`, so they need not be extracted again.

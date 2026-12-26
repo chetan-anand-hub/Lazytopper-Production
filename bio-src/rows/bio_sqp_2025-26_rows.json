@@ -526,7 +526,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "The table below shows a hypothetical blood report of a patient.\nTest description | Observed value | Unit | Reference range\nTotal leucocyte count | 1100 | Per Microliter | 4400-11000\nNeutrophils | 31 | % | 55-70\nLymphocytes | 25 | % | 20-40\nBasophils | 0.5 | % | 0.5 - 1\nEosinophils | 02 | % | 1-4\nMonocytes | 0 | % | 1-8\nA. Looking at the values suggest which defense mechanism/ immunity is affected and state how this defense mechanism provides immunity.\nB. Name the barrier with least count and enumerate its role in providing immunity.",
+  "questionText": "The table below shows a hypothetical blood report of a patient.\nTest description | Observed value | Unit | Reference range\nTotal leucocyte count | 1100 | Per Microliter | 4400-11000\nLeucocytes\nNeutrophils | 31 | % | 55-70\nLymphocytes | 25 | % | 20-40\nBasophils | 0.5 | % | 0.5 - 1\nEosinophils | 02 | % | 1-4\nMonocytes | 0 | % | 1-8\nA. Looking at the values suggest which defense mechanism/ immunity is affected and state how this defense mechanism provides immunity.\nB. Name the barrier with least count and enumerate its role in providing immunity.",
   "solutionSteps": [
    "[1 mark] A. Innate immunity, the non-specific type of defence present at the time of birth, is affected. It provides different types of barriers to the entry of foreign agents into our body.",
    "[1 mark] B. The cellular barrier: monocytes have the least count; they phagocytose and destroy microbes."
@@ -617,12 +617,12 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "A tropical rainforest in South America is home to more than 40,000 species of plants, 3,000 of fishes, 1,300 of birds, 427 of mammals, 427 of amphibians, 378 of reptiles and 1,25,000 insects, snails and worms. From the given data,\n(i) Calculate the total number of known vertebrate species in the rainforest.\n(ii) Give a reason to justify the huge difference in the number of plant and animal species.",
+  "questionText": "A tropical rainforest in South America is home to more than 40,000 species of plants, 3,000 of fishes, 1,300 of birds, 427 of mammals, 427 of amphibians, 378 of reptiles and 1,25,000 insects, snails and worms. From the given data, calculate the total number of known vertebrate species in the rainforest.\n(i) Give a reason to justify the huge difference in the number of plant and animal species.",
   "solutionSteps": [
-   "[1 mark] (i) 3000 + 1300 + 427 + 427 + 378 = 5532 vertebrate species.",
-   "[1 mark] (ii) Any one: animals are mobile and can migrate to escape harsh conditions or explore new areas / animals have complex nervous systems and receptors, so their responses are adaptive and ensure survival / plants, being fixed, have fewer evolutionary adaptations."
+   "[1 mark] Total: 3000 + 1300 + 427 + 427 + 378 = 5532 vertebrate species.",
+   "[1 mark] (i) Any one: animals are mobile and can migrate to escape harsh conditions or explore new areas / animals have complex nervous systems and receptors, so their responses are adaptive and ensure survival / plants, being fixed, have fewer evolutionary adaptations."
   ],
-  "finalAnswer": "(i) 5532. (ii) Animals are mobile and more adaptive than fixed plants.",
+  "finalAnswer": "5532 vertebrate species. (i) Animals are mobile and more adaptive than fixed plants.",
   "isCompetencyBased": true,
   "competencyReason": "Calculates from data and reasons"
  },
@@ -714,15 +714,16 @@
   "solutionSteps": [
    "[1 mark] A. Convergent evolution: structures that are not anatomically similar evolve to perform similar functions in the same habitat, e.g. the fins of salmon and shark and the flippers of dolphin, seal and whale.",
    "[1 mark] The similar habitat has selected similar adaptive features in different groups of organisms, so these analogous structures are a result of convergent evolution.",
-   "[1 mark] B. Ichthyosaur: some land reptiles went back into water to evolve into fish-like reptiles, probably 200 mya."
+   "[1 mark] B. Shark: the cartilaginous fishes are the oldest lineage shown. It has always been aquatic, while the ichthyosaur, dolphin, whale and seal come from land animals that went back to water. (authored)"
   ],
-  "finalAnswer": "A. Convergent evolution (analogous structures). B. Ichthyosaur: a land reptile lineage that returned to water about 200 mya.",
+  "finalAnswer": "A. Convergent evolution (analogous structures). B. Shark: the oldest lineage shown, always aquatic.",
   "isCompetencyBased": true,
   "competencyReason": "Interprets unfamiliar animals as evidence",
   "figure": "outline drawings of salmon, shark, dolphin, ichthyosaur, blue whale and seal",
   "pinEligible": false,
   "pinNote": "key-doubtful",
-  "notes": "Part B: the official key names the ichthyosaur, but the shark and bony-fish lineages are older than reptiles."
+  "notes": "Part B: the official key names the ichthyosaur, but the shark and bony-fish lineages are older than reptiles.",
+  "keyNote": "Official CBSE key differs: ichthyosaur, land reptiles that went back into water about 200 mya"
  },
  {
   "id": "C12B-SQP-2025-26-26",
