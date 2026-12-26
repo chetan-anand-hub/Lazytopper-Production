@@ -16,7 +16,7 @@ const antibody: Draw = (m) => {
     const P = (u: number, v: number): [number, number] => [X + s * (hx + ux * u - uy * v), hy + uy * u + ux * v];
     const bar = (u0: number, u1: number, v0: number, v1: number, fill: string) => f.polygon([P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)].map((p) => pt(...p)), fill, 1, BLACK);
     // Heavy chain: stem, hinge and inner side of the arm.
-    f.polygon([[X + s * 7, 340], [X + s * 25, 340], P(0, 10), P(0, -8), [X + s * 7, 210]].map((p) => pt(...(p as XY))), SHADE, 1, BLACK);
+    f.polygon([pt(X + s * 7, 340), pt(X + s * 25, 340), pt(...P(0, 10)), pt(...P(0, -8)), pt(X + s * 7, 210)], SHADE, 1, BLACK);
     bar(0, 78, -8, 10, SHADE);
     // The tip of each chain is its variable part.
     bar(78, 128, -8, 10, DARK);

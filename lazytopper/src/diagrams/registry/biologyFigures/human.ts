@@ -428,7 +428,7 @@ const passage: Draw = (m) => {
   ["Zygote", "2-celled", "4-celled", "8-celled", "Morula"].forEach((s, i) => words(f, row[i], 118, s, { a: "middle" }));
   f.polyline([pt(14, 38), pt(14, 30), pt(402, 30), pt(402, 38)], { colour: BLACK, width: 1.1 });
   words(f, 208, 22, "Cleavage in the oviduct", { a: "middle", bold: true });
-  for (const t of [[140, 78], [194, 85]] as const) f.line(pt(165, 133), pt(...t), { colour: GREY, width: LEADER }).circle(pt(...t), 1.7, { fill: BLACK });
+  for (const t of [[140, 78], [194, 85]] as XY[]) f.line(pt(165, 133), pt(...t), { colour: GREY, width: LEADER }).circle(pt(...t), 1.7, { fill: BLACK });
   words(f, 165, 146, "Blastomeres", { a: "middle" });
   // Blastocyst.
   sweep(f, [[372, 126], [352, 164], [286, 176], [216, 190]]);
