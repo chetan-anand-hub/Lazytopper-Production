@@ -186,7 +186,7 @@ const polynucleotide: Draw = (m) => {
     }
     f.circle(P, 11, { fill: MID, stroke: BLACK, width: 1.5 });
     f.t(X, y + 4.5, "P", { a: "middle", bold: true });
-    
+
     // Pentose ring: O at the top, carbons 1′ to 4′ round it.
     const ringPts = [pt(c.x, c.y - 21), pt(c.x + 23, c.y - 4), pt(c.x + 14, c.y + 21), pt(c.x - 14, c.y + 21), pt(c.x - 23, c.y - 4)];
     f.l(pt(X, y + 24), pt(X, y + 46), { w: 1.6 });
