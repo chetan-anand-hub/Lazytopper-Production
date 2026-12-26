@@ -23,7 +23,7 @@
  *     maskEmail); there is no profile lookup for them and no raw phone / email ever leaves the store.
  *   - `totals.lastN.guestUnclaimed` counts guest money RECEIVED but not (yet) on an account: status paid_unclaimed,
  *     erased_unclaimed, or claimed-but-not-yet-granted. Each order has exactly one status at a time, and once its grant
- *     completes it is status 'paid' with a uid and counts in premium / packs instead - so it is counted ONCE. A claimed
+ *     completes it is status 'paid' with a uid and counts in premium / packs / series instead - so it is counted ONCE. A claimed
  *     guest order is dated by `guestPaidAt` (when the money arrived), not by the later grant time, so the claim never
  *     moves it between windows. duplicate_purchase orders are NOT counted (they are flagged under guestAttention).
  * WHATSAPP-OPTIN-1 (owner 13 Nov 2026): the ONE exception to "no raw phone leaves the store" - a WhatsApp number the visitor
