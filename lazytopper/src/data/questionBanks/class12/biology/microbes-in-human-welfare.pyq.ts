@@ -5,6 +5,524 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_MICROBES_IN_HUMAN_WELFARE_PYQ: C12BRow[] = [
   {
+    "id": "C12B-PYQ-2023-57-1-1-04",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "The graph plotted below is based on the data collected by biology students with respect to the levels of oxygen at the specific points in the river flowing outside their city. Which point in the graph indicates the entry of untreated sewage in the river ?",
+    "options": [
+      "Point (i)",
+      "Point (ii)",
+      "Point (iii)",
+      "Point (iv)"
+    ],
+    "answer": "Point (i)",
+    "solutionSteps": [
+      "[1 mark] At point (i) dissolved oxygen is at its lowest and mineral ions at their highest, marking the entry of sewage, after which the river recovers downstream."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Point (i)",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q4",
+    "requiresDiagram": true,
+    "diagramDescription": "graph of the levels of dissolved oxygen and mineral ions against distance along a river, with points (i) to (iv) marked",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-26",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Treatment of wastewater is done in a sewage treatment plant to make it less polluting. Explain the following with reference to this treatment process :\n(a) Primary sludge\n(b) Activated sludge\n(c) Anaerobic sludge digesters",
+    "solutionSteps": [
+      "[1 mark] (a) Primary sludge: all the solids that settle down during primary treatment.",
+      "[1 mark] (b) Activated sludge: the sediment formed in secondary (biological) treatment from the flocs of aerobic bacteria and fungi, after the BOD has fallen significantly.",
+      "[1 mark] (c) Anaerobic sludge digesters: large tanks where anaerobic bacteria digest the bacteria and fungi of activated sludge, producing biogas (CH₄, H₂S and CO₂)."
+    ],
+    "finalAnswer": "Settled solids; settled microbial flocs; tanks making biogas from sludge",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q26"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-18",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Write the first step the primary effluent undergoes when it enters the secondary treatment plant and state the purpose.\n(b) What is the level of B.O.D indicative of in the secondary treatment plant ? Mention its significance.",
+    "solutionSteps": [
+      "[½ mark] (a) The primary effluent is passed into aeration tanks, where it is constantly agitated and air is pumped in.",
+      "[½ mark] (a) Purpose: vigorous growth of aerobic microbes into flocs, which consume the organic matter and reduce the BOD.",
+      "[½ mark] (b) BOD is a measure of the organic matter (polluting potential) in the water.",
+      "[½ mark] (b) The greater the BOD, the more is the polluting potential."
+    ],
+    "finalAnswer": "Aeration with agitation for floc growth; BOD measures organic matter, higher BOD means more pollution",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q18"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-10",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in industrial production",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Given below are the list of the commercially important products and their source organisms. Select the option that gives the correct matches.\nList A (Bioactive Products) | List B (Microbes, Source Organism)\n(A) Cyclosporin A | (i) Streptococcus\n(B) Statins | (ii) Tricoderma polysporum\n(C) Streptokinase | (iii) Penicillium notatum\n(D) Penicillin | (iv) Monascus purpureus\nOptions :",
+    "options": [
+      "(A)-(i), (B)-(ii), (C)-(iii), (D)-(iv)",
+      "(A)-(iii), (B)-(iv), (C)-(ii), (D)-(i)",
+      "(A)-(iv), (B)-(iii), (C)-(ii), (D)-(i)",
+      "(A)-(ii), (B)-(iv), (C)-(i), (D)-(iii)"
+    ],
+    "answer": "(A)-(ii), (B)-(iv), (C)-(i), (D)-(iii)",
+    "solutionSteps": [
+      "[1 mark] Cyclosporin A: Trichoderma polysporum; statins: Monascus purpureus; streptokinase: Streptococcus; penicillin: Penicillium notatum."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(A)-(ii), (B)-(iv), (C)-(i), (D)-(iii)",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q10"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-20",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes as bio-control agents",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Give an example of a genus of virus used as narrow spectrum insecticidal biocontrol agent.\n(ii) How does its use serve as an aid in overall integrated pest management programme ?",
+    "solutionSteps": [
+      "[1 mark] (i) Nucleopolyhedrovirus.",
+      "[½ mark] (ii) It is species-specific, with no negative impact on plants, mammals, birds, fish or non-target insects.",
+      "[½ mark] (ii) Beneficial insects are conserved, which is useful in ecologically sensitive areas."
+    ],
+    "finalAnswer": "Nucleopolyhedrovirus; species-specific so it conserves beneficial insects",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q20"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-08",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in food processing",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Lactobacillus that sets milk into curd is categorised as :",
+    "options": [
+      "Cyanobacteria",
+      "Archaebacteria",
+      "Chemosynthetic bacteria",
+      "Heterotrophic bacteria"
+    ],
+    "answer": "Heterotrophic bacteria",
+    "solutionSteps": [
+      "[1 mark] Lactobacillus obtains its food from the milk, so it is a heterotrophic bacterium."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Heterotrophic bacteria",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q8"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-20B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes as bio-control agents",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Why do organic farmers not recommend complete eradication of insect pests ? Explain giving reason.",
+    "solutionSteps": [
+      "[2 marks] Organic farmers hold that complete eradication of pests is not only possible but also undesirable, because without them the beneficial predatory and parasitic insects that depend on them as food or hosts will not survive / a key belief is that biodiversity furthers health: greater biodiversity leads to a more sustainable ecosystem."
+    ],
+    "finalAnswer": "Without pests their beneficial predators and parasites cannot survive; biodiversity furthers health",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q20 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-33B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Large quantities of sewage are generated every day in cities as well as in towns and are treated in Sewage Treatment Plants (STPs) to make them less polluting. Given below is the flow diagram of stages of STP.\nStudy the flow diagram and answer the questions that follow :\nPrimary effluent passed into large aeration tanks → Effluent passed into settling tanks to form ‘sediment’\n(i) (1) Why is primary effluent passed into large aeration tanks ?\n(2) What is the ‘sediment’ formed, referred to as ? Mention its significance.\n(3) Explain the final step in the settling tank before the treated effluent is released into water bodies.\n(ii) Name any two organisms commonly used as biofertilisers, belonging to different kingdoms. Write how each one acts as a biofertiliser.",
+    "solutionSteps": [
+      "[1 mark] (i)(1) In the aeration tanks aerobic microbes and fungi grow as flocs and consume the major part of the organic matter in the effluent, reducing BOD.",
+      "[½ mark] (i)(2) Activated sludge.",
+      "[½ mark] (i)(2) It is used as inoculum in the aeration tanks.",
+      "[1 mark] (i)(3) The bacterial flocs are allowed to sediment (activated sludge).",
+      "[1 mark] (ii) Rhizobium (bacteria) lives symbiotically in root nodules of leguminous plants and fixes atmospheric nitrogen into organic form, providing nitrogen to the plant.",
+      "[1 mark] (ii) Glomus (fungus) lives in symbiotic association with roots of higher plants, absorbs phosphorus from soil and passes it to the plant. (Alternative: cyanobacteria such as Anabaena, Nostoc, Oscillatoria add organic matter to the soil and increase fertility in paddy fields; any two.)"
+    ],
+    "finalAnswer": "Aeration lets flocs cut BOD; activated sludge (inoculum) settles out; Rhizobium fixes N₂ and Glomus supplies phosphorus",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q33 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-10",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in industrial production",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Which one of the following pairs is not correctly matched ?",
+    "options": [
+      "Clostridium butylicum – Butyric acid",
+      "Trichoderma polysporum – Cyclosporin A",
+      "Monascus purpureus – Citric Acid",
+      "Streptococcus – Streptokinase"
+    ],
+    "answer": "Monascus purpureus – Citric Acid",
+    "solutionSteps": [
+      "[1 mark] Monascus purpureus (a yeast) produces statins; citric acid is produced by Aspergillus niger."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Monascus purpureus – Citric Acid",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q10"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-26",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in energy generation",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) List two major reasons for using cow-dung in a biogas plant instead of using domestic sewage.\n(ii) Mention one use of the unspent slurry of the biogas plant.",
+    "solutionSteps": [
+      "[1 mark] (i) Cow dung has methanogens (Methanobacterium).",
+      "[1 mark] (i) Cow dung is rich in cellulosic material, on which the bacteria grow anaerobically and produce large amounts of methane.",
+      "[1 mark] (ii) The slurry is used as (organic) manure / fertiliser."
+    ],
+    "finalAnswer": "Cow dung brings methanogens and cellulose; spent slurry is manure",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q26"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-26B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in industrial production",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the bioactive molecule and its microbial source generally used by physicians to treat the patients for :\n(i) Myocardial infarction\n(ii) High blood cholesterol level\n(iii) Organ transplantation",
+    "solutionSteps": [
+      "[½ mark] (i) Streptokinase.",
+      "[½ mark] (i) Source: Streptococcus.",
+      "[½ mark] (ii) Statins.",
+      "[½ mark] (ii) Source: Monascus purpureus.",
+      "[½ mark] (iii) Cyclosporin A.",
+      "[½ mark] (iii) Source: Trichoderma polysporum."
+    ],
+    "finalAnswer": "Streptokinase (Streptococcus); statins (Monascus purpureus); cyclosporin A (Trichoderma polysporum)",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q26 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-10",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in industrial production",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Study the following list of bioactive substances and their action :\nBioactive Substance | Role\nA. Statin | I. Removal of oil stains\nB. Cyclosporin A | II. Removal of clots from blood vessels\nC. Streptokinase | III. Lowering of blood cholesterol\nD. Lipase | IV. Immuno-suppressive agent\nSelect the option in which the bioactive substances are correctly matched with their action.",
+    "options": [
+      "A – II, B – III, C – I, D – IV",
+      "A – III, B – IV, C – II, D – I",
+      "A – IV, B – I, C – II, D – III",
+      "A – IV, B – II, C – I, D – III"
+    ],
+    "answer": "A – III, B – IV, C – II, D – I",
+    "solutionSteps": [
+      "[1 mark] Statin lowers cholesterol, cyclosporin A suppresses immunity, streptokinase removes clots and lipase removes oil stains."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "A – III, B – IV, C – II, D – I",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q10"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-26",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain the role of the following during the sewage treatment :\n(a) flocs\n(b) anaerobic sludge digester",
+    "solutionSteps": [
+      "[1 mark] (a) Flocs consume the major part of the organic matter in the effluent.",
+      "[1 mark] (a) This significantly reduces the BOD.",
+      "[½ mark] (b) Anaerobic digestion of the sludge takes place here.",
+      "[½ mark] (b) Biogas is produced in the process."
+    ],
+    "finalAnswer": "Flocs lower BOD; the digester breaks down sludge anaerobically giving biogas",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q26"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-05",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "During biological treatment of sewage, the masses of bacteria held together by fungal filaments to form mesh like structures are called",
+    "options": [
+      "primary sludge",
+      "flocs",
+      "activated sludge",
+      "anaerobic sludge"
+    ],
+    "answer": "flocs",
+    "solutionSteps": [
+      "[1 mark] Flocs are masses of bacteria associated with fungal filaments to form mesh-like structures."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "flocs",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q5"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-20",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes as bio-fertilisers",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain how are plants benefitted by their association with “Glomus species”.",
+    "solutionSteps": [
+      "[2 marks] Any two (1 mark each): absorbs phosphorus from the soil and passes it to the plant / gives resistance to root-borne pathogens / tolerance to salinity and drought / overall increase in plant growth and development."
+    ],
+    "finalAnswer": "Phosphorus supply and resistance to root diseases, salinity and drought",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q20"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-22",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in industrial production",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Identify a, b, c, d, e and f in the table given below :\nSl. No. | Organism | Bioactive Molecule | Use\n1. | Monascus purpureus | a | b\n2. | c | d | Antibiotic\n3. | e | Cyclosporin A | f",
+    "solutionSteps": [
+      "[½ mark] a: statin.",
+      "[½ mark] b: blood cholesterol lowering agent.",
+      "[½ mark] c: Penicillium notatum (any other correct organism).",
+      "[½ mark] d: penicillin (its bioactive molecule).",
+      "[½ mark] e: Trichoderma polysporum.",
+      "[½ mark] f: immunosuppressant."
+    ],
+    "finalAnswer": "a statin, b lowers cholesterol, c Penicillium notatum, d penicillin, e Trichoderma polysporum, f immunosuppressant",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q22"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-08",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes as bio-fertilisers",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "In plants, which one of the following helps in the absorption of phosphorus from soil ?",
+    "options": [
+      "Glomus",
+      "Rhizobium",
+      "Frankia",
+      "Anabaena"
+    ],
+    "answer": "Glomus",
+    "solutionSteps": [
+      "[1 mark] Fungi of the genus Glomus form mycorrhiza and absorb phosphorus from the soil for the plant."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Glomus",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q8"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-33",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Describe the process of wastewater (sewage) treatment under the following heads :\n(i) Primary treatment\n(ii) Secondary treatment",
+    "solutionSteps": [
+      "[½ mark] (i) Floating debris is removed by sequential filtration.",
+      "[½ mark] (i) Grit (soil and small pebbles) is removed by sedimentation.",
+      "[½ mark] (i) Solids that settle form the primary sludge.",
+      "[½ mark] (i) The supernatant forms the primary effluent.",
+      "[½ mark] (ii) The primary effluent goes to large aeration tanks, with constant mechanical agitation and air pumped in.",
+      "[½ mark] (ii) Aerobic microbes grow vigorously into flocs (bacteria associated with fungal filaments).",
+      "[½ mark] (ii) They consume most of the organic matter and reduce the BOD greatly.",
+      "[½ mark] (ii) The effluent passes to a settling tank where the flocs settle as activated sludge.",
+      "[½ mark] (ii) A small part of the activated sludge is returned to the aeration tank as inoculum.",
+      "[½ mark] (ii) The rest goes to anaerobic sludge digesters, producing biogas; the effluent is released into rivers."
+    ],
+    "finalAnswer": "Filtration and sedimentation, then aerobic flocs lower BOD, settling and anaerobic sludge digestion",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q33"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-33B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in energy generation",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Explain the sequence of events occurring in a biogas plant.\n(ii) Write the components of biogas.\n(iii) Write any three advantages of using cow dung as the raw material.",
+    "solutionSteps": [
+      "[½ mark] (i) Bio-wastes are collected in a concrete tank (10-15 feet deep) and a slurry of dung is fed in.",
+      "[½ mark] (i) Methanogens (anaerobic bacteria) act on the material.",
+      "[½ mark] (i) They break down cellulose and produce biogas.",
+      "[½ mark] (i) An outlet pipe supplies the gas to nearby houses.",
+      "[½ mark] (ii) Methane.",
+      "[½ mark] (ii) Carbon dioxide.",
+      "[½ mark] (ii) Hydrogen.",
+      "[½ mark] (iii) Cow dung is available in large quantities in rural areas and is cheap.",
+      "[½ mark] (iii) It is rich in methanogenic bacteria and cellulosic material.",
+      "[½ mark] (iii) The spent slurry can be used as manure; the process is eco-friendly."
+    ],
+    "finalAnswer": "Methanogens digest cellulose in the slurry to give CH₄, CO₂ and H₂; cow dung is cheap, plentiful and rich in methanogens",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q33 OR"
+  },
+  {
     "id": "C12B-PYQ-2025-57-1-1-03",
     "classLevel": "12",
     "subject": "Biology",
@@ -365,6 +883,36 @@ export const C12B_MICROBES_IN_HUMAN_WELFARE_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q29",
     "requiresDiagram": true,
     "diagramDescription": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-31B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in energy generation",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Study the diagram of a typical biogas plant and answer the following questions :\n(i) Identify ‘x’ and ‘y’.\n(ii) Write three components of biogas. Name one microorganism which is involved in biogas production.\n(iii) Name two institutes which developed the technology of biogas production in India.",
+    "solutionSteps": [
+      "[½ mark] (i) x: sludge tank.",
+      "[½ mark] (i) y: gas holder.",
+      "[½ mark] (ii) Methane.",
+      "[½ mark] (ii) Carbon dioxide.",
+      "[½ mark] (ii) Hydrogen.",
+      "[½ mark] (ii) Microorganism: Methanobacterium.",
+      "[1 mark] (iii) Indian Agricultural Research Institute (IARI).",
+      "[1 mark] (iii) Khadi and Village Industries Commission (KVIC)."
+    ],
+    "finalAnswer": "x sludge tank, y gas holder; CH₄, CO₂, H₂; Methanobacterium; IARI and KVIC",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q31 OR",
+    "requiresDiagram": true,
+    "diagramDescription": "diagram of a biogas plant with Digester and Gas outlet labelled and two parts marked (x) and (y)"
   },
   {
     "id": "C12B-PYQ-2026-57-1-1-15",
@@ -733,5 +1281,64 @@ export const C12B_MICROBES_IN_HUMAN_WELFARE_PYQ: C12BRow[] = [
     "pyqYear": "2026",
     "pyqSet": "57/5/1",
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q25"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-07",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in food processing",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Identify the microbe that is responsible for producing large-holes in Swiss cheese.",
+    "options": [
+      "Propionibacterium sharmanii",
+      "Saccharomyces cerevisiae",
+      "Penicillium notatum",
+      "Acetobacter aceti"
+    ],
+    "answer": "Propionibacterium sharmanii",
+    "solutionSteps": [
+      "[1 mark] The large holes are due to CO₂ produced by Propionibacterium sharmanii."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Propionibacterium sharmanii",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q7"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-30",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-microbes-in-human-welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nSewage is generated in large quantities in the urban areas. It is treated in sewage treatment-plants (STPs) to make it less polluted before discharging into any natural water body. Observe the flow chart given below and answer the questions that follow :\n(a) Name the two products obtained after primary treatment of sewage.\n(b) What happens to the activated sludge when it is passed into an anaerobic sludge digester ? Explain.\n(c) (i) Name the two groups of microbes present in the primary effluent after it is passed into large aeration tanks.\nOR\n(c) (ii) Define BOD. What happens to the BOD when organic matter present in the wastewater increases ?",
+    "solutionSteps": [
+      "[½ mark] (a) Primary sludge.",
+      "[½ mark] (a) Primary effluent.",
+      "[1 mark] (b) Anaerobic bacteria digest the bacteria and fungi (flocs) in the sludge.",
+      "[1 mark] (b) A mixture of gases, methane, hydrogen sulphide and CO₂ (biogas), is produced and can be used as a source of energy.",
+      "[½ mark] (c) (i) Aerobic bacteria. OR (ii) BOD is the oxygen needed by bacteria to oxidise the organic matter in one litre of water.",
+      "[½ mark] (c) (i) Fungi. OR (ii) BOD increases."
+    ],
+    "finalAnswer": "Primary sludge and effluent; anaerobic digestion gives biogas; aerobic bacteria and fungi (or BOD rises)",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "flow chart: Primary effluent is passed into large aeration tank → Effluent is passed into settling tank to form the sediment (activated sludge)"
   }
 ];

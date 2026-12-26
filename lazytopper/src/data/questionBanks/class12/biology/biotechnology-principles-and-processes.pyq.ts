@@ -5,6 +5,975 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
   {
+    "id": "C12B-PYQ-2023-57-1-1-05",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Given below are two columns. In Column I is the list of four enzymes and in Column II is the list of functions of the given enzymes. Which one of the following options shows the enzymes matched with their respective functions correctly ?\nColumn I (Enzyme) | Column II (Function)\nP. DNA Ligase | i. Removes nucleotides from ends of DNA\nQ. Restriction exonuclease | ii. Extends primer on a DNA template\nR. Taq polymerase | iii. Joins the DNA fragments\nS. Restriction endonuclease | iv. Cuts DNA at a specific position",
+    "options": [
+      "P-i, Q-ii, R-iv, S-iii",
+      "P-iv, Q-iii, R-ii, S-i",
+      "P-i, Q-iv, R-iii, S-ii",
+      "P-iii, Q-i, R-ii, S-iv"
+    ],
+    "answer": "P-iii, Q-i, R-ii, S-iv",
+    "solutionSteps": [
+      "[1 mark] Ligase joins fragments, exonuclease removes end nucleotides, Taq polymerase extends primers and endonuclease cuts at specific positions."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "P-iii, Q-i, R-ii, S-iv",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q5"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-11",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "The organism used in construction of the first artificial recombinant DNA by Cohen and Boyer in 1972 was :",
+    "options": [
+      "E. coli",
+      "Salmonella typhimurium",
+      "Agrobacterium tumefaciens",
+      "Bacillus thuringiensis"
+    ],
+    "answer": "Salmonella typhimurium",
+    "solutionSteps": [
+      "[1 mark] They used a plasmid of Salmonella typhimurium carrying an antibiotic resistance gene."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Salmonella typhimurium",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q11"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-19",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Cloning vectors",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Identify and name the structures ‘A’ and ‘B’ marked in the image given below :\n(ii) State their importance in various biotechnology experiments.",
+    "solutionSteps": [
+      "[½ mark] (i) A: circular DNA / plasmid.",
+      "[½ mark] (i) B: bacteriophage.",
+      "[½ mark] (ii) Plasmid: carries a foreign gene into the host cell (cloning vector) / has selectable markers / replicates independently of chromosomal DNA / high copy number.",
+      "[½ mark] (ii) Bacteriophage: cloning vector that replicates in bacterial cells independently of chromosomal DNA / high copy number per cell."
+    ],
+    "finalAnswer": "Plasmid and bacteriophage, both cloning vectors with high copy numbers",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q19",
+    "requiresDiagram": true,
+    "diagramDescription": "two drawn structures labelled (A) and (B): a circular double-stranded molecule and a particle with a head, tail and fibres"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-19B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain the process by which a bacterial cell can be made ‘competent’ to take up foreign DNA from its surroundings, using divalent cations and temperature treatment.",
+    "solutionSteps": [
+      "[½ mark] The bacteria are treated with a specific concentration of calcium ions, which increases the efficiency with which DNA enters through pores in the cell wall.",
+      "[½ mark] The cells are incubated with recombinant DNA on ice.",
+      "[½ mark] They are placed briefly at 42°C (heat shock).",
+      "[½ mark] They are then put back on ice."
+    ],
+    "finalAnswer": "Ca²⁺ treatment, ice, heat shock at 42°C, ice",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q19 OR"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-22",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "With the help of a schematic diagram only, show in three steps, the formation of recombinant DNA by the action of restriction endonuclease – EcoRI and DNA ligase.",
+    "solutionSteps": [
+      "[3 marks] Diagram: three steps (½ per labelled point): vector DNA and foreign DNA with the sequence GAATTC; EcoRI cuts both between G and A; sticky ends AATT; the foreign DNA joins the vector at the sticky ends; DNA ligase seals them; recombinant DNA."
+    ],
+    "finalAnswer": "EcoRI cuts both DNAs leaving sticky ends, which anneal and are sealed by ligase into recombinant DNA",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q22",
+    "solutionFigureSpec": "Steps in formation of recombinant DNA by action of restriction endonuclease enzyme EcoRI (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): vector and foreign DNA, EcoRI cut between G and A, sticky ends, DNA ligase, recombinant DNA."
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-11",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Polymerase chain reaction (PCR)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The given schematic illustration shows three steps ‘P’, ‘Q’ and ‘R’ of the polymerase chain reaction.\nWhich of the following statements are correct with reference to the illustration given above ?\n(i) Step ‘P’ is showing denaturation at low temperature.\n(ii) Step ‘Q’ is a denaturation of DNA strand at high temperature, followed by annealing.\n(iii) Step ‘R’ is an extension of DNA in presence of thermostable DNA polymerase.\n(iv) Step ‘Q’ is extension with two sets of primers.",
+    "options": [
+      "(i) and (iii) only",
+      "(ii) and (iii) only",
+      "(ii) only",
+      "(i) only"
+    ],
+    "answer": "(ii) and (iii) only",
+    "solutionSteps": [
+      "[1 mark] Q shows the separated strands with primers annealed and R shows their extension by a thermostable DNA polymerase; denaturation needs high temperature."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(ii) and (iii) only",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q11",
+    "requiresDiagram": true,
+    "diagramDescription": "schematic of DNA in three stages marked Step ‘P’, Step ‘Q’ and Step ‘R’, with 5′ and 3′ ends and hatched segments"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-21",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Selection of recombinants",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "‘Insertional inactivation’ is a method to detect recombinant DNA. Explain the method.",
+    "solutionSteps": [
+      "[½ mark] The desired DNA is inserted within the coding sequence of the enzyme β-galactosidase.",
+      "[½ mark] The gene for the enzyme is thereby inactivated (insertional inactivation).",
+      "[½ mark] With a chromogenic substrate, bacteria whose plasmid has no insert (non-recombinants) give blue colonies.",
+      "[½ mark] Bacteria with the insert (recombinants) give colonies with no colour."
+    ],
+    "finalAnswer": "Insert inactivates β-galactosidase: recombinants are colourless, non-recombinants blue",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q21"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-31",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Cloning vectors",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Answer the following questions with respect to recombinant DNA technology :\n(i) Why is plasmid considered to be an important tool in rDNA technology ? From where can plasmids be isolated ? (Any two sources)\n(ii) Explain the role of ‘ori’ and selectable marker in a cloning vector.\n(iii) “r-DNA technology cannot proceed without restriction endonuclease.” Justify.",
+    "solutionSteps": [
+      "[1 mark] (i) A plasmid can act as a vector: it replicates on its own (has ori) to make many copies, carries selectable markers and is small, which eases insertion of foreign DNA.",
+      "[½ mark] (i) Source: E. coli (bacteria).",
+      "[½ mark] (i) Second source: Salmonella typhimurium or Agrobacterium tumefaciens (any other correct example).",
+      "[1 mark] (ii) ‘ori’ is the sequence where replication starts; DNA linked to it replicates in the host, and it controls the copy number.",
+      "[1 mark] (ii) A selectable marker helps identify and eliminate non-transformants and lets transformants grow selectively.",
+      "[1 mark] (iii) Restriction endonucleases recognise specific palindromic sequences and cut both vector and foreign DNA at those sites, giving sticky ends that can be ligated to form recombinant DNA."
+    ],
+    "finalAnswer": "Vector with ori, marker and small size; ori starts replication, marker selects transformants; restriction enzymes make compatible cuts",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q31"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-08",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Restriction enzymes",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Given below is the restriction site of a restriction endonuclease Pst-I and the cleavage sites on a DNA molecule.\n5′ C–T–G–C–A ↓ G 3′\n3′ G ↑ A–C–G–T–C 5′\nChoose the option that gives the correct resultant fragments by the action of the enzyme Pst-I.",
+    "options": [
+      "5′ C–T–G … C–A–G 3′ / 3′ G–A–C–G–T … C 5′",
+      "5′ C–T … G–C–A–G 3′ / 3′ G–A–G–C … T–C 5′",
+      "5′ C–T–G–C … A–G 3′ / 3′ G–A–C–G … T–C 5′",
+      "5′ C–T–G–C–A … G 3′ / 3′ G … A–C–G–T–C 5′"
+    ],
+    "answer": "5′ C–T–G–C–A … G 3′ / 3′ G … A–C–G–T–C 5′",
+    "solutionSteps": [
+      "[1 mark] Pst-I cuts between A and G on each strand, giving 5′ CTGCA and G 3′ on the top strand and 3′ G and ACGTC 5′ on the bottom strand."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "5′ C–T–G–C–A … G 3′ / 3′ G … A–C–G–T–C 5′",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q8"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-14",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Polymerase chain reaction (PCR)",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Synthetic oligonucleotide polymers are used during Annealing in a PCR.\nReason (R) : The primers bind to the double stranded DNA at their complementary regions.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] Primers are synthetic oligonucleotides, but they anneal to the single strands obtained after denaturation, not to double stranded DNA."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q14"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-21",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Polymerase chain reaction (PCR)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) Write the scientific name of the source organism of the themostable DNA polymerase used in PCR.\n(b) State the advantage of using Thermostable DNA polymerase.",
+    "solutionSteps": [
+      "[1 mark] (a) Thermus aquaticus.",
+      "[1 mark] (b) It remains active at the high temperature used to denature DNA, so it need not be added again in every cycle."
+    ],
+    "finalAnswer": "Thermus aquaticus; stays active through denaturation",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q21"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-33",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Obtaining the foreign gene product: bioreactors and downstream processing",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Bioreactors are the containment vehicles of any biotechnology-based production process. For large scale production and for economic reasons the final success of biotechnological process depends on the efficiency of the bioreactor.\nAnswer the following questions w.r.t. the given paragraph :\n(i) List the operational guidelines that must be adhered to so as to achieve optimisation of the bioreactor system. Enlist any four.\n(ii) Mention the phase of the growth we refer to in the statement “Optimisation of growth and metabolic activity of the cells”.\n(iii) Is the biological product formed in the bioreactor suitable for the intended use immediate ? Give reason in support of your answer.",
+    "solutionSteps": [
+      "[½ mark] (i) Optimum temperature.",
+      "[½ mark] (i) Optimum pH.",
+      "[½ mark] (i) Substrate.",
+      "[½ mark] (i) Salts, vitamins or oxygen.",
+      "[1 mark] (ii) Log (exponential) phase.",
+      "[1 mark] (iii) No.",
+      "[1 mark] (iii) It needs downstream processing: separation and purification, formulation with suitable preservatives, quality control and clinical trials."
+    ],
+    "finalAnswer": "Temperature, pH, substrate, oxygen; log phase; no, it needs downstream processing",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q33"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-33B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Restriction enzymes",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) ‘EcoRI’ has played very significant role in r-DNA technology.\n(I) Explain the convention for naming EcoRI.\n(II) Write the recognition site and the cleavage sites of this restriction endonuclease.\n(ii) What are the protruding and hanging stretches of DNA produced by these restriction enzymes called ? Describe their role in formation of r-DNA.",
+    "solutionSteps": [
+      "[½ mark] (i)(I) E: the genus, Escherichia.",
+      "[½ mark] (i)(I) co: the species, coli.",
+      "[½ mark] (i)(I) R: the strain (RY13).",
+      "[½ mark] (i)(I) I: the order in which the enzyme was isolated from that strain.",
+      "[½ mark] (i)(II) Recognition site: 5′ GAATTC 3′ paired with 3′ CTTAAG 5′.",
+      "[½ mark] (i)(II) Cleavage between G and A on each strand.",
+      "[1 mark] (ii) Sticky ends.",
+      "[½ mark] (ii) They form hydrogen bonds with their complementary cut counterparts.",
+      "[½ mark] (ii) This stickiness helps DNA ligase join them into recombinant DNA."
+    ],
+    "authoredStepIdx": [
+      2
+    ],
+    "finalAnswer": "Named from genus, species, strain and order; cut between G and A; sticky ends that base-pair and are ligated",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q33 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-10",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Restriction enzymes",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Restriction Endonuclease – Hind II always cuts DNA molecules at a particular point by recognising a specific sequence of :",
+    "options": [
+      "Six base pairs",
+      "Four base pairs",
+      "Seven base pairs",
+      "Three base pairs"
+    ],
+    "answer": "Six base pairs",
+    "solutionSteps": [
+      "[1 mark] Hind II recognises a specific sequence of six base pairs."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Six base pairs",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q10"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-27B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Restriction enzymes",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Explain the convention for naming EcoRI.\n(ii) With the help of an illustration only, show the action of EcoRI on a DNA Polynucleotide.",
+    "solutionSteps": [
+      "[½ mark] (i) E represents the genus Escherichia.",
+      "[½ mark] (i) co represents the species coli.",
+      "[½ mark] (i) R represents the strain RY 13.",
+      "[½ mark] (i) I represents the order in which the enzyme was isolated from that strain of bacteria.",
+      "[1 mark] (ii) Diagram: 5′–GAATTC–3′ / 3′–CTTAAG–5′ cut between G and A on each strand, giving two fragments with single-stranded AATT sticky ends."
+    ],
+    "authoredStepIdx": [
+      4
+    ],
+    "finalAnswer": "E Escherichia, co coli, R strain RY13, I order of isolation; EcoRI cuts between G and A of GAATTC leaving sticky ends",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q27 OR",
+    "solutionFigureSpec": "Steps in formation of recombinant DNA by action of restriction endonuclease enzyme - EcoRI (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): 5′-G↓AATTC-3′ / 3′-CTTAA↑G-5′, enzyme cuts both strands between G and A, fragments with sticky ends AATT."
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-30",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Selection of recombinants",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the diagram given below that shows the steps involved in the procedure of selecting transformed bacteria and answer the questions that follow :\n(a) Identify the colony that has got transformed. Justify your answer.\n(b) What are the sites in a plasmid called where ampicillin and tetracycline resistance genes are inserted ? State their role in genetic engineering.\n(c) Name two enzymes playing an important role in genetic engineering.\nOR\n(c) State the role of β-galactosidase in insertional inactivation.",
+    "solutionSteps": [
+      "[½ mark] (a) Colony 4 is transformed with the plasmid containing recombinant DNA.",
+      "[½ mark] (a) It does not show resistance towards tetracycline (it does not grow on plate N).",
+      "[2 marks] (b) The sites are recognition (restriction) sites; the antibiotic resistance genes act as selectable markers, helping to identify and eliminate non-transformants and select transformants.",
+      "[1 mark] (c) Any two: restriction endonuclease / DNA ligase / Taq DNA polymerase. OR (c) Insertional inactivation of the gene coding for β-galactosidase gives colourless (recombinant) bacterial colonies."
+    ],
+    "authoredStepIdx": [
+      2
+    ],
+    "finalAnswer": "Colony 4 (lost on the antibiotic plate); restriction sites / selectable markers; restriction endonuclease and ligase",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "plasmid with ampicillin and tetracycline resistance genes, a recombinant plasmid, and replica plating from Plate M (colonies 1 to 5) to Plate N with tetracycline and ampicillin",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-11",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Cloning vectors",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which one of the following is not a feature of plasmids ?",
+    "options": [
+      "Circular",
+      "Self-replicating",
+      "Single stranded",
+      "Extra-chromosomal"
+    ],
+    "answer": "Single stranded",
+    "solutionSteps": [
+      "[1 mark] Plasmids are double-stranded, circular, self-replicating extra-chromosomal DNA."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Single stranded",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q11"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-15",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Separation and isolation of DNA",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Specific enzymes are used to degrade the cell wall in organisms to isolate the DNA from the cell.\nReason (R) : Fungal cell wall is degraded by the enzyme cellulase.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true; R is false: fungal cell walls are degraded by chitinase (cellulase is used for plant cells)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q15"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-20",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Cloning vectors",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Write the role of ‘ori’ and restriction site in the cloning vector pBR322.",
+    "solutionSteps": [
+      "[1 mark] ori: the sequence where replication starts; it also controls the copy number of the linked DNA.",
+      "[1 mark] Restriction site: the site where the alien (foreign / desired) DNA is ligated into the vector."
+    ],
+    "finalAnswer": "ori starts replication and controls copy number; restriction sites receive the foreign DNA",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q20",
+    "alsoIn": [
+      "CBSE Board 2026 · 57/4/1 · Q20"
+    ]
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-33",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Why should a cell be made competent to take up an alien DNA ? How can a bacterial cell be made competent using calcium ions ? Explain.\n(ii) (1) State the importance of gel electrophoresis in biotechnology.\n(2) Explain the principle on which this technique works.\n(3) Mention why ethidium bromide is used in this technique.",
+    "solutionSteps": [
+      "[1 mark] (i) DNA is a hydrophilic molecule and cannot pass through the cell membrane.",
+      "[1 mark] (i) Treating the bacterial cell with a specific concentration of a divalent cation such as calcium creates transient pores in its cell wall, increasing the efficiency with which DNA enters.",
+      "[1 mark] (ii)(1) It separates DNA fragments.",
+      "[1 mark] (ii)(2) DNA fragments are negatively charged and are separated according to size by forcing them to move towards the anode under an electric field through agarose gel.",
+      "[1 mark] (ii)(3) Ethidium bromide stains the DNA so that it can be seen on exposure to UV radiation."
+    ],
+    "finalAnswer": "DNA is hydrophilic, so Ca²⁺ treatment is used; electrophoresis separates negatively charged DNA by size; EtBr makes bands visible under UV",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q33"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-10",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Which native plasmid did Stanley Cohen and Herbert Boyer use for the construction of the first recombinant DNA ?",
+    "options": [
+      "Salmonella typhimurium",
+      "Streptococcus pneumoniae",
+      "Escherichia coli",
+      "Haemophilus influenzae"
+    ],
+    "answer": "Salmonella typhimurium",
+    "solutionSteps": [
+      "[1 mark] They linked an antibiotic resistance gene into a native plasmid of Salmonella typhimurium."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Salmonella typhimurium",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q10"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-11",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Polymerase chain reaction (PCR)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which one of the following represents the correct annealing of primers to the DNA to be amplified in the PCR ?",
+    "options": [
+      "Template 5′→3′ above and 3′→5′ below; a primer 5′–3′ under the left end of the upper strand and a primer 3′–5′ over the right end of the lower strand",
+      "Template 5′→3′ above and 3′→5′ below; a primer 3′–5′ under the right end of the upper strand and a primer 5′–3′ over the left end of the lower strand",
+      "Template 3′→5′ above and 5′→3′ below; a primer 3′–5′ under the left end of the upper strand and a primer 5′–3′ over the right end of the lower strand",
+      "Template 3′→5′ above and 5′→3′ below; a primer 3′–5′ under the right end of the upper strand and a primer 5′–3′ over the left end of the lower strand"
+    ],
+    "answer": "Template 5′→3′ above and 3′→5′ below; a primer 3′–5′ under the right end of the upper strand and a primer 5′–3′ over the left end of the lower strand",
+    "solutionSteps": [
+      "[1 mark] Each primer must pair antiparallel with its template strand, which is so only in the second drawing."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Template 5′→3′ above and 3′→5′ below; a primer 3′–5′ under the right end of the upper strand and a primer 5′–3′ over the left end of the lower strand",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q11",
+    "requiresDiagram": true,
+    "diagramDescription": "four drawings, (A) to (D), of two template strands with two short primers paired to them, with 5′ and 3′ ends marked"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-16",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Obtaining the foreign gene product: bioreactors and downstream processing",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The stirrer facilitates the even mixing of oxygen availability in a bioreactor.\nReason (R) : Stirred-tank bioreactors generally have a flat base.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true; R is false: a stirred-tank bioreactor is usually cylindrical or has a curved base to aid mixing."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q16"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-20",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Separation and isolation of DNA",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "With reference to the set-ups (A, B and C) given below, of the electrophoretic separation of a mixture of DNA fragments of varied lengths, answer the questions that follow :\n(a) In which one of the two Set-ups, A or B, would you see the DNA fragments separated and why ? Justify your answer.\n(b) In Set-up C, which one of the two, I / II, are the bands of longer fragments of DNA ? Justify your answer.",
+    "solutionSteps": [
+      "[½ mark] (a) Set-up A.",
+      "[½ mark] (a) DNA fragments are negatively charged and move towards the anode in the electric field.",
+      "[½ mark] (b) I.",
+      "[½ mark] (b) Smaller fragments move faster and farther than longer fragments, which stay nearer the wells."
+    ],
+    "finalAnswer": "(a) Set-up A, DNA moves to the anode; (b) band I, longer fragments travel less",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q20",
+    "requiresDiagram": true,
+    "diagramDescription": "three gel electrophoresis set-ups A, B and C: A and B with wells, electrodes and direction of current marked; C showing two groups of bands marked I and II"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-29",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Restriction enzymes",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the passage given below and answer the questions that follow.\nIn recombinant DNA technology, restriction enzymes are used as they recognize and cut DNA within a specific recognition sequence. BamH I is one such restriction enzyme which binds at the recognition sequence 5′ G-G-A-T-C-C 3′ and cleaves this sequence between G and G on each strand, whereas Alu I binds at the recognition sequence 5′ A-G-C-T 3′ and cleaves these sequences between G and C on each strand.\n(a) If Alu I is used to cut the given DNA strand, how many DNA fragments would be formed ? Write the sequence of each fragment formed with its polarity.\n5′ C–C–G–T–A–G–C–T–A–T–C–A–G–C–T–G–G 3′\n3′ G–G–C–A–T–C–G–A–T–A–G–T–C–G–A–C–C 5′\n(b) Which one of the two restriction enzymes BamH I or Alu I will preferably be used on the same given DNA strand to make a recombinant DNA molecule and why ?\n(c) After binding to the two strands of the double helix DNA, where specifically does the restriction enzyme act to cut the two strands of DNA ? Write the specific term used for the specific nucleotide sequences of DNA recognised by a restriction endonuclease.\nOR\n(c) Write the specific sequence of DNA segment recognised by the restriction endonuclease EcoRI.",
+    "solutionSteps": [
+      "[½ mark] (a) Three fragments.",
+      "[½ mark] (a) 5′-CCGTAG-3′ / 3′-GGCATC-5′; 5′-CTATCAG-3′ / 3′-GATAGTC-5′; 5′-CTGG-3′ / 3′-GACC-5′.",
+      "[1 mark] (b) Alu I, because its recognition site is present in the given sequence and the BamH I site is not.",
+      "[1 mark] (c) At the sugar-phosphate backbone. OR (c) 5′-GAATTC-3′ with 1 mark for polarity.",
+      "[1 mark] (c) The sequence is called a palindromic sequence / recognition site / restriction site. OR (c) 3′-CTTAAG-5′, 1 mark for the correct sequence."
+    ],
+    "authoredStepIdx": [
+      1
+    ],
+    "finalAnswer": "Three fragments with Alu I; Alu I as BamH I has no site; cuts the sugar-phosphate backbone at a palindromic site (or 5′-GAATTC-3′)",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q29"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-11",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Restriction enzymes",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The ‘molecular scissors’ fall in the category of :",
+    "options": [
+      "Cleaving enzyme",
+      "Endonuclease",
+      "Exonuclease",
+      "Restriction enzymes"
+    ],
+    "answer": "Restriction enzymes",
+    "solutionSteps": [
+      "[1 mark] Restriction enzymes are called molecular scissors."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Restriction enzymes",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q11",
+    "pinEligible": false,
+    "pinNote": "two-correct-options"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-14",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Cloning vectors",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Plasmids are autonomously replicating circular extra-chromosomal DNA.\nReason (R) : Plasmids are usually present in Eukaryotic cells.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true; R is false: plasmids are usually found in bacteria (prokaryotes)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q14"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-27",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Polymerase chain reaction (PCR)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Study the steps shown below, that are carried during a specific technique :\n(a) Identify the steps ‘A’ and ‘D’ in the diagram.\n(b) What does ‘B’ represent ?\n(c) Write what is ‘C’ ? Name its source organism.\n(d) Mention the use of this technique in molecular diagnostics.",
+    "solutionSteps": [
+      "[½ mark] (a) A: denaturation.",
+      "[½ mark] (a) D: extension.",
+      "[½ mark] (b) B: primers.",
+      "[½ mark] (c) C: Taq polymerase.",
+      "[½ mark] (c) Source: Thermus aquaticus.",
+      "[½ mark] (d) Any one: detection of HIV (AIDS) / cancer / genetic disorders / amplification of mutated genes / early diagnosis of disease."
+    ],
+    "finalAnswer": "A denaturation, D extension; B primers; C Taq polymerase from Thermus aquaticus; early disease detection",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q27",
+    "requiresDiagram": true,
+    "diagramDescription": "flow diagram of a technique on double-stranded DNA with steps marked ‘A’ to ‘D’, repeated for 30 cycles"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-06",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Separation and isolation of DNA",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which one of the following statements is correct in the context of observing DNA separation by agarose gel electrophoresis ?",
+    "options": [
+      "DNA can be seen in visible light.",
+      "DNA can be seen without staining in visible light.",
+      "Ethidium bromide stained DNA can be seen in visible light",
+      "Ethidium bromide stained DNA can be seen under UV light."
+    ],
+    "answer": "Ethidium bromide stained DNA can be seen under UV light.",
+    "solutionSteps": [
+      "[1 mark] DNA is seen only after staining with ethidium bromide and exposure to UV light."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Ethidium bromide stained DNA can be seen under UV light.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q6"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-18",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Restriction enzymes",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "5' – G↓A A T T C – 3'\n3' – C T T A A↑G – 5'\n(a) Name the restriction enzyme that recognises the given specific sequence of bases. What are such sequence of bases referred to as ?\n(b) What are the arrows in the given figure indicating ? Write the result obtained thereafter.",
+    "solutionSteps": [
+      "[½ mark] (a) EcoRI.",
+      "[½ mark] (a) Palindromic nucleotide sequences.",
+      "[½ mark] (b) The sites at which EcoRI cuts the two strands of DNA.",
+      "[½ mark] (b) The cuts give rise to ‘sticky ends’."
+    ],
+    "finalAnswer": "EcoRI; palindromes; cut sites giving sticky ends",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q18",
+    "requiresDiagram": true,
+    "diagramDescription": "the two DNA strands with one arrow on each strand marking a cut site"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-31",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Cloning vectors",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Draw a schematic diagram of the cloning vector pBR 322 and label (1) Bam HI site (2) gene for ampicillin resistance (3) ‘ori’ (4) ‘rop’ gene.\n(ii) State the role of ‘rop’ gene.\n(iii) A cloning vector does not have a selectable marker. How will it affect the process of cloning ?\n(iv) Why is insertional inactivation preferred over the use of selectable markers in cloning vectors ?",
+    "solutionSteps": [
+      "[2 marks] (i) Diagram: pBR322 as a circle labelled BamHI site, ampᴿ gene, ori and rop (½ each).",
+      "[1 mark] (ii) rop codes for proteins involved in the replication of the plasmid.",
+      "[1 mark] (iii) It will not be possible to differentiate transformants from non-transformants (or recombinants from non-recombinants).",
+      "[1 mark] (iv) With insertional inactivation (e.g. blue-white colonies) recombinants are picked out on one plate, without the cumbersome replica plating on two antibiotic plates."
+    ],
+    "authoredStepIdx": [
+      3
+    ],
+    "finalAnswer": "pBR322 map; rop for replication; transformants cannot be told apart; one-step selection of recombinants",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q31",
+    "solutionFigureSpec": "E. coli cloning vector pBR322 (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): circle with restriction sites EcoR I, Cla I, Hind III, Pvu I, Pst I, BamH I, Sal I, Pvu II; ampᴿ, tetᴿ, ori, rop."
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-10",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Cloning vectors",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The sequence that controls the copy number of linked DNA in the vector is termed :",
+    "options": [
+      "Selectable marker",
+      "Ori site",
+      "Palindromic sequence",
+      "Recognition site"
+    ],
+    "answer": "Ori site",
+    "solutionSteps": [
+      "[1 mark] The origin of replication (ori) starts replication and controls the copy number of the linked DNA."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Ori site",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q10"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-20",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Why is making host cells ‘competent’ essential for rDNA technology ? Mention any two ways by which this can be achieved.",
+    "solutionSteps": [
+      "[½ mark] Cells must be able to take up DNA.",
+      "[½ mark] DNA is hydrophilic and cannot pass through the cell membrane on its own.",
+      "[½ mark] Treating the cells with a specific concentration of a divalent cation such as Ca²⁺.",
+      "[½ mark] Heat shock: incubating with rDNA on ice, then briefly at 42°C, then back on ice."
+    ],
+    "finalAnswer": "DNA is hydrophilic; Ca²⁺ treatment and heat shock (or microinjection, gene gun)",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q20"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-29",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Restriction enzymes",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nRestriction endonuclease was isolated for the first time by W. Arber in 1962, in bacteria. DNA, the genetic material can be manipulated by addition or substitution of the desired gene by using a specific restriction endonuclease resulting in rDNA. This is one of the major steps in biotechnology.\n(a) Name the first isolated restriction endonuclease. Why are restriction endonucleases so called ?\n(b) Write the palindrome recognised by EcoRI.\n(c) (i) How does restriction endonuclease function ? Explain.\nOR\n(c) (ii) Write the convention for naming a restriction endonuclease with the help of an example.",
+    "solutionSteps": [
+      "[½ mark] (a) Hind II.",
+      "[½ mark] (a) They restrict the growth of bacteriophage in E. coli.",
+      "[1 mark] (b) 5′-GAATTC-3′ with 3′-CTTAAG-5′.",
+      "[1 mark] (c) (i) It inspects the length of a DNA sequence and binds to its specific palindromic recognition sequence. OR (ii) In EcoRI, E stands for the genus Escherichia and co for the species coli.",
+      "[1 mark] (c) (i) It cuts each of the two strands at specific points in the sugar-phosphate backbone. OR (ii) R stands for strain RY13 and I for the order in which the enzyme was isolated from that strain."
+    ],
+    "finalAnswer": "Hind II, restricts phage growth; GAATTC; binds the palindrome and cuts both backbones (or naming from genus, species, strain, order)",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q29"
+  },
+  {
     "id": "C12B-PYQ-2025-57-1-1-08",
     "classLevel": "12",
     "subject": "Biology",
@@ -543,6 +1512,155 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q16"
   },
   {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-07",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Separation and isolation of DNA",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Identify the material that helps in the precipitation of purified DNA during the process of isolation of DNA as shown in the given diagram.",
+    "options": [
+      "Protease",
+      "Lysozyme",
+      "Cellulase",
+      "Chilled ethanol"
+    ],
+    "answer": "Chilled ethanol",
+    "solutionSteps": [
+      "[1 mark] Adding chilled ethanol precipitates the purified DNA, which is spooled out."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Chilled ethanol",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q7",
+    "requiresDiagram": true,
+    "diagramDescription": "photograph of a tube with a hook lifting threads labelled Precipitated DNA"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-11",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Polymerase chain reaction (PCR)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "What is the process of binding a primer to the denatured strand called ?",
+    "options": [
+      "Denaturation",
+      "Annealing",
+      "Renaturation",
+      "Polymerisation"
+    ],
+    "answer": "Annealing",
+    "solutionSteps": [
+      "[1 mark] Binding of primers to the single strands is annealing."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Annealing",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q11",
+    "requiresDiagram": true,
+    "diagramDescription": "schematic of two separated DNA strands each with a primer, labelled Primers adhere to DNA strands"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-13",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Obtaining the foreign gene product: bioreactors and downstream processing",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : In bioreactors, raw materials are biologically converted into desired products.\nReason (R) : In bioreactors, optimum growth conditions for microbes such as temperature, pH, substrate, salts, etc. are available.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true: the optimum conditions in the bioreactor are what let the microbes convert raw materials into products."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q13"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-20",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Given below is the diagram representing the observation made for separating DNA fragments by gel electrophoresis. Observe the illustration and answer the questions that follow :\n(a) DNA fragments move in the direction A→B. Explain.\n(b) Name the matrix used and its role in gel electrophoresis.\n(c) Mention how the separated fragments can be visualized for further technical use.",
+    "solutionSteps": [
+      "[½ mark] (a) DNA is negatively charged, so from the A end it moves towards the positive electrode (anode) at B.",
+      "[½ mark] (b) The matrix is agarose gel.",
+      "[½ mark] (b) Its sieving effect separates the fragments according to size.",
+      "[½ mark] (c) Stain with ethidium bromide and view under UV radiation."
+    ],
+    "finalAnswer": "Negative DNA moves to the anode; agarose sieves by size; ethidium bromide with UV",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q20",
+    "requiresDiagram": true,
+    "diagramDescription": "gel slab with wells, lanes 1 to 4 holding DNA bands, ends marked A and B and an arrow from A to B"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-25",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Cloning vectors",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "A vector is genetically engineered with three features which facilitate gene-cloning within the host cell. List the three features and explain each one of them.",
+    "solutionSteps": [
+      "[½ mark] Origin of replication (ori).",
+      "[½ mark] It is where replication starts; any DNA linked to it replicates in the host, and it decides the copy number.",
+      "[½ mark] Selectable marker.",
+      "[½ mark] It helps eliminate non-transformants and selectively permits the growth of transformants.",
+      "[½ mark] Cloning (recognition) sites.",
+      "[½ mark] Few, preferably single, restriction sites are used to link the foreign DNA, often within an antibiotic resistance gene."
+    ],
+    "finalAnswer": "ori, selectable marker, cloning sites",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q25"
+  },
+  {
     "id": "C12B-PYQ-2026-57-1-1-09",
     "classLevel": "12",
     "subject": "Biology",
@@ -894,28 +2012,6 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2026 · 57/3/1 · Q32"
   },
   {
-    "id": "C12B-PYQ-2026-57-4-1-20",
-    "classLevel": "12",
-    "subject": "Biology",
-    "topicKey": "c12-bio-biotechnology-principles-and-processes",
-    "subtopic": "Cloning vectors",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "difficulty": "Medium",
-    "bloomSkill": "Understanding",
-    "questionText": "Write the role of ‘ori’ and ‘restriction’ site in a cloning vector pBR322.",
-    "solutionSteps": [
-      "[1 mark] ori: a definite region of DNA where replication originates; it also controls the copy number of the linked (alien) DNA.",
-      "[1 mark] Restriction site: the sequence on the vector DNA where the alien DNA is linked; if the alien DNA is ligated at a site within an antibiotic resistance gene, that resistance is lost by insertional inactivation, so the resistance genes act as selectable markers."
-    ],
-    "finalAnswer": "ori starts replication and controls copy number; restriction sites are where alien DNA is inserted.",
-    "isCompetencyBased": false,
-    "pyqYear": "2026",
-    "pyqSet": "57/4/1",
-    "sourcePaper": "CBSE Board 2026 · 57/4/1 · Q20"
-  },
-  {
     "id": "C12B-PYQ-2026-57-4-1-33",
     "classLevel": "12",
     "subject": "Biology",
@@ -1074,5 +2170,119 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q30",
     "requiresDiagram": true,
     "diagramDescription": "diagram of E. coli cloning vector pBR322 with Cla I and Hind III marked, restriction sites labelled A to F, genes G and H, ori and rop"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-06",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Polymerase chain reaction (PCR)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "‘P’ and ‘Q’ are required in the extension step of PCR to extend the primer sequences from the 3′ end of each primer. Choose the option which correctly fills the blanks P and Q.",
+    "options": [
+      "P: Ribonucleoside triphosphate, Q: DNA polymerase",
+      "P: Deoxyribonucleotide triphosphate, Q: Thermolabile Taq-polymerase",
+      "P: Deoxynucleotides, Q: Thermostable DNA-polymerase",
+      "P: Deoxyribonucleoside monophosphate, Q: Thermostable DNA-polymerase"
+    ],
+    "answer": "P: Deoxynucleotides, Q: Thermostable DNA-polymerase",
+    "solutionSteps": [
+      "[1 mark] Extension uses the deoxynucleotides of the reaction and a thermostable DNA polymerase (Taq)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "P: Deoxynucleotides, Q: Thermostable DNA-polymerase",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q6"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-16",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Restriction enzymes",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Vector DNA and foreign DNA are cut by the same restriction enzyme.\nReason (R) : Vector DNA and foreign DNA, cut with same enzyme, produces complimentary sticky ends.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Cutting both with one enzyme gives complementary sticky ends that can be ligated, which is why the same enzyme is used."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q16"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-33",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Cloning vectors",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(I) (i) State the role of selectable markers in rDNA technology.\n(ii) Name two such selectable markers which are considered to be useful for E. coli cloning vector.\n(iii) State two significances of ‘Ori’ in E. coli cloning vector.\n(II) How have biotechnologists effectively used Agrobacterium tumefaciens in plants and retroviruses in animals ? Explain.",
+    "solutionSteps": [
+      "[1 mark] (I)(i) A selectable marker identifies and eliminates non-transformants and selectively permits the growth of transformants.",
+      "[½ mark] (I)(ii) Ampicillin resistance gene (ampᴿ).",
+      "[½ mark] (I)(ii) Tetracycline resistance gene (tetᴿ).",
+      "[½ mark] (I)(iii) Ori is the sequence from where replication starts.",
+      "[½ mark] (I)(iii) It controls the copy number of the linked DNA.",
+      "[1 mark] (II) The Ti plasmid of Agrobacterium tumefaciens is modified so that it is no longer pathogenic but still delivers genes of interest into plant cells.",
+      "[1 mark] (II) Retroviruses are disarmed and used to deliver genes of interest into animal cells."
+    ],
+    "finalAnswer": "Markers select transformants (ampR, tetR); ori starts replication and sets copy number; disarmed Ti plasmid and retroviruses as vectors",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q33"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-33B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-principles-and-processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Name and describe the technique that helps in separation and isolation of DNA fragments after cutting of DNA by restriction endonucleases.",
+    "solutionSteps": [
+      "[1 mark] Gel electrophoresis.",
+      "[1 mark] Negatively charged DNA fragments are forced to move towards the anode under an electric field through an agarose matrix.",
+      "[1 mark] They separate by size: the smaller the fragment, the farther it moves.",
+      "[1 mark] Staining with ethidium bromide and UV exposure shows them as orange bands.",
+      "[1 mark] The separated bands are cut out and the DNA extracted from the gel: elution."
+    ],
+    "finalAnswer": "Agarose gel electrophoresis, staining with EtBr under UV, elution",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q33 OR"
   }
 ];

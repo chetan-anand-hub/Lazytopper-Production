@@ -17,3 +17,12 @@ names the other paper(s); the copy is listed here.
 | C12B-EXEMP-03-mqp-la-1-or | NCERT Exemplar Biology Class 12, Model Question Paper, LA Q1 OR · Q1 OR (LA, model paper) | duplicate of C12B-EXEMP-03-la-5 (similarity 1) |
 | C12B-EXEMP-04-mqp-la-2 | NCERT Exemplar Biology Class 12, Model Question Paper, LA Q2 · Q2 (LA, model paper) | duplicate of C12B-EXEMP-04-la-2 (similarity 0.952) |
 | C12B-NCERT-04-ex-6 | NCERT Biology Class 12, Ch 4, Exercise 4.6 · Q6 (Ex) | duplicate of C12B-PYQ-2025-57-2-1-24 (similarity 0.935) |
+| C12B-NCERT-10-ex-4 | NCERT Biology Class 12, Ch 10, Exercise 10.4 · Q4 (Ex) | duplicate of C12B-PYQ-2024-COMPTT-57-S-1-11 (similarity 0.928) |
+| C12B-PYQ-2024-COMPTT-57-S-1-18 | CBSE Compartment 2024 · 57/S/1 · Q18 | duplicate of C12B-PYQ-2026-57-4-1-17 (similarity 0.927) |
+| C12B-PYQ-2025-57-2-1-12 | CBSE Board 2025 · 57/2/1 · Q12 | duplicate of C12B-PYQ-2023-57-5-1-03 (similarity 0.98) |
+| C12B-PYQ-2025-57-2-1-14 | CBSE Board 2025 · 57/2/1 · Q14 | duplicate of C12B-PYQ-2023-57-3-1-14 (similarity 0.969) |
+| C12B-PYQ-2025-COMPTT-57-S-1-10 | CBSE Compartment 2025 · 57/S/1 · Q10 | duplicate of C12B-PYQ-2023-57-5-1-02 (similarity 0.921) |
+| C12B-PYQ-2026-57-4-1-01 | CBSE Board 2026 · 57/4/1 · Q1 | duplicate of C12B-PYQ-2023-57-1-1-08 (similarity 1) |
+| C12B-PYQ-2026-57-4-1-20 | CBSE Board 2026 · 57/4/1 · Q20 | duplicate of C12B-PYQ-2024-57-2-1-20 (similarity 0.923) |
+| C12B-PYQ-2026-57-5-1-21 | CBSE Board 2026 · 57/5/1 · Q21 | duplicate of C12B-PYQ-2024-57-4-1-20 (similarity 1) |
+| C12B-PYQ-2026-COMPTT-57-7-1-14 | CBSE Compartment 2026 · 57/7/1 · Q14 | duplicate of C12B-PYQ-2023-57-5-1-13 (similarity 0.994) |

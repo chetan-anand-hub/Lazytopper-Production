@@ -2,6 +2,20 @@
 /** Solve-time minutes for every row of ../ecosystem.pyq.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12B-PYQ-2023-57-1-1-20": 2,
+  "C12B-PYQ-2023-57-3-1-19": 3,
+  "C12B-PYQ-2023-57-5-1-07": 1,
+  "C12B-PYQ-2023-57-5-1-15": 2,
+  "C12B-PYQ-2024-57-1-1-12": 1,
+  "C12B-PYQ-2024-57-1-1-21": 3,
+  "C12B-PYQ-2024-57-2-1-12": 1,
+  "C12B-PYQ-2024-57-2-1-21": 2,
+  "C12B-PYQ-2024-57-3-1-21": 3,
+  "C12B-PYQ-2024-57-4-1-16": 2,
+  "C12B-PYQ-2024-57-4-1-20": 2,
+  "C12B-PYQ-2024-57-5-1-23B": 5,
+  "C12B-PYQ-2024-COMPTT-57-S-1-16": 2,
+  "C12B-PYQ-2024-COMPTT-57-S-1-27": 5,
   "C12B-PYQ-2025-57-1-1-04": 1,
   "C12B-PYQ-2025-57-1-1-18": 3,
   "C12B-PYQ-2025-57-1-1-18B": 2,
@@ -10,6 +24,7 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12B-PYQ-2025-57-5-1-21B": 3,
   "C12B-PYQ-2025-57-6-1-17B": 3,
   "C12B-PYQ-2025-57-7-1-28": 5,
+  "C12B-PYQ-2025-COMPTT-57-S-1-21": 3,
   "C12B-PYQ-2026-57-1-1-06": 1,
   "C12B-PYQ-2026-57-1-1-16": 2,
   "C12B-PYQ-2026-57-1-1-21": 3,
@@ -20,8 +35,9 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12B-PYQ-2026-57-3-1-14": 2,
   "C12B-PYQ-2026-57-4-1-16": 2,
   "C12B-PYQ-2026-57-4-1-21B": 2,
-  "C12B-PYQ-2026-57-5-1-21": 3,
   "C12B-PYQ-2026-57-5-1-21B": 2,
+  "C12B-PYQ-2026-COMPTT-57-7-1-11": 1,
+  "C12B-PYQ-2026-COMPTT-57-7-1-20": 2,
 };
 
 export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {};

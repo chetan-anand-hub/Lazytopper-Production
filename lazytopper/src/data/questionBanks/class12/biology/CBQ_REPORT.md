@@ -10,17 +10,28 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 
 | Paper | Main questions | Marks | CBQ marks | CBQ % |
 |---|---|---|---|---|
+| CBSE 2023 57/1/1 | 33 | 70 | 21 | 30% |
+| CBSE 2023 57/3/1 | 32 | 69 | 9 | 13% |
+| CBSE 2023 57/5/1 | 32 | 69 | 16 | 23% |
+| CBSE 2024 57/1/1 | 33 | 70 | 19 | 27% |
+| CBSE 2024 57/2/1 | 33 | 70 | 18 | 26% |
+| CBSE 2024 57/3/1 | 33 | 70 | 24 | 34% |
+| CBSE 2024 57/4/1 | 33 | 70 | 19 | 27% |
+| CBSE 2024 57/5/1 | 33 | 70 | 24 | 34% |
+| CBSE 2024 57/S/1 | 33 | 70 | 11 | 16% |
 | CBSE 2025 57/1/1 | 33 | 70 | 34 | 49% |
 | CBSE 2025 57/2/1 | 33 | 70 | 23 | 33% |
 | CBSE 2025 57/4/1 | 33 | 70 | 25 | 36% |
 | CBSE 2025 57/5/1 | 33 | 70 | 19 | 27% |
 | CBSE 2025 57/6/1 | 33 | 70 | 20 | 29% |
 | CBSE 2025 57/7/1 | 33 | 70 | 26 | 37% |
+| CBSE 2025 57/S/1 | 33 | 70 | 24 | 34% |
 | CBSE 2026 57/1/1 | 33 | 70 | 22 | 31% |
 | CBSE 2026 57/2/1 | 33 | 70 | 27 | 39% |
 | CBSE 2026 57/3/1 | 33 | 70 | 16 | 23% |
 | CBSE 2026 57/4/1 | 33 | 70 | 18 | 26% |
 | CBSE 2026 57/5/1 | 33 | 70 | 23 | 33% |
+| CBSE 2026 57/7/1 | 33 | 70 | 8 | 11% |
 | CBSE Additional Practice Questions 2022-23 | 33 | 70 | 43 | 61% |
 | CBSE Additional Practice Questions 2023-24 · Set 1 | 33 | 70 | 52 | 74% |
 | CBSE Additional Practice Questions 2023-24 · Set 2 | 33 | 70 | 30 | 43% |
@@ -69,27 +80,27 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
-| A (1 mark) | 762 | 150 | 150 | 141 |
-| B (2 marks) | 427 | 144 | 288 | 12 |
-| C (3 marks) | 444 | 131 | 393 | 16 |
-| D (4 marks) | 46 | 41 | 164 | 7 |
-| E (5 marks) | 274 | 85 | 425 | 11 |
+| A (1 mark) | 930 | 175 | 175 | 151 |
+| B (2 marks) | 494 | 159 | 318 | 12 |
+| C (3 marks) | 530 | 140 | 420 | 20 |
+| D (4 marks) | 68 | 62 | 248 | 12 |
+| E (5 marks) | 340 | 95 | 475 | 11 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
-| Sexual Reproduction in Flowering Plants | VI | 170 | 43 | 101 |
-| Human Reproduction | VI | 157 | 27 | 79 |
-| Reproductive Health | VI | 94 | 19 | 64 |
-| Principles of Inheritance and Variation | VII | 174 | 82 | 202 |
-| Molecular Basis of Inheritance | VII | 208 | 71 | 164 |
-| Evolution | VII | 146 | 50 | 115 |
-| Human Health and Diseases | VIII | 193 | 49 | 129 |
-| Microbes in Human Welfare | VIII | 145 | 33 | 79 |
-| Biotechnology - Principles and Processes | IX | 162 | 57 | 155 |
-| Biotechnology and its Applications | IX | 171 | 26 | 79 |
-| Organisms and Populations | X | 95 | 40 | 120 |
-| Ecosystem | X | 112 | 34 | 81 |
-| Biodiversity and its Conservation | X | 126 | 20 | 52 |
+| Sexual Reproduction in Flowering Plants | VI | 214 | 46 | 108 |
+| Human Reproduction | VI | 185 | 31 | 91 |
+| Reproductive Health | VI | 117 | 21 | 66 |
+| Principles of Inheritance and Variation | VII | 219 | 104 | 269 |
+| Molecular Basis of Inheritance | VII | 258 | 84 | 189 |
+| Evolution | VII | 169 | 56 | 132 |
+| Human Health and Diseases | VIII | 238 | 57 | 156 |
+| Microbes in Human Welfare | VIII | 167 | 35 | 84 |
+| Biotechnology - Principles and Processes | IX | 204 | 65 | 177 |
+| Biotechnology and its Applications | IX | 200 | 26 | 79 |
+| Organisms and Populations | X | 118 | 45 | 132 |
+| Ecosystem | X | 128 | 37 | 87 |
+| Biodiversity and its Conservation | X | 145 | 24 | 66 |
 
 ## Full papers that can reach the CBQ floor
 
@@ -97,18 +108,18 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
-| A (1 mark) | 16 | 621 | 135 | 135 |
-| B (2 marks) | 5 | 372 | 126 | 252 |
-| C (3 marks) | 7 | 423 | 118 | 354 |
-| D (4 marks) | 2 | 34 | 33 | 132 |
-| E (5 marks) | 3 | 211 | 66 | 330 |
+| A (1 mark) | 16 | 779 | 158 | 158 |
+| B (2 marks) | 5 | 425 | 140 | 280 |
+| C (3 marks) | 7 | 496 | 125 | 375 |
+| D (4 marks) | 2 | 51 | 49 | 196 |
+| E (5 marks) | 3 | 244 | 76 | 380 |
 
-Pinnable families (an OR pair is one): 1661; CBQ families: 478 (1203 marks).
+Pinnable families (an OR pair is one): 1995; CBQ families: 548 (1389 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
-The same conditions hold up to 204 papers (headroom).
+The same conditions hold up to 306 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).
 
 ## Diagram questions
 
-Pinnable question groups that show a figure or ask for a drawing: 216 (73 ask for a drawing).
+Pinnable question groups that show a figure or ask for a drawing: 298 (99 ask for a drawing).
 Upper bound on full papers with 2 diagram questions each (a row on at most 12 papers): **50 of 50**.

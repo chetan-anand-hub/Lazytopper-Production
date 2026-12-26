@@ -52,6 +52,11 @@ Eleven papers, 428 rows, each checked as 33 questions / 70 marks. The 2025 PDFs 
 the generator gained for them: stems alike but for an opposite word (limited / unlimited) are two questions, and a typeset sequence
 under "shown below" is not a figure.
 
+## Board papers 2023 and 2024, compartment papers 2024 to 2026, set 1 of each (BIO-INGEST-1)
+
+Eleven papers, 420 questions printed, 418 kept: 2023 57/5/1 Q4 and 57/3/1 Q10 have no correct option as printed and are set aside.
+Naming the parts of a standard NCERT figure is recall, not a competency question.
+
 ## NCERT and Exemplar (BIO-INGEST-1)
 
 Chapter exercises of NCERT (13 chapters) and the NCERT Exemplar with its model paper; old Exemplar chapter numbers are mapped to the 2026-27 ones.

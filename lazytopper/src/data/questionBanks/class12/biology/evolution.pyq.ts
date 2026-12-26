@@ -5,6 +5,594 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_EVOLUTION_PYQ: C12BRow[] = [
   {
+    "id": "C12B-PYQ-2023-57-1-1-07",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Types of natural selection",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Select the option that gives the correct description of the process of Natural Selection with respect to the length of the neck of giraffe.",
+    "options": [
+      "Stabilising selection as giraffes with longer neck lengths are selected further.",
+      "Disruptive selection as giraffes with smaller and longer neck lengths are selected.",
+      "Directional selection as giraffes with longer neck lengths are selected.",
+      "Stabilising selection as giraffes with medium neck lengths are selected."
+    ],
+    "answer": "Stabilising selection as giraffes with medium neck lengths are selected.",
+    "solutionSteps": [
+      "[1 mark] The single curve peaked at medium neck length shows selection of the mean form: stabilising selection."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Stabilising selection as giraffes with medium neck lengths are selected.",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q7",
+    "requiresDiagram": true,
+    "diagramDescription": "graph of number of giraffes against neck length with one bell-shaped curve",
+    "keyNote": "Official CBSE key differs: the scheme prints both (C), directional selection for longer necks, and (D), and accepts either",
+    "pinEligible": false,
+    "pinNote": "two-correct-options"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-27",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Human evolution",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) Name the two primate ancestors of the present day humans, who existed approximately about 15 million years ago.\n(b) According to geological records, when and where did Australopithecines live ?\n(c) Give two differences between Homo habilis and Homo erectus.",
+    "solutionSteps": [
+      "[½ mark] (a) Dryopithecus.",
+      "[½ mark] (a) Ramapithecus.",
+      "[½ mark] (b) About 2 million years ago.",
+      "[½ mark] (b) In East African grasslands.",
+      "[½ mark] (c) Homo habilis had a brain capacity of 650–800 cc, Homo erectus about 900 cc.",
+      "[½ mark] (c) Homo habilis probably did not eat meat, Homo erectus probably ate meat."
+    ],
+    "finalAnswer": "Dryopithecus and Ramapithecus; 2 mya in East Africa; habilis 650-800 cc without meat, erectus 900 cc ate meat",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q27"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-03",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Adaptive radiation",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Identify the option that gives the correct type of evolution exhibited by the two animals shown, living in the same habitat in Australia.",
+    "options": [
+      "Convergent Evolution",
+      "Disruptive Selection",
+      "Divergent Evolution",
+      "Homologous Ancestry"
+    ],
+    "answer": "Convergent Evolution",
+    "solutionSteps": [
+      "[1 mark] A placental mouse and a marsupial mouse have come to look alike in the same habitat although their ancestry differs: convergent evolution."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Convergent Evolution",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q3",
+    "requiresDiagram": true,
+    "diagramDescription": "drawings of two small animals side by side, labelled Mouse and Marsupial mouse"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-14",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Types of natural selection",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The number of white winged moths decreased drastically after industrialisation in England.\nReason (R) : Effects of industrialisation were more marked in rural areas of England.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] White winged moths declined after industrialisation; the effect was marked in industrial areas, not rural ones, so R is false."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q14",
+    "alsoIn": [
+      "CBSE Board 2025 · 57/2/1 · Q14"
+    ]
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-25",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Darwin's contribution and the modern synthetic theory",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Darwin’s theory of Natural Selection is widely accepted but some limitations have been identified by modern biologists. Mention the limitations identified.\n(b) Name and state the most accepted theory of evolution in modern times.\n(c) Mention any two ways the limitations identified in Darwin’s theory of evolution are explained in modern biology.",
+    "solutionSteps": [
+      "[1 mark] (a) Darwin’s theory could not explain how the variations arise.",
+      "[½ mark] (b) The synthetic theory of evolution.",
+      "[½ mark] (b) Origin of species is based on the interaction of genetic variation and natural selection.",
+      "[½ mark] (c) Mutation.",
+      "[½ mark] (c) Recombination during meiosis (crossing over), hybridisation or sexual reproduction."
+    ],
+    "finalAnswer": "Source of variation unexplained; synthetic theory; mutation and recombination",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q25"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-01",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Human evolution",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "At which stage during evolution did human use hides to protect their bodies and buried their dead ?",
+    "options": [
+      "Homo habilis",
+      "Neanderthal man",
+      "Java man",
+      "Homo erectus"
+    ],
+    "answer": "Neanderthal man",
+    "solutionSteps": [
+      "[1 mark] Neanderthal man used hides to protect the body and buried the dead."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Neanderthal man",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q1"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-24",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Mechanism of evolution: variation and natural selection",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Industrial melanism in England after 1850 is an excellent example of Natural selection. Explain how ?",
+    "solutionSteps": [
+      "[½ mark] Before industrialisation, thick growth of almost white lichens covered the tree trunks.",
+      "[½ mark] White winged moths were camouflaged against them, survived and increased.",
+      "[½ mark] Dark winged moths were picked out by predators and decreased.",
+      "[½ mark] After industrialisation the trunks became dark with smoke and soot, and lichens were lost.",
+      "[½ mark] Dark winged moths were now camouflaged, survived and increased.",
+      "[½ mark] White winged moths were picked out by predators and decreased, showing natural selection."
+    ],
+    "finalAnswer": "Predators removed the conspicuous form, so the camouflaged form increased before and after industrialisation",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q24"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-18",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Darwin's contribution and the modern synthetic theory",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Observe the picture given below. Name the naturalist and write the explanation given by him that evolution of life forms had occurred on the basis of this example.",
+    "solutionSteps": [
+      "[½ mark] Naturalist: Lamarck.",
+      "[½ mark] Evolution of life forms is driven by use and disuse of organs.",
+      "[½ mark] Giraffes, in an attempt to forage leaves on tall trees, had to adapt by elongating their necks.",
+      "[½ mark] They passed this acquired character of elongated neck to succeeding generations, and slowly over the years all future generations had long necks."
+    ],
+    "finalAnswer": "Lamarck: use and disuse of organs; acquired long neck of giraffes inherited over generations",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q18",
+    "requiresDiagram": true,
+    "diagramDescription": "a series of giraffe-like animals with progressively longer necks, feeding on the ground and then on taller trees"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-24",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Origin of life",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Explain the significance of the experiment carried out by S.L. Miller. Name the scientists whose hypothesis prompted him to carry out this experiment.\n(b) How does meteorite analysis favour this hypothesis ?",
+    "solutionSteps": [
+      "[½ mark] (a) Miller experimentally showed the formation of amino acids.",
+      "[1 mark] (a) This proved the theory of chemical evolution of life: formation of organic molecules from inorganic molecules.",
+      "[½ mark] (a) Oparin.",
+      "[½ mark] (a) Haldane.",
+      "[½ mark] (b) Analysis of meteorite content also revealed similar compounds, indicating that similar processes are occurring elsewhere in space."
+    ],
+    "finalAnswer": "Miller formed amino acids, supporting chemical evolution (Oparin, Haldane); meteorites contain similar compounds",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q24"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-04",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Biological evolution and its evidences",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which one of the following statements is not true ?",
+    "options": [
+      "Flippers of whales and dolphins are homologous organs.",
+      "Homologous organs have similar anatomical structure, but perform different functions.",
+      "Homology indicates common ancestry.",
+      "Homologous structures are a result of convergent evolution."
+    ],
+    "answer": "Homologous structures are a result of convergent evolution.",
+    "solutionSteps": [
+      "[1 mark] Homologous structures result from divergent evolution; convergent evolution gives analogous structures."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Homologous structures are a result of convergent evolution.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q4"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-05",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Hardy-Weinberg's principle",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A population is in genetic equilibrium/Hardy-Weinberg equilibrium for a gene with 2 alleles (dominant allele is ‘A’ and recessive allele ‘a’). If the frequency of allele ‘A’ is 0·6, then the frequency of genotype ‘Aa’ is :",
+    "options": [
+      "0·21",
+      "0·42",
+      "0·48",
+      "0·32"
+    ],
+    "answer": "0·48",
+    "solutionSteps": [
+      "[1 mark] p = 0.6, q = 0.4; frequency of Aa = 2pq = 2 × 0.6 × 0.4 = 0.48."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "0·48",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q5"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-03",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Mechanism of evolution: variation and natural selection",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "During the 1850s in the pre-industrialisation era in England, the expected effect of natural selection on the number of dark-winged moths as compared to white-winged moths was :",
+    "options": [
+      "more in number",
+      "less in number",
+      "both were equal in number",
+      "both were less in number"
+    ],
+    "answer": "less in number",
+    "solutionSteps": [
+      "[1 mark] Before industrialisation the trunks were covered with pale lichens, so dark-winged moths were picked off by predators and were fewer."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "less in number",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q3"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-07",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Origin of life",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "S.L. Miller in 1953, to support the theory of chemical evolution, created conditions in the closed flask that included :",
+    "options": [
+      "CH₃, O₂, NH₃, H₂O vapour at 1800°C",
+      "CH₄, H₂, NH₃, H₂O vapour at 800°C",
+      "CH₄, CO₂, H₂, H₂O vapour at 1800°C",
+      "CH₄, NH₄, SO₂, H₂O vapour at 800°C"
+    ],
+    "answer": "CH₄, H₂, NH₃, H₂O vapour at 800°C",
+    "solutionSteps": [
+      "[1 mark] Miller used CH₄, H₂, NH₃ and water vapour at 800°C with an electric discharge."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "CH₄, H₂, NH₃, H₂O vapour at 800°C",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q7"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-25",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Hardy-Weinberg's principle",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A population of snakes lived in a desert with brown sand. Study the drawings given below showing the change in the population from ‘one’ to ‘two’ over time and answer the question that follows. Brown snakes and Grey snakes are represented by alleles A/a (Dominant/recessive).\n(a) If the frequency of the recessive trait is 9% in population-one, work out the frequency of homozygous dominant and heterozygous dominant snakes.\n(b) Name the mechanism of evolution that must have operated so that population-two evolved from population-one.",
+    "solutionSteps": [
+      "[½ mark] (a) q² = 9% = 0.09, so q = 0.3.",
+      "[½ mark] (a) p + q = 1, so p = 0.7.",
+      "[½ mark] (a) Homozygous dominant p² = 0.49 (49%).",
+      "[½ mark] (a) Heterozygous 2pq = 2 × 0.7 × 0.3 = 0.42 (42%).",
+      "[1 mark] (b) Natural selection."
+    ],
+    "finalAnswer": "AA 49%, Aa 42%; natural selection",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q25",
+    "requiresDiagram": true,
+    "diagramDescription": "drawings of two snake populations on sand, Population-one and Population-two (labelled Migration of Birds, with birds drawn above), snakes of darker and lighter shades"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-09",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Darwin's contribution and the modern synthetic theory",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Who proposed the mutation theory in favour of organic evolution ?",
+    "options": [
+      "Weisman",
+      "Louis Pasteur",
+      "Darwin",
+      "Hugo de Vries"
+    ],
+    "answer": "Hugo de Vries",
+    "solutionSteps": [
+      "[1 mark] Hugo de Vries proposed the mutation theory from his work on evening primrose."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Hugo de Vries",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q9"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-24",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Human evolution",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "(a) Whose skulls ‘A’, ‘B’, and ‘C’ are shown below ? Which of the two are more similar to each other ?\n(b) Name the (i) ape like (ii) man like primates that existed 1.5 million years ago.",
+    "solutionSteps": [
+      "[½ mark] (a) A: modern (adult) human.",
+      "[½ mark] (a) B: baby chimpanzee.",
+      "[½ mark] (a) C: adult chimpanzee.",
+      "[½ mark] (a) The baby chimpanzee skull is more like the adult human skull (A and B).",
+      "[½ mark] (b)(i) Dryopithecus.",
+      "[½ mark] (b)(ii) Ramapithecus."
+    ],
+    "finalAnswer": "A adult human, B baby chimpanzee, C adult chimpanzee; A and B; Dryopithecus, Ramapithecus",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q24",
+    "requiresDiagram": true,
+    "diagramDescription": "three skulls labelled ‘A’, ‘B’ and ‘C’",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-33",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Types of natural selection",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Natural selection operates in different ways in nature.\n(i) Identify the type of natural selection depicted in the graph above.\n(ii) In England after industrialisation, the population of dark winged moths were more favoured than white winged moth. Explain.\n(iii) Anthropogenic action can enhance the rate of evolution. Explain with the help of an example.",
+    "solutionSteps": [
+      "[1 mark] (i) Directional selection.",
+      "[½ mark] (ii) After industrialisation smoke and soot darkened tree trunks and lichens could not grow on them.",
+      "[½ mark] (ii) White moths could no longer camouflage and were eaten by predators, so their number fell.",
+      "[½ mark] (ii) Dark moths were camouflaged against the dark trunks.",
+      "[½ mark] (ii) So they were naturally selected and their population increased.",
+      "[1 mark] (iii) Human action selects resistant or suited forms in a short time.",
+      "[1 mark] (iii) Any one example: industrial melanism in moths / excess use of herbicides, pesticides, antibiotics or drugs selecting resistant organisms or cells."
+    ],
+    "finalAnswer": "Directional selection; soot favoured dark moths; pesticide or antibiotic use selects resistant forms quickly",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q33",
+    "requiresDiagram": true,
+    "diagramDescription": "graph of number of individuals against phenotype/trait with two overlapping bell curves, White Winged moth and Dark Winged moth"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-06",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Origin of life",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Which one of the following options gives the correct temperature condition and the mixture of the gaseous components that were used by S.L. Miller in 1953 to prove abiogenesis of life ?",
+    "options": [
+      "CH₄, H₂, NO₂ and water vapour at 1800°C",
+      "CH₄, H₂, NH₃ and water vapour at 1800°C",
+      "CO₂, H₂, NH₃ and water vapour at 800°C",
+      "CH₄, H₂, NH₃ and water vapour at 800°C"
+    ],
+    "answer": "CH₄, H₂, NH₃ and water vapour at 800°C",
+    "solutionSteps": [
+      "[1 mark] Miller used an electric discharge in a closed flask containing CH₄, H₂, NH₃ and water vapour at 800°C."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "CH₄, H₂, NH₃ and water vapour at 800°C",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q6"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-09",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Human evolution",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "The most primitive ancestor of humans is :",
+    "options": [
+      "Homo habilis",
+      "Australopithecus",
+      "Ramapithecus",
+      "Homo neanderthalensis"
+    ],
+    "answer": "Ramapithecus",
+    "solutionSteps": [
+      "[1 mark] Of the options, Ramapithecus (about 15 million years ago) is the earliest."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Ramapithecus",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q9"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-25",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Darwin's contribution and the modern synthetic theory",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Differentiate between the explanations given by Darwin and de Vries respectively on the mechanism of evolution. Write any three differences.",
+    "solutionSteps": [
+      "[1 mark] Darwin: evolution is gradual, in small steps. de Vries: it occurs in a single large step (saltation).",
+      "[1 mark] Darwin: variations with natural selection over many generations cause speciation. de Vries: a single step mutation causes speciation.",
+      "[1 mark] Darwin: variations are small and directional. de Vries: mutations are random and directionless."
+    ],
+    "finalAnswer": "Gradual, small directional variations with selection versus sudden, random mutations (saltation)",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q25"
+  },
+  {
     "id": "C12B-PYQ-2025-57-1-1-11",
     "classLevel": "12",
     "subject": "Biology",
@@ -88,37 +676,6 @@ export const C12B_EVOLUTION_PYQ: C12BRow[] = [
     "pyqYear": "2025",
     "pyqSet": "57/2/1",
     "sourcePaper": "CBSE Board 2025 · 57/2/1 · Q5"
-  },
-  {
-    "id": "C12B-PYQ-2025-57-2-1-14",
-    "classLevel": "12",
-    "subject": "Biology",
-    "topicKey": "c12-bio-evolution",
-    "subtopic": "Mechanism of evolution: variation and natural selection",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): The number of white winged moths decreased after industrialisation in England.\nReason (R): Effects of industrialisation were more marked in rural areas of England.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
-      "Assertion (A) is true, but Reason (R) is false.",
-      "Assertion (A) is false, but Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is true, but Reason (R) is false.",
-    "solutionSteps": [
-      "[1 mark] A is true; R is false because industrialisation affected urban, not rural, areas more."
-    ],
-    "authoredStepIdx": [
-      0
-    ],
-    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
-    "isCompetencyBased": false,
-    "pyqYear": "2025",
-    "pyqSet": "57/2/1",
-    "sourcePaper": "CBSE Board 2025 · 57/2/1 · Q14"
   },
   {
     "id": "C12B-PYQ-2025-57-2-1-25",
@@ -429,6 +986,64 @@ export const C12B_EVOLUTION_PYQ: C12BRow[] = [
     "pyqYear": "2025",
     "pyqSet": "57/7/1",
     "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q23"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-05",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Human evolution",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The chronological order of evolution of modern man from man-like primates is given below.\nChoose the option that indicates the evolution of man in correct order from early to recent times :",
+    "options": [
+      "Australopithecines → Ramapithecus → Homo habilis → Homo erectus → Homo sapiens",
+      "Ramapithecus → Australopithecines → Homo habilis → Homo erectus → Homo sapiens",
+      "Ramapithecus → Homo habilis → Australopithecines → Homo erectus → Homo sapiens",
+      "Australopithecines → Homo habilis → Homo sapiens → Ramapithecus → Homo erectus"
+    ],
+    "answer": "Ramapithecus → Australopithecines → Homo habilis → Homo erectus → Homo sapiens",
+    "solutionSteps": [
+      "[1 mark] The order is Ramapithecus, Australopithecines, Homo habilis, Homo erectus, Homo sapiens."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Ramapithecus → Australopithecines → Homo habilis → Homo erectus → Homo sapiens",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q5"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-32",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Types of natural selection",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "(i) Natural selection operates in different ways in nature.\n(I) In England after industrialisation, the population of dark winged moths were more favoured than white winged moths. Explain.\n(II) Identify the type of natural selection depicted in the graph above.\n(ii) State Hugo de Vries’ theory of mutation. How is it different from Darwin’s theory of natural selection ?",
+    "solutionSteps": [
+      "[1 mark] (i)(I) After industrialisation tree trunks became dark with soot and smoke.",
+      "[1 mark] (i)(I) Against this background dark winged moths survived better than white ones, so their population increased.",
+      "[1 mark] (i)(II) Directional natural selection.",
+      "[1 mark] (ii) de Vries: large single-step mutations (saltation) lead to speciation.",
+      "[1 mark] (ii) Difference: Darwin held that evolution is gradual through small directional variations; mutations are sudden, random and directionless."
+    ],
+    "finalAnswer": "Dark moths camouflaged on sooty trunks; directional selection; saltation versus gradual selection",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q32",
+    "requiresDiagram": true,
+    "diagramDescription": "graph of number of individuals against phenotype with two curves, White winged moth and Dark winged moth"
   },
   {
     "id": "C12B-PYQ-2026-57-1-1-10",
@@ -853,5 +1468,61 @@ export const C12B_EVOLUTION_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q24",
     "requiresDiagram": true,
     "diagramDescription": "flow chart of plant evolution: chlorophyte ancestors lead to moss and to tracheophyte ancestors, then Psilophyton; Psilophyton leads to ferns, conifers and seed ferns; seed ferns lead to flowering plants"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-05",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Adaptive radiation",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Choose the correct option that refers to adaptive radiation.",
+    "options": [
+      "Evolution of different species from a common ancestor to other geographical areas",
+      "Migration of members of different species to a common geographical area",
+      "Power of adaptation in an individual to a variety of environments",
+      "Evolution by anthropogenic action"
+    ],
+    "answer": "Evolution of different species from a common ancestor to other geographical areas",
+    "solutionSteps": [
+      "[1 mark] Adaptive radiation is the evolution of different species from one ancestor, radiating from a point to other geographical areas."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Evolution of different species from a common ancestor to other geographical areas",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q5"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-24",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-evolution",
+    "subtopic": "Hardy-Weinberg's principle",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain the Hardy-Weinberg principle with the help of an algebric equation.",
+    "solutionSteps": [
+      "[1 mark] Allele frequencies in a population are stable and remain constant from generation to generation (genetic equilibrium); any deviation indicates evolutionary change.",
+      "[½ mark] p is the frequency of allele A and p² that of AA.",
+      "[½ mark] q is the frequency of allele a and q² that of aa.",
+      "[½ mark] 2pq is the frequency of Aa.",
+      "[½ mark] Hence p² + 2pq + q² = 1."
+    ],
+    "finalAnswer": "Constant allele frequencies; p² + 2pq + q² = 1",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q24"
   }
 ];

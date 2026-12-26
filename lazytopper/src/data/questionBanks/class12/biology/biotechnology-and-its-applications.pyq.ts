@@ -5,6 +5,709 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_PYQ: C12BRow[] = [
   {
+    "id": "C12B-PYQ-2023-57-1-1-12",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Biosafety issues, biopiracy and patents",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Who among the following challenged the patent right granted to the University of Mississippi Medical Centre for ‘use of turmeric in wound healing’ ?",
+    "options": [
+      "Mr. Ajay Phadke",
+      "Ms. Vandana Shiva",
+      "Dr. Venugopalan",
+      "Dr. R.A. Mashelkar"
+    ],
+    "answer": "Dr. R.A. Mashelkar",
+    "solutionSteps": [
+      "[1 mark] The CSIR challenge was led by its Director General, Dr. R.A. Mashelkar."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Dr. R.A. Mashelkar",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q12"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-13",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Gene therapy",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A patient of ADA deficiency undergoing treatment for gene therapy requires periodic infusion of genetically engineered lymphocytes.\nReason (R) : Lymphocytes are immortal.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true; R is false: lymphocytes are not immortal, which is why repeated infusions are needed."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q13"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-24",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Stem cell technology",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Write the characteristics of ‘stem cells’.\n(b) From where can one obtain ‘stem cells’ in humans ?\n(c) State any two applications of ‘stem cells’ in curing human diseases.",
+    "solutionSteps": [
+      "[½ mark] (a) They can divide and renew themselves.",
+      "[½ mark] (a) They can differentiate into any kind of cell, tissue or organ.",
+      "[1 mark] (b) Any one: inner cell mass of the blastocyst / umbilical cord / bone marrow.",
+      "[½ mark] (c) Any two: treating diabetes by forming islets of Langerhans / restoring vision / treating rheumatoid arthritis, pancreatic cancer, cystic fibrosis, spinal cord injuries or heart disease.",
+      "[½ mark] (c) A second application from the list above."
+    ],
+    "finalAnswer": "Self-renewing, differentiating cells from embryos, cord or marrow; used for diabetes, spinal injury and more",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q24"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-21B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Biotechnology in health: molecular diagnosis",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain how recombinant DNA technology is used to detect a disease even before any clinical symptom appears.",
+    "solutionSteps": [
+      "[½ mark] PCR (polymerase chain reaction) is used to detect the disease before symptoms appear.",
+      "[½ mark] The DNA is denatured by heating.",
+      "[½ mark] Primers specific to the pathogen are annealed.",
+      "[½ mark] Extension amplifies the pathogen DNA so that even very little of it is detected. (The scheme also accepts the method of a radioactive probe hybridised to cloned DNA and read by autoradiography.)"
+    ],
+    "finalAnswer": "PCR amplifies pathogen DNA using specific primers (or a radioactive probe detects a mutated gene)",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q21 OR"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-27",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Write the scientific name of the nematode that infests the tobacco plants and the part that it infests.\n(b) How is Agrobacterium used to protect tobacco plant from this attack ?",
+    "solutionSteps": [
+      "[½ mark] (a) Meloidegyne incognitia.",
+      "[½ mark] (a) It infests the roots.",
+      "[½ mark] (b) Using Agrobacterium as vector, nematode-specific genes are introduced into the host plant.",
+      "[½ mark] (b) The introduced DNA produces both sense and anti-sense RNA in the host cells.",
+      "[½ mark] (b) The two complementary RNAs form double stranded RNA, which initiates RNA interference (RNAi).",
+      "[½ mark] (b) The specific mRNA of the nematode is silenced, so the parasite cannot survive in the transgenic host."
+    ],
+    "finalAnswer": "Meloidegyne incognitia, roots; RNAi silences the nematode mRNA",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q27"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-31B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Answer the following questions based on Bt-crops :\n(i) Why do farmers prefer to grow Bt cotton crop than genetically unmodified cotton crops ?\n(ii) Name any two insects that are killed by Bt toxin.\n(iii) Explain the mechanism by which Bt toxin kills the insects but not the bacterium which possesses the toxin.",
+    "solutionSteps": [
+      "[1 mark] (i) Bt cotton is resistant to insect pests, so it gives a higher yield.",
+      "[½ mark] (ii) Cotton bollworm (or corn borer, tobacco budworm, armyworm).",
+      "[½ mark] (ii) Beetles (coleopterans) or flies and mosquitoes (dipterans).",
+      "[½ mark] (iii) In the bacterium the Bt toxin exists as an inactive protoxin.",
+      "[½ mark] (iii) The insect ingests it.",
+      "[½ mark] (iii) The alkaline pH of the insect gut solubilises the crystals and converts the protoxin into the active toxin.",
+      "[½ mark] (iii) The activated toxin binds to the surface of the midgut epithelial cells.",
+      "[½ mark] (iii) It creates pores in them.",
+      "[½ mark] (iii) The cells swell and lyse, and the insect dies."
+    ],
+    "finalAnswer": "Pest resistance and higher yield; bollworm, beetles; protoxin activated only in the alkaline insect gut, which lyses midgut cells",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q31 OR"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-27",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "On spraying Bacillus thuringiensis on an infected cotton crop field the pests are killed by the toxin, however the toxin although produced by the bacteria does not affect it. Explain giving reason.",
+    "solutionSteps": [
+      "[½ mark] In the bacterium the toxin is produced as an inactive protoxin.",
+      "[½ mark] The insect ingests it.",
+      "[½ mark] The alkaline pH of the insect gut solubilises it and converts it into the active toxin.",
+      "[½ mark] The toxin binds to the epithelial cells of the midgut.",
+      "[½ mark] It creates pores in them.",
+      "[½ mark] The cells swell and lyse, causing the death of the insect."
+    ],
+    "finalAnswer": "The toxin is an inactive protoxin in the bacterium and is activated only in the alkaline insect gut",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q27"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-09",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Transgenic animals",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which one of the following transgenic animals is being used to test the safety of the polio vaccine ?",
+    "options": [
+      "Sheep",
+      "Goat",
+      "Pig",
+      "Mice"
+    ],
+    "answer": "Mice",
+    "solutionSteps": [
+      "[1 mark] Transgenic mice are being developed for use in testing the safety of the polio vaccine."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Mice",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q9"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-11",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The improved trait that is found in the genetically modified transgenic crop – Golden rice is :",
+    "options": [
+      "High lysine content",
+      "Insect resistant",
+      "High protein content",
+      "High vitamin-A content"
+    ],
+    "answer": "High vitamin-A content",
+    "solutionSteps": [
+      "[1 mark] Golden rice is vitamin A enriched."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "High vitamin-A content",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q11"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-15",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Agrobacterium tumefaciens is a pathogen of several monocot plants.\nReason (R) : It is able to deliver a piece of DNA known as ‘T-DNA’ to transform normal plant cells into a tumor.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false, but Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] Agrobacterium tumefaciens is a pathogen of several dicot (not monocot) plants; the statement about T-DNA is true."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is false, but Reason (R) is true.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q15"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-16",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Biosafety issues, biopiracy and patents",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Indian Government has set up an organisation known as GEAC to decide the validity of GM research.\nReason (R) : Genetic modification of organisms has no effect when such organisms are introduced in the ecosystem.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true; R is false because genetic modification of organisms can have unpredictable results when they are introduced into the ecosystem."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q16"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-27",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Transgenic animals",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) What are transgenic animals ?\n(ii) Name the first transgenic cow and state its importance.",
+    "solutionSteps": [
+      "[1 mark] (i) Animals that have had their DNA manipulated to possess and express an extra (foreign) gene are transgenic animals.",
+      "[1 mark] (ii) The first transgenic cow was Rosie.",
+      "[1 mark] (ii) Rosie produced human protein-enriched milk (2.4 g/litre); it contained human alpha-lactalbumin and was nutritionally a more balanced product for human babies than natural cow milk."
+    ],
+    "finalAnswer": "Animals carrying and expressing a foreign gene; Rosie, whose milk with human alpha-lactalbumin suits human babies better",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q27"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-26",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The picture given below shows :\n(a) Roots of a typical control tobacco crop plant (infected).\n(b) Transgenic tobacco plant showing healthy roots even after deliberate infection by nematode.\nExplain how this transformation was achieved in the tobacco plant.",
+    "solutionSteps": [
+      "[½ mark] Nematode-specific genes were introduced into the host plant using Agrobacterium vectors.",
+      "[½ mark] Both sense and anti-sense RNA were produced in the host cells.",
+      "[½ mark] The two formed double-stranded RNA.",
+      "[½ mark] This initiated RNA interference (RNAi).",
+      "[½ mark] The specific mRNA of the nematode was silenced.",
+      "[½ mark] The parasite could not survive in the transgenic host, so the plant was protected."
+    ],
+    "finalAnswer": "Agrobacterium-delivered nematode genes make dsRNA; RNAi silences the parasite's mRNA",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q26",
+    "requiresDiagram": true,
+    "diagramDescription": "two photographs of tobacco roots, labelled (a) and (b), with insets and arrows"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-33B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "‘Bt cotton’, the genetically modified crop, has greatly helped the cotton farmers to increase their crop yield.\n(i) How was Bt cotton plant made resistant to bollworm ? Explain.\n(ii) Describe the mechanism that leads to the death of bollworms feeding on Bt cotton plants.",
+    "solutionSteps": [
+      "[1 mark] (i) A specific Bt toxin gene, cryIAc / cryIIAb, was isolated from Bacillus thuringiensis.",
+      "[1 mark] (i) It was incorporated into the cotton plant to give resistance to bollworm.",
+      "[½ mark] (ii) Bacillus thuringiensis forms a toxic insecticidal protein during a particular growth phase.",
+      "[½ mark] (ii) The Bt toxin exists as an inactive protoxin.",
+      "[½ mark] (ii) On ingestion by the bollworm it is converted to the active form due to the alkaline pH of the gut.",
+      "[½ mark] (ii) The activated toxin binds to the surface of midgut epithelial cells.",
+      "[½ mark] (ii) It creates pores.",
+      "[½ mark] (ii) This causes cell swelling, lysis and death of the insect."
+    ],
+    "finalAnswer": "cry genes from Bt transferred to cotton; protoxin activated by alkaline gut pH makes pores in midgut cells",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q33 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-27",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Give the scientific name of the bacteria widely used in biotechnology to create a GM cotton crop resistant to bollworm attacks.\n(b) Explain how GM cotton crop is able to resist insect attacks.",
+    "solutionSteps": [
+      "[1 mark] (a) Bacillus thuringiensis.",
+      "[½ mark] (b) The GM cotton contains Bt toxin protein, which exists as an inactive protoxin.",
+      "[½ mark] (b) Once the bollworm ingests it, the alkaline pH of the gut solubilises the crystals and converts it into the active form.",
+      "[½ mark] (b) The activated toxin binds to the surface of the midgut epithelial cells and creates pores.",
+      "[½ mark] (b) This causes swelling, lysis and death of the caterpillar."
+    ],
+    "finalAnswer": "Bacillus thuringiensis; its protoxin is activated in the insect's alkaline gut and makes pores in midgut cells",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q27"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-12",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Biotechnology in health: molecular diagnosis",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "ELISA technique is based on the principle of",
+    "options": [
+      "DNA replication",
+      "antigen-antibody interaction",
+      "pathogen – antigen interaction",
+      "antigen – protein interaction"
+    ],
+    "answer": "antigen-antibody interaction",
+    "solutionSteps": [
+      "[1 mark] ELISA works on antigen–antibody interaction."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "antigen-antibody interaction",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q12"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-15",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Biosafety issues, biopiracy and patents",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Patents are granted by government to an inventor.\nReason (R) : Patents prevents others from commercial use of an invention.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true; a patent is the government's grant to an inventor precisely to stop others making commercial use of the invention."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q15"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-19",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Human insulin and vaccine production",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Name the source from which insulin was extracted in earlier times. Why is this insulin no more in use by the diabetic patients ?\n(b) Why does the insulin synthesised in the human body undergo processing whereas the insulin produced by Eli Lilly company does not need to undergo any processing ? Explain.",
+    "solutionSteps": [
+      "[½ mark] (a) Pancreas of slaughtered cattle or pigs.",
+      "[½ mark] (a) Insulin from an animal source may cause allergy or other reactions to the foreign protein.",
+      "[½ mark] (b) In humans insulin is made as a prohormone with an extra C-peptide, which must be removed before it works.",
+      "[½ mark] (b) The C-peptide is absent in the Eli Lilly insulin (A and B chains made separately and joined)."
+    ],
+    "authoredStepIdx": [
+      3
+    ],
+    "finalAnswer": "Animal pancreas (causes allergy); human proinsulin needs C-peptide removal, Eli Lilly's has none",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q19"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-28",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Transgenic animals",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain the role of transgenic animals in :\n(a) Production of Biological products\n(b) Studying diseases\n(c) Chemical safety testing",
+    "solutionSteps": [
+      "[1 mark] (a) Transgenic animals produce useful human proteins, e.g. α-1-antitrypsin to treat emphysema; the transgenic cow Rosie gave human α-lactalbumin-enriched milk.",
+      "[1 mark] (b) Transgenic models of human diseases such as cystic fibrosis and cancer show how genes contribute to the development of disease.",
+      "[1 mark] (c) Animals carrying genes that make them more sensitive to toxic substances are exposed to them and the effects studied."
+    ],
+    "finalAnswer": "Making human proteins, modelling human diseases, testing toxicity",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q28"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-14",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Biotechnology in health: molecular diagnosis",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : In molecular diagnosis, single stranded DNA or RNA tagged with radioactive molecule is called a probe.\nReason (R) : A probe always searches and hybridises with its complementary DNA in a clone of cells.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true: a tagged single strand is a probe because it is used to hybridise with its complementary DNA in a clone of cells."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q14"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-24",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Transgenic animals",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) What are transgenic animals ?\n(b) Name the transgenic animal having the largest number amongst all the existing transgenic animals.\n(c) State any 3 reasons for which these types of animals are being produced.",
+    "solutionSteps": [
+      "[1 mark] (a) Animals that have had their DNA manipulated to possess and express an extra (foreign) gene.",
+      "[½ mark] (b) Mice.",
+      "[1½ marks] (c) Any three (½ each): to study the effect of genes on normal physiology and development / to study how genes contribute to disease / to obtain useful biological products / to test the safety of vaccines / chemical safety (toxicity) testing."
+    ],
+    "finalAnswer": "Animals carrying a foreign gene; mice; study of physiology and disease, biological products, safety testing",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q24"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-31B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Name the nematode (scientific name) that infects the roots of tobacco plant and reduces its yield.\n(ii) Name the vector that is used to introduce nematode-specific genes into the host plant (tobacco).\n(iii) How do sense and anti-sense RNAs function ?\n(iv) Why could parasite not survive in a transgenic tobacco plant ?",
+    "solutionSteps": [
+      "[1 mark] (i) Meloidegyne incognitia.",
+      "[1 mark] (ii) Agrobacterium tumefaciens / Ti plasmid.",
+      "[1 mark] (iii) Sense and antisense RNA are complementary to each other.",
+      "[1 mark] (iii) They form a double-stranded RNA (dsRNA).",
+      "[½ mark] (iv) The dsRNA initiates RNA interference and binds a specific mRNA.",
+      "[½ mark] (iv) Translation of the parasite's mRNA is prevented (silencing)."
+    ],
+    "finalAnswer": "Meloidegyne incognitia; Agrobacterium; dsRNA from sense and antisense strands silences the nematode's mRNA",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q31 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-11",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Crystals of Bt toxin produced by some bacteria, do not kill the bacteria producing them because :",
+    "options": [
+      "bacteria are resistant to the toxin",
+      "toxin is immature",
+      "toxin is inactive",
+      "bacteria encloses ‘toxin’ in a special capsule"
+    ],
+    "answer": "toxin is inactive",
+    "solutionSteps": [
+      "[1 mark] In the bacterium the toxin exists as an inactive protoxin; it is activated only in the alkaline gut of the insect."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "toxin is inactive",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q11",
+    "alsoIn": [
+      "NCERT Biology Class 12, Ch 10, Exercise 10.4 · Q4 (Ex)"
+    ]
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-15",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Human insulin and vaccine production",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Biotechnology produces transgenic micro-organisms that act as microfactories for proteins.\nReason (R) : To produce proteins for human use like insulin, transgenic microorganisms can be developed.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both statements are true; the key treats R as an application and not as the explanation of A."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q15",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-26",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Gene therapy",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) What is gene therapy ?\n(b) Describe the procedure of such a therapy that could be a permanent cure for a genetic disease. Name the genetic disease.",
+    "solutionSteps": [
+      "[1 mark] (a) A collection of methods that allows correction of a gene defect diagnosed in a child or embryo.",
+      "[½ mark] (b) The normal gene is isolated from bone marrow cells.",
+      "[½ mark] (b) It is introduced into cells at an early embryonic stage.",
+      "[1 mark] (b) Disease: adenosine deaminase (ADA) deficiency, a form of severe combined immunodeficiency."
+    ],
+    "finalAnswer": "Correcting a defective gene; ADA gene introduced into early embryonic cells cures ADA deficiency",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q26"
+  },
+  {
     "id": "C12B-PYQ-2025-57-1-1-02",
     "classLevel": "12",
     "subject": "Biology",
@@ -516,6 +1219,63 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q27"
   },
   {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-12",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Golden rice is a promising transgenic crop. When released for cultivation, it will help in :",
+    "options": [
+      "Producing a petrol-like fuel from rice",
+      "Enrichment of Vitamin A",
+      "Pest resistance",
+      "Herbicide tolerance"
+    ],
+    "answer": "Enrichment of Vitamin A",
+    "solutionSteps": [
+      "[1 mark] Golden rice is enriched with vitamin A."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Enrichment of Vitamin A",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q12"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-28",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Biotechnology has helped farmers to get pest-resistant cotton crops. Explain the technique adopted along with its mode of action.",
+    "solutionSteps": [
+      "[½ mark] The genes for Bt toxin (cryIAc and cryIIAb) are isolated from the bacterium Bacillus thuringiensis.",
+      "[½ mark] They are put into cotton plants using a vector (Agrobacterium tumefaciens).",
+      "[½ mark] The gene codes for an insecticidal crystal protein in inactive protoxin form, which the insect ingests with plant parts.",
+      "[½ mark] The alkaline pH of the insect gut converts it into the active toxin.",
+      "[½ mark] The toxin binds to the surface of midgut epithelial cells and creates pores.",
+      "[½ mark] The cells swell and lyse, and the insect dies."
+    ],
+    "finalAnswer": "cry genes transferred into cotton; protoxin activated in the alkaline gut, lyses midgut cells",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q28"
+  },
+  {
     "id": "C12B-PYQ-2026-57-1-1-05",
     "classLevel": "12",
     "subject": "Biology",
@@ -892,5 +1652,90 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_PYQ: C12BRow[] = [
     "pyqYear": "2026",
     "pyqSet": "57/5/1",
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q26"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-09",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Cry proteins coded by the gene Cry IAb controls which one of the following pests ?",
+    "options": [
+      "Cotton bollworm",
+      "Corn borer",
+      "Tobacco budworm",
+      "Mosquito"
+    ],
+    "answer": "Corn borer",
+    "solutionSteps": [
+      "[1 mark] The protein coded by cryIAb controls the corn borer."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Corn borer",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q9"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-12",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Genetically modified tobacco plants were produced using Agrobacterium vectors. Which properties of Agrobacterium help in carrying nematode-specific genes into the host plant ?",
+    "options": [
+      "Infectious for monocot plants; has Ti plasmid",
+      "Infectious for dicot plants; has Ti plasmid",
+      "Infectious for plants and animals; has Ti plasmid",
+      "Infectious for monocots and dicots; has cry genes"
+    ],
+    "answer": "Infectious for dicot plants; has Ti plasmid",
+    "solutionSteps": [
+      "[1 mark] Agrobacterium tumefaciens infects dicot plants and transfers T-DNA from its Ti plasmid into their cells."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Infectious for dicot plants; has Ti plasmid",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q12"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-26",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biotechnology-and-its-applications",
+    "subtopic": "Gene therapy",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain any three different approaches used in the treatment of a person suffering from Adenosine Deaminase deficiency.",
+    "solutionSteps": [
+      "[1 mark] Enzyme replacement therapy: functional adenosine deaminase is injected into the patient periodically.",
+      "[1 mark] Bone marrow transplantation from a normal donor, which can produce the functional enzyme.",
+      "[1 mark] Gene therapy: a functional ADA cDNA is put into the patient’s cultured lymphocytes with a retroviral vector and the cells are returned to the patient."
+    ],
+    "finalAnswer": "Enzyme replacement, bone marrow transplant, gene therapy",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q26"
   }
 ];

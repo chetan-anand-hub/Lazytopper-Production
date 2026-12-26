@@ -5,6 +5,417 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ: C12BRow[] = [
   {
+    "id": "C12B-PYQ-2023-57-1-1-21",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "India is the seventh largest country in the world in terms of total land area including land and water. Write the value of the land area of our country (in terms of percentage) of the world. Mention then, what makes India one of the 12 mega diversity countries of the world.",
+    "solutionSteps": [
+      "[1 mark] India has 2.4 per cent of the world's land area.",
+      "[1 mark] Its share of global species diversity is an impressive 8.1 per cent."
+    ],
+    "finalAnswer": "2.4% of land area but 8.1% of species",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q21"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-30",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.\nOR\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+    "solutionSteps": [
+      "[1 mark] (a) Species diversity decreases from region A to region B.",
+      "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
+      "[1 mark] (a) Second reason from the list above.",
+      "[½ mark] (b) More than 1200 species of birds. OR (b) Amazonian rain forest (in South America).",
+      "[½ mark] (b) Much of India's land area is in the tropical latitudes. OR (b) It lies mainly in the tropical region."
+    ],
+    "finalAnswer": "Diversity falls from A (tropics) to B; over 1200 bird species in India (or the Amazon rain forest)",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-08",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Loss of biodiversity",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Human settlement often leads to habitat loss which leads to fragmentation, forming smaller patches of habitats. Select the statements that describe how a small patch differs from a large patch of the same habitat.\n(i) Invasive species will never be seen here.\n(ii) Population of large animals decreases.\n(iii) Biodiversity decreases.\n(iv) Competition from surrounding habitats increases.",
+    "options": [
+      "(ii), (iii) and (iv) only",
+      "(ii) and (iv) only",
+      "(i) and (iii) only",
+      "(i), (ii) and (iii) only"
+    ],
+    "answer": "(ii), (iii) and (iv) only",
+    "solutionSteps": [
+      "[1 mark] In a small patch large animals decline, biodiversity falls and competition from the surroundings rises; invasive species can still enter it."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(ii), (iii) and (iv) only",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q8"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-20",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Loss of biodiversity",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Illustrate with the help of an example how introduction of an alien species turns invasive and causes decline of an indigenous species.",
+    "solutionSteps": [
+      "[1 mark] Example: Nile perch introduced into Lake Victoria in east Africa (also accepted: African catfish Clarias gariepinus, or Parthenium, Lantana, water hyacinth).",
+      "[1 mark] Its effect: it led to the extinction of more than 200 species of cichlid fish (catfish threatens the indigenous catfishes; the invasive weeds threaten native plants)."
+    ],
+    "finalAnswer": "Nile perch in Lake Victoria eliminated over 200 species of cichlid fish",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q20"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-09",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Loss of biodiversity",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The IUCN Red Data List (2004) in the last 500 years documents the extinction of nearly 784 species including :",
+    "options": [
+      "330 invertebrates",
+      "338 invertebrates",
+      "359 invertebrates",
+      "362 invertebrates"
+    ],
+    "answer": "359 invertebrates",
+    "solutionSteps": [
+      "[1 mark] The 784 extinctions include 338 vertebrates, 359 invertebrates and 87 plants."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "359 invertebrates",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q9"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-28",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Importance of biodiversity",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "“Biodiversity plays a major role in many ecosystem services that nature provides.”\n(a) Describe any two broadly utilatarian arguments to justify the given statement.\n(b) State one ethical reason of conserving biodiversity.",
+    "solutionSteps": [
+      "[1 mark] (a) Oxygen is produced by photosynthesis in biodiverse ecosystems.",
+      "[1 mark] (a) Pollinators provide pollination, without which plants give no fruits or seeds (other accepted services: control of floods and droughts, nutrient cycling, fertile soil, aesthetic pleasure).",
+      "[1 mark] (b) Every species has an intrinsic value and it is our moral duty to care for it and pass on our biological legacy in good order to future generations."
+    ],
+    "finalAnswer": "Oxygen and pollination; intrinsic value of every species",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q28"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-29",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nIsn’t it incredible that India’s land area is only 2·4 per cent of the world’s total land area whereas its share of the global species diversity is an impressive 8·1 per cent ! However, in these estimates of species, prokaryotes do not figure anywhere.\nBiologists are always keen on collecting data with respect to species diversity observed in different regions of the world. The data collected based on the survey conducted for species richness of groups of mammals in three different regions of the world is shown in the bar graph given below :\n(a) Why is the species richness maximum in Region III in the bar graph ?\nOR\n(a) Why is the species richness minimum in Region I in the bar graph ?\n(b) Plants and animals do not have uniform diversity in the world but show rather uneven distribution. Mention what this kind of diversity is referred to as.\n(c) Why is it that prokaryotes do not have an estimated number of their species diversity as seen in plants and animals ? Explain.",
+    "solutionSteps": [
+      "[1 mark] (a) Region III is less seasonal, with a more constant and predictable environment / more solar energy, so higher productivity and higher diversity / it represents tropical latitudes that remained relatively undisturbed for millions of years and had a long evolutionary time for species diversification. OR (a) Region I represents a temperate region subjected to frequent glaciation, with less evolutionary time for species diversification / more seasonal, less constant and less predictable environment / less solar energy, which reduces productivity and so diversity.",
+      "[1 mark] (b) Latitudinal gradient in diversity.",
+      "[1 mark] (c) Conventional taxonomic methods are not suitable for identifying microbial species.",
+      "[1 mark] (c) Many species are not culturable under laboratory conditions."
+    ],
+    "finalAnswer": "Region III is tropical (stable, more solar energy, long evolutionary time); latitudinal gradient; microbes cannot be identified conventionally or cultured",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "bar graph of taxonomic richness (no values) for Region I, Region II and Region III, lowest in Region I and highest in Region III"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-16",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Loss of biodiversity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Loss of biodiversity can occur due to overexploitation of resources.\nReason (R) : Introduction of Clarias gariepinus in Indian rivers has led to a decline in native Indian fishes.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true, but R is an example of alien species invasion, not of overexploitation."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q16"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-27",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Given below is a pie chart representing global diversity of vertebrates.\n(a) Redraw the pie chart identifying the groups ‘A’, ‘B’, ‘C’ and ‘D’ in their respective positions.\n(b) Mention two examples of recently extinct animals.",
+    "solutionSteps": [
+      "[2 marks] (a) Diagram: pie chart redrawn with A mammals, B birds, C reptiles, D amphibians beside fishes (½ each).",
+      "[½ mark] (b) Any one of dodo / quagga / thylacine / Steller’s sea cow / Bali, Javan or Caspian tiger.",
+      "[½ mark] (b) A second example from the list."
+    ],
+    "finalAnswer": "A mammals, B birds, C reptiles, D amphibians; e.g. dodo and quagga",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q27",
+    "requiresDiagram": true,
+    "diagramDescription": "pie chart of global diversity of vertebrates with one half labelled Fishes and four smaller sectors labelled A, B, C and D",
+    "solutionFigureSpec": "Representing global biodiversity: proportionate number of species of major taxa, vertebrates pie (NCERT Class 12 Biology, Ch 13 Biodiversity and Conservation): Mammals, Birds, Reptiles, Amphibians and Fishes, fishes the largest."
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-21B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Graphically represent the relationship between species richness and area on a log-log scale for bats and fishes.\n(ii) Write the equation for the relationship as on a logarithmic scale.",
+    "solutionSteps": [
+      "[1 mark] (i) Diagram: species richness against area on log-log scale, a straight line with positive slope, log S = log C + Z log A.",
+      "[1 mark] (ii) log S = log C + Z log A."
+    ],
+    "finalAnswer": "Straight rising line on log-log axes; log S = log C + Z log A",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q21 OR",
+    "solutionFigureSpec": "Species area relationship (NCERT Class 12 Biology, Ch 13 Biodiversity and Conservation): axes species richness and area; rectangular hyperbola S = CAᶻ, and on log scale the straight line log S = log C + Z log A."
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-21",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Biodiversity hotspots cover less than 2% of Earth’s land area. Strict protection of these areas can reduce the rate of ongoing extinctions. Explain.\n(b) Name any two hotspots in India.",
+    "solutionSteps": [
+      "[½ mark] (a) Hotspots are regions with very high species richness.",
+      "[½ mark] (a) They also have a high degree of endemism.",
+      "[½ mark] (b) Any one of Western Ghats / Himalaya / Indo-Burma.",
+      "[½ mark] (b) A second from the list."
+    ],
+    "finalAnswer": "Hotspots are species rich with high endemism; Western Ghats and Himalaya",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q21"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-16",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Importance of biodiversity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Communities that comprise of more species tend to be more stable.\nReason (R) : A higher number of species results in less year to year variation in total biomass.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true: less year-to-year variation in total biomass is what makes species-rich communities more stable (Tilman)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q16"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-23",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Tropical regions harbour more species than the temperate regions. How have biologists tried to explain this in their own ways ? Explain.",
+    "solutionSteps": [
+      "[1 mark] The tropics have a less seasonal, more constant and predictable environment, which promotes niche specialisation and so greater species diversity.",
+      "[1 mark] More solar energy is available, contributing to higher productivity.",
+      "[1 mark] The tropics were not subjected to frequent glaciations and remained undisturbed for millions of years, giving a long evolutionary time for species diversification."
+    ],
+    "finalAnswer": "Stable environment, more solar energy, long undisturbed evolutionary time",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q23"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-28",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Loss of biodiversity",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The world is facing accelerated rates of species extinction largely due to human activities. Explain any three human activities responsible for accelerated rates of species extinction.",
+    "solutionSteps": [
+      "[1 mark] Habitat loss and fragmentation, e.g. clearing Amazon rain forest for cultivable land affects the populations living there.",
+      "[1 mark] Over-exploitation of natural resources, e.g. Steller's sea cow, passenger pigeon, marine fish.",
+      "[1 mark] Alien species invasion, e.g. Nile perch in Lake Victoria wiped out about 200 cichlid species; African catfish, Parthenium, Lantana, water hyacinth. (Any three activities; co-extinctions, pollution and human colonisation of islands are also accepted.)"
+    ],
+    "finalAnswer": "Habitat destruction, over-exploitation, alien species invasion",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q28"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-28",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) What are “biodiversity hotspot” regions ? Mention any two criteria used for determining any region as a “hotspot”.\n(ii) Name any two hotspots of India.",
+    "solutionSteps": [
+      "[1 mark] (i) Hotspots are regions with very high species richness and a high degree of endemism.",
+      "[½ mark] (i) Criterion: species richness.",
+      "[½ mark] (i) Criterion: endemism.",
+      "[½ mark] (ii) Western Ghats and Sri Lanka.",
+      "[½ mark] (ii) Indo-Burma (the Himalaya is also accepted)."
+    ],
+    "finalAnswer": "Regions of high species richness and endemism; Western Ghats, Indo-Burma, Himalaya",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q28"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-28B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain giving three reasons, why tropics show greatest level of species diversity.",
+    "solutionSteps": [
+      "[1 mark] Tropical latitudes have remained relatively undisturbed and so had a long evolutionary time for species diversification.",
+      "[1 mark] Tropical environments are less seasonal, more constant and predictable, which promotes niche specialisation.",
+      "[1 mark] More solar energy is available, giving higher productivity."
+    ],
+    "finalAnswer": "Long undisturbed evolutionary time, constant climate, more solar energy",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q28 OR"
+  },
+  {
     "id": "C12B-PYQ-2025-57-1-1-24",
     "classLevel": "12",
     "subject": "Biology",
@@ -272,6 +683,59 @@ export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ: C12BRow[] = [
     "pyqYear": "2025",
     "pyqSet": "57/7/1",
     "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q33"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-21B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) What could be the reason for the fast rate of decomposition in the tropics ?\n(ii) Identify ‘x’ and ‘y’ in the figure given below representing proportionate number of major vertebrate taxa.",
+    "solutionSteps": [
+      "[1 mark] (i) A warm and moist environment favours decomposition.",
+      "[½ mark] (ii) x: mammals.",
+      "[½ mark] (ii) y: amphibians."
+    ],
+    "finalAnswer": "Warm, moist conditions; x mammals, y amphibians",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q21 OR",
+    "requiresDiagram": true,
+    "diagramDescription": "pie chart of vertebrate taxa with sectors Fishes, Birds, Reptiles and two unnamed sectors (x) and (y)"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-30",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Patterns of biodiversity",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Biodiversity shows latitudinal and altitudinal gradients. There is little biodiversity at poles. It increases in temperate areas but reaches the maximum in tropics (latitudinal range of 23·5° N to 23·5° S). It is because the tropical rainforests have favourable environmental conditions not only for speciation, but also for supporting both variety and number of organisms. Harsh conditions exist in temperate areas during the cold season only. Number of vascular species is 118 – 236/0·1 ha in tropical forests and 21 – 48 species/0·1 ha in temperate forests. Their number would be 0·0 – 10·0 species/0·1 ha in arctic regions. Such a correlation occurs also in case of other taxonomic groups like ants, butterflies, birds, etc.\nBased on the above information and graph, answer the following questions :\n(a) What does the graph depict ?\n(b) With the help of graph, show the species-area relationship for a wide variety of taxa in a forest. Write an equation that shows this relationship on a logarithm scale.\n(c) (i) Explain the correlation between latitudinal gradient and number of plant species.\nOR\n(c) (ii) Tropics are considered to be more stable where species continue to flourish and evolve undisturbed for millions of years. Give any two reasons.",
+    "solutionSteps": [
+      "[1 mark] (a) The number of ant species falls as northern latitude increases from 0° to 80°: the latitudinal gradient of biodiversity.",
+      "[1 mark] (b) Diagram: species richness against area, a curve that rises and levels off (rectangular hyperbola).",
+      "[1 mark] (b) log S = log C + Z log A (S species richness, A area, Z slope, C y-intercept).",
+      "[½ mark] (c) (i) Plant species are most numerous at low latitudes. OR (ii) Tropical latitudes remained undisturbed for millions of years.",
+      "[½ mark] (c) (i) Their number decreases towards the poles. OR (ii) Tropics are less seasonal and constant, with more solar energy and productivity."
+    ],
+    "finalAnswer": "Latitudinal gradient; log S = log C + Z log A; species decrease from tropics to poles",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "graph of the number of ant species against northern latitude",
+    "solutionFigureSpec": "Species-area relationship (NCERT Class 12 Biology, Ch 13): species richness on the y-axis, area on the x-axis, rectangular hyperbola."
   },
   {
     "id": "C12B-PYQ-2026-57-1-1-04",
@@ -594,5 +1058,30 @@ export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ: C12BRow[] = [
     "pyqYear": "2026",
     "pyqSet": "57/5/1",
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q28"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-28",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-biodiversity-and-its-conservation",
+    "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "‘Indo-Burma’ is considered as a hotspot. What is meant by the term ‘hotspots’ in biodiversity ? List two criteria used for determining a ‘hotspot’. Name any two hotspots of India.",
+    "solutionSteps": [
+      "[1 mark] A hotspot is a region with very high species richness and a high degree of endemism.",
+      "[½ mark] Criterion: high species richness.",
+      "[½ mark] Criterion: high degree of endemism.",
+      "[½ mark] Western Ghats.",
+      "[½ mark] Eastern Himalayas (or Indo-Burma)."
+    ],
+    "finalAnswer": "High richness and endemism; Western Ghats, Eastern Himalaya, Indo-Burma",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q28"
   }
 ];

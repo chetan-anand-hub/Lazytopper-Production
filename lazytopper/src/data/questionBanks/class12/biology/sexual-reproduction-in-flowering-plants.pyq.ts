@@ -5,6 +5,950 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ: C12BRow[] = [
   {
+    "id": "C12B-PYQ-2023-57-1-1-08",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of male and female gametophytes",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Choose the option that gives the correct number of pollen grains that will be formed after 325 microspore mother cells undergo microsporogenesis.",
+    "options": [
+      "325",
+      "650",
+      "1300",
+      "975"
+    ],
+    "answer": "1300",
+    "solutionSteps": [
+      "[1 mark] Each microspore mother cell gives 4 pollen grains: 325 × 4 = 1300."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "1300",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q8",
+    "alsoIn": [
+      "CBSE Board 2026 · 57/4/1 · Q1"
+    ]
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-15",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of seed and formation of fruit",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Endosperm is completely consumed during the development of embryo in ex-albuminous seeds.\nReason (R) : Castor, pea and beans are all examples of ex-albuminous seeds.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true; R is false because castor is an albuminous seed."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q15"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-18",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Pollen-pistil interaction and artificial hybridisation",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) From which end of the ovule, and how does the pollen tube gain its entry into the embryo sac of a Hibiscus flower ?\n(b) State the fate of the male nuclei present in the pollen tube.",
+    "solutionSteps": [
+      "[½ mark] (a) From the micropylar end.",
+      "[½ mark] (a) Through a synergid; the filiform apparatus guides the entry of the pollen tube.",
+      "[½ mark] (b) One male nucleus fuses with the two polar nuclei to form the primary endosperm nucleus (triple fusion).",
+      "[½ mark] (b) The other fuses with the egg cell nucleus to form the zygote (syngamy)."
+    ],
+    "finalAnswer": "Micropylar end via synergids; one male nucleus in syngamy, the other in triple fusion",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q18"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-28B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of seed and formation of fruit",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Differentiate between the following :\n(i) Perisperm and Pericarp\n(ii) Syncarpous pistil and Apocarpous pistil\n(iii) Plumule and Radicle",
+    "solutionSteps": [
+      "[1 mark] (i) Perisperm is the persistent nucellus in some seeds; pericarp is the wall of the fruit, developed from the ovary wall.",
+      "[1 mark] (ii) Syncarpous pistils are fused; apocarpous pistils are free.",
+      "[1 mark] (iii) Plumule is the future shoot (shoot tip of the embryonal axis); radicle is the future root (root tip of the embryonal axis)."
+    ],
+    "finalAnswer": "Nucellus remnant versus fruit wall; fused versus free carpels; shoot versus root tip",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q28 OR"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-33",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Study the diagram given below showing the modes of pollination. Answer the questions that follow.\n(i) The given diagram shows three methods of pollen transfer in plants. What are the technical terms used for pollen transfer methods ‘1’, ‘2’ and ‘3’ ?\n(ii) How do the following plants achieve pollination successfully ?\n(1) Water lily\n(2) Vallisneria\n(iii) Flowering plants have developed many devices to avoid inbreeding depression. Explain one hereditary and one physiological device which helps plants to achieve this target.",
+    "solutionSteps": [
+      "[½ mark] (i)(1) Autogamy.",
+      "[½ mark] (i)(2) Geitonogamy.",
+      "[½ mark] (i)(3) Xenogamy.",
+      "[½ mark] (ii)(1) Water lily: pollinated by insects / wind.",
+      "[1 mark] (ii)(2) Vallisneria: female flowers reach the water surface on long stalks; male flowers or pollen are released on the water and carried by currents to the female flowers.",
+      "[½ mark] (iii) Hereditary: self-incompatibility.",
+      "[½ mark] (iii) It stops self-pollen from fertilising ovules by inhibiting pollen germination or pollen tube growth.",
+      "[½ mark] (iii) Physiological: pollen release and stigma receptivity are not synchronised.",
+      "[½ mark] (iii) Either the pollen matures before the stigma or after it."
+    ],
+    "finalAnswer": "Autogamy, geitonogamy, xenogamy; water lily by insects or wind, Vallisneria by water; self-incompatibility and asynchrony",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q33",
+    "requiresDiagram": true,
+    "diagramDescription": "drawing of two plants with three flowers and three numbered arrows of pollen transfer"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-06",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of seed and formation of fruit",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following seeds have remained alive for the longest period ?",
+    "options": [
+      "Phoenix dactylifera",
+      "Striga asiatica",
+      "Mangifera indica",
+      "Yucca gigantea"
+    ],
+    "answer": "Phoenix dactylifera",
+    "solutionSteps": [
+      "[1 mark] Seeds of the date palm, Phoenix dactylifera, remained viable for about 2000 years."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Phoenix dactylifera",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q6"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-17",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of male and female gametophytes",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Explain the process of the development of a male gametophyte in an angiosperm.\n(b) Why is it called a male gametophyte ?",
+    "solutionSteps": [
+      "[½ mark] (a) Cells of the sporogenous tissue, the pollen mother cells (microspore mother cells) in the anther, undergo meiosis to form microspore tetrads.",
+      "[½ mark] (a) The microspores separate and mature into pollen grains, the male gametophytes.",
+      "[½ mark] (b) Its generative cell divides.",
+      "[½ mark] (b) It forms the two male gametes."
+    ],
+    "finalAnswer": "Pollen mother cell → meiosis → microspore tetrad → pollen grain; called male gametophyte as it forms the male gametes",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q17"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-33B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Double fertilisation",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Double fertilisation is an event unique to all flowering plants. Explain the process.\n(ii) Give a reason for the following :\n(1) A seed of an orange has many embryos.\n(2) Cashew is a false fruit but Guava is a true fruit.",
+    "solutionSteps": [
+      "[1 mark] (i) Double fertilisation is the occurrence of two fusions, syngamy and triple fusion, in the embryo sac.",
+      "[1 mark] (i) Syngamy: one male gamete fuses with the egg cell to form a diploid zygote.",
+      "[1 mark] (i) Triple fusion: the other male gamete fuses with the two polar nuclei to form the triploid primary endosperm nucleus.",
+      "[1 mark] (ii)(1) Some nucellar cells around the embryo sac divide, protrude into it and develop into many embryos (polyembryony).",
+      "[½ mark] (ii)(2) In cashew the thalamus also contributes to fruit formation, so it is a false fruit.",
+      "[½ mark] (ii)(2) Guava develops only from the ovary, so it is a true fruit."
+    ],
+    "finalAnswer": "Syngamy plus triple fusion; nucellar embryony in orange; cashew includes thalamus, guava only ovary",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q33 OR"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-12",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of endosperm and embryo",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Select the option that shows the correctly identified ‘U’, ‘X’, ‘Y’ and ‘Z’ in a developing dicot embryo.",
+    "options": [
+      "X – Plumule (2n), Y – Suspensor (n), Z – Cotyledon (2n), U – Radicle (2n).",
+      "X – Plumule (2n), Y – Suspensor (2n), Z – Radicle (2n), U – Cotyledon (2n).",
+      "X – Suspensor (2n), Y – Cotyledon (2n), Z – Radicle (2n), U – Plumule (2n).",
+      "X – Cotyledon (2n), Y – Radicle (n), Z – Plumule (n), U – Suspensor (n)."
+    ],
+    "answer": "X – Suspensor (2n), Y – Cotyledon (2n), Z – Radicle (2n), U – Plumule (2n).",
+    "solutionSteps": [
+      "[1 mark] X is the suspensor, Y a cotyledon, Z the radicle and U the plumule; all are diploid."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "X – Suspensor (2n), Y – Cotyledon (2n), Z – Radicle (2n), U – Plumule (2n).",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q12",
+    "requiresDiagram": true,
+    "diagramDescription": "a developing dicot embryo with parts labelled U, X, Y and Z"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-25",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Pollen-pistil interaction and artificial hybridisation",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "One of the major approaches of crop improvement programme is Artificial Hybridisation. Explain the steps involved in making sure that only the desired pollen grain pollinate the stigma of a bisexual flower by a plant breeder.",
+    "solutionSteps": [
+      "[1 mark] Emasculation: removal of the anthers from the flower bud before they dehisce.",
+      "[1 mark] Bagging: covering the emasculated flower with a bag of suitable size to prevent contamination of the stigma with unwanted pollen.",
+      "[1 mark] Dusting the desired pollen on the mature stigma and re-bagging the flower."
+    ],
+    "finalAnswer": "Emasculation, bagging, dusting of desired pollen and re-bagging",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q25"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-31",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of male and female gametophytes",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Explain the monosporic development of embryo sac in the ovule of an angiosperm.\n(ii) Draw a diagram of the mature embryo sac of an angiospermic ovule and label any four parts in it.",
+    "solutionSteps": [
+      "[½ mark] (i) The diploid megaspore mother cell undergoes meiosis.",
+      "[½ mark] (i) A tetrad of four haploid megaspores is formed.",
+      "[½ mark] (i) Three degenerate and one remains functional.",
+      "[½ mark] (i) Its nucleus divides by mitosis three times as free nuclear divisions, giving the 8-nucleate stage.",
+      "[½ mark] (i) Cell walls are then laid down.",
+      "[½ mark] (i) The mature embryo sac is 7-celled and 8-nucleate.",
+      "[2 marks] (ii) Diagram: mature embryo sac, any four labels of antipodals, polar nuclei, central cell, egg, synergids, chalazal end, micropylar end (½ each)."
+    ],
+    "finalAnswer": "Meiosis, one functional megaspore, three free nuclear mitoses, 7-celled 8-nucleate embryo sac",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q31",
+    "solutionFigureSpec": "Mature embryo sac (NCERT Class 12 Biology, Ch 1): antipodals at the chalazal end, central cell with two polar nuclei, egg and synergids at the micropylar end."
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-01",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Outbreeding devices",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "In which of the following plants are both male and female flowers born on the same plant and the mode of pollination can be geitonogamy or xenogamy ?",
+    "options": [
+      "Papaya",
+      "Date Palm",
+      "Maize",
+      "Spinach"
+    ],
+    "answer": "Maize",
+    "solutionSteps": [
+      "[1 mark] Maize is monoecious: male and female flowers are on the same plant, so geitonogamy or xenogamy can occur; papaya, date palm and spinach are dioecious."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Maize",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q1"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-17",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of seed and formation of fruit",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Identify A, B, C and D in the table given below :\nTerms | Part of the plant it represents\nPericarp | ‘A’\n‘B’ | Cotyledon in seed of grass family\nEmbryonal axis | ‘C’\n‘D’ | Remains of nucellus in a seed",
+    "solutionSteps": [
+      "[½ mark] A: wall of the fruit / wall of the ripened ovary.",
+      "[½ mark] B: scutellum.",
+      "[½ mark] C: radicle / plumule / epicotyl / hypocotyl.",
+      "[½ mark] D: perisperm."
+    ],
+    "finalAnswer": "A: fruit wall; B: scutellum; C: radicle / plumule; D: perisperm",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q17"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-28",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Explain how it is ensured that the orchid Ophrys is pollinated by a specific species of bee.\n(b) Describe co-evolution with the help of this example.",
+    "solutionSteps": [
+      "[½ mark] (a) The orchid Ophrys employs ‘sexual deceit’ to get pollinated by a species of bee.",
+      "[½ mark] (a) One petal of the flower resembles the female of the bee in size, colour and markings.",
+      "[½ mark] (a) The male bee is attracted, ‘pseudocopulates’ with the flower and gets dusted with pollen.",
+      "[½ mark] (a) When the same bee pseudocopulates with another flower, it transfers the pollen to it.",
+      "[1 mark] (b) If the female bee's pattern changes during evolution, the flower needs to co-evolve to resemble the female bee to get pollinated."
+    ],
+    "finalAnswer": "Sexual deceit: a petal mimics the female bee, the male pseudocopulates and carries pollen; flower and bee must change together",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q28"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-31",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of male and female gametophytes",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Explain the development of male gametophyte in an angiosperm.\n(ii) Draw a labelled diagram of a three-celled male gametophyte.",
+    "solutionSteps": [
+      "[½ mark] (i) Each microspore mother cell of the sporogenous tissue undergoes meiosis.",
+      "[½ mark] (i) It forms a microspore tetrad; the process is microsporogenesis.",
+      "[½ mark] (i) The microspores form a cluster of four cells called the microspore tetrad.",
+      "[½ mark] (i) As the anther matures and dehydrates, each microspore undergoes asymmetric division.",
+      "[½ mark] (i) This produces a vegetative cell and a generative cell.",
+      "[2½ marks] (ii) Diagram: three-celled male gametophyte labelled exine, intine, vegetative cell, male gametes and germ pore (½ each)."
+    ],
+    "finalAnswer": "Meiosis of the microspore mother cell gives a tetrad; each microspore divides unequally into vegetative and generative cells, the latter giving two male gametes",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q31",
+    "solutionFigureSpec": "Three-celled pollen grain, drawn on from Stages of a microspore maturing into a pollen grain (NCERT Class 12 Biology, Ch 1), which stops at the two-celled stage: exine, intine, germ pore, vegetative cell with nucleus, two male gametes."
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-01",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of male and female gametophytes",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "An angiosperm embryo sac is located within the :",
+    "options": [
+      "Placenta",
+      "Megasporangium",
+      "Nucellus",
+      "Ovary"
+    ],
+    "answer": "Nucellus",
+    "solutionSteps": [
+      "[1 mark] The embryo sac (female gametophyte) develops inside the nucellus of the ovule."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Nucellus",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q1"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-17B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Outbreeding devices",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Name any two outbreeding devices that flowering plants have developed and explain how they help in encouraging cross-pollination.",
+    "solutionSteps": [
+      "[2 marks] Any two with explanation (1 mark each): unisexuality (unisexual flowers) prevents self-pollination / pollen release and stigma receptivity are not synchronised / anther and stigma at different positions, so pollen cannot reach the stigma / self-incompatibility, a genetic mechanism that stops self-pollen from germinating or the pollen tube growing in the pistil."
+    ],
+    "finalAnswer": "Unsynchronised pollen release and stigma receptivity; self-incompatibility",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q17 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-31",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Double fertilisation",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Explain the process of double fertilization in an angiosperm starting from the germination of pollen grains on the stigma, mentioning the ploidy of the end products formed at the end. State the role of synergids during the course of the process.\n(ii) Why does the development of endosperm precede that of the embryo ?",
+    "solutionSteps": [
+      "[½ mark] (i) The pollen tube passes down the style.",
+      "[½ mark] (i) The generative cell divides mitotically into two male gametes.",
+      "[½ mark] (i) The male gametes are discharged into the embryo sac through the micropyle.",
+      "[½ mark] (i) One male gamete + egg → zygote (2n); this is syngamy.",
+      "[½ mark] (i) The other male gamete + secondary nucleus (2n) → primary endosperm nucleus (3n); this is triple fusion.",
+      "[½ mark] (i) The zygote is diploid and the PEN triploid.",
+      "[½ mark] (i) Two types of fusion (syngamy and triple fusion) in one embryo sac are called double fertilisation.",
+      "[½ mark] (i) The filiform apparatus of the synergids guides the entry of the pollen tube at the micropylar end.",
+      "[1 mark] (ii) To provide assured nutrition to the developing embryo."
+    ],
+    "finalAnswer": "Two male gametes perform syngamy (2n zygote) and triple fusion (3n PEN); synergids guide the pollen tube; endosperm first secures nutrition for the embryo",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q31"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-01",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of seed and formation of fruit",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The part of the ovule that develops into protective coats of a seed after fertilization in a typical flowering plant is :",
+    "options": [
+      "embryo sac",
+      "nucellus",
+      "integuments",
+      "megaspore"
+    ],
+    "answer": "integuments",
+    "solutionSteps": [
+      "[1 mark] The integuments of the ovule harden into the protective seed coats."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "integuments",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q1"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-04",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Apomixis, parthenocarpy and polyembryony",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "In which one of the following floral plants are many embryos formed in the seeds without fertilisation of the egg cell ?",
+    "options": [
+      "Black pepper",
+      "Mustard",
+      "Groundnut",
+      "Citrus"
+    ],
+    "answer": "Citrus",
+    "solutionSteps": [
+      "[1 mark] Citrus shows apomictic polyembryony: nucellar cells form many embryos without fertilisation."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Citrus",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q4"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-15",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of endosperm and embryo",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The zygote gives rise to heart-shaped embryo and subsequently proembryo in most angiosperms.\nReason (R) : The zygote is present at the micropylar end of the embryo sac and develops into an embryo.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false, but Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] A is false (the order is proembryo, then globular and heart-shaped embryo); R is true."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is false, but Reason (R) is true.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q15"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-22",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Pollen-pistil interaction and artificial hybridisation",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw a longitudinal section of pistil of a flower showing growth of the pollen tube. Label the part :\n(a) through which the pollen tube moves down.\n(b) the cell wherein the pollen tube releases its contents.",
+    "solutionSteps": [
+      "[1 mark] Diagram: L.S. of pistil with pollen germinating on the stigma and the pollen tube growing down through the style into the ovule.",
+      "[1 mark] (a) Label: style (or stigma).",
+      "[1 mark] (b) Label: synergid."
+    ],
+    "finalAnswer": "L.S. of pistil with pollen tube; tube passes down the style and releases its contents into a synergid",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q22",
+    "solutionFigureSpec": "L.S. of pistil showing path of pollen tube growth (NCERT Class 12 Biology, Ch 1): stigma, style, ovary, ovule, micropyle, pollen tube, synergid."
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-31",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Outbreeding devices",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Explain any four devices that flowering plants have developed to encourage cross-pollination.\n(ii) Why do plants discourage self-pollination ? State any one reason.",
+    "solutionSteps": [
+      "[1 mark] (i) Pollen release and stigma receptivity are not synchronised (one matures before the other).",
+      "[1 mark] (i) Anther and stigma are placed at different positions, so pollen cannot reach the stigma of the same flower.",
+      "[1 mark] (i) Self-incompatibility: a genetic mechanism that prevents self-pollen from fertilising the ovules by inhibiting pollen germination or pollen tube growth.",
+      "[1 mark] (i) Production of unisexual flowers.",
+      "[1 mark] (ii) To prevent inbreeding depression / to have more variation for better adaptation."
+    ],
+    "finalAnswer": "Asynchrony, different positions of anther and stigma, self-incompatibility, unisexual flowers; to avoid inbreeding depression",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q31"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-01",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Double fertilisation",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "In a fertilized ovule of an angiosperm, the cells in which n, 2n and 3n conditions respectively occur are :",
+    "options": [
+      "antipodal, zygote and endosperm",
+      "zygote, nucellus and endosperm",
+      "endosperm, nucellus and zygote",
+      "antipodals, synergids and integuments"
+    ],
+    "answer": "antipodal, zygote and endosperm",
+    "solutionSteps": [
+      "[1 mark] Antipodal cells are haploid (n), the zygote diploid (2n) and the endosperm triploid (3n)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "antipodal, zygote and endosperm",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q1"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-06",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Flower structure",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Study the following diagram of Transverse Section of a young anther of an angiosperm :\nSelect the option where parts ‘A’, ‘B’ and ‘C’ are correctly identified.",
+    "options": [
+      "A – Connective, B – Endothecium, C – Pollen grain.",
+      "A – Endothecium, B – Connective, C – Pollen grain.",
+      "A – Pollen grain, B – Connective, C – Endothecium.",
+      "A – Endothecium, B – Pollen grain, C – Connective."
+    ],
+    "answer": "A – Connective, B – Endothecium, C – Pollen grain.",
+    "solutionSteps": [
+      "[1 mark] A is the connective, B the endothecium of the wall and C a pollen grain."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "A – Connective, B – Endothecium, C – Pollen grain.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q6",
+    "requiresDiagram": true,
+    "diagramDescription": "transverse section of an anther with parts labelled A, B and C"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-22",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of male and female gametophytes",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw a well labelled diagram of sectional view of male gametophyte/microspore of an angiosperm and write the functions of any two parts labelled. (Any four labels).",
+    "solutionSteps": [
+      "[2 marks] Diagram: male gametophyte with any four of vegetative cell, generative cell, exine, intine and germ pore labelled (½ each).",
+      "[1 mark] Functions of any two (½ each): vegetative cell has abundant food reserve for pollen germination / generative cell divides to give male gametes / exine protects / intine is involved in forming the pollen tube / germ pore is where the pollen tube emerges."
+    ],
+    "finalAnswer": "Pollen grain with vegetative and generative cells, exine, intine and germ pore",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q22",
+    "solutionFigureSpec": "Stages of a microspore maturing into a pollen grain, last stage (NCERT Class 12 Biology, Ch 1): exine, intine, germ pore, vegetative cell, generative cell, nuclei, vacuoles."
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-31B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Observe the picture of Commelina plant bearing two types of flowers given above.\n(i) Identify the two types of flowers labelled ‘A’ and ‘B’ in the picture.\n(ii) Compare the two types of flowers with reference to :\n(1) Characteristic feature\n(2) modes of pollination\n(iii) List any two ‘out breeding devices’ in flowering plants. Explain why do plants develop such devices.",
+    "solutionSteps": [
+      "[½ mark] (i) A: chasmogamous flower.",
+      "[½ mark] (i) B: cleistogamous flower.",
+      "[1 mark] (ii)(1) A is an open flower (blossoms); B is closed and does not blossom.",
+      "[1 mark] (ii)(2) A: autogamy as well as geitonogamy and xenogamy (cross-pollination); B: only autogamy (self-pollination).",
+      "[½ mark] (iii) Any one device: pollen release and stigma receptivity not synchronised / anther and stigma at different positions / self-incompatibility / unisexual flowers.",
+      "[½ mark] (iii) A second device from the list.",
+      "[1 mark] (iii) To prevent inbreeding depression / discourage self-pollination and encourage cross-pollination / develop genetic variation."
+    ],
+    "finalAnswer": "Chasmogamous (open, self or cross) and cleistogamous (closed, self only); devices prevent inbreeding depression",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q31 OR",
+    "requiresDiagram": true,
+    "diagramDescription": "drawing of a Commelina plant with flowers labelled ‘A’ near the shoot and ‘B’ near the base"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-07",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "A phenomenon where a male insect mistakenly identified the patterns of a orchid flower as the female insect partner, and tries to copulate and thereby pollinates the flower is said to be :",
+    "options": [
+      "Pseudocopulation",
+      "Pseudopollination",
+      "Pseudoparthenocarpy",
+      "Pseudofertilisation"
+    ],
+    "answer": "Pseudocopulation",
+    "solutionSteps": [
+      "[1 mark] This is pseudocopulation, as in Ophrys."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Pseudocopulation",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q7"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-08",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Double fertilisation",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Identify the correct labellings in the figure of a fertilised embryo sac of an angiosperm given below :",
+    "options": [
+      "A – zygote, B – degenerating synergids, C – degenerating antipodals, D – PEN",
+      "A – degenerating synergids, B – zygote, C – PEN, D – degenerating antipodals",
+      "A – degenerating antipodals, B – PEN, C – degenerating synergids, D – zygote",
+      "A – degenerating synergids, B – zygote, C – degenerating antipodals, D – PEN"
+    ],
+    "answer": "A – degenerating synergids, B – zygote, C – PEN, D – degenerating antipodals",
+    "solutionSteps": [
+      "[1 mark] A: degenerating synergids; B: zygote at the micropylar end; C: primary endosperm nucleus; D: degenerating antipodals at the chalazal end."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "A – degenerating synergids, B – zygote, C – PEN, D – degenerating antipodals",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q8",
+    "requiresDiagram": true,
+    "diagramDescription": "fertilised embryo sac with parts A, B, C and D marked and the primary endosperm cell (PEC) named"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-17",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Apomixis, parthenocarpy and polyembryony",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "“Farmers prefer apomictic seeds to hybrid seeds.” Justify giving two reasons.",
+    "solutionSteps": [
+      "[2 marks] Any two (1 mark each): hybrid seeds show segregation of characters in the progeny / production of hybrid seeds is expensive, apomictic seeds would be cheaper / hybrid seeds have to be produced every year / apomixis brings homozygosity, apomictic seeds retain the desirable characters of the plant."
+    ],
+    "finalAnswer": "No segregation of desirable traits and no need to buy costly hybrid seed every year",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q17"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-25",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Double fertilisation",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "If the cells in the leaves of a maize plant contain 10 chromosomes each, write the number of chromosomes in its endosperm and zygote. Name and explain the process by which an endosperm and a zygote are formed in maize.",
+    "solutionSteps": [
+      "[½ mark] Endosperm: 15 chromosomes.",
+      "[½ mark] Zygote: 10 chromosomes.",
+      "[½ mark] Endosperm is formed by triple fusion.",
+      "[½ mark] Triple fusion: two polar nuclei fuse with one male gamete.",
+      "[½ mark] The zygote is formed by syngamy.",
+      "[½ mark] Syngamy: the egg cell fuses with a male gamete."
+    ],
+    "finalAnswer": "Endosperm 15 (triple fusion), zygote 10 (syngamy)",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q25"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-32B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of endosperm and embryo",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) With the help of labelled diagram only, show the different stages of embryo development in a dicot plant.\n(ii) Endosperm development precedes embryo development. Justify.",
+    "solutionSteps": [
+      "[4 marks] (i) Diagram: zygote, globular embryo, heart-shaped embryo and mature embryo, with eight labels (½ each): zygote, globular embryo, suspensor, heart-shaped embryo, radicle, plumule, cotyledon, mature embryo.",
+      "[1 mark] (ii) It provides nutrition to the developing embryo."
+    ],
+    "finalAnswer": "Zygote → proembryo → globular → heart-shaped → mature embryo; endosperm forms first to feed the embryo",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q32 OR",
+    "solutionFigureSpec": "Stages in embryo development in a dicot (NCERT Class 12 Biology, Ch 1): zygote, proembryo, globular embryo, heart-shaped embryo, mature embryo; suspensor, radicle, plumule, cotyledons."
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-01",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Long ribbon-like pollen grains are seen in some :",
+    "options": [
+      "Aquatic plants",
+      "Wind-pollinated grasses",
+      "Gymnosperms",
+      "Bird-pollinated flowers"
+    ],
+    "answer": "Aquatic plants",
+    "solutionSteps": [
+      "[1 mark] Some aquatic plants such as seagrasses have long, ribbon-like pollen grains carried passively in water."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Aquatic plants",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q1"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-31",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Double fertilisation",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Draw a labelled diagram of a fertilised embryo sac of an angiosperm. (label any four parts)\n(ii) Explain double fertilisation in angiospermic plant.",
+    "solutionSteps": [
+      "[2 marks] (i) Diagram: fertilised embryo sac, any four labels of zygote (2n), primary endosperm cell, primary endosperm nucleus (3n), degenerating synergids, degenerating antipodals (½ each).",
+      "[1 mark] (ii) Syngamy: one male gamete fuses with the egg to form a diploid zygote.",
+      "[1 mark] (ii) Triple fusion: the other male gamete fuses with the polar nuclei to form the triploid primary endosperm nucleus.",
+      "[1 mark] (ii) Two fusions, syngamy and triple fusion, occur in the embryo sac, so it is called double fertilisation."
+    ],
+    "finalAnswer": "Syngamy gives the zygote and triple fusion the PEN",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q31",
+    "solutionFigureSpec": "Fertilised embryo sac (NCERT Class 12 Biology, Ch 1): zygote, primary endosperm cell and nucleus, degenerating synergids and antipodals."
+  },
+  {
     "id": "C12B-PYQ-2025-57-1-1-07",
     "classLevel": "12",
     "subject": "Biology",
@@ -571,6 +1515,168 @@ export const C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ: C12BRow[] = [
     "diagramDescription": "three stages of an ovule's nucellus: megaspore mother cell (P) near the micropylar end, its division, and four megaspores (Q)"
   },
   {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-02",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Flower structure",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Identify the various parts, ‘a’, ‘b’ and ‘c’, in the given diagram of ovule :",
+    "options": [
+      "a – Embryo sac, b – Inner integuments, c – Outer integuments",
+      "a – Inner integuments, b – Nucellus, c – Chalazal end",
+      "a – Hilum, b – Funicle, c – Embryo sac",
+      "a – Mycropylar end, b – Hilum, c – Inner integuments"
+    ],
+    "answer": "a – Hilum, b – Funicle, c – Embryo sac",
+    "solutionSteps": [
+      "[1 mark] a is the hilum, b the funicle and c the embryo sac."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "a – Hilum, b – Funicle, c – Embryo sac",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q2",
+    "requiresDiagram": true,
+    "diagramDescription": "diagram of an ovule with parts labelled a, b and c"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-14",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Pollen-pistil interaction and artificial hybridisation",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : All the events starting from pollen landing on stigma till pollen tube entering the ovule are included in pollen-pistil interaction.\nReason (R) : Pollen-pistil interaction ensures that only suitable pollens germinate on the stigma.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both statements are true; the key treats R as the explanation of A."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q14",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-17",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Double fertilisation",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "How many meiotic divisions will a wheat plant undergo in order to produce 100 zygotes /100 grains ? Calculate and give explanation.",
+    "solutionSteps": [
+      "[½ mark] 100 zygotes need 100 eggs; each megaspore mother cell undergoes one meiosis and gives one functional megaspore, so 100 meiotic divisions.",
+      "[½ mark] 100 pollen grains are needed; each microspore mother cell gives 4 by one meiosis, so 25 meiotic divisions.",
+      "[1 mark] Total = 100 + 25 = 125 meiotic divisions."
+    ],
+    "finalAnswer": "125 meiotic divisions",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q17"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-17B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of male and female gametophytes",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "How many pollen grains and ovules are likely to be formed in the anther and the ovary of an angiosperm bearing 35 microspore mother cells and 35 megaspore mother cells respectively ?",
+    "solutionSteps": [
+      "[1 mark] Pollen grains: 35 × 4 = 140.",
+      "[1 mark] Ovules: 35 (one megaspore mother cell per ovule, monosporic development)."
+    ],
+    "finalAnswer": "140 pollen grains and 35 ovules",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q17 OR"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-18",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of seed and formation of fruit",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Given below is a transverse sectional view of an apple. Label the following parts (i) and (ii) and write down their functions.",
+    "solutionSteps": [
+      "[½ mark] (i) Endocarp.",
+      "[½ mark] (ii) Thalamus.",
+      "[½ mark] Endocarp protects the seeds.",
+      "[½ mark] Thalamus forms the edible part of the fruit."
+    ],
+    "finalAnswer": "(i) endocarp, protects seed; (ii) thalamus, edible part",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q18",
+    "requiresDiagram": true,
+    "diagramDescription": "transverse section of an apple with two parts labelled (i) and (ii)"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-33",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of male and female gametophytes",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Draw a diagram of an enlarged view of transverse section (T.S.) of one microsporangium of an angiosperm and label the following parts :\n(I) Tapetum\n(II) Middle layers\n(III) Endothecium\n(IV) Microspore mother cell\n(ii) Write the function of Tapetum.\n(iii) Explain the following giving reasons :\n(I) Pollen grains are well-preserved as fossils.\n(II) Pollen tablets are in use by people these days.",
+    "solutionSteps": [
+      "[2 marks] (i) Diagram: T.S. of a microsporangium labelled with tapetum, middle layers, endothecium and microspore mother cells (½ each).",
+      "[1 mark] (ii) Tapetum nourishes the developing pollen grains.",
+      "[1 mark] (iii)(I) The exine has sporopollenin, the most resistant organic material, which withstands high temperature, strong acids and alkalis.",
+      "[1 mark] (iii)(II) Pollen is rich in nutrients and is used as a food supplement."
+    ],
+    "finalAnswer": "Labelled microsporangium; tapetum nourishes; sporopollenin preserves pollen; pollen is nutrient-rich",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q33",
+    "solutionFigureSpec": "T.S. of a young anther, enlarged view of one microsporangium (NCERT Class 12 Biology, Ch 1): endothecium, middle layers, tapetum, microspore mother cells."
+  },
+  {
     "id": "C12B-PYQ-2026-57-1-1-01",
     "classLevel": "12",
     "subject": "Biology",
@@ -885,37 +1991,6 @@ export const C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ: C12BRow[] = [
     "solutionFigureSpec": "NCERT Class 12 Biology, Chapter 1, figure of a mature pollen grain (two-celled stage): vegetative cell, vegetative nucleus, generative cell."
   },
   {
-    "id": "C12B-PYQ-2026-57-4-1-01",
-    "classLevel": "12",
-    "subject": "Biology",
-    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
-    "subtopic": "Development of male and female gametophytes",
-    "section": "A",
-    "marks": 1,
-    "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "Choose the option that gives the correct number of pollen grains that will be formed after 325 microspore mother cells undergo microsporogenesis.",
-    "options": [
-      "325",
-      "650",
-      "1300",
-      "975"
-    ],
-    "answer": "1300",
-    "solutionSteps": [
-      "[1 mark] Each microspore mother cell gives 4 pollen grains by meiosis: 325 × 4 = 1300."
-    ],
-    "authoredStepIdx": [
-      0
-    ],
-    "finalAnswer": "1300",
-    "isCompetencyBased": true,
-    "pyqYear": "2026",
-    "pyqSet": "57/4/1",
-    "sourcePaper": "CBSE Board 2026 · 57/4/1 · Q1"
-  },
-  {
     "id": "C12B-PYQ-2026-57-4-1-13",
     "classLevel": "12",
     "subject": "Biology",
@@ -1113,5 +2188,136 @@ export const C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ: C12BRow[] = [
     "pyqYear": "2026",
     "pyqSet": "57/5/1",
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q22"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-01",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of endosperm and embryo",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The undifferentiated sheath that encloses the radicle and root cap in a monocot embryo, is known as :",
+    "options": [
+      "Coleoptile",
+      "Coleorrhiza",
+      "Epiblast",
+      "Scutellum"
+    ],
+    "answer": "Coleorrhiza",
+    "solutionSteps": [
+      "[1 mark] In a monocot embryo the radicle and root cap are enclosed in the coleorrhiza."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Coleorrhiza",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q1"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-13",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Apomixis, parthenocarpy and polyembryony",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Apomictic embryos are genetically identical to the parent plant.\nReason (R) : Apomixis is the production of seeds without fertilisation.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] As no fertilisation occurs, no new combination of genes arises, so apomictic embryos are identical to the parent."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q13"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-17",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "How is it possible in Oxalis and Viola plants, to produce assured seed sets even in the absence of pollinators ?",
+    "solutionSteps": [
+      "[1 mark] Oxalis and Viola produce cleistogamous flowers, which do not open at all.",
+      "[1 mark] Their anthers and stigma lie close together, so self-pollination occurs and seed set is assured without pollinators."
+    ],
+    "finalAnswer": "Cleistogamous flowers ensure self-pollination",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q17"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-17B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Development of male and female gametophytes",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Write the ploidy of the cells of the nucellus, MMC (Megaspore Mother Cell), the functional megaspore and female gametophyte.",
+    "solutionSteps": [
+      "[½ mark] Nucellus: 2n (diploid).",
+      "[½ mark] Megaspore mother cell: 2n (diploid).",
+      "[½ mark] Functional megaspore: n (haploid).",
+      "[½ mark] Female gametophyte: n (haploid)."
+    ],
+    "finalAnswer": "Nucellus 2n, MMC 2n, functional megaspore n, female gametophyte n",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q17 OR"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-22",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-sexual-reproduction-in-flowering-plants",
+    "subtopic": "Flower structure",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Draw a diagram of L.S. of an anatropous ovule of an angiosperm. Label the following parts :\n(i) Nucellus\n(ii) Outer integument\n(iii) Antipodal cells\n(iv) Polar nuclei\n(b) How does endosperm in angiosperms become triploid ?",
+    "solutionSteps": [
+      "[2 marks] (a) Diagram: L.S. of an anatropous ovule with nucellus, outer integument, antipodal cells and polar nuclei labelled (½ each).",
+      "[1 mark] (b) It develops after triple fusion of one male gamete with two polar nuclei, the fusion of three haploid nuclei."
+    ],
+    "finalAnswer": "Labelled anatropous ovule; endosperm is 3n from triple fusion",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q22",
+    "solutionFigureSpec": "L.S. of an anatropous ovule (NCERT Class 12 Biology, Ch 1): outer integument, nucellus, antipodals, polar nuclei."
   }
 ];

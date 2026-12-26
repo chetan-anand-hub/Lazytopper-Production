@@ -53,35 +53,6 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_NCERT: C12BRow[] = [
     "pinNote": "non-standard-pattern"
   },
   {
-    "id": "C12B-NCERT-10-ex-4",
-    "classLevel": "12",
-    "subject": "Biology",
-    "topicKey": "c12-bio-biotechnology-and-its-applications",
-    "subtopic": "Genetically modified organisms and Bt crops",
-    "section": "A",
-    "marks": 1,
-    "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Crystals of Bt toxin produced by some bacteria do not kill the bacteria themselves because –",
-    "options": [
-      "bacteria are resistant to the toxin",
-      "toxin is immature",
-      "toxin is inactive",
-      "bacteria encloses toxin in a special sac"
-    ],
-    "answer": "toxin is inactive",
-    "solutionSteps": [
-      "[1 mark] In the bacterium the protein is an inactive protoxin; it is activated only by the alkaline pH of the insect gut."
-    ],
-    "authoredStepIdx": [
-      0
-    ],
-    "finalAnswer": "toxin is inactive",
-    "isCompetencyBased": false,
-    "sourcePaper": "NCERT Biology Class 12, Ch 10, Exercise 10.4 · Q4 (Ex)"
-  },
-  {
     "id": "C12B-NCERT-10-ex-5",
     "classLevel": "12",
     "subject": "Biology",

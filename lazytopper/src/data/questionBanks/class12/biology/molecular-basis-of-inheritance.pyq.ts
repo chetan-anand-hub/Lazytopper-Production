@@ -5,6 +5,1137 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
   {
+    "id": "C12B-PYQ-2023-57-1-1-02",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Transcription",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Identify the region ‘X’, the factor ‘Y’ and the enzyme ‘Z’ involved in the process of transcription in prokaryote as shown in the schematic representation given below.\nRegion ‘X’ | Factor ‘Y’ | Enzyme ‘Z’",
+    "options": [
+      "Terminator | Sigma (σ) | RNA polymerase",
+      "Promoter | Rho (ρ) | RNA polymerase",
+      "Promoter | Sigma (σ) | RNA polymerase",
+      "Promoter | Sigma (σ) | DNA polymerase"
+    ],
+    "answer": "Promoter | Sigma (σ) | RNA polymerase",
+    "solutionSteps": [
+      "[1 mark] X is the promoter, where RNA polymerase (Z) binds with the initiation factor sigma (Y)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Promoter | Sigma (σ) | RNA polymerase",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q2",
+    "requiresDiagram": true,
+    "diagramDescription": "schematic of a DNA duplex, opened at one place, with a region ‘X’, a factor ‘Y’ and an enzyme ‘Z’ marked"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-06",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "DNA fingerprinting",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the DNA profiles obtained as a result of DNA fingerprinting of a child ‘X’ and three individuals 1, 2 and 3. Which one of the following options shows the possible parents of the child ‘X’ ?",
+    "options": [
+      "1 and 2",
+      "2 and 3",
+      "1 and 3",
+      "Only individual 3"
+    ],
+    "answer": "1 and 3",
+    "solutionSteps": [
+      "[1 mark] Every band of the child is found in individual 1 or individual 3, so they are the possible parents."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "1 and 3",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q6",
+    "requiresDiagram": true,
+    "diagramDescription": "DNA band patterns of child X and individuals 1, 2 and 3 side by side"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-29",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Gene expresses itself in a cell system as a protein/enzyme. How does an expression of gene occur in a cell system and when does it need to occur, and how the gene expression is regulated in a prokaryote cell system was studied by the combined efforts of Jacque Monod, the biochemist and Francois Jacob, the geneticist. For their work on lactose metabolism in E. coli and introducing the concept of “lac operon” they were awarded the Nobel Prize in 1965.\n(a) Why is lac operon said to be a transcriptionally regulated system ?\n(b) It is said that “the lac operon has to be operational at a very low level in the bacterial cell all the time.” Justify.\n(c) Why is the regulator gene in lac operon marked as ‘i’ gene ?\n(d) Draw a schematic diagram of lac operon in absence of inducer in the culture medium of the bacteria.\nOR\n(d) Draw a schematic diagram of lac operon in the presence of inducer in the culture medium of the bacteria.",
+    "solutionSteps": [
+      "[1 mark] (a) Regulation is at transcription: in the absence of lactose the repressor binds the operator and stops RNA polymerase transcribing the operon; in its presence the repressor does not bind and transcription occurs.",
+      "[½ mark] (b) Permease coded by gene ‘y’ must be present to let lactose enter the cell to switch the operon on.",
+      "[½ mark] (c) ‘i’ stands for inhibitor: it codes for the repressor, which binds the operator and switches the operon off.",
+      "[2 marks] (d) Diagram: p i p o z y a with repressor mRNA and repressor; absence of inducer: repressor bound to the operator. OR presence of inducer: inducer inactivates the repressor, lac mRNA, transcription, translation, β-galactosidase, permease, transacetylase (½ per labelled point)."
+    ],
+    "finalAnswer": "Controlled at transcription by the repressor; basal permease needed for lactose entry; i = inhibitor; operon drawn without or with inducer",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q29",
+    "solutionFigureSpec": "The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): p i p o z y a; in absence of inducer the repressor binds the operator; in presence of inducer the repressor is inactive and lac mRNA gives β-galactosidase, permease and transacetylase."
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-31",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "DNA replication",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Meselson and Stahl carried out an experiment to prove the nature of DNA replication. Recall the experiment and answer the following questions.\n(i) Which two types of nitrogen were used by them in their experiment and why ?\n(ii) Why did they take samples of E. coli at definite time intervals for their observation ?\n(iii) State the role of caesium chloride density gradient in their experiment.\n(iv) Write the conclusions they arrived at.",
+    "solutionSteps": [
+      "[1 mark] (i) Normal nitrogen ¹⁴N and heavy nitrogen ¹⁵N.",
+      "[1 mark] (i) To produce two types of DNA, light and heavy.",
+      "[1 mark] (ii) E. coli has a generation time of 20 minutes, so samples at 20-minute intervals, after ¹⁵N cells were moved to ¹⁴N medium, show the mode of replication.",
+      "[1 mark] (iii) To separate heavy DNA from light DNA on the basis of density.",
+      "[1 mark] (iv) DNA replication is semiconservative."
+    ],
+    "finalAnswer": "¹⁴N and ¹⁵N to label DNA; sampling each generation; CsCl separates by density; semiconservative replication",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q31"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-02",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "DNA replication",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Given below is a list of steps Meselson and Stahl carried out in their experiment to prove that DNA replication is semi-conservative. Select the option that gives the correct sequence of steps followed by them.\n(i) Bacteria transferred to a N¹⁴ medium and sampled every 20 minutes.\n(ii) All bacteria contain hybrid DNA (N¹⁴ DNA and N¹⁵ DNA).\n(iii) Bacteria grown in N¹⁵ medium for many generations.\n(iv) All bacteria contain N¹⁵ DNA.\n(v) Bacteria contain either all N¹⁴ DNA or all hybrid DNA.",
+    "options": [
+      "(ii) → (iv) → (iii) → (i) → (v)",
+      "(i) → (ii) → (v) → (iv) → (iii)",
+      "(iii) → (iv) → (i) → (ii) → (v)",
+      "(iv) → (iii) → (ii) → (v) → (i)"
+    ],
+    "answer": "(iii) → (iv) → (i) → (ii) → (v)",
+    "solutionSteps": [
+      "[1 mark] Grow in ¹⁵N (iii), all DNA heavy (iv), shift to ¹⁴N and sample (i), first generation all hybrid (ii), later generations show the next pattern (v)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(iii) → (iv) → (i) → (ii) → (v)",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q2"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-12",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "DNA fingerprinting",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "DNA profiles of the child and three individuals 1, 2 and 3 who claim to be the parents of the child are given below. Select the option that shows the correct actual parent/parents of the child.",
+    "options": [
+      "Individual 1 and 3",
+      "Individual 1 and 2",
+      "Individual 2 and 3",
+      "Individual 1 is the only parent of the child amongst 1, 2 and 3"
+    ],
+    "answer": "Individual 1 and 3",
+    "solutionSteps": [
+      "[1 mark] Every band of the child X is present in individual 1 or individual 3, so they are the parents."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Individual 1 and 3",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q12",
+    "requiresDiagram": true,
+    "diagramDescription": "DNA band patterns of child X and individuals 1, 2 and 3 side by side"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-22",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Transcription",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) How many types of RNA polymerases are there in a eukaryote cell ? Mention which one of them transcribes hnRNA.\n(ii) Write the changes that hnRNA undergoes before it leaves the nucleus as mRNA.",
+    "solutionSteps": [
+      "[½ mark] (i) Three types of RNA polymerases.",
+      "[1 mark] (i) RNA polymerase II transcribes hnRNA.",
+      "[½ mark] (ii) Splicing: introns are removed and exons are joined in a defined order.",
+      "[½ mark] (ii) Capping: methyl guanosine triphosphate is added at the 5′ end.",
+      "[½ mark] (ii) Tailing: 200-300 adenylate residues are added at the 3′ end."
+    ],
+    "finalAnswer": "Three; RNA polymerase II; splicing, capping and tailing",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q22"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-22B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "DNA packaging",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The length of DNA in any cell is far greater than the dimension of its nucleus. Explain how this enormous DNA is packaged in a eukaryotic cell.",
+    "solutionSteps": [
+      "[½ mark] There is a set of positively charged basic proteins called histones.",
+      "[½ mark] Histones are rich in the basic amino acids lysine and arginine.",
+      "[½ mark] The negatively charged DNA is wrapped around the positively charged histones.",
+      "[½ mark] Eight histone molecules form a unit called the histone octamer.",
+      "[½ mark] DNA wound on the octamer forms a nucleosome, which typically contains 200 bp of DNA helix.",
+      "[½ mark] Nucleosomes are the repeating units of chromatin, seen as a ‘beads-on-string’ structure."
+    ],
+    "finalAnswer": "DNA wraps around histone octamers to form nucleosomes, the repeating units of chromatin",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q22 OR"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-32",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Translation",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Protein synthesis requires the services of all three types of RNAs, namely t-RNA, m-RNA and r-RNA. Explain the role of each of them during the process of protein synthesis in prokaryotes.",
+    "solutionSteps": [
+      "[½ mark] tRNA acts as the adapter molecule.",
+      "[½ mark] It has an amino acid acceptor end and an anticodon loop.",
+      "[½ mark] It brings the specific amino acid to the ribosome.",
+      "[½ mark] The initiator tRNA starts translation.",
+      "[½ mark] mRNA is the template that carries the information as codons.",
+      "[½ mark] Its start codon AUG initiates and a stop codon (UAA, UAG or UGA) terminates protein synthesis.",
+      "[½ mark] rRNA with proteins makes up the ribosome.",
+      "[½ mark] The large subunit has two sites where charged tRNAs bind close enough for a peptide bond.",
+      "[½ mark] The small subunit meets the mRNA and translation begins.",
+      "[½ mark] rRNA of the large subunit acts as the catalyst (ribozyme) for peptide bond formation."
+    ],
+    "finalAnswer": "tRNA adapter, mRNA template, rRNA structural and catalytic part of the ribosome",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q32"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-23",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Genome, Human and Rice Genome Projects",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Human Genome Project (HGP) was a mega project launched in the year 1990 with some important goals.\n(a) Enlist any four prime goals of HGP.\n(b) Name any one common non-human animal model organism which has also been sequenced thereafter.",
+    "solutionSteps": [
+      "[½ mark] (a) Identify all the approximately 20,000-25,000 genes in human DNA.",
+      "[½ mark] (a) Determine the sequences of the 3 billion chemical base pairs of human DNA.",
+      "[½ mark] (a) Store this information in databases.",
+      "[½ mark] (a) Improve tools for data analysis (also accepted: transfer technologies to other sectors; address the ethical, legal and social issues).",
+      "[1 mark] (b) Caenorhabditis elegans (or Drosophila)."
+    ],
+    "finalAnswer": "Genes, sequence, databases, analysis tools; Caenorhabditis elegans",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q23"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-32",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "DNA fingerprinting",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Name and describe the steps involved in the technique widely used in forensics that serves as the basis of paternity testing in case of disputes.",
+    "solutionSteps": [
+      "[1 mark] The technique is DNA fingerprinting.",
+      "[½ mark] Isolation of DNA.",
+      "[½ mark] Digestion of the DNA by restriction endonucleases.",
+      "[1 mark] Separation of the DNA fragments by electrophoresis.",
+      "[½ mark] Transfer (blotting) of the separated fragments to a synthetic membrane such as nitrocellulose or nylon.",
+      "[1 mark] Hybridisation using a labelled VNTR probe.",
+      "[½ mark] Detection of the hybridised fragments by autoradiography."
+    ],
+    "finalAnswer": "DNA fingerprinting: isolation, digestion, electrophoresis, blotting, VNTR hybridisation, autoradiography",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q32"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-05",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Genetic code and mutations",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "You know that there are twenty different types of naturally occurring amino acids and four different types of bases in the DNA. A combination of 3 such bases code for a specific amino acid. If instead there are 96 different amino acids and 12 different bases in the DNA, then the minimum number of combination of bases required to form a codon is :",
+    "options": [
+      "6",
+      "8",
+      "2",
+      "4"
+    ],
+    "answer": "2",
+    "solutionSteps": [
+      "[1 mark] With 12 bases, a doublet gives 12² = 144 codons, enough for 96 amino acids (12¹ = 12 is not), so the codon has 2 bases."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "2",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q5"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-06",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Structure of DNA and RNA",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "The type of bond represented by the dotted line ‘– – – – –’ in a schematic polynucleotide chain is :",
+    "options": [
+      "Hydrogen bond",
+      "Peptide bond",
+      "N-glycosidic linkage",
+      "Phosphodiester bond"
+    ],
+    "answer": "N-glycosidic linkage",
+    "solutionSteps": [
+      "[1 mark] The dotted line joins the sugar (S) to the nitrogenous base (B), which is an N-glycosidic linkage."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "N-glycosidic linkage",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q6",
+    "requiresDiagram": true,
+    "diagramDescription": "schematic polynucleotide chain with phosphates (P) and sugars (S) along the backbone and each sugar joined to a base (B) by a dotted line"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-23",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "DNA fingerprinting",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Name and write two characteristics of the type of DNA that forms the basis of DNA fingerprinting technique.\n(b) Mention any two applications of this technique.",
+    "solutionSteps": [
+      "[1 mark] (a) Satellite DNA / repetitive DNA / VNTR.",
+      "[½ mark] (a) Any two characteristics: does not code for any protein / forms a large portion of the human genome.",
+      "[½ mark] (a) Second characteristic: shows a high degree of polymorphism.",
+      "[½ mark] (b) Any two applications: forensic applications / determining population and genetic diversities / paternity testing / study of evolution / tracing the path of hereditary diseases.",
+      "[½ mark] (b) Second application from the list above."
+    ],
+    "finalAnswer": "Satellite (repetitive) DNA: non-coding, abundant, highly polymorphic; used in forensics and paternity testing",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q23"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-32",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Search for genetic material and DNA as genetic material",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Stability, as one of the properties of genetic material, was very evident in one of the very early experiments in genetics. Name the scientist and describe his experiment. State the conclusion he arrived at.",
+    "solutionSteps": [
+      "[½ mark] Frederick Griffith.",
+      "[½ mark] He took two strains of Streptococcus pneumoniae and injected them into mice.",
+      "[½ mark] R strain: rough and non-virulent.",
+      "[½ mark] S strain: smooth (with a mucous coat) and virulent.",
+      "[½ mark] S strain injected: mice die; R strain injected: mice live.",
+      "[½ mark] Heat-killed S strain injected: mice live.",
+      "[½ mark] Heat-killed S strain + live R strain injected: mice die.",
+      "[½ mark] Conclusion: the R strain bacteria had been transformed by the heat-killed S strain.",
+      "[½ mark] A ‘transforming principle’ passed from the heat-killed S strain enabled the R strain to synthesise a smooth polysaccharide coat; this must be due to transfer of the genetic material.",
+      "[½ mark] Heat which killed the bacteria did not destroy some of the properties of the genetic material, which shows its stability."
+    ],
+    "finalAnswer": "Griffith's transformation experiment: heat-killed S strain transformed live R strain, showing a heat-stable transforming principle",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q32"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-06",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Structure of DNA and RNA",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "In the double helical structure of DNA molecule, the strands are :",
+    "options": [
+      "identical and complementary",
+      "identical and non-complementary",
+      "anti-parallel and complementary",
+      "anti-parallel and non-complementary"
+    ],
+    "answer": "anti-parallel and complementary",
+    "solutionSteps": [
+      "[1 mark] The two polynucleotide chains run anti-parallel and their bases pair complementarily."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "anti-parallel and complementary",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q6"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-07",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Transcription",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In a ‘transcription unit’, the ‘terminator’ is located towards the :",
+    "options": [
+      "3′ end of the template strand",
+      "5′ end of the template strand",
+      "5′ end of the coding strand",
+      "3′ end of the coding strand"
+    ],
+    "answer": "3′ end of the coding strand",
+    "solutionSteps": [
+      "[1 mark] The terminator lies towards the 3′ end (downstream) of the coding strand."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "3′ end of the coding strand",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q7"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-13",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Structure of DNA and RNA",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : RNA is unstable and can mutate at a faster rate.\nReason (R) : The presence of 2′ – OH group in every nucleotide of RNA makes it labile and easily degradable.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true: the reactive 2′-OH group makes RNA labile, catalytic and easily degradable, which explains its instability."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q13"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-23B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "DNA fingerprinting",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In case of any dispute, a very small sample of tissue or even a drop of blood can help us to determine the paternity of a child. Provide a scientific explanation to substantiate the statement.",
+    "solutionSteps": [
+      "[3 marks] DNA fingerprinting is the basis of paternity testing; DNA shows a high degree of polymorphism and these polymorphisms are inheritable (1 mark each). Alternative (½ each): isolation of DNA and amplification by PCR, digestion of DNA, separation of fragments by electrophoresis, blotting and hybridisation, detection of hybridised fragments by autoradiography, matching the bands of father and child."
+    ],
+    "finalAnswer": "PCR amplifies DNA from a tiny sample; inherited polymorphisms in the DNA fingerprint of the child are matched with the father's",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q23 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-24",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Translation",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Explain the process by which amino acid gets attached to the tRNA molecule during translation process.\n(b) How does the translation process get terminated ?\n(c) Expand ‘UTR’. Where are they located ?",
+    "solutionSteps": [
+      "[½ mark] (a) Amino acids are activated in the presence of ATP.",
+      "[½ mark] (a) They are linked to their cognate tRNA: charging (aminoacylation) of tRNA.",
+      "[1 mark] (b) When the ribosome reaches a stop codon (UAA/UAG/UGA), a release factor binds to it, terminating translation.",
+      "[½ mark] (c) UTR: untranslated regions.",
+      "[½ mark] (c) Present at both the 5′ end (before the start codon AUG) and the 3′ end (after the stop codon) of mRNA."
+    ],
+    "finalAnswer": "Aminoacylation using ATP; a release factor binds the stop codon; untranslated regions at both ends of mRNA",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q24"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-32B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Draw a schematic, self-explanatory labelled diagram of lac operon in a ‘switched on condition’.\n(ii) Why is regulation of lac operon referred to as negative regulation ?",
+    "solutionSteps": [
+      "[4 marks] (i) Diagram: lac operon in the presence of inducer, ½ mark each for: gene sequence p, i, p, o, z, y, a; repressor mRNA; transcription (lac mRNA); translation; β-galactosidase; permease; transacetylase; inducer bound to the inactive repressor.",
+      "[1 mark] (ii) The repressor binds to the operator and inhibits gene expression."
+    ],
+    "finalAnswer": "Inducer inactivates the repressor so z, y and a are expressed; negative because the repressor switches the operon off",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q32 OR",
+    "solutionFigureSpec": "The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance), lower half \"in presence of inducer\": p i p o z y a, repressor mRNA, repressor bound by inducer (inactive), lac mRNA, β-galactosidase, permease, transacetylase, labels transcription and translation."
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-02",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Structure of DNA and RNA",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A DNA fragment has 2000 nucleotides, out of which 140 are Adenine. How many bases does this DNA segment possess that have triple hydrogen bonds between them ?",
+    "options": [
+      "280",
+      "860",
+      "1720",
+      "1860"
+    ],
+    "answer": "1720",
+    "solutionSteps": [
+      "[1 mark] A = T = 140, so G + C = 2000 − 280 = 1720 bases, the ones joined by three hydrogen bonds."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "1720",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q2"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-08",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "DNA replication",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "In an experiment, E. coli is grown in a medium containing ¹⁴NH₄Cl. (¹⁴N is the light isotope of Nitrogen) followed by growing it for six generations in a medium having heavy isotope of nitrogen (¹⁵N). After six generations, their DNA was extracted and subjected to CsCl density gradient centrifugation. Identify the correct density (Light/Hybrid/Heavy) and ratio of the bands of DNA in CsCl density gradient centrifugation.",
+    "options": [
+      "Hybrid : Heavy, 1 : 16",
+      "Light : Heavy, 1 : 31",
+      "Hybrid : Heavy, 1 : 31",
+      "Light : Heavy, 1 : 05"
+    ],
+    "answer": "Hybrid : Heavy, 1 : 31",
+    "solutionSteps": [
+      "[1 mark] After 6 generations there are 64 molecules from one; 2 keep an original ¹⁴N strand (hybrid) and 62 are heavy: hybrid : heavy = 1 : 31."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Hybrid : Heavy, 1 : 31",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q8"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-13",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Transcription",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Primary transcripts in eukaryotes are subjected to splicing to remove the introns.\nReason (R) : Primary transcripts contain both exons and introns and the introns are non-functional in eukaryotes.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true: the primary transcript carries non-functional introns, which is why splicing removes them."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q13"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-19",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Genetic code and mutations",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Consider the given data of a hypothetical small portion of mRNA that codes for a functional polypeptide chain and answer the questions that follow :\nmRNA 5′ – UCAUUACCACGAUUCUUUAAAAGA – 3′\n(a) How many amino acids will be formed from the given codons, if substitution of ‘U’ by ‘C’ takes place at the 5th codon ? Explain your answer.\n(b) Write the number of amino acids that would be in the polypeptide synthesised by a similar mRNA as above, where in the fourth codon instead of ‘C’ there is ‘U’. Justify your answer.",
+    "solutionSteps": [
+      "[1 mark] (a) 8 amino acids: the code is read in triplets and the substitution does not change the number of triplets (no change in reading frame).",
+      "[1 mark] (b) 3 amino acids: the 4th codon (CGA) now reads UGA, a stop codon."
+    ],
+    "finalAnswer": "(a) 8 amino acids; (b) 3 amino acids, as the 4th codon becomes the stop codon UGA",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q19"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-32B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "“A group of genes are regulated and expressed together as a unit in lac operon.”\n(i) Explain the mechanism of switching ‘on’ of the structural genes of lac operon.\n(ii) “Regulation of ‘lac operon’ is referred to be negatively regulated.” Justify giving a reason.",
+    "solutionSteps": [
+      "[½ mark] (i) The lac operon has one regulatory gene (i) and three structural genes (z, y, a).",
+      "[½ mark] (i) The i gene codes for the repressor.",
+      "[½ mark] (i) z codes for β-galactosidase, which hydrolyses lactose into galactose and glucose.",
+      "[½ mark] (i) y codes for permease, which increases permeability of the cell to β-galactosides.",
+      "[½ mark] (i) The repressor binds to the operator and prevents RNA polymerase from transcribing the operon.",
+      "[½ mark] (i) Lactose is the inducer and regulates switching on and off.",
+      "[½ mark] (i) The inducer (lactose / allolactose) inactivates the repressor by interacting with it.",
+      "[½ mark] (i) RNA polymerase then has access to the promoter and transcription proceeds.",
+      "[1 mark] (ii) The repressor binds to the operator to inhibit gene expression, so the regulation is negative."
+    ],
+    "finalAnswer": "The inducer inactivates the repressor, so z, y and a are transcribed; negative as the repressor switches genes off",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q32 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-05",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Genome, Human and Rice Genome Projects",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Which was the last of the 24 human chromosome to be completely sequenced ?",
+    "options": [
+      "Chromosome – 1",
+      "Chromosome – 11",
+      "Chromosome – 21",
+      "Chromosome – X"
+    ],
+    "answer": "Chromosome – 1",
+    "solutionSteps": [
+      "[1 mark] The sequence of chromosome 1 was completed last, in May 2006."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Chromosome – 1",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q5"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-08",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Central Dogma",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the options has correct identification of ‘P’, ‘Q’ and ‘R’ in the illustration of ‘Central Dogma’ given below ?",
+    "options": [
+      "P – Replication, Q – rRNA, R – Transcription",
+      "P – Translation, Q – mRNA, R – Transcription",
+      "P – Replication, Q – mRNA, R – Translation",
+      "P – Transcription, Q – mRNA, R – Translation"
+    ],
+    "answer": "P – Transcription, Q – mRNA, R – Translation",
+    "solutionSteps": [
+      "[1 mark] DNA is transcribed (P) into mRNA (Q), which is translated (R) into protein."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "P – Transcription, Q – mRNA, R – Translation",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q8",
+    "requiresDiagram": true,
+    "diagramDescription": "flow drawing: DNA replication loop with DNA polymerase, then DNA to a molecule Q by step P, then Q to protein by step R"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-30",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Transcription",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following passage :\nGenerally, in eukaryotic cells the average length of a transcription unit along a DNA molecule is about 8,000 nucleotides, so the RNA product of the transcription is also that long. But it only takes about 1200 nucleotides from the above RNA product to translate average sized polypeptide of 400 Amino acids.\n(a) Name this RNA product transcribed from the DNA that subsequently translates into a polypeptide of 400 amino acids. Mention the enzyme responsible for transcribing this type of RNA from the DNA.\n(b) Name and explain the process the RNA molecule transcribed from 8000 nucleotide long DNA undergoes to be able to translate a polypeptide of 400 amino acids.\n(c) Write the number of RNA polymerases involved in the transcription of DNA in a prokaryote and eukaryotes.\nOR\n(c) Mention the difference in the site of transcription in a prokaryote and eukaryote cell.",
+    "solutionSteps": [
+      "[½ mark] (a) hnRNA (heterogeneous nuclear RNA).",
+      "[½ mark] (a) RNA polymerase II.",
+      "[½ mark] (b) Capping: methyl guanosine triphosphate is added at the 5′ end.",
+      "[½ mark] (b) Tailing: a poly-A tail is added at the 3′ end.",
+      "[½ mark] (b) Splicing: the non-coding introns are removed.",
+      "[½ mark] (b) The coding exons are joined together.",
+      "[½ mark] (c) Prokaryotes: one RNA polymerase. OR (c) In prokaryotes transcription occurs in the cytoplasm (cytosol).",
+      "[½ mark] (c) Eukaryotes: three. OR (c) In eukaryotes it occurs in the nucleus."
+    ],
+    "finalAnswer": "hnRNA by RNA polymerase II; processed by capping, tailing and splicing; 1 polymerase in prokaryotes, 3 in eukaryotes (cytoplasm versus nucleus)",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q30"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-32",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Translation",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the schematic diagram given below and answer the questions that follow :\n(i) Identify the polarity from ‘X’ to ‘X̅’ in the mRNA segment shown. Mention how many more amino acids can be added to the polypeptide that is being translated and why.\n(ii) Write the initiating codon for translation, its anticodon and the amino acid it codes for.\n(iii) Explain the charging of an adaptor molecule. Why this molecule needs to be charged ?",
+    "solutionSteps": [
+      "[½ mark] (i) X to X̅ is 5′ → 3′.",
+      "[½ mark] (i) No more amino acids will be added.",
+      "[½ mark] (i) The next (last) codon UAA is a stop codon.",
+      "[½ mark] (ii) Initiation codon AUG.",
+      "[½ mark] (ii) Anticodon UAC.",
+      "[½ mark] (ii) Amino acid methionine.",
+      "[1 mark] (iii) Amino acids are activated in the presence of ATP and linked to their cognate tRNA (adaptor molecule).",
+      "[1 mark] (iii) Charging is needed so that the activated amino acid has the energy to form a peptide bond."
+    ],
+    "finalAnswer": "5′→3′, none as UAA stops; AUG, UAC, methionine; aminoacylation gives energy for peptide bonds",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q32",
+    "requiresDiagram": true,
+    "diagramDescription": "ribosome on an mRNA running from X to X̅ with its base sequence, tRNAs, and a growing polypeptide chain"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-10",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Match the following genes of the lac operon listed in column ‘A’ with their respective products listed in column ‘B’ :\nA (Gene) | B (Products)\na. ‘i’ gene | (i) β-galactosidase\nb. ‘z’ gene | (ii) lac permease\nc. ‘a’ gene | (iii) repressor\nd. ‘y’ gene | (iv) transacetylase\nSelect the correct option (a, b, c, d) :",
+    "options": [
+      "(i) (iii) (ii) (iv)",
+      "(iii) (i) (ii) (iv)",
+      "(iii) (i) (iv) (ii)",
+      "(iii) (iv) (i) (ii)"
+    ],
+    "answer": "(iii) (i) (iv) (ii)",
+    "solutionSteps": [
+      "[1 mark] i codes for the repressor, z for β-galactosidase, a for transacetylase and y for permease."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(iii) (i) (iv) (ii)",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q10"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-12",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Transcription",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "If the sequence of nitrogen bases of the coding strand in a transcription unit is 5' – ATGAATG – 3', the sequence of bases in its RNA transcript would be",
+    "options": [
+      "5' – AUGAAUG – 3'",
+      "5' – UACUUAC – 3'",
+      "5' – CAUUCAU – 3'",
+      "5' – GUAAGUA – 3'"
+    ],
+    "answer": "5' – AUGAAUG – 3'",
+    "solutionSteps": [
+      "[1 mark] The transcript has the coding strand's sequence with U in place of T: 5′-AUGAAUG-3′."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "5' – AUGAAUG – 3'",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q12"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-21",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Structure of DNA and RNA",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "If the base adenine constitutes 31% of an isolated DNA fragment, then write what will be the expected percentage of the base cytosine in it. Explain how did you arrive at the answer given.",
+    "solutionSteps": [
+      "[½ mark] A = T and G = C (A + G = C + T).",
+      "[½ mark] If A = 31% then T = 31%, so A + T = 62%.",
+      "[½ mark] G + C = 100 − 62 = 38%.",
+      "[½ mark] C = 38 / 2 = 19%."
+    ],
+    "finalAnswer": "19%",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q21"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-26",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "DNA replication",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Why does DNA replication occur within a replication fork and not in its entire length simultaneously ?\n(b) “DNA replication is continuous and discontinuous on the two strands within the replication fork.” Explain with the help of a schematic representation.",
+    "solutionSteps": [
+      "[1 mark] (a) Replication is energetically very expensive (needs much energy), and the long strands cannot be separated along the entire length at once.",
+      "[½ mark] (b) DNA-dependent DNA polymerase polymerises only in the 5′ → 3′ direction.",
+      "[½ mark] (b) On the template with 3′ → 5′ polarity replication is continuous.",
+      "[½ mark] (b) On the template with 5′ → 3′ polarity it is discontinuous.",
+      "[½ mark] (b) Diagram: replication fork with template strands, continuous and discontinuous synthesis, polarity marked."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "High energy cost, so a fork; polymerase works 5′→3′, so one strand is continuous and the other discontinuous",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q26",
+    "solutionFigureSpec": "Replicating fork (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): template DNA (parental strands), newly synthesised strands, continuous synthesis, discontinuous synthesis, 5′ and 3′ ends."
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-27",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Transcription",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain the processing of heterogeneous nuclear RNA (hnRNA) into a fully functional mRNA in eukaryotes. Where does this processing occur in the cell ?",
+    "solutionSteps": [
+      "[½ mark] Capping: methyl guanosine triphosphate (mGppp) is added at the 5′ end.",
+      "[½ mark] Tailing: a poly-A tail is added at the 3′ end.",
+      "[½ mark] Splicing is carried out.",
+      "[½ mark] The non-coding introns are removed.",
+      "[½ mark] The coding exons are joined in a defined order.",
+      "[½ mark] Site: the nucleus."
+    ],
+    "finalAnswer": "Capping, tailing and splicing in the nucleus",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q27"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-33B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Search for genetic material and DNA as genetic material",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Why did Hershey and Chase use ‘³⁵S’ and ‘³²P’ in their experiment ? Explain.\n(ii) State the importance of (1) blending and (2) centrifugation in their experiment.\n(iii) Write the conclusion they arrived at the end of their experiment.",
+    "solutionSteps": [
+      "[½ mark] (i) ³⁵S is a component of protein.",
+      "[½ mark] (i) ³²P is a component of DNA, so they show whether DNA or protein passed from virus to bacteria.",
+      "[1 mark] (ii)(1) Blending removed the viral coats from the bacteria by agitation.",
+      "[1 mark] (ii)(2) Centrifugation separated the virus particles (coats) from the bacteria by spinning.",
+      "[2 marks] (iii) DNA is the genetic material (that passes from virus to bacteria)."
+    ],
+    "finalAnswer": "Labels for protein and DNA; blending strips coats, centrifugation separates them; DNA is the genetic material",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q33 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-05",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Genetic code and mutations",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which one of the following codons has dual function ?",
+    "options": [
+      "AUG",
+      "AUC",
+      "ACU",
+      "ACA"
+    ],
+    "answer": "AUG",
+    "solutionSteps": [
+      "[1 mark] AUG codes for methionine and also acts as the initiator codon."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "AUG",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q5"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-19",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Central Dogma",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Given below is a representation of the “Central dogma” :\nIdentify ‘A’, ‘B’ and ‘C’ in the above representation.\n(b) What does the Central dogma state in molecular biology ? Write an example where it is not applicable.",
+    "solutionSteps": [
+      "[1 mark] (a) A: replication; B: transcription; C: translation (any two earn the mark).",
+      "[½ mark] (b) Genetic information flows from DNA to RNA to protein.",
+      "[½ mark] (b) It does not apply in retroviruses such as HIV, where information flows from RNA to DNA."
+    ],
+    "finalAnswer": "Replication, transcription, translation; DNA → RNA → protein, reversed in retroviruses",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q19",
+    "requiresDiagram": true,
+    "diagramDescription": "schematic: a circular arrow ‘A’ on DNA, an arrow ‘B’ from DNA to mRNA and an arrow ‘C’ from mRNA to protein"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-24",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Translation",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Name the enzyme responsible for the transcription of tRNA.\n(b) Draw a labelled diagram of an initiator tRNA charged with its respective amino acid.\n(c) Explain the role of the initiator tRNA in initiation of protein synthesis.",
+    "solutionSteps": [
+      "[1 mark] (a) RNA polymerase III.",
+      "[1 mark] (b) Diagram: charged initiator tRNA with methionine at the 3′ end, anticodon UAC paired with the codon AUG on mRNA (½ anticodon, ½ amino acid).",
+      "[1 mark] (c) It recognises the start codon AUG and binds to the mRNA, starting translation."
+    ],
+    "finalAnswer": "RNA polymerase III; Met-tRNA with anticodon UAC; recognises AUG to start translation",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q24",
+    "solutionFigureSpec": "tRNA - the adapter molecule (NCERT Class 12 Biology, Ch 5), drawn as the charged initiator tRNA: Met at the 3′ end, 5′ end, anticodon UAC, codon AUG on mRNA."
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-32",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Absence of lactose in the culture medium affects the expression of lac operon in E. coli. Why and how ? Explain.\n(ii) Write any two ways in which the gene expression is regulated in eukaryotes.",
+    "solutionSteps": [
+      "[1 mark] (i) Lactose acts as the inducer of the operon.",
+      "[1 mark] (i) In its absence the repressor protein binds to the operator region.",
+      "[1 mark] (i) RNA polymerase is prevented from transcribing the operon.",
+      "[1 mark] (ii) At the transcriptional level: formation of the primary transcript (or its splicing) is controlled.",
+      "[1 mark] (ii) Transport of mRNA from the nucleus to the cytoplasm, or the translational level, is controlled."
+    ],
+    "finalAnswer": "Without the inducer the repressor binds the operator; regulation at transcription, processing, transport or translation",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q32"
+  },
+  {
     "id": "C12B-PYQ-2025-57-1-1-09",
     "classLevel": "12",
     "subject": "Biology",
@@ -854,6 +1985,147 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q31"
   },
   {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-09",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Genetic code and mutations",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "What would happen if in a gene encoding a polypeptide of 51 amino acids, codon present at 32 position (UAU) is mutated to UGA ?\nSelect the option that indicates the polypeptide with correct number of amino acids formed after mutation.",
+    "options": [
+      "A polypeptide of 50 amino acids will be formed.",
+      "A polypeptide of 32 amino acids will be formed.",
+      "Two polypeptides of 20 and 31 amino acids will be formed.",
+      "A polypeptide of 31 amino acids will be formed."
+    ],
+    "answer": "A polypeptide of 31 amino acids will be formed.",
+    "solutionSteps": [
+      "[1 mark] UGA is a stop codon, so translation ends after the 31st amino acid."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "A polypeptide of 31 amino acids will be formed.",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q9"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-15",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Search for genetic material and DNA as genetic material",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : DNA chemically is less reactive and structurally more stable when compared to RNA.\nReason (R) : DNA has 2′– OH group present at every nucleotide, which makes it more stable than RNA.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] The reactive 2′-OH group is in RNA, not DNA, so R is false."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q15"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-19B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Observe the diagram given below and answer the following questions.\n(i) Name the molecule ‘X’ synthesized by ‘i’ gene.\n(ii) Which one of the structural genes codes for β-galactosidase ?\n(iii) When will the transcription of this gene stop ?",
+    "solutionSteps": [
+      "[½ mark] (i) X is the repressor.",
+      "[½ mark] (ii) The z gene.",
+      "[1 mark] (iii) In the absence of lactose (the inducer)."
+    ],
+    "finalAnswer": "Repressor; z gene; stops when lactose is absent",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q19 OR",
+    "requiresDiagram": true,
+    "diagramDescription": "schematic of an operon i p o z y a with mRNA, a molecule ‘X’, an inducer and enzymes"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-24",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "DNA replication",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw a labelled schematic sketch of replication fork of DNA. Explain the role of any two enzymes involved in DNA replication.",
+    "solutionSteps": [
+      "[1 mark] Diagram: replication fork with template strands, continuous and discontinuous synthesis, newly synthesised strands and 5′, 3′ polarity (any two correct labels).",
+      "[½ mark] DNA dependent DNA polymerase.",
+      "[½ mark] It polymerises deoxyribonucleotides.",
+      "[½ mark] DNA ligase.",
+      "[½ mark] It joins the discontinuously synthesised fragments."
+    ],
+    "finalAnswer": "Fork with continuous and discontinuous strands; DNA polymerase polymerises, ligase joins fragments",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q24",
+    "solutionFigureSpec": "Replicating fork (NCERT Class 12 Biology, Ch 5): template DNA 5′ and 3′ ends, continuous synthesis, discontinuous synthesis, newly synthesised strands."
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-32B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Search for genetic material and DNA as genetic material",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) (I) Why did Hershey and Chase use ³⁵S and ³²P in their experiments ? Explain.\n(II) Write the conclusion they reached at the end of the experiment.\n(ii) Draw a clover leaf-like structure of tRNA showing the following :\n(I) Tyrosine attached to the amino acid site.\n(II) Anticodon for this amino acid in its correct site (codon for tyrosine is UAC).",
+    "solutionSteps": [
+      "[½ mark] (i)(I) Sulphur is in protein but not in DNA, so ³⁵S labels only the protein coat.",
+      "[½ mark] (i)(I) Phosphorus is in DNA but not in protein, so ³²P labels only the DNA.",
+      "[½ mark] (i)(I) Bacteria infected by ³⁵S phages did not become radioactive.",
+      "[½ mark] (i)(I) Bacteria infected by ³²P phages became radioactive.",
+      "[1 mark] (i)(II) DNA, not protein, is the genetic material.",
+      "[1 mark] (ii) Diagram: clover leaf tRNA with tyrosine attached at the 3′ amino acid acceptor end and the 5′ end shown.",
+      "[1 mark] Labels: anticodon 3′-AUG-5′ at the anticodon loop, paired with codon 5′-UAC-3′ on mRNA."
+    ],
+    "finalAnswer": "Labels for protein and DNA separately; DNA is the genetic material; tRNA with Tyr and anticodon AUG",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q32 OR",
+    "solutionFigureSpec": "tRNA - the adapter molecule (NCERT Class 12 Biology, Ch 5), drawn as a clover leaf: amino acid acceptor end with Tyr, 5′ end, anticodon loop with AUG read 3′ to 5′, mRNA codon UAC."
+  },
+  {
     "id": "C12B-PYQ-2026-57-1-1-20B",
     "classLevel": "12",
     "subject": "Biology",
@@ -1437,5 +2709,134 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "pyqSet": "57/5/1",
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q29",
     "keyNote": "Official CBSE key differs: prints that the poly-A residues are added \"in a template strand\"; they are added in a template-independent manner (NCERT)."
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-04",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Genetic code and mutations",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Select the option that has only termination codons.",
+    "options": [
+      "UAA, UGA, UAG",
+      "UAA, UUU, UGG",
+      "UAA, UAG, UAC",
+      "UUU, UCC, UGG"
+    ],
+    "answer": "UAA, UGA, UAG",
+    "solutionSteps": [
+      "[1 mark] The three stop codons are UAA, UAG and UGA."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "UAA, UGA, UAG",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q4"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-19",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Central Dogma",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the scientist who proposed the central dogma in molecular biology. Give its schematic representation.",
+    "solutionSteps": [
+      "[½ mark] Francis Crick.",
+      "[1½ marks] Diagram: DNA replicates; DNA → (transcription) → mRNA → (translation) → protein (½ for each process)."
+    ],
+    "finalAnswer": "Francis Crick; DNA (replication) → mRNA → protein",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q19",
+    "solutionFigureSpec": "Central dogma (NCERT Class 12 Biology, Ch 5): replication loop on DNA, transcription to mRNA, translation to protein."
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-19B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Search for genetic material and DNA as genetic material",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Write four criteria to be fulfilled by a molecule to act as a genetic material.",
+    "solutionSteps": [
+      "[½ mark] It should be able to generate its replica (replication).",
+      "[½ mark] It should be chemically and structurally stable.",
+      "[½ mark] It should provide scope for slow changes (mutation) needed for evolution.",
+      "[½ mark] It should be able to express itself as Mendelian characters."
+    ],
+    "finalAnswer": "Replication, stability, scope for mutation, expression as characters",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q19 OR"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-32",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Translation",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) How and why is charging of tRNA essential in the process of translation ?\n(ii) State the function of ribosome as a catalyst in translation in bacteria.\n(iii) Explain the process of binding of ribosomal units to mRNA during protein synthesis.\n(iv) Where are untranslated regions located in mRNA ? Mention their role.",
+    "solutionSteps": [
+      "[1 mark] (i) Amino acids are activated in the presence of ATP and linked to their cognate tRNA.",
+      "[1 mark] (i) This is needed because a peptide bond between two charged tRNAs brought close together is energetically favoured.",
+      "[1 mark] (ii) It catalyses the formation of the peptide bond.",
+      "[½ mark] (iii) The small subunit binds the mRNA at the start codon AUG, recognised by the initiator tRNA.",
+      "[½ mark] (iii) The large subunit’s two sites then hold the amino acids close for peptide bond formation.",
+      "[½ mark] (iv) At the 5′ end before the start codon and at the 3′ end after the stop codon.",
+      "[½ mark] (iv) They are required for efficient translation."
+    ],
+    "finalAnswer": "Charging with ATP; ribozyme forms peptide bonds; small subunit binds at AUG; UTRs at both ends aid efficiency",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q32"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-32B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-molecular-basis-of-inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) State the arrangement of different genes, that in bacteria is referred to as ‘operon’.\n(ii) Draw a schematic labelled illustration of lac operon in a switched on state.\n(iii) Describe the role of lactose in lac operon.",
+    "solutionSteps": [
+      "[1 mark] (i) A regulatory gene, a promoter, an operator and the structural genes arranged together.",
+      "[3 marks] (ii) Diagram: lac operon switched on: p i p o z y a, repressor mRNA and repressor, inducer inactivating the repressor, lac mRNA, β-galactosidase, permease, transacetylase (½ for each of six labelled points).",
+      "[1 mark] (iii) Lactose is the inducer: it inactivates the repressor."
+    ],
+    "finalAnswer": "Regulator, promoter, operator, structural genes; switched-on operon; lactose inactivates the repressor",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q32 OR",
+    "solutionFigureSpec": "The lac operon in presence of inducer (NCERT Class 12 Biology, Ch 5): p i p o z y a, repressor, inducer, lac mRNA, β-galactosidase, permease, transacetylase."
   }
 ];

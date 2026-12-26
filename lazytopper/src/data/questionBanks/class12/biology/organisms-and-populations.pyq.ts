@@ -5,6 +5,533 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_ORGANISMS_AND_POPULATIONS_PYQ: C12BRow[] = [
   {
+    "id": "C12B-PYQ-2023-57-1-1-03",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population attributes: birth rate, death rate and age distribution",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "The status of the human population reflected in the human age pyramid given below is :",
+    "options": [
+      "Declining population",
+      "Stable population",
+      "Expanding population",
+      "Extinct population"
+    ],
+    "answer": "Declining population",
+    "solutionSteps": [
+      "[1 mark] The pre-reproductive group is smaller than the reproductive group, so the population is declining."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Declining population",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q3",
+    "requiresDiagram": true,
+    "diagramDescription": "age pyramid with bars for Pre-Reproductive, Reproductive and Post-Reproductive groups"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-14",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: mutualism",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A cattle egret and grazing cattle in close association is a classic example of commensalism.\nReason (R) : As grazing cattle move through the field, they stir up and flush out insects from the vegetation that otherwise might be difficult for egrets to find and catch.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true: the egret gains flushed insects while the cattle are unaffected, which is commensalism."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q14"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-09",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: parasitism",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Identify the option that does not exhibit a parasitic relationship.",
+    "options": [
+      "Head lice in humans",
+      "Cuscuta on a mango tree",
+      "Female Anopheles",
+      "Ticks on dogs"
+    ],
+    "answer": "Female Anopheles",
+    "solutionSteps": [
+      "[1 mark] The female Anopheles only takes a blood meal for its eggs and is not considered a parasite."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Female Anopheles",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q9"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-16",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: mutualism",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The Mediterranean orchid Ophrys uses sexual deceit to get pollinated by a species of bee.\nReason (R) : The female bee changes its colour depending on the temperature of the area.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] Ophrys resembles the female bee and is pollinated by pseudocopulation; the female bee does not change colour with temperature."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q16"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-28",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: parasitism",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain the following population interactions with the help of one example each :\n(a) Brood Parasitism\n(b) Co-evolution of mutualists",
+    "solutionSteps": [
+      "[½ mark] (a) The parasitic bird lays eggs resembling those of the host in the host bird’s nest and lets the host hatch them.",
+      "[1 mark] (a) Example: the cuckoo (koel) lays its eggs in the nest of the crow.",
+      "[½ mark] (b) Evolution of one species is tightly linked with the evolution of the other.",
+      "[1 mark] (b) Example: plant and pollinator, such as the fig and its wasp."
+    ],
+    "finalAnswer": "Cuckoo eggs in a crow’s nest; fig and wasp co-evolve",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q28"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-05",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: mutualism",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "A Tight one-to-one relationship between many species of fig tree and certain wasps is an example of -",
+    "options": [
+      "Commensalism",
+      "Parasitism",
+      "Amensalism",
+      "Mutualism"
+    ],
+    "answer": "Mutualism",
+    "solutionSteps": [
+      "[1 mark] The fig and its wasp both benefit and have co-evolved: mutualism."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Mutualism",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q5"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-11",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population attributes: birth rate, death rate and age distribution",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Important attributes belonging to a population but not to an individual are :\n(i) Birth rate and death rate\n(ii) Male and female\n(iii) Birth and death\n(iv) Sex-ratio\nSelect the correct option from the given options :",
+    "options": [
+      "(i) only",
+      "(ii) only",
+      "(ii) and (iii)",
+      "(i) and (iv)"
+    ],
+    "answer": "(i) and (iv)",
+    "solutionSteps": [
+      "[1 mark] An individual is born, dies and is male or female; only a population has birth and death rates and a sex ratio."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(i) and (iv)",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q11"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-18",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: predation",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "“Cattle and goats do not browse the Calotropis plant.” Justify the statement giving reasons.",
+    "solutionSteps": [
+      "[1 mark] Calotropis produces highly poisonous substances.",
+      "[1 mark] These are cardiac glycosides, a chemical defence that keeps cattle and goats from browsing the plant."
+    ],
+    "finalAnswer": "Calotropis defends itself with poisonous cardiac glycosides",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q18"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-28",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: predation",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Predation is referred to as a detrimental interaction. Explain any three positive roles, supported by an example each, that a predator plays in an ecosystem.",
+    "solutionSteps": [
+      "[1 mark] Predators are conduits for energy transfer across trophic levels, e.g. in grass → goat → lion the lion transfers the energy fixed by plants.",
+      "[1 mark] Predators keep prey populations under control, e.g. a cactus-feeding moth controlled the spread of the prickly pear cactus.",
+      "[1 mark] Predators maintain species diversity by reducing competition among prey species, e.g. removal of the starfish Pisaster led to extinction of more than 10 invertebrate species."
+    ],
+    "finalAnswer": "Energy transfer, control of prey populations (prickly pear moth), maintenance of diversity (Pisaster)",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q28"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-12",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population growth",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "The population growth curve applicable for a population growing in a geometric fashion, when the resources are not limiting in the habitat will be :",
+    "options": [
+      "Graph of population density against time: a horizontal line",
+      "Graph of population density against time: a straight line rising from the origin",
+      "Graph of population density against time: a curve rising more and more steeply",
+      "Graph of population density against time: a curve that rises and then levels off"
+    ],
+    "answer": "Graph of population density against time: a curve rising more and more steeply",
+    "solutionSteps": [
+      "[1 mark] With unlimited resources growth is geometric (exponential), giving a J-shaped curve."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Graph of population density against time: a curve rising more and more steeply",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q12",
+    "requiresDiagram": true,
+    "diagramDescription": "four graphs, (A) to (D), of population density against time with differently shaped lines"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-28",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: mutualism",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Describe how fig tree and wasp relationship is a spectacular example of mutualism.",
+    "solutionSteps": [
+      "[1 mark] The female wasp uses the fruit as an oviposition (egg-laying) site.",
+      "[1 mark] It uses the developing seeds within the fruit to nourish its larvae.",
+      "[1 mark] The wasp pollinates the fig inflorescence while searching for suitable egg-laying sites."
+    ],
+    "finalAnswer": "The fig gives the wasp an egg-laying site and food for larvae; the wasp pollinates the fig",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q28"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-30",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population attributes: birth rate, death rate and age distribution",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the figures given below that depict the comparative age distribution of human populations in Sweden and Rwanda. (International Data Base 2003) and answer the questions that follow :\n(a) What can be inferred from the very broad base of Rwanda’s age pyramid ? Support your answer with the data provided in the figure.\n(b) Sweden has an age distribution that is approximately of the same width near its base as at the apex. What does this indicate ?\n(c) Name the type of age pyramid shown above for Sweden.\nOR\n(c) Name the type of age pyramid shown above for Rwanda.",
+    "solutionSteps": [
+      "[1 mark] (a) Rwanda has a rapidly growing (expanding) population / population explosion.",
+      "[1 mark] (a) A large number of individuals are in the pre-reproductive age group (for example 0–4 years: 8.2% males and 8.2% females).",
+      "[1 mark] (b) The numbers of individuals in the pre-reproductive and post-reproductive age groups are the same.",
+      "[1 mark] (c) Declining age pyramid. OR (c) Expanding age pyramid."
+    ],
+    "finalAnswer": "Rwanda is rapidly growing, with many pre-reproductive individuals; Sweden declining (scheme), Rwanda expanding",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "two age pyramids, Sweden and Rwanda, giving the percentage of males and females in each five-year age group from 0-4 to 85+",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-13",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: mutualism",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A given fig species can be pollinated only by its partner’ wasp.\nReason (R) : The wasp pollinates the fig inflorescence while searching for suitable egg laying sites.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true: the fig and its wasp have co-evolved, and pollination happens as the partner wasp looks for egg-laying sites."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q13"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-20B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: parasitism",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain Brood parasitism with the help of a suitable example.",
+    "solutionSteps": [
+      "[1 mark] Brood parasitism: the parasitic bird lays its eggs in the nest of a host bird and lets the host incubate them.",
+      "[½ mark] Example: the cuckoo lays its eggs in the crow's nest.",
+      "[½ mark] The cuckoo's egg resembles the crow's in size and colour, reducing the chance of its being detected and ejected."
+    ],
+    "finalAnswer": "A bird lays eggs in another's nest for it to incubate, e.g. cuckoo and crow",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q20 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-29",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population growth",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Populations evolve to maximise their reproductive fitness in the habitat in which they live. Ecologists suggest, the life history of organisms have evolved in relations to the constraints imposed by the biotic and abiotic components of the habitat in which they live. This gets reflected in the population growth pattern of all organisms including humans.\nStudy the population growth curves shown in the given graph and answer the questions that follow :\n(a) Identify the growth curves ‘A’ and ‘B’.\n(b) Mention what does the dotted line in the graph indicate and state its importance also.\nOR\n(b) Growth curve ‘B’ shows a different pattern from that of growth curve ‘A’. Justify giving one reason.\n(c) (i) Which one of the two curves is more “realistic” and why ?\n(ii) Which one of the two curves is relevant in present days with respect to human population in our country and why ?",
+    "solutionSteps": [
+      "[½ mark] (a) A: exponential (J-shaped) growth curve.",
+      "[½ mark] (a) B: logistic (S-shaped / sigmoid) growth curve.",
+      "[½ mark] (b) The line represents the carrying capacity (K). OR (b) B forms when resources (food and space) are limited, with environmental checks.",
+      "[½ mark] (b) It is the maximum possible number beyond which no growth of population is observed. OR (b) A forms when resources are unlimited, with no environmental checks.",
+      "[½ mark] (c)(i) B, the logistic curve.",
+      "[½ mark] (c)(i) Resources in nature are never infinite.",
+      "[½ mark] (c)(ii) The J-shaped (exponential) curve.",
+      "[½ mark] (c)(ii) The population is continuously growing."
+    ],
+    "finalAnswer": "A exponential, B logistic; K = carrying capacity; B is realistic; A fits our still growing population",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "graph of population density (N) against time with curves ‘A’ and ‘B’, their growth equations, and a dotted horizontal line marked K"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-19",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population growth",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Observe the population growth curve and answer the questions given below :\n(a) State the conditions under which growth curve ‘A’ and growth curve ‘B’ plotted in the graph are possible.\n(b) Mention what does ‘K’ in the graph represent.",
+    "solutionSteps": [
+      "[½ mark] (a) A: unlimited resources (food and space) / limited competition / no environmental resistance.",
+      "[½ mark] (a) B: limited resources / more competition / presence of environmental resistance.",
+      "[1 mark] (b) K is the carrying capacity: the maximum number of individuals of a population a habitat can accommodate."
+    ],
+    "finalAnswer": "A with unlimited resources, B with limited; K is carrying capacity",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q19",
+    "requiresDiagram": true,
+    "diagramDescription": "graph of population density (N) against time with curves A and B, their growth equations, and a dotted horizontal line marked K"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-12",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: competition",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The population interaction where one species is harmed and the other is unaffected is :",
+    "options": [
+      "Amensalism",
+      "Commensalism",
+      "Parasitism",
+      "Predation"
+    ],
+    "answer": "Amensalism",
+    "solutionSteps": [
+      "[1 mark] In amensalism one species is harmed and the other is unaffected."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Amensalism",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q12"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-21",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: mutualism",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Comment on the interaction between a fig tree and wasp. Mention the phenomenon that operates in their relationship.",
+    "solutionSteps": [
+      "[½ mark] The fig and the wasp show mutualism.",
+      "[½ mark] The female wasp uses the fig fruit to lay eggs and its larvae feed on some developing seeds.",
+      "[½ mark] In return the wasp pollinates the fig inflorescence.",
+      "[½ mark] The phenomenon operating is co-evolution."
+    ],
+    "finalAnswer": "Mutualism: egg laying site and food for pollination; co-evolution",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q21"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-21B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: parasitism",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain “brood parasitism” with the help of an example.",
+    "solutionSteps": [
+      "[1 mark] In brood parasitism the parasitic bird lays its eggs in the nest of a host bird and lets the host incubate them.",
+      "[1 mark] Example: the cuckoo (koel) lays eggs resembling the host’s eggs in size and colour in the nest of the crow."
+    ],
+    "finalAnswer": "Eggs laid in a host’s nest; koel and crow",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q21 OR"
+  },
+  {
     "id": "C12B-PYQ-2025-57-1-1-30",
     "classLevel": "12",
     "subject": "Biology",
@@ -278,6 +805,63 @@ export const C12B_ORGANISMS_AND_POPULATIONS_PYQ: C12BRow[] = [
     "solutionFigureSpec": "NCERT Class 12 Biology, Chapter 11, figure of population growth curve: exponential J-shaped and logistic S-shaped curves with asymptote K."
   },
   {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-16",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: competition",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Competition is a type of interspecific interaction between two or more species when the resources necessary for them are limited and adversely affect them.\nReason (R) : Special adaptation may allow the competing species to coexist in the same geographical area.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true, but coexistence does not explain the definition of competition."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q16"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-27",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: mutualism",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) How does the Mediterranean orchid ‘Ophyrs’ ensure its pollination by bees without offering any floral rewards ?\n(b) Name the type of interaction seen in each of following examples :\n(i) Ascaris worms living in the intestine of humans.\n(ii) Clown fish living amongst the tentacles of sea anemone.",
+    "solutionSteps": [
+      "[½ mark] (a) Ophrys uses sexual deceit.",
+      "[½ mark] (a) One petal resembles a female bee in size, colour and markings.",
+      "[½ mark] (a) The male bee pseudocopulates with it and gets dusted with pollen.",
+      "[½ mark] (a) When it pseudocopulates with another flower, it transfers the pollen.",
+      "[½ mark] (b)(i) Parasitism.",
+      "[½ mark] (b)(ii) Commensalism."
+    ],
+    "finalAnswer": "Sexual deceit and pseudocopulation; (i) parasitism (ii) commensalism",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q27"
+  },
+  {
     "id": "C12B-PYQ-2026-57-1-1-29",
     "classLevel": "12",
     "subject": "Biology",
@@ -477,5 +1061,60 @@ export const C12B_ORGANISMS_AND_POPULATIONS_PYQ: C12BRow[] = [
     "pyqYear": "2026",
     "pyqSet": "57/5/1",
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q27"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-10",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population growth",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "If a new habitat is being colonized, out of the four processes affecting population growth, which are the two factors that contribute to an increase in population density ?\n(i) Immigration\n(ii) Natality\n(iii) Emigration\n(iv) Mortality\nOptions :",
+    "options": [
+      "(i) and (ii)",
+      "(ii) and (iii)",
+      "(iii) and (iv)",
+      "(i) and (iv)"
+    ],
+    "answer": "(i) and (ii)",
+    "solutionSteps": [
+      "[1 mark] Immigration and natality add individuals; emigration and mortality remove them."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(i) and (ii)",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q10"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-27",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-organisms-and-populations",
+    "subtopic": "Population interactions: mutualism",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Name the type of interaction seen in each of the following examples.\n(i) An orchid growing on branch of mango tree\n(ii) Wasp pollinating fig inflorescence\n(b) Also explain the above interactions shown by (i) and (ii).",
+    "solutionSteps": [
+      "[1 mark] (a)(i) Commensalism.",
+      "[1 mark] (a)(ii) Mutualism.",
+      "[½ mark] (b)(i) One species benefits and the other is neither benefited nor harmed: the orchid grows as an epiphyte while the mango is unaffected.",
+      "[½ mark] (b)(ii) Both benefit: the wasp pollinates the fig, and the fig gives an egg laying site and developing seeds as food for the larvae."
+    ],
+    "finalAnswer": "(i) commensalism (ii) mutualism",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q27"
   }
 ];

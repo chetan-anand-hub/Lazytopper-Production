@@ -5,6 +5,591 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_REPRODUCTIVE_HEALTH_PYQ: C12BRow[] = [
   {
+    "id": "C12B-PYQ-2023-57-1-1-09",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Birth control: need and methods, contraception",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Given below are two columns. In Column I the names of four contraceptive devices are given and in Column II the modes of action of the contraceptives are given. Select the option where the contraceptive devices are correctly matched with their respective modes of action.\nColumn I (Contraceptive devices) | Column II (Modes of action)\nP. Lippes loop | i. Inhibition of ovulation\nQ. Multiload 375 | ii. Phagocytosis of sperms in uterus\nR. Subcutaneous Norplant | iii. Causes thickening of cervical mucous\nS. Saheli | iv. Makes cervix hostile to sperms",
+    "options": [
+      "P-ii, Q-iv, R-iii, S-i",
+      "P-i, Q-ii, R-iii, S-iv",
+      "P-iii, Q-i, R-iv, S-ii",
+      "P-iv, Q-iii, R-ii, S-i"
+    ],
+    "answer": "P-ii, Q-iv, R-iii, S-i",
+    "solutionSteps": [
+      "[1 mark] Lippes loop increases phagocytosis of sperms, Norplant thickens cervical mucus and Saheli inhibits ovulation, which leaves Multiload 375 with making the cervix hostile to sperms."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "P-ii, Q-iv, R-iii, S-i",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q9",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-28",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Infertility and assisted reproductive technologies",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Expand the abbreviations given below, used for different modes of assisted reproductive technologies :\n(1) ZIFT\n(2) ICSI\n(3) IUT\n(4) GIFT\n(ii) Which one of them cannot be considered as a procedure of IVF ? Give reasons in support of your answer.",
+    "solutionSteps": [
+      "[½ mark] (i)(1) ZIFT: zygote intrafallopian transfer.",
+      "[½ mark] (i)(2) ICSI: intracytoplasmic sperm injection.",
+      "[½ mark] (i)(3) IUT: intra-uterine transfer.",
+      "[½ mark] (i)(4) GIFT: gamete intrafallopian transfer.",
+      "[½ mark] (ii) GIFT.",
+      "[½ mark] (ii) Fertilisation and development take place in the fallopian tube (in vivo), whereas IVF fertilises outside the body and transfers the zygote or embryo."
+    ],
+    "finalAnswer": "ZIFT, ICSI, IUT, GIFT expanded; GIFT, as fertilisation is in vivo",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q28"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-04",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Birth control: need and methods, contraception",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A human male decides to adopt a surgical method for contraception. Identify the point in the diagram where a cut would be made and tied.",
+    "options": [
+      "Point S",
+      "Point R",
+      "Point Q",
+      "Point P"
+    ],
+    "answer": "Point Q",
+    "solutionSteps": [
+      "[1 mark] In vasectomy a small part of the vas deferens is removed or tied; point Q marks the vas deferens."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Point Q",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q4",
+    "requiresDiagram": true,
+    "diagramDescription": "diagram of the male reproductive system with points P, Q, R, S and T marked"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-23",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Infertility and assisted reproductive technologies",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Expand and explain the following techniques used in the ‘Test Tube Baby’ programme :\n(a) GIFT\n(b) ZIFT\n(c) IUI",
+    "solutionSteps": [
+      "[½ mark] (a) Gamete Intra Fallopian Transfer.",
+      "[½ mark] (a) An ovum collected from a donor is transferred into the fallopian tube of another female who cannot produce one but can provide a suitable environment for fertilisation and development.",
+      "[½ mark] (b) Zygote Intra Fallopian Transfer.",
+      "[½ mark] (b) The zygote or early embryo with up to 8 blastomeres is transferred into the fallopian tube.",
+      "[½ mark] (c) Intra Uterine Insemination.",
+      "[½ mark] (c) Semen collected from the husband or a healthy donor is artificially introduced into the vagina or uterus of the female."
+    ],
+    "finalAnswer": "GIFT: ovum into fallopian tube; ZIFT: zygote or early embryo into fallopian tube; IUI: semen into the uterus",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q23"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-02",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Infertility and assisted reproductive technologies",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Given below are Column A with a list of certain Assisted Reproductive Technologies (ART) and in Column B the procedures followed during ART :\nColumn A (Names of ART) | Column B (Procedures)\n(A) GIFT | (i) Transfer of ovum from a donor into the fallopian tube of another female.\n(B) ICSI | (ii) Transfer of semen from the donor into the vagina of the female.\n(C) ZIFT | (iii) Injecting sperms directly into the ovum.\n(D) IUI | (iv) Transfer of early embryos into the fallopian tube.\nChoose the option where ART correctly matches with the procedure.",
+    "options": [
+      "(A)-(i), (B)-(ii), (C)-(iii), (D)-(iv)",
+      "(A)-(iv), (B)-(i), (C)-(ii), (D)-(iii)",
+      "(A)-(iv), (B)-(iii), (C)-(i), (D)-(ii)",
+      "(A)-(i), (B)-(iii), (C)-(iv), (D)-(ii)"
+    ],
+    "answer": "(A)-(i), (B)-(iii), (C)-(iv), (D)-(ii)",
+    "solutionSteps": [
+      "[1 mark] GIFT transfers a donor ovum into the tube, ICSI injects a sperm into the ovum, ZIFT transfers the early embryo into the tube and IUI introduces semen into the female tract."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(A)-(i), (B)-(iii), (C)-(iv), (D)-(ii)",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q2",
+    "alsoIn": [
+      "CBSE Compartment 2025 · 57/S/1 · Q10"
+    ]
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-13",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Amniocentesis",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Determining the sex of an unborn child followed by MTP is an illegal practice.\nReason (R) : Amniocentesis is a practice to test the presence of genetic disorders also.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true, but that amniocentesis also tests genetic disorders does not explain why sex determination followed by MTP is illegal."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q13",
+    "alsoIn": [
+      "CBSE Compartment 2026 · 57/7/1 · Q14"
+    ]
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-22",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Birth control: need and methods, contraception",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Name and explain a surgical contraceptive method that can be adopted by the male partner of a couple.",
+    "solutionSteps": [
+      "[1 mark] Vasectomy.",
+      "[1 mark] A small part of the vas deferens is removed or tied up through a small incision on the scrotum.",
+      "[1 mark] This blocks the transport of sperms, preventing conception."
+    ],
+    "finalAnswer": "Vasectomy: the vas deferens is cut or tied so sperms are not transported",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q22"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-03",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Birth control: need and methods, contraception",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The periodic abstinence by a couple for family planning should be from :",
+    "options": [
+      "Day 5 to 10 of menstrual cycle",
+      "Day 13 to 15 of menstrual cycle",
+      "Day 10 to 17 of menstrual cycle",
+      "Day 16 to 20 of menstrual cycle"
+    ],
+    "answer": "Day 10 to 17 of menstrual cycle",
+    "solutionSteps": [
+      "[1 mark] Ovulation is expected from day 10 to day 17 (fertile period), so coitus is avoided then."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Day 10 to 17 of menstrual cycle",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q3"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-13",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Infertility and assisted reproductive technologies",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The laws of our country permit legal adoption and it is as yet, one of the best methods for childless couples looking for parenthood.\nReason (R) : Emotional, religious and social factors are no deterrents to the legal adoption of orphaned and destitute children in India.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true; R is false because emotional, religious and social factors are deterrents to legal adoption."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q13"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-19",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Infertility and assisted reproductive technologies",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Write the basic steps followed in the Assisted Reproductive Technologies (ART) programme to help childless couples. Why is it also known as test tube baby programme ?",
+    "solutionSteps": [
+      "[½ mark] Ova from the wife or a female donor and sperm from the husband or a male donor are collected.",
+      "[½ mark] They are induced to form a zygote under simulated conditions in the laboratory (in vitro, outside the body).",
+      "[½ mark] The zygote or embryo is transferred into the female body for development.",
+      "[½ mark] It is called the test tube baby programme because the initial process is carried out in the laboratory (in vitro)."
+    ],
+    "finalAnswer": "Gametes collected, fertilised in vitro, zygote/embryo transferred; called so as fertilisation is outside the body",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q19"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-22",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Birth control: need and methods, contraception",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain the mode of action of contraceptive pills taken by human females. Mention the schedule to be followed for effective outcome.",
+    "solutionSteps": [
+      "[½ mark] The pills contain progestogens or progestogen–estrogen combinations.",
+      "[½ mark] They inhibit ovulation.",
+      "[½ mark] They inhibit implantation.",
+      "[½ mark] They alter the quality of cervical mucus to prevent or retard entry of sperms.",
+      "[½ mark] Pills have to be taken daily for 21 days, starting within the first five days of the menstrual cycle.",
+      "[½ mark] After a gap of 7 days it is repeated in the same pattern till the female desires to prevent conception."
+    ],
+    "finalAnswer": "Progestogen(-estrogen) pills stop ovulation and implantation and thicken cervical mucus; daily for 21 days from within day 1-5, 7-day gap",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q22"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-17",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Birth control: need and methods, contraception",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Name any two copper releasing intra-uterine devices. State two reasons that make them effective contraceptives.",
+    "solutionSteps": [
+      "[½ mark] Any one of CuT / Cu7 / Multiload 375.",
+      "[½ mark] A second from the same list.",
+      "[½ mark] Cu ions released from the IUD suppress sperm motility / reduce the fertilising capacity of sperms / increase phagocytosis of sperms (first reason).",
+      "[½ mark] A second reason from the same list."
+    ],
+    "finalAnswer": "CuT and Multiload 375; Cu ions suppress sperm motility and fertilising capacity, and phagocytosis of sperms increases",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q17"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-22",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Infertility and assisted reproductive technologies",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Why is “in vitro fertilization (IVF)” so named ? State its importance.\n(b) Distinguish between GIFT and ZIFT.",
+    "solutionSteps": [
+      "[1 mark] (a) IVF is fertilisation outside the body in almost similar conditions as that in the body.",
+      "[1 mark] (a) It helps infertile couples to enjoy parenthood.",
+      "[1 mark] (b) GIFT: transfer of an ovum collected from a donor into the fallopian tube of another female who cannot produce one but can provide a suitable environment for fertilisation. ZIFT: transfer of the zygote or early embryo (up to 8 blastomeres) into the fallopian tube."
+    ],
+    "finalAnswer": "Fertilisation outside the body, helping childless couples; GIFT transfers a gamete (ovum), ZIFT a zygote or early embryo into the fallopian tube",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q22"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-17",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Birth control: need and methods, contraception",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Oral contraceptives are widely accepted for controlling the increasing rate of population. Name the two important components of oral contraceptives. Why is ‘Saheli’ considered a preferred contraceptive by women ?",
+    "solutionSteps": [
+      "[½ mark] Progestogens.",
+      "[½ mark] Progestogen–estrogen combinations (estrogen).",
+      "[1 mark] Saheli is a non-steroidal ‘once a week’ pill with very few side effects and high contraceptive value; it is easily available and cheaper (any one)."
+    ],
+    "finalAnswer": "Progestogen and estrogen; Saheli is a non-steroidal once-a-week pill with few side effects",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q17"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-23",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Infertility and assisted reproductive technologies",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain the IUI and IUT methods of assisted reproductive technologies.",
+    "solutionSteps": [
+      "[½ mark] IUI: intra-uterine insemination.",
+      "[1 mark] The semen collected from the husband or a healthy donor is artificially introduced into the vagina or uterus of the female.",
+      "[½ mark] IUT: intra-uterine transfer.",
+      "[1 mark] The embryo with more than 8 blastomeres is transferred into the uterus of the female."
+    ],
+    "finalAnswer": "IUI places semen in the female tract; IUT transfers an embryo of more than 8 blastomeres into the uterus",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q23"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-03",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Birth control: need and methods, contraception",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Study the table given below :\nContraceptive / Contraceptive Method | Mode of Action\nA. The pill | I. Prevent sperm reaching cervix\nB. Condom | II. Prevent implantation\nC. Vasectomy | III. Inhibits ovulation\nD. Copper-T | IV. Semen contains no sperm\nSelect the option where contraceptive/contraceptive method are correctly matched with their mode of action.",
+    "options": [
+      "A – III, B – II, C – I, D – IV",
+      "A – II, B – III, C – I, D – IV",
+      "A – III, B – I, C – IV, D – II",
+      "A – IV, B – III, C – II, D – I"
+    ],
+    "answer": "A – III, B – I, C – IV, D – II",
+    "solutionSteps": [
+      "[1 mark] The pill inhibits ovulation, the condom keeps sperm from the cervix and vasectomy leaves semen without sperm, which leaves the Copper-T with preventing implantation."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "A – III, B – I, C – IV, D – II",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q3"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-18",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Need for reproductive health and prevention of sexually transmitted diseases",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Intensely lactating mothers generally do not conceive. Why ?\n(b) Our government has intentionally imposed strict conditions for MTP. Why ?",
+    "solutionSteps": [
+      "[1 mark] (a) There is no ovulation, so no menstrual cycle, during intense lactation (lactational amenorrhea).",
+      "[1 mark] (b) Most MTPs are performed illegally by quacks and are unsafe / to prevent female foeticide."
+    ],
+    "finalAnswer": "Lactational amenorrhea; to stop unsafe MTPs and female foeticide",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q18"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-03",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Infertility and assisted reproductive technologies",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Observe the schematic representation of assisted reproductive technology given below :\nIdentify the most appropriate technique depicted in the above diagram.",
+    "options": [
+      "IUT",
+      "IUI",
+      "ICSI",
+      "ZIFT"
+    ],
+    "answer": "ICSI",
+    "solutionSteps": [
+      "[1 mark] A sperm injected directly into the cytoplasm of the ovum is intracytoplasmic sperm injection (ICSI)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "ICSI",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q3",
+    "requiresDiagram": true,
+    "diagramDescription": "schematic of an egg held by a holding tool while a fine needle enters it, with labels"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-17B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Amniocentesis",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Mention one advantage and one disadvantage of amniocentesis.",
+    "solutionSteps": [
+      "[1 mark] Advantage (any one): it diagnoses chromosomal abnormalities or genetic disorders in the foetus, such as Down's syndrome, haemophilia or sickle-cell anaemia / it helps determine the survivability of the foetus.",
+      "[1 mark] Disadvantage: it is used to determine the sex of the foetus, which may lead to female foeticide."
+    ],
+    "finalAnswer": "Detects genetic disorders; misused for sex determination",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q17 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-03",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Amniocentesis",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Amniocentesis is a technique that is used to :",
+    "options": [
+      "determine any disease of the heart",
+      "determine any genetic disorder of the foetus",
+      "determine any disorder of the brain",
+      "detect any abnormality in the bone formation"
+    ],
+    "answer": "determine any genetic disorder of the foetus",
+    "solutionSteps": [
+      "[1 mark] Amniocentesis analyses foetal cells and dissolved substances in amniotic fluid to detect genetic disorders of the foetus."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "determine any genetic disorder of the foetus",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q3"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-13",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Birth control: need and methods, contraception",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Periodic abstinence is a method in which couples avoid coitus from day 10 to 17 of menstrual cycle.\nReason (R) : Periodic abstinence has limited effectiveness because menstrual cycles are not always regular.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both statements are true, but the limited effectiveness does not explain what the method is."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q13"
+  },
+  {
     "id": "C12B-PYQ-2025-57-1-1-13",
     "classLevel": "12",
     "subject": "Biology",
@@ -331,6 +916,29 @@ export const C12B_REPRODUCTIVE_HEALTH_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q22"
   },
   {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-22",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Birth control: need and methods, contraception",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A woman has certain queries as listed below, before starting with contraceptive pills. Answer them.\n(a) What do contraceptive pills contain ? Why are they considered as contraceptives ?\n(b) What schedule should be followed for taking these pills ?",
+    "solutionSteps": [
+      "[1 mark] (a) They contain a progestogen or a progestogen-estrogen combination.",
+      "[1 mark] (a) They inhibit ovulation and implantation and alter cervical mucus to stop or slow the entry of sperms, preventing pregnancy.",
+      "[1 mark] (b) Daily for 21 days starting within the first five days of the menstrual cycle, repeated after a gap of 7 days (Saheli is taken once a week)."
+    ],
+    "finalAnswer": "Progestogen (with estrogen); block ovulation, implantation and sperm entry; 21 days with a 7-day gap",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q22"
+  },
+  {
     "id": "C12B-PYQ-2026-57-1-1-31B",
     "classLevel": "12",
     "subject": "Biology",
@@ -488,7 +1096,10 @@ export const C12B_REPRODUCTIVE_HEALTH_PYQ: C12BRow[] = [
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "57/4/1",
-    "sourcePaper": "CBSE Board 2026 · 57/4/1 · Q17"
+    "sourcePaper": "CBSE Board 2026 · 57/4/1 · Q17",
+    "alsoIn": [
+      "CBSE Compartment 2024 · 57/S/1 · Q18"
+    ]
   },
   {
     "id": "C12B-PYQ-2026-57-5-1-18",
@@ -511,5 +1122,27 @@ export const C12B_REPRODUCTIVE_HEALTH_PYQ: C12BRow[] = [
     "pyqYear": "2026",
     "pyqSet": "57/5/1",
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q18"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-18",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-reproductive-health",
+    "subtopic": "Infertility and assisted reproductive technologies",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "How can childless couples get help by the following assisted reproductive technologies ?\n(a) GIFT\n(b) ICSI",
+    "solutionSteps": [
+      "[1 mark] (a) Gamete Intra Fallopian Transfer: an ovum from a donor is transferred into the fallopian tube of a female who cannot produce one but can provide the environment for fertilisation and development.",
+      "[1 mark] (b) Intra Cytoplasmic Sperm Injection: a sperm is injected directly into the cytoplasm of the ovum to form a zygote in the laboratory."
+    ],
+    "finalAnswer": "GIFT: donor ovum into the fallopian tube; ICSI: sperm injected into the ovum",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q18"
   }
 ];

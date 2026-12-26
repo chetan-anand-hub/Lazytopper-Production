@@ -5,6 +5,390 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_ECOSYSTEM_PYQ: C12BRow[] = [
   {
+    "id": "C12B-PYQ-2023-57-1-1-20",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Ecological pyramids",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Ecological pyramids give important information about the ecological system, but do have some limitations. List any two limitations of ecological pyramids.",
+    "solutionSteps": [
+      "[2 marks] Any two (1 mark each): do not take into account the same species belonging to two or more trophic levels / assume a simple food chain, which hardly exists in nature, and do not accommodate a food web / saprophytes are given no place although they play an important role."
+    ],
+    "finalAnswer": "Ignore species at several levels and food webs; no place for saprophytes",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q20"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-19",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Energy flow",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Given below is a food web that involves nine organisms.\n(a) Identify two producers and two carnivores shown in the food web.\n(b) Is it possible to make an ecological pyramid depicting this food web ? Give reason in support of your answer.",
+    "solutionSteps": [
+      "[½ mark] (a) Producers: any two of 1, 2, 3.",
+      "[½ mark] (a) Carnivores: any two of 6, 7, 8, 9.",
+      "[½ mark] (b) No.",
+      "[½ mark] (b) An ecological pyramid does not accommodate a food web. (The scheme also accepts \"Yes, as no organism in this web occupies more than one trophic level\".)"
+    ],
+    "finalAnswer": "Producers 1, 2 (or 3); carnivores 6, 7 (or 8, 9); a pyramid does not accommodate a food web",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q19",
+    "requiresDiagram": true,
+    "diagramDescription": "food web of nine organisms numbered 1 to 9 joined by arrows"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-07",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Productivity",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The primary productivity in an ecosystem is expressed as :",
+    "options": [
+      "gm⁻² yr⁻¹",
+      "gm⁻² yr",
+      "K cal m⁻² yr⁻¹",
+      "K cal m⁻²"
+    ],
+    "answer": "gm⁻² yr⁻¹",
+    "solutionSteps": [
+      "[1 mark] Productivity is a rate of production per unit area per unit time, g m⁻² yr⁻¹."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "gm⁻² yr⁻¹",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q7",
+    "pinEligible": false,
+    "pinNote": "two-correct-options"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-15",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Decomposition",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Decomposition process is slower if detritus is rich in lignin and cutin.\nReason (R) : Decomposition is largely an oxygen requiring process.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both statements are true, but the need for oxygen does not explain why lignin-rich detritus decomposes slowly."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q15"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-12",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Productivity",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The rate of formation of new organic matter by consumers, and the biomass available for consumption of herbivores as well as decomposers are referred to as :",
+    "options": [
+      "Gross primary productivity and Net primary productivity",
+      "Net primary productivity and Secondary productivity",
+      "Secondary productivity and Net primary productivity",
+      "Secondary productivity and Gross primary productivity"
+    ],
+    "answer": "Secondary productivity and Net primary productivity",
+    "solutionSteps": [
+      "[1 mark] Formation of new organic matter by consumers is secondary productivity; the biomass available to heterotrophs is net primary productivity."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Secondary productivity and Net primary productivity",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q12"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-21",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Ecological pyramids",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the diagram of a pyramid of biomass given below. Name the two standing crops that could be occupying level ‘A’ and level ‘B’ in it. Name this type of pyramid and the ecosystem in which it is found.",
+    "solutionSteps": [
+      "[½ mark] A: zooplankton.",
+      "[½ mark] B: phytoplankton.",
+      "[½ mark] It is an inverted pyramid of biomass.",
+      "[½ mark] It is found in a sea / aquatic ecosystem."
+    ],
+    "finalAnswer": "A zooplankton, B phytoplankton; inverted pyramid of biomass; sea (aquatic) ecosystem",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q21",
+    "requiresDiagram": true,
+    "diagramDescription": "pyramid of biomass with a small lower bar ‘B’ labelled PP and a wider upper bar ‘A’ labelled PC"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-12",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Ecological pyramids",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The pyramid of biomass in sea is generally inverted because in sea :",
+    "options": [
+      "Biomass of fishes exceeds that of phytoplankton.",
+      "Number of phytoplanktons is more.",
+      "Number of phytoplanktons is less.",
+      "Large fishes feed on small fishes."
+    ],
+    "answer": "Biomass of fishes exceeds that of phytoplankton.",
+    "solutionSteps": [
+      "[1 mark] In the sea the biomass of fishes far exceeds that of phytoplankton, so the pyramid of biomass is inverted."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Biomass of fishes exceeds that of phytoplankton.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q12"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-21",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Decomposition",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "How is the rate of decomposition affected by the nature of detritus and temperature ?",
+    "solutionSteps": [
+      "[½ mark] Detritus rich in lignin and chitin decomposes slowly.",
+      "[½ mark] Detritus rich in nitrogen and water-soluble substances like sugars decomposes faster.",
+      "[½ mark] A warm environment favours decomposition.",
+      "[½ mark] Low temperature inhibits decomposition."
+    ],
+    "finalAnswer": "Lignin/chitin slow it, nitrogen and sugars speed it; warmth favours and cold inhibits it",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q21"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-21",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Decomposition",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Write important features of ‘humus’ formed during the decomposition cycle in a terrestrial ecosystem.",
+    "solutionSteps": [
+      "[2 marks] Any four (½ each): dark coloured / amorphous / highly resistant to microbial action / decomposes at an extremely slow rate / colloidal / reservoir of nutrients."
+    ],
+    "finalAnswer": "Dark, amorphous, colloidal, resistant to microbes, slowly decomposing store of nutrients",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q21"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-16",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Ecological pyramids",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Some aquatic ecosystems have inverted biomass pyramids.\nReason (R) : More energy is required by the organisms occupying higher trophic levels.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true; R is taken as true in the official key but does not explain the inverted pyramid, which is due to the small standing biomass of fast-multiplying phytoplankton."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q16",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-20",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Energy flow",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Differentiate between grazing food chain and detritus food chain.",
+    "solutionSteps": [
+      "[1 mark] Any two corresponding points: GFC starts with producers, DFC with dead organic matter (detritus).",
+      "[1 mark] GFC's second trophic level is herbivores, DFC's is detritivores / in aquatic ecosystems most energy flows through GFC, in terrestrial ecosystems much more flows through DFC."
+    ],
+    "finalAnswer": "GFC begins with producers and passes to herbivores; DFC begins with detritus and passes to detritivores",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q20",
+    "alsoIn": [
+      "CBSE Board 2026 · 57/5/1 · Q21"
+    ]
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-23B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Ecological pyramids",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) What does an ecological pyramid represent ?\n(ii) The Ecological pyramids may have an ‘upright’ or an ‘inverted’ shape. Justify with the help of suitable examples.",
+    "solutionSteps": [
+      "[1 mark] (i) The relationship between organisms at different trophic levels in terms of energy, biomass or number, shown diagrammatically.",
+      "[½ mark] (ii) A pyramid is upright when number, biomass or energy is more in producers than in consumers.",
+      "[½ mark] (ii) Example: grassland ecosystem (or any other relevant example).",
+      "[½ mark] (ii) A pyramid is inverted when number or biomass is less in producers than in consumers.",
+      "[½ mark] (ii) Example: a small standing crop of phytoplankton supports a large standing crop of zooplankton / many insects feed on one big tree."
+    ],
+    "finalAnswer": "Trophic levels by number, biomass or energy; upright in grassland, inverted biomass in the sea",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q23 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-16",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Productivity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Gross primary productivity is always less than net primary productivity.\nReason (R) : Rate of synthesis of organic matter by consumers is known as secondary productivity.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false, but Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] NPP = GPP − respiration, so GPP is greater than NPP and A is false; R is true."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is false, but Reason (R) is true.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q16"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-27",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Energy flow",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Differentiate between :\n(a) Grazing food chain and Detritus food chain (Any three differences)\n(b) Upright pyramid and Inverted pyramid (Any three differences)",
+    "solutionSteps": [
+      "[½ mark] (a) Grazing chain starts with green plants (producers); detritus chain starts with dead organic matter and decomposers (saprotrophs).",
+      "[½ mark] (a) In aquatic ecosystems a large fraction of energy flows through the grazing chain; in terrestrial ecosystems a much larger fraction flows through the detritus chain.",
+      "[½ mark] (a) The grazing chain gets its energy from the sun; the detritus chain from organic remains.",
+      "[½ mark] (b) Upright: broad base and narrow apex; inverted: narrow base and broad apex.",
+      "[½ mark] (b) Upright: producers exceed herbivores in number and biomass; inverted: producers are fewer or less in biomass than herbivores.",
+      "[½ mark] (b) The pyramid of energy is always upright; the pyramid of biomass in the sea is generally inverted."
+    ],
+    "finalAnswer": "GFC begins with producers, DFC with detritus; upright pyramids narrow upward, inverted widen upward",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q27"
+  },
+  {
     "id": "C12B-PYQ-2025-57-1-1-04",
     "classLevel": "12",
     "subject": "Biology",
@@ -197,6 +581,31 @@ export const C12B_ECOSYSTEM_PYQ: C12BRow[] = [
     "pyqSet": "57/7/1",
     "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q28",
     "keyNote": "Official CBSE key differs: the scheme's first difference says more energy flows through the grazing chain and less through the detritus chain; this holds only for aquatic ecosystems."
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-21",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Ecological pyramids",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Draw a pyramid of numbers where a large number of insects are feeding on the leaves of a tree. What is the shape of this pyramid ?\n(ii) Will the pyramid of energy also be of the same shape in this situation ? Give reason for your response.",
+    "solutionSteps": [
+      "[½ mark] (i) Diagram: pyramid of numbers with a narrow tree (producer) bar below a broad insect bar.",
+      "[½ mark] (i) Its shape is inverted.",
+      "[½ mark] (ii) No, the pyramid of energy is always upright.",
+      "[½ mark] (ii) Some energy is always lost as heat on moving from one trophic level to the next."
+    ],
+    "finalAnswer": "Inverted pyramid of numbers; energy pyramid is upright because energy is lost at each step",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q21",
+    "solutionFigureSpec": "Inverted pyramid of numbers, not an NCERT figure (NCERT Class 12 Biology, Ch 12 Ecosystem only asks about it in the text): one tree (PP) as the narrow lower bar, many insects (PC) as the wide upper bar."
   },
   {
     "id": "C12B-PYQ-2026-57-1-1-06",
@@ -493,27 +902,6 @@ export const C12B_ECOSYSTEM_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2026 · 57/4/1 · Q21 OR"
   },
   {
-    "id": "C12B-PYQ-2026-57-5-1-21",
-    "classLevel": "12",
-    "subject": "Biology",
-    "topicKey": "c12-bio-ecosystem",
-    "subtopic": "Energy flow",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "difficulty": "Medium",
-    "bloomSkill": "Understanding",
-    "questionText": "Differentiate between grazing food chain and detritus food chain.",
-    "solutionSteps": [
-      "[2 marks] Any two differences (1 each), grazing vs detritus food chain: starts from producers / starts from detritus (dead organic matter) and decomposers; major conduit for energy flow in aquatic ecosystems / in terrestrial ecosystems; in terrestrial ecosystems a smaller fraction of energy flows through it / a larger fraction."
-    ],
-    "finalAnswer": "The grazing chain starts with producers and dominates in water; the detritus chain starts with dead matter and dominates on land.",
-    "isCompetencyBased": false,
-    "pyqYear": "2026",
-    "pyqSet": "57/5/1",
-    "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q21"
-  },
-  {
     "id": "C12B-PYQ-2026-57-5-1-21B",
     "classLevel": "12",
     "subject": "Biology",
@@ -533,5 +921,60 @@ export const C12B_ECOSYSTEM_PYQ: C12BRow[] = [
     "pyqYear": "2026",
     "pyqSet": "57/5/1",
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q21 OR"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-11",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Decomposition",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "During the decomposition process, mineralisation by micro-organisms leads to the release of which nutrients into the soil ?",
+    "options": [
+      "Inorganic nutrients from humus",
+      "Both organic and inorganic nutrients from detritus",
+      "Organic nutrients from humus",
+      "Inorganic nutrients from detritus and formation of humus"
+    ],
+    "answer": "Inorganic nutrients from humus",
+    "solutionSteps": [
+      "[1 mark] In mineralisation microbes degrade humus and release inorganic nutrients."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Inorganic nutrients from humus",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q11"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-20",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-ecosystem",
+    "subtopic": "Ecosystem patterns and components",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Define stratification in an ecosystem.\n(b) How is stratification represented in a forest ecosystem ?",
+    "solutionSteps": [
+      "[½ mark] (a) Vertical distribution of different species occupying different levels.",
+      "[½ mark] (b) Trees occupy the top vertical stratum.",
+      "[½ mark] (b) Shrubs occupy the second.",
+      "[½ mark] (b) Herbs and grasses occupy the bottom layers."
+    ],
+    "finalAnswer": "Vertical distribution of species; trees, shrubs, herbs and grasses",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q20"
   }
 ];

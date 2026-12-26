@@ -5,6 +5,1085 @@ import type { C12BRow } from "./chapters";
 
 export const C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_PYQ: C12BRow[] = [
   {
+    "id": "C12B-PYQ-2023-57-1-1-01",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Linkage and crossing over",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which one of the following processes results in the production of recombinants in future generations ?\n(i) Mutation\n(ii) Independent assortment during meiosis I\n(iii) Independent assortment during meiosis II\n(iv) Crossing over of bivalents",
+    "options": [
+      "(iv) only",
+      "(ii) and (iv)",
+      "(i), (ii) and (iii)",
+      "(i), (ii), (iii) and (iv)"
+    ],
+    "answer": "(ii) and (iv)",
+    "solutionSteps": [
+      "[1 mark] Recombinants arise from independent assortment of homologues in meiosis I and from crossing over between them."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(ii) and (iv)",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q1"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-16",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Sex determination in humans, birds and honey bee",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Birds like pigeon have heterogametic females whereas the males are homogametic.\nReason (R) : In pigeons, females have Z and W sex chromosomes whereas males have ZZ sex chromosomes.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true: ZW females are heterogametic and ZZ males homogametic, which is what R states."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q16"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-23",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian disorders in humans and pedigree analysis",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the given pedigree chart and answer the questions that follow.\n(a) Is the trait given in the chart dominant or recessive ? Give reason in support of your answer.\n(b) Is this trait autosomal or sex-linked ? Give reason in support of your answer.\n(c) Write the possible genotypes of the children numbers ‘1’ and ‘3’ of the second generation.",
+    "solutionSteps": [
+      "[½ mark] (a) Recessive.",
+      "[½ mark] (a) Neither parent in generation I shows the trait, yet it appears in the progeny.",
+      "[½ mark] (b) Autosomal (the scheme also accepts sex-linked).",
+      "[½ mark] (b) Males and females have equal chances of getting it (for sex-linked: comparatively more males are affected).",
+      "[½ mark] (c) Child 1: Aa / AA (sex-linked answer: XY).",
+      "[½ mark] (c) Child 3: Aa (sex-linked answer: carrier XX′)."
+    ],
+    "finalAnswer": "Recessive; autosomal (child 1 AA or Aa, child 3 Aa) or X-linked (child 1 XY, child 3 carrier)",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q23",
+    "requiresDiagram": true,
+    "diagramDescription": "pedigree: generation I an unshaded female and an unshaded male; generation II: a shaded female married to unshaded male 1, shaded male 2, and unshaded female 3 married to an unshaded male; generation III: unshaded female 1 (child of the first couple); shaded male 2, unshaded females 3 and 4 (children of female 3)",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-1-1-31B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian inheritance",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(i) A true breeding tall pea plant with round seeds is crossed with a recessive dwarf pea plant having wrinkled seeds. Work out the cross up to F₂ generation giving the phenotypic ratios of F₁ and F₂ generation respectively.\n(ii) State the Mendelian principle that can be derived only with the help of such a cross.",
+    "solutionSteps": [
+      "[½ mark] (i) Parents: TTRR (tall, round) × ttrr (dwarf, wrinkled).",
+      "[½ mark] (i) Gametes: TR and tr.",
+      "[½ mark] (i) F₁: TtRr, all tall round.",
+      "[½ mark] (i) F₁ selfed: TtRr × TtRr.",
+      "[2 marks] (i) Gametes TR, Tr, tR, tr. Punnett rows: TR → TTRR, TTRr, TtRR, TtRr; Tr → TTRr, TTrr, TtRr, Ttrr; tR → TtRR, TtRr, ttRR, ttRr; tr → TtRr, Ttrr, ttRr, ttrr.",
+      "[½ mark] (i) F₂: tall round : dwarf round : tall wrinkled : dwarf wrinkled = 9 : 3 : 3 : 1.",
+      "[½ mark] (ii) Law of independent assortment: when two pairs of traits are combined in a hybrid, segregation of one pair is independent of the other."
+    ],
+    "finalAnswer": "F₁ all tall round; F₂ 9 : 3 : 3 : 1; independent assortment",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2023 · 57/1/1 · Q31 OR",
+    "solutionFigureSpec": "Punnett square of the dihybrid cross (NCERT Class 12 Biology, Ch 4): TTRR × ttrr, F₁ TtRr, 4 × 4 square for F₂."
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-01",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Sex determination in humans, birds and honey bee",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Choose the set of sex determining chromosomes that indicates the correct sex of the respective organism.",
+    "options": [
+      "Homozygous sex chromosomes (ZZ) determine female sex in birds",
+      "XO type of sex chromosomes determine male sex in grasshoppers",
+      "XXY condition in humans, as found in Turner Syndrome, determines male sex",
+      "Homozygous sex chromosomes (XX) produce male sex in Drosophila"
+    ],
+    "answer": "XO type of sex chromosomes determine male sex in grasshoppers",
+    "solutionSteps": [
+      "[1 mark] Grasshoppers show XO type sex determination: males have only one X chromosome besides the autosomes."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "XO type of sex chromosomes determine male sex in grasshoppers",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q1"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-13",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Polygenic inheritance",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : In humans the genotype with all the dominant alleles (AABBCC) will have the darkest skin colour.\nReason (R) : In a polygenic trait, phenotype reflects the contribution of each allele.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Skin colour is polygenic and the effects of the alleles add up, so AABBCC is darkest; R explains A."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q13"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-29",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian disorders in humans and pedigree analysis",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The following pedigree chart shows the inheritance of a genetic disorder up to three generations of a family. Observe the chart and answer the questions that follow.\n(i) Is the disease sex-linked or autosomal as per the chart ? Give reasons in support of your answer.\n(ii) Is it a recessive or a dominant disorder ?\n(iii) Write the genotypes of the individuals ‘C’, ‘D’ and ‘H’.\n(iv) (a) If the female ‘D’ marries a normal man, what will be the probability of their daughter being a sufferer of this disease ?\nOR\n(iv) (b) If the mother ‘B’ is a carrier of the disease, what will be the probability of their daughter being a sufferer of this disease ?",
+    "solutionSteps": [
+      "[½ mark] (i) Sex-linked disorder.",
+      "[½ mark] (i) More males are affected, as a male has only one X chromosome and an affected one expresses itself.",
+      "[1 mark] (ii) Recessive.",
+      "[1 mark] (iii) C: XXᶜ; D: XXᶜ; H: XXᶜ (Xᶜ carries the affected allele; any two correct earn the mark).",
+      "[1 mark] (iv) (a) 0%. OR (b) 50%."
+    ],
+    "finalAnswer": "X-linked recessive; C, D, H are carriers XXᶜ; (a) 0% OR (b) 50%",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "pedigree chart. Generation I: ‘B’ unaffected female married to ‘A’ affected male. Generation II: ‘C’ unaffected female, ‘D’ unaffected female, ‘E’ affected male married to ‘F’ unaffected female. Generation III (children of E and F): ‘G’ unaffected female, ‘H’ unaffected female, ‘I’ affected male",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-3-1-32B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian inheritance",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A homozygous tall pea plant with green seeds is crossed with a homozygous dwarf pea plant with yellow seeds.\n(i) Write the possible phenotype and genotype of F₁ generation.\n(ii) State the laws of Mendel that are proved true by the F₁ generation.\n(iii) Mention the F₂ phenotypic ratio along with their possible phenotypes.\n(iv) Write the genotypes of the male and female gametes produced by F₁ progeny.",
+    "solutionSteps": [
+      "[½ mark] (i) Phenotype: tall plant with yellow seeds.",
+      "[½ mark] (i) Genotype: TtYy (from TTyy × ttYY).",
+      "[1 mark] (ii) Law of dominance: of two contrasting traits only the dominant one appears in F₁; the recessive one is not expressed.",
+      "[1 mark] (ii) Law of segregation: the two factors stay together in the hybrid without blending and separate at gamete formation.",
+      "[½ mark] (iii) Tall yellow : tall green : dwarf yellow : dwarf green.",
+      "[½ mark] (iii) 9 : 3 : 3 : 1.",
+      "[½ mark] (iv) Male gametes of F₁: TY, Ty, tY, ty.",
+      "[½ mark] (iv) Female gametes of F₁: TY, Ty, tY, ty."
+    ],
+    "finalAnswer": "F₁ TtYy tall yellow; 9 : 3 : 3 : 1; gametes TY, Ty, tY, ty",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2023 · 57/3/1 · Q32 OR",
+    "solutionFigureSpec": "Punnett square of the dihybrid cross (NCERT Class 12 Biology, Ch 4): TTyy × ttYY, F₁ TtYy, 4 × 4 square for F₂."
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-16",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian disorders in humans and pedigree analysis",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : In Thalassemia an abnormal myoglobin chain is synthesized due to a gene defect.\nReason (R) : α-Thalassemia is controlled by genes HBA1 and HBA2 on chromosome 16.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false, but Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] Thalassemia affects the globin chains of haemoglobin, not myoglobin, so A is false; R is true."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is false, but Reason (R) is true.",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q16"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-19",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian inheritance",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "By using Punnett square depict the genotypes and phenotypes of test crosses (where green pod colour (G) is dominant over yellow pod colour (g)) in Garden pea with unknown genotype.",
+    "solutionSteps": [
+      "[½ mark] Case I, unknown is homozygous dominant: GG × gg. Punnett square rows (gametes of gg: g, g against G, G): Gg, Gg; Gg, Gg.",
+      "[½ mark] Phenotype: all pods green.",
+      "[½ mark] Case II, unknown is heterozygous: Gg × gg. Punnett square rows (g, g against G, g): Gg, gg; Gg, gg.",
+      "[½ mark] Phenotype: 50% green and 50% yellow pods."
+    ],
+    "finalAnswer": "GG × gg: all green; Gg × gg: 1 green : 1 yellow",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q19",
+    "solutionFigureSpec": "Punnett squares of the two test crosses GG × gg and Gg × gg (NCERT Class 12 Biology, Ch 4)."
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-30",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The chromosome number is fixed for all normal organisms leading to species specification whereas any abnormality in the chromosome number of an organism results into abnormal individuals. For example, in humans 46 is the fixed number of chromosomes both in male and female. In male it is ‘44 + XY’ and in female it is ‘44 + XX’. Thus the human male is heterogametic, in other words produces two different types of gametes one with ‘22 + X’ chromosomes and the other with ‘22 + Y’ chromosomes respectively. Human female, on the other hand is homogametic i.e. produces only one type of gamete with ‘22 + X’ chromosomes only.\nSometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate called nondisjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilisation such gametes develop into abnormal individuals.\n(a) State what is aneuploidy.\n(b) If during spermatogenesis, the chromatids of sex chromosomes fail to segregate during meiosis, write only the different types of gametes with altered chromosome number that could possibly be produced.\n(c) A normal human sperm (22 + Y) fertilises an ovum with karyotype ‘22 + XX’. Name the disorder the offspring thus produced would suffer from and write any two symptoms of the disorder.\nOR\n(c) Name a best known and most common autosomal aneuploid abnormality in human and write any two symptoms.",
+    "solutionSteps": [
+      "[1 mark] (a) Aneuploidy is the gain or loss of chromosome(s) due to failure of segregation of chromatids during cell division.",
+      "[½ mark] (b) 22 + XY.",
+      "[½ mark] (b) 22 + 0.",
+      "[1 mark] (c) Klinefelter’s syndrome. OR Down’s syndrome.",
+      "[½ mark] (c) Gynaecomastia (some feminine development). OR Short stature with a small round head.",
+      "[½ mark] (c) Sterility. OR Furrowed tongue with partially open mouth (or broad palm with palm crease, mental retardation)."
+    ],
+    "finalAnswer": "Aneuploidy: gain or loss of chromosomes; 22 + XY and 22 + 0; Klinefelter’s (or Down’s) syndrome",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q30"
+  },
+  {
+    "id": "C12B-PYQ-2023-57-5-1-32B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Incomplete dominance",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "It is sometimes observed that the F₁ progeny has a phenotype that does not resemble either of the two parents and has intermediate phenotype. Explain by taking a suitable example and working out the cross upto F₂ progeny.",
+    "solutionSteps": [
+      "[½ mark] This is incomplete dominance.",
+      "[½ mark] Example: flower colour in snapdragon (dog flower, Antirrhinum).",
+      "[½ mark] Parents: RR (red) × rr (white).",
+      "[½ mark] F₁: all Rr, pink.",
+      "[½ mark] F₁ selfed: Rr × Rr, gametes R and r from each.",
+      "[½ mark] Punnett square rows: R → RR (red), Rr (pink); r → Rr (pink), rr (white).",
+      "[1 mark] F₂ phenotype ratio: red : pink : white = 1 : 2 : 1.",
+      "[1 mark] F₂ genotype ratio: RR : Rr : rr = 1 : 2 : 1."
+    ],
+    "finalAnswer": "Incomplete dominance in snapdragon; F₂ red : pink : white = 1 : 2 : 1",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2023 · 57/5/1 · Q32 OR",
+    "solutionFigureSpec": "Monohybrid cross in the snapdragon showing incomplete dominance (NCERT Class 12 Biology, Ch 4)."
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-04",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Select the incorrect match from the following :\nHuman Karyotype | Characters",
+    "options": [
+      "45 + XX – Broad palm with characteristic palm crease",
+      "44 + XXY – Overall feminine development",
+      "44 + XO – Sterile females as ovaries are rudimentary",
+      "44 + XY – Normal male"
+    ],
+    "answer": "44 + XXY – Overall feminine development",
+    "solutionSteps": [
+      "[1 mark] 44 + XXY (Klinefelter's syndrome) has an overall masculine development, though some feminine development is also expressed."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "44 + XXY – Overall feminine development",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q4"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-14",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Linkage and crossing over",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Linked genes do not show dihybrid F₂ ratio 9 : 3 : 3 : 1.\nReason (R) : Linked genes do not undergo independent assortment.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true: linked genes are inherited together instead of assorting independently, so the 9 : 3 : 3 : 1 ratio is not obtained."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q14"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-26",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In a family, the father, the daughter and the son are colour blind, whereas the mother has normal vision. Do you think the son and the daughter have inherited the disease from their father ? Work out a cross to justify your answer.",
+    "solutionSteps": [
+      "[½ mark] No.",
+      "[½ mark] The son inherited the disease from the mother, and the daughter inherited it from both mother and father.",
+      "[½ mark] Mother: XᶜX (normal vision, carrier).",
+      "[½ mark] Father: XᶜY (colour blind).",
+      "[1 mark] Cross XᶜX × XᶜY. Gametes Xᶜ, X (mother) and Xᶜ, Y (father). Punnett rows: Xᶜ → XᶜXᶜ (colour blind daughter), XᶜY (colour blind son); X → XᶜX (carrier daughter), XY (normal son)."
+    ],
+    "finalAnswer": "No: the son gets Xᶜ only from the carrier mother; the colour blind daughter gets Xᶜ from both parents",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q26"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-1-1-32B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian inheritance",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A tall pea plant bearing violet flowers with unknown genotype is given. Find the genotype by working out different crosses only by selfing the plants. Write the genotypic and phenotypic ratios of each cross shown by you.",
+    "solutionSteps": [
+      "[½ mark] Possible genotypes: TTVV, TtVV, TTVv, TtVv.",
+      "[1½ marks] Case I, TTVV selfed: gametes TV only; all offspring TTVV, all tall violet.",
+      "[1½ marks] Case II, TtVV selfed (gametes TV, tV). Punnett rows: TV → TTVV, TtVV; tV → TtVV, ttVV. Phenotypes tall violet : dwarf violet = 3 : 1; genotypes TTVV : TtVV : ttVV = 1 : 2 : 1.",
+      "[1½ marks] Case III, TtVv selfed (gametes TV, Tv, tV, tv). Punnett rows: TV → TTVV, TTVv, TtVV, TtVv; Tv → TTVv, TTvv, TtVv, Ttvv; tV → TtVV, TtVv, ttVV, ttVv; tv → TtVv, Ttvv, ttVv, ttvv. Phenotypes tall violet : dwarf violet : tall white : dwarf white = 9 : 3 : 3 : 1; genotypes TTVV : TTVv : TtVV : TtVv : TTvv : ttVV : ttVv : Ttvv : ttvv = 1 : 2 : 2 : 4 : 1 : 1 : 2 : 2 : 1. Case IV, TTVv selfed: TTVV : TTVv : TTvv = 1 : 2 : 1, tall violet : tall white = 3 : 1."
+    ],
+    "finalAnswer": "The selfing result tells the genotype: all tall violet TTVV; 3 tall violet : 1 dwarf violet TtVV; 3 : 1 violet : white TTVv; 9 : 3 : 3 : 1 TtVv",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/1/1",
+    "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q32 OR",
+    "solutionFigureSpec": "Punnett squares of the selfing crosses, 2 × 2 for TtVV and TTVv and 4 × 4 for TtVv (NCERT Class 12 Biology, Ch 4 dihybrid cross style)."
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-02",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian inheritance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Match the items in Column I with those in Column II and select the correctly matched option from those given below :\nColumn I (Cross) | Column II (Phenotypic Ratio)\n1. Mendelian monohybrid | (i) 1 : 2 : 1 (F₂)\n2. Mendelian dihybrid | (ii) 1 : 1\n3. Incomplete dominance | (iii) 3 : 1 (F₂)\n4. Test cross (monohybrid) | (iv) 9 : 3 : 3 : 1 (F₂)",
+    "options": [
+      "1–(ii), 2–(iv), 3–(i), 4–(iii)",
+      "1–(iii), 2–(i), 3–(iv), 4–(ii)",
+      "1–(iii), 2–(iv), 3–(i), 4–(ii)",
+      "1–(ii), 2–(i), 3–(iv), 4–(iii)"
+    ],
+    "answer": "1–(iii), 2–(iv), 3–(i), 4–(ii)",
+    "solutionSteps": [
+      "[1 mark] Monohybrid F₂ is 3 : 1, dihybrid F₂ is 9 : 3 : 3 : 1, incomplete dominance F₂ is 1 : 2 : 1 and a monohybrid test cross gives 1 : 1."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "1–(iii), 2–(iv), 3–(i), 4–(ii)",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q2"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-08",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A woman with normal vision has a colour blind father. She marries a man with normal vision. The percentage chance of their progeny being colour blind is :",
+    "options": [
+      "25%",
+      "50%",
+      "75%",
+      "100%"
+    ],
+    "answer": "25%",
+    "solutionSteps": [
+      "[1 mark] The woman is a carrier (XᶜX); XᶜX × XY gives XᶜX, XX, XᶜY, XY, so 25% of the progeny (half the sons) are colour blind."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "25%",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q8"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-18",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian disorders in humans and pedigree analysis",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Although Haemophilia and sickle cell anemia are two blood related Mendelian disorders, yet, they differ in their pattern of inheritance. State any two differences.",
+    "solutionSteps": [
+      "[1 mark] Haemophilia is a sex-linked (X-linked) recessive disorder; sickle cell anaemia is an autosomal recessive disorder.",
+      "[1 mark] Haemophilia affects more males than females / an unaffected carrier female transmits it to some sons; sickle cell anaemia affects males and females equally / is transmitted when both parents are carriers."
+    ],
+    "finalAnswer": "X-linked recessive, mostly males affected, versus autosomal recessive, both sexes equally",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q18"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-23",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(i) Write the karyotype and the genetic disorder of an individual who has developed from a zygote formed from an ‘XX’ egg fertilised by a ‘Y’ sperm.\n(ii) Mention any two symptoms of this genetic disorder.\n(iii) Write the possible reason that leads to the formation of this ‘XX’ egg.",
+    "solutionSteps": [
+      "[½ mark] (i) Karyotype: 44 + XXY (47, XXY).",
+      "[½ mark] (i) Disorder: Klinefelter’s syndrome.",
+      "[½ mark] (ii) Any two symptoms: gynaecomastia (development of breast) / sterile / overall masculine development.",
+      "[½ mark] (ii) A second symptom from the list above.",
+      "[1 mark] (iii) Failure of segregation (non-disjunction) of chromatids or chromosomes during cell division / gametogenesis."
+    ],
+    "finalAnswer": "47, XXY, Klinefelter’s syndrome; gynaecomastia and sterility; non-disjunction",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q23"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-2-1-32",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Incomplete dominance",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "(i) Compare the pattern of inheritance of flower colour in garden pea plant (violet/white) with snapdragon plant (red/white) on the basis of the following :\n(1) F₁ phenotypic expression;\n(2) expected phenotypic and genotypic expression of F₂ generation;\n(3) the conclusion you reached at the end of the comparison made.\n(ii) List any two characteristics of pattern of inheritance of human blood group ABO.",
+    "solutionSteps": [
+      "[½ mark] (i)(1) Pea: all F₁ violet.",
+      "[½ mark] (i)(1) Snapdragon: all F₁ pink.",
+      "[1 mark] (i)(2) Pea F₂: violet : white = 3 : 1; genotypes VV : Vv : vv = 1 : 2 : 1.",
+      "[1 mark] (i)(2) Snapdragon F₂: red : pink : white = 1 : 2 : 1; genotypes RR : Rr : rr = 1 : 2 : 1.",
+      "[½ mark] (i)(3) In pea the violet allele is completely dominant over white (dominance).",
+      "[½ mark] (i)(3) In snapdragon the red allele shows incomplete dominance over white in the heterozygote.",
+      "[1 mark] (ii) Any two (½ each): multiple allelism (Iᴬ, Iᴮ, i) / Iᴬ and Iᴮ are co-dominant (blood group AB) / Iᴬ and Iᴮ are completely dominant over i."
+    ],
+    "finalAnswer": "Pea: violet F₁, 3 : 1 (dominance); snapdragon: pink F₁, 1 : 2 : 1 (incomplete dominance); ABO shows multiple alleles and co-dominance",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/2/1",
+    "sourcePaper": "CBSE Board 2024 · 57/2/1 · Q32"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-05",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Incomplete dominance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A Snapdragon plant bearing pink colour flowers is crossed with a Snapdragon plant bearing white colour flowers. The expected phenotypic percentage of the offspring is :",
+    "options": [
+      "50% Red : 50% White",
+      "25% Red : 50% Pink : 25% White",
+      "50% Pink : 50% White",
+      "25% Pink : 50% Red : 25% White"
+    ],
+    "answer": "50% Pink : 50% White",
+    "solutionSteps": [
+      "[1 mark] Rr × rr gives Rr and rr in equal numbers: 50% pink and 50% white."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "50% Pink : 50% White",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q5"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-06",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "In which of the given chromosomal disorders does the individual have tall stature with feminised character ?",
+    "options": [
+      "Klinefelter’s syndrome",
+      "Down’s syndrome",
+      "Turner’s syndrome",
+      "Edwards’ syndrome"
+    ],
+    "answer": "Klinefelter’s syndrome",
+    "solutionSteps": [
+      "[1 mark] Klinefelter’s syndrome (47, XXY) gives a tall male with feminised characters."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Klinefelter’s syndrome",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q6"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-24",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian inheritance",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Three crosses were carried out in pea plants with respect to flower colour violet/white (V/v) and flower position axial/terminal (A/a). Study in the table the crosses ‘a’, ‘b’ and ‘c’ where parental phenotypes and their F₁ progeny phenotypes are given.\nParental plants (Phenotypes) | F₁ Progeny (Phenotypes)\n(a) Violet, axial × white, axial | 6/16 white, axial; 2/16 white, terminal; 6/16 violet, axial; 2/16 violet, axial\n(b) Violet, axial × white, terminal | 1/4 violet, axial; 1/4 violet, terminal; 1/4 white, axial; 1/4 white, terminal\n(c) Violet, axial × violet, axial | 3/4 violet, axial; 1/4 white, axial\nFind the genotypes of each of the parental pairs of crosses ‘a’, ‘b’ and ‘c’.",
+    "solutionSteps": [
+      "[1 mark] (a) VvAa × vvAa (violet : white = 1 : 1 and axial : terminal = 3 : 1).",
+      "[1 mark] (b) VvAa × vvaa.",
+      "[1 mark] (c) VvAA × VvAA (heterozygous for flower colour, homozygous dominant for position)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(a) VvAa × vvAa; (b) VvAa × vvaa; (c) VvAA × VvAA",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q24",
+    "keyNote": "Official CBSE key differs: the scheme says the parents of cross (a) cannot be found and awards 1 mark to all who attempt it; with the last entry read as \"violet, terminal\" they are VvAa × vvAa",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-3-1-32",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Co-dominance",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "“The influence of both the alleles in a heterozygous state is clearly expressed in codominance.” Explain with the help of inheritance of ABO blood group in humans.",
+    "solutionSteps": [
+      "[1 mark] The plasma membrane of red blood cells has sugar polymers protruding from its surface; the kind of sugar is controlled by the gene I.",
+      "[1 mark] The gene I has three alleles: Iᴬ, Iᴮ and i.",
+      "[1 mark] Iᴬ and Iᴮ produce slightly different forms of the sugar (i produces none).",
+      "[1 mark] Iᴬ and Iᴮ are completely dominant over i.",
+      "[1 mark] When Iᴬ and Iᴮ are present together (AB group), both express their own sugars: co-dominance."
+    ],
+    "authoredStepIdx": [
+      2
+    ],
+    "finalAnswer": "In IᴬIᴮ both alleles express their sugars, giving blood group AB",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/3/1",
+    "sourcePaper": "CBSE Board 2024 · 57/3/1 · Q32"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-04",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian disorders in humans and pedigree analysis",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Identify the category of genetic disorder depicted in the pedigree chart given below :",
+    "options": [
+      "X-Linked recessive",
+      "X-Linked dominant",
+      "Autosomal recessive",
+      "Autosomal dominant"
+    ],
+    "answer": "Autosomal recessive",
+    "solutionSteps": [
+      "[1 mark] Unaffected parents have affected children, so the trait is recessive; an affected daughter with an unaffected father rules out X-linked recessive: autosomal recessive."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Autosomal recessive",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q4",
+    "requiresDiagram": true,
+    "diagramDescription": "pedigree: generation I an unshaded female married to an unshaded male; generation II, left to right: unshaded female, shaded male, unshaded male, shaded female, shaded male"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-07",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Turner’s syndrome in humans occurs due to",
+    "options": [
+      "Aneuploidy",
+      "Euploidy",
+      "Polyploidy",
+      "Autosomal abnormality"
+    ],
+    "answer": "Aneuploidy",
+    "solutionSteps": [
+      "[1 mark] Turner’s syndrome (45, X0) is the loss of one sex chromosome, an aneuploidy."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Aneuploidy",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q7"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-23",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Multiple alleles and inheritance of blood groups",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) A man with blood group ‘A’ marries a woman with blood group ‘AB’. The first child born to them has blood group ‘B’. Work out a cross to find the genotype of the father. Give the possible blood groups and their genotypes of the children that could be born to this couple. (Use a Punnet square).\n(b) State the basis of ‘ABO’ blood grouping in humans.",
+    "solutionSteps": [
+      "[½ mark] (a) Father's genotype: Iᴬi.",
+      "[½ mark] (a) Cross Iᴬi × IᴬIᴮ. Punnett rows (father's gametes): Iᴬ → IᴬIᴬ, IᴬIᴮ; i → Iᴬi, Iᴮi.",
+      "[½ mark] (a) Possible genotypes: IᴬIᴬ, Iᴬi, Iᴮi, IᴬIᴮ.",
+      "[½ mark] (a) Possible blood groups: A, AB and B.",
+      "[½ mark] (b) It is controlled by gene I with three alleles, Iᴬ, Iᴮ and i.",
+      "[½ mark] (b) The blood group depends on the type of sugar polymer on the plasma membrane of the red blood cells."
+    ],
+    "finalAnswer": "Father Iᴬi; children A (IᴬIᴬ, Iᴬi), AB (IᴬIᴮ), B (Iᴮi)",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q23"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-4-1-32B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian disorders in humans and pedigree analysis",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(i) Why is sickle-cell anaemia, a human blood disorder so named ?\n(ii) Explain the genetic basis that results in the expression of this disorder.\n(iii) Work out a cross to explain how normal parents may have a sickle-cell anaemic child.",
+    "solutionSteps": [
+      "[1 mark] (i) The RBCs of patients take up a sickle shape instead of the biconcave shape.",
+      "[1 mark] (ii) Valine replaces glutamic acid at the sixth position of the β-globin chain of haemoglobin.",
+      "[1 mark] (ii) This is due to a single base substitution at the sixth codon of the β-globin gene, GAG to GUG.",
+      "[½ mark] (iii) Parents (both carriers): HbᴬHbˢ × HbᴬHbˢ.",
+      "[½ mark] (iii) Punnett rows: Hbᴬ → HbᴬHbᴬ, HbᴬHbˢ; Hbˢ → HbᴬHbˢ, HbˢHbˢ.",
+      "[½ mark] (iii) HbᴬHbᴬ unaffected : HbᴬHbˢ carrier : HbˢHbˢ sickle cell = 1 : 2 : 1.",
+      "[½ mark] (iii) It is an autosomal recessive disorder."
+    ],
+    "finalAnswer": "Sickle-shaped RBCs; Glu → Val at position 6 (GAG → GUG); two carrier parents can have an HbˢHbˢ child",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/4/1",
+    "sourcePaper": "CBSE Board 2024 · 57/4/1 · Q32 OR"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-01",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Pleiotropy",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "A single gene that controls the expression of more than one trait is said to show",
+    "options": [
+      "Multiple allelism",
+      "Polygenic inheritance",
+      "Incomplete dominance",
+      "Pleiotropism"
+    ],
+    "answer": "Pleiotropism",
+    "solutionSteps": [
+      "[1 mark] A single gene with multiple phenotypic effects shows pleiotropy."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Pleiotropism",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q1"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-02",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "A person with trisomy of 21st chromosome shows\n(i) Furrowed tongue\n(ii) Characteristic palm crease\n(iii) Rudimentary ovaries\n(iv) Gynaecomastia\nSelect the correct option, from the choices given below :",
+    "options": [
+      "(ii) and (iv)",
+      "(i), (ii) and (iv)",
+      "(ii) and (iii)",
+      "(i) and (ii)"
+    ],
+    "answer": "(i) and (ii)",
+    "solutionSteps": [
+      "[1 mark] Down's syndrome (trisomy 21) shows a furrowed tongue and a characteristic palm crease; the others belong to Turner's and Klinefelter's syndromes."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(i) and (ii)",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q2"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-09",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian disorders in humans and pedigree analysis",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the pedigree chart of a family showing the inheritance pattern of a certain disorder. Select the option that correctly identifies the nature of the trait depicted in the pedigree chart.",
+    "options": [
+      "Dominant X – linked",
+      "Recessive X – linked",
+      "Autosomal dominant",
+      "Autosomal recessive"
+    ],
+    "answer": "Autosomal recessive",
+    "solutionSteps": [
+      "[1 mark] Unaffected parents have affected children, so the trait is recessive; an affected daughter of an unaffected father rules out X-linkage: autosomal recessive."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Autosomal recessive",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q9",
+    "requiresDiagram": true,
+    "diagramDescription": "pedigree: generation I an unshaded male married to an unshaded female; generation II, left to right: unshaded male, shaded male, an unshaded female married to an unshaded male (drawn on her left), shaded female, unshaded male; generation III, children of that couple: shaded male, unshaded female, unshaded female"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-11",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian disorders in humans and pedigree analysis",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "If both the parents are carriers for thalassaemia, the chances of an afflicted child to be born to them is :",
+    "options": [
+      "25%",
+      "50%",
+      "75%",
+      "100%"
+    ],
+    "answer": "25%",
+    "solutionSteps": [
+      "[1 mark] Thalassaemia is autosomal recessive; two carriers have a 1/4 chance of an affected child."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "25%",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q11"
+  },
+  {
+    "id": "C12B-PYQ-2024-57-5-1-15",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Sex determination in humans, birds and honey bee",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : In birds the sex of the offspring is determined by males.\nReason (R) : Males are homogametic while females are heterogametic.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false, but Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false, but Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] A is false: in birds the female (ZW) is heterogametic and determines the sex; R is true."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is false, but Reason (R) is true.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/5/1",
+    "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q15"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-04",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "In humans, non-disjunction of the 21ˢᵗ pair of chromosomes leads to :",
+    "options": [
+      "Acquired Immune Deficiency Syndrome",
+      "Klinefelter’s Syndrome",
+      "Turner’s Syndrome",
+      "Down’s Syndrome"
+    ],
+    "answer": "Down’s Syndrome",
+    "solutionSteps": [
+      "[1 mark] Non-disjunction of chromosome 21 gives trisomy 21, Down’s syndrome."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Down’s Syndrome",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q4"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-23",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Multiple alleles and inheritance of blood groups",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Given below is the pedigree chart up to 3 generations (Generation I, Generation II, Generation III) of a family with respect to their blood groups.\n(a) Mention the blood group along with the genotype of the offspring numbered ‘1’ in Generation II.\n(b) Write the possible blood groups along with their genotypes of the offsprings numbered ‘2’ and ‘3’ in Generation III.",
+    "solutionSteps": [
+      "[½ mark] (a) Parents ii × IᴬIᴮ. Offspring 1 may be blood group A, genotype Iᴬi.",
+      "[½ mark] (a) Or blood group B, genotype Iᴮi.",
+      "[½ mark] (b) Offspring 2 (O mother ii × A father Iᴬi): blood group A, genotype Iᴬi.",
+      "[½ mark] (b) Or blood group O, genotype ii.",
+      "[½ mark] (b) Offspring 3 (mother 1 × IᴬIᴬ father): blood group A, genotype IᴬIᴬ or Iᴬi.",
+      "[½ mark] (b) Or blood group AB, genotype IᴬIᴮ (when offspring 1 is Iᴮi)."
+    ],
+    "finalAnswer": "1: A (Iᴬi) or B (Iᴮi); 2: A (Iᴬi) or O (ii); 3: A (IᴬIᴬ, Iᴬi) or AB (IᴬIᴮ)",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q23",
+    "requiresDiagram": true,
+    "diagramDescription": "pedigree with blood groups. Generation I: father (male) O married to mother (female) AB. Generation II: a son of group A married to a female of group O; a daughter numbered 1 married to a male marked AA. Generation III: daughter numbered 2 of the first couple; son numbered 3 of the second couple"
+  },
+  {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-32B",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian inheritance",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(i) By taking two suitable traits in a pea plant, work out a dihybrid cross up to F₂ generation.\n(ii) State the Mendel’s law derived from such a cross only.",
+    "solutionSteps": [
+      "[½ mark] (i) Parents: RRYY (round yellow) × rryy (wrinkled green).",
+      "[½ mark] (i) Gametes: RY and ry.",
+      "[½ mark] (i) F₁: RrYy, all round yellow.",
+      "[½ mark] (i) F₁ selfed: gametes RY, Ry, rY, ry from each parent.",
+      "[1 mark] (i) Punnett rows: RY → RRYY, RRYy, RrYY, RrYy; Ry → RRYy, RRyy, RrYy, Rryy; rY → RrYY, RrYy, rrYY, rrYy; ry → RrYy, Rryy, rrYy, rryy.",
+      "[1 mark] (i) F₂: round yellow : round green : wrinkled yellow : wrinkled green = 9 : 3 : 3 : 1.",
+      "[1 mark] (ii) Law of independent assortment: when two pairs of traits are combined in a hybrid, segregation of one pair of characters is independent of the other pair."
+    ],
+    "finalAnswer": "F₂ 9 : 3 : 3 : 1; law of independent assortment",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 57/S/1 · Q32 OR",
+    "solutionFigureSpec": "Dihybrid cross of seed shape and colour (NCERT Class 12 Biology, Ch 4): RRYY × rryy, F₁ RrYy, 4 × 4 Punnett square."
+  },
+  {
     "id": "C12B-PYQ-2025-57-1-1-01",
     "classLevel": "12",
     "subject": "Biology",
@@ -757,6 +1836,148 @@ export const C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2025 · 57/7/1 · Q31 OR"
   },
   {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-04",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian disorders in humans and pedigree analysis",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A man with a certain disease marries a normal woman. They have four children (three daughters and one son). All the daughters suffer from their father’s disease but the son is not affected. Which of the following mode of inheritance do you suggest for this disease ?",
+    "options": [
+      "Autosome Linked Recessive",
+      "Sex-linked Dominant",
+      "Autosome Linked Dominant",
+      "Sex-linked Recessive"
+    ],
+    "answer": "Sex-linked Dominant",
+    "solutionSteps": [
+      "[1 mark] Every daughter gets the father’s X and is affected, while the son gets his Y and is normal: X-linked dominant."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Sex-linked Dominant",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q4"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-06",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian inheritance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "What would be the genotype of parents if the F₁ offspring have the phenotypes in 1 : 1 proportion ?",
+    "options": [
+      "Aa × Aa",
+      "AA × AA",
+      "Aa × AA",
+      "Aa × aa"
+    ],
+    "answer": "Aa × aa",
+    "solutionSteps": [
+      "[1 mark] Aa × aa gives Aa and aa in the ratio 1 : 1, two phenotypes."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Aa × aa",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q6"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-08",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Sex determination in humans, birds and honey bee",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following animals exhibit male heterogamety ?\n(i) Fruit fly\n(ii) Fowl\n(iii) Human\n(iv) Honey bee",
+    "options": [
+      "(i) and (iii)",
+      "(ii) and (iv)",
+      "(ii) and (iii)",
+      "(i) and (iv)"
+    ],
+    "answer": "(i) and (iii)",
+    "solutionSteps": [
+      "[1 mark] Males of fruit fly and human make two kinds of gametes (X and Y); fowl has female heterogamety and drones are haploid."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(i) and (iii)",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q8"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-19",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Multiple alleles and inheritance of blood groups",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A couple believed that hospital authorities have exchanged babies and they have been given another baby by them. The wife is blood group ‘A’, her husband is blood group ‘B’ and the child is blood group ‘O’.\n(i) Could the baby be theirs ?\n(ii) Justify your answer with the help of a cross.",
+    "solutionSteps": [
+      "[½ mark] (i) Yes.",
+      "[1 mark] (ii) The husband can be Iᴮi and the wife Iᴬi.",
+      "[½ mark] (ii) Cross Iᴮi × Iᴬi: gametes Iᴮ, i and Iᴬ, i; Punnett square rows Iᴮ → IᴬIᴮ (AB), Iᴮi (B); i → Iᴬi (A), ii (O). So a group O child is possible."
+    ],
+    "finalAnswer": "Yes: Iᴬi × Iᴮi can give an ii (group O) child",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q19"
+  },
+  {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-29",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nThe chromosome number is fixed for all normal organisms leading to species specification, whereas any abnormality in the chromosome number of an organism results into abnormal individuals. Sometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate, called non-disjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilization, such gametes develop into abnormal individuals.\n(a) State what is aneuploidy.\n(b) A normal human sperm (22 + Y) fertilizes an ovum with karyotype (22 + XX). Name the disorder of the offspring thus produced and write any two symptoms of the disorder.\n(c) (i) What is meant by trisomy ? Mention the chromosome number that shows trisomy in Down’s syndrome.\nOR\n(c) (ii) Write any two symptoms of Down’s syndrome.",
+    "solutionSteps": [
+      "[1 mark] (a) Gain or loss of chromosome(s) due to failure of segregation of chromatids during cell division.",
+      "[1 mark] (b) Klinefelter’s syndrome.",
+      "[½ mark] (b) Overall masculine development with some feminine development (gynaecomastia).",
+      "[½ mark] (b) Sterility (tall stature is also accepted).",
+      "[½ mark] (c) (i) Trisomy: presence of an additional copy of a chromosome. OR (ii) Short stature with a small round head.",
+      "[½ mark] (c) (i) Chromosome number 21. OR (ii) Furrowed tongue and partially open mouth (or broad palm with a crease, retarded mental development)."
+    ],
+    "finalAnswer": "Aneuploidy; Klinefelter’s syndrome with gynaecomastia and sterility; trisomy of chromosome 21 (or two Down’s symptoms)",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "57/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 57/S/1 · Q29"
+  },
+  {
     "id": "C12B-PYQ-2026-57-1-1-08",
     "classLevel": "12",
     "subject": "Biology",
@@ -1195,5 +2416,87 @@ export const C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_PYQ: C12BRow[] = [
     "pyqYear": "2026",
     "pyqSet": "57/5/1",
     "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q32 OR"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-03",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Linkage and crossing over",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Morgan hybridised Drosophila white-eyed and yellow-bodied female with red-eyed and brown-bodied male (wild type) and intercrossed their F₁ progeny. He observed that the two genes :",
+    "options": [
+      "Did not segregate independent of each other.",
+      "Showed very low percentage of parental gene combinations.",
+      "Segregated independently of each other.",
+      "Showed very high percentage of recombinations."
+    ],
+    "answer": "Did not segregate independent of each other.",
+    "solutionSteps": [
+      "[1 mark] The genes are linked on the X chromosome, so they did not segregate independently and the F₂ ratio deviated from 9 : 3 : 3 : 1."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Did not segregate independent of each other.",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q3"
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-23",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Mendelian inheritance",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Define test cross. How does test cross help to determine the genotype of an individual ? Explain with the help of an example.",
+    "solutionSteps": [
+      "[1 mark] A test cross is a cross of an individual showing the dominant trait, of unknown genotype, with a homozygous recessive one.",
+      "[1 mark] Violet flowered pea WW × ww: all progeny Ww, violet, so the unknown is homozygous dominant.",
+      "[1 mark] Ww × ww: progeny Ww and ww, 50% violet and 50% white, so the unknown is heterozygous."
+    ],
+    "finalAnswer": "All dominant progeny: homozygous; 1 : 1: heterozygous",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q23",
+    "solutionFigureSpec": "Test cross in pea with violet (WW or Ww) and white (ww) flowers, two Punnett squares (NCERT Class 12 Biology, Ch 4)."
+  },
+  {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-29",
+    "classLevel": "12",
+    "subject": "Biology",
+    "topicKey": "c12-bio-principles-of-inheritance-and-variation",
+    "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow :\nHaemophilia is a sex-linked recessive disease. Study the pedigree analysis given below showing the inheritance of the disease in a family and answer the questions that follow :\n(a) Analyse the given pedigree chart to explain why Haemophilia is considered a sex-linked recessive disorder.\n(b) (i) The possibility of a human female becoming a haemophilic is extremely rare. Explain.\n(ii) Why do the sons of a haemophilic father never suffer from this disease ?\n(c) (i) Write the possible genotype of the individuals 2 and 5.\nOR\n(c) (ii) Why is haemophilia categorised as a Mendelian disorder ?",
+    "solutionSteps": [
+      "[1 mark] (a) Only males (5, 10, 12) are affected, born to unaffected mothers: a male has one X, so a defective X from a carrier mother expresses itself.",
+      "[1 mark] (b) (i) Her father must be haemophilic (XʰY) and her mother at least a carrier (XʰX), and such males are often unviable in later life.",
+      "[1 mark] (b) (ii) The defect is on the X chromosome and a father passes only the Y to his sons.",
+      "[½ mark] (c) (i) Individual 2: XXʰ. OR (ii) It is caused by an alteration (mutation)",
+      "[½ mark] (c) (i) Individual 5: XʰY. OR (ii) of a single gene."
+    ],
+    "finalAnswer": "Affected males born to carrier mothers; 2: XXʰ, 5: XʰY (or single gene disorder)",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "57/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 57/7/1 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "pedigree chart. First generation: male 1 married to female 2, both unaffected. Their children: female 4 (married to unaffected male 3), affected male 5, unaffected male 6, female 7 (married to unaffected male 8). Children of 3 and 4: unaffected male 9, affected male 10. Children of 7 and 8: unaffected female 11, affected male 12, unaffected female 13"
   }
 ];
