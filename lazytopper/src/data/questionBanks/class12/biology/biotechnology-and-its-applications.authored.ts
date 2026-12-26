@@ -1246,9 +1246,9 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A company wants to release a GM brinjal. Its report to the approval committee has these results. (The data are imaginary.)\nTest | Result\nRats fed on it for 90 days | as healthy as rats fed on ordinary brinjal\nPollen on wild brinjal 30 m away | 4% of the wild seeds have the new gene\nHoneybees near the crop | same number as near ordinary brinjal\nSoil microbes | not tested\n(a) Which body in India takes such decisions, and on what two matters? (1)\n(b) Which result should worry the committee most? Explain the possible harm. (1)\n(c) What decision would you suggest? Give a reason. (1)",
+    "questionText": "A company wants to release a GM brinjal. Its report to the approval committee has these results. (The data are imaginary.)\nTest | Result\nRats fed on it for 90 days | as healthy as rats fed on ordinary brinjal\nPollen on wild brinjal 30 m away | 4% of the wild seeds have the new gene\nHoneybees near the crop | same number as near ordinary brinjal\nSoil microbes | not tested\n(a) As given in NCERT, which body in India takes such decisions, and on what two matters? (1)\n(b) Which result should worry the committee most? Explain the possible harm. (1)\n(c) What decision would you suggest? Give a reason. (1)",
     "solutionSteps": [
-      "[½ mark] (a) GEAC (Genetic Engineering Approval Committee).",
+      "[½ mark] (a) GEAC (Genetic Engineering Approval Committee in NCERT; its present name is Genetic Engineering Appraisal Committee).",
       "[½ mark] The validity of GM research and the safety of introducing GM organisms for public services.",
       "[1 mark] (b) The new gene has passed to wild brinjal: wild plants with the gene (for example for pest resistance) could spread and disturb the ecosystem in ways that cannot be predicted.",
       "[1 mark] (c) Do not approve it yet: ask for tests on soil microbes and for a way (for example a greater distance) to stop the spread of pollen. (Any decision with a reason based on the data.)"
@@ -1274,9 +1274,9 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
       "[½ mark] (a) By crossing the farmers' variety with the semi-dwarf variety.",
       "[½ mark] Aroma and length of grain are those of the farmers' variety and the height is that of the semi-dwarf variety (or: it shares 72% and 28% of its DNA markers with them).",
       "[1 mark] (b) No. The strong aroma was already present in the farmers' variety; it was only transferred by crossing, so it is not new.",
-      "[1 mark] (c) Other people selling similar aromatic rice, including the farmers who developed the original variety, could be restricted by the patent."
+      "[1 mark] (c) Other people selling similar aromatic rice, including the farmers who developed the original variety, could be restricted by the patent wherever it is valid, for example when they export their rice."
     ],
-    "finalAnswer": "(a) Cross of the farmers' and the semi-dwarf variety (b) No, the aroma is from the farmers' variety. (c) They could be stopped from selling their own rice.",
+    "finalAnswer": "(a) Cross of the farmers' and the semi-dwarf variety (b) No, the aroma is from the farmers' variety. (c) They could be stopped from selling their own rice where the patent is valid.",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -1650,12 +1650,12 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nSea water has entered the rice fields of a coastal area. A GM variety of rice with a gene for salt tolerance was compared with the ordinary variety. (The data are imaginary.) The graph shows the yields.\n(a) At what salt level does the ordinary variety lose about half of its yield? What is the yield of the GM variety there? (1)\n(b) A farmer far from the sea has no salt in his soil. Should he buy the costlier GM seed? Use the graph. (1)\n(c) A wild grass related to rice grows as a weed near the fields. Explain one risk of growing the GM rice there. Who decides in India whether it may be grown? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nSea water has entered the rice fields of a coastal area. A GM variety of rice with a gene for salt tolerance was compared with the ordinary variety. (The data are imaginary.) The graph shows the yields.\n(a) At what salt level does the ordinary variety lose about half of its yield? What is the yield of the GM variety there? (1)\n(b) A farmer far from the sea has no salt in his soil. Should he buy the costlier GM seed? Use the graph. (1)\n(c) A wild grass related to rice grows as a weed near the fields. Explain one risk of growing the GM rice there. Which body in India, as given in NCERT, decides whether it may be grown? (2)",
     "solutionSteps": [
       "[1 mark] (a) At 4 g per litre (from 5 to 2.4 tonnes per hectare); the GM variety gives 4.3 tonnes per hectare.",
       "[1 mark] (b) No: without salt the ordinary variety gives as much or slightly more (5 against 4.8 tonnes per hectare).",
       "[1 mark] (c) The gene could pass through pollen to the wild grass, which would then become a salt-tolerant weed that is hard to control.",
-      "[1 mark] GEAC (Genetic Engineering Approval Committee)."
+      "[1 mark] GEAC (Genetic Engineering Approval Committee in NCERT; its present name is Genetic Engineering Appraisal Committee)."
     ],
     "finalAnswer": "(a) 4 g per litre; 4.3 tonnes (b) No, yield is not higher without salt. (c) Gene may pass to the weed; GEAC",
     "isCompetencyBased": true,
@@ -1963,14 +1963,14 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A GM mustard with a gene that protects it from a weed-killer was grown for three years. A related wild mustard grows as a weed around the fields. (The seeds of the wild plants were tested each year.) (The data are imaginary.)\nYear | Wild plants with the new gene (%) | Seeds of an ordinary mustard field 40 m away with the new gene (%)\n1 | 0.5 | 0.4\n2 | 3 | 0.6\n3 | 11 | 0.5\n(a) How did the gene reach the wild plants? (½)\n(b) The farmers used the weed-killer every year. Explain why the gene increased quickly in the wild plants but not in the ordinary mustard, whose seed is bought new every year. (2)\n(c) What problem will the farmers face after some years? (1)\n(d) Suggest two precautions that could have been taken before or during the cultivation. (1)\n(e) Which Indian body should have examined the risk, and at what stage? (½)",
+    "questionText": "A GM mustard with a gene that protects it from a weed-killer was grown for three years. A related wild mustard grows as a weed around the fields. (The seeds of the wild plants were tested each year.) (The data are imaginary.)\nYear | Wild plants with the new gene (%) | Seeds of an ordinary mustard field 40 m away with the new gene (%)\n1 | 0.5 | 0.4\n2 | 3 | 0.6\n3 | 11 | 0.5\n(a) How did the gene reach the wild plants? (½)\n(b) The farmers used the weed-killer every year. Explain why the gene increased quickly in the wild plants but not in the ordinary mustard, whose seed is bought new every year. (2)\n(c) What problem will the farmers face after some years? (1)\n(d) Suggest two precautions that could have been taken before or during the cultivation. (1)\n(e) Which Indian body, as given in NCERT, should have examined the risk, and at what stage? (½)",
     "solutionSteps": [
       "[½ mark] (a) Through pollen of the GM mustard that fertilised the related wild plants.",
       "[1 mark] (b) In the wild plants natural selection acts: the weed-killer kills plants without the gene, while those with it survive and form seeds, so the gene becomes more common each year.",
       "[1 mark] The ordinary crop is grown from new seed every year, so the gene does not pass from one year to the next; only the new pollen of each year adds it (about 0.5%).",
       "[1 mark] (c) The weed can no longer be killed by this weed-killer (it is resistant); it will compete with the crop and lower the yield.",
       "[1 mark] (d) Any two (½ each): keep a large distance from wild relatives and other fields; remove the wild plants near the field before they flower; do not grow the crop where wild relatives are common; do not use the same weed-killer every year; test the spread of pollen in small trials first.",
-      "[½ mark] (e) GEAC, before the GM crop is released for cultivation."
+      "[½ mark] (e) GEAC (Genetic Engineering Approval Committee in NCERT; its present name is Genetic Engineering Appraisal Committee), before the GM crop is released for cultivation."
     ],
     "finalAnswer": "(a) By pollen (b) Selection by the weed-killer in wild plants; new seed every year in the crop (c) A weed resistant to the weed-killer (d) Distance, removal of wild relatives, trials (e) GEAC, before release",
     "isCompetencyBased": true,
