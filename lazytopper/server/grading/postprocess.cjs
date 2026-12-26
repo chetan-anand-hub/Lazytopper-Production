@@ -31,6 +31,33 @@ const { falseEqualities, slipThenCorrect, plainSymbol, evaluate, normaliseExpr, 
 // C12-TS-SERVER-1 (FU-C12-VERIFY-LATEX): the key comparisons read LaTeX only for a request graded as Class 12 (q.examClass, stamped server-side
 // from the manifest family in routes/checkSolution.cjs). Absent (every Class 10 question) -> {} -> the old call, byte for byte.
 const c12Opt = (q) => (q && q.examClass === 12 ? { examClass: 12 } : {});
+/* BIO-GRADER-1 (26 Dec 2026, c12BioConventions.md "Server rules") · CLASS 12 BIOLOGY ONLY (R.isC12Bio: examClass 12 + examSubject 'biology',
+   both stamped server-side, and the Biology rules on). A Biology answer is a list of independent value points, so the server rules written for
+   working that runs from line to line (a wrong set-up zeroing later steps, error carried forward, a miscopy at half a mark, the final-value
+   comparison) may read ONLY a CALCULATION there. A calculation line has "=" and either two numbers joined by an operator ("4000 − 1500 = 2500") or
+   a relation of short symbols ("NPP = GPP + R", "p + q = 1"). A chromosome formula (44 + XXY), a ratio (9 : 3 : 3 : 1), a cross and a
+   sentence are not. PURE. Every other subject and class never reaches these. */
+const BIO_KARYOTYPE = /\b\d{2}\s*A{0,2}\s*\+\s*[XYO]{1,4}\b/g;
+const BIO_SUM = /\d\s*\)?\s*(?:[+*×÷/^²·]|[-−–])\s*\(?\s*\d/;
+const BIO_RELATION = /(?:^|[\s=(])(?:\d{0,2}[A-Za-z]{1,3}[²₀-₉]?)\s*[-+−–]\s*(?:\d{0,2}[A-Za-z]{1,3}[²₀-₉]?|\d+(?:\.\d+)?)(?=$|[\s=)+−–-])/;
+function bioCalculation(work) {
+  return String(work || '').split(/\n|;/).some((line) => {
+    const l = line.replace(BIO_KARYOTYPE, ' ');
+    return /[=≈]/.test(l) && (BIO_SUM.test(l) || BIO_RELATION.test(l));
+  });
+}
+/** May a line-to-line rule read this step? Always, except on a Class 12 Biology question, where only a calculation. */
+const carriesValue = (q, s) => !R.isC12Bio(q) || bioCalculation(s && s.studentWork);
+// "transcription unit", "the repeating unit of chromatin": biology, never a unit of measurement
+const BIO_UNIT_PHRASE = /\b(?:transcription(?:al)?|translation(?:al)?|structural|functional|repeating|repeat|basic|hereditary|map|fundamental|monomer(?:ic)?)(?:\s+and\s+\w+)?\s+units?\b|\bunits?\s+of\s+(?:heredity|inheritance|chromatin|transcription|evolution|selection|life)\b/i;
+const bioNotMeasured = (q, s) => R.isC12Bio(q) && (!/\d/.test(String(s.studentWork || '')) || BIO_UNIT_PHRASE.test([s.teacherAnnotation, s.correctedWorking, s.description].join(' . ')));
+const BIO_ASKS_UNIT = /\b(?:with|state|write|give|mention|include|including|appropriate|correct|proper)\b[^.?;]{0,30}\bunits?\b/i;
+/** B14: a MISSING unit (never a wrong one) on a Biology question that does not ask for it. */
+const bioUnitFree = (q, s) => R.isC12Bio(q) && !(BIO_ASKS_UNIT.test(String(q.questionText || '').replace(BIO_UNIT_PHRASE, ' ')))
+  && !/\b(?:wrong|incorrect)\b/i.test(String(s.teacherAnnotation || ''));
+const C12_BIO_UNIT_ANNOTATION = 'A missing unit is not marked in Class 12 Biology unless the question asks for it.';
+/** A culture medium is biology, not the medium (language) of the answer. */
+const bioLanguageText = (q, why) => (R.isC12Bio(q) && !/\b(?:hinglish|hindi|english|devanagari|roman|language)\b/i.test(why) ? why.replace(/\bmedium\b/gi, ' ') : why);
 // C12-GRADER-RULES-1: Class 12 output formatting and the status/comment contradiction check (Class 12 results only).
 const c12Format = require('./c12Format.cjs');
 const { readEquations, atomsOf } = require('./chemEquation.cjs');
@@ -206,14 +233,15 @@ function applyUnitRuling(steps, q) {
     const lostHere = half(Math.max(0, (s._available || 0) - s.marksAwarded));
     if (!(lostHere > 0) || !(s.marksDeducted > 0 || s.status !== 'correct')) continue;
     const why = [s.teacherAnnotation, s.correctedWorking, s.description].join(' . ');
-    if (!UNIT_LOSS.test(why)) continue;
+    if (!UNIT_LOSS.test(why) || bioNotMeasured(q, s)) continue;
     const mixed = OTHER_FORMAT_FAULT.test(why);
     const unitShare = mixed ? Math.min(0.5, lostHere) : lostHere;
-    const unit = pure ? '' : unitNamed(s, q);
+    const bioFree = bioUnitFree(q, s); // BIO-GRADER-1 (B14)
+    const unit = pure || bioFree ? '' : unitNamed(s, q);
     const rest = scrubSentences(String(s.teacherAnnotation || '').replace(/^\s*(?:✓|✔|×|✗|✘|½)\s*/, ''), UNIT_LOSS);
     if (!unit || charged > 0) {
       giveBack(s, unitShare);
-      s.teacherAnnotation = (s.status === 'correct' ? '✓ ' : '') + (!unit ? R.UNIT_NOT_OWED_ANNOTATION : R.UNIT_ALREADY_CHARGED_ANNOTATION) + (mixed && rest ? ' ' + rest : '');
+      s.teacherAnnotation = (s.status === 'correct' ? '✓ ' : '') + (bioFree ? C12_BIO_UNIT_ANNOTATION : !unit ? R.UNIT_NOT_OWED_ANNOTATION : R.UNIT_ALREADY_CHARGED_ANNOTATION) + (mixed && rest ? ' ' + rest : '');
       if (charged > 0) s._restoredFormat = FORMAT_ONCE_UNIT;
       restored += 1;
       continue;
@@ -302,8 +330,8 @@ function mediumOf(text) {
   return 'english';
 }
 const languageWhy = (s) => [s.teacherAnnotation, s.correctedWorking, s.description].join(' . ');
-const isLanguageLoss = (s) => s.status !== 'withdrawn' && s.status !== 'unattempted' && (s.mistakeType === 'presentation' || s.mistakeType === null)
-  && s.marksDeducted > 0 && LANGUAGE_LOSS.test(languageWhy(s)) && !TERMINOLOGY_LOSS.test(languageWhy(s));
+const isLanguageLoss = (s, q) => s.status !== 'withdrawn' && s.status !== 'unattempted' && (s.mistakeType === 'presentation' || s.mistakeType === null)
+  && s.marksDeducted > 0 && LANGUAGE_LOSS.test(bioLanguageText(q, languageWhy(s))) && !TERMINOLOGY_LOSS.test(languageWhy(s));
 /**
  * A17 ruling 3 (medium), deterministic — see the block comment above. Runs on a SUBJECTIVE
  * question. Returns { medium, charged, restored }.
@@ -315,7 +343,7 @@ function applyMediumRuling(steps, q, raw) {
   let charged = 0;
   let restored = 0;
   for (const s of steps) {
-    if (!isLanguageLoss(s)) continue;
+    if (!isLanguageLoss(s, q)) continue;
     const lostHere = half(Math.max(0, (s._available || 0) - s.marksAwarded));
     if (medium === 'hinglish' && charged === 0) {
       // the ONE medium charge of this answer: exactly ½
@@ -376,10 +404,14 @@ function applyMediumRuling(steps, q, raw) {
 const FIGURE_VALUE_POINT = /\b(?:diagram|figure|graph)\b[^.;]*\b(?:not drawn|absent|missing|not shown|not marked)\b|\b(?:not drawn|no|without|missing)\s+(?:a\s+|the\s+|any\s+)?(?:labelled\s+)?(?:ray\s+)?(?:diagram|figure|graph)\b|\b(?:marked|drawn|shown)\s+(?:on|in)\s+(?:a|the)\s+(?:ray\s+)?(?:diagram|figure)\b/i;
 const countsTowardCap = (s) => !s._balancing && !(FIGURE_VALUE_POINT.test([s.teacherAnnotation, s.description].join(' . ')) && !/\barrow/i.test(String(s.teacherAnnotation || '')));
 function examTechniqueCap(totalMarks) { return Number(totalMarks) <= 1 ? 0.5 : 1; }
-function capExamTechnique(steps, totalMarks) {
+function capExamTechnique(steps, totalMarks, q = null) {
   const cap = examTechniqueCap(totalMarks);
+  // BIO-GRADER-1 (B2, B6): in Class 12 Biology a label or a point left out is a ½ VALUE POINT ("½ mark for any 6 correct labelling"), never a
+  // format nicety: the cap must not pay for labels or points that are not there.
+  const bioValuePointLoss = (s) => R.isC12Bio(q) && (!String(s.studentWork || '').trim() || s.status === 'missing' || /\blabel/i.test([s.teacherAnnotation, s.description].join(' ')));
   // MISSING-TYPE-1 (owner ruling 5 Nov 2026, 14:04): working not shown is never capped — its marks are lost as an examiner takes them.
-  const et = (s) => s.status !== 'withdrawn' && s.status !== 'unattempted' && s.mistakeType === 'presentation' && countsTowardCap(s) && !s._workingNotShown;
+  const et = (s) => s.status !== 'withdrawn' && s.status !== 'unattempted' && s.mistakeType === 'presentation' && countsTowardCap(s) && !s._workingNotShown
+    && !bioValuePointLoss(s);
   const lostOf = (s) => half(Math.max(0, (s._available || 0) - s.marksAwarded));
   let excess = half(steps.filter(et).reduce((a, s) => a + lostOf(s), 0) - cap);
   if (!(excess > 0)) return 0;
@@ -1115,6 +1147,7 @@ const WORKING_STEP = /\b(?:formula\w*|relation(?:ship)?s?|substitut\w*|solv\w*|s
  *  that exists only in the photo needs WORKING_STEP even for a gap. */
 function workingNotShown(steps, q, { preCap = false } = {}) {
   const out = new Set();
+  if (R.isC12Bio(q)) return out; // BIO-GRADER-1: a Biology point left out is a value point not written, never "working not shown"
   const live = steps.filter((s) => s.status !== 'withdrawn');
   const anyLabelled = live.some(hasPartLabel);
   const questionText = String((q && (q.questionText || q.question)) || '');
@@ -1152,7 +1185,8 @@ const tagWorkingNotShown = (s) => Object.defineProperty(s, '_workingNotShown', {
  *  changes. 'presentation' is never an origin. */
 const isTypedOrigin = (zeroedBy) => (t, j) => Boolean(t.mistakeType) && t.mistakeType !== 'presentation' && t.marksDeducted > 0 && !zeroedBy.has(j) && !t._ecf
   && t.status !== 'unattempted' && t.status !== 'withdrawn';
-function assignConsequentialOrigins(steps, zeroedBy) {
+function assignConsequentialOrigins(steps, zeroedBy, q = null) {
+  if (R.isC12Bio(q)) return; // BIO-GRADER-1 (B2): value points are independent, so a loss never takes the type of an earlier one
   const origin = isTypedOrigin(zeroedBy);
   steps.forEach((s, i) => {
     if (zeroedBy.has(i) || s._ecf || s.mistakeType || !(s.marksDeducted > 0) || s.status === 'unattempted' || s.status === 'withdrawn') return;
@@ -1584,7 +1618,7 @@ function c12VerdictBacked(s, i, { q, raw, steps }) {
   if (C12_OPENS_VERDICT.test(ann) && !/\bcorrect(?:ly)?\b/i.test(firstClause)) return true; // not "Wrong options eliminated correctly"
   let last = -1;
   steps.forEach((t, j) => { if (!C12_ENDED.includes(t.status) && String(t.studentWork || '').trim()) last = j; });
-  if (i === last) {
+  if (i === last && carriesValue(q, s)) { // BIO-GRADER-1: "inborn error" on a right last point is no verdict
     // Third review of #2101 (Note A): the key comparison is preferred where a key exists; the model's finalAnswerCorrect: false counts only
     // when the key does not MATCH (it is false on hundreds of ✓ full-marks last steps in the golden replies).
     const kc = q && q.finalAnswer ? compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || s.studentWork || '', q.finalAnswer, { examClass: 12 }) : 'skip';
@@ -1712,6 +1746,7 @@ function c12OtherSubPart(steps, si, i, q, zeroedBy) {
 function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   if (!steps.length || (departures && departures.length)) return null;
   steps.forEach((s, i) => {
+    if (!carriesValue(q, s)) return; // BIO-GRADER-1: descriptive points never are, and never depend on, a wrong set-up
     if (zeroedBy.has(i) || s._flagged || C12_ENDED.includes(s.status) || !(VALUE_SLIPS.has(s.mistakeType) || s.mistakeType === 'conceptual')) return;
     if (!(Number(s.marksAwarded) < s._available || s.marksDeducted > 0)) return;
     if (c12TechniqueError(s)) {
@@ -1723,7 +1758,7 @@ function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   let fi = -1;
   steps.forEach((s, i) => { if (!C12_ENDED.includes(s.status) && String(s.studentWork || '').trim()) fi = i; });
   let keyCheck = 'skip';
-  if (q && q.finalAnswer && fi >= 0) keyCheck = compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || steps[fi].studentWork || '', q.finalAnswer, { examClass: 12 });
+  if (q && q.finalAnswer && fi >= 0 && carriesValue(q, steps[fi])) keyCheck = compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || steps[fi].studentWork || '', q.finalAnswer, { examClass: 12 });
   if (keyCheck === 'mismatch' && c12SignOnlyOptics(steps, { q, raw, work: String((raw && raw.studentFinalAnswer) || '') || steps[fi].studentWork })) keyCheck = 'skip';
   const statedWrong = raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false');
   const finalWrong = keyCheck === 'mismatch' || (statedWrong && keyCheck !== 'match');
@@ -1731,7 +1766,7 @@ function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   const zeroed = [];
   let lastSetUp = -1; // the latest wrong set-up so far, any part (for a later part built on it)
   steps.forEach((s, i) => {
-    if (zeroedBy.has(i) || C12_ENDED.includes(s.status)) return;
+    if (zeroedBy.has(i) || C12_ENDED.includes(s.status) || !carriesValue(q, s)) return;
     const k = partKey(s.part);
     if (!setUpOf.has(k)) {
       if (c12IsSetUp(s)) { setUpOf.set(k, i); lastSetUp = i; return; }
@@ -2310,7 +2345,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
   // A17 owner ruling B: all exam-technique (presentation) deductions of one answer ≤ 1 (½ on a 1-mark answer).
   // MISSING-TYPE-1: blank WORKING steps (owner ruling 5 Nov 2026, 14:04) are marked first, so the cap leaves them out.
   if (!questionIsObjective) for (const s of workingNotShown(steps, q, { preCap: true })) tagWorkingNotShown(s);
-  if (!questionIsObjective) capExamTechnique(steps, totalMarks);
+  if (!questionIsObjective) capExamTechnique(steps, totalMarks, q);
   const languageRestored = mediumRuling.restored;
 
   // 6 · SUBJECTIVE marks
@@ -2528,7 +2563,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     const c12Question = Boolean(q && q.examClass === 12);
     const mathsQuestion = isMathsSubject(ctx.subjectHint || raw.subject || q.subject);
     steps.forEach((s, i) => {
-      if (zeroedBy.has(i) || ['withdrawn', 'unattempted', 'missing'].includes(s.status)) return;
+      if (zeroedBy.has(i) || ['withdrawn', 'unattempted', 'missing'].includes(s.status) || !carriesValue(q, s)) return;
       const k = partKey(s.part);
       if (s.mistakeType) {
         // Only a slip that CARRIES A VALUE opens ECF: copied wrongly ("silly") or performed wrongly
@@ -2596,12 +2631,12 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       const lostHere = half(s._available - s.marksAwarded);
       if (!(lostHere > 0)) return;
       const cls = formatOnceClasses().find((f) => f.re.test(s.teacherAnnotation));
-      if (!cls) return;
+      if (!cls || (cls.id === 'unit' && bioNotMeasured(q, s))) return;
       if (!formatSeen.has(cls.id)) { formatSeen.add(cls.id); return; }
       s._restore = { amount: Math.min(0.5, lostHere), why: 'formatOnce', cls };
     });
     steps.forEach((s, i) => {
-      if (zeroedBy.has(i) || s._flagged || s.mistakeType !== 'silly' || depIdx.has(i)) return;
+      if (zeroedBy.has(i) || s._flagged || s.mistakeType !== 'silly' || depIdx.has(i) || !carriesValue(q, s)) return;
       const lostHere = half(s._available - s.marksAwarded);
       if (!(lostHere > 0.5)) return;
       const laterEarns = steps.some((t, j) => j > i && !zeroedBy.has(j) && t.status !== 'withdrawn' && (t.marksAwarded > 0 || t._ecf));
@@ -2653,6 +2688,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       const last = [...steps].reverse().find((s) => s.studentWork) || null;
       keyCheck = compareFinalAnswer(raw.studentFinalAnswer || (last && last.studentWork) || '', q.finalAnswer, c12Opt(q));
       if (keyCheck === 'mismatch' && c12SignOnlyOptics(steps, { q, raw, work: raw.studentFinalAnswer || (last && last.studentWork) })) keyCheck = 'skip';
+      if (keyCheck === 'mismatch' && !(last && carriesValue(q, last))) keyCheck = 'skip'; // BIO-GRADER-1: words and ratios are not one final value
       if (keyCheck === 'mismatch') { noFullMarks = true; finalAnswerCorrect = false; }
     }
     // PHYS-GRADER-1 (P5, c12PhysConventions.md) — after the key comparison, never on an objective question. On a Class 12 Physics
@@ -2851,7 +2887,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       s.status = 'missing'; s.mistakeType = 'presentation';
       tagWorkingNotShown(s);
     }
-    assignConsequentialOrigins(steps, zeroedBy);
+    assignConsequentialOrigins(steps, zeroedBy, q);
     untypedSettled = settleUntypedLosses(steps, { q, totalMarks, zeroedBy });
     // 7f · GRADER-TYPE-1 (owner ruling R2, 22 Nov 2026): a blank asked-for REASON with no proof of knowledge is a Concept gap.
     reasonsTyped = typeBlankAskedReasons(steps, { q, totalMarks, zeroedBy });
