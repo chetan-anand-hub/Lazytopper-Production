@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="278" viewBox="0 0 420 278" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Germ cells in one section of a tubule</title>
+<desc>Bar graph of the number of cells in a section of a seminiferous tubule: spermatogonia 38, primary spermatocytes 41, secondary spermatocytes 0, spermatids 0, sperms 0.</desc>
+<rect width="420" height="278" fill="#ffffff"/>
+<line x1="58" y1="220" x2="62" y2="220" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="180.8" x2="392" y2="180.8" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="180.8" x2="62" y2="180.8" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="141.6" x2="392" y2="141.6" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="141.6" x2="62" y2="141.6" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="102.4" x2="392" y2="102.4" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="102.4" x2="62" y2="102.4" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="63.2" x2="392" y2="63.2" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="63.2" x2="62" y2="63.2" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="24" x2="392" y2="24" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="24" x2="62" y2="24" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="220" x2="406" y2="220" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 220 L 398.7 216.74 L 398.7 223.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="220" x2="62" y2="10" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 10 L 58.74 17.3 L 65.26 17.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="72" y="71.04" width="46" height="148.96" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="138" y="59.28" width="46" height="160.72" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="224.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="185.3" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="55" y="146.1" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="106.9" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="55" y="67.7" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="28.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="227" y="256" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"></text>
+<text x="18" y="122" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 122)">Number of cells</text>
+<text x="95" y="67.04" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">38</text>
+<text x="95" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Spermato-</text>
+<text x="95" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">gonia</text>
+<text x="161" y="55.28" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">41</text>
+<text x="161" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Primary</text>
+<text x="161" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">sperma-</text>
+<text x="161" y="264" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">tocytes</text>
+<text x="227" y="216" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="227" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Secondary</text>
+<text x="227" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">sperma-</text>
+<text x="227" y="264" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">tocytes</text>
+<text x="293" y="216" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="293" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Sper-</text>
+<text x="293" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">matids</text>
+<text x="359" y="216" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="359" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Sperms</text>
+</svg>

@@ -40,6 +40,7 @@ import { C12B_HUMAN_REPRODUCTION_SQP } from "./human-reproduction.sqp";
 import { C12B_HUMAN_REPRODUCTION_CBQ } from "./human-reproduction.cbq";
 import { C12B_HUMAN_REPRODUCTION_NCERT } from "./human-reproduction.ncert";
 import { C12B_HUMAN_REPRODUCTION_EXEMPLAR } from "./human-reproduction.exemplar";
+import { C12B_HUMAN_REPRODUCTION_AUTHORED } from "./human-reproduction.authored";
 import { C12B_MICROBES_IN_HUMAN_WELFARE_PYQ } from "./microbes-in-human-welfare.pyq";
 import { C12B_MICROBES_IN_HUMAN_WELFARE_SQP } from "./microbes-in-human-welfare.sqp";
 import { C12B_MICROBES_IN_HUMAN_WELFARE_CBQ } from "./microbes-in-human-welfare.cbq";
@@ -109,6 +110,7 @@ export const class12BiologyBank: C12BRow[] = [
   ...C12B_HUMAN_REPRODUCTION_CBQ,
   ...C12B_HUMAN_REPRODUCTION_NCERT,
   ...C12B_HUMAN_REPRODUCTION_EXEMPLAR,
+  ...C12B_HUMAN_REPRODUCTION_AUTHORED,
   ...C12B_MICROBES_IN_HUMAN_WELFARE_PYQ,
   ...C12B_MICROBES_IN_HUMAN_WELFARE_SQP,
   ...C12B_MICROBES_IN_HUMAN_WELFARE_CBQ,
