@@ -89,33 +89,6 @@
   "finalAnswer": "Pollen release and stigma receptivity are not synchronised: pollen is released before the stigma is receptive, or the stigma is receptive before pollen is released. Anther and stigma are placed at different positions, so pollen cannot reach the stigma of the same flower. Self-incompatibility prevents self pollen from fertilising the ovules."
  },
  {
-  "id": "C12B-PYQ-2019-57-1-3-18",
-  "source": "board",
-  "qNo": "Q18",
-  "chapter": "Chapter-8: Microbes in Human Welfare",
-  "subtopic": "Microbes in sewage treatment",
-  "inSyllabus2026_27": true,
-  "section": "C",
-  "marks": 3,
-  "format": "SA",
-  "difficulty": "Medium",
-  "bloomSkill": "Understanding",
-  "questionText": "Effluent from the primary treatment of sewage is passed for secondary treatment. Explain the process till the water is ready to be released into natural water bodies.",
-  "isCompetencyBased": false,
-  "competencyReason": "Recall of NCERT textbook content",
-  "session": "2019",
-  "solutionSteps": [
-   "[½ mark] The primary effluent is passed into large aeration tanks, constantly agitated mechanically, and air is pumped in.",
-   "[½ mark] Useful aerobic microbes grow vigorously into flocs.",
-   "[½ mark] The microbes consume most of the organic matter, which reduces the BOD of the effluent.",
-   "[½ mark] The effluent is then passed into a settling tank where the bacterial flocs sediment (activated sludge).",
-   "[½ mark] A small part of the activated sludge is returned as inoculum and the major part is pumped into anaerobic sludge digesters.",
-   "[½ mark] The remaining water is released into natural water bodies."
-  ],
-  "finalAnswer": "The primary effluent is passed into large aeration tanks, constantly agitated mechanically, and air is pumped in. Useful aerobic microbes grow vigorously into flocs. The microbes consume most of the organic matter, which reduces the BOD of the effluent. The effluent is then passed into a settling tank where the bacterial flocs sediment (activated sludge). A small part of the activated sludge is returned as inoculum and the major part is pumped into anaerobic sludge digesters. The remaining water is released into natural water bodies.",
-  "keyNote": "Official CBSE key differs: it says the major part of the activated sludge goes into an \"aerobic\" sludge digester; NCERT says anaerobic sludge digesters."
- },
- {
   "id": "C12B-PYQ-2019-57-1-3-24",
   "source": "board",
   "qNo": "Q24",

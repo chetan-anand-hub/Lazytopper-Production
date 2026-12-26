@@ -222,5 +222,133 @@
   ],
   "reviewed": true,
   "note": "crop reviewed by eye (BIO-EXTRACT-5)"
+ },
+ "C12B-PYQ-2019-57-4-1-07": {
+  "pdf": "C12_Biology_2019_57-4-1.pdf",
+  "figures": [
+   {
+    "page": 4,
+    "bbox": [
+     175,
+     448,
+     358,
+     586
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-5)"
+ },
+ "C12B-PYQ-2019-57-4-1-15": {
+  "pdf": "C12_Biology_2019_57-4-1.pdf",
+  "figures": [
+   {
+    "page": 8,
+    "bbox": [
+     138,
+     271,
+     394,
+     421
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-5)"
+ },
+ "C12B-PYQ-2019-57-4-1-17": {
+  "pdf": "C12_Biology_2019_57-4-1.pdf",
+  "figures": [
+   {
+    "page": 9,
+    "bbox": [
+     178,
+     512,
+     365,
+     658
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-5)"
+ },
+ "C12B-PYQ-2019-57-4-1-25B": {
+  "pdf": "C12_Biology_2019_57-4-1.pdf",
+  "figures": [
+   {
+    "page": 13,
+    "bbox": [
+     165,
+     80,
+     385,
+     258
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-5)"
+ },
+ "C12B-PYQ-2019-57-4-1-26": {
+  "pdf": "C12_Biology_2019_57-4-1.pdf",
+  "figures": [
+   {
+    "page": 14,
+    "bbox": [
+     93,
+     79,
+     393,
+     106
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-5)"
+ },
+ "C12B-PYQ-2019-57-4-1-27": {
+  "pdf": "C12_Biology_2019_57-4-1.pdf",
+  "figures": [
+   {
+    "page": 15,
+    "bbox": [
+     120,
+     205,
+     412,
+     403
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-5)"
+ },
+ "C12B-PYQ-2019-57-5-1-03": {
+  "pdf": "C12_Biology_2019_57-5-1.pdf",
+  "figures": [
+   {
+    "page": 3,
+    "bbox": [
+     165,
+     586,
+     362,
+     652
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-5)"
+ },
+ "C12B-PYQ-2019-57-5-1-22": {
+  "pdf": "C12_Biology_2019_57-5-1.pdf",
+  "figures": [
+   {
+    "page": 12,
+    "bbox": [
+     56,
+     62,
+     308,
+     303
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-5)"
  }
 }

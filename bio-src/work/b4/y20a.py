@@ -11,7 +11,10 @@ Self-pollination is fully ensured if
 1| The flower is cleistogamous.
 O: the flower is bisexual. ~ the style is longer than the filament. ~ the flower is cleistogamous. ~ the time of pistil and anther maturity is different. = C
 =A 2-OR Zoospores in asexual reproduction: Reproduction in Organisms is removed from the 2026-27 syllabus.
-=A 3 Micropropagation: belongs to strategies for enhancement in food production, removed from the 2026-27 syllabus.
+#3|10|Biotechnology in agriculture|ERn
+Micropropagation can be achieved by
+1| Tissue culture.
+O: Self-pollination ~ Asexual reproduction ~ Tissue culture ~ Vegetative propagation = C
 #3B|8|Microbes in food|ERn
 The microbes commonly used in kitchens are
 1| Lactobacillus and yeast.

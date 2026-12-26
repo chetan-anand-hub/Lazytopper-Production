@@ -1,19 +1,5 @@
 [
  {
-  "id": "C12B-PYQ-2025-57-1-2-17",
-  "field": "questionText",
-  "from": "Study the two different crosses given below :\nCross I : Parents 44 + XX × 44 + XY. Gametes: 23 + X, 21 + X (from the mother); 22 + X, 22 + Y (from the father). Offspring 1 is formed from the 23 + X gamete and the 22 + X gamete.\nCross II : Parents 44 + XX × 44 + XY. Gametes: 22 + XX, 22 + O (from the mother); 22 + X, 22 + Y (from the father). Offspring 2 is formed from the 22 + XX gamete and the 22 + Y gamete.\nIdentify the abnormalities 1 and 2 in the offsprings of given crosses and distinguish between them.",
-  "to": "Study the two different crosses given below :\nIdentify the abnormalities 1 and 2 in the offsprings of given crosses and distinguish between them.",
-  "why": "crosses were typed into the stem and Offspring 1 wrongly given only the 22 + X sperm (the figure joins 23 + X to both 22 + X and 22 + Y); the bound figure carries them"
- },
- {
-  "id": "C12B-PYQ-2025-57-1-3-18",
-  "field": "questionText",
-  "from": "Study the two different crosses given below :\nCross I : Parents 44 + XX × 44 + XY. Gametes: 22 + O, 22 + XX (from the mother); 22 + X, 22 + Y (from the father). Offspring 1 is formed from the 22 + O gamete and the 22 + X gamete.\nCross II : Parents 44 + XY × 44 + XX. Gametes: 22 + Y, 22 + X (from the father); 23 + X, 21 + X (from the mother). Offspring 2 is formed from the 23 + X gamete with the 22 + Y or 22 + X gamete.\nIdentify the abnormalities ‘1’ and ‘2’ in the offsprings of given crosses and distinguish between them.",
-  "to": "Study the two different crosses given below :\nIdentify the abnormalities ‘1’ and ‘2’ in the offsprings of given crosses and distinguish between them.",
-  "why": "stem as printed; the bound figure carries the crosses"
- },
- {
   "id": "C12B-PYQ-2025-57-1-3-31",
   "field": "notes",
   "from": "Scheme shows the four cases as handwritten Punnett squares (½ × 8); the case-wise wording here is transcribed from it.",
@@ -318,13 +304,6 @@
   "why": "Diagram step needs solutionFigure"
  },
  {
-  "id": "C12B-PYQ-2023-57-3-3-03",
-  "field": "questionText",
-  "from": "Observe the following line diagram depicting the 28 days menstrual cycle of a healthy young woman (Menstruation at day 1, Ovulation at day 14; days 1, 7, 14, 21, 28 marked).\nSelect the option of days on which this woman would be most and least fertile.\nMost fertile days | Least fertile days",
-  "to": "Observe the following line diagram depicting the 28 days menstrual cycle of a healthy young woman.\nSelect the option of days on which this woman would be most and least fertile.\n(Options: most fertile days and least fertile days)",
-  "why": "description of the bound figure was typed into the stem"
- },
- {
   "id": "C12B-PYQ-2023-57-3-3-04",
   "field": "solutionSteps[0]",
   "from": "[1 mark] Official key: bryophytes. (authored)",
@@ -624,7 +603,7 @@
   "id": "C12B-PYQ-2024-57-3-2-06",
   "field": "questionText",
   "from": "A Snapdragon plant bearing red colour flowers was crossed with a Snapdragon plant bearing white colour flowers. The F1 progeny on selfing produced the progeny in the ratio of : (A) 50% Red : 50% White (B) 25% Pink : 50% White : 25% Red (C) 50% Red : 50% Pink (D) 25% Red : 50% Pink : 25% White",
-  "to": "A Snapdragon plant bearing red colour flowers was crossed with a Snapdragon plant bearing white colour flowers. The F1 progeny on selfing produced the progeny in the ratio of :",
+  "to": "A Snapdragon plant bearing red colour flowers was crossed with a Snapdragon plant bearing white colour flowers. The F₁ progeny on selfing produced the progeny in the ratio of :",
   "why": "the four options were repeated inside the stem"
  },
  {
@@ -987,7 +966,7 @@
    "[½ mark] F₁: all violet axial, VvAa.",
    "[½ mark] F₁ selfed: correct gametes VA, Va, vA, va.",
    "[1 mark] F₂ square, row by row: VA → VVAA, VVAa, VvAA, VvAa; Va → VVAa, VVaa, VvAa, Vvaa; vA → VvAA, VvAa, vvAA, vvAa; va → VvAa, Vvaa, vvAa, vvaa.",
-   "[½ mark] F2 phenotypes: violet axial, violet terminal, white axial, white terminal.",
+   "[½ mark] F₂ phenotypes: violet axial, violet terminal, white axial, white terminal.",
    "[½ mark] Ratio 9 : 3 : 3 : 1.",
    "[1 mark] Law of independent assortment (½): when two pairs of traits are combined in a hybrid, segregation of one pair is independent of the other (½)."
   ],
@@ -1531,5 +1510,1611 @@
   "from": "Diagnoses two diseases from reported symptoms",
   "to": "NCERT symptoms and causative organisms",
   "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-3-23",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] (a) Diagram: human ovum surrounded by sperms / its layers, before fertilisation. (authored)",
+   "[1 mark] Labels: any four parts (the scheme pays ½ for each of four labels, 2 marks in all): zona pellucida, corona radiata, perivitelline space, plasma membrane, cytoplasm, haploid nucleus, polar body. (authored)",
+   "[1 mark] (b) When a sperm comes in contact with the zona pellucida it induces changes in the membrane that block the entry of additional sperm, so polyspermy is avoided."
+  ],
+  "to": [
+   "[2 marks] (a) Diagram: human ovum before fertilisation with any four parts labelled (½ × 4): zona pellucida, corona radiata, perivitelline space, plasma membrane, cytoplasm, haploid nucleus, polar body.",
+   "[1 mark] (b) When a sperm comes in contact with the zona pellucida it induces changes in the membrane that block the entry of additional sperm, so polyspermy is avoided."
+  ],
+  "why": "student-facing step spoke of the scheme; it pays ½ for each of four labels only"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-3-24",
+  "field": "questionText",
+  "from": "(a) Draw a figure of E. coli vector pBR322 and label the following :\n(i) Origin of replication\n(ii) Ampicillin resistance site\n(iii) Tetracyclin resistance site\n(iv) ‘‘rop’’\n(b) Mention the significance of origin of replication.",
+  "to": "(a) Draw a figure of E. coli vector pBR322 and label the following :\n(i) Origin of replication\n(ii) Ampicillin resistance site\n(iii) Tetracyclin resistance site\n(iv) “rop”\n(b) Mention the significance of origin of replication.",
+  "why": "quotation marks doubled"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-3-24",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] (a) Diagram: circular map of pBR322 with ori and ampicillin resistance gene marked (½ for each correct labelling). (authored)",
+   "[1 mark] Labels: tetracycline resistance gene and rop (½ each). (authored)",
+   "[1 mark] (b) ori is a sequence from where replication starts; any DNA linked to it can be made to replicate within the host / it controls the copy number of the linked DNA."
+  ],
+  "to": [
+   "[2 marks] (a) Diagram: circular map of pBR322 with ½ mark for each correct label: ori, ampicillin resistance site (ampᴿ), tetracycline resistance site (tetᴿ), rop.",
+   "[1 mark] (b) ori is a sequence from where replication starts; any DNA linked to it can be made to replicate within the host / it controls the copy number of the linked DNA."
+  ],
+  "why": "scheme pays ½ for each of the four labels; stored split gave a mark to the circle"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-3-19",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT cross for sex determination in honey bee"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-3-19",
+  "field": "competencyReason",
+  "from": "Reads a schematic cross of honey bees",
+  "to": "NCERT cross for sex determination in honey bee",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-3-21",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT account of ADA gene therapy"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-3-21",
+  "field": "competencyReason",
+  "from": "Applies ADA gene therapy to a described case",
+  "to": "NCERT account of ADA gene therapy",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-2-10",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Among the options, tropical rainforests have the highest net primary productivity (official key). (authored)",
+  "to": "[1 mark] Tropical rainforests are highly productive on land (warm, wet, many plant species), while deserts and oceans have low productivity per unit area. (authored)",
+  "why": "student-facing step said \"(official key)\""
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-2-13",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Official key: both true, but R does not explain A. (authored)",
+  "to": "[1 mark] Both are true, but R describes how the natural Bt bacterium kills insects by its toxin; it does not explain why microbes that have been genetically modified help in crop protection. (authored)",
+  "why": "student-facing step only said \"Official key\""
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-3-07",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT symptoms of common cold"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-3-07",
+  "field": "competencyReason",
+  "from": "Diagnoses a pathogen from symptoms",
+  "to": "NCERT symptoms of common cold",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-3-05",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT description of sex-linked recessive transmission"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-3-05",
+  "field": "competencyReason",
+  "from": "Infers the inheritance pattern from a described transmission",
+  "to": "NCERT description of sex-linked recessive transmission",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-3-28",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT exponential growth equation"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-3-28",
+  "field": "competencyReason",
+  "from": "Interprets a growth equation",
+  "to": "NCERT exponential growth equation",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-13",
+  "field": "questionText",
+  "from": "Assertion (A) : In a monohybrid cross between tall plants and dwarf plants, the F2 generation showed tall and dwarf plants in the ratio of 3 : 1.\nReason (R) : There is no blending of traits/characters in the F2 generation.",
+  "to": "Assertion (A) : In a monohybrid cross between tall plants and dwarf plants, the F₂ generation showed tall and dwarf plants in the ratio of 3 : 1.\nReason (R) : There is no blending of traits/characters in the F₂ generation.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-31B",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] F1: all tall with green seeds.",
+  "to": "[½ mark] F₁: all tall with green seeds.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-31B",
+  "field": "solutionSteps[7]",
+  "from": "[½ mark] F1: tall green : dwarf green = 3 : 1.",
+  "to": "[½ mark] F₁: tall green : dwarf green = 3 : 1.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-32",
+  "field": "questionText",
+  "from": "“It is sometimes observed that the F1 progeny shows a phenotype that resembles both the parents.” Explain this type of inheritance using the example of A, B, O blood groups in human.",
+  "to": "“It is sometimes observed that the F₁ progeny shows a phenotype that resembles both the parents.” Explain this type of inheritance using the example of A, B, O blood groups in human.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-3-31B",
+  "field": "questionText",
+  "from": "(b) Describe the dihybrid cross upto F2 generation as conducted by Gregor Mendel using pure lines of Garden Pea for characters seed shape and seed colour.",
+  "to": "(b) Describe the dihybrid cross upto F₂ generation as conducted by Gregor Mendel using pure lines of Garden Pea for characters seed shape and seed colour.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-3-31B",
+  "field": "finalAnswer",
+  "from": "F1 RrYy all round yellow; F2 9:3:3:1.",
+  "to": "F₁ RrYy all round yellow; F₂ 9:3:3:1.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-3-31B",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] F1: all round yellow, RrYy.",
+  "to": "[1 mark] F₁: all round yellow, RrYy.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-3-31B",
+  "field": "solutionSteps[3]",
+  "from": "[1 mark] F1 gametes on selfing: RY, Ry, rY, ry (Punnett square).",
+  "to": "[1 mark] F₁ gametes on selfing: RY, Ry, rY, ry (Punnett square).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-3-31B",
+  "field": "solutionSteps[4]",
+  "from": "[1 mark] F2: round yellow : round green : wrinkled yellow : wrinkled green = 9 : 3 : 3 : 1 (½ + ½).",
+  "to": "[1 mark] F₂: round yellow : round green : wrinkled yellow : wrinkled green = 9 : 3 : 3 : 1 (½ + ½).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-32",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] First explanation with example (½ + ½): incomplete dominance: the F1 is in between the parents (snapdragon / 4 o’clock plant / dog flower).",
+  "to": "[1 mark] First explanation with example (½ + ½): incomplete dominance: the F₁ is in between the parents (snapdragon / 4 o’clock plant / dog flower).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-25B",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] In dihybrid crosses the F2 phenotypic ratio deviated very significantly from 9 : 3 : 3 : 1, with parental gene combinations much higher than non-parental types.",
+  "to": "[1 mark] In dihybrid crosses the F₂ phenotypic ratio deviated very significantly from 9 : 3 : 3 : 1, with parental gene combinations much higher than non-parental types.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-33",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] The non-parental recombinations in F2 show independent assortment.",
+  "to": "[½ mark] The non-parental recombinations in F₂ show independent assortment.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-06",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Incomplete dominance gives 1 : 2 : 1 in F2. (authored)",
+  "to": "[1 mark] Incomplete dominance gives 1 : 2 : 1 in F₂. (authored)",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-07",
+  "field": "questionText",
+  "from": "A Snapdragon plant bearing pink colour flowers is crossed with a Snapdragon plant bearing white colour flowers. Their F1 progeny will show :",
+  "to": "A Snapdragon plant bearing pink colour flowers is crossed with a Snapdragon plant bearing white colour flowers. Their F₁ progeny will show :",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-22",
+  "field": "questionText",
+  "from": "With reference to flower colour two independent crosses were made, one between true breeding garden pea plants and another between true breeding Antirrhinum plants. Write the phenotypes of their F1-progeny. Justify your answer giving reason.",
+  "to": "With reference to flower colour two independent crosses were made, one between true breeding garden pea plants and another between true breeding Antirrhinum plants. Write the phenotypes of their F₁-progeny. Justify your answer giving reason.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-22",
+  "field": "finalAnswer",
+  "from": "Pea F1 violet (dominance); Antirrhinum F1 pink (incomplete dominance).",
+  "to": "Pea F₁ violet (dominance); Antirrhinum F₁ pink (incomplete dominance).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-22",
+  "field": "finalAnswer",
+  "from": "pBR322 map showing ori, rop, ampR, tetR, BamHI (in tetR) and EcoRI.",
+  "to": "pBR322 map showing ori, rop, ampᴿ, tetᴿ, BamHI (in tetᴿ) and EcoRI.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-27",
+  "field": "finalAnswer",
+  "from": "Complete dominance: F1 all purple, F2 3 purple : 1 white.",
+  "to": "Complete dominance: F₁ all purple, F₂ 3 purple : 1 white.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-26",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Dominance: of two dissimilar alleles one expresses itself (½); e.g. TT × tt gives all tall Tt in F1 (½).",
+  "to": "[1 mark] Dominance: of two dissimilar alleles one expresses itself (½); e.g. TT × tt gives all tall Tt in F₁ (½).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-26",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] Incomplete dominance: F1 is intermediate (½); e.g. snapdragon RR × rr gives all pink Rr (½).",
+  "to": "[1 mark] Incomplete dominance: F₁ is intermediate (½); e.g. snapdragon RR × rr gives all pink Rr (½).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-33",
+  "field": "questionText",
+  "from": "(a) Work out a dihybrid cross upto F2 generation between pea plants bearing violet coloured axial flowers and white coloured terminal flowers using Punnet’s square. Give their F2 phenotypic ratio. State the Mendel’s law of inheritance that was derived from such a cross.",
+  "to": "(a) Work out a dihybrid cross upto F₂ generation between pea plants bearing violet coloured axial flowers and white coloured terminal flowers using Punnet’s square. Give their F₂ phenotypic ratio. State the Mendel’s law of inheritance that was derived from such a cross.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-04",
+  "field": "questionText",
+  "from": "A Dihybrid cross is done between two parent pea plants (pure line) who differ in two pairs of contrasting traits : Seed colour and seed shape.\nIn the F2 generation the number of phenotypes and genotypes will be :",
+  "to": "A Dihybrid cross is done between two parent pea plants (pure line) who differ in two pairs of contrasting traits : Seed colour and seed shape.\nIn the F₂ generation the number of phenotypes and genotypes will be :",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-05",
+  "field": "finalAnswer",
+  "from": "IB i, IA IB, IA i",
+  "to": "Iᴮ i, Iᴬ Iᴮ, Iᴬ i",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-05",
+  "field": "options[0]",
+  "from": "IA i, IB i, IA i",
+  "to": "Iᴬ i, Iᴮ i, Iᴬ i",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-05",
+  "field": "options[1]",
+  "from": "IA IB, IA i, IA IA",
+  "to": "Iᴬ Iᴮ, Iᴬ i, Iᴬ Iᴬ",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-05",
+  "field": "options[2]",
+  "from": "IB i, IA IB, IA i",
+  "to": "Iᴮ i, Iᴬ Iᴮ, Iᴬ i",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-05",
+  "field": "options[3]",
+  "from": "IB IB, IA IB, IA IA",
+  "to": "Iᴮ Iᴮ, Iᴬ Iᴮ, Iᴬ Iᴬ",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-05",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Father IBi, mother IAIB, child IAi. (authored)",
+  "to": "[1 mark] Father Iᴮi, mother IᴬIᴮ, child Iᴬi. (authored)",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-11",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Propionibacterium sharmanii produces CO2 that forms the holes. (authored)",
+  "to": "[1 mark] Propionibacterium sharmanii produces CO₂ that forms the holes. (authored)",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-23",
+  "field": "finalAnswer",
+  "from": "Three alleles; co-dominance; yes, if parents are IAi and IBi (child ii).",
+  "to": "Three alleles; co-dominance; yes, if parents are Iᴬi and Iᴮi (child ii).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-23",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Parent genotypes IAi (father) and IBi (mother).",
+  "to": "[½ mark] Parent genotypes Iᴬi (father) and Iᴮi (mother).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-23",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] Gametes IA, i and IB, i.",
+  "to": "[½ mark] Gametes Iᴬ, i and Iᴮ, i.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-23",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] Children IAIB (AB), IAi (A), IBi (B), ii (O).",
+  "to": "[½ mark] Children IᴬIᴮ (AB), Iᴬi (A), Iᴮi (B), ii (O).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-32B",
+  "field": "finalAnswer",
+  "from": "ampR and tetR; blue-white selection is simpler; copying and transferring genes.",
+  "to": "ampᴿ and tetᴿ; blue-white selection is simpler; copying and transferring genes.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-32B",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (i) ‘a’ is ampR and ‘b’ is tetR (½ + ½).",
+  "to": "[1 mark] (i) ‘a’ is ampᴿ and ‘b’ is tetᴿ (½ + ½).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-12",
+  "field": "questionText",
+  "from": "In a pea plant (Pisum sativum), green pod colour is dominant over yellow pod colour. The expected ratio of the phenotypes of the offsprings (F1) in a cross between parents with heterozygous green pod colour and homozygous yellow pod will be :",
+  "to": "In a pea plant (Pisum sativum), green pod colour is dominant over yellow pod colour. The expected ratio of the phenotypes of the offsprings (F₁) in a cross between parents with heterozygous green pod colour and homozygous yellow pod will be :",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-02",
+  "field": "questionText",
+  "from": "When a pure tall pea plant (Pisum sativum) with green pod is crossed with dwarf pea plant with yellow pod, how many dwarf pea plants, out of 16, will be produced in F2 generation ?",
+  "to": "When a pure tall pea plant (Pisum sativum) with green pod is crossed with dwarf pea plant with yellow pod, how many dwarf pea plants, out of 16, will be produced in F₂ generation ?",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-12",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Pst I lies within ampR. (authored)",
+  "to": "[1 mark] Pst I lies within ampᴿ. (authored)",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-05",
+  "field": "questionText",
+  "from": "A dwarf pea plant was treated with gibberellic acid and it becomes as tall as a tall pea plant. If these treated pea plants are crossed with pure tall pea plants, the phenotypic ratio in F1 generation will be :",
+  "to": "A dwarf pea plant was treated with gibberellic acid and it becomes as tall as a tall pea plant. If these treated pea plants are crossed with pure tall pea plants, the phenotypic ratio in F₁ generation will be :",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-31",
+  "field": "finalAnswer",
+  "from": "Test cross with recessive parent; females need two Xh; non-stop bleeding.",
+  "to": "Test cross with recessive parent; females need two Xʰ; non-stop bleeding.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-31",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] Cross: carrier mother XXh × haemophilic father XhY.",
+  "to": "[½ mark] Cross: carrier mother XXʰ × haemophilic father XʰY.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-31",
+  "field": "solutionSteps[6]",
+  "from": "[½ mark] A haemophilic female is born when both X chromosomes carry the haemophilic gene (XhXh).",
+  "to": "[½ mark] A haemophilic female is born when both X chromosomes carry the haemophilic gene (XʰXʰ).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-2-12",
+  "field": "questionText",
+  "from": "In Antirrhinum, RR is a phenotypically red flower, rr is white and Rr is pink. Select the correct phenotypic ratio in F1 generation, when a cross is performed between RR × Rr :",
+  "to": "In Antirrhinum, RR is a phenotypically red flower, rr is white and Rr is pink. Select the correct phenotypic ratio in F₁ generation, when a cross is performed between RR × Rr :",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-2-10",
+  "field": "questionText",
+  "from": "Messelson and Stahl’s experiment carried out centrifugation in CsCl2 density gradient to separate :",
+  "to": "Messelson and Stahl’s experiment carried out centrifugation in CsCl₂ density gradient to separate :",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-2-32B",
+  "field": "questionText",
+  "from": "(i) How would you find out whether a given tall garden pea plant is homozygous or heterozygous ? Substantiate your answer with the help of Punnet square.\n(ii) Given below are F2 phenotypic ratios of two independently carried monohybrid crosses.\n(1) 1 : 2 : 1\n(2) 3 : 1\nMention what does each ratio suggest.",
+  "to": "(i) How would you find out whether a given tall garden pea plant is homozygous or heterozygous ? Substantiate your answer with the help of Punnet square.\n(ii) Given below are F₂ phenotypic ratios of two independently carried monohybrid crosses.\n(1) 1 : 2 : 1\n(2) 3 : 1\nMention what does each ratio suggest.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-3-03",
+  "field": "questionText",
+  "from": "What does I in restriction enzyme Hind S2I indicate ?",
+  "to": "What does I in restriction enzyme Hind S₂I indicate ?",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-3-03",
+  "field": "finalAnswer",
+  "from": "It is the first enzyme isolated from strain S2 of bacterium.",
+  "to": "It is the first enzyme isolated from strain S₂ of bacterium.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-3-03",
+  "field": "options[1]",
+  "from": "It is the first enzyme isolated from strain S2 of bacterium.",
+  "to": "It is the first enzyme isolated from strain S₂ of bacterium.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-3-03",
+  "field": "options[2]",
+  "from": "Only one enzyme can be used to digest a plasmid from S2 strain.",
+  "to": "Only one enzyme can be used to digest a plasmid from S₂ strain.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-3-10",
+  "field": "questionText",
+  "from": "In pBR322, tetracycline, resistance gene (tetR) has recognition site for which of the following restriction endonuclease ?",
+  "to": "In pBR322, tetracycline, resistance gene (tetᴿ) has recognition site for which of the following restriction endonuclease ?",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-3-24",
+  "field": "finalAnswer",
+  "from": "pBR322 map with ori, ampR, tetR, rop; ori starts replication and sets copy number.",
+  "to": "pBR322 map with ori, ampᴿ, tetᴿ, rop; ori starts replication and sets copy number.",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-3-24",
+  "field": "solutionFigure",
+  "from": "NCERT Class 12 Biology Ch 9, E. coli cloning vector pBR322: circular plasmid with ori, ampR, tetR, rop and restriction sites (EcoR I, Cla I, Hind III, BamH I, Sal I, Pvu I, Pst I, Pvu II).",
+  "to": "NCERT Class 12 Biology Ch 9, E. coli cloning vector pBR322: circular plasmid with ori, ampᴿ, tetᴿ, rop and restriction sites (EcoR I, Cla I, Hind III, BamH I, Sal I, Pvu I, Pst I, Pvu II).",
+  "why": "superscript or subscript lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-17",
+  "field": "questionText",
+  "from": "Study the two different crosses given below :\nCross I : Parents 44 + XX × 44 + XY. Gametes: 23 + X, 21 + X (from the mother); 22 + X, 22 + Y (from the father). Offspring 1 is formed from the 23 + X gamete and the 22 + X gamete.\nCross II : Parents 44 + XX × 44 + XY. Gametes: 22 + XX, 22 + O (from the mother); 22 + X, 22 + Y (from the father). Offspring 2 is formed from the 22 + XX gamete and the 22 + Y gamete.\nIdentify the abnormalities 1 and 2 in the offsprings of given crosses and distinguish between them.",
+  "to": "Study the two different crosses given below :\nCross I : Parents 44 + XX × 44 + XY. Gametes: 23 + X, 21 + X (from the mother); 22 + X, 22 + Y (from the father). Offspring 1 is formed from the 23 + X gamete with the 22 + X or 22 + Y gamete.\nCross II : Parents 44 + XX × 44 + XY. Gametes: 22 + XX, 22 + O (from the mother); 22 + X, 22 + Y (from the father). Offspring 2 is formed from the 22 + XX gamete and the 22 + Y gamete.\nIdentify the abnormalities 1 and 2 in the offsprings of given crosses and distinguish between them.",
+  "why": "figure joins the 23 + X egg to both the 22 + X and the 22 + Y sperm"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-03",
+  "field": "questionText",
+  "from": "Observe the following line diagram depicting the 28 days menstrual cycle of a healthy young woman (Menstruation at day 1, Ovulation at day 14; days 1, 7, 14, 21, 28 marked).\nSelect the option of days on which this woman would be most and least fertile.\nMost fertile days | Least fertile days",
+  "to": "Observe the following line diagram depicting the 28 days menstrual cycle of a healthy young woman.\nSelect the option of days on which this woman would be most and least fertile.\nMost fertile days | Least fertile days",
+  "why": "header row as printed"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-05",
+  "field": "questionText",
+  "from": "A child with blood group A has father with blood group B and the mother with blood group AB. Choose the option that gives the correct genotypes of father, mother and the child (given as Father, Mother, Child).",
+  "to": "A child with blood group A has father with blood group B and the mother with blood group AB. Choose the option that gives the correct genotypes of father, mother and the child :\nFather | Mother | Child",
+  "why": "header row as printed"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-02",
+  "field": "questionText",
+  "from": "Given below is the schematic representation of spermatogenesis in human males.\nChoose the option that shows the correct labelling of ‘I’, ‘II’, ‘III’ and ‘IV’ in the given diagram (given as I, II, III, IV).",
+  "to": "Given below is the schematic representation of spermatogenesis in human males.\nChoose the option that shows the correct labelling of ‘I’, ‘II’, ‘III’ and ‘IV’ in the given diagram.\nI | II | III | IV",
+  "why": "header row as printed"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-07",
+  "field": "questionText",
+  "from": "In a certain population, the frequency of three genotypes is as follows :\nGenotypes : PP, Pp, pp\nFrequency : 22%, 62%, 16%\nChoose the option that shows the frequency of P and p alleles correctly (given as P, p) :",
+  "to": "In a certain population, the frequency of three genotypes is as follows :\nGenotypes : PP, Pp, pp\nFrequency : 22%, 62%, 16%\nChoose the option that shows the frequency of P and p alleles correctly :\nP | p",
+  "why": "header row as printed"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-10",
+  "field": "questionText",
+  "from": "Read the passage given below and answer the question.\nFood chains ‘P’ and ‘Q’ form an interconnection. ‘P’ initiates with wheat grass whose population supports a few grasshoppers, frogs and snakes. ‘Q’ starts with dead decaying leaves of wheat grass which are eaten by earthworms and then food chain is continued with frog of food chain ‘P’.\nIdentify the types of food chains ‘P’ and ‘Q’ (given as P, Q) :",
+  "to": "Read the passage given below and answer the question.\nFood chains ‘P’ and ‘Q’ form an interconnection. ‘P’ initiates with wheat grass whose population supports a few grasshoppers, frogs and snakes. ‘Q’ starts with dead decaying leaves of wheat grass which are eaten by earthworms and then food chain is continued with frog of food chain ‘P’.\nIdentify the types of food chains ‘P’ and ‘Q’ :\nFood chain-‘P’ | Food chain-‘Q’",
+  "why": "header row as printed"
+ },
+ {
+  "id": "C12B-PYQ-2026-COMPTT-57-7-2-08",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT use of streptokinase after myocardial infarction"
+ },
+ {
+  "id": "C12B-PYQ-2026-COMPTT-57-7-2-08",
+  "field": "competencyReason",
+  "from": "Applies the use of streptokinase to a patient",
+  "to": "NCERT use of streptokinase after myocardial infarction",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-COMPTT-57-7-3-23",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] (a) Diagram: human sperm with head, neck, middle piece and tail. (authored)",
+   "[1½ marks] Labels: any four correctly labelled parts (the scheme pays ½ x 4 for diagram and labels): plasma membrane, acrosome, nucleus, neck, mitochondria, middle piece, tail. (authored)",
+   "[½ mark] (b) Spermiogenesis: transformation of spermatids into spermatozoa.",
+   "[½ mark] (b) Spermiation: release of spermatozoa from the seminiferous tubules."
+  ],
+  "to": [
+   "[2 marks] (a) Diagram: human sperm with any four parts labelled (½ × 4): plasma membrane, acrosome, nucleus, neck, mitochondria, middle piece, tail.",
+   "[½ mark] (b) Spermiogenesis: transformation of spermatids into spermatozoa.",
+   "[½ mark] (b) Spermiation: release of spermatozoa from the seminiferous tubules."
+  ],
+  "why": "student-facing step spoke of the scheme; it pays ½ for each of four labels only"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-14",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2023-57-5-1-13",
+  "why": "same printed question; only typing differs, so the generator did not merge it"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-3-07",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2025-57-5-2-09",
+  "why": "same printed question; only typing differs, so the generator did not merge it"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-2-09",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2026-57-5-1-08",
+  "why": "same printed question; only typing differs, so the generator did not merge it"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-02",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2025-57-7-1-07",
+  "why": "same printed question; only typing differs, so the generator did not merge it"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-23",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2025-57-5-1-26",
+  "why": "same printed question; only typing differs, so the generator did not merge it"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2023-57-1-2-29A",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q29",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Patterns of biodiversity",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
+    "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Over 1200 bird species.",
+    "solutionSteps": [
+     "[1 mark] (a) Species diversity decreases from region A to region B.",
+     "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
+     "[1 mark] (a) Second reason from the list above.",
+     "[½ mark] (b) More than 1200 species of birds.",
+     "[½ mark] (b) Much of India's land area is in the tropical latitudes."
+    ],
+    "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
+    "figurePage": 23,
+    "notes": "Same printed question as C12B-PYQ-2023-57-1-1-30A; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2023-57-1-1-30A"
+   },
+   {
+    "id": "C12B-PYQ-2023-57-1-2-29B",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q29",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Patterns of biodiversity",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
+    "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Amazonian rain forest.",
+    "solutionSteps": [
+     "[1 mark] (a) Species diversity decreases from region A to region B.",
+     "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
+     "[1 mark] (a) Second reason from the list above.",
+     "[½ mark] (b) Amazonian rain forest (in South America).",
+     "[½ mark] (b) It lies mainly in the tropical region."
+    ],
+    "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
+    "figurePage": 23,
+    "notes": "Same printed question as C12B-PYQ-2023-57-1-1-30B; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2023-57-1-1-30B"
+   }
+  ],
+  "why": "case holds an OR; bank already keeps this case as the pair 2023-57-1-1-30A/B"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2023-57-3-2-29A",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q29",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) Trace the changes the parasite undergoes when the host ‘X’ takes its blood meal from infected host ‘Y’.",
+    "isCompetencyBased": false,
+    "competencyReason": "Recall of NCERT textbook content",
+    "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) Fertilisation and development in the mosquito to sporozoites.",
+    "solutionSteps": [
+     "[1 mark] (i) Sporozoites.",
+     "[1 mark] (ii) It reproduces asexually (and multiplies).",
+     "[½ mark] (iii) In the RBCs it again multiplies asexually.",
+     "[½ mark] (iii) Some parasites finally develop into gametocytes.",
+     "[1 mark] (iv) Fertilisation and development take place in host ‘X’, ultimately forming the infective sporozoites."
+    ],
+    "figure": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs",
+    "figurePage": 25,
+    "notes": "Same printed question as C12B-PYQ-2023-57-3-1-30A; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2023-57-3-1-30A"
+   },
+   {
+    "id": "C12B-PYQ-2023-57-3-2-29B",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q29",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) At which stage during the life cycle of the pathogen does the host ‘Y’ experience the symptoms of the disease ? Name the disease and the toxic substance responsible for these symptoms.",
+    "isCompetencyBased": false,
+    "competencyReason": "Recall of NCERT textbook content",
+    "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) RBC rupture; malaria; haemozoin.",
+    "solutionSteps": [
+     "[1 mark] (i) Sporozoites.",
+     "[1 mark] (ii) It reproduces asexually (and multiplies).",
+     "[½ mark] (iii) In the RBCs it again multiplies asexually.",
+     "[½ mark] (iii) Some parasites finally develop into gametocytes.",
+     "[1 mark] (iv) At the bursting of the RBCs; the disease is malaria and the toxin is haemozoin (any two earn the mark)."
+    ],
+    "figure": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs",
+    "figurePage": 25,
+    "notes": "Same printed question as C12B-PYQ-2023-57-3-1-30B; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2023-57-3-1-30B"
+   }
+  ],
+  "why": "case holds an OR; bank already keeps this case as the pair 2023-57-3-1-30A/B"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-7-2-29A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) State one advantage and one disadvantage of the process occurring in Figure B.",
+    "isCompetencyBased": true,
+    "competencyReason": "Identifies pollination types from two figures",
+    "solutionSteps": [
+     "[½ mark] (a) Figure A: geitonogamy.",
+     "[½ mark] (a) Figure B: autogamy.",
+     "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
+     "[1 mark] (c) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½)."
+    ],
+    "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Assured seeds but no variation.",
+    "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
+    "figurePage": 19,
+    "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30A; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2025-57-7-1-30A"
+   },
+   {
+    "id": "C12B-PYQ-2025-57-7-2-29B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.",
+    "isCompetencyBased": true,
+    "competencyReason": "Identifies pollination types from two figures",
+    "solutionSteps": [
+     "[½ mark] (a) Figure A: geitonogamy.",
+     "[½ mark] (a) Figure B: autogamy.",
+     "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
+     "[1 mark] (c) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½)."
+    ],
+    "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Viola, Oxalis or Commelina: some flowers never open.",
+    "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
+    "figurePage": 19,
+    "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30B; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2025-57-7-1-30B"
+   }
+  ],
+  "why": "case holds an OR; bank already keeps this case as the pair 2025-57-7-1-30A/B"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-7-2-30A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) What changes take place in the settling tank?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a diagram of a sewage aeration and settling system",
+    "solutionSteps": [
+     "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
+     "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
+     "[1 mark] (c) The bacterial flocs settle down to form activated sludge."
+    ],
+    "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) Flocs settle as activated sludge.",
+    "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
+    "figurePage": 21,
+    "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29A; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2025-57-7-1-29A"
+   },
+   {
+    "id": "C12B-PYQ-2025-57-7-2-30B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) How is BOD related to organic matter present in the water?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a diagram of a sewage aeration and settling system",
+    "solutionSteps": [
+     "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
+     "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
+     "[1 mark] (c) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential."
+    ],
+    "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) The higher the BOD, the more the organic matter.",
+    "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
+    "figurePage": 21,
+    "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29B; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2025-57-7-1-29B"
+   }
+  ],
+  "why": "case holds an OR; bank already keeps this case as the pair 2025-57-7-1-29A/B"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-2-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-57-3-2-30A",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a graph of blood nicotine while smoking",
+    "solutionSteps": [
+     "[1 mark] (a) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes.",
+     "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
+     "[1 mark] (c) Nicotine is an alkaloid.",
+     "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
+    ],
+    "finalAnswer": "(a) Peak of 45 mg/cm³. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+    "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
+    "figurePage": 21,
+    "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here.",
+    "notes": "Same printed question as C12B-PYQ-2026-57-3-1-29A; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2026-57-3-1-29A"
+   },
+   {
+    "id": "C12B-PYQ-2026-57-3-2-30B",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a graph of blood nicotine while smoking",
+    "solutionSteps": [
+     "[1 mark] (a) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.",
+     "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
+     "[1 mark] (c) Nicotine is an alkaloid.",
+     "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
+    ],
+    "finalAnswer": "(a) CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+    "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
+    "figurePage": 21,
+    "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here.",
+    "notes": "Same printed question as C12B-PYQ-2026-57-3-1-29B; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2026-57-3-1-29B"
+   }
+  ],
+  "why": "case holds an OR; bank already keeps this case as the pair 2026-57-3-1-29A/B"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-1-2-30A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Menstrual cycle",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the graphs given below for Case 1 and Case 2 showing different levels of certain hormones and answer the question that follows :\n(a) Which hormone is responsible for the peak observed in Case 1 and Case 2? Write one function of that hormone.\n(b) Write changes that take place in the ovary and uterus during follicular phase.\n(c) Name the hormone Q of Case 2. Write one function of hormone Q.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads hormone graphs for two cases",
+    "solutionSteps": [
+     "[1 mark] (a) Luteinising hormone (LH) (½); it induces rupture of the Graafian follicle and ovulation (½).",
+     "[2 marks] (b) Ovary: the primary follicles mature into a Graafian follicle (1). Uterus: the endometrium proliferates (1).",
+     "[1 mark] (c) Q is progesterone (½); it maintains the endometrium and pregnancy (½)."
+    ],
+    "finalAnswer": "(a) LH causes ovulation. (b) Follicle maturation and endometrial proliferation. (c) Progesterone; maintains the endometrium.",
+    "figure": "two graphs of hormone levels P and Q across follicular and luteal phases, with HCG in case 2",
+    "figurePage": 19,
+    "notes": "Same printed question as C12B-PYQ-2025-57-1-1-29A; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2025-57-1-1-29A"
+   },
+   {
+    "id": "C12B-PYQ-2025-57-1-2-30B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Menstrual cycle",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the graphs given below for Case 1 and Case 2 showing different levels of certain hormones and answer the question that follows :\n(a) Which hormone is responsible for the peak observed in Case 1 and Case 2? Write one function of that hormone.\n(b) Write changes that take place in the ovary and uterus during follicular phase.\n(c) Which structure in the ovary will remain functional in Case 2? How is it formed?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads hormone graphs for two cases",
+    "solutionSteps": [
+     "[1 mark] (a) Luteinising hormone (LH) (½); it induces rupture of the Graafian follicle and ovulation (½).",
+     "[2 marks] (b) Ovary: the primary follicles mature into a Graafian follicle (1). Uterus: the endometrium proliferates (1).",
+     "[1 mark] (c) The corpus luteum (½), formed by transformation of the ruptured Graafian follicle after ovulation (½)."
+    ],
+    "finalAnswer": "(a) LH causes ovulation. (b) Follicle maturation and endometrial proliferation. (c) Corpus luteum, from the ruptured Graafian follicle.",
+    "figure": "two graphs of hormone levels P and Q across follicular and luteal phases, with HCG in case 2",
+    "figurePage": 19,
+    "notes": "Same printed question as C12B-PYQ-2025-57-1-1-29B; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2025-57-1-1-29B"
+   }
+  ],
+  "why": "case holds an OR; bank already keeps this case as the pair 2025-57-1-1-29A/B"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-6-2-29A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (p) shown in Table No. 1.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads an infographic on drug use",
+    "solutionSteps": [
+     "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
+     "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+     "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+     "[1 mark] (c) Cannabis sativa."
+    ],
+    "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Cannabis sativa.",
+    "figure": "infographic of key drug use figures for 2022 with plants (p) and (q) in Table No. 1 and injection figures in Table No. 2",
+    "figurePage": 21,
+    "keyNote": "Official CBSE key differs: the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C.",
+    "notes": "Same printed question as C12B-PYQ-2025-57-6-1-30A; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2025-57-6-1-30A"
+   },
+   {
+    "id": "C12B-PYQ-2025-57-6-2-29B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (q) shown in Table No. 1.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads an infographic on drug use",
+    "solutionSteps": [
+     "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
+     "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+     "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+     "[1 mark] (c) Papaver somniferum."
+    ],
+    "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Papaver somniferum.",
+    "figure": "infographic of key drug use figures for 2022 with plants (p) and (q) in Table No. 1 and injection figures in Table No. 2",
+    "figurePage": 21,
+    "keyNote": "Official CBSE key differs: the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C.",
+    "notes": "Same printed question as C12B-PYQ-2025-57-6-1-30B; checked against this set's own scheme.",
+    "duplicateOf": "C12B-PYQ-2025-57-6-1-30B"
+   }
+  ],
+  "why": "case holds an OR; bank already keeps this case as the pair 2025-57-6-1-30A/B"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2023-57-1-3-30A",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q30",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Patterns of biodiversity",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
+    "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Over 1200 bird species.",
+    "solutionSteps": [
+     "[1 mark] (a) Species diversity decreases from region A to region B.",
+     "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
+     "[1 mark] (a) Second reason from the list above.",
+     "[½ mark] (b) More than 1200 species of birds.",
+     "[½ mark] (b) Much of India's land area is in the tropical latitudes."
+    ],
+    "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
+    "figurePage": 21,
+    "duplicateOf": "C12B-PYQ-2023-57-1-1-30A",
+    "notes": "Same printed question as C12B-PYQ-2023-57-1-1-30A."
+   },
+   {
+    "id": "C12B-PYQ-2023-57-1-3-30B",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q30",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Patterns of biodiversity",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
+    "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Amazonian rain forest.",
+    "solutionSteps": [
+     "[1 mark] (a) Species diversity decreases from region A to region B.",
+     "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
+     "[1 mark] (a) Second reason from the list above.",
+     "[½ mark] (b) Amazonian rain forest (in South America).",
+     "[½ mark] (b) It lies mainly in the tropical region."
+    ],
+    "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
+    "figurePage": 21,
+    "duplicateOf": "C12B-PYQ-2023-57-1-1-30B",
+    "notes": "Same printed question as C12B-PYQ-2023-57-1-1-30B."
+   }
+  ],
+  "why": "case holds an OR (set 3 copy); bank already keeps this case as the pair 2023-57-1-1-30A/B"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2023-57-3-3-30A",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) Trace the changes the parasite undergoes when the host ‘X’ takes its blood meal from infected host ‘Y’.",
+    "isCompetencyBased": false,
+    "competencyReason": "Recall of NCERT textbook content",
+    "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) Fertilisation and development in the mosquito to sporozoites.",
+    "solutionSteps": [
+     "[1 mark] (i) Sporozoites.",
+     "[1 mark] (ii) It reproduces asexually (and multiplies).",
+     "[½ mark] (iii) In the RBCs it again multiplies asexually.",
+     "[½ mark] (iii) Some parasites finally develop into gametocytes.",
+     "[1 mark] (iv) Fertilisation and development take place in host ‘X’, ultimately forming the infective sporozoites."
+    ],
+    "figure": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs",
+    "figurePage": 27,
+    "duplicateOf": "C12B-PYQ-2023-57-3-1-30A",
+    "notes": "Same printed question as C12B-PYQ-2023-57-3-1-30A."
+   },
+   {
+    "id": "C12B-PYQ-2023-57-3-3-30B",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) At which stage during the life cycle of the pathogen does the host ‘Y’ experience the symptoms of the disease ? Name the disease and the toxic substance responsible for these symptoms.",
+    "isCompetencyBased": false,
+    "competencyReason": "Recall of NCERT textbook content",
+    "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) RBC rupture; malaria; haemozoin.",
+    "solutionSteps": [
+     "[1 mark] (i) Sporozoites.",
+     "[1 mark] (ii) It reproduces asexually (and multiplies).",
+     "[½ mark] (iii) In the RBCs it again multiplies asexually.",
+     "[½ mark] (iii) Some parasites finally develop into gametocytes.",
+     "[1 mark] (iv) At the bursting of the RBCs; the disease is malaria and the toxin is haemozoin (any two earn the mark)."
+    ],
+    "figure": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs",
+    "figurePage": 27,
+    "duplicateOf": "C12B-PYQ-2023-57-3-1-30B",
+    "notes": "Same printed question as C12B-PYQ-2023-57-3-1-30B."
+   }
+  ],
+  "why": "case holds an OR (set 3 copy); bank already keeps this case as the pair 2023-57-3-1-30A/B"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-1-3-30A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Menstrual cycle",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the graphs given below for Case 1 and Case 2 showing different levels of certain hormones and answer the question that follows :\n(a) Which hormone is responsible for the peak observed in Case 1 and Case 2? Write one function of that hormone.\n(b) Write changes that take place in the ovary and uterus during follicular phase.\n(c) Name the hormone Q of Case 2. Write one function of hormone Q.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads hormone graphs for two cases",
+    "solutionSteps": [
+     "[1 mark] (a) Luteinising hormone (LH) (½); it induces rupture of the Graafian follicle and ovulation (½).",
+     "[2 marks] (b) Ovary: the primary follicles mature into a Graafian follicle (1). Uterus: the endometrium proliferates (1).",
+     "[1 mark] (c) Q is progesterone (½); it maintains the endometrium and pregnancy (½)."
+    ],
+    "finalAnswer": "(a) LH causes ovulation. (b) Follicle maturation and endometrial proliferation. (c) Progesterone; maintains the endometrium.",
+    "figure": "two hormone graphs, Case 1 and Case 2, each with a mid-cycle peak P at ovulation and a curve Q in the luteal phase; in Case 2 Q keeps rising and HCG appears",
+    "figurePage": 19,
+    "duplicateOf": "C12B-PYQ-2025-57-1-1-29A",
+    "notes": "Same printed question as C12B-PYQ-2025-57-1-1-29A."
+   },
+   {
+    "id": "C12B-PYQ-2025-57-1-3-30B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Menstrual cycle",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the graphs given below for Case 1 and Case 2 showing different levels of certain hormones and answer the question that follows :\n(a) Which hormone is responsible for the peak observed in Case 1 and Case 2? Write one function of that hormone.\n(b) Write changes that take place in the ovary and uterus during follicular phase.\n(c) Which structure in the ovary will remain functional in Case 2? How is it formed?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads hormone graphs for two cases",
+    "solutionSteps": [
+     "[1 mark] (a) Luteinising hormone (LH) (½); it induces rupture of the Graafian follicle and ovulation (½).",
+     "[2 marks] (b) Ovary: the primary follicles mature into a Graafian follicle (1). Uterus: the endometrium proliferates (1).",
+     "[1 mark] (c) The corpus luteum (½), formed by transformation of the ruptured Graafian follicle after ovulation (½)."
+    ],
+    "finalAnswer": "(a) LH causes ovulation. (b) Follicle maturation and endometrial proliferation. (c) Corpus luteum, from the ruptured Graafian follicle.",
+    "figure": "two hormone graphs, Case 1 and Case 2, each with a mid-cycle peak P at ovulation and a curve Q in the luteal phase; in Case 2 Q keeps rising and HCG appears",
+    "figurePage": 19,
+    "duplicateOf": "C12B-PYQ-2025-57-1-1-29B",
+    "notes": "Same printed question as C12B-PYQ-2025-57-1-1-29B."
+   }
+  ],
+  "why": "case holds an OR (set 3 copy); bank already keeps this case as the pair 2025-57-1-1-29A/B"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-6-3-30A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (p) shown in Table No. 1.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads an infographic on drug use",
+    "solutionSteps": [
+     "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
+     "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+     "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+     "[1 mark] (c) Cannabis sativa."
+    ],
+    "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Cannabis sativa.",
+    "figure": "infographic of key drug use figures for 2022 with plants (p) and (q) in Table No. 1 and injection figures in Table No. 2",
+    "figurePage": 23,
+    "keyNote": "Official CBSE key differs: the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C.",
+    "duplicateOf": "C12B-PYQ-2025-57-6-1-30A",
+    "notes": "Same printed question as C12B-PYQ-2025-57-6-1-30A."
+   },
+   {
+    "id": "C12B-PYQ-2025-57-6-3-30B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (q) shown in Table No. 1.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads an infographic on drug use",
+    "solutionSteps": [
+     "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
+     "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+     "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+     "[1 mark] (c) Papaver somniferum."
+    ],
+    "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Papaver somniferum.",
+    "figure": "infographic of key drug use figures for 2022 with plants (p) and (q) in Table No. 1 and injection figures in Table No. 2",
+    "figurePage": 23,
+    "keyNote": "Official CBSE key differs: the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C.",
+    "duplicateOf": "C12B-PYQ-2025-57-6-1-30B",
+    "notes": "Same printed question as C12B-PYQ-2025-57-6-1-30B."
+   }
+  ],
+  "why": "case holds an OR (set 3 copy); bank already keeps this case as the pair 2025-57-6-1-30A/B"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-7-3-30A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) State one advantage and one disadvantage of the process occurring in Figure B.",
+    "isCompetencyBased": true,
+    "competencyReason": "Identifies pollination types from two figures",
+    "solutionSteps": [
+     "[½ mark] (a) Figure A: geitonogamy.",
+     "[½ mark] (a) Figure B: autogamy.",
+     "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
+     "[1 mark] (c) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½)."
+    ],
+    "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Assured seeds but no variation.",
+    "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
+    "figurePage": 23,
+    "duplicateOf": "C12B-PYQ-2025-57-7-1-30A",
+    "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30A."
+   },
+   {
+    "id": "C12B-PYQ-2025-57-7-3-30B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.",
+    "isCompetencyBased": true,
+    "competencyReason": "Identifies pollination types from two figures",
+    "solutionSteps": [
+     "[½ mark] (a) Figure A: geitonogamy.",
+     "[½ mark] (a) Figure B: autogamy.",
+     "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
+     "[1 mark] (c) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½)."
+    ],
+    "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Viola, Oxalis or Commelina: some flowers never open.",
+    "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
+    "figurePage": 23,
+    "duplicateOf": "C12B-PYQ-2025-57-7-1-30B",
+    "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30B."
+   }
+  ],
+  "why": "case holds an OR (set 3 copy); bank already keeps this case as the pair 2025-57-7-1-30A/B"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-7-3-29A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) What changes take place in the settling tank?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a diagram of a sewage aeration and settling system",
+    "solutionSteps": [
+     "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
+     "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
+     "[1 mark] (c) The bacterial flocs settle down to form activated sludge."
+    ],
+    "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) Flocs settle as activated sludge.",
+    "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
+    "figurePage": 21,
+    "duplicateOf": "C12B-PYQ-2025-57-7-1-29A",
+    "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29A."
+   },
+   {
+    "id": "C12B-PYQ-2025-57-7-3-29B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) How is BOD related to organic matter present in the water?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a diagram of a sewage aeration and settling system",
+    "solutionSteps": [
+     "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
+     "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
+     "[1 mark] (c) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential."
+    ],
+    "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) The higher the BOD, the more the organic matter.",
+    "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
+    "figurePage": 21,
+    "duplicateOf": "C12B-PYQ-2025-57-7-1-29B",
+    "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29B."
+   }
+  ],
+  "why": "case holds an OR (set 3 copy); bank already keeps this case as the pair 2025-57-7-1-29A/B"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-3-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-57-3-3-29A",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a graph of blood nicotine while smoking",
+    "solutionSteps": [
+     "[1 mark] (a) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes.",
+     "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
+     "[1 mark] (c) Nicotine is an alkaloid.",
+     "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
+    ],
+    "finalAnswer": "(a) Peak of 45 mg/cm³. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+    "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
+    "figurePage": 21,
+    "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here.",
+    "duplicateOf": "C12B-PYQ-2026-57-3-1-29A",
+    "notes": "Same printed question as C12B-PYQ-2026-57-3-1-29A."
+   },
+   {
+    "id": "C12B-PYQ-2026-57-3-3-29B",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a graph of blood nicotine while smoking",
+    "solutionSteps": [
+     "[1 mark] (a) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.",
+     "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
+     "[1 mark] (c) Nicotine is an alkaloid.",
+     "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
+    ],
+    "finalAnswer": "(a) CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+    "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
+    "figurePage": 21,
+    "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here.",
+    "duplicateOf": "C12B-PYQ-2026-57-3-1-29B",
+    "notes": "Same printed question as C12B-PYQ-2026-57-3-1-29B."
+   }
+  ],
+  "why": "case holds an OR (set 3 copy); bank already keeps this case as the pair 2026-57-3-1-29A/B"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-3-14",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2023-57-5-1-13",
+  "why": "set 3 copy of the same question"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-19",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2024-57-5-1-18",
+  "why": "set 3 copy of the same question"
+ },
+ {
+  "id": "C12B-PYQ-2024-COMPTT-57-S-3-17",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2024-COMPTT-57-S-1-19",
+  "why": "set 3 copy of the same question"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-28",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2025-57-5-1-26",
+  "why": "set 3 copy of the same question"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-3-10",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2026-57-5-1-08",
+  "why": "set 3 copy of the same question"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-05",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2024-57-3-2-05",
+  "why": "set 3 copy of the same question; its stem still holds the glued options"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-12",
+  "field": "duplicateOf",
+  "from": null,
+  "to": "C12B-PYQ-2024-57-3-2-08",
+  "why": "set 3 copy of the same question; its stem still holds the glued options"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-22",
+  "field": "box[0]",
+  "to": [
+   62.6,
+   178.7,
+   379.2,
+   415.9
+  ],
+  "why": "crop cut a label or took in stray text"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-03",
+  "field": "box[0]",
+  "to": [
+   64,
+   234,
+   444.2,
+   343
+  ],
+  "why": "crop cut a label or took in stray text"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-17",
+  "field": "box[0]",
+  "to": [
+   80,
+   130,
+   440,
+   422
+  ],
+  "why": "crop cut a label or took in stray text"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-18",
+  "field": "box[0]",
+  "to": [
+   110,
+   110,
+   460,
+   423
+  ],
+  "why": "crop cut a label or took in stray text"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-18",
+  "field": "box[0]",
+  "to": [
+   90,
+   484,
+   412,
+   630
+  ],
+  "why": "crop cut a label or took in stray text"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-3-21",
+  "field": "box[0]",
+  "to": [
+   137,
+   83,
+   512,
+   419
+  ],
+  "why": "crop cut a label or took in stray text"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-04",
+  "field": "box[0]",
+  "to": [
+   90,
+   152,
+   424,
+   352
+  ],
+  "why": "crop cut a label or took in stray text"
  }
 ]

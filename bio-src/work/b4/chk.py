@@ -1,9 +1,12 @@
-import json,glob
-from m import best
-mine={r['id'] for f in glob.glob('../../rows_board4/*.json') for r in json.load(open(f))}
-def y_ok(x,y): return x['marks']==y['marks']
-for f in sorted(glob.glob('../../rows_board4/*.json')):
-    for x in json.load(open(f)):
-        b=[h for h in best(x['questionText'],8) if h[2] not in mine]
-        if b and b[0][0]>0.88 and b[0][1]>0.88 and y_ok(x,b[0][3]):
-            y=b[0][3]; print(x['id'][5:],x['marks'],round(b[0][0],2),round(b[0][1],2),y['id'],y['marks'],'||',y['questionText'][:150].replace('\n',' '),'|| MINE',x['questionText'][:100].replace('\n',' '))
+from m import *
+new=[r for r in R if re.match(r"C12B-PYQ-2020-",r["id"])]
+ids=[r["id"] for r in R]
+print(len(new), "dup ids:",[i for i,c in collections.Counter(ids).items() if c>1][:5])
+seen={}
+for r in new:
+    for s,rc,i,o in best(r["questionText"]+" "+" ".join(r.get("options",[])),4):
+        if i==r["id"]: continue
+        if s>0.86 and rc>0.86 and o.get("marks")==r["marks"]:
+            k=tuple(sorted([r["id"],i]))
+            if k not in seen: seen[k]=1;print(round(s,2),r["id"],i,r["questionText"][:70].replace("\n"," "),"||",o["questionText"][:70].replace("\n"," "))
+        break
