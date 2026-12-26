@@ -126,7 +126,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "Which one of the following option denotes mating between relatives in human pedigree analysis ?\n(Options are pedigree symbols.)",
+  "questionText": "Which one of the following option denotes mating between relatives in human pedigree analysis ?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -214,7 +214,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "Which of the following is not required for PCR ? (A) Restriction endonuclease (B) Taq Polymerase (C) Primer (D) DNA segment",
+  "questionText": "Which of the following is not required for PCR ?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -329,7 +329,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "The functional megaspore of an angiosperm develops into : (A) Embryo sac (B) Endosperm (C) Embryo (D) Ovule",
+  "questionText": "The functional megaspore of an angiosperm develops into :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -722,7 +722,7 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Linked genes give mostly parental types; recombination rises with distance.",
   "solutionSteps": [
-   "[1 mark] In dihybrid crosses the F2 phenotypic ratio deviated very significantly from 9 : 3 : 3 : 1, with parental gene combinations much higher than non-parental types.",
+   "[1 mark] In dihybrid crosses the F₂ phenotypic ratio deviated very significantly from 9 : 3 : 3 : 1, with parental gene combinations much higher than non-parental types.",
    "[1 mark] Parental combinations were due to linkage (physical association of genes on a chromosome).",
    "[1 mark] Non-parental types were due to genes further apart, recombining by crossing over. (An explanation through a cross is also accepted.)"
   ]
@@ -787,8 +787,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "The diagram given below is a biomolecule needed for sugar metabolism in human beings.\n(a) Name this biomolecule and mention whether it is in active state or inactive state.\n(b) Identify the parts marked as ‘A’, ‘B’, ‘C’ and ‘D’.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies a molecule and its parts from a diagram",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT figure of pro-insulin and its parts",
   "finalAnswer": "Inactive pro-insulin; A, B, C peptides and disulphide bonds.",
   "solutionSteps": [
    "[1 mark] (a) Pro-insulin (½), in an inactive state (½).",
@@ -990,9 +990,9 @@
    "[1 mark] (a)(i) When two pairs of traits are combined in a hybrid, segregation of one pair of characters is independent of the other pair.",
    "[½ mark] (ii) Parents’ phenotype: axial violet flower × axial violet flower.",
    "[½ mark] Genotype: AaVv × AaVv.",
-   "[1½ marks] Gametes and Punnett square.",
+   "[1½ marks] Gametes of each parent AV, Av, aV, av (½). Punnett square (1), row by row: AV → AAVV, AAVv, AaVV, AaVv; Av → AAVv, AAvv, AaVv, Aavv; aV → AaVV, AaVv, aaVV, aaVv; av → AaVv, Aavv, aaVv, aavv.",
    "[1 mark] Progeny: axial violet 9, axial white 3, terminal violet 3, terminal white 1 (ratio ½, phenotypes ½).",
-   "[½ mark] The non-parental recombinations in F2 show independent assortment."
+   "[½ mark] The non-parental recombinations in F₂ show independent assortment."
   ]
  },
  {

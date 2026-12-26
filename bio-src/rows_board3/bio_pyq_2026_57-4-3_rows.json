@@ -268,7 +268,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "In pBR322, tetracycline, resistance gene (tetR) has recognition site for which of the following restriction endonuclease ?",
+  "questionText": "In pBR322, tetracycline, resistance gene (tetᴿ) has recognition site for which of the following restriction endonuclease ?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -641,8 +641,7 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Labelled ovum; contact of one sperm with the zona pellucida blocks entry of others.",
   "solutionSteps": [
-   "[1 mark] (a) Diagram: human ovum surrounded by sperms / its layers, before fertilisation. (authored)",
-   "[1 mark] Labels: any four parts (the scheme pays ½ for each of four labels, 2 marks in all): zona pellucida, corona radiata, perivitelline space, plasma membrane, cytoplasm, haploid nucleus, polar body. (authored)",
+   "[2 marks] (a) Diagram: human ovum before fertilisation with any four parts labelled (½ × 4): zona pellucida, corona radiata, perivitelline space, plasma membrane, cytoplasm, haploid nucleus, polar body.",
    "[1 mark] (b) When a sperm comes in contact with the zona pellucida it induces changes in the membrane that block the entry of additional sperm, so polyspermy is avoided."
   ],
   "solutionFigure": "NCERT Class 12 Biology Ch 2, ovum surrounded by a few sperms: corona radiata cells, zona pellucida, perivitelline space, plasma membrane, ovum with nucleus.",
@@ -661,16 +660,15 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Remembering",
-  "questionText": "(a) Draw a figure of E. coli vector pBR322 and label the following :\n(i) Origin of replication\n(ii) Ampicillin resistance site\n(iii) Tetracyclin resistance site\n(iv) ‘‘rop’’\n(b) Mention the significance of origin of replication.",
+  "questionText": "(a) Draw a figure of E. coli vector pBR322 and label the following :\n(i) Origin of replication\n(ii) Ampicillin resistance site\n(iii) Tetracyclin resistance site\n(iv) “rop”\n(b) Mention the significance of origin of replication.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
-  "finalAnswer": "pBR322 map with ori, ampR, tetR, rop; ori starts replication and sets copy number.",
+  "finalAnswer": "pBR322 map with ori, ampᴿ, tetᴿ, rop; ori starts replication and sets copy number.",
   "solutionSteps": [
-   "[1 mark] (a) Diagram: circular map of pBR322 with ori and ampicillin resistance gene marked (½ for each correct labelling). (authored)",
-   "[1 mark] Labels: tetracycline resistance gene and rop (½ each). (authored)",
+   "[2 marks] (a) Diagram: circular map of pBR322 with ½ mark for each correct label: ori, ampicillin resistance site (ampᴿ), tetracycline resistance site (tetᴿ), rop.",
    "[1 mark] (b) ori is a sequence from where replication starts; any DNA linked to it can be made to replicate within the host / it controls the copy number of the linked DNA."
   ],
-  "solutionFigure": "NCERT Class 12 Biology Ch 9, E. coli cloning vector pBR322: circular plasmid with ori, ampR, tetR, rop and restriction sites (EcoR I, Cla I, Hind III, BamH I, Sal I, Pvu I, Pst I, Pvu II)."
+  "solutionFigure": "NCERT Class 12 Biology Ch 9, E. coli cloning vector pBR322: circular plasmid with ori, ampᴿ, tetᴿ, rop and restriction sites (EcoR I, Cla I, Hind III, BamH I, Sal I, Pvu I, Pst I, Pvu II)."
  },
  {
   "id": "C12B-PYQ-2026-57-4-3-25",

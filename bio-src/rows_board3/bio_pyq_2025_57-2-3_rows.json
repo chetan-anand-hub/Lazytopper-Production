@@ -13,8 +13,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Some flowers are unisexual, this property of unisexuality of flowers prevents which kind of pollination ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Deduces the effect of unisexuality on pollination types",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT statement on unisexual flowers",
   "options": [
    "Both Autogamy and Geitonogamy",
    "Both Geitonogamy and Xenogamy",
@@ -40,7 +40,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Given below is the schematic representation of spermatogenesis in human males.\nChoose the option that shows the correct labelling of ‘I’, ‘II’, ‘III’ and ‘IV’ in the given diagram (given as I, II, III, IV).",
+  "questionText": "Given below is the schematic representation of spermatogenesis in human males.\nChoose the option that shows the correct labelling of ‘I’, ‘II’, ‘III’ and ‘IV’ in the given diagram.\nI | II | III | IV",
   "isCompetencyBased": false,
   "competencyReason": "Identifies stages in a schematic diagram",
   "options": [
@@ -158,8 +158,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Which of the following features correctly show the mechanism of sex-determination in honey-bees ?\n(i) A zygote formed from the union of a sperm and an egg develops into a male.\n(ii) Males have half the number of chromosomes as that of females.\n(iii) The females are diploid having 32 chromosomes.\n(iv) Males have a father and can produce sons.",
-  "isCompetencyBased": true,
-  "competencyReason": "Evaluates statements on haplodiploidy",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT facts on honey bee sex determination",
   "options": [
    "(i) and (ii)",
    "(ii) and (iii)",
@@ -866,8 +866,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "(i) Give a schematic representation of oogenesis in human females.\n(ii) Mention the number of chromosomes at each stage. Correlate the life phases of the individual with the stages of the process.",
-  "isCompetencyBased": true,
-  "competencyReason": "Constructs a schematic and correlates stages with life phases",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT schematic of oogenesis reproduced",
   "finalAnswer": "Oogonia and primary oocyte 46 (fetal), secondary oocyte and ovum 23 (after puberty).",
   "solutionSteps": [
    "[1 mark] (i) Schematic representation: oogonia → (mitosis, differentiation) primary oocyte → (first meiotic division) secondary oocyte and first polar body → ovum and second polar body.",
@@ -896,8 +896,9 @@
    "[1 mark] (i) Autogamy: transfer of pollen grains from the anthers to the stigma of the same flower.",
    "[1 mark] Geitonogamy: transfer of pollen grains from the anthers of a flower to the stigma of another flower of the same plant.",
    "[1 mark] Xenogamy: transfer of pollen grains from the anthers of a flower to the stigma of a flower on a different plant of the same species.",
-   "[2 marks] (ii) Diagram of the two-celled pollen grain labelling exine, intine, vegetative cell and generative cell (½ × 4)."
-  ]
+   "[2 marks] (ii) Diagram: two-celled pollen grain with exine, intine, vegetative cell and generative cell, ½ mark for each label."
+  ],
+  "solutionFigure": "Mature pollen grain at the two-celled stage (NCERT Class 12 Biology, Ch 1 Sexual Reproduction in Flowering Plants): round grain with a two-layered wall, a large vegetative cell with a big irregular nucleus and a small spindle-shaped generative cell; labels exine, intine, vegetative cell, generative cell."
  },
  {
   "id": "C12B-PYQ-2025-57-2-3-32",

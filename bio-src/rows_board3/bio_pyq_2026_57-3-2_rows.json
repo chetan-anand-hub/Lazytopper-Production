@@ -475,8 +475,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "A patient reports a high fever, chills and sweating. His blood shows the presence of a toxic substance.\n(i) Identify the disease and the causative organism.\n(ii) Explain why this disease shows recurring pattern of fever.",
-  "isCompetencyBased": true,
-  "competencyReason": "Diagnoses a disease from a patient’s symptoms",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT symptoms and cause of malaria",
   "finalAnswer": "Malaria (Plasmodium); haemozoin released at each round of RBC rupture.",
   "solutionSteps": [
    "[½ mark] (i) Malaria.",
@@ -641,8 +641,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "A foreign company patented the medicinal use of turmeric already known to Indian households.\n(a) Name and define this unethical practice.\n(b) What has the Indian Government done to check this ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies the definition of biopiracy to a given case",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT example and definition of biopiracy",
   "finalAnswer": "Biopiracy; second amendment of the Indian Patents Bill.",
   "solutionSteps": [
    "[½ mark] (a) Biopiracy.",
@@ -846,7 +846,7 @@
   "notes": "Same printed question as C12B-PYQ-2026-57-3-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
-  "id": "C12B-PYQ-2026-57-3-2-30",
+  "id": "C12B-PYQ-2026-57-3-2-30A",
   "source": "board",
   "session": "2026",
   "qNo": "Q30",
@@ -858,20 +858,50 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) (i) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\nOR\n(a) (ii) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+  "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a graph of blood nicotine while smoking",
   "solutionSteps": [
-   "[1 mark] (a)(i) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes. OR (a)(ii) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.",
+   "[1 mark] (a) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes.",
    "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
    "[1 mark] (c) Nicotine is an alkaloid.",
    "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
   ],
-  "finalAnswer": "(a) 45 mg/cm³ peak / CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+  "finalAnswer": "(a) Peak of 45 mg/cm³. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
   "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
   "figurePage": 21,
   "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here.",
-  "notes": "Same printed question as C12B-PYQ-2026-57-3-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2026-57-3-1-29A; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2026-57-3-1-29A"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-2-30B",
+  "source": "board",
+  "session": "2026",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a graph of blood nicotine while smoking",
+  "solutionSteps": [
+   "[1 mark] (a) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.",
+   "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
+   "[1 mark] (c) Nicotine is an alkaloid.",
+   "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
+  ],
+  "finalAnswer": "(a) CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+  "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
+  "figurePage": 21,
+  "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here.",
+  "notes": "Same printed question as C12B-PYQ-2026-57-3-1-29B; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2026-57-3-1-29B"
  },
  {
   "id": "C12B-PYQ-2026-57-3-2-31",

@@ -12,7 +12,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Refer to the Venn diagram given below. Select the option with correct examples P, Q, and R :\n(Diagram: overlapping sets Dicotyledonous (P), Endospermic seed (Q where it overlaps dicotyledonous, R where it overlaps monocotyledonous) and Monocotyledonous.)\nP | Q | R",
+  "questionText": "Refer to the Venn diagram given below. Select the option with correct examples P, Q, and R :\nP | Q | R",
   "isCompetencyBased": true,
   "competencyReason": "Classifies seeds using a Venn diagram",
   "options": [
@@ -188,7 +188,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "During an allergic reaction, the binding of antigen to IgE antibodies initiates release of : (A) Interferon (B) Histamine (C) Heparin (D) Acetylamine",
+  "questionText": "During an allergic reaction, the binding of antigen to IgE antibodies initiates release of :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -303,7 +303,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Remembering",
-  "questionText": "Which one of the following bacteria were used by Stanley Cohen and Herbert Boyer to accomplish the construction of the first rDNA ? (A) Agrobacterium tumefaciens (B) Mycobacterium sp. (C) E. coli (D) Salmonella typhimurium",
+  "questionText": "Which one of the following bacteria were used by Stanley Cohen and Herbert Boyer to accomplish the construction of the first rDNA ?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -315,7 +315,7 @@
   "answer": "D",
   "finalAnswer": "Salmonella typhimurium",
   "solutionSteps": [
-   "[1 mark] Official key: Salmonella typhimurium. (authored)"
+   "[1 mark] The antibiotic resistance gene was isolated from a native plasmid of Salmonella typhimurium (the recombinant plasmid was then cloned in E. coli). (authored)"
   ],
   "keyNote": "Official CBSE key differs: the scheme keys (D), although the plasmid came from Salmonella typhimurium and was cloned in E. coli.",
   "pinEligible": false,
@@ -335,7 +335,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "The organism that occupies more than one trophic level in a pond ecosystem is : (A) Fish (B) Frog (C) Zooplankton (D) Phytoplankton",
+  "questionText": "The organism that occupies more than one trophic level in a pond ecosystem is :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -505,8 +505,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "Given below is an illustration of the experiment performed by Louis Pasteur. Explain the experiment and its conclusion.",
-  "isCompetencyBased": true,
-  "competencyReason": "Explains an experiment from its illustration",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT account of Pasteur’s experiment",
   "finalAnswer": "Life appeared only in the open flask: biogenesis, not spontaneous generation.",
   "solutionSteps": [
    "[1 mark] In pre-sterilised flasks life did not come from killed yeast (½), while in another flask open to air new living organisms arose from ‘killed yeast’ (½).",
@@ -651,8 +651,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "(a) Identify the picture given below and name the tool under which it was viewed.\n(b) What do the dark spots represent in the picture ? Explain how and why are they formed.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies chromatin structure from a micrograph",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT beads-on-string micrograph and definition",
   "finalAnswer": "Beads-on-string nucleosomes seen by electron microscope; DNA wound on histone octamers.",
   "solutionSteps": [
    "[½ mark] (a) ‘Beads-on-string’ (nucleosomes in chromatin),",
@@ -704,8 +704,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "Identify A and B in the diagram below. Explain their role in the immune system of the body.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies lymphoid organs in a diagram",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT figure of lymphoid organs and their roles",
   "finalAnswer": "Lymph nodes trap antigens and activate lymphocytes; thymus matures T cells.",
   "solutionSteps": [
    "[½ mark] A: lymph nodes.",
@@ -894,12 +894,13 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Blastocyst; villi form the placenta; inner cell mass forms three germ layers.",
   "solutionSteps": [
-   "[1½ marks] (a)(i) Diagram of the blastocyst with labels (½ each): trophoblast, inner cell mass, blastocoel. (authored)",
+   "[1½ marks] (a)(i) Diagram: blastocyst (½) with any two labels (½ each): trophoblast, inner cell mass, blastocoel.",
    "[1½ marks] (ii)(1) Finger-like chorionic villi appear on the trophoblast / surrounded by uterine tissue and maternal blood / the villi and uterine tissue interdigitate and form the placenta.",
    "[½ mark] (2) The inner cell mass differentiates into ectoderm, mesoderm and endoderm.",
    "[1 mark] (iii)(1) Any two roles of placenta (½ + ½): supplies oxygen and nutrients to the embryo / removes CO₂ and excretory wastes / acts as an endocrine tissue producing hCG, hPL, estrogens.",
    "[½ mark] (2) The three germ layers give rise to all tissues and organs of the adult."
-  ]
+  ],
+  "solutionFigure": "Blastocyst (NCERT Class 12 Biology, Ch 2 Human Reproduction): hollow ball of cells with an outer layer and a cluster of cells attached inside at one end; labels trophoblast, inner cell mass, blastocoel."
  },
  {
   "id": "C12B-PYQ-2024-57-1-3-31B",
@@ -922,8 +923,9 @@
    "[½ mark] (b)(i) Viola and Oxalis bear cleistogamous (closed) flowers, which are autogamous and need no pollinators.",
    "[½ mark] In orange some nucellar cells around the embryo sac divide, protrude into it and develop into embryos.",
    "[2 marks] (ii) Any four (½ each): no water needed for pollination or fertilisation, so seed formation is dependable / better adaptive strategies for dispersal / food reserves nourish seedlings / hard seed coat protects the embryo / new genetic combinations giving variation.",
-   "[2 marks] (iii) Diagram of the fertilised embryo sac with any four parts labelled (½ each)."
-  ]
+   "[2 marks] (iii) Diagram: fertilised embryo sac with any four parts labelled (½ each): zygote (2n), primary endosperm cell (PEC), primary endosperm nucleus (3n), degenerating synergids, degenerating antipodal cells."
+  ],
+  "solutionFigure": "Fertilised embryo sac (NCERT Class 12 Biology, Ch 1 Sexual Reproduction in Flowering Plants): sac with the zygote (2n) and degenerating synergids at one end, the primary endosperm nucleus (3n) in the large primary endosperm cell in the middle and degenerating antipodal cells at the other end; labels zygote (2n), primary endosperm cell (PEC), primary endosperm nucleus (3n), degenerating synergids, degenerating antipodal cells."
  },
  {
   "id": "C12B-PYQ-2024-57-1-3-32",

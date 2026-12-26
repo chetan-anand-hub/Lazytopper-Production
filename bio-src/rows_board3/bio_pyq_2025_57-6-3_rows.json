@@ -97,8 +97,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Select the statements that are true for a typical monocotyledonous embryo from the given options.\n(i) Scutellum is present towards the centre of the embryonal axis.\n(ii) Embryonal axis of the lower end has radicle and root cap covered by coleoptile.\n(iii) The portion of embryonal axis above the level of attachment of scutellum is epicotyl.\n(iv) Shoot apex and few leaf primordia of embryo are enclosed in a hollow foliar structure.\nChoose the correct answer from the following :",
-  "isCompetencyBased": true,
-  "competencyReason": "Evaluates statements on monocot embryo structure",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT facts on the monocot embryo",
   "options": [
    "(i) and (ii)",
    "(ii) and (iii)",
@@ -332,7 +332,7 @@
   "answer": "C",
   "finalAnswer": "Pst I",
   "solutionSteps": [
-   "[1 mark] Pst I lies within ampR. (authored)"
+   "[1 mark] Pst I lies within ampᴿ. (authored)"
   ]
  },
  {
@@ -360,7 +360,7 @@
   "answer": "A",
   "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
   "solutionSteps": [
-   "[1 mark] Scheme key: both true and R explains A. (authored)"
+   "[1 mark] Both are true: antibodies are proteins made by B-lymphocytes, and they bind the specific antigen and neutralise it. (authored)"
   ],
   "keyNote": "Official CBSE key differs: the scheme gives (A), but binding and neutralising antigens does not explain why antibodies are proteins made by lymphocytes, so (B) is arguable.",
   "notes": "The explanatory link in the scheme key is weak.",
@@ -843,7 +843,7 @@
   "notes": "In (b), options A and D are both correct. Same printed question as C12B-PYQ-2025-57-6-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
-  "id": "C12B-PYQ-2025-57-6-3-30",
+  "id": "C12B-PYQ-2025-57-6-3-30A",
   "source": "board",
   "session": "2025",
   "qNo": "Q30",
@@ -855,18 +855,50 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million) ? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2 ? State the correlation between the two.\n(c) (i) Give the scientific name of (p) shown in Table No. 1.\nOR\n(c) (ii) Give the scientific name of (q) shown in Table No. 1.",
+  "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (p) shown in Table No. 1.",
   "isCompetencyBased": true,
-  "competencyReason": "Interprets data from a drug use infographic",
-  "finalAnswer": "Treatment gap and rising use; needle sharing spreads HIV and hepatitis; Cannabis sativa / Papaver somniferum.",
+  "competencyReason": "Reads an infographic on drug use",
   "solutionSteps": [
-   "[1 mark] (a) Any two observations (½ + ½): more men than women were treated (1 in 7 men, 1 in 18 women); 1 in 11 is in treatment; drug users increased by 20% over 10 years; 292 million people used drugs in 2022.",
-   "[2 marks] (b) Sharing of contaminated needles between drug addicts transmits diseases like Hepatitis and HIV (1); both diseases are primarily caused by viruses (1).",
-   "[1 mark] (c)(i) Cannabis sativa OR (c)(ii) Papaver somniferum."
+   "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
+   "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+   "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+   "[1 mark] (c) Cannabis sativa."
   ],
+  "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Cannabis sativa.",
   "figure": "infographic of key drug use figures for 2022 with plants (p) and (q) in Table No. 1 and injection figures in Table No. 2",
   "figurePage": 23,
-  "notes": "Same printed question as C12B-PYQ-2025-57-6-2-29; answer, marking points and tags carried from that row."
+  "keyNote": "Official CBSE key differs: the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C.",
+  "duplicateOf": "C12B-PYQ-2025-57-6-1-30A",
+  "notes": "Same printed question as C12B-PYQ-2025-57-6-1-30A."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-30B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (q) shown in Table No. 1.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads an infographic on drug use",
+  "solutionSteps": [
+   "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
+   "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+   "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+   "[1 mark] (c) Papaver somniferum."
+  ],
+  "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Papaver somniferum.",
+  "figure": "infographic of key drug use figures for 2022 with plants (p) and (q) in Table No. 1 and injection figures in Table No. 2",
+  "figurePage": 23,
+  "keyNote": "Official CBSE key differs: the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C.",
+  "duplicateOf": "C12B-PYQ-2025-57-6-1-30B",
+  "notes": "Same printed question as C12B-PYQ-2025-57-6-1-30B."
  },
  {
   "id": "C12B-PYQ-2025-57-6-3-31",

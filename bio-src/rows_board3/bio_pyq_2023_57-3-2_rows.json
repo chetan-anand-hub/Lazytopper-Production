@@ -45,13 +45,13 @@
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
-   "(i) and\n(iii) only",
-   "(ii) and\n(iii) only",
-   "(iii) and\n(iv) only",
-   "(ii) and\n(iv) only"
+   "(i) and (iii) only",
+   "(ii) and (iii) only",
+   "(iii) and (iv) only",
+   "(ii) and (iv) only"
   ],
   "answer": "A",
-  "finalAnswer": "(i) and\n(iii) only",
+  "finalAnswer": "(i) and (iii) only",
   "solutionSteps": [
    "[1 mark] Drones develop from unfertilised eggs: 16 chromosomes, no father but a grandfather; they form sperm by mitosis. (authored)"
   ]
@@ -370,7 +370,7 @@
   "format": "AR",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Assertion (A) : In a monohybrid cross between tall plants and dwarf plants, the F2 generation showed tall and dwarf plants in the ratio of 3 : 1.\nReason (R) : There is no blending of traits/characters in the F2 generation.",
+  "questionText": "Assertion (A) : In a monohybrid cross between tall plants and dwarf plants, the F₂ generation showed tall and dwarf plants in the ratio of 3 : 1.\nReason (R) : There is no blending of traits/characters in the F₂ generation.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -410,7 +410,7 @@
   "answer": "A",
   "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
   "solutionSteps": [
-   "[1 mark] Official key: both true and R is the correct explanation of A. (authored)"
+   "[1 mark] Both are true, and the identical Cytochrome-C sequence is evidence that humans and chimpanzees share recent ancestors, so R explains A. (authored)"
   ]
  },
  {
@@ -633,8 +633,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "The diagram given below shows the events occurring in an ovary during Oogenesis in a human female.\n(a) Identify ‘X’. Mention the time when the process occurs in a human female.\n(b) Identify ‘Y’. When and how is it formed ?\n(c) Name the hormone produced by ‘Z’.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies stages in a given ovary diagram",
+  "isCompetencyBased": false,
+  "competencyReason": "Labels and stages of the NCERT ovary figure",
   "finalAnswer": "X primary follicle (foetal life); Y secondary oocyte formed by unequal meiosis I; Z secretes progesterone.",
   "solutionSteps": [
    "[½ mark] (a) X: primary follicle.",
@@ -834,7 +834,7 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-3-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
-  "id": "C12B-PYQ-2023-57-3-2-29",
+  "id": "C12B-PYQ-2023-57-3-2-29A",
   "source": "board",
   "session": "2023",
   "qNo": "Q29",
@@ -846,20 +846,50 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) (a) Trace the changes the parasite undergoes when the host ‘X’ takes its blood meal from infected host ‘Y’.\nOR\n(iv) (b) At which stage during the life cycle of the pathogen does the host ‘Y’ experience the symptoms of the disease ? Name the disease and the toxic substance responsible for these symptoms.",
+  "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) Trace the changes the parasite undergoes when the host ‘X’ takes its blood meal from infected host ‘Y’.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
-  "finalAnswer": "Sporozoites; asexual multiplication in liver and RBCs, then gametocytes; (a) fertilisation in mosquito to sporozoites OR (b) RBC rupture, malaria, haemozoin",
+  "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) Fertilisation and development in the mosquito to sporozoites.",
   "solutionSteps": [
    "[1 mark] (i) Sporozoites.",
    "[1 mark] (ii) It reproduces asexually (and multiplies).",
    "[½ mark] (iii) In the RBCs it again multiplies asexually.",
    "[½ mark] (iii) Some parasites finally develop into gametocytes.",
-   "[1 mark] (iv) (a) Fertilisation and development take place in host ‘X’, ultimately forming the infective sporozoites. OR (b) At the bursting of the RBCs; the disease is malaria and the toxin is haemozoin (any two earn the mark)."
+   "[1 mark] (iv) Fertilisation and development take place in host ‘X’, ultimately forming the infective sporozoites."
   ],
   "figure": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs",
   "figurePage": 25,
-  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-30A; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2023-57-3-1-30A"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-29B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q29",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) At which stage during the life cycle of the pathogen does the host ‘Y’ experience the symptoms of the disease ? Name the disease and the toxic substance responsible for these symptoms.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) RBC rupture; malaria; haemozoin.",
+  "solutionSteps": [
+   "[1 mark] (i) Sporozoites.",
+   "[1 mark] (ii) It reproduces asexually (and multiplies).",
+   "[½ mark] (iii) In the RBCs it again multiplies asexually.",
+   "[½ mark] (iii) Some parasites finally develop into gametocytes.",
+   "[1 mark] (iv) At the bursting of the RBCs; the disease is malaria and the toxin is haemozoin (any two earn the mark)."
+  ],
+  "figure": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs",
+  "figurePage": 25,
+  "notes": "Same printed question as C12B-PYQ-2023-57-3-1-30B; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2023-57-3-1-30B"
  },
  {
   "id": "C12B-PYQ-2023-57-3-2-30",
@@ -906,11 +936,12 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Fork with leading and lagging strands; DNA polymerase and ligase; Vicia faba.",
   "solutionSteps": [
-   "[2½ marks] (a)(i) Diagram of the replication fork, ½ per correct label: template (parental) strands, continuous synthesis / leading strand, discontinuous synthesis / lagging strand (Okazaki fragments), newly synthesised strands, arrows showing direction (polarity).",
+   "[2½ marks] (a)(i) Diagram: replication fork, ½ mark for each correct label (any five): template (parental) strands, continuous synthesis / leading strand, discontinuous synthesis / lagging strand (Okazaki fragments), newly synthesised strands, arrows showing the direction (polarity).",
    "[1 mark] (ii) The strand on the 3′→5′ template is synthesised continuously; the strand on the 5′→3′ template is synthesised discontinuously.",
    "[1 mark] (iii) Any two (½ + ½): DNA-dependent DNA polymerase, ligase, helicase, topoisomerase, primase.",
    "[½ mark] (iv) Vicia faba (faba bean)."
-  ]
+  ],
+  "solutionFigure": "Replicating fork (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): template DNA (parental strands) with 5′ and 3′ ends, the leading strand made by continuous synthesis on the 3′→5′ template, the lagging strand made as Okazaki fragments by discontinuous synthesis on the 5′→3′ template, arrows 5′→3′; labels template (parental) strands, leading strand / continuous synthesis, lagging strand / discontinuous synthesis, newly synthesised strands."
  },
  {
   "id": "C12B-PYQ-2023-57-3-2-31B",
@@ -933,11 +964,11 @@
    "[1 mark] Possible genotypes: TTyy (½) and Ttyy (½).",
    "[½ mark] Case 1: TTyy selfed; gametes Ty and Ty.",
    "[½ mark] Punnett square: all TTyy.",
-   "[½ mark] F1: all tall with green seeds.",
+   "[½ mark] F₁: all tall with green seeds.",
    "[½ mark] Conclusion: the plant is homozygous dominant for height and homozygous recessive for seed colour (TTyy).",
    "[½ mark] Case 2: Ttyy selfed; gametes Ty, ty.",
    "[½ mark] Punnett square: TTyy, Ttyy, Ttyy, ttyy.",
-   "[½ mark] F1: tall green : dwarf green = 3 : 1.",
+   "[½ mark] F₁: tall green : dwarf green = 3 : 1.",
    "[½ mark] Conclusion: the plant is heterozygous for height and homozygous recessive for seed colour (Ttyy)."
   ]
  },

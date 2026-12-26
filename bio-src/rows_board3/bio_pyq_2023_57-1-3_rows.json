@@ -222,7 +222,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Which of the following samples of DNA in the table given below will give the desired result during polymerase chain reaction ?\nSample | Temperature used for Denaturation | Enzyme used for extension",
+  "questionText": "Which of the following samples of DNA in the table given below will give the desired result during polymerase chain reaction ?\nSample | Temperature used for Denaturation | Enzyme used for extension\nI | High temp. / 90°C | Heat stable\nII | Low temp. / 50°C | Heat stable\nIII | Low temp. / 50°C | Heat resistant\nIV | High temp. / 90°C | Heat unstable",
   "isCompetencyBased": true,
   "competencyReason": "Applies PCR conditions to tabulated samples",
   "options": [
@@ -339,13 +339,13 @@
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
-   "(i) and\n(ii)",
-   "(i) and\n(iv)",
-   "(ii) and\n(iii)",
+   "(i) and (ii)",
+   "(i) and (iv)",
+   "(ii) and (iii)",
    "(ii) and (iv)"
   ],
   "answer": "B",
-  "finalAnswer": "(i) and\n(iv)",
+  "finalAnswer": "(i) and (iv)",
   "solutionSteps": [
    "[1 mark] An orchid on a mango tree and barnacles on a whale: one benefits, the other is unaffected. (authored)"
   ],
@@ -840,7 +840,7 @@
   "notes": "Same printed question as C12B-PYQ-2023-57-1-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
-  "id": "C12B-PYQ-2023-57-1-3-30",
+  "id": "C12B-PYQ-2023-57-1-3-30A",
   "source": "board",
   "session": "2023",
   "qNo": "Q30",
@@ -852,20 +852,50 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.\nOR\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+  "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.",
   "isCompetencyBased": true,
   "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
-  "finalAnswer": "Diversity falls from A (tropics) to B; over 1200 bird species in India (or the Amazon rain forest)",
+  "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Over 1200 bird species.",
   "solutionSteps": [
    "[1 mark] (a) Species diversity decreases from region A to region B.",
    "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
    "[1 mark] (a) Second reason from the list above.",
-   "[½ mark] (b) More than 1200 species of birds. OR (b) Amazonian rain forest (in South America).",
-   "[½ mark] (b) Much of India's land area is in the tropical latitudes. OR (b) It lies mainly in the tropical region."
+   "[½ mark] (b) More than 1200 species of birds.",
+   "[½ mark] (b) Much of India's land area is in the tropical latitudes."
   ],
   "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
   "figurePage": 21,
-  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "duplicateOf": "C12B-PYQ-2023-57-1-1-30A",
+  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-30A."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-30B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q30",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Patterns of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
+  "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Amazonian rain forest.",
+  "solutionSteps": [
+   "[1 mark] (a) Species diversity decreases from region A to region B.",
+   "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
+   "[1 mark] (a) Second reason from the list above.",
+   "[½ mark] (b) Amazonian rain forest (in South America).",
+   "[½ mark] (b) It lies mainly in the tropical region."
+  ],
+  "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
+  "figurePage": 21,
+  "duplicateOf": "C12B-PYQ-2023-57-1-1-30B",
+  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-30B."
  },
  {
   "id": "C12B-PYQ-2023-57-1-3-31",

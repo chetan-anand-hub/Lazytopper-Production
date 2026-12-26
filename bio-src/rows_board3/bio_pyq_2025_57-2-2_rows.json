@@ -132,19 +132,19 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "A child with blood group A has father with blood group B and the mother with blood group AB. Choose the option that gives the correct genotypes of father, mother and the child (given as Father, Mother, Child).",
+  "questionText": "A child with blood group A has father with blood group B and the mother with blood group AB. Choose the option that gives the correct genotypes of father, mother and the child :\nFather | Mother | Child",
   "isCompetencyBased": true,
   "competencyReason": "Deduces genotypes from blood groups",
   "options": [
-   "IA i, IB i, IA i",
-   "IA IB, IA i, IA IA",
-   "IB i, IA IB, IA i",
-   "IB IB, IA IB, IA IA"
+   "Iᴬ i, Iᴮ i, Iᴬ i",
+   "Iᴬ Iᴮ, Iᴬ i, Iᴬ Iᴬ",
+   "Iᴮ i, Iᴬ Iᴮ, Iᴬ i",
+   "Iᴮ Iᴮ, Iᴬ Iᴮ, Iᴬ Iᴬ"
   ],
   "answer": "C",
-  "finalAnswer": "IB i, IA IB, IA i",
+  "finalAnswer": "Iᴮ i, Iᴬ Iᴮ, Iᴬ i",
   "solutionSteps": [
-   "[1 mark] Father IBi, mother IAIB, child IAi. (authored)"
+   "[1 mark] Father Iᴮi, mother IᴬIᴮ, child Iᴬi. (authored)"
   ]
  },
  {
@@ -471,7 +471,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "(i) Identify ‘P’ and ‘Q’ labelled in the diagram of ovarian hormone levels during the menstrual cycle.\n(ii) Specify the source of the hormone ‘P’ and ‘Q’ marked in the diagram.",
+  "questionText": "(i) Identify ‘P’ and ‘Q’ labelled in the diagram.\n(ii) Specify the source of the hormone ‘P’ and ‘Q’ marked in the diagram.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a hormone graph",
   "finalAnswer": "P estrogen (growing follicles), Q progesterone (corpus luteum).",
@@ -495,7 +495,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "(i) Identify ‘P’ and ‘Q’ labelled in the diagram of pituitary hormone levels during the menstrual cycle.\n(ii) Write down the role of hormone ‘P’ in both males and females.",
+  "questionText": "(i) Identify ‘P’ and ‘Q’ labelled in the above diagram.\n(ii) Write down the role of hormone ‘P’ in both males and females.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a hormone graph and states roles",
   "finalAnswer": "P LH, Q FSH; LH stimulates androgens in males and causes ovulation in females.",
@@ -612,14 +612,15 @@
   "difficulty": "Medium",
   "bloomSkill": "Creating",
   "questionText": "Construct a pyramid of biomass starting with phytoplankton, label its three trophic levels. Is the pyramid upright or inverted ? Justify your answer.",
-  "isCompetencyBased": true,
-  "competencyReason": "Constructs a pyramid and justifies its shape",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT pyramid of biomass in sea reproduced",
   "finalAnswer": "Inverted: fish biomass exceeds that of zooplankton and phytoplankton.",
   "solutionSteps": [
-   "[1 mark] Pyramid with phytoplankton (PP) at the base, zooplankton (PC) above and fishes (SC) at the top, the bars widening upwards.",
+   "[1 mark] Diagram: inverted pyramid with three bars, phytoplankton (PP) narrowest at the base, zooplankton (PC) wider above it and fishes (SC) widest at the top.",
    "[½ mark] It is an inverted pyramid of biomass.",
    "[½ mark] The biomass of fishes is much more than that of zooplankton and phytoplankton."
-  ]
+  ],
+  "solutionFigure": "Inverted pyramid of biomass in an aquatic ecosystem (NCERT Class 12 Biology, Ch 12 Ecosystem): three stacked bars from the base up, phytoplankton (PP, narrowest), zooplankton (PC, wider), fishes (SC, widest), each bar labelled with organism and trophic level."
  },
  {
   "id": "C12B-PYQ-2025-57-2-2-21B",
@@ -875,15 +876,16 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "(i) Draw a diagrammatic sectional view of human seminiferous tubule (enlarged) and label the following :\n(a) cell that undergoes spermiogenesis\n(b) cell that nourish male gametes\n(c) cell which undergoes meiosis I and meiosis II.\n(ii) State what is seminal plasma. Mention two constituents of seminal plasma. How is it different from semen ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Draws and labels a structure and distinguishes fluids",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT diagram and definitions",
   "finalAnswer": "Spermatid, Sertoli cell, spermatocytes; seminal plasma plus sperms is semen.",
   "solutionSteps": [
-   "[2 marks] (i) Diagram of seminiferous tubule section labelling (a) spermatid, (b) Sertoli cell, (c) primary spermatocyte (meiosis I) and secondary spermatocyte (meiosis II) (½ × 4).",
+   "[2 marks] (i) Diagram: sectional view of a seminiferous tubule with (a) spermatid, (b) Sertoli cell, (c) primary spermatocyte (meiosis I) and secondary spermatocyte (meiosis II), ½ mark for each label.",
    "[1 mark] (ii) Seminal plasma is the secretion of the male accessory glands (prostate, bulbourethral glands and seminal vesicles).",
    "[1 mark] Two constituents (½ + ½, any two): fructose, calcium, certain enzymes.",
    "[1 mark] Semen is seminal plasma along with sperms."
-  ]
+  ],
+  "solutionFigure": "Diagrammatic sectional view of a seminiferous tubule, enlarged (NCERT Class 12 Biology, Ch 2 Human Reproduction): from the wall inwards spermatogonia, primary spermatocytes, secondary spermatocytes, spermatids and spermatozoa, with a Sertoli cell between them; labels (a) spermatid, (b) Sertoli cell, (c) primary spermatocyte (meiosis I) and secondary spermatocyte (meiosis II)."
  },
  {
   "id": "C12B-PYQ-2025-57-2-2-31B",

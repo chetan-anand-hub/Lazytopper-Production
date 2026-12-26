@@ -42,8 +42,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "How many base pairs will be there in 20 nucleosomes in a DNA double helix ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Scales nucleosome size to a number",
+  "isCompetencyBased": false,
+  "competencyReason": "One-step use of the NCERT figure of 200 bp per nucleosome",
   "options": [
    "4000",
    "40",
@@ -478,8 +478,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "Answer the questions based on the typical biogas plant diagram given below :\n(a) Identify ‘X’, ‘Y’ and ‘Z’.\n(b) Why is dung preferred for the production of biogas ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies parts from a biogas plant diagram",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT biogas plant figure labelled",
   "finalAnswer": "X sludge, Y gas pipe, Z slurry; dung carries methanogens.",
   "solutionSteps": [
    "[1½ marks] (a) X: sludge; Y: (gas) pipe; Z: dung-water slurry (½ each).",
@@ -596,7 +596,7 @@
   "format": "VSA",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "5' – GAATTC – 3'\n3' – CTTAAG – 5'\n(Arrows mark the cuts between G and A on each strand.)\n(a) Name the restriction enzyme that recognises the given specific sequence of bases. What are such sequence of bases referred to as ?\n(b) What are the arrows in the given figure indicating ? Write the result obtained thereafter.",
+  "questionText": "5' – G↓A A T T C – 3'\n3' – C T T A A↑G – 5'\n(a) Name the restriction enzyme that recognises the given specific sequence of bases. What are such sequence of bases referred to as ?\n(b) What are the arrows in the given figure indicating ? Write the result obtained thereafter.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "EcoRI; palindrome; cut sites giving sticky ends.",
@@ -724,8 +724,8 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Tall pea; pink snapdragon; AB blood group.",
   "solutionSteps": [
-   "[1 mark] Dominance: of two dissimilar alleles one expresses itself (½); e.g. TT × tt gives all tall Tt in F1 (½).",
-   "[1 mark] Incomplete dominance: F1 is intermediate (½); e.g. snapdragon RR × rr gives all pink Rr (½).",
+   "[1 mark] Dominance: of two dissimilar alleles one expresses itself (½); e.g. TT × tt gives all tall Tt in F₁ (½).",
+   "[1 mark] Incomplete dominance: F₁ is intermediate (½); e.g. snapdragon RR × rr gives all pink Rr (½).",
    "[1 mark] Co-dominance: both alleles express together (½); e.g. A and B in AB blood group (½)."
   ]
  },
@@ -940,10 +940,11 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Spermatogonia → spermatocytes → spermatids → sperms; LH via androgens, FSH via Sertoli cells.",
   "solutionSteps": [
-   "[3 marks] (a)(i) Schematic: spermatogonia multiply by mitosis / primary spermatocytes (2n) / meiosis I gives secondary spermatocytes (n) / meiosis II gives spermatids / spermatids become spermatozoa (½ × 5), with ploidy or type of division marked (½). (authored)",
+   "[3 marks] (a)(i) Diagram: schematic of spermatogenesis, ½ mark for each stage in sequence: spermatogonia (46) multiply by mitosis → primary spermatocytes (46) → first meiotic division → secondary spermatocytes (23) → second meiotic division → spermatids (23) → differentiation → spermatozoa; ½ mark for the ploidy or for naming mitosis / meiosis.",
    "[1 mark] (ii) LH stimulates the Leydig cells to produce androgens, which help spermatogenesis.",
    "[1 mark] FSH stimulates the Sertoli cells to produce factors that help spermiogenesis."
-  ]
+  ],
+  "solutionFigure": "Schematic representation of spermatogenesis (NCERT Class 12 Biology, Ch 2 Human Reproduction): from top to bottom at puberty, spermatogonia (46), mitosis and differentiation, primary spermatocytes, 1st meiotic division, secondary spermatocytes (23), 2nd meiotic division, spermatids (23), differentiation, spermatozoa; chromosome number per cell at the side."
  },
  {
   "id": "C12B-PYQ-2024-57-5-2-32B",
@@ -963,10 +964,11 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "MMC → megaspores → embryo sac; same plant vs different plant; cleistogamous.",
   "solutionSteps": [
-   "[3 marks] (b)(i) Labelled diagrams in sequence (½ × 6): megaspore mother cell; meiosis giving four megaspores; one functional megaspore; 2-nucleate; 4-nucleate and 8-nucleate stages; mature 7-celled embryo sac. (authored)",
+   "[3 marks] (b)(i) Diagram: stages in order, ½ mark each: megaspore mother cell in the nucellus, megaspore dyad, megaspore tetrad, 2-nucleate stage, 4-nucleate stage, mature embryo sac (egg and synergids, central cell with 2 polar nuclei, antipodals).",
    "[1 mark] (ii) Geitonogamy: pollen goes to the stigma of another flower of the same plant; xenogamy: to the stigma of a flower on another plant.",
    "[1 mark] (iii) Cleistogamous flowers, which never open."
-  ]
+  ],
+  "solutionFigure": "Development of the embryo sac (NCERT Class 12 Biology, Ch 1 Sexual Reproduction in Flowering Plants): drawings in order, megaspore mother cell in the nucellus, megaspore dyad, megaspore tetrad, functional megaspore, 2-nucleate, 4-nucleate and 8-nucleate stages and the mature 7-celled embryo sac; labels egg, synergids, central cell with polar nuclei, antipodals, micropylar and chalazal ends."
  },
  {
   "id": "C12B-PYQ-2024-57-5-2-33",

@@ -523,8 +523,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "A patent with Type I diabetes is unable to produce sufficient insulin.\n(a) How has recombinant DNA technology helped in addressing this problem ?\n(b) Mention its advantage over animal derived insulin.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies rDNA technology to a patient’s case",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT account of Humulin",
   "finalAnswer": "Human insulin A and B chains made in E. coli and joined by disulphide bonds; no allergic reaction.",
   "solutionSteps": [
    "[1½ marks] (a) Eli Lilly prepared two DNA sequences corresponding to the A and B chains of human insulin and introduced them into plasmids of E. coli; the chains, produced separately, were extracted and joined by disulphide bonds (human insulin made in E. coli in large quantity).",
@@ -546,8 +546,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Study the flow chart and answer the following questions :\n(a) Identify A, B and C in the flow chart.\n(b) Give one another example of bio-fertilizer B.",
-  "isCompetencyBased": true,
-  "competencyReason": "Infers categories from examples in a flow chart",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT classes of biofertilisers",
   "finalAnswer": "A mycorrhiza; B free-living N₂ fixers; C symbiotic N₂ fixers; Azotobacter.",
   "solutionSteps": [
    "[1½ marks] (a) A: mycorrhiza (½); B: free-living nitrogen-fixing bacteria (½); C: symbiotic nitrogen-fixing bacteria (½).",
@@ -886,8 +886,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "In the given diagram – ‘A’ is an embryonic stage that gets transformed into ‘B’, which in turn gets implanted in the endometrium of human female.\n(i) (1) Identify A, B, C and D.\n(2) State the fate of ‘C’ immediately after implantation.\n(3) Name the special cells found in ‘C’ and their function.\n(ii) What is the role of oxytocin during parturition ? Where is it released from ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies structures from a diagram and applies them",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT figure of morula and blastocyst",
   "finalAnswer": "Morula, blastocyst, inner cell mass, trophoblast; ICM forms the embryo; stem cells; oxytocin from maternal pituitary drives contractions.",
   "solutionSteps": [
    "[2 marks] (i)(1) A: morula; B: blastocyst; C: inner cell mass; D: trophoblast (½ × 4).",

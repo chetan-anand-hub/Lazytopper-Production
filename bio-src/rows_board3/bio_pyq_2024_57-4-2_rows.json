@@ -629,15 +629,18 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "With reference to flower colour two independent crosses were made, one between true breeding garden pea plants and another between true breeding Antirrhinum plants. Write the phenotypes of their F1-progeny. Justify your answer giving reason.",
-  "isCompetencyBased": true,
-  "competencyReason": "Predicts and compares two crosses",
-  "finalAnswer": "Pea F1 violet (dominance); Antirrhinum F1 pink (incomplete dominance).",
+  "questionText": "With reference to flower colour two independent crosses were made, one between true breeding garden pea plants and another between true breeding Antirrhinum plants. Write the phenotypes of their F₁-progeny. Justify your answer giving reason.",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT pea and Antirrhinum crosses recalled",
+  "finalAnswer": "Pea F₁ violet (dominance); Antirrhinum F₁ pink (incomplete dominance).",
   "solutionSteps": [
-   "[1½ marks] Garden pea: all F1 violet (½); violet is completely dominant over white, so the heterozygote looks like the dominant parent (1). (authored)",
-   "[1½ marks] Antirrhinum: all F1 pink (½); red is incompletely dominant over white, so the heterozygote is intermediate (1). (authored)"
-  ],
-  "notes": "The scheme's answer is a drawing that carries no text; the answer is from NCERT, split as the scheme's ½ × 3 + ½ × 3."
+   "[½ mark] Garden pea: true-breeding violet (PP) × white (pp).",
+   "[½ mark] F₁ (Pp): all violet (purple) flowers.",
+   "[½ mark] It shows complete dominance: violet is dominant over white.",
+   "[½ mark] Antirrhinum: true-breeding red (RR) × white (rr).",
+   "[½ mark] F₁ (Rr): all pink flowers.",
+   "[½ mark] It is a case of incomplete dominance: neither allele is completely dominant, so the heterozygote is intermediate."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-4-2-23",
@@ -752,9 +755,9 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "The schematic representation as above is showing the linking of two DNA fragments.\n(The diagram shows ‘A’ DNA and ‘B’ DNA being joined after cutting with EcoRI.)\n(a) Name ‘A’ and ‘B’ fragments.\n(b) Write the ‘palindrom’ recognised by EcoRI.\n(c) Where does EcoRI cut the palindrome ? Write the events followed thereafter to form a recombinant DNA.",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a diagram of DNA joining",
+  "questionText": "The schematic representation as above is showing the linking of two DNA fragments.\n(a) Name ‘A’ and ‘B’ fragments.\n(b) Write the ‘palindrom’ recognised by EcoRI.\n(c) Where does EcoRI cut the palindrome ? Write the events followed thereafter to form a recombinant DNA.",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT figure and facts on EcoRI",
   "finalAnswer": "Vector and foreign DNA; GAATTC cut between G and A; ligase joins sticky ends.",
   "solutionSteps": [
    "[½ mark] (a) A: vector DNA.",
@@ -924,9 +927,9 @@
   "solutionSteps": [
    "[1 mark] (b)(i) The embryo develops only after some endosperm is formed, an adaptation that assures nutrition to the developing embryo.",
    "[1 mark] In mature albuminous seeds the endosperm provides nutrition to the embryo.",
-   "[3 marks] (ii) Labelled diagram of the stages (½ × 6): zygote, proembryo, globular, heart-shaped and mature embryo with their labels. (authored)"
+   "[3 marks] (ii) Diagram: stages in embryo development in a dicot, any six labels (½ each): zygote, globular embryo, heart-shaped embryo, mature embryo, suspensor, radicle, cotyledon, plumule."
   ],
-  "notes": "The scheme answers (b)(ii) with a drawing only; the label list is authored."
+  "solutionFigure": "Stages in embryo development in a dicot (NCERT Class 12 Biology, Ch 1 Sexual Reproduction in Flowering Plants): zygote, two-celled stage, globular embryo on its suspensor, heart-shaped embryo, mature embryo with two curved cotyledons; labels zygote, globular embryo, heart-shaped embryo, mature embryo, suspensor, radicle, cotyledon, plumule."
  },
  {
   "id": "C12B-PYQ-2024-57-4-2-32",

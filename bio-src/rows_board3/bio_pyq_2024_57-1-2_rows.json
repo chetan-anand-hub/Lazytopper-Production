@@ -43,17 +43,17 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Select the option that has the correct sequence of events of human female reproductive cycle :\n(i) Secretion of FSH\n(ii) Ovulation\n(iii) Growth of corpus luteum\n(iv) Growth of follicle and oogenesis\n(v) Sudden increase in LH Options :",
+  "questionText": "Select the option that has the correct sequence of events of human female reproductive cycle :\n(i) Secretion of FSH\n(ii) Ovulation\n(iii) Growth of corpus luteum\n(iv) Growth of follicle and oogenesis\n(v) Sudden increase in LH",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
-   "i iii v iv ii",
-   "i iv v ii iii",
-   "iv i v iii ii",
-   "v ii iii iv i"
+   "i–iii–v–iv–ii",
+   "i–iv–v–ii–iii",
+   "iv–i–v–iii–ii",
+   "v–ii–iii–iv–i"
   ],
   "answer": "B",
-  "finalAnswer": "i iv v ii iii",
+  "finalAnswer": "i–iv–v–ii–iii",
   "solutionSteps": [
    "[1 mark] i – iv – v – ii – iii. (authored)"
   ]
@@ -100,7 +100,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "The specific Bt toxin genes which protect the cotton plants against the cotton bollworms are : (A) Cry-I Ac and Cry-II Ab (B) Cry-I Ab and Cry-I Bc (C) Cry-II Ac and Cry-I Ac (D) Cry-II Ab and Cry-I Ab",
+  "questionText": "The specific Bt toxin genes which protect the cotton plants against the cotton bollworms are :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -329,7 +329,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Read the four statements given below and select the option having two correct statements :\n(i) A lion eating a deer and a sparrow feeding on grains are ecologically similar in being consumers.\n(ii) Predator starfish Pisaster helps in maintaining species diversity of some invertebrates.\n(iii) Predators ultimately lead to extinction of prey species.\n(iv) Production of chemicals nicotine and strychnine by plants are metabolic disorders. (A)\n(i) and\n(iii) (B)\n(ii) and\n(iv) (C)\n(i) and\n(ii) (D)\n(iii) and (iv)",
+  "questionText": "Read the four statements given below and select the option having two correct statements :\n(i) A lion eating a deer and a sparrow feeding on grains are ecologically similar in being consumers.\n(ii) Predator starfish Pisaster helps in maintaining species diversity of some invertebrates.\n(iii) Predators ultimately lead to extinction of prey species.\n(iv) Production of chemicals nicotine and strychnine by plants are metabolic disorders.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -938,7 +938,7 @@
   "finalAnswer": "Incomplete dominance, co-dominance, pleiotropy, polygenic inheritance, linkage.",
   "solutionSteps": [
    "[2 marks] (a) Any four (½ each): incomplete dominance / co-dominance / pleiotropy / polygenic inheritance / linkage.",
-   "[1 mark] First explanation with example (½ + ½): incomplete dominance: the F1 is in between the parents (snapdragon / 4 o’clock plant / dog flower).",
+   "[1 mark] First explanation with example (½ + ½): incomplete dominance: the F₁ is in between the parents (snapdragon / 4 o’clock plant / dog flower).",
    "[1 mark] Second (½ + ½): co-dominance: in AB blood group both Iᴬ and Iᴮ express themselves.",
    "[1 mark] Third (½ + ½): pleiotropy (one gene controls many characters, e.g. phenylketonuria) / polygenic inheritance (three or more genes control one trait, e.g. skin colour) / linkage (closely linked genes do not assort independently, e.g. eye and body colour in fruit fly)."
   ]
@@ -961,11 +961,11 @@
   "competencyReason": "Constructs a transcription unit from a given sequence",
   "finalAnswer": "Promoter–gene–terminator; swapping promoter and terminator; two templates would give dsRNA or two proteins.",
   "solutionSteps": [
-   "[2 marks] (b)(i) Labelled transcription unit (½ × 4): promoter at the 5′ end of the coding strand, structural gene, terminator, with the template (3′ → 5′, complementary) and coding (5′ → 3′) strands marked. (authored)",
+   "[2 marks] (b)(i) Diagram: transcription unit, ½ mark each for promoter, structural gene, template strand and terminator; coding strand 5′-ATGCTGATGCGA-3′ and template strand 3′-TACGACTACGCT-5′.",
    "[1 mark] (ii) By switching the positions of the promoter and terminator the coding strand becomes the template strand.",
    "[2 marks] (iii) Any two (1 × 2): two templates would give complementary RNAs that form dsRNA and prevent translation / they would give RNAs of different sequence and so two proteins from one segment, complicating information transfer / a single-stranded RNA is needed for translation."
   ],
-  "notes": "The scheme answers (b)(i) with a drawing only; the label list is authored."
+  "solutionFigure": "Schematic structure of a transcription unit (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): template strand 3′-TACGACTACGCT-5′ above and coding strand 5′-ATGCTGATGCGA-3′ below, the promoter at the 5′ end of the coding strand (upstream), the structural gene in the middle and the terminator at the 3′ end of the coding strand; labels promoter, structural gene, template strand, coding strand, terminator, 3′ and 5′ ends."
  },
  {
   "id": "C12B-PYQ-2024-57-1-2-33",

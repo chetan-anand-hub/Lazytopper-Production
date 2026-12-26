@@ -68,17 +68,17 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "What does I in restriction enzyme Hind S2I indicate ?",
+  "questionText": "What does I in restriction enzyme Hind S₂I indicate ?",
   "isCompetencyBased": true,
   "competencyReason": "Applies the naming rule to an unfamiliar enzyme name",
   "options": [
    "It cuts after the first nucleotide in the restriction site.",
-   "It is the first enzyme isolated from strain S2 of bacterium.",
-   "Only one enzyme can be used to digest a plasmid from S2 strain.",
+   "It is the first enzyme isolated from strain S₂ of bacterium.",
+   "Only one enzyme can be used to digest a plasmid from S₂ strain.",
    "Only one restriction enzyme has been isolated from this bacteria."
   ],
   "answer": "B",
-  "finalAnswer": "It is the first enzyme isolated from strain S2 of bacterium.",
+  "finalAnswer": "It is the first enzyme isolated from strain S₂ of bacterium.",
   "solutionSteps": [
    "[1 mark] The Roman numeral gives the order in which the enzyme was isolated from that strain: I is the first. (authored)"
   ]
@@ -569,8 +569,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "Study the schematic cross between male and female honey bee given below and answer the questions that follow.\n(a) Identify the cell division ‘A’ and ‘B’ that leads to gamete formation.\n(b) Name the process ‘C’ that leads to development of honey bee.\n(c) What type of sex-determination pattern is this ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a schematic cross of honey bees",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT cross for sex determination in honey bee",
   "finalAnswer": "A meiosis, B mitosis, C parthenogenesis; haplodiploidy.",
   "solutionSteps": [
    "[1 mark] (a) A: meiosis (½); B: mitosis (½).",
@@ -643,8 +643,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "A child is born with a genetic disorder due to the deletion of a gene.\n(a) Name such a gene studied by you. Explain how gene therapy can help in treating such a condition.\n(b) Mention one challenge associated with this therapy.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies ADA gene therapy to a described case",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT account of ADA gene therapy",
   "finalAnswer": "ADA gene added to the patient’s lymphocytes by a retroviral vector; repeated infusions needed.",
   "solutionSteps": [
    "[½ mark] (a) The ADA (adenosine deaminase) gene.",
@@ -821,7 +821,7 @@
   "notes": "Same printed question as C12B-PYQ-2026-57-3-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
-  "id": "C12B-PYQ-2026-57-3-3-29",
+  "id": "C12B-PYQ-2026-57-3-3-29A",
   "source": "board",
   "session": "2026",
   "qNo": "Q29",
@@ -833,20 +833,50 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) (i) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\nOR\n(a) (ii) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+  "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a graph of blood nicotine while smoking",
   "solutionSteps": [
-   "[1 mark] (a)(i) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes. OR (a)(ii) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.",
+   "[1 mark] (a) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes.",
    "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
    "[1 mark] (c) Nicotine is an alkaloid.",
    "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
   ],
-  "finalAnswer": "(a) 45 mg/cm³ peak / CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+  "finalAnswer": "(a) Peak of 45 mg/cm³. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
   "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
   "figurePage": 21,
   "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here.",
-  "notes": "Same printed question as C12B-PYQ-2026-57-3-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "duplicateOf": "C12B-PYQ-2026-57-3-1-29A",
+  "notes": "Same printed question as C12B-PYQ-2026-57-3-1-29A."
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-3-29B",
+  "source": "board",
+  "session": "2026",
+  "qNo": "Q29",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a graph of blood nicotine while smoking",
+  "solutionSteps": [
+   "[1 mark] (a) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.",
+   "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
+   "[1 mark] (c) Nicotine is an alkaloid.",
+   "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
+  ],
+  "finalAnswer": "(a) CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+  "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
+  "figurePage": 21,
+  "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here.",
+  "duplicateOf": "C12B-PYQ-2026-57-3-1-29B",
+  "notes": "Same printed question as C12B-PYQ-2026-57-3-1-29B."
  },
  {
   "id": "C12B-PYQ-2026-57-3-3-30",

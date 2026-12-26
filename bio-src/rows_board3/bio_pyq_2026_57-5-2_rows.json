@@ -256,7 +256,8 @@
   "finalAnswer": "5′ C–T–G–C–A / 3′ G and G 3′ / A–C–G–T–C 5′",
   "solutionSteps": [
    "[1 mark] Cutting between A and G on the upper strand and between G and A on the lower gives 5′ C–T–G–C–A / 3′ G and G 3′ / A–C–G–T–C 5′. (authored)"
-  ]
+  ],
+  "duplicateOf": "C12B-PYQ-2026-57-5-1-08"
  },
  {
   "id": "C12B-PYQ-2026-57-5-2-10",
@@ -283,7 +284,7 @@
   "answer": "B",
   "finalAnswer": "Tropical rainforests",
   "solutionSteps": [
-   "[1 mark] Among the options, tropical rainforests have the highest net primary productivity (official key). (authored)"
+   "[1 mark] Tropical rainforests are highly productive on land (warm, wet, many plant species), while deserts and oceans have low productivity per unit area. (authored)"
   ],
   "notes": "Productivity of estuaries is often quoted as comparable to tropical rainforests; the official key gives tropical rainforests.",
   "pinEligible": false,
@@ -370,7 +371,7 @@
   "answer": "B",
   "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
   "solutionSteps": [
-   "[1 mark] Official key: both true, but R does not explain A. (authored)"
+   "[1 mark] Both are true, but R describes how the natural Bt bacterium kills insects by its toxin; it does not explain why microbes that have been genetically modified help in crop protection. (authored)"
   ]
  },
  {

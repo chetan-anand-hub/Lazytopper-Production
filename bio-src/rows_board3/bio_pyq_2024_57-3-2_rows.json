@@ -12,7 +12,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "The ploidy of the apomictic embryos developing from the integument cells and synergids respectively would be : (A) n, 2n (B) 2n, n (C) 3n, 2n (D) 2n, 3n",
+  "questionText": "The ploidy of the apomictic embryos developing from the integument cells and synergids respectively would be :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -68,7 +68,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "The mechanism to produce seeds without fertilisation has evolved in the given family of the flowering plants : (A) Asteraceae (B) Solanaceae (C) Malvaceae (D) Liliaceae",
+  "questionText": "The mechanism to produce seeds without fertilisation has evolved in the given family of the flowering plants :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -96,7 +96,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "Louis Pasteur dismissed the theory of spontaneous generation by his experiments using pre-sterilised flasks and : (A) Live yeast (B) Killed yeast (C) Live bacteria (D) Killed bacteria",
+  "questionText": "Louis Pasteur dismissed the theory of spontaneous generation by his experiments using pre-sterilised flasks and :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -124,7 +124,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "After the 1850s in the post-industrialization era in England, the expected effect of natural selection on the number of white-winged moths as compared to the dark-winged moths was : (A) Less in number (B) More in number (C) Both were less in number (D) Both were more in number",
+  "questionText": "After the 1850s in the post-industrialization era in England, the expected effect of natural selection on the number of white-winged moths as compared to the dark-winged moths was :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -152,7 +152,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "A Snapdragon plant bearing red colour flowers was crossed with a Snapdragon plant bearing white colour flowers. The F1 progeny on selfing produced the progeny in the ratio of : (A) 50% Red : 50% White (B) 25% Pink : 50% White : 25% Red (C) 50% Red : 50% Pink (D) 25% Red : 50% Pink : 25% White",
+  "questionText": "A Snapdragon plant bearing red colour flowers was crossed with a Snapdragon plant bearing white colour flowers. The F₁ progeny on selfing produced the progeny in the ratio of :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -164,7 +164,7 @@
   "answer": "D",
   "finalAnswer": "25% Red : 50% Pink : 25% White",
   "solutionSteps": [
-   "[1 mark] Incomplete dominance gives 1 : 2 : 1 in F2. (authored)"
+   "[1 mark] Incomplete dominance gives 1 : 2 : 1 in F₂. (authored)"
   ]
  },
  {
@@ -208,7 +208,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Which one of the following represents the correct annealing of primers to the DNA to be amplified in the PCR ?\n(Options are diagrams of two template strands with two primers.)",
+  "questionText": "Which one of the following represents the correct annealing of primers to the DNA to be amplified in the PCR ?",
   "isCompetencyBased": true,
   "competencyReason": "Interprets diagrams of primer annealing",
   "options": [
@@ -220,7 +220,7 @@
   "answer": "B",
   "finalAnswer": "diagram (B)",
   "solutionSteps": [
-   "[1 mark] Official key: diagram (B), where each primer is antiparallel to its template and the two face each other. (authored)"
+   "[1 mark] In diagram (B) each primer is antiparallel to its template and sits at the 3′ end of that strand, so both primers extend across the DNA between them. (authored)"
   ],
   "figure": "four diagrams (A) to (D) of primers annealed to separated DNA strands with 5′ and 3′ ends marked",
   "figurePage": 7
@@ -238,7 +238,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "A patient is suffering from fever, chills, cough, headache and bluish finger nails and lips. These symptoms are of the disease : (A) Malaria (B) Typhoid (C) Common cold (D) Pneumonia",
+  "questionText": "A patient is suffering from fever, chills, cough, headache and bluish finger nails and lips. These symptoms are of the disease :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -323,7 +323,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "The population growth curve applicable for a population growing in nature with limited resources available to them will be :\n(Options are graphs of population density against time.)",
+  "questionText": "The population growth curve applicable for a population growing in nature with limited resources available to them will be :",
   "isCompetencyBased": false,
   "competencyReason": "Selects the graph for a growth condition",
   "options": [
@@ -615,13 +615,12 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Tail and middle piece, acrosome, head; zona changes block other sperms.",
   "solutionSteps": [
-   "[½ mark] (a)(i) Labelled: middle piece and tail.",
-   "[½ mark] (ii) Labelled: acrosome.",
-   "[½ mark] (iii) Labelled: head (nucleus).",
+   "[1½ marks] (a) Diagram: human sperm with ½ mark for each label: (i) middle piece and tail, (ii) acrosome, (iii) head.",
    "[½ mark] (b) The sperm comes in contact with the zona pellucida of the ovum",
    "[½ mark] and induces changes in the membrane",
    "[½ mark] that block the entry of additional sperms, so only one sperm fertilises the ovum."
-  ]
+  ],
+  "solutionFigure": "Structure of a sperm (NCERT Class 12 Biology, Ch 2 Human Reproduction): head with a cap-like acrosome over the nucleus, short neck, middle piece with mitochondria and a long tail, inside one plasma membrane; labels acrosome, head, middle piece, tail."
  },
  {
   "id": "C12B-PYQ-2024-57-3-2-23",

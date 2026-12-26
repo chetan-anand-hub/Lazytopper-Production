@@ -373,7 +373,8 @@
   "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
   "solutionSteps": [
    "[1 mark] Both true, but R does not explain why sex determination followed by MTP is illegal. (authored)"
-  ]
+  ],
+  "duplicateOf": "C12B-PYQ-2023-57-5-1-13"
  },
  {
   "id": "C12B-PYQ-2023-57-5-2-15",
@@ -864,7 +865,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "“It is sometimes observed that the F1 progeny shows a phenotype that resembles both the parents.” Explain this type of inheritance using the example of A, B, O blood groups in human.",
+  "questionText": "“It is sometimes observed that the F₁ progeny shows a phenotype that resembles both the parents.” Explain this type of inheritance using the example of A, B, O blood groups in human.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Co-dominance: IᴬIᴮ expresses both A and B sugars.",

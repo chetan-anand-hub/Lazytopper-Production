@@ -155,8 +155,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Unisexuality of flowers prevents which process ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Deduces the effect of unisexuality on pollination types",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT statement on unisexual flowers",
   "options": [
    "Both Geitonogamy and Xenogamy",
    "Geitonogamy, but not Xenogamy",
@@ -182,7 +182,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Which of the following combinations is a correct example of convergent evolution in Placental mammals and Australian marsupials (given as placental mammal – marsupial) ?",
+  "questionText": "Which of the following combinations is a correct example of convergent evolution in Placental mammals and Australian marsupials ?\nPlacental Mammals | Australian Marsupials",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -238,7 +238,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Match the terms in Column-I with their description in Column-II and choose the correct option.\nColumn-I (Terms) : a. Dominance b. Codominance c. Pleiotropy d. Polygenic inheritance\nColumn-II (Descriptions) : (i) Many genes govern a single character. (ii) In a heterozygote organism, only one allele expresses itself. (iii) In a heterozygous organism, both alleles express themselves fully. (iv) A single gene influences many characters.",
+  "questionText": "Match the terms in Column-I with their description in Column-II and choose the correct option.\nColumn-I (Terms) | Column-II (Descriptions)\na. Dominance | (i) Many genes govern a single character.\nb. Codominance | (ii) In a heterozygote organism, only one allele expresses itself.\nc. Pleiotropy | (iii) In a heterozygous organism, both alleles express themselves fully.\nd. Polygenic inheritance | (iv) A single gene influences many characters.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -449,7 +449,7 @@
   "answer": "A",
   "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
   "solutionSteps": [
-   "[1 mark] Scheme key: both true and R explains A. (authored)"
+   "[1 mark] Both statements are taken as true: lymphocytes come from the bone marrow, and those that migrate to the thymus mature there as T-cells. (authored)"
   ],
   "keyNote": "Official CBSE key differs: the scheme gives (A), but the thymus maturation of T-cells does not explain lymphocytes serving as natural killer cells, so (B) is the arguable answer.",
   "notes": "The scheme key is doubtful on NCERT grounds.",
@@ -675,20 +675,21 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Study the given table of genotypes, RBC surface antigens and phenotypes of the ABO blood groups and answer the following questions :\n(a) How many alleles are involved in blood grouping ?\n(b) A person having ‘AB’ blood group has both dominant alleles. What is this inheritance type called ?\n(c) A man with ‘A’ blood group marries a woman with ‘B’ blood group. Can they have a child with ‘O’ blood group ? Explain with the help of a cross.",
+  "questionText": "Study the diagram above and answer the following questions :\n(a) How many alleles are involved in blood grouping ?\n(b) A person having ‘AB’ blood group has both dominant alleles. What is this inheritance type called ?\n(c) A man with ‘A’ blood group marries a woman with ‘B’ blood group. Can they have a child with ‘O’ blood group ? Explain with the help of a cross.",
   "isCompetencyBased": true,
   "competencyReason": "Uses a table and a cross to predict offspring",
-  "finalAnswer": "Three alleles; co-dominance; yes, if parents are IAi and IBi (child ii).",
+  "finalAnswer": "Three alleles; co-dominance; yes, if parents are Iᴬi and Iᴮi (child ii).",
   "solutionSteps": [
    "[½ mark] (a) Three alleles.",
    "[½ mark] (b) Co-dominance.",
    "[½ mark] (c) Yes, they can have a child with ‘O’ blood group.",
-   "[½ mark] Parent genotypes IAi (father) and IBi (mother).",
-   "[½ mark] Gametes IA, i and IB, i.",
-   "[½ mark] Children IAIB (AB), IAi (A), IBi (B), ii (O)."
+   "[½ mark] Parent genotypes Iᴬi (father) and Iᴮi (mother).",
+   "[½ mark] Gametes Iᴬ, i and Iᴮ, i.",
+   "[½ mark] Children IᴬIᴮ (AB), Iᴬi (A), Iᴮi (B), ii (O)."
   ],
   "figure": "table of ABO genotypes with red cell antigens and phenotypes",
-  "figurePage": 17
+  "figurePage": 17,
+  "duplicateOf": "C12B-PYQ-2025-57-5-1-26"
  },
  {
   "id": "C12B-PYQ-2025-57-5-2-24",
@@ -916,8 +917,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "(i) Explain why the insecticidal protein producing by Bacillus thuringiensis does not kill the bacteria itself.\n(ii) How has man exploited this protein to produce cotton bollworm resistant Bt cotton plant ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Explains a mechanism and its use in agriculture",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT account of Bt toxin and Bt cotton",
   "finalAnswer": "Protoxin is inactive without alkaline pH; cry genes transferred into cotton.",
   "solutionSteps": [
    "[3 marks] (i) Bacillus thuringiensis produces protein crystals during a particular phase of growth that contain a toxic insecticidal protein; the Bt toxin exists as inactive protoxin; the alkaline pH needed to activate it is not available in the bacteria (1 × 3).",
@@ -938,11 +939,11 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "(i) Identify the selectable markers labelled as ‘a’ and ‘b’ in the given diagram of E. coli vector.\n(ii) How is coding sequence of enzyme β-galactosidase considered a better marker than the ones identified by you in the diagram ? Explain.\n(iii) List any two uses of cloning vector in biotechnology.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a vector map and compares selection methods",
-  "finalAnswer": "ampR and tetR; blue-white selection is simpler; copying and transferring genes.",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT map of pBR322 and selectable markers",
+  "finalAnswer": "ampᴿ and tetᴿ; blue-white selection is simpler; copying and transferring genes.",
   "solutionSteps": [
-   "[1 mark] (i) ‘a’ is ampR and ‘b’ is tetR (½ + ½).",
+   "[1 mark] (i) ‘a’ is ampᴿ and ‘b’ is tetᴿ (½ + ½).",
    "[1 mark] (ii) β-galactosidase helps differentiate recombinants from non-recombinants on the basis of their ability to produce colour in the presence of a chromogenic substrate.",
    "[1 mark] Selection by inactivation of antibiotic resistance is cumbersome, as it needs simultaneous plating on two plates with different antibiotics.",
    "[1 mark] (iii) First use: to make multiple copies of the desired DNA or gene.",

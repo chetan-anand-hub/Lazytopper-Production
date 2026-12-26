@@ -126,7 +126,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Select the following statements that are true for insect pollinated flowers from the given options.\n(i) Majority of these flowers are large, colourful and rich in nectar.\n(ii) Nectars and seeds are usual floral rewards to attract insects for pollination.\n(iii) Pollen grains of these flowers are generally mucilaginous so as to stick to the body of the insects.\n(iv) A foul odour is emitted by some flowers to attract flies and beetles.",
+  "questionText": "Select the following statements that are true for insect pollinated flowers from the given options.\n(i) Majority of these flowers are large, colourful and rich in nectar.\n(ii) Nectars and seeds are usual floral rewards to attract insects for pollination.\n(iii) Pollen grains of these flowers are generally mucilaginous so as to stick to the body of the insects.\n(iv) A foul odour is emitted by some flowers to attract flies and beetles.\nChoose the correct answer :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -154,7 +154,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Which of the following combinations is a correct example of convergent evolution in Australian marsupials and Placental mammals (given as marsupial – placental mammal) ?",
+  "questionText": "Which of the following combinations is a correct example of convergent evolution in Australian marsupials and Placental mammals ?\nAustralian Marsupials | Placental Mammals",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -211,8 +211,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Removal of RNA polymerase-III from nucleoplasm of a eukaryotic cell will affect the transcription of which of the following ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Predicts the effect of losing an enzyme",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT role of RNA polymerase III",
   "options": [
    "tRNA",
    "hnRNA",
@@ -294,7 +294,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "In a pea plant (Pisum sativum), green pod colour is dominant over yellow pod colour. The expected ratio of the phenotypes of the offsprings (F1) in a cross between parents with heterozygous green pod colour and homozygous yellow pod will be :",
+  "questionText": "In a pea plant (Pisum sativum), green pod colour is dominant over yellow pod colour. The expected ratio of the phenotypes of the offsprings (F₁) in a cross between parents with heterozygous green pod colour and homozygous yellow pod will be :",
   "isCompetencyBased": true,
   "competencyReason": "Applies a test cross",
   "options": [
@@ -775,7 +775,8 @@
   ],
   "figure": "table of ABO genotypes with red cell antigens and phenotypes",
   "figurePage": 19,
-  "notes": "Same printed question as C12B-PYQ-2025-57-5-2-23; answer, marking points and tags carried from that row."
+  "notes": "Same printed question as C12B-PYQ-2025-57-5-2-23; answer, marking points and tags carried from that row.",
+  "duplicateOf": "C12B-PYQ-2025-57-5-1-26"
  },
  {
   "id": "C12B-PYQ-2025-57-5-3-29",

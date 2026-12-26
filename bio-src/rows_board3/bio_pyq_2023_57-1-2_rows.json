@@ -259,13 +259,13 @@
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
-   "(i)\n(iii)\n(iv)\n(ii)\n(v)",
-   "(i)\n(iv)\n(ii)\n(iii)\n(v)",
-   "(ii)\n(i)\n(iii)\n(iv)\n(v)",
-   "(ii)\n(iv)\n(v)\n(iii) (i)"
+   "(i) → (iii) → (iv) → (ii) → (v)",
+   "(i) → (iv) → (ii) → (iii) → (v)",
+   "(ii) → (i) → (iii) → (iv) → (v)",
+   "(ii) → (iv) → (v) → (iii) → (i)"
   ],
   "answer": "B",
-  "finalAnswer": "(i)\n(iv)\n(ii)\n(iii)\n(v)",
+  "finalAnswer": "(i) → (iv) → (ii) → (iii) → (v)",
   "solutionSteps": [
    "[1 mark] (i) → (iv) → (ii) → (iii) → (v). (authored)"
   ]
@@ -283,7 +283,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "After the completion of biosynthetic stage in a bioreactor, the product undergoes a series of processes before it is ready for marketing. List of the processes is given below. Identify the option that gives the correct sequence of the processes carried out :\n(i) Purification of product\n(ii) Formulation with suitable preservative\n(iii) Separation of product\n(iv) Clinical trial of product\n(a)\n(ii)\n(iii)\n(i)\n(iv)\n(b)\n(iii)\n(ii)\n(i)\n(iv)\n(c)\n(iii)\n(i)\n(ii)\n(iv)\n(d)\n(i)\n(iii)\n(iv) (ii)",
+  "questionText": "After the completion of biosynthetic stage in a bioreactor, the product undergoes a series of processes before it is ready for marketing. List of the processes is given below. Identify the option that gives the correct sequence of the processes carried out :\n(i) Purification of product\n(ii) Formulation with suitable preservative\n(iii) Separation of product\n(iv) Clinical trial of product",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -575,7 +575,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Plants capture only 2 10 percent of the photosynthetically active radiation of the Sun and this small amount of energy is able to sustain the entire living world. During this process, ecosystems are in consonance with the two laws of thermodynamics. Explain.",
+  "questionText": "Plants capture only 2 – 10 percent of the photosynthetically active radiation of the Sun and this small amount of energy is able to sustain the entire living world. During this process, ecosystems are in consonance with the two laws of thermodynamics. Explain.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Unidirectional flow from sun through producers (first law); constant energy supply counters disorder (second law).",
@@ -815,7 +815,7 @@
   "figurePage": 21
  },
  {
-  "id": "C12B-PYQ-2023-57-1-2-29",
+  "id": "C12B-PYQ-2023-57-1-2-29A",
   "source": "board",
   "session": "2023",
   "qNo": "Q29",
@@ -827,20 +827,50 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.\nOR\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+  "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.",
   "isCompetencyBased": true,
   "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
-  "finalAnswer": "Diversity falls from A (tropics) to B; over 1200 bird species in India (or the Amazon rain forest)",
+  "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Over 1200 bird species.",
   "solutionSteps": [
    "[1 mark] (a) Species diversity decreases from region A to region B.",
    "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
    "[1 mark] (a) Second reason from the list above.",
-   "[½ mark] (b) More than 1200 species of birds. OR (b) Amazonian rain forest (in South America).",
-   "[½ mark] (b) Much of India's land area is in the tropical latitudes. OR (b) It lies mainly in the tropical region."
+   "[½ mark] (b) More than 1200 species of birds.",
+   "[½ mark] (b) Much of India's land area is in the tropical latitudes."
   ],
   "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
   "figurePage": 23,
-  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-30A; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2023-57-1-1-30A"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-29B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q29",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Patterns of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
+  "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Amazonian rain forest.",
+  "solutionSteps": [
+   "[1 mark] (a) Species diversity decreases from region A to region B.",
+   "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
+   "[1 mark] (a) Second reason from the list above.",
+   "[½ mark] (b) Amazonian rain forest (in South America).",
+   "[½ mark] (b) It lies mainly in the tropical region."
+  ],
+  "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
+  "figurePage": 23,
+  "notes": "Same printed question as C12B-PYQ-2023-57-1-1-30B; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2023-57-1-1-30B"
  },
  {
   "id": "C12B-PYQ-2023-57-1-2-30",

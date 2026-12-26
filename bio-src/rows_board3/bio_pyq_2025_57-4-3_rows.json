@@ -69,8 +69,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Thalassemia and Sickle Cell Anaemia are both caused due to problem in globin molecule synthesis.\nSelect the correct statement :",
-  "isCompetencyBased": true,
-  "competencyReason": "Compares two blood disorders",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT statement on thalassemia and sickle-cell anaemia",
   "options": [
    "Both are due to a quantitative defect in globin chain synthesis.",
    "Thalassemia is due to less synthesis of globin molecules.",
@@ -154,9 +154,9 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Select the statements that are true for outbreeding devices in the flowering plants.\n(i) They discourage cross-pollination and ensure self-pollination.\n(ii) They are advantageous as they lead to inbreeding depression.\n(iii) Self-incompatibility prevents self-pollen from fertilising the ovules.\n(iv) To prevent self-pollination in some species pollen release and stigma receptivity are not synchronised.",
-  "isCompetencyBased": true,
-  "competencyReason": "Evaluates statements on outbreeding devices",
+  "questionText": "Select the statements that are true for outbreeding devices in the flowering plants.\n(i) They discourage cross-pollination and ensure self-pollination.\n(ii) They are advantageous as they lead to inbreeding depression.\n(iii) Self-incompatibility prevents self-pollen from fertilising the ovules.\n(iv) To prevent self-pollination in some species pollen release and stigma receptivity are not synchronised.\nChoose the correct answer :",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT facts on outbreeding devices",
   "options": [
    "(i) and (ii)",
    "(ii) and (iii)",

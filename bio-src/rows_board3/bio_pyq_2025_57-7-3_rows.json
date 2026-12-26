@@ -189,7 +189,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "In a certain population, the frequency of three genotypes is as follows :\nGenotypes : PP, Pp, pp\nFrequency : 22%, 62%, 16%\nChoose the option that shows the frequency of P and p alleles correctly (given as P, p) :",
+  "questionText": "In a certain population, the frequency of three genotypes is as follows :\nGenotypes : PP, Pp, pp\nFrequency : 22%, 62%, 16%\nChoose the option that shows the frequency of P and p alleles correctly :\nP | p",
   "isCompetencyBased": true,
   "competencyReason": "Calculates allele frequencies from genotype data",
   "options": [
@@ -217,7 +217,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Study the items of columns I and II where drugs and their effects are given and match them correctly.\nColumn-I : a. Heroin b. Marijuana c. Cocaine d. Morphine\nColumn-II : i. Affects cardiovascular system ii. Slows down body functions iii. Painkiller iv. Interferes with transport of dopamine\nChoose the correct answer from the options given below :",
+  "questionText": "Study the items of columns I and II where drugs and their effects are given and match them correctly.\nColumn-I | Column-II\na. Heroin | i. Affects cardiovascular system\nb. Marijuana | ii. Slows down body functions\nc. Cocaine | iii. Painkiller\nd. Morphine | iv. Interferes with transport of dopamine\nChoose the correct answer from the options given below :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -274,7 +274,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Read the passage given below and answer the question.\nFood chains ‘P’ and ‘Q’ form an interconnection. ‘P’ initiates with wheat grass whose population supports a few grasshoppers, frogs and snakes. ‘Q’ starts with dead decaying leaves of wheat grass which are eaten by earthworms and then food chain is continued with frog of food chain ‘P’.\nIdentify the types of food chains ‘P’ and ‘Q’ (given as P, Q) :",
+  "questionText": "Read the passage given below and answer the question.\nFood chains ‘P’ and ‘Q’ form an interconnection. ‘P’ initiates with wheat grass whose population supports a few grasshoppers, frogs and snakes. ‘Q’ starts with dead decaying leaves of wheat grass which are eaten by earthworms and then food chain is continued with frog of food chain ‘P’.\nIdentify the types of food chains ‘P’ and ‘Q’ :\nFood chain-‘P’ | Food chain-‘Q’",
   "isCompetencyBased": true,
   "competencyReason": "Classifies food chains from a passage",
   "options": [
@@ -575,8 +575,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Ravi lives in a village where he suggested to the local farmers to introduce a fungus as biofertilizer into their crop fields. State the benefits provided by the fungus to the crop.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies mycorrhizal benefits to a farm situation",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT list of benefits of mycorrhiza",
   "finalAnswer": "Phosphorus uptake, pathogen resistance, salinity and drought tolerance, better growth.",
   "solutionSteps": [
    "[2 marks] (½ × 4) The fungus absorbs phosphorus from the soil and passes it to the plant; plants become resistant to root-borne pathogens; plants become tolerant to salinity and drought; there is an overall increase in plant growth and development."
@@ -716,12 +716,13 @@
   "competencyReason": "Reconstructs a transcription unit from an RNA sequence",
   "finalAnswer": "Template 3′-TACGTACGTACG-5′, coding 5′-ATGCATGCATGC-3′; DNA dependent RNA polymerase.",
   "solutionSteps": [
-   "[2 marks] Transcription unit with (½ × 4): template strand 3′ TACGTACGTACG 5′; coding strand 5′ ATGCATGCATGC 3′, both with correct polarity; promoter at the 5′ end of the coding strand; terminator at its 3′ end.",
+   "[2 marks] Diagram: transcription unit, ½ mark each for the correct template strand 3′-TACGTACGTACG-5′ with polarity, the correct coding strand 5′-ATGCATGCATGC-3′ with polarity, the promoter (5′ end of the coding strand) and the terminator (3′ end of the coding strand).",
    "[1 mark] The enzyme is DNA dependent RNA polymerase."
   ],
   "figure": "RNA molecule with codons AUG, CAU, GCA and UGC from 5' to 3'",
   "figurePage": 17,
-  "notes": "Scheme shows a hand-drawn transcription unit; ½ mark for each correct sequence with polarity, promoter and terminator site."
+  "notes": "Scheme shows a hand-drawn transcription unit; ½ mark for each correct sequence with polarity, promoter and terminator site.",
+  "solutionFigure": "Schematic structure of a transcription unit (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): template strand 3′-TACGTACGTACG-5′ above and coding strand 5′-ATGCATGCATGC-3′ below, promoter at the left (5′ end of the coding strand), structural gene in the middle, terminator at the right; labels promoter, structural gene, template strand, coding strand, terminator, 3′ and 5′ ends."
  },
  {
   "id": "C12B-PYQ-2025-57-7-3-25",
@@ -820,7 +821,7 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-25; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
-  "id": "C12B-PYQ-2025-57-7-3-29",
+  "id": "C12B-PYQ-2025-57-7-3-29A",
   "source": "board",
   "session": "2025",
   "qNo": "Q29",
@@ -832,20 +833,49 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) (i) What changes take place in the settling tank?\nOR\n(c) (ii) How is BOD related to organic matter present in the water?",
+  "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) What changes take place in the settling tank?",
   "isCompetencyBased": true,
   "competencyReason": "Reads a diagram of a sewage aeration and settling system",
   "solutionSteps": [
    "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
    "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
-   "[1 mark] (c)(i) The bacterial flocs settle down to form activated sludge. OR (c)(ii) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential."
+   "[1 mark] (c) The bacterial flocs settle down to form activated sludge."
   ],
-  "finalAnswer": "Sewage treatment; air grows aerobic flocs; flocs settle as activated sludge / higher BOD means more organic matter.",
+  "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) Flocs settle as activated sludge.",
   "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
-  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-7-1-29."
+  "figurePage": 21,
+  "duplicateOf": "C12B-PYQ-2025-57-7-1-29A",
+  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29A."
  },
  {
-  "id": "C12B-PYQ-2025-57-7-3-30",
+  "id": "C12B-PYQ-2025-57-7-3-29B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q29",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in sewage treatment",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) How is BOD related to organic matter present in the water?",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a diagram of a sewage aeration and settling system",
+  "solutionSteps": [
+   "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
+   "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
+   "[1 mark] (c) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential."
+  ],
+  "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) The higher the BOD, the more the organic matter.",
+  "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
+  "figurePage": 21,
+  "duplicateOf": "C12B-PYQ-2025-57-7-1-29B",
+  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29B."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-30A",
   "source": "board",
   "session": "2025",
   "qNo": "Q30",
@@ -857,18 +887,48 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) (i) State one advantage and one disadvantage of the process occurring in Figure B.\nOR\n(c) (ii) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.",
+  "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) State one advantage and one disadvantage of the process occurring in Figure B.",
   "isCompetencyBased": true,
   "competencyReason": "Identifies pollination types from two figures",
   "solutionSteps": [
    "[½ mark] (a) Figure A: geitonogamy.",
    "[½ mark] (a) Figure B: autogamy.",
    "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
-   "[1 mark] (c)(i) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½). OR (c)(ii) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½)."
+   "[1 mark] (c) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½)."
   ],
-  "finalAnswer": "Geitonogamy and autogamy; synchrony and closeness of anther and stigma; assured seeds but no variation.",
+  "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Assured seeds but no variation.",
   "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
-  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read. Figure: the crop of C12B-PYQ-2025-57-7-1-30."
+  "figurePage": 23,
+  "duplicateOf": "C12B-PYQ-2025-57-7-1-30A",
+  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30A."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-30B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q30",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollination: types, agencies and examples",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.",
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies pollination types from two figures",
+  "solutionSteps": [
+   "[½ mark] (a) Figure A: geitonogamy.",
+   "[½ mark] (a) Figure B: autogamy.",
+   "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
+   "[1 mark] (c) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½)."
+  ],
+  "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Viola, Oxalis or Commelina: some flowers never open.",
+  "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
+  "figurePage": 23,
+  "duplicateOf": "C12B-PYQ-2025-57-7-1-30B",
+  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30B."
  },
  {
   "id": "C12B-PYQ-2025-57-7-3-31",

@@ -56,7 +56,8 @@
   ],
   "figure": "graph of population against trait value and four option graphs (A) to (D)",
   "figurePage": 5,
-  "notes": "The printed options are graphs; they are described in words here."
+  "notes": "The printed options are graphs; they are described in words here.",
+  "duplicateOf": "C12B-PYQ-2025-57-7-1-07"
  },
  {
   "id": "C12B-PYQ-2025-57-7-2-03",
@@ -128,7 +129,7 @@
   "format": "MCQ",
   "difficulty": "Hard",
   "bloomSkill": "Applying",
-  "questionText": "A dwarf pea plant was treated with gibberellic acid and it becomes as tall as a tall pea plant. If these treated pea plants are crossed with pure tall pea plants, the phenotypic ratio in F1 generation will be :",
+  "questionText": "A dwarf pea plant was treated with gibberellic acid and it becomes as tall as a tall pea plant. If these treated pea plants are crossed with pure tall pea plants, the phenotypic ratio in F₁ generation will be :",
   "isCompetencyBased": true,
   "competencyReason": "Separates phenotype change from genotype in a cross",
   "options": [
@@ -270,7 +271,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Study the table given below showing the relationship between organism, its trophic level and kind of food chain it belongs to.\nOrganism / Trophic level / Food chain : Eagle – P – Grazing; Earthworm – Primary consumer – Q; Frog – R – Grazing.\nSelect the option that correctly identifies P, Q and R (given as P, Q, R).",
+  "questionText": "Study the table given below showing the relationship between organism, its trophic level and kind of food chain it belongs to.\nOrganism | Trophic level | Food chain\nEagle | P | Grazing\nEarthworm | Primary consumer | Q\nFrog | R | Grazing\nSelect the option that correctly identifies P, Q and R in the table given below :\nP | Q | R",
   "isCompetencyBased": true,
   "competencyReason": "Completes a table on trophic levels",
   "options": [
@@ -474,8 +475,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Biotechnology has helped farmers to get pest-resistant cotton plants. Explain the technique adopted along with its mode of action.",
-  "isCompetencyBased": true,
-  "competencyReason": "Explains a technique and its action for a farm problem",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT account of Bt cotton",
   "finalAnswer": "Bt cry gene; protoxin activated in the alkaline gut, lyses midgut cells.",
   "solutionSteps": [
    "[½ mark] The cry gene from Bacillus thuringiensis has been introduced into cotton plants.",
@@ -815,7 +816,7 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-7-1-25; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
-  "id": "C12B-PYQ-2025-57-7-2-29",
+  "id": "C12B-PYQ-2025-57-7-2-29A",
   "source": "board",
   "session": "2025",
   "qNo": "Q29",
@@ -827,22 +828,51 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) (i) State one advantage and one disadvantage of the process occurring in Figure B.\nOR\n(c) (ii) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.",
+  "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) State one advantage and one disadvantage of the process occurring in Figure B.",
   "isCompetencyBased": true,
   "competencyReason": "Identifies pollination types from two figures",
   "solutionSteps": [
    "[½ mark] (a) Figure A: geitonogamy.",
    "[½ mark] (a) Figure B: autogamy.",
    "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
-   "[1 mark] (c)(i) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½). OR (c)(ii) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½)."
+   "[1 mark] (c) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½)."
   ],
-  "finalAnswer": "Geitonogamy and autogamy; synchrony and closeness of anther and stigma; assured seeds but no variation.",
+  "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Assured seeds but no variation.",
   "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
   "figurePage": 19,
-  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30A; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2025-57-7-1-30A"
  },
  {
-  "id": "C12B-PYQ-2025-57-7-2-30",
+  "id": "C12B-PYQ-2025-57-7-2-29B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q29",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollination: types, agencies and examples",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.",
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies pollination types from two figures",
+  "solutionSteps": [
+   "[½ mark] (a) Figure A: geitonogamy.",
+   "[½ mark] (a) Figure B: autogamy.",
+   "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
+   "[1 mark] (c) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½)."
+  ],
+  "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Viola, Oxalis or Commelina: some flowers never open.",
+  "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
+  "figurePage": 19,
+  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-30B; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2025-57-7-1-30B"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-30A",
   "source": "board",
   "session": "2025",
   "qNo": "Q30",
@@ -854,18 +884,46 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) (i) What changes take place in the settling tank?\nOR\n(c) (ii) How is BOD related to organic matter present in the water?",
+  "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) What changes take place in the settling tank?",
   "isCompetencyBased": true,
   "competencyReason": "Reads a diagram of a sewage aeration and settling system",
   "solutionSteps": [
    "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
    "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
-   "[1 mark] (c)(i) The bacterial flocs settle down to form activated sludge. OR (c)(ii) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential."
+   "[1 mark] (c) The bacterial flocs settle down to form activated sludge."
   ],
-  "finalAnswer": "Sewage treatment; air grows aerobic flocs; flocs settle as activated sludge / higher BOD means more organic matter.",
+  "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) Flocs settle as activated sludge.",
   "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
   "figurePage": 21,
-  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29A; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2025-57-7-1-29A"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-30B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q30",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in sewage treatment",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) How is BOD related to organic matter present in the water?",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a diagram of a sewage aeration and settling system",
+  "solutionSteps": [
+   "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
+   "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
+   "[1 mark] (c) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential."
+  ],
+  "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) The higher the BOD, the more the organic matter.",
+  "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
+  "figurePage": 21,
+  "notes": "Same printed question as C12B-PYQ-2025-57-7-1-29B; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2025-57-7-1-29B"
  },
  {
   "id": "C12B-PYQ-2025-57-7-2-31",
@@ -881,17 +939,17 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "(i) What is a test cross ? How can we find out the zygosity of a plant by the use of test cross ?\n(ii) Why are human females rarely haemophilic ? Explain with the help of a cross. Under what conditions can a haemophilic female be born ? How do haemophilic patients suffer ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Uses crosses to find genotype and explain inheritance",
-  "finalAnswer": "Test cross with recessive parent; females need two Xh; non-stop bleeding.",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT test cross and haemophilia cross",
+  "finalAnswer": "Test cross with recessive parent; females need two Xʰ; non-stop bleeding.",
   "solutionSteps": [
    "[½ mark] (i) A test cross determines the unknown genotype of an organism showing the dominant phenotype by crossing it with a recessive parent.",
    "[1 mark] If the progeny show a 1 : 1 ratio of dominant to recessive phenotype, the plant is heterozygous (e.g. Vv) (½ + ½).",
    "[1 mark] If all progeny show the dominant phenotype, the plant is homozygous (e.g. VV) (½ + ½).",
    "[½ mark] (ii) Haemophilia is a sex linked recessive trait; a haemophilic female needs a mother who is at least a carrier and a haemophilic father.",
-   "[½ mark] Cross: carrier mother XXh × haemophilic father XhY.",
-   "[½ mark] Progeny: XXh (carrier female), XY (normal male), XhXh (haemophilic female), XhY (haemophilic male).",
-   "[½ mark] A haemophilic female is born when both X chromosomes carry the haemophilic gene (XhXh).",
+   "[½ mark] Cross: carrier mother XXʰ × haemophilic father XʰY.",
+   "[½ mark] Progeny: XXʰ (carrier female), XY (normal male), XʰXʰ (haemophilic female), XʰY (haemophilic male). (Also accepted: carrier mother XXʰ × normal father XY gives XX, XY, XʰX carrier female and XʰY haemophilic male, so no daughter is haemophilic.)",
+   "[½ mark] A haemophilic female is born when both X chromosomes carry the haemophilic gene (XʰXʰ).",
    "[½ mark] Patients suffer because blood clotting is affected: a simple cut results in non-stop bleeding."
   ]
  },
@@ -909,8 +967,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Name the two events ‘a’ and ‘c’ shown in the diagram below.\n(i) Mention where in the cell these events take place.\n(ii) Explain the changes taking place during event ‘b’ and mention why these are needed.",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a flow diagram of gene expression",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT account of transcription, RNA processing and translation",
   "finalAnswer": "Transcription (nucleus), translation (cytoplasm); splicing, capping and tailing.",
   "solutionSteps": [
    "[1 mark] a is transcription and c is translation (½ + ½).",

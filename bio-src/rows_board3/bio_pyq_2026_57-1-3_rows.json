@@ -52,7 +52,7 @@
   "answer": "D",
   "finalAnswer": "Cancer",
   "solutionSteps": [
-   "[1 mark] Official key: cancer. (authored)"
+   "[1 mark] α-Interferon is a biological response modifier given to cancer patients, which makes cancer the expected choice. (authored)"
   ],
   "notes": "NCERT describes interferons as proteins of virus-infected cells that protect non-infected cells from viral infection, and says alpha-interferon is given to cancer patients; none of the four options is a viral disease.",
   "pinEligible": false,
@@ -370,7 +370,7 @@
   "answer": "A",
   "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
   "solutionSteps": [
-   "[1 mark] Official key: both true and R explains A. (authored)"
+   "[1 mark] Both are true: fossils in rock layers of different ages show how life forms changed and are related over time, so they are direct evidence of evolution. (authored)"
   ]
  },
  {
@@ -476,8 +476,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "A health officer visiting two different regions reported the following symptoms in patients :\nRegion A – Sustained high fever with stomach pain, constipation and loss of appetite.\nRegion B – Inflammation in the lower limbs and genital organs.\nName the diseases likely affecting the patients in regions A and B. Write the scientific name of the causative organisms in both the cases.",
-  "isCompetencyBased": true,
-  "competencyReason": "Diagnoses two diseases from reported symptoms",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT symptoms and causative organisms",
   "finalAnswer": "A: typhoid, Salmonella typhi. B: filariasis, Wuchereria bancrofti or W. malayi.",
   "solutionSteps": [
    "[½ mark] Region A: typhoid.",

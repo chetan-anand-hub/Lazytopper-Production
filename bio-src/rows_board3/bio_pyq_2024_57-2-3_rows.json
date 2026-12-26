@@ -41,7 +41,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "Which one of the following is not used as a vector for rDNA technology ? (A) Plasmid (B) Bacterial cell (C) Bacteriophage (D) Retrovirus",
+  "questionText": "Which one of the following is not used as a vector for rDNA technology ?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -98,7 +98,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "Allergic reactions are countered by the administration of : (A) Glucagon (B) Insulin (C) Antihistamine (D) Oxytocin",
+  "questionText": "Allergic reactions are countered by the administration of :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [

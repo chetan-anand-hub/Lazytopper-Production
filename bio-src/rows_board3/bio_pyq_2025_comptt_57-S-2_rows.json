@@ -331,7 +331,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "In Antirrhinum, RR is a phenotypically red flower, rr is white and Rr is pink. Select the correct phenotypic ratio in F1 generation, when a cross is performed between RR × Rr :",
+  "questionText": "In Antirrhinum, RR is a phenotypically red flower, rr is white and Rr is pink. Select the correct phenotypic ratio in F₁ generation, when a cross is performed between RR × Rr :",
   "isCompetencyBased": true,
   "competencyReason": "Works out a cross under incomplete dominance",
   "options": [
@@ -1034,9 +1034,9 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "The figure given below represents Miller’s apparatus used for his experiment :\n(i) Write the purpose of ‘x’ in his set-up.\n(ii) Name the chemical found in the sample drawn from ‘z’.\n(iii) Write the conclusion the scientist arrived at.\nWhat is adaptive radiation ? When can adaptive radiation be referred to as convergent evolution ? Give an example.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a figure of Miller’s apparatus",
+  "questionText": "(a) The figure given below represents Miller’s apparatus used for his experiment :\n(i) Write the purpose of ‘x’ in his set-up.\n(ii) Name the chemical found in the sample drawn from ‘z’.\n(iii) Write the conclusion the scientist arrived at.\n(b) What is adaptive radiation ? When can adaptive radiation be referred to as convergent evolution ? Give an example.",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT figure of Miller’s experiment",
   "finalAnswer": "Electric discharge; amino acids; chemical evolution. Adaptive radiation; convergent when radiations give similar forms, e.g. placental and Tasmanian wolf.",
   "solutionSteps": [
    "[1 mark] (a)(i) The electrodes (x) create an electric discharge (½), similar to lightning on the primitive earth, to provide high temperature (½).",

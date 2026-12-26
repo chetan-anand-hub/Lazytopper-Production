@@ -12,7 +12,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Remembering",
-  "questionText": "Embryo formation without fertilization is observed in some species of : (A) Maize (B) Rose (C) Mango (D) Rice",
+  "questionText": "Embryo formation without fertilization is observed in some species of :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -40,7 +40,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "The origin of life according to the early Greek philosophers was transfer of unit of life from outer space to the different planets in the form of : (A) seeds (B) spores (C) gemmules (D) gametes >",
+  "questionText": "The origin of life according to the early Greek philosophers was transfer of unit of life from outer space to the different planets in the form of :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -68,7 +68,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "The ploidy of apomictic embryos developing from the nucellus and antipodal cells respectively would be : (A) 2n, 3n (B) 2n, n (C) 3n, 2n (D) n, 2n",
+  "questionText": "The ploidy of apomictic embryos developing from the nucellus and antipodal cells respectively would be :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -137,7 +137,8 @@
   "finalAnswer": "Less in number",
   "solutionSteps": [
    "[1 mark] Dark trunks exposed white moths to predators, so they became fewer than dark moths. (authored)"
-  ]
+  ],
+  "duplicateOf": "C12B-PYQ-2024-57-3-2-05"
  },
  {
   "id": "C12B-PYQ-2024-57-3-3-06",
@@ -180,7 +181,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "A Snapdragon plant bearing pink colour flowers is crossed with a Snapdragon plant bearing white colour flowers. Their F1 progeny will show :",
+  "questionText": "A Snapdragon plant bearing pink colour flowers is crossed with a Snapdragon plant bearing white colour flowers. Their F₁ progeny will show :",
   "isCompetencyBased": true,
   "competencyReason": "Predicts progeny of a new cross",
   "options": [
@@ -293,7 +294,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "The population growth curve applicable for a population of beetles growing in nature under unlimited resource conditions available to them will be :\n(Options are graphs of population density against time.)",
+  "questionText": "The population growth curve applicable for a population of beetles growing in nature under unlimited resource conditions available to them will be :",
   "isCompetencyBased": false,
   "competencyReason": "Selects the graph for a growth condition",
   "options": [
@@ -338,7 +339,8 @@
    "[1 mark] Official key: diagram (B), where each primer is antiparallel to its template and the two face each other. (authored)"
   ],
   "figure": "four diagrams (A) to (D) of primers annealed to separated DNA strands with 5′ and 3′ ends marked",
-  "figurePage": 9
+  "figurePage": 9,
+  "duplicateOf": "C12B-PYQ-2024-57-3-2-08"
  },
  {
   "id": "C12B-PYQ-2024-57-3-3-13",
@@ -615,10 +617,11 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Epidermis, endothecium, middle layers protect and aid dehiscence; tapetum nourishes pollen.",
   "solutionSteps": [
-   "[1½ marks] Diagram of a T.S. of a mature anther showing any three wall layers (½ each: epidermis / endothecium, middle layers, tapetum).",
+   "[1½ marks] Diagram: T.S. of a mature anther with any three wall layers labelled (½ each): epidermis / endothecium, middle layers, tapetum.",
    "[1 mark] Functions of the outer layers (½ + ½): protection and help in dehiscence of the anther.",
    "[½ mark] Tapetum, the innermost layer, nourishes the developing pollen grains."
-  ]
+  ],
+  "solutionFigure": "Transverse section of a mature anther (NCERT Class 12 Biology, Ch 1 Sexual Reproduction in Flowering Plants): bilobed anther with four microsporangia (pollen sacs) around the connective, and the wall in layers from outside in; labels epidermis, endothecium, middle layers, tapetum."
  },
  {
   "id": "C12B-PYQ-2024-57-3-3-23",
@@ -762,7 +765,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Explain any three roles of predation in an ecosystem with the help of suitable examples.",
+  "questionText": "Explain any three roles of ‘predation’ in an ecosystem with the help of suitable examples.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Energy transfer, diversity maintenance, population control.",

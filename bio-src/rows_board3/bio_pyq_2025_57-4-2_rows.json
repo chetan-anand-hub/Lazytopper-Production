@@ -152,9 +152,9 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Select the statements that are true for a typical megasporangium of flowering plants.\n(i) It is attached to the placenta by hilum.\n(ii) It has a chalaza end that represents the basal part of the ovule.\n(iii) It has nucellus enclosed by integuments.\n(iv) Its micropylar end is known as chalaza.",
-  "isCompetencyBased": true,
-  "competencyReason": "Evaluates statements about ovule structure",
+  "questionText": "Select the statements that are true for a typical megasporangium of flowering plants.\n(i) It is attached to the placenta by hilum.\n(ii) It has a chalaza end that represents the basal part of the ovule.\n(iii) It has nucellus enclosed by integuments.\n(iv) Its micropylar end is known as chalaza.\nChoose the correct answer :",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT facts on ovule structure",
   "options": [
    "(i) and (ii)",
    "(ii) and (iii)",
@@ -264,7 +264,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "The correct depiction of the experiment performed by Matthew Meselson and Franklin Stahl to prove that DNA replicates semi-conservatively on separation of DNA by centrifugation after 40 minutes is (bands described from the open end of the tube towards its bottom) :",
+  "questionText": "The correct depiction of the experiment performed by Matthew Meselson and Franklin Stahl to prove that DNA replicates semi-conservatively on separation of DNA by centrifugation after 40 minutes is :",
   "isCompetencyBased": true,
   "competencyReason": "Predicts the band pattern after two generations",
   "options": [
@@ -307,7 +307,7 @@
   "answer": "D",
   "finalAnswer": "Propionibacterium sharmanii",
   "solutionSteps": [
-   "[1 mark] Propionibacterium sharmanii produces CO2 that forms the holes. (authored)"
+   "[1 mark] Propionibacterium sharmanii produces CO₂ that forms the holes. (authored)"
   ]
  },
  {
@@ -752,8 +752,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Thomas Hunt Morgan carried out several dihybrid crosses in Drosophila melanogaster to study genes that were sex linked.\n(a) Give four major reasons for using the tiny fruit flies by Morgan for his experiments.\n(b) How did Morgan and his group explain the physical association of the two genes on a chromosome to the frequency of recombination between gene pairs on the same chromosome ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Explains experimental choice and links linkage with recombination",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT reasons and finding of Morgan",
   "finalAnswer": "Short life cycle, many progeny, distinct sexes, visible variations; tighter linkage means less recombination.",
   "solutionSteps": [
    "[2 marks] (a) Any four (½ × 4): can be grown on a simple synthetic medium; complete the life cycle in about two weeks; a single mating produces a large number of progeny; clear differentiation of the sexes; many heritable variations; variations visible under a low power microscope.",
@@ -966,8 +966,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "(i) Name the two genes encoding for the Bt toxin protein used in biotechnology for the control of cotton bollworms.\n(ii) How does the expression of Bt toxin gene in Bt cotton plant help in providing resistance to cotton bollworms ? Explain.",
-  "isCompetencyBased": true,
-  "competencyReason": "Explains the mechanism of pest resistance",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT account of Bt toxin action",
   "finalAnswer": "cryIAc, cryIIAb; protoxin activated in alkaline midgut, pores, lysis, death.",
   "solutionSteps": [
    "[1 mark] (i) cryIAc and cryIIAb (½ + ½).",

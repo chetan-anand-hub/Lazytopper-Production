@@ -127,8 +127,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "If a genetic disease is transferred from a phenotypically normal but carrier female to only some of the male progeny, the disease is :",
-  "isCompetencyBased": true,
-  "competencyReason": "Infers the inheritance pattern from a described transmission",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT description of sex-linked recessive transmission",
   "options": [
    "autosomal dominant",
    "autosomal recessive",
@@ -184,8 +184,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Applying",
   "questionText": "A doctor identifies symptoms of nasal congestion, headache, sore throat, hoarseness and cough in a patient. The conclusion is that the patient is infected by a pathogen :",
-  "isCompetencyBased": true,
-  "competencyReason": "Diagnoses a pathogen from symptoms",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT symptoms of common cold",
   "options": [
    "Plasmodium",
    "Adenovirus",
@@ -280,7 +280,8 @@
   "finalAnswer": "5′ C–T–G–C–A / 3′ G and G 3′ / A–C–G–T–C 5′",
   "solutionSteps": [
    "[1 mark] Cutting between A and G on the upper strand and between G and A on the lower gives 5′ C–T–G–C–A / 3′ G and G 3′ / A–C–G–T–C 5′. (authored)"
-  ]
+  ],
+  "duplicateOf": "C12B-PYQ-2026-57-5-1-08"
  },
  {
   "id": "C12B-PYQ-2026-57-5-3-11",
@@ -793,8 +794,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "Given below is an equation describing the growth pattern of a population :\ndN/dt = rN\n(a) Mention the type of growth model or growth pattern of the population described by the given equation.\n(b) What does ‘r’ in the equation signify ?\n(c) Mention the type of growth curve that will be obtained if the population density (N) is plotted against time (t).\n(d) According to you, will the resource availability be limited or unlimited for this type of growth in the given population ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a growth equation",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT exponential growth equation",
   "finalAnswer": "Exponential; r = intrinsic rate of natural increase; J-shaped; unlimited resources.",
   "solutionSteps": [
    "[1 mark] (a) Exponential growth pattern.",

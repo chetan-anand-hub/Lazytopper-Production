@@ -211,8 +211,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "A person admitted to hospital as he had myocardial infarction. A cardiologist injected him ‘streptokinase’. Select the option that indicates the correct reason for using streptokinase.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies the use of streptokinase to a patient",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT use of streptokinase after myocardial infarction",
   "options": [
    "It stimulates the heartbeat.",
    "It reduces hypertension.",

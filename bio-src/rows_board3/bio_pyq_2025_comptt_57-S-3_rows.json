@@ -199,7 +199,8 @@
   "finalAnswer": "a-ii, b-iii, c-iv, d-i",
   "solutionSteps": [
    "[1 mark] a-ii, b-iii, c-iv, d-i. (authored)"
-  ]
+  ],
+  "duplicateOf": "C12B-PYQ-2025-57-5-2-09"
  },
  {
   "id": "C12B-PYQ-2025-COMPTT-57-S-3-08",
@@ -375,7 +376,7 @@
   "answer": "B",
   "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
   "solutionSteps": [
-   "[1 mark] Official key: both true, but R is not the correct explanation of A. (authored)"
+   "[1 mark] Both are true, but a hotspot is defined by high species richness, high endemism and habitat loss; more amphibian species than the Eastern Ghats does not by itself make it one. (authored)"
   ]
  },
  {
@@ -906,8 +907,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Study the diagram given below showing the variety of beaks of finches in Galapagos Islands and answer the questions that follow.\n(i) Explain the interpretation of Charles Darwin when he observed a variety of small black birds on Galapagos Islands.\n(ii) State Hardy-Weinberg principle of equilibrium. Explain any two factors affecting the equilibrium.",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a figure of finch beaks",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT account of Darwin’s finches and Hardy-Weinberg principle",
   "finalAnswer": "Adaptive radiation of finches; allele frequencies stay constant unless gene flow, drift, mutation, recombination or selection act.",
   "solutionSteps": [
    "[2 marks] (i) Four points, ½ each: from the original seed-eating finches many forms with altered beaks arose / these became insectivorous and vegetarian finches / this evolution of different species in an area starting from a point and radiating to other areas / is called adaptive radiation.",
@@ -931,8 +932,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Study the schematic structure of a transcription unit given below and answer the questions that follow.\n(i) Identify strand ‘C’ and ‘D’ in the diagram of transcription unit given above and write the basis on which you identify them.\n(ii) Why can both the strands of DNA not be copied during transcription ? Explain.\n(iii) Write the function of RNA polymerase in Eukaryotes.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a drawn transcription unit",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT figure of a transcription unit",
   "finalAnswer": "C template, D coding; two templates would give complementary RNAs; Pol I rRNA, Pol II hnRNA, Pol III tRNA and small RNAs.",
   "solutionSteps": [
    "[2½ marks] (i) C: template strand (1); D: coding strand (1); basis: the promoter is towards the 5′ end of the coding strand and the terminator at its 3′ end (½).",

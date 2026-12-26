@@ -601,7 +601,7 @@
   "format": "VSA",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "(a) Given below is a representation of the “Central dogma” :\nDNA (with a loop arrow ‘A’ on DNA itself) —‘B’→ mRNA —‘C’→ protein\nIdentify ‘A’, ‘B’ and ‘C’ in the above representation.\n(b) What does the Central dogma state in molecular biology ? Write an example where it is not applicable.",
+  "questionText": "(a) Given below is a representation of the “Central dogma” :\nIdentify ‘A’, ‘B’ and ‘C’ in the above representation.\n(b) What does the Central dogma state in molecular biology ? Write an example where it is not applicable.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "A replication, B transcription, C translation; DNA → RNA → protein, not true of retroviruses.",

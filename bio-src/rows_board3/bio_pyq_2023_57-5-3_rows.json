@@ -375,7 +375,8 @@
   "solutionSteps": [
    "[1 mark] Both true, but R does not explain why sex determination followed by MTP is illegal. (authored)"
   ],
-  "notes": "Same printed question as C12B-PYQ-2023-57-5-2-14; answer, marking points and tags carried from that row."
+  "notes": "Same printed question as C12B-PYQ-2023-57-5-2-14; answer, marking points and tags carried from that row.",
+  "duplicateOf": "C12B-PYQ-2023-57-5-1-13"
  },
  {
   "id": "C12B-PYQ-2023-57-5-3-15",
@@ -865,16 +866,16 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "(b) Describe the dihybrid cross upto F2 generation as conducted by Gregor Mendel using pure lines of Garden Pea for characters seed shape and seed colour.",
-  "isCompetencyBased": true,
-  "competencyReason": "Constructs a two-gene cross to F2",
-  "finalAnswer": "F1 RrYy all round yellow; F2 9:3:3:1.",
+  "questionText": "(b) Describe the dihybrid cross upto F₂ generation as conducted by Gregor Mendel using pure lines of Garden Pea for characters seed shape and seed colour.",
+  "isCompetencyBased": false,
+  "competencyReason": "Mendel’s NCERT dihybrid cross described",
+  "finalAnswer": "F₁ RrYy all round yellow; F₂ 9:3:3:1.",
   "solutionSteps": [
    "[1 mark] (b) Parents: round yellow (RRYY) × wrinkled green (rryy), pure lines (½ + ½).",
    "[1 mark] Gametes RY and ry (½ + ½).",
-   "[1 mark] F1: all round yellow, RrYy.",
-   "[1 mark] F1 gametes on selfing: RY, Ry, rY, ry (Punnett square).",
-   "[1 mark] F2: round yellow : round green : wrinkled yellow : wrinkled green = 9 : 3 : 3 : 1 (½ + ½)."
+   "[1 mark] F₁: all round yellow, RrYy.",
+   "[1 mark] F₁ gametes on selfing: RY, Ry, rY, ry (Punnett square).",
+   "[1 mark] F₂: round yellow : round green : wrinkled yellow : wrinkled green = 9 : 3 : 3 : 1 (½ + ½)."
   ],
   "notes": "The scheme gives the dihybrid cross as a diagram with value points marked on it; the step split is authored."
  },

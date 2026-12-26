@@ -538,7 +538,8 @@
    "[½ mark] (b) The arrows show where EcoRI cuts the two strands of DNA.",
    "[½ mark] The cuts give rise to sticky ends."
   ],
-  "notes": "Same printed question as C12B-PYQ-2024-57-5-2-21; answer, marking points and tags carried from that row."
+  "notes": "Same printed question as C12B-PYQ-2024-57-5-2-21; answer, marking points and tags carried from that row.",
+  "duplicateOf": "C12B-PYQ-2024-57-5-1-18"
  },
  {
   "id": "C12B-PYQ-2024-57-5-3-20",
@@ -773,11 +774,12 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Inverted biomass pyramid; energy pyramid is always upright.",
   "solutionSteps": [
-   "[1 mark] (a) Pyramid with a narrow base of phytoplankton and a broad upper bar of fishes. (authored)",
+   "[1 mark] (a) Diagram: inverted pyramid of biomass in sea, a narrow bar of phytoplankton at the base and a broad bar of fishes above it.",
    "[1 mark] The pyramid of biomass in the sea is generally inverted (½) because the biomass of fishes far exceeds that of phytoplankton (½).",
    "[1 mark] (b) The pyramid of energy is always upright, as energy flow is unidirectional and producers always have more energy / or when producers outnumber or outweigh consumers."
   ],
-  "notes": "The scheme draws the pyramid; its description is authored."
+  "notes": "The scheme draws the pyramid; its description is authored.",
+  "solutionFigure": "Inverted pyramid of biomass in the sea (NCERT Class 12 Biology, Ch 12 Ecosystem): two stacked bars, phytoplankton (producer, PP, narrow) at the base and fishes (consumer, wide) on top, each bar labelled."
  },
  {
   "id": "C12B-PYQ-2024-57-5-3-28",
@@ -985,17 +987,19 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "(a) Work out a dihybrid cross upto F2 generation between pea plants bearing violet coloured axial flowers and white coloured terminal flowers using Punnet’s square. Give their F2 phenotypic ratio. State the Mendel’s law of inheritance that was derived from such a cross.",
+  "questionText": "(a) Work out a dihybrid cross upto F₂ generation between pea plants bearing violet coloured axial flowers and white coloured terminal flowers using Punnet’s square. Give their F₂ phenotypic ratio. State the Mendel’s law of inheritance that was derived from such a cross.",
   "isCompetencyBased": true,
   "competencyReason": "Constructs a two-gene cross to F2",
   "finalAnswer": "9:3:3:1; law of independent assortment.",
   "solutionSteps": [
-   "[3 marks] (a) Punnett-square cross: VVAA × vvaa; gametes VA and va; F1 VvAa (½ × 4), and the F2 Punnett square of F1 gametes VA, Va, vA, va (1). (authored)",
-   "[½ mark] F2 phenotypes: violet axial, violet terminal, white axial, white terminal.",
+   "[1 mark] (a) Parents: violet axial VVAA (½) × white terminal vvaa (½), gametes VA and va.",
+   "[½ mark] F₁: all violet axial, VvAa.",
+   "[½ mark] F₁ selfed: correct gametes VA, Va, vA, va.",
+   "[1 mark] F₂ square, row by row: VA → VVAA, VVAa, VvAA, VvAa; Va → VVAa, VVaa, VvAa, Vvaa; vA → VvAA, VvAa, vvAA, vvAa; va → VvAa, Vvaa, vvAa, vvaa.",
+   "[½ mark] F₂ phenotypes: violet axial, violet terminal, white axial, white terminal.",
    "[½ mark] Ratio 9 : 3 : 3 : 1.",
    "[1 mark] Law of independent assortment (½): when two pairs of traits are combined in a hybrid, segregation of one pair is independent of the other (½)."
-  ],
-  "notes": "The scheme's Punnett square is a drawing; its entries are authored."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-5-3-33B",

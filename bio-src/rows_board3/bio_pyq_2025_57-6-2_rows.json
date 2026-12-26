@@ -40,7 +40,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "When a pure tall pea plant (Pisum sativum) with green pod is crossed with dwarf pea plant with yellow pod, how many dwarf pea plants, out of 16, will be produced in F2 generation ?",
+  "questionText": "When a pure tall pea plant (Pisum sativum) with green pod is crossed with dwarf pea plant with yellow pod, how many dwarf pea plants, out of 16, will be produced in F₂ generation ?",
   "isCompetencyBased": true,
   "competencyReason": "Calculates a phenotype count in a dihybrid cross",
   "options": [
@@ -96,7 +96,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Inheritance of which of the following traits is shown in the cross given below ?\nXY (Normal man) × XXC (Carrier woman), giving XXC (Carrier daughter), XX (Normal daughter), XY (Normal son) and XCY (Genetic disorders, diseased son).\nChoose the correct option from the following :",
+  "questionText": "Inheritance of which of the following traits is shown in the cross given below ?\nXY (Normal man) × XXᶜ (Carrier woman), giving XXᶜ (Carrier daughter), XX (Normal daughter), XY (Normal son) and XᶜY (Genetic disorders, Diseased son).\nChoose the correct option from the following :",
   "isCompetencyBased": true,
   "competencyReason": "Infers the inheritance pattern from a cross",
   "options": [
@@ -209,8 +209,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Select the statements that are true for embryo of the flowering plants from the given options.\n(i) The zygote forms a proembryo and subsequently heart-shaped, globular and mature embryo.\n(ii) Most zygotes divide to form embryo only after a certain amount of endosperm is formed.\n(iii) The embryo develops at the micropylar end of the embryo sac.\n(iv) A typical dicotyledonous embryo consists of an embryonal axis and a scutellum.\nChoose the correct option from the following :",
-  "isCompetencyBased": true,
-  "competencyReason": "Evaluates statements on embryo development",
+  "isCompetencyBased": false,
+  "competencyReason": "NCERT facts on embryo development",
   "options": [
    "(i) and (ii)",
    "(ii) and (iii)",
@@ -276,7 +276,7 @@
   "answer": "C",
   "finalAnswer": "Coelacanth",
   "solutionSteps": [
-   "[1 mark] Scheme key: Coelacanth. (authored)"
+   "[1 mark] The lobe-finned fish, of which the Coelacanth is one, evolved into the first amphibians. (authored)"
   ],
   "keyNote": "Official CBSE key differs: the scheme gives only (C) Coelacanth, but NCERT says the lobefins evolved into the first amphibians, so (D) is also correct.",
   "notes": "NCERT names the coelacanth as one of the lobefins that evolved into the first amphibians.",
@@ -702,7 +702,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Answer the following questions with respect to the sex determination mechanism in birds :\n(a) Name the type of heterogamety observed in most birds.\n(b) If the birds have 18 pairs of autosomal chromosomes and a pair of sex chromosomes, fill in the blanks (i), (ii), (iii) and (iv) : (i) total number of autosomes in a male bird (diploid cell), (ii) type of sex chromosomes in a male bird, (iii) total number of autosomes in a female bird (diploid cell), (iv) type of sex chromosomes in a female bird. (Use symbols Z and W for sex chromosomes.)",
+  "questionText": "Answer the following questions with respect to the sex determination mechanism in birds :\n(a) Name the type of heterogamety observed in most birds.\n(b) If the birds have 18 pairs of autosomal chromosomes and a pair of sex chromosomes, fill in the blanks (i), (ii), (iii) and (iv) in the table given below. (Use symbols Z and W for sex chromosomes.)\n | Total number of autosomes (in a diploid cell) | Type of sex chromosomes (in a diploid cell)\nMale bird | (i) ______ | (ii) ______\nFemale bird | (iii) ______ | (iv) ______",
   "isCompetencyBased": true,
   "competencyReason": "Applies the sex determination mechanism to a given chromosome number",
   "finalAnswer": "Female heterogamety; male 36 + ZZ, female 36 + ZW.",
@@ -787,7 +787,7 @@
   "notes": "Same printed question as C12B-PYQ-2025-57-6-1-28; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
  },
  {
-  "id": "C12B-PYQ-2025-57-6-2-29",
+  "id": "C12B-PYQ-2025-57-6-2-29A",
   "source": "board",
   "session": "2025",
   "qNo": "Q29",
@@ -799,17 +799,50 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million) ? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2 ? State the correlation between the two.\n(c) (i) Give the scientific name of (p) shown in Table No. 1.\nOR\n(c) (ii) Give the scientific name of (q) shown in Table No. 1.",
+  "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (p) shown in Table No. 1.",
   "isCompetencyBased": true,
-  "competencyReason": "Interprets data from a drug use infographic",
-  "finalAnswer": "Treatment gap and rising use; needle sharing spreads HIV and hepatitis; Cannabis sativa / Papaver somniferum.",
+  "competencyReason": "Reads an infographic on drug use",
   "solutionSteps": [
-   "[1 mark] (a) Any two observations (½ + ½): more men than women were treated (1 in 7 men, 1 in 18 women); 1 in 11 is in treatment; drug users increased by 20% over 10 years; 292 million people used drugs in 2022.",
-   "[2 marks] (b) Sharing of contaminated needles between drug addicts transmits diseases like Hepatitis and HIV (1); both diseases are primarily caused by viruses (1).",
-   "[1 mark] (c)(i) Cannabis sativa OR (c)(ii) Papaver somniferum."
+   "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
+   "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+   "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+   "[1 mark] (c) Cannabis sativa."
   ],
+  "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Cannabis sativa.",
   "figure": "infographic of key drug use figures for 2022 with plants (p) and (q) in Table No. 1 and injection figures in Table No. 2",
-  "figurePage": 21
+  "figurePage": 21,
+  "keyNote": "Official CBSE key differs: the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C.",
+  "notes": "Same printed question as C12B-PYQ-2025-57-6-1-30A; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2025-57-6-1-30A"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-29B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q29",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (q) shown in Table No. 1.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads an infographic on drug use",
+  "solutionSteps": [
+   "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
+   "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+   "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+   "[1 mark] (c) Papaver somniferum."
+  ],
+  "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Papaver somniferum.",
+  "figure": "infographic of key drug use figures for 2022 with plants (p) and (q) in Table No. 1 and injection figures in Table No. 2",
+  "figurePage": 21,
+  "keyNote": "Official CBSE key differs: the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C.",
+  "notes": "Same printed question as C12B-PYQ-2025-57-6-1-30B; checked against this set's own scheme.",
+  "duplicateOf": "C12B-PYQ-2025-57-6-1-30B"
  },
  {
   "id": "C12B-PYQ-2025-57-6-2-30",

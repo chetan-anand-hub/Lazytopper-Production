@@ -162,7 +162,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "A list of organisms is given in column ‘R’, whereas in column ‘S’ a list of products produced by them :\nColumn ‘R’ (Organisms) | Column ‘S’ (Products)\n(A) Lactobacillus | (i) Cheese\n(B) Saccharomyces cerevisiae | (ii) Curd\n(C) Aspergillus niger | (iii) Citric acid\n(D) Acetobacter aceti | (iv) Bread\n | (v) Acetic acid\nSelect the option where the organisms are correctly matched with the product.\n(Options list the product for (A), (B), (C), (D) in that order.)",
+  "questionText": "A list of organisms is given in column ‘R’, whereas in column ‘S’ a list of products produced by them :\nColumn ‘R’ (Organisms) | Column ‘S’ (Products)\n(A) Lactobacillus | (i) Cheese\n(B) Saccharomyces cerevisiae | (ii) Curd\n(C) Aspergillus niger | (iii) Citric acid\n(D) Acetobacter aceti | (iv) Bread\n | (v) Acetic acid\nSelect the option where the organisms are correctly matched with the product.\n(A) | (B) | (C) | (D)",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -632,11 +632,11 @@
   "questionText": "Draw a schematic diagram of the E.coli vector pBR 322 and mark the following in it :\n(a) ori\n(b) rop\n(c) ampicillin resistant gene\n(d) tetracycline-resistant gene\n(e) restriction site Bam HI\n(f) restriction site EcoRI",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
-  "finalAnswer": "pBR322 map showing ori, rop, ampR, tetR, BamHI (in tetR) and EcoRI.",
+  "finalAnswer": "pBR322 map showing ori, rop, ampᴿ, tetᴿ, BamHI (in tetᴿ) and EcoRI.",
   "solutionSteps": [
-   "[3 marks] Circular map of pBR322 with each marked correctly (½ × 6): ori; rop; ampᴿ; tetᴿ; BamH I site within tetᴿ; EcoR I site outside the resistance genes. (authored)"
+   "[3 marks] Diagram: circular map of pBR322 with ½ mark for each label: ori, rop, ampᴿ, tetᴿ, BamH I site (within tetᴿ), EcoR I site (outside both resistance genes, between ampᴿ and tetᴿ)."
   ],
-  "notes": "The scheme answers with a drawing only; the placement notes are from NCERT."
+  "solutionFigure": "E. coli cloning vector pBR322 (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): a circle with ampᴿ upper left, tetᴿ upper right, ori lower left and rop at the bottom; EcoR I site at the top between ampᴿ and tetᴿ, BamH I site inside tetᴿ; labels ori, rop, ampᴿ, tetᴿ, BamH I, EcoR I."
  },
  {
   "id": "C12B-PYQ-2024-57-4-3-23",
@@ -788,12 +788,14 @@
   "questionText": "A pea plant with purple flowers, when crossed with a plant with white, produced 50 plants with only purple flowers. On selfing these plants produced 482 plants with purple flower and 162 with white flowers. Explain the pattern of inheritance with the help of Punnet square.",
   "isCompetencyBased": true,
   "competencyReason": "Explains given progeny counts by a cross",
-  "finalAnswer": "Complete dominance: F1 all purple, F2 3 purple : 1 white.",
+  "finalAnswer": "Complete dominance: F₁ all purple, F₂ 3 purple : 1 white.",
   "solutionSteps": [
-   "[2 marks] Punnett square crosses (½ × 4): parents PP × pp; F1 all Pp; F1 gametes P and p on selfing; F2 PP, Pp, Pp, pp in 3 purple : 1 white. (authored)",
+   "[½ mark] Parents: purple PP × white pp (gametes P and p).",
+   "[½ mark] F₁: all Pp, purple (50 plants).",
+   "[½ mark] F₁ selfed, Pp × Pp; Punnett square rows: P → PP purple, Pp purple; p → Pp purple, pp white.",
+   "[½ mark] F₂: purple : white = 482 : 162 = 3 : 1.",
    "[1 mark] The pattern is complete dominance."
-  ],
-  "notes": "The scheme's Punnett square is a drawing; its entries are authored."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-4-3-28",
