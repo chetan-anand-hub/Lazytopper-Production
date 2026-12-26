@@ -815,7 +815,7 @@
   "figure": "spruce tree with a feeding height scale (0 to 18 metres): Cape May Warbler near the top, Bay-Breasted Warbler in the middle, Yellow-Rumped Warbler in the lower part"
  },
  {
-  "id": "C12B-SQP-2024-25-29",
+  "id": "C12B-SQP-2024-25-29A",
   "source": "sqp",
   "session": "2024-25",
   "qNo": "Q29",
@@ -827,20 +827,45 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Assuming that within a population of beetles where Hardy Weinberg conditions are met, the colour black (B) is dominant over the colour red (b). 40% of all beetles are red (bb). Given this information, answer the questions below:\nA. What is the frequency of red beetles? (1)\nB. Calculate is the percentage of beetles in the population that are heterozygous. (2)\nAttempt either subpart C or D.\nC. What is the frequency of homozygous dominant individuals? (1)\nOR\nD. Assuming that Hardy Wienberg conditions are met in the beetle population consisting of 1500 beetles. How many beetles would you expect to be black and red in colour respectively? (1)",
+  "questionText": "Assuming that within a population of beetles where Hardy Weinberg conditions are met, the colour black (B) is dominant over the colour red (b). 40% of all beetles are red (bb). Given this information, answer the questions below:\nA. What is the frequency of red beetles? (1)\nB. Calculate is the percentage of beetles in the population that are heterozygous. (2)\nC. What is the frequency of homozygous dominant individuals? (1)",
   "solutionSteps": [
    "[1 mark] A. Frequency of red beetles (bb) = q² = 0.4, i.e. 40% (so the frequency of the allele b is q = √0.4 = 0.63).",
    "[1 mark] B. p + q = 1, so p = 1 − 0.63 = 0.37.",
    "[1 mark] Heterozygous beetles = 2pq = 2 × 0.37 × 0.63 = 0.47, i.e. about 47%.",
-   "[1 mark] C. Frequency of BB = p² = (0.37)² = 0.14. OR D. Red = 1500 × 0.4 = 600; black = 1500 − 600 = 900."
+   "[1 mark] C. Frequency of BB = p² = (0.37)² = 0.14."
   ],
-  "finalAnswer": "A. q² = 0.4 (q = 0.63). B. About 47%. C. 0.14 OR D. 900 black and 600 red.",
+  "finalAnswer": "A. q² = 0.4 (q = 0.63). B. About 47%. C. 0.14.",
   "isCompetencyBased": true,
   "competencyReason": "Calculates allele and genotype frequencies",
   "keyNote": "Official CBSE key differs: 0.63, which is q, the frequency of the recessive allele, not of red beetles"
  },
  {
-  "id": "C12B-SQP-2024-25-30",
+  "id": "C12B-SQP-2024-25-29B",
+  "source": "sqp",
+  "session": "2024-25",
+  "qNo": "Q29",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Hardy-Weinberg's principle",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Assuming that within a population of beetles where Hardy Weinberg conditions are met, the colour black (B) is dominant over the colour red (b). 40% of all beetles are red (bb). Given this information, answer the questions below:\nA. What is the frequency of red beetles? (1)\nB. Calculate is the percentage of beetles in the population that are heterozygous. (2)\nC. Assuming that Hardy Wienberg conditions are met in the beetle population consisting of 1500 beetles. How many beetles would you expect to be black and red in colour respectively? (1)",
+  "solutionSteps": [
+   "[1 mark] A. Frequency of red beetles (bb) = q² = 0.4, i.e. 40% (so the frequency of the allele b is q = √0.4 = 0.63).",
+   "[1 mark] B. p + q = 1, so p = 1 − 0.63 = 0.37.",
+   "[1 mark] Heterozygous beetles = 2pq = 2 × 0.37 × 0.63 = 0.47, i.e. about 47%.",
+   "[1 mark] C. Red = 1500 × 0.4 = 600; black = 1500 − 600 = 900."
+  ],
+  "finalAnswer": "A. q² = 0.4 (q = 0.63). B. About 47%. C. 900 black and 600 red.",
+  "isCompetencyBased": true,
+  "competencyReason": "Calculates allele and genotype frequencies",
+  "keyNote": "Official CBSE key differs: 0.63, which is q, the frequency of the recessive allele, not of red beetles"
+ },
+ {
+  "id": "C12B-SQP-2024-25-30A",
   "source": "sqp",
   "session": "2024-25",
   "qNo": "Q30",
@@ -852,14 +877,39 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Given below is the pattern of temperature in a person suffering from a non-viral disease transmitted by mosquitoes. Study the graph and answer the questions that follow:\nA. Explain the factor(s) responsible for this pattern of temperature. (1)\nB. How does this pathogen multiply in the human body? (2)\nAttempt either subpart C or D.\nC. How is this infection transmitted to humans? (1)\nOR\nD. Which stages of the life cycle of this pathogen are completed in the mosquito's gut? (1)",
+  "questionText": "Given below is the pattern of temperature in a person suffering from a non-viral disease transmitted by mosquitoes. Study the graph and answer the questions that follow:\nA. Explain the factor(s) responsible for this pattern of temperature. (1)\nB. How does this pathogen multiply in the human body? (2)\nC. How is this infection transmitted to humans? (1)",
   "solutionSteps": [
    "[1 mark] A. The rupture of RBCs releases a toxic substance, haemozoin, which is responsible for the chills and high fever recurring every three to four days.",
    "[1 mark] B. The parasite reproduces asexually in liver cells, bursting the cells and releasing into the blood.",
    "[1 mark] It further reproduces asexually in red blood cells; the released parasites infect new red blood cells, and sexual stages (gametocytes) develop in red blood cells.",
-   "[1 mark] C. By the bite of the female Anopheles mosquito, which introduces the sporozoites into the human body. OR D. Fertilisation and development take place in the mosquito's gut."
+   "[1 mark] C. By the bite of the female Anopheles mosquito, which introduces the sporozoites into the human body."
   ],
-  "finalAnswer": "A. Haemozoin released when RBCs rupture. B. Asexually, first in the liver cells and then in the RBCs. C. Bite of an infected female Anopheles (sporozoites) OR D. Fertilisation and development.",
+  "finalAnswer": "A. Haemozoin released when RBCs rupture. B. Asexually, first in the liver cells and then in the RBCs. C. Bite of an infected female Anopheles (sporozoites).",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a fever graph",
+  "figure": "graph of body temperature (35 to 41 °C) against time (0 to 13 days) with recurring peaks"
+ },
+ {
+  "id": "C12B-SQP-2024-25-30B",
+  "source": "sqp",
+  "session": "2024-25",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Given below is the pattern of temperature in a person suffering from a non-viral disease transmitted by mosquitoes. Study the graph and answer the questions that follow:\nA. Explain the factor(s) responsible for this pattern of temperature. (1)\nB. How does this pathogen multiply in the human body? (2)\nC. Which stages of the life cycle of this pathogen are completed in the mosquito's gut? (1)",
+  "solutionSteps": [
+   "[1 mark] A. The rupture of RBCs releases a toxic substance, haemozoin, which is responsible for the chills and high fever recurring every three to four days.",
+   "[1 mark] B. The parasite reproduces asexually in liver cells, bursting the cells and releasing into the blood.",
+   "[1 mark] It further reproduces asexually in red blood cells; the released parasites infect new red blood cells, and sexual stages (gametocytes) develop in red blood cells.",
+   "[1 mark] C. Fertilisation and development take place in the mosquito's gut."
+  ],
+  "finalAnswer": "A. Haemozoin released when RBCs rupture. B. Asexually, first in the liver cells and then in the RBCs. C. Fertilisation and development.",
   "isCompetencyBased": true,
   "competencyReason": "Interprets a fever graph",
   "figure": "graph of body temperature (35 to 41 °C) against time (0 to 13 days) with recurring peaks"

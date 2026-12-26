@@ -796,7 +796,7 @@
   "finalAnswer": "Immunity; e.g. physical barriers (skin, mucus) and cellular barriers (phagocytes)."
  },
  {
-  "id": "C12B-PYQ-2026-57-2-1-29",
+  "id": "C12B-PYQ-2026-57-2-1-29A",
   "source": "board",
   "session": "2026",
   "qNo": "Q29",
@@ -808,16 +808,40 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Gene manipulation is a fast emerging science. It started with the development of recombinant DNA molecules. This technology which mostly involves cutting and pasting of desired DNA fragments is based on two most important discoveries in bacteria – presence of plasmid and restriction endonucleases. The science of r-DNA technology took birth when Cohen and Boyer (1973) were able to produce a piece of gene containing foreign DNA introduced into plasmid of E.coli.\n(a) Name one core technique of biotechnology that alters the genetic material.\n(b) What is a plasmid? Mention its importance in biotechnology.\n(c) Which gene was isolated by Cohen and Boyer and from which bacteria?\nOR\n(c) How is the action of exonuclease different from that of endonuclease?",
+  "questionText": "Gene manipulation is a fast emerging science. It started with the development of recombinant DNA molecules. This technology which mostly involves cutting and pasting of desired DNA fragments is based on two most important discoveries in bacteria – presence of plasmid and restriction endonucleases. The science of r-DNA technology took birth when Cohen and Boyer (1973) were able to produce a piece of gene containing foreign DNA introduced into plasmid of E.coli.\n(a) Name one core technique of biotechnology that alters the genetic material.\n(b) What is a plasmid? Mention its importance in biotechnology.\n(c) Which gene was isolated by Cohen and Boyer and from which bacteria?",
   "isCompetencyBased": true,
   "competencyReason": "Passage on recombinant DNA technology with questions on it",
   "solutionSteps": [
    "[1 mark] (a) Genetic engineering / recombinant DNA technology.",
    "[1 mark] (b) A plasmid is an autonomously replicating circular extra-chromosomal DNA.",
    "[1 mark] (b) Importance: it is used as a vector to transfer foreign genes into host cells.",
-   "[1 mark] (c) Antibiotic resistance gene (½), from Salmonella typhimurium (½). OR (c) Exonucleases remove nucleotides from the ends of a DNA strand (½); endonucleases make cuts at specific positions within the DNA strand (½)."
+   "[1 mark] (c) Antibiotic resistance gene (½), from Salmonella typhimurium (½)."
   ],
-  "finalAnswer": "(a) Genetic engineering. (b) Plasmid: circular extra-chromosomal DNA used as a vector. (c) Antibiotic resistance gene from Salmonella typhimurium / exo cuts at ends, endo within."
+  "finalAnswer": "(a) Genetic engineering. (b) Plasmid: circular extra-chromosomal DNA used as a vector. (c) Antibiotic resistance gene from Salmonella typhimurium."
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-1-29B",
+  "source": "board",
+  "session": "2026",
+  "qNo": "Q29",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Gene manipulation is a fast emerging science. It started with the development of recombinant DNA molecules. This technology which mostly involves cutting and pasting of desired DNA fragments is based on two most important discoveries in bacteria – presence of plasmid and restriction endonucleases. The science of r-DNA technology took birth when Cohen and Boyer (1973) were able to produce a piece of gene containing foreign DNA introduced into plasmid of E.coli.\n(a) Name one core technique of biotechnology that alters the genetic material.\n(b) What is a plasmid? Mention its importance in biotechnology.\n(c) How is the action of exonuclease different from that of endonuclease?",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage on recombinant DNA technology with questions on it",
+  "solutionSteps": [
+   "[1 mark] (a) Genetic engineering / recombinant DNA technology.",
+   "[1 mark] (b) A plasmid is an autonomously replicating circular extra-chromosomal DNA.",
+   "[1 mark] (b) Importance: it is used as a vector to transfer foreign genes into host cells.",
+   "[1 mark] (c) Exonucleases remove nucleotides from the ends of a DNA strand (½); endonucleases make cuts at specific positions within the DNA strand (½)."
+  ],
+  "finalAnswer": "(a) Genetic engineering. (b) Plasmid: circular extra-chromosomal DNA used as a vector. (c) Exonuclease cuts at the ends, endonuclease within the DNA."
  },
  {
   "id": "C12B-PYQ-2026-57-2-1-30",

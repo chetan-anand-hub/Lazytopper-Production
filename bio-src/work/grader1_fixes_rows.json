@@ -1,0 +1,26 @@
+[
+ {
+  "id": "C12B-APQ-2022-23-32",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] (b) Yes",
+  "to": "[½ mark] (b) Yes (no mark if the reason is not given)"
+ },
+ {
+  "id": "C12B-APQ-2022-23-32",
+  "field": "solutionSteps[5]",
+  "from": "[1 mark] (d) Only methionine remains, as the second codon becomes a stop codon",
+  "to": "[1 mark] (d) Only methionine remains, as the second codon becomes a stop codon (no mark if the stop codon is not mentioned)"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S1-23",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] (b) Estrogen: high (the highest level)",
+  "to": "[½ mark] (b) Estrogen: high (the highest level). For each of the four hormones: no mark if the level is not mentioned"
+ },
+ {
+  "id": "C12B-APQ-2023-24-S1-29B",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a) The tetracycline resistance gene: a vector that is uncut, religated, or has the HindIII fragment back in place (authored)",
+  "to": "[1 mark] (a) The vector with its tetracycline resistance gene in place: the uncut vector, without the gene of interest (½ only for \"the religated vector without the gene of interest\") (authored)"
+ }
+]

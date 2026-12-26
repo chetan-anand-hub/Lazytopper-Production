@@ -801,7 +801,7 @@
   "competencyReason": "Recall"
  },
  {
-  "id": "C12B-SQP-2023-24-29",
+  "id": "C12B-SQP-2023-24-29A",
   "source": "sqp",
   "session": "2023-24",
   "qNo": "Q29",
@@ -813,20 +813,45 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "The structure below shows pUC18 which is similar to pBR322 in its function. However, they differ in some of their restriction sites and number of ori. The ori number for pBR322 is approximately 20.\na) How are pUC18 and pBR322 used in biotechnological studies?\nOR\nWhat will be the impact if ori in the above structure gets damaged?\nb) The lac z gene has many recognition sites. Study the segment of DNA given below and answer the questions\n5′... ATC GTA AAG CTT CAT…3′\n3′... TAG CAT TTC GAA GTA…5′\ni) Applying your knowledge of palindrome sequences identify and mark the possible region where the restriction enzyme X will act.\nii) Restriction enzyme Y was used to extract gene of interest from a plant. This gene needs to be inserted in the given DNA segment which has been treated with restriction enzyme X. Will there be a successful recombination? Explain with a reason.\nc) Which one of the two (pUC18 and pBR322) would you prefer for biotechnological studies? Justify.",
+  "questionText": "The structure below shows pUC18 which is similar to pBR322 in its function. However, they differ in some of their restriction sites and number of ori. The ori number for pBR322 is approximately 20.\na) How are pUC18 and pBR322 used in biotechnological studies?\nb) The lac z gene has many recognition sites. Study the segment of DNA given below and answer the questions\n5′... ATC GTA AAG CTT CAT…3′\n3′... TAG CAT TTC GAA GTA…5′\ni) Applying your knowledge of palindrome sequences identify and mark the possible region where the restriction enzyme X will act.\nii) Restriction enzyme Y was used to extract gene of interest from a plant. This gene needs to be inserted in the given DNA segment which has been treated with restriction enzyme X. Will there be a successful recombination? Explain with a reason.\nc) Which one of the two (pUC18 and pBR322) would you prefer for biotechnological studies? Justify.",
   "solutionSteps": [
-   "[1 mark] a) They are plasmids that act as vectors to transfer a gene of interest from a desired organism into the host. OR If the origin of replication (ori) is damaged, no replication will take place, resulting in no copies of the linked DNA.",
+   "[1 mark] a) They are plasmids that act as vectors to transfer a gene of interest from a desired organism into the host.",
    "[1 mark] b) i) The palindrome is 5′ AAG CTT 3′ / 3′ TTC GAA 5′ (marked on both strands).",
    "[1 mark] ii) No, as the plasmid DNA and the gene of interest from the plant must be cut by the same restriction enzyme.",
    "[1 mark] c) pUC18, as it has a higher copy number (100 or more against about 20)."
   ],
-  "finalAnswer": "a) As cloning vectors OR no replication, no copies of the linked DNA. b) i) 5′ AAG CTT 3′; ii) No, the same enzyme must cut both. c) pUC18, higher copy number.",
+  "finalAnswer": "a) As cloning vectors. b) i) 5′ AAG CTT 3′; ii) No, the same enzyme must cut both. c) pUC18, higher copy number.",
   "isCompetencyBased": true,
   "competencyReason": "Case on two plasmids and a DNA segment",
   "figure": "circular map of pUC18 with AmpR, lacZ and ori; ori more than or equal to 100"
  },
  {
-  "id": "C12B-SQP-2023-24-30",
+  "id": "C12B-SQP-2023-24-29B",
+  "source": "sqp",
+  "session": "2023-24",
+  "qNo": "Q29",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Cloning vectors",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The structure below shows pUC18 which is similar to pBR322 in its function. However, they differ in some of their restriction sites and number of ori. The ori number for pBR322 is approximately 20.\na) What will be the impact if ori in the above structure gets damaged?\nb) The lac z gene has many recognition sites. Study the segment of DNA given below and answer the questions\n5′... ATC GTA AAG CTT CAT…3′\n3′... TAG CAT TTC GAA GTA…5′\ni) Applying your knowledge of palindrome sequences identify and mark the possible region where the restriction enzyme X will act.\nii) Restriction enzyme Y was used to extract gene of interest from a plant. This gene needs to be inserted in the given DNA segment which has been treated with restriction enzyme X. Will there be a successful recombination? Explain with a reason.\nc) Which one of the two (pUC18 and pBR322) would you prefer for biotechnological studies? Justify.",
+  "solutionSteps": [
+   "[1 mark] a) If the origin of replication (ori) is damaged, no replication will take place, resulting in no copies of the linked DNA.",
+   "[1 mark] b) i) The palindrome is 5′ AAG CTT 3′ / 3′ TTC GAA 5′ (marked on both strands).",
+   "[1 mark] ii) No, as the plasmid DNA and the gene of interest from the plant must be cut by the same restriction enzyme.",
+   "[1 mark] c) pUC18, as it has a higher copy number (100 or more against about 20)."
+  ],
+  "finalAnswer": "a) No replication, no copies of the linked DNA. b) i) 5′ AAG CTT 3′; ii) No, the same enzyme must cut both. c) pUC18, higher copy number.",
+  "isCompetencyBased": true,
+  "competencyReason": "Case on two plasmids and a DNA segment",
+  "figure": "circular map of pUC18 with AmpR, lacZ and ori; ori more than or equal to 100"
+ },
+ {
+  "id": "C12B-SQP-2023-24-30A",
   "source": "sqp",
   "session": "2023-24",
   "qNo": "Q30",
@@ -838,14 +863,39 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Observe the graph given below. The graph represents inter-specific interaction between two species of Paramecia competing for the same resource in a culture medium. Paramecium caudatum and Paramecium aurelia were grown in separate cultures as well as in mixed cultures. It was found that each species grew in numbers according to the logistic equation.\na) Which species is competitively superior? Support it with the data provided in the graph.\nb) State the underlying principle for the above result and name the scientist associated with this principle.\nc) Explain the mechanism in which two or more species competing with each other can co-exist.\nOR\nGraphs A and B shown below depict interaction of two species. Which graph indicates Mutualism? Give reason.",
+  "questionText": "Observe the graph given below. The graph represents inter-specific interaction between two species of Paramecia competing for the same resource in a culture medium. Paramecium caudatum and Paramecium aurelia were grown in separate cultures as well as in mixed cultures. It was found that each species grew in numbers according to the logistic equation.\na) Which species is competitively superior? Support it with the data provided in the graph.\nb) State the underlying principle for the above result and name the scientist associated with this principle.\nc) Explain the mechanism in which two or more species competing with each other can co-exist.",
   "solutionSteps": [
    "[1 mark] a) Paramecium aurelia is competitively superior.",
    "[1 mark] It grows in numbers more quickly and shows more individuals in the same volume of culture: about 100 P. aurelia in 6 days against about 60 P. caudatum in 8 days.",
    "[1 mark] b) Competitive Exclusion Principle (G.F. Gause): two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one will be eliminated.",
-   "[1 mark] c) Resource partitioning: two species competing for the same resource avoid competition by choosing different times for feeding or different foraging patterns, and so co-exist. OR Graph A, as both species grow simultaneously."
+   "[1 mark] c) Resource partitioning: two species competing for the same resource avoid competition by choosing different times for feeding or different foraging patterns, and so co-exist."
   ],
-  "finalAnswer": "a) P. aurelia (about 100 in 6 days against 60 in 8 days). b) Competitive Exclusion Principle, Gause. c) Resource partitioning OR Graph A, both species increase.",
+  "finalAnswer": "a) P. aurelia (about 100 in 6 days against 60 in 8 days). b) Competitive Exclusion Principle, Gause. c) Resource partitioning.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets growth curves",
+  "figure": "growth curves of Paramecium aurelia and Paramecium caudatum alone and in mixed culture (number against days)"
+ },
+ {
+  "id": "C12B-SQP-2023-24-30B",
+  "source": "sqp",
+  "session": "2023-24",
+  "qNo": "Q30",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: competition",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Observe the graph given below. The graph represents inter-specific interaction between two species of Paramecia competing for the same resource in a culture medium. Paramecium caudatum and Paramecium aurelia were grown in separate cultures as well as in mixed cultures. It was found that each species grew in numbers according to the logistic equation.\na) Which species is competitively superior? Support it with the data provided in the graph.\nb) State the underlying principle for the above result and name the scientist associated with this principle.\nc) Graphs A and B shown below depict interaction of two species. Which graph indicates Mutualism? Give reason.",
+  "solutionSteps": [
+   "[1 mark] a) Paramecium aurelia is competitively superior.",
+   "[1 mark] It grows in numbers more quickly and shows more individuals in the same volume of culture: about 100 P. aurelia in 6 days against about 60 P. caudatum in 8 days.",
+   "[1 mark] b) Competitive Exclusion Principle (G.F. Gause): two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one will be eliminated.",
+   "[1 mark] c) Graph A, as both species grow simultaneously."
+  ],
+  "finalAnswer": "a) P. aurelia (about 100 in 6 days against 60 in 8 days). b) Competitive Exclusion Principle, Gause. c) Graph A, both species increase.",
   "isCompetencyBased": true,
   "competencyReason": "Interprets growth curves",
   "figure": "growth curves of Paramecium aurelia and Paramecium caudatum alone and in mixed culture (number against days); and graphs A and B of the population size of two species after one is introduced"

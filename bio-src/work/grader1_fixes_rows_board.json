@@ -1,0 +1,20 @@
+[
+ {
+  "id": "C12B-PYQ-2026-57-5-1-17",
+  "field": "pinEligible",
+  "from": null,
+  "to": false
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-17",
+  "field": "pinNote",
+  "from": null,
+  "to": "key-doubtful"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-17",
+  "field": "keyNote",
+  "from": null,
+  "to": "Official CBSE key differs: for (i) the scheme says \"Award marks if attempted\" and prints no answer (a cob has no tassels), so the question is for practice only"
+ }
+]

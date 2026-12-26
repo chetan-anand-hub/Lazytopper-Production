@@ -1,0 +1,223 @@
+[
+ {
+  "id": "C12B-PYQ-2025-57-2-2-01",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q1",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Spermatogenesis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "The number of autosomes present in a human secondary spermatocyte",
+  "isCompetencyBased": true,
+  "competencyReason": "Counts autosomes in a cell produced by meiosis I",
+  "options": [
+   "44",
+   "22",
+   "23",
+   "46"
+  ],
+  "answer": "B",
+  "finalAnswer": "22",
+  "solutionSteps": [
+   "[1 mark] A secondary spermatocyte is haploid with 23 chromosomes: 22 autosomes and one sex chromosome. (authored)"
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-1-02; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-04",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q4",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "DNA replication",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "If Meselson and Stahl’s experiment is continued for 80 minutes (till III generation) then what would be the ratio of DNA containing N¹⁵/N¹⁵ : N¹⁵/N¹⁴ : N¹⁴/N¹⁴ in the medium?",
+  "isCompetencyBased": true,
+  "competencyReason": "Calculates the ratio of DNA types after successive generations",
+  "options": [
+   "1 : 1 : 0",
+   "0 : 1 : 3",
+   "0 : 1 : 8",
+   "1 : 4 : 0"
+  ],
+  "answer": "B",
+  "finalAnswer": "0 : 1 : 3",
+  "solutionSteps": [
+   "[1 mark] After three generations there are 8 DNA molecules: 2 hybrid and 6 light, a ratio of 0 : 1 : 3. (authored)"
+  ],
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "At 20 minutes per generation 80 minutes is four generations (0 : 1 : 7, not offered); only the words \"III generation\" give the key. Same printed question as C12B-PYQ-2025-57-2-1-10; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-08",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q8",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian disorders in humans and pedigree analysis",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "In a pedigree chart ‘○═□’ represents :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "unrelated mating",
+   "affected individuals",
+   "mating between relatives (consanguineous mating)",
+   "Non-identical twins"
+  ],
+  "answer": "C",
+  "finalAnswer": "mating between relatives (consanguineous mating)",
+  "solutionSteps": [
+   "[1 mark] A double line joining a female and a male shows consanguineous mating. (authored)"
+  ],
+  "figure": "pedigree symbol: a circle and a square joined by a double horizontal line",
+  "figurePage": 9,
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-1-04; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-14",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q14",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Mechanism of evolution: variation and natural selection",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A): The number of white winged moths decreased after industrialisation in England.\nReason (R): Effects of industrialisation were more marked in rural areas of England.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation for Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "C",
+  "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+  "solutionSteps": [
+   "[1 mark] A is true; R is false because industrialisation affected urban, not rural, areas more. (authored)"
+  ],
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-1-14; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-22",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q22",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of male and female gametophytes",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "(a) A bilobed dithecous anther has 200 microspore mother cells per microsporangium. How many male gametophytes can be produced by this anther?\n(b) Write the composition of intine and exine layers of a pollen grains.",
+  "isCompetencyBased": true,
+  "competencyReason": "Calculates the number of male gametophytes from an anther",
+  "solutionSteps": [
+   "[1 mark] (a) 3200 male gametophytes (4 microsporangia × 200 mother cells × 4 pollen grains).",
+   "[1 mark] (b) Intine: cellulose (½) and pectin (½).",
+   "[1 mark] (b) Exine: sporopollenin."
+  ],
+  "finalAnswer": "3200; intine of cellulose and pectin, exine of sporopollenin.",
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-1-22; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-24",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q24",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Using a Punnett square workout the distribution of an autosomal phenotypic feature in the first filial generation after a cross between a homozygous female and a heterozygous male for a single locus.",
+  "isCompetencyBased": true,
+  "competencyReason": "Works a monohybrid cross with a Punnett square",
+  "solutionSteps": [
+   "[1 mark] Parents: homozygous dominant female GG (½) × heterozygous male Gg (½). Or homozygous recessive female gg × male Gg.",
+   "[½ mark] Gametes: female G (or g); male G and g.",
+   "[1 mark] Punnett square: GG × Gg gives GG, Gg, GG, Gg. Or gg × Gg gives Gg, gg, Gg, gg.",
+   "[½ mark] Distribution: all progeny show the dominant feature (GG × Gg); or 50% dominant and 50% recessive (gg × Gg)."
+  ],
+  "finalAnswer": "All dominant if the female is GG; 1 : 1 if the female is gg.",
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-1-24; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-33",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q33",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Patterns of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Explain giving three reasons why tropics show greatest levels of species diversity.\n(ii) Draw a graph showing species-area relationship. Name the naturalist who studied such relationship. Write the observation made by him.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "solutionSteps": [
+   "[1 mark] (i) Tropical latitudes have remained relatively undisturbed for millions of years and so had a long evolutionary time for species diversification.",
+   "[1 mark] (i) Tropical environments are less seasonal, more constant and predictable, which promotes niche specialisation and greater species diversity.",
+   "[1 mark] (i) More solar energy is available in the tropics, giving higher productivity, which leads to greater diversity.",
+   "[1 mark] (ii) Diagram: species richness against area, a rising curve (straight line on a log-log scale).",
+   "[½ mark] (ii) Alexander von Humboldt.",
+   "[½ mark] (ii) Within a region species richness increased with increasing explored area, but only up to a limit."
+  ],
+  "finalAnswer": "Long undisturbed time, constant climate, more solar energy; Humboldt's species-area curve.",
+  "solutionFigure": "NCERT Class 12 Biology, Chapter 13, figure showing the species area relationship.",
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-1-33; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-33B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q33 OR",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Loss of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) The world is facing the accelerated rate of species extinctions due to human activities. Explain any three major causes of biodiversity losses.\n(ii) Describe ‘Ex situ’ approach for conserving biodiversity. Give any two examples.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "solutionSteps": [
+   "[3 marks] (i) Any three causes, named and explained (½ + ½ each): habitat loss and fragmentation – deforestation and breaking large habitats into fragments cause population decline and extinction / over-exploitation – e.g. Steller's sea cow and passenger pigeon became extinct, and many marine fishes are over-harvested / alien species invasion – introduced species turn invasive and cause decline of indigenous species, e.g. Parthenium, Lantana, water hyacinth / co-extinctions – when a species becomes extinct, those obligatorily associated with it also become extinct, e.g. its parasites or a pollinator partner.",
+   "[1 mark] (ii) Threatened animals and plants are taken out of their natural habitat and placed in a special setting where they can be protected and given special care.",
+   "[1 mark] (ii) Any two examples (½ each): zoological parks / botanical gardens / wildlife safari parks / seed banks / pollen banks."
+  ],
+  "finalAnswer": "Habitat loss, over-exploitation, alien invasion; ex situ protection in zoos and botanical gardens.",
+  "notes": "Same printed question as C12B-PYQ-2025-57-2-1-33B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ }
+]

@@ -796,7 +796,7 @@
   "competencyReason": "Analyses an unfamiliar passage"
  },
  {
-  "id": "C12B-SQP-2026-27-29",
+  "id": "C12B-SQP-2026-27-29A",
   "source": "sqp",
   "session": "2026-27",
   "qNo": "Q29",
@@ -808,19 +808,43 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Madhuri, a 17-year-old girl, has been experiencing irregular periods for the past one year. Sometimes, her cycles are as short as 20 days and sometimes as long as 45 days. She occasionally has very heavy bleeding that lasts over a week, causing fatigue and weakness. A doctor reviews her menstrual diary and explains that these changes can be linked to hormonal fluctuations in the hypothalamic-pituitary-ovarian (HPO) axis. He shows Madhuri the lack of a clear ovulation peak and low progesterone levels in her recent cycles.\nA. Madhuri experiences heavy bleeding lasting over a week causing fatigue. What possible complication could arise from this condition? (1)\nB. Examine how the absence of a distinct LH (luteinizing hormone) surge in the menstrual cycle might explain both the irregularity and heaviness of Madhuri's periods. (2)\nAttempt either subpart C or D.\nC. Madhuri's cycles vary between 20 and 45 days. What might this irregularity indicate about her ovarian function? (1)\nOR\nD. If a doctor suspects hypothalamic-pituitary dysfunction in Madhuri, which hormone secretion pattern would you expect to be disrupted? (1)",
+  "questionText": "Madhuri, a 17-year-old girl, has been experiencing irregular periods for the past one year. Sometimes, her cycles are as short as 20 days and sometimes as long as 45 days. She occasionally has very heavy bleeding that lasts over a week, causing fatigue and weakness. A doctor reviews her menstrual diary and explains that these changes can be linked to hormonal fluctuations in the hypothalamic-pituitary-ovarian (HPO) axis. He shows Madhuri the lack of a clear ovulation peak and low progesterone levels in her recent cycles.\nA. Madhuri experiences heavy bleeding lasting over a week causing fatigue. What possible complication could arise from this condition? (1)\nB. Examine how the absence of a distinct LH (luteinizing hormone) surge in the menstrual cycle might explain both the irregularity and heaviness of Madhuri's periods. (2)\nC. Madhuri's cycles vary between 20 and 45 days. What might this irregularity indicate about her ovarian function? (1)",
   "solutionSteps": [
    "[1 mark] A. Anaemia due to excessive blood loss.",
    "[1 mark] B. Without a distinct LH surge, ovulation may not occur, so no corpus luteum forms to secrete progesterone.",
    "[1 mark] B. The endometrial lining grows excessively under unopposed estrogen and is then unpredictably or heavily shed, causing irregular and heavy periods.",
-   "[1 mark] C. It suggests lack of ovulation due to hormonal imbalance affecting ovarian function. OR D. GnRH secretion from the hypothalamus and the subsequent LH/FSH secretion from the pituitary would be disrupted."
+   "[1 mark] C. It suggests lack of ovulation due to hormonal imbalance affecting ovarian function."
   ],
-  "finalAnswer": "A. Anaemia. B. No LH surge: no ovulation, no corpus luteum, low progesterone, so the lining sheds irregularly and heavily. C. Lack of ovulation OR D. GnRH and LH/FSH secretion.",
+  "finalAnswer": "A. Anaemia. B. No LH surge: no ovulation, no corpus luteum, low progesterone, so the lining sheds irregularly and heavily. C. Lack of ovulation.",
   "isCompetencyBased": true,
   "competencyReason": "Case study with hormonal data"
  },
  {
-  "id": "C12B-SQP-2026-27-30",
+  "id": "C12B-SQP-2026-27-29B",
+  "source": "sqp",
+  "session": "2026-27",
+  "qNo": "Q29",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Menstrual cycle",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Madhuri, a 17-year-old girl, has been experiencing irregular periods for the past one year. Sometimes, her cycles are as short as 20 days and sometimes as long as 45 days. She occasionally has very heavy bleeding that lasts over a week, causing fatigue and weakness. A doctor reviews her menstrual diary and explains that these changes can be linked to hormonal fluctuations in the hypothalamic-pituitary-ovarian (HPO) axis. He shows Madhuri the lack of a clear ovulation peak and low progesterone levels in her recent cycles.\nA. Madhuri experiences heavy bleeding lasting over a week causing fatigue. What possible complication could arise from this condition? (1)\nB. Examine how the absence of a distinct LH (luteinizing hormone) surge in the menstrual cycle might explain both the irregularity and heaviness of Madhuri's periods. (2)\nC. If a doctor suspects hypothalamic-pituitary dysfunction in Madhuri, which hormone secretion pattern would you expect to be disrupted? (1)",
+  "solutionSteps": [
+   "[1 mark] A. Anaemia due to excessive blood loss.",
+   "[1 mark] B. Without a distinct LH surge, ovulation may not occur, so no corpus luteum forms to secrete progesterone.",
+   "[1 mark] B. The endometrial lining grows excessively under unopposed estrogen and is then unpredictably or heavily shed, causing irregular and heavy periods.",
+   "[1 mark] C. GnRH secretion from the hypothalamus and the subsequent LH/FSH secretion from the pituitary would be disrupted."
+  ],
+  "finalAnswer": "A. Anaemia. B. No LH surge: no ovulation, no corpus luteum, low progesterone, so the lining sheds irregularly and heavily. C. GnRH and LH/FSH secretion.",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study with hormonal data"
+ },
+ {
+  "id": "C12B-SQP-2026-27-30A",
   "source": "sqp",
   "session": "2026-27",
   "qNo": "Q30",
@@ -832,14 +856,38 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "A tribal farmer is cultivating Brassica oleracea (cabbage) in a forest region rich in pollinators and rare butterflies. Recently, his crops have been heavily damaged by cabbage looper caterpillars. To manage the pest outbreak, he applies Nucleopolyhedrovirus (NPV). After a few weeks, the pest population decreases significantly without affecting other insects or animals in the area.\nA. Justify with reasons why the use of Nucleopolyhedrovirus (NPV) was a suitable choice for controlling cabbage looper caterpillars. (1)\nB. Suggest another IPM strategy suitable for controlling caterpillar pests, and briefly describe its mode of action. (2)\nAttempt either subpart C or D.\nC. Name the group of pathogens to which Nucleopolyhedrovirus belong. (1)\nOR\nD. Justify why the use of NPV is considered a biocontrol method. (1)",
+  "questionText": "A tribal farmer is cultivating Brassica oleracea (cabbage) in a forest region rich in pollinators and rare butterflies. Recently, his crops have been heavily damaged by cabbage looper caterpillars. To manage the pest outbreak, he applies Nucleopolyhedrovirus (NPV). After a few weeks, the pest population decreases significantly without affecting other insects or animals in the area.\nA. Justify with reasons why the use of Nucleopolyhedrovirus (NPV) was a suitable choice for controlling cabbage looper caterpillars. (1)\nB. Suggest another IPM strategy suitable for controlling caterpillar pests, and briefly describe its mode of action. (2)\nC. Name the group of pathogens to which Nucleopolyhedrovirus belong. (1)",
   "solutionSteps": [
    "[1 mark] A. NPV is species-specific and narrow-spectrum: it affects only the target insect pests and causes no harm to plants, pollinators, mammals, birds, fish or non-target insects.",
    "[1 mark] B. Spray the spores of Bacillus thuringiensis (Bt) on the crop.",
    "[1 mark] B. The larvae eat the spores; in the gut of the larvae the bacterial toxin is released and the larvae get killed.",
-   "[1 mark] C. Baculovirus (Baculoviruses). OR D. It is a biological method for controlling plant diseases and pests."
+   "[1 mark] C. Baculovirus (Baculoviruses)."
   ],
-  "finalAnswer": "A. NPV is species-specific and harmless to non-target organisms. B. Bacillus thuringiensis spores; the toxin released in the gut kills the larvae. C. Baculoviruses OR D. A living agent controls the pest.",
+  "finalAnswer": "A. NPV is species-specific and harmless to non-target organisms. B. Bacillus thuringiensis spores; the toxin released in the gut kills the larvae. C. Baculoviruses.",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on pest management"
+ },
+ {
+  "id": "C12B-SQP-2026-27-30B",
+  "source": "sqp",
+  "session": "2026-27",
+  "qNo": "Q30",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes as bio-control agents",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A tribal farmer is cultivating Brassica oleracea (cabbage) in a forest region rich in pollinators and rare butterflies. Recently, his crops have been heavily damaged by cabbage looper caterpillars. To manage the pest outbreak, he applies Nucleopolyhedrovirus (NPV). After a few weeks, the pest population decreases significantly without affecting other insects or animals in the area.\nA. Justify with reasons why the use of Nucleopolyhedrovirus (NPV) was a suitable choice for controlling cabbage looper caterpillars. (1)\nB. Suggest another IPM strategy suitable for controlling caterpillar pests, and briefly describe its mode of action. (2)\nC. Justify why the use of NPV is considered a biocontrol method. (1)",
+  "solutionSteps": [
+   "[1 mark] A. NPV is species-specific and narrow-spectrum: it affects only the target insect pests and causes no harm to plants, pollinators, mammals, birds, fish or non-target insects.",
+   "[1 mark] B. Spray the spores of Bacillus thuringiensis (Bt) on the crop.",
+   "[1 mark] B. The larvae eat the spores; in the gut of the larvae the bacterial toxin is released and the larvae get killed.",
+   "[1 mark] C. It is a biological method for controlling plant diseases and pests."
+  ],
+  "finalAnswer": "A. NPV is species-specific and harmless to non-target organisms. B. Bacillus thuringiensis spores; the toxin released in the gut kills the larvae. C. A living agent controls the pest.",
   "isCompetencyBased": true,
   "competencyReason": "Case study on pest management"
  },

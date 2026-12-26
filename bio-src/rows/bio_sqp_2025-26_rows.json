@@ -796,7 +796,7 @@
   "figure": "age pyramids of Japan for 1950, 2007 and 2050 (males and females, percentages aged 0-14, 15-64 and 65 and over)"
  },
  {
-  "id": "C12B-SQP-2025-26-29",
+  "id": "C12B-SQP-2025-26-29A",
   "source": "sqp",
   "session": "2025-26",
   "qNo": "Q29",
@@ -808,19 +808,43 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Given below is a set of information about some fruits and seeds.\nFruit | Fruit and seed formation\nP | Nucellar cells surrounding the embryo sac develop into embryos.\nQ | Ovary develops into the fruit by the application of growth hormones.\nR | Thalamus contributes to fruit formation.\nS | Ovary matures into a fruit after fertilisation.\nOn the basis of the information provided above, answer the following questions with justification for each answer.\nA. How many embryo sacs will be present in each ovule of S before maturation and how many egg(s) will be present in each embryo sac when the embryo sac is developed from a single megaspore? (1)\nB. (i) Which of these fruits exhibits polyembryony? Will their embryos exhibit genetic variation? Justify.\n(ii) What will be ploidy of the embryonic cells in the above case? (2)\nAttempt either subpart C or D.\nC. Which of these fruits can be considered as parthenocarpic? Give a reason. (1)\nOR\nD. Which of the fruits P, Q, R or S is a true fruit with seeds? Give reason. (1)",
+  "questionText": "Given below is a set of information about some fruits and seeds.\nFruit | Fruit and seed formation\nP | Nucellar cells surrounding the embryo sac develop into embryos.\nQ | Ovary develops into the fruit by the application of growth hormones.\nR | Thalamus contributes to fruit formation.\nS | Ovary matures into a fruit after fertilisation.\nOn the basis of the information provided above, answer the following questions with justification for each answer.\nA. How many embryo sacs will be present in each ovule of S before maturation and how many egg(s) will be present in each embryo sac when the embryo sac is developed from a single megaspore? (1)\nB. (i) Which of these fruits exhibits polyembryony? Will their embryos exhibit genetic variation? Justify.\n(ii) What will be ploidy of the embryonic cells in the above case? (2)\nC. Which of these fruits can be considered as parthenocarpic? Give a reason. (1)",
   "solutionSteps": [
    "[1 mark] A. One embryo sac in each ovule and one egg in each embryo sac.",
    "[1 mark] B. (i) P exhibits polyembryony, as more than one embryo occurs in a seed. Embryos developed from nucellar cells by apomixis, a form of asexual reproduction, do not show genetic variation.",
    "[1 mark] (ii) Diploid (2n), as they develop from diploid nucellar cells.",
-   "[1 mark] C. Q, because this fruit develops without fertilisation and is seedless. OR D. S: a true fruit develops from the ripened ovary after fertilisation, and the fertilised ovules mature into seeds."
+   "[1 mark] C. Q, because this fruit develops without fertilisation and is seedless."
   ],
-  "finalAnswer": "A. One embryo sac, one egg. B. (i) P; no variation (apomixis). (ii) 2n. C. Q OR D. S.",
+  "finalAnswer": "A. One embryo sac, one egg. B. (i) P; no variation (apomixis). (ii) 2n. C. Q.",
   "isCompetencyBased": true,
   "competencyReason": "Case on described fruits"
  },
  {
-  "id": "C12B-SQP-2025-26-30",
+  "id": "C12B-SQP-2025-26-29B",
+  "source": "sqp",
+  "session": "2025-26",
+  "qNo": "Q29",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Apomixis, parthenocarpy and polyembryony",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Given below is a set of information about some fruits and seeds.\nFruit | Fruit and seed formation\nP | Nucellar cells surrounding the embryo sac develop into embryos.\nQ | Ovary develops into the fruit by the application of growth hormones.\nR | Thalamus contributes to fruit formation.\nS | Ovary matures into a fruit after fertilisation.\nOn the basis of the information provided above, answer the following questions with justification for each answer.\nA. How many embryo sacs will be present in each ovule of S before maturation and how many egg(s) will be present in each embryo sac when the embryo sac is developed from a single megaspore? (1)\nB. (i) Which of these fruits exhibits polyembryony? Will their embryos exhibit genetic variation? Justify.\n(ii) What will be ploidy of the embryonic cells in the above case? (2)\nC. Which of the fruits P, Q, R or S is a true fruit with seeds? Give reason. (1)",
+  "solutionSteps": [
+   "[1 mark] A. One embryo sac in each ovule and one egg in each embryo sac.",
+   "[1 mark] B. (i) P exhibits polyembryony, as more than one embryo occurs in a seed. Embryos developed from nucellar cells by apomixis, a form of asexual reproduction, do not show genetic variation.",
+   "[1 mark] (ii) Diploid (2n), as they develop from diploid nucellar cells.",
+   "[1 mark] C. S: a true fruit develops from the ripened ovary after fertilisation, and the fertilised ovules mature into seeds."
+  ],
+  "finalAnswer": "A. One embryo sac, one egg. B. (i) P; no variation (apomixis). (ii) 2n. C. S.",
+  "isCompetencyBased": true,
+  "competencyReason": "Case on described fruits"
+ },
+ {
+  "id": "C12B-SQP-2025-26-30A",
   "source": "sqp",
   "session": "2025-26",
   "qNo": "Q30",
@@ -832,14 +856,39 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "The graph below shows the Antibody concentration in young calves. Study the graph and answer the questions that follow:\nA. What do you think is the difference between passive and active immunity in this case? (1)\nB. What kind of immunity will be observed when a vaccine is administered to the calf and why? (2)\nAttempt either subpart C or D.\nC. What kind of trend does passive immunity show and why? (1)\nOR\nD. Why does active immunity start after 14 days as per the above graph?",
+  "questionText": "The graph below shows the Antibody concentration in young calves. Study the graph and answer the questions that follow:\nA. What do you think is the difference between passive and active immunity in this case? (1)\nB. What kind of immunity will be observed when a vaccine is administered to the calf and why? (2)\nC. What kind of trend does passive immunity show and why? (1)",
   "solutionSteps": [
    "[1 mark] A. Passive immunity: ready-made antibodies from colostrum, transient, no memory cells. Active immunity: antibodies made by the calf's own immune system, with a lag phase, memory based and long lasting.",
    "[1 mark] B. Active immunity: the vaccine contains a weakened or inactivated pathogen, harmless but recognised as foreign, so the calf's lymphocytes produce specific antibodies.",
    "[1 mark] Memory cells are also formed, which give long-term protection on a later exposure to the pathogen.",
-   "[1 mark] C. It peaks at day 1 and then declines, as the received antibodies are used up and there is no memory. OR D. Active immunity is slow and takes time to give its full effective response."
+   "[1 mark] C. It peaks at day 1 and then declines, as the received antibodies are used up and there is no memory."
   ],
-  "finalAnswer": "A. Passive: ready-made antibodies, short-lived; active: own antibodies, with memory. B. Active immunity. C. Peaks at day 1, then declines OR D. The active response is slow.",
+  "finalAnswer": "A. Passive: ready-made antibodies, short-lived; active: own antibodies, with memory. B. Active immunity. C. Peaks at day 1, then declines.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a graph",
+  "figure": "graph of antibody concentration against time: passive immunity (colostrum) peaks at 1 day and falls; active immunity (immune system) rises after 14 days; a high risk period is marked between them"
+ },
+ {
+  "id": "C12B-SQP-2025-26-30B",
+  "source": "sqp",
+  "session": "2025-26",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The graph below shows the Antibody concentration in young calves. Study the graph and answer the questions that follow:\nA. What do you think is the difference between passive and active immunity in this case? (1)\nB. What kind of immunity will be observed when a vaccine is administered to the calf and why? (2)\nC. Why does active immunity start after 14 days as per the above graph?",
+  "solutionSteps": [
+   "[1 mark] A. Passive immunity: ready-made antibodies from colostrum, transient, no memory cells. Active immunity: antibodies made by the calf's own immune system, with a lag phase, memory based and long lasting.",
+   "[1 mark] B. Active immunity: the vaccine contains a weakened or inactivated pathogen, harmless but recognised as foreign, so the calf's lymphocytes produce specific antibodies.",
+   "[1 mark] Memory cells are also formed, which give long-term protection on a later exposure to the pathogen.",
+   "[1 mark] C. Active immunity is slow and takes time to give its full effective response."
+  ],
+  "finalAnswer": "A. Passive: ready-made antibodies, short-lived; active: own antibodies, with memory. B. Active immunity. C. The active response is slow.",
   "isCompetencyBased": true,
   "competencyReason": "Interprets a graph",
   "figure": "graph of antibody concentration against time: passive immunity (colostrum) peaks at 1 day and falls; active immunity (immune system) rises after 14 days; a high risk period is marked between them"

@@ -985,11 +985,11 @@
   "questionText": "Given below is a DNA sequence and the genetic code. Answer the questions based on these, assuming no post-transcriptional or post-translations modifications will take place.\n- TACATGCCGTACTGTACC -\n(a) Write the nucleotide sequence that will be obtained on transcription of this DNA sequence.\n(b) Will translation of this sequence take place? Give a reason to support your answer.\n(c) What is the amino acid sequence that will be formed? Identify the sequence of the first tRNA.\n(d) If the first guanine base in the DNA sequence gets replaced by thymine, how will the amino acid sequence change?\n(e) Name and describe the mutation that occurred in (d).",
   "solutionSteps": [
    "[1 mark] (a) AUG UAC GGC AUG ACA UGG",
-   "[½ mark] (b) Yes",
+   "[½ mark] (b) Yes (no mark if the reason is not given)",
    "[½ mark] The mRNA begins with a start codon",
    "[½ mark] (c) Met-Tyr-Gly-Met-Thr-Trp",
    "[½ mark] First tRNA anticodon: 3′-UAC-5′ (5′-CAU-3′)",
-   "[1 mark] (d) Only methionine remains, as the second codon becomes a stop codon",
+   "[1 mark] (d) Only methionine remains, as the second codon becomes a stop codon (no mark if the stop codon is not mentioned)",
    "[½ mark] (e) Point mutation",
    "[½ mark] Guanine is replaced by thymine, creating a premature stop codon, so the protein is lost"
   ],

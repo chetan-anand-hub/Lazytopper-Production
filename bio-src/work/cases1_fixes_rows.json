@@ -1,0 +1,453 @@
+[
+ {
+  "id": "C12B-SQP-2024-25-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-SQP-2024-25-29A",
+    "source": "sqp",
+    "session": "2024-25",
+    "qNo": "Q29",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Hardy-Weinberg's principle",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Assuming that within a population of beetles where Hardy Weinberg conditions are met, the colour black (B) is dominant over the colour red (b). 40% of all beetles are red (bb). Given this information, answer the questions below:\nA. What is the frequency of red beetles? (1)\nB. Calculate is the percentage of beetles in the population that are heterozygous. (2)\nC. What is the frequency of homozygous dominant individuals? (1)",
+    "solutionSteps": [
+     "[1 mark] A. Frequency of red beetles (bb) = q² = 0.4, i.e. 40% (so the frequency of the allele b is q = √0.4 = 0.63).",
+     "[1 mark] B. p + q = 1, so p = 1 − 0.63 = 0.37.",
+     "[1 mark] Heterozygous beetles = 2pq = 2 × 0.37 × 0.63 = 0.47, i.e. about 47%.",
+     "[1 mark] C. Frequency of BB = p² = (0.37)² = 0.14."
+    ],
+    "finalAnswer": "A. q² = 0.4 (q = 0.63). B. About 47%. C. 0.14.",
+    "isCompetencyBased": true,
+    "competencyReason": "Calculates allele and genotype frequencies",
+    "keyNote": "Official CBSE key differs: 0.63, which is q, the frequency of the recessive allele, not of red beetles"
+   },
+   {
+    "id": "C12B-SQP-2024-25-29B",
+    "source": "sqp",
+    "session": "2024-25",
+    "qNo": "Q29",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Hardy-Weinberg's principle",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Assuming that within a population of beetles where Hardy Weinberg conditions are met, the colour black (B) is dominant over the colour red (b). 40% of all beetles are red (bb). Given this information, answer the questions below:\nA. What is the frequency of red beetles? (1)\nB. Calculate is the percentage of beetles in the population that are heterozygous. (2)\nC. Assuming that Hardy Wienberg conditions are met in the beetle population consisting of 1500 beetles. How many beetles would you expect to be black and red in colour respectively? (1)",
+    "solutionSteps": [
+     "[1 mark] A. Frequency of red beetles (bb) = q² = 0.4, i.e. 40% (so the frequency of the allele b is q = √0.4 = 0.63).",
+     "[1 mark] B. p + q = 1, so p = 1 − 0.63 = 0.37.",
+     "[1 mark] Heterozygous beetles = 2pq = 2 × 0.37 × 0.63 = 0.47, i.e. about 47%.",
+     "[1 mark] C. Red = 1500 × 0.4 = 600; black = 1500 − 600 = 900."
+    ],
+    "finalAnswer": "A. q² = 0.4 (q = 0.63). B. About 47%. C. 900 black and 600 red.",
+    "isCompetencyBased": true,
+    "competencyReason": "Calculates allele and genotype frequencies",
+    "keyNote": "Official CBSE key differs: 0.63, which is q, the frequency of the recessive allele, not of red beetles"
+   }
+  ]
+ },
+ {
+  "id": "C12B-SQP-2024-25-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-SQP-2024-25-30A",
+    "source": "sqp",
+    "session": "2024-25",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Given below is the pattern of temperature in a person suffering from a non-viral disease transmitted by mosquitoes. Study the graph and answer the questions that follow:\nA. Explain the factor(s) responsible for this pattern of temperature. (1)\nB. How does this pathogen multiply in the human body? (2)\nC. How is this infection transmitted to humans? (1)",
+    "solutionSteps": [
+     "[1 mark] A. The rupture of RBCs releases a toxic substance, haemozoin, which is responsible for the chills and high fever recurring every three to four days.",
+     "[1 mark] B. The parasite reproduces asexually in liver cells, bursting the cells and releasing into the blood.",
+     "[1 mark] It further reproduces asexually in red blood cells; the released parasites infect new red blood cells, and sexual stages (gametocytes) develop in red blood cells.",
+     "[1 mark] C. By the bite of the female Anopheles mosquito, which introduces the sporozoites into the human body."
+    ],
+    "finalAnswer": "A. Haemozoin released when RBCs rupture. B. Asexually, first in the liver cells and then in the RBCs. C. Bite of an infected female Anopheles (sporozoites).",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets a fever graph",
+    "figure": "graph of body temperature (35 to 41 °C) against time (0 to 13 days) with recurring peaks"
+   },
+   {
+    "id": "C12B-SQP-2024-25-30B",
+    "source": "sqp",
+    "session": "2024-25",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Given below is the pattern of temperature in a person suffering from a non-viral disease transmitted by mosquitoes. Study the graph and answer the questions that follow:\nA. Explain the factor(s) responsible for this pattern of temperature. (1)\nB. How does this pathogen multiply in the human body? (2)\nC. Which stages of the life cycle of this pathogen are completed in the mosquito's gut? (1)",
+    "solutionSteps": [
+     "[1 mark] A. The rupture of RBCs releases a toxic substance, haemozoin, which is responsible for the chills and high fever recurring every three to four days.",
+     "[1 mark] B. The parasite reproduces asexually in liver cells, bursting the cells and releasing into the blood.",
+     "[1 mark] It further reproduces asexually in red blood cells; the released parasites infect new red blood cells, and sexual stages (gametocytes) develop in red blood cells.",
+     "[1 mark] C. Fertilisation and development take place in the mosquito's gut."
+    ],
+    "finalAnswer": "A. Haemozoin released when RBCs rupture. B. Asexually, first in the liver cells and then in the RBCs. C. Fertilisation and development.",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets a fever graph",
+    "figure": "graph of body temperature (35 to 41 °C) against time (0 to 13 days) with recurring peaks"
+   }
+  ]
+ },
+ {
+  "id": "C12B-SQP-2023-24-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-SQP-2023-24-29A",
+    "source": "sqp",
+    "session": "2023-24",
+    "qNo": "Q29",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Cloning vectors",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The structure below shows pUC18 which is similar to pBR322 in its function. However, they differ in some of their restriction sites and number of ori. The ori number for pBR322 is approximately 20.\na) How are pUC18 and pBR322 used in biotechnological studies?\nb) The lac z gene has many recognition sites. Study the segment of DNA given below and answer the questions\n5′... ATC GTA AAG CTT CAT…3′\n3′... TAG CAT TTC GAA GTA…5′\ni) Applying your knowledge of palindrome sequences identify and mark the possible region where the restriction enzyme X will act.\nii) Restriction enzyme Y was used to extract gene of interest from a plant. This gene needs to be inserted in the given DNA segment which has been treated with restriction enzyme X. Will there be a successful recombination? Explain with a reason.\nc) Which one of the two (pUC18 and pBR322) would you prefer for biotechnological studies? Justify.",
+    "solutionSteps": [
+     "[1 mark] a) They are plasmids that act as vectors to transfer a gene of interest from a desired organism into the host.",
+     "[1 mark] b) i) The palindrome is 5′ AAG CTT 3′ / 3′ TTC GAA 5′ (marked on both strands).",
+     "[1 mark] ii) No, as the plasmid DNA and the gene of interest from the plant must be cut by the same restriction enzyme.",
+     "[1 mark] c) pUC18, as it has a higher copy number (100 or more against about 20)."
+    ],
+    "finalAnswer": "a) As cloning vectors. b) i) 5′ AAG CTT 3′; ii) No, the same enzyme must cut both. c) pUC18, higher copy number.",
+    "isCompetencyBased": true,
+    "competencyReason": "Case on two plasmids and a DNA segment",
+    "figure": "circular map of pUC18 with AmpR, lacZ and ori; ori more than or equal to 100"
+   },
+   {
+    "id": "C12B-SQP-2023-24-29B",
+    "source": "sqp",
+    "session": "2023-24",
+    "qNo": "Q29",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Cloning vectors",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The structure below shows pUC18 which is similar to pBR322 in its function. However, they differ in some of their restriction sites and number of ori. The ori number for pBR322 is approximately 20.\na) What will be the impact if ori in the above structure gets damaged?\nb) The lac z gene has many recognition sites. Study the segment of DNA given below and answer the questions\n5′... ATC GTA AAG CTT CAT…3′\n3′... TAG CAT TTC GAA GTA…5′\ni) Applying your knowledge of palindrome sequences identify and mark the possible region where the restriction enzyme X will act.\nii) Restriction enzyme Y was used to extract gene of interest from a plant. This gene needs to be inserted in the given DNA segment which has been treated with restriction enzyme X. Will there be a successful recombination? Explain with a reason.\nc) Which one of the two (pUC18 and pBR322) would you prefer for biotechnological studies? Justify.",
+    "solutionSteps": [
+     "[1 mark] a) If the origin of replication (ori) is damaged, no replication will take place, resulting in no copies of the linked DNA.",
+     "[1 mark] b) i) The palindrome is 5′ AAG CTT 3′ / 3′ TTC GAA 5′ (marked on both strands).",
+     "[1 mark] ii) No, as the plasmid DNA and the gene of interest from the plant must be cut by the same restriction enzyme.",
+     "[1 mark] c) pUC18, as it has a higher copy number (100 or more against about 20)."
+    ],
+    "finalAnswer": "a) No replication, no copies of the linked DNA. b) i) 5′ AAG CTT 3′; ii) No, the same enzyme must cut both. c) pUC18, higher copy number.",
+    "isCompetencyBased": true,
+    "competencyReason": "Case on two plasmids and a DNA segment",
+    "figure": "circular map of pUC18 with AmpR, lacZ and ori; ori more than or equal to 100"
+   }
+  ]
+ },
+ {
+  "id": "C12B-SQP-2023-24-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-SQP-2023-24-30A",
+    "source": "sqp",
+    "session": "2023-24",
+    "qNo": "Q30",
+    "chapter": "Chapter-11: Organisms and Populations",
+    "subtopic": "Population interactions: competition",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Observe the graph given below. The graph represents inter-specific interaction between two species of Paramecia competing for the same resource in a culture medium. Paramecium caudatum and Paramecium aurelia were grown in separate cultures as well as in mixed cultures. It was found that each species grew in numbers according to the logistic equation.\na) Which species is competitively superior? Support it with the data provided in the graph.\nb) State the underlying principle for the above result and name the scientist associated with this principle.\nc) Explain the mechanism in which two or more species competing with each other can co-exist.",
+    "solutionSteps": [
+     "[1 mark] a) Paramecium aurelia is competitively superior.",
+     "[1 mark] It grows in numbers more quickly and shows more individuals in the same volume of culture: about 100 P. aurelia in 6 days against about 60 P. caudatum in 8 days.",
+     "[1 mark] b) Competitive Exclusion Principle (G.F. Gause): two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one will be eliminated.",
+     "[1 mark] c) Resource partitioning: two species competing for the same resource avoid competition by choosing different times for feeding or different foraging patterns, and so co-exist."
+    ],
+    "finalAnswer": "a) P. aurelia (about 100 in 6 days against 60 in 8 days). b) Competitive Exclusion Principle, Gause. c) Resource partitioning.",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets growth curves",
+    "figure": "growth curves of Paramecium aurelia and Paramecium caudatum alone and in mixed culture (number against days)"
+   },
+   {
+    "id": "C12B-SQP-2023-24-30B",
+    "source": "sqp",
+    "session": "2023-24",
+    "qNo": "Q30",
+    "chapter": "Chapter-11: Organisms and Populations",
+    "subtopic": "Population interactions: competition",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Observe the graph given below. The graph represents inter-specific interaction between two species of Paramecia competing for the same resource in a culture medium. Paramecium caudatum and Paramecium aurelia were grown in separate cultures as well as in mixed cultures. It was found that each species grew in numbers according to the logistic equation.\na) Which species is competitively superior? Support it with the data provided in the graph.\nb) State the underlying principle for the above result and name the scientist associated with this principle.\nc) Graphs A and B shown below depict interaction of two species. Which graph indicates Mutualism? Give reason.",
+    "solutionSteps": [
+     "[1 mark] a) Paramecium aurelia is competitively superior.",
+     "[1 mark] It grows in numbers more quickly and shows more individuals in the same volume of culture: about 100 P. aurelia in 6 days against about 60 P. caudatum in 8 days.",
+     "[1 mark] b) Competitive Exclusion Principle (G.F. Gause): two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one will be eliminated.",
+     "[1 mark] c) Graph A, as both species grow simultaneously."
+    ],
+    "finalAnswer": "a) P. aurelia (about 100 in 6 days against 60 in 8 days). b) Competitive Exclusion Principle, Gause. c) Graph A, both species increase.",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets growth curves",
+    "figure": "growth curves of Paramecium aurelia and Paramecium caudatum alone and in mixed culture (number against days); and graphs A and B of the population size of two species after one is introduced"
+   }
+  ],
+  "figures": [
+   [
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ {
+  "id": "C12B-SQP-2026-27-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-SQP-2026-27-29A",
+    "source": "sqp",
+    "session": "2026-27",
+    "qNo": "Q29",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Menstrual cycle",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Madhuri, a 17-year-old girl, has been experiencing irregular periods for the past one year. Sometimes, her cycles are as short as 20 days and sometimes as long as 45 days. She occasionally has very heavy bleeding that lasts over a week, causing fatigue and weakness. A doctor reviews her menstrual diary and explains that these changes can be linked to hormonal fluctuations in the hypothalamic-pituitary-ovarian (HPO) axis. He shows Madhuri the lack of a clear ovulation peak and low progesterone levels in her recent cycles.\nA. Madhuri experiences heavy bleeding lasting over a week causing fatigue. What possible complication could arise from this condition? (1)\nB. Examine how the absence of a distinct LH (luteinizing hormone) surge in the menstrual cycle might explain both the irregularity and heaviness of Madhuri's periods. (2)\nC. Madhuri's cycles vary between 20 and 45 days. What might this irregularity indicate about her ovarian function? (1)",
+    "solutionSteps": [
+     "[1 mark] A. Anaemia due to excessive blood loss.",
+     "[1 mark] B. Without a distinct LH surge, ovulation may not occur, so no corpus luteum forms to secrete progesterone.",
+     "[1 mark] B. The endometrial lining grows excessively under unopposed estrogen and is then unpredictably or heavily shed, causing irregular and heavy periods.",
+     "[1 mark] C. It suggests lack of ovulation due to hormonal imbalance affecting ovarian function."
+    ],
+    "finalAnswer": "A. Anaemia. B. No LH surge: no ovulation, no corpus luteum, low progesterone, so the lining sheds irregularly and heavily. C. Lack of ovulation.",
+    "isCompetencyBased": true,
+    "competencyReason": "Case study with hormonal data"
+   },
+   {
+    "id": "C12B-SQP-2026-27-29B",
+    "source": "sqp",
+    "session": "2026-27",
+    "qNo": "Q29",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Menstrual cycle",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Madhuri, a 17-year-old girl, has been experiencing irregular periods for the past one year. Sometimes, her cycles are as short as 20 days and sometimes as long as 45 days. She occasionally has very heavy bleeding that lasts over a week, causing fatigue and weakness. A doctor reviews her menstrual diary and explains that these changes can be linked to hormonal fluctuations in the hypothalamic-pituitary-ovarian (HPO) axis. He shows Madhuri the lack of a clear ovulation peak and low progesterone levels in her recent cycles.\nA. Madhuri experiences heavy bleeding lasting over a week causing fatigue. What possible complication could arise from this condition? (1)\nB. Examine how the absence of a distinct LH (luteinizing hormone) surge in the menstrual cycle might explain both the irregularity and heaviness of Madhuri's periods. (2)\nC. If a doctor suspects hypothalamic-pituitary dysfunction in Madhuri, which hormone secretion pattern would you expect to be disrupted? (1)",
+    "solutionSteps": [
+     "[1 mark] A. Anaemia due to excessive blood loss.",
+     "[1 mark] B. Without a distinct LH surge, ovulation may not occur, so no corpus luteum forms to secrete progesterone.",
+     "[1 mark] B. The endometrial lining grows excessively under unopposed estrogen and is then unpredictably or heavily shed, causing irregular and heavy periods.",
+     "[1 mark] C. GnRH secretion from the hypothalamus and the subsequent LH/FSH secretion from the pituitary would be disrupted."
+    ],
+    "finalAnswer": "A. Anaemia. B. No LH surge: no ovulation, no corpus luteum, low progesterone, so the lining sheds irregularly and heavily. C. GnRH and LH/FSH secretion.",
+    "isCompetencyBased": true,
+    "competencyReason": "Case study with hormonal data"
+   }
+  ]
+ },
+ {
+  "id": "C12B-SQP-2026-27-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-SQP-2026-27-30A",
+    "source": "sqp",
+    "session": "2026-27",
+    "qNo": "Q30",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes as bio-control agents",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A tribal farmer is cultivating Brassica oleracea (cabbage) in a forest region rich in pollinators and rare butterflies. Recently, his crops have been heavily damaged by cabbage looper caterpillars. To manage the pest outbreak, he applies Nucleopolyhedrovirus (NPV). After a few weeks, the pest population decreases significantly without affecting other insects or animals in the area.\nA. Justify with reasons why the use of Nucleopolyhedrovirus (NPV) was a suitable choice for controlling cabbage looper caterpillars. (1)\nB. Suggest another IPM strategy suitable for controlling caterpillar pests, and briefly describe its mode of action. (2)\nC. Name the group of pathogens to which Nucleopolyhedrovirus belong. (1)",
+    "solutionSteps": [
+     "[1 mark] A. NPV is species-specific and narrow-spectrum: it affects only the target insect pests and causes no harm to plants, pollinators, mammals, birds, fish or non-target insects.",
+     "[1 mark] B. Spray the spores of Bacillus thuringiensis (Bt) on the crop.",
+     "[1 mark] B. The larvae eat the spores; in the gut of the larvae the bacterial toxin is released and the larvae get killed.",
+     "[1 mark] C. Baculovirus (Baculoviruses)."
+    ],
+    "finalAnswer": "A. NPV is species-specific and harmless to non-target organisms. B. Bacillus thuringiensis spores; the toxin released in the gut kills the larvae. C. Baculoviruses.",
+    "isCompetencyBased": true,
+    "competencyReason": "Case study on pest management"
+   },
+   {
+    "id": "C12B-SQP-2026-27-30B",
+    "source": "sqp",
+    "session": "2026-27",
+    "qNo": "Q30",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes as bio-control agents",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A tribal farmer is cultivating Brassica oleracea (cabbage) in a forest region rich in pollinators and rare butterflies. Recently, his crops have been heavily damaged by cabbage looper caterpillars. To manage the pest outbreak, he applies Nucleopolyhedrovirus (NPV). After a few weeks, the pest population decreases significantly without affecting other insects or animals in the area.\nA. Justify with reasons why the use of Nucleopolyhedrovirus (NPV) was a suitable choice for controlling cabbage looper caterpillars. (1)\nB. Suggest another IPM strategy suitable for controlling caterpillar pests, and briefly describe its mode of action. (2)\nC. Justify why the use of NPV is considered a biocontrol method. (1)",
+    "solutionSteps": [
+     "[1 mark] A. NPV is species-specific and narrow-spectrum: it affects only the target insect pests and causes no harm to plants, pollinators, mammals, birds, fish or non-target insects.",
+     "[1 mark] B. Spray the spores of Bacillus thuringiensis (Bt) on the crop.",
+     "[1 mark] B. The larvae eat the spores; in the gut of the larvae the bacterial toxin is released and the larvae get killed.",
+     "[1 mark] C. It is a biological method for controlling plant diseases and pests."
+    ],
+    "finalAnswer": "A. NPV is species-specific and harmless to non-target organisms. B. Bacillus thuringiensis spores; the toxin released in the gut kills the larvae. C. A living agent controls the pest.",
+    "isCompetencyBased": true,
+    "competencyReason": "Case study on pest management"
+   }
+  ]
+ },
+ {
+  "id": "C12B-SQP-2025-26-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-SQP-2025-26-29A",
+    "source": "sqp",
+    "session": "2025-26",
+    "qNo": "Q29",
+    "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+    "subtopic": "Apomixis, parthenocarpy and polyembryony",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Given below is a set of information about some fruits and seeds.\nFruit | Fruit and seed formation\nP | Nucellar cells surrounding the embryo sac develop into embryos.\nQ | Ovary develops into the fruit by the application of growth hormones.\nR | Thalamus contributes to fruit formation.\nS | Ovary matures into a fruit after fertilisation.\nOn the basis of the information provided above, answer the following questions with justification for each answer.\nA. How many embryo sacs will be present in each ovule of S before maturation and how many egg(s) will be present in each embryo sac when the embryo sac is developed from a single megaspore? (1)\nB. (i) Which of these fruits exhibits polyembryony? Will their embryos exhibit genetic variation? Justify.\n(ii) What will be ploidy of the embryonic cells in the above case? (2)\nC. Which of these fruits can be considered as parthenocarpic? Give a reason. (1)",
+    "solutionSteps": [
+     "[1 mark] A. One embryo sac in each ovule and one egg in each embryo sac.",
+     "[1 mark] B. (i) P exhibits polyembryony, as more than one embryo occurs in a seed. Embryos developed from nucellar cells by apomixis, a form of asexual reproduction, do not show genetic variation.",
+     "[1 mark] (ii) Diploid (2n), as they develop from diploid nucellar cells.",
+     "[1 mark] C. Q, because this fruit develops without fertilisation and is seedless."
+    ],
+    "finalAnswer": "A. One embryo sac, one egg. B. (i) P; no variation (apomixis). (ii) 2n. C. Q.",
+    "isCompetencyBased": true,
+    "competencyReason": "Case on described fruits"
+   },
+   {
+    "id": "C12B-SQP-2025-26-29B",
+    "source": "sqp",
+    "session": "2025-26",
+    "qNo": "Q29",
+    "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+    "subtopic": "Apomixis, parthenocarpy and polyembryony",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Given below is a set of information about some fruits and seeds.\nFruit | Fruit and seed formation\nP | Nucellar cells surrounding the embryo sac develop into embryos.\nQ | Ovary develops into the fruit by the application of growth hormones.\nR | Thalamus contributes to fruit formation.\nS | Ovary matures into a fruit after fertilisation.\nOn the basis of the information provided above, answer the following questions with justification for each answer.\nA. How many embryo sacs will be present in each ovule of S before maturation and how many egg(s) will be present in each embryo sac when the embryo sac is developed from a single megaspore? (1)\nB. (i) Which of these fruits exhibits polyembryony? Will their embryos exhibit genetic variation? Justify.\n(ii) What will be ploidy of the embryonic cells in the above case? (2)\nC. Which of the fruits P, Q, R or S is a true fruit with seeds? Give reason. (1)",
+    "solutionSteps": [
+     "[1 mark] A. One embryo sac in each ovule and one egg in each embryo sac.",
+     "[1 mark] B. (i) P exhibits polyembryony, as more than one embryo occurs in a seed. Embryos developed from nucellar cells by apomixis, a form of asexual reproduction, do not show genetic variation.",
+     "[1 mark] (ii) Diploid (2n), as they develop from diploid nucellar cells.",
+     "[1 mark] C. S: a true fruit develops from the ripened ovary after fertilisation, and the fertilised ovules mature into seeds."
+    ],
+    "finalAnswer": "A. One embryo sac, one egg. B. (i) P; no variation (apomixis). (ii) 2n. C. S.",
+    "isCompetencyBased": true,
+    "competencyReason": "Case on described fruits"
+   }
+  ]
+ },
+ {
+  "id": "C12B-SQP-2025-26-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-SQP-2025-26-30A",
+    "source": "sqp",
+    "session": "2025-26",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Basic concepts of immunology",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The graph below shows the Antibody concentration in young calves. Study the graph and answer the questions that follow:\nA. What do you think is the difference between passive and active immunity in this case? (1)\nB. What kind of immunity will be observed when a vaccine is administered to the calf and why? (2)\nC. What kind of trend does passive immunity show and why? (1)",
+    "solutionSteps": [
+     "[1 mark] A. Passive immunity: ready-made antibodies from colostrum, transient, no memory cells. Active immunity: antibodies made by the calf's own immune system, with a lag phase, memory based and long lasting.",
+     "[1 mark] B. Active immunity: the vaccine contains a weakened or inactivated pathogen, harmless but recognised as foreign, so the calf's lymphocytes produce specific antibodies.",
+     "[1 mark] Memory cells are also formed, which give long-term protection on a later exposure to the pathogen.",
+     "[1 mark] C. It peaks at day 1 and then declines, as the received antibodies are used up and there is no memory."
+    ],
+    "finalAnswer": "A. Passive: ready-made antibodies, short-lived; active: own antibodies, with memory. B. Active immunity. C. Peaks at day 1, then declines.",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets a graph",
+    "figure": "graph of antibody concentration against time: passive immunity (colostrum) peaks at 1 day and falls; active immunity (immune system) rises after 14 days; a high risk period is marked between them"
+   },
+   {
+    "id": "C12B-SQP-2025-26-30B",
+    "source": "sqp",
+    "session": "2025-26",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Basic concepts of immunology",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The graph below shows the Antibody concentration in young calves. Study the graph and answer the questions that follow:\nA. What do you think is the difference between passive and active immunity in this case? (1)\nB. What kind of immunity will be observed when a vaccine is administered to the calf and why? (2)\nC. Why does active immunity start after 14 days as per the above graph?",
+    "solutionSteps": [
+     "[1 mark] A. Passive immunity: ready-made antibodies from colostrum, transient, no memory cells. Active immunity: antibodies made by the calf's own immune system, with a lag phase, memory based and long lasting.",
+     "[1 mark] B. Active immunity: the vaccine contains a weakened or inactivated pathogen, harmless but recognised as foreign, so the calf's lymphocytes produce specific antibodies.",
+     "[1 mark] Memory cells are also formed, which give long-term protection on a later exposure to the pathogen.",
+     "[1 mark] C. Active immunity is slow and takes time to give its full effective response."
+    ],
+    "finalAnswer": "A. Passive: ready-made antibodies, short-lived; active: own antibodies, with memory. B. Active immunity. C. The active response is slow.",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets a graph",
+    "figure": "graph of antibody concentration against time: passive immunity (colostrum) peaks at 1 day and falls; active immunity (immune system) rises after 14 days; a high risk period is marked between them"
+   }
+  ]
+ }
+]

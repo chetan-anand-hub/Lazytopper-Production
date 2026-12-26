@@ -795,7 +795,7 @@
   "figurePage": 17
  },
  {
-  "id": "C12B-PYQ-2026-57-1-1-29",
+  "id": "C12B-PYQ-2026-57-1-1-29A",
   "source": "board",
   "session": "2026",
   "qNo": "Q29",
@@ -807,20 +807,45 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "The diagram below shows the distribution of two barnacle species, Chthamalus and Balanus on a rocky sea shore. When Balanus is experimentally removed, Chthamalus expands its range in lower intertidal zone.\n(a) Identify and define the ecological phenomenon demonstrated by this observation.\nOR\n(a) State the principle that explains the elimination of one species.\n(b) Two different species can compete for the same resource. Give another example of it.\n(c) How do species avoid competition in nature? Explain with an example.",
+  "questionText": "The diagram below shows the distribution of two barnacle species, Chthamalus and Balanus on a rocky sea shore. When Balanus is experimentally removed, Chthamalus expands its range in lower intertidal zone.\n(a) Identify and define the ecological phenomenon demonstrated by this observation.\n(b) Two different species can compete for the same resource. Give another example of it.\n(c) How do species avoid competition in nature? Explain with an example.",
   "isCompetencyBased": true,
   "competencyReason": "Passage and figure on barnacle zonation with application questions",
   "solutionSteps": [
-   "[1 mark] (a) Competitive release (½): a species whose distribution is restricted to a small geographical area because of a competitively superior species expands its distributional range when the superior competitor is removed (½). OR (a) Gause's competitive exclusion principle: two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one is eventually eliminated (1).",
+   "[1 mark] (a) Competitive release (½): a species whose distribution is restricted to a small geographical area because of a competitively superior species expands its distributional range when the superior competitor is removed (½).",
    "[1 mark] (b) In shallow South American lakes, visiting flamingos and resident fishes compete for their common food, zooplankton (or any other correct example).",
    "[2 marks] (c) By resource partitioning (1): species choose different times for feeding or different foraging patterns, e.g. five closely related species of warblers avoid competition and co-exist due to behavioural differences in their foraging activities (1)."
   ],
-  "finalAnswer": "(a) Competitive release / Gause's competitive exclusion principle. (b) Flamingos and fishes competing for zooplankton. (c) Resource partitioning, e.g. warblers.",
+  "finalAnswer": "(a) Competitive release. (b) Flamingos and fishes competing for zooplankton. (c) Resource partitioning, e.g. warblers.",
   "figure": "rocky shore showing Balanus balanoides and Chthamalus stellatus across upper, middle and lower intertidal zones, with a note for each zone (desiccation, competition, predation)",
   "figurePage": 19
  },
  {
-  "id": "C12B-PYQ-2026-57-1-1-30",
+  "id": "C12B-PYQ-2026-57-1-1-29B",
+  "source": "board",
+  "session": "2026",
+  "qNo": "Q29",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population interactions: competition",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The diagram below shows the distribution of two barnacle species, Chthamalus and Balanus on a rocky sea shore. When Balanus is experimentally removed, Chthamalus expands its range in lower intertidal zone.\n(a) State the principle that explains the elimination of one species.\n(b) Two different species can compete for the same resource. Give another example of it.\n(c) How do species avoid competition in nature? Explain with an example.",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage and figure on barnacle zonation with application questions",
+  "solutionSteps": [
+   "[1 mark] (a) Gause's competitive exclusion principle: two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one is eventually eliminated (1).",
+   "[1 mark] (b) In shallow South American lakes, visiting flamingos and resident fishes compete for their common food, zooplankton (or any other correct example).",
+   "[2 marks] (c) By resource partitioning (1): species choose different times for feeding or different foraging patterns, e.g. five closely related species of warblers avoid competition and co-exist due to behavioural differences in their foraging activities (1)."
+  ],
+  "finalAnswer": "(a) Gause's competitive exclusion principle. (b) Flamingos and fishes competing for zooplankton. (c) Resource partitioning, e.g. warblers.",
+  "figure": "rocky shore showing Balanus balanoides and Chthamalus stellatus across upper, middle and lower intertidal zones, with a note for each zone (desiccation, competition, predation)",
+  "figurePage": 19
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-30A",
   "source": "board",
   "session": "2026",
   "qNo": "Q30",
@@ -832,16 +857,42 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "A student performed some crosses in plants and represented the result in the form of bar graphs as shown below. Each graph displays the phenotypic proportion of the progeny. Study the graphs and answer the questions :\n(a) What can you infer about the genotype of parents in crosses I and II?\nOR\n(a) Which genetic cross is represented by these crosses?\n(b) Looking at bar graph of cross III, identify the type of cross performed and its importance in genetics.\n(c) What conclusion can you draw from the results of bar graphs of crosses I and II? Name the genetic principle illustrated.",
+  "questionText": "A student performed some crosses in plants and represented the result in the form of bar graphs as shown below. Each graph displays the phenotypic proportion of the progeny. Study the graphs and answer the questions :\n(a) What can you infer about the genotype of parents in crosses I and II?\n(b) Looking at bar graph of cross III, identify the type of cross performed and its importance in genetics.\n(c) What conclusion can you draw from the results of bar graphs of crosses I and II? Name the genetic principle illustrated.",
   "isCompetencyBased": true,
   "competencyReason": "Reads bar graphs of three crosses and infers genotypes",
   "solutionSteps": [
-   "[1 mark] (a) Cross I: parents TT and tt, or TT and Tt, or TT and TT (½). Cross II: Tt and Tt (½). OR (a) A monohybrid cross.",
+   "[1 mark] (a) Cross I: parents TT and tt, or TT and Tt, or TT and TT (½). Cross II: Tt and Tt (½).",
    "[1 mark] (b) Test cross.",
    "[1 mark] (b) It is done to find the genotype of an organism showing the dominant phenotype.",
    "[1 mark] (c) The tall trait is dominant over the dwarf trait (½). Genetic principle: law of dominance (½)."
   ],
   "finalAnswer": "(a) I: TT × tt (all tall); II: Tt × Tt. (b) Test cross, to find the genotype of a dominant-phenotype plant. (c) Tall is dominant: law of dominance.",
+  "figure": "bar graph of number of tall and dwarf plants in three crosses: I tall 500; II tall 375, dwarf 125; III tall 250, dwarf 250",
+  "figurePage": 19
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-30B",
+  "source": "board",
+  "session": "2026",
+  "qNo": "Q30",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Mendelian inheritance",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A student performed some crosses in plants and represented the result in the form of bar graphs as shown below. Each graph displays the phenotypic proportion of the progeny. Study the graphs and answer the questions :\n(a) Which genetic cross is represented by these crosses?\n(b) Looking at bar graph of cross III, identify the type of cross performed and its importance in genetics.\n(c) What conclusion can you draw from the results of bar graphs of crosses I and II? Name the genetic principle illustrated.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads bar graphs of three crosses and infers genotypes",
+  "solutionSteps": [
+   "[1 mark] (a) A monohybrid cross.",
+   "[1 mark] (b) Test cross.",
+   "[1 mark] (b) It is done to find the genotype of an organism showing the dominant phenotype.",
+   "[1 mark] (c) The tall trait is dominant over the dwarf trait (½). Genetic principle: law of dominance (½)."
+  ],
+  "finalAnswer": "(a) Monohybrid cross. (b) Test cross, to find the genotype of a dominant-phenotype plant. (c) Tall is dominant: law of dominance.",
   "figure": "bar graph of number of tall and dwarf plants in three crosses: I tall 500; II tall 375, dwarf 125; III tall 250, dwarf 250",
   "figurePage": 19
  },

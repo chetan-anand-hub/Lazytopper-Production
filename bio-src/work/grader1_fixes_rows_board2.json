@@ -1,0 +1,92 @@
+[
+ {
+  "id": "C12B-PYQ-2024-57-5-1-26",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] (b) Diagram: replication fork with template strands, continuous and discontinuous synthesis, polarity marked.",
+  "to": "[½ mark] (b) Diagram: replication fork with template strands, continuous and discontinuous synthesis, polarity marked (no mark if the polarity is not shown correctly)."
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-24",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Diagram: replication fork with template strands, continuous and discontinuous synthesis, newly synthesised strands and 5′, 3′ polarity (any two correct labels).",
+  "to": "[1 mark] Diagram: replication fork with template strands, continuous and discontinuous synthesis, newly synthesised strands and 5′, 3′ polarity (any two correct labels, ½ each; continuous and discontinuous synthesis earn marks only when the polarity is correct)."
+ },
+ {
+  "id": "C12B-PYQ-2024-COMPTT-57-S-1-23",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] (a) Parents ii × IᴬIᴮ. Offspring 1 may be blood group A, genotype Iᴬi.",
+  "to": "[½ mark] (a) Parents ii × IᴬIᴮ. Offspring 1 may be blood group A, genotype Iᴬi. (Each ½ needs the blood group together with its genotype.)"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-1-25",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Emasculation: removal of the anthers from the flower bud before they dehisce.",
+  "to": "[1 mark] Emasculation: removal of the anthers from the flower bud before they dehisce (½ if only the name is given)."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-1-25",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] Bagging: covering the emasculated flower with a bag of suitable size to prevent contamination of the stigma with unwanted pollen.",
+  "to": "[1 mark] Bagging: covering the emasculated flower with a bag of suitable size to prevent contamination of the stigma with unwanted pollen (½ if only the name is given)."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-22",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] Functions of any two (½ each): vegetative cell has abundant food reserve for pollen germination / generative cell divides to give male gametes / exine protects / intine is involved in forming the pollen tube / germ pore is where the pollen tube emerges.",
+  "to": "[1 mark] Functions of any two correctly labelled parts, each with its own function (½ each): vegetative cell has abundant food reserve for pollen germination / generative cell divides to give male gametes / exine protects / intine is involved in forming the pollen tube / germ pore is where the pollen tube emerges."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-32B",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] Possible genotypes: TTVV, TtVV, TTVv, TtVv.",
+  "to": "[2 marks] Four possible genotypes: TTVV, TtVV, TTVv, TtVv (½ each)."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-32B",
+  "field": "solutionSteps[1]",
+  "from": "[1½ marks] Case I, TTVV selfed: gametes TV only; all offspring TTVV, all tall violet.",
+  "to": "[1 mark] Any three of the four selfings (½ genotypic ratio, ½ phenotypic ratio each). Case I, TTVV selfed: gametes TV only; all offspring TTVV, all tall violet."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-32B",
+  "field": "solutionSteps[2]",
+  "from": "[1½ marks] Case II, TtVV selfed (gametes TV, tV). Punnett rows: TV → TTVV, TtVV; tV → TtVV, ttVV. Phenotypes tall violet : dwarf violet = 3 : 1; genotypes TTVV : TtVV : ttVV = 1 : 2 : 1.",
+  "to": "[1 mark] Case II, TtVV selfed (gametes TV, tV). Punnett rows: TV → TTVV, TtVV; tV → TtVV, ttVV. Phenotypes tall violet : dwarf violet = 3 : 1; genotypes TTVV : TtVV : ttVV = 1 : 2 : 1."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-32B",
+  "field": "solutionSteps[3]",
+  "from": "[1½ marks] Case III, TtVv selfed (gametes TV, Tv, tV, tv). Punnett rows: TV → TTVV, TTVv, TtVV, TtVv; Tv → TTVv, TTvv, TtVv, Ttvv; tV → TtVV, TtVv, ttVV, ttVv; tv → TtVv, Ttvv, ttVv, ttvv. Phenotypes tall violet : dwarf violet : tall white : dwarf white = 9 : 3 : 3 : 1; genotypes TTVV : TTVv : TtVV : TtVv : TTvv : ttVV : ttVv : Ttvv : ttvv = 1 : 2 : 2 : 4 : 1 : 1 : 2 : 2 : 1. Case IV, TTVv selfed: TTVV : TTVv : TTvv = 1 : 2 : 1, tall violet : tall white = 3 : 1.",
+  "to": "[1 mark] Case III, TtVv selfed (gametes TV, Tv, tV, tv). Punnett rows: TV → TTVV, TTVv, TtVV, TtVv; Tv → TTVv, TTvv, TtVv, Ttvv; tV → TtVV, TtVv, ttVV, ttVv; tv → TtVv, Ttvv, ttVv, ttvv. Phenotypes tall violet : dwarf violet : tall white : dwarf white = 9 : 3 : 3 : 1; genotypes TTVV : TTVv : TtVV : TtVv : TTvv : ttVV : ttVv : Ttvv : ttvv = 1 : 2 : 2 : 4 : 1 : 1 : 2 : 2 : 1. Case IV, TTVv selfed: TTVV : TTVv : TTvv = 1 : 2 : 1, tall violet : tall white = 3 : 1."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-32B",
+  "field": "notes",
+  "from": "Official: any three self crosses shown and explained with genotypic and phenotypic ratios. The scheme's mark column is uneven (½ x4 for genotypes, then ½ marks), so the split over cases is ours.",
+  "to": "Official: (Any three self cross shown and explained with genotypic and phenotypic ratio); ½ x4 for the genotypes, then ½ + ½ per case."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-30",
+  "field": "keyNote",
+  "from": null,
+  "to": "Official CBSE key differs: for (b) the scheme says \"Award 2 marks to each student\" and prints no answer: the part is faulty as printed, so the question is for practice only"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-31",
+  "field": "pinEligible",
+  "from": null,
+  "to": false
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-31",
+  "field": "pinNote",
+  "from": null,
+  "to": "key-doubtful"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-31",
+  "field": "keyNote",
+  "from": null,
+  "to": "Official CBSE key differs: for (iv) the scheme says \"1 mark to be awarded if attempted\" and prints no answer, so the question is for practice only"
+ }
+]

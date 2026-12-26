@@ -775,7 +775,7 @@
   "finalAnswer": "Ex situ; cryopreservation and seed banks; botanical gardens."
  },
  {
-  "id": "C12B-PYQ-2026-57-4-1-29",
+  "id": "C12B-PYQ-2026-57-4-1-29A",
   "source": "board",
   "session": "2026",
   "qNo": "Q29",
@@ -787,19 +787,43 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Read the following passage and answer the questions that follow :\nGene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify.\n(b) (i) How are the structural genes activated in the lac operon in E. coli?\nOR\n(b) (ii) Why is the regulation of operon called negative regulation?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
+  "questionText": "Read the following passage and answer the questions that follow :\nGene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify.\n(b) How are the structural genes activated in the lac operon in E. coli?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
   "isCompetencyBased": true,
   "competencyReason": "Passage on the lac operon",
   "solutionSteps": [
    "[1 mark] (a) A very low level of expression is necessary for lactose to enter the cell.",
-   "[1 mark] (b)(i) In the presence of lactose the repressor is inactivated by interaction with the inducer, which allows RNA polymerase access to the promoter, and transcription proceeds. OR (b)(ii) It is called negative regulation because the operon is switched off in the absence of the inducer, when transcription is prevented by the repressor.",
+   "[1 mark] (b) In the presence of lactose the repressor is inactivated by interaction with the inducer, which allows RNA polymerase access to the promoter, and transcription proceeds.",
    "[1 mark] (c) In the absence of the inducer the repressor binds to the operator and prevents transcription of the structural genes.",
    "[1 mark] (c) When the inducer (lactose) is present it prevents the repressor from binding to the operator; hence regulation is at the transcriptional level."
   ],
-  "finalAnswer": "(a) Needed for lactose entry. (b) Inducer inactivates the repressor / negative control by a repressor. (c) Control is exerted on transcription."
+  "finalAnswer": "(a) Needed for lactose entry. (b) The inducer inactivates the repressor. (c) Control is exerted on transcription."
  },
  {
-  "id": "C12B-PYQ-2026-57-4-1-30",
+  "id": "C12B-PYQ-2026-57-4-1-29B",
+  "source": "board",
+  "session": "2026",
+  "qNo": "Q29",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Gene expression and regulation: lac operon",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Read the following passage and answer the questions that follow :\nGene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify.\n(b) Why is the regulation of operon called negative regulation?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage on the lac operon",
+  "solutionSteps": [
+   "[1 mark] (a) A very low level of expression is necessary for lactose to enter the cell.",
+   "[1 mark] (b) It is called negative regulation because the operon is switched off in the absence of the inducer, when transcription is prevented by the repressor.",
+   "[1 mark] (c) In the absence of the inducer the repressor binds to the operator and prevents transcription of the structural genes.",
+   "[1 mark] (c) When the inducer (lactose) is present it prevents the repressor from binding to the operator; hence regulation is at the transcriptional level."
+  ],
+  "finalAnswer": "(a) Needed for lactose entry. (b) The repressor switches the operon off. (c) Control is exerted on transcription."
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-30A",
   "source": "board",
   "session": "2026",
   "qNo": "Q30",
@@ -811,15 +835,38 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Read the following passage and answer the questions that follow :\nImmunity in our body is of two types (i) Innate immunity, and (ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) (i) Name any two barriers present in our body that provide innate immunity.\nOR\n(b) (ii) The organ transplants (grafts) are often rejected if not taken from suitable compatible persons. Mention the characteristic of our immune system that is responsible for the rejection.\n(c) How is active immunity different from passive immunity? Write any two differences.",
+  "questionText": "Read the following passage and answer the questions that follow :\nImmunity in our body is of two types (i) Innate immunity, and (ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) Name any two barriers present in our body that provide innate immunity.\n(c) How is active immunity different from passive immunity? Write any two differences.",
   "isCompetencyBased": true,
   "competencyReason": "Passage on immunity",
   "solutionSteps": [
    "[1 mark] (a) B-lymphocytes (B cells) (½) and T-lymphocytes (T cells) (½).",
-   "[1 mark] (b)(i) Any two barriers (½ each): physical / physiological / cellular / cytokine barriers. OR (b)(ii) The immune system can distinguish between self and non-self cells or tissues.",
+   "[1 mark] (b) Any two barriers (½ each): physical / physiological / cellular / cytokine barriers.",
    "[2 marks] (c) Any two differences (1 each): in active immunity antibodies are produced in our body in response to an antigen, in passive immunity preformed antibodies are injected / active is slow to give its full response, passive is quick / active lasts longer, passive for a shorter period / memory cells are formed in active and not in passive immunity."
   ],
-  "finalAnswer": "(a) B and T cells. (b) Physical and cellular barriers / self versus non-self recognition. (c) Active: own antibodies, slow, lasting; passive: ready-made, quick, short."
+  "finalAnswer": "(a) B and T cells. (b) Physical and cellular barriers. (c) Active: own antibodies, slow, lasting; passive: ready-made, quick, short."
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-30B",
+  "source": "board",
+  "session": "2026",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Read the following passage and answer the questions that follow :\nImmunity in our body is of two types (i) Innate immunity, and (ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) The organ transplants (grafts) are often rejected if not taken from suitable compatible persons. Mention the characteristic of our immune system that is responsible for the rejection.\n(c) How is active immunity different from passive immunity? Write any two differences.",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage on immunity",
+  "solutionSteps": [
+   "[1 mark] (a) B-lymphocytes (B cells) (½) and T-lymphocytes (T cells) (½).",
+   "[1 mark] (b) The immune system can distinguish between self and non-self cells or tissues.",
+   "[2 marks] (c) Any two differences (1 each): in active immunity antibodies are produced in our body in response to an antigen, in passive immunity preformed antibodies are injected / active is slow to give its full response, passive is quick / active lasts longer, passive for a shorter period / memory cells are formed in active and not in passive immunity."
+  ],
+  "finalAnswer": "(a) B and T cells. (b) Self versus non-self recognition. (c) Active: own antibodies, slow, lasting; passive: ready-made, quick, short."
  },
  {
   "id": "C12B-PYQ-2026-57-4-1-31",

@@ -797,7 +797,7 @@
   "notes": "Green revolution is mentioned in NCERT Ch 10 as background to biotechnology in agriculture."
  },
  {
-  "id": "C12B-PYQ-2025-57-4-1-29",
+  "id": "C12B-PYQ-2025-57-4-1-29A",
   "source": "board",
   "session": "2025",
   "qNo": "Q29",
@@ -809,19 +809,43 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the questions that follow.\nThe most convincing evidence to trace evolutionary relationships between humans and different groups of animals come from the basic similarities seen at the molecular level. Study the table given below that depicts the number of amino acid differences between the haemoglobin polypeptide of few animals with that of humans and answer the questions that follow.\nS.No. | Animal | No. of amino acid differences in haemoglobin with that of humans\n1. | Macaque | 08\n2. | Dog | 32\n3. | Bird | 45\n4. | Frog | 67\n5. | Lamprey | 125\n(a) To which category of evolution (Divergent or Convergent) do the following evolutionary relationships belong to :\n(i) Humans and Macaque\n(ii) Humans and Frog\n(b) What do the biochemical similarities in haemoglobin suggest about the evolutionary relationship between humans, frog and lamprey?\n(c) (i) Which one of the two – lampreys’ or macaques’ evolution is more closely related to humans and why?\nOR\n(c) (ii) Which one of the two – frogs’ or dogs’ evolution is more closely related to humans and why?",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe most convincing evidence to trace evolutionary relationships between humans and different groups of animals come from the basic similarities seen at the molecular level. Study the table given below that depicts the number of amino acid differences between the haemoglobin polypeptide of few animals with that of humans and answer the questions that follow.\nS.No. | Animal | No. of amino acid differences in haemoglobin with that of humans\n1. | Macaque | 08\n2. | Dog | 32\n3. | Bird | 45\n4. | Frog | 67\n5. | Lamprey | 125\n(a) To which category of evolution (Divergent or Convergent) do the following evolutionary relationships belong to :\n(i) Humans and Macaque\n(ii) Humans and Frog\n(b) What do the biochemical similarities in haemoglobin suggest about the evolutionary relationship between humans, frog and lamprey?\n(c) Which one of the two – lampreys’ or macaques’ evolution is more closely related to humans and why?",
   "isCompetencyBased": true,
   "competencyReason": "Interprets a table of haemoglobin differences",
   "solutionSteps": [
    "[½ mark] (a)(i) Humans and macaque: divergent evolution.",
    "[½ mark] (a)(ii) Humans and frog: divergent evolution.",
    "[1 mark] (b) The biochemical similarities in haemoglobin suggest common ancestry.",
-   "[2 marks] (c)(i) Macaque is more closely related to humans than lamprey (1), because it has fewer amino acid differences / more biochemical similarity in haemoglobin (1). OR (c)(ii) Dog is more closely related to humans than frog (1), because it has fewer amino acid differences (1)."
+   "[2 marks] (c) Macaque is more closely related to humans than lamprey (1), because it has fewer amino acid differences / more biochemical similarity in haemoglobin (1)."
   ],
-  "finalAnswer": "(a) Divergent. (b) Common ancestry. (c) Macaque / dog, fewer differences."
+  "finalAnswer": "(a) Divergent. (b) Common ancestry. (c) Macaque, fewer differences."
  },
  {
-  "id": "C12B-PYQ-2025-57-4-1-30",
+  "id": "C12B-PYQ-2025-57-4-1-29B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q29",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe most convincing evidence to trace evolutionary relationships between humans and different groups of animals come from the basic similarities seen at the molecular level. Study the table given below that depicts the number of amino acid differences between the haemoglobin polypeptide of few animals with that of humans and answer the questions that follow.\nS.No. | Animal | No. of amino acid differences in haemoglobin with that of humans\n1. | Macaque | 08\n2. | Dog | 32\n3. | Bird | 45\n4. | Frog | 67\n5. | Lamprey | 125\n(a) To which category of evolution (Divergent or Convergent) do the following evolutionary relationships belong to :\n(i) Humans and Macaque\n(ii) Humans and Frog\n(b) What do the biochemical similarities in haemoglobin suggest about the evolutionary relationship between humans, frog and lamprey?\n(c) Which one of the two – frogs’ or dogs’ evolution is more closely related to humans and why?",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a table of haemoglobin differences",
+  "solutionSteps": [
+   "[½ mark] (a)(i) Humans and macaque: divergent evolution.",
+   "[½ mark] (a)(ii) Humans and frog: divergent evolution.",
+   "[1 mark] (b) The biochemical similarities in haemoglobin suggest common ancestry.",
+   "[2 marks] (c) Dog is more closely related to humans than frog (1), because it has fewer amino acid differences (1)."
+  ],
+  "finalAnswer": "(a) Divergent. (b) Common ancestry. (c) Dog, fewer differences."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-30A",
   "source": "board",
   "session": "2025",
   "qNo": "Q30",
@@ -833,15 +857,38 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Read the following passage and answer the questions that follow. Deaths related to the use of drugs were estimated at about 5,00,000 in 2019, 17·5 percent more than in 2009. Liver diseases attributed to Hepatitis B are a major cause of drug-related deaths, according to UNODC, accounting for more than half of the total number of deaths attributed to the use of drugs. Drug overdoses account for a quarter of drug-related deaths. Opioids contribute to account for the most severe drug-related harm, including fatal overdoses, when used non-medically. At the global level, two-third of direct drug-related deaths are due to opioids, and in some sub-regions the proportion can be as high as three-quarters of such deaths.\n(a) Why are people taking opioids more prone to liver diseases attributed to Hepatitis B?\n(b) What is meant by direct drug-related disease?\n(c) (i) What is the scientific name of the plant from which the opioids are derived and from which part of the plant is it extracted?\nOR\n(c) (ii) State two common warning signs of drug abuse among the youth.",
+  "questionText": "Read the following passage and answer the questions that follow. Deaths related to the use of drugs were estimated at about 5,00,000 in 2019, 17·5 percent more than in 2009. Liver diseases attributed to Hepatitis B are a major cause of drug-related deaths, according to UNODC, accounting for more than half of the total number of deaths attributed to the use of drugs. Drug overdoses account for a quarter of drug-related deaths. Opioids contribute to account for the most severe drug-related harm, including fatal overdoses, when used non-medically. At the global level, two-third of direct drug-related deaths are due to opioids, and in some sub-regions the proportion can be as high as three-quarters of such deaths.\n(a) Why are people taking opioids more prone to liver diseases attributed to Hepatitis B?\n(b) What is meant by direct drug-related disease?\n(c) What is the scientific name of the plant from which the opioids are derived and from which part of the plant is it extracted?",
   "isCompetencyBased": true,
   "competencyReason": "Passage with data on drug related deaths",
   "solutionSteps": [
    "[1 mark] (a) Opioids are generally taken intravenously, and use of contaminated needles or injections increases the chance of hepatitis B (liver disease).",
    "[1 mark] (b) Direct drug-related diseases are those caused by overdose of the drug, such as fatal overdoses of opioids.",
-   "[2 marks] (c)(i) Papaver somniferum (1); latex (1). OR (c)(ii) Any two warning signs (1 each): drop in academic performance, unexplained absence from school or college, lack of interest in personal hygiene, withdrawal and isolation, depression, fatigue, aggressive and rebellious behaviour, deteriorating relationships, loss of interest in hobbies, changes in sleeping and eating habits, fluctuations in weight or appetite, stealing."
+   "[2 marks] (c) Papaver somniferum (1); latex (1)."
   ],
-  "finalAnswer": "Shared needles spread hepatitis B; overdose diseases; latex of Papaver somniferum."
+  "finalAnswer": "(a) Shared needles spread hepatitis B. (b) Diseases caused by overdose. (c) Papaver somniferum; latex."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-30B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Read the following passage and answer the questions that follow. Deaths related to the use of drugs were estimated at about 5,00,000 in 2019, 17·5 percent more than in 2009. Liver diseases attributed to Hepatitis B are a major cause of drug-related deaths, according to UNODC, accounting for more than half of the total number of deaths attributed to the use of drugs. Drug overdoses account for a quarter of drug-related deaths. Opioids contribute to account for the most severe drug-related harm, including fatal overdoses, when used non-medically. At the global level, two-third of direct drug-related deaths are due to opioids, and in some sub-regions the proportion can be as high as three-quarters of such deaths.\n(a) Why are people taking opioids more prone to liver diseases attributed to Hepatitis B?\n(b) What is meant by direct drug-related disease?\n(c) State two common warning signs of drug abuse among the youth.",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage with data on drug related deaths",
+  "solutionSteps": [
+   "[1 mark] (a) Opioids are generally taken intravenously, and use of contaminated needles or injections increases the chance of hepatitis B (liver disease).",
+   "[1 mark] (b) Direct drug-related diseases are those caused by overdose of the drug, such as fatal overdoses of opioids.",
+   "[2 marks] (c) Any two warning signs (1 each): drop in academic performance, unexplained absence from school or college, lack of interest in personal hygiene, withdrawal and isolation, depression, fatigue, aggressive and rebellious behaviour, deteriorating relationships, loss of interest in hobbies, changes in sleeping and eating habits, fluctuations in weight or appetite, stealing."
+  ],
+  "finalAnswer": "(a) Shared needles spread hepatitis B. (b) Diseases caused by overdose. (c) Any two warning signs, such as a drop in academic performance and withdrawal."
  },
  {
   "id": "C12B-PYQ-2025-57-4-1-31",

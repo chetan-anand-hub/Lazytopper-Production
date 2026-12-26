@@ -1,0 +1,233 @@
+[
+ {
+  "id": "C12B-PYQ-2023-57-5-2-02",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q2",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Select the pathogen mismatched with the symptoms of disease caused by it from the list given below :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Entamoeba histolytica : Constipation, abdominal pain.",
+   "Epidermophyton : Dry scaly lesions on nail.",
+   "Wuchereria bancrofti : Chronic inflammation of lymphatic vessels of lower limb.",
+   "Haemophilus influenzae : Blockage of the intestinal passage."
+  ],
+  "answer": "D",
+  "finalAnswer": "Haemophilus influenzae : Blockage of the intestinal passage.",
+  "solutionSteps": [
+   "[1 mark] Haemophilus influenzae causes pneumonia, which affects the alveoli of the lungs, not a blockage of the intestine. (authored)"
+  ],
+  "notes": "Same printed question as C12B-PYQ-2023-57-5-1-06; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-04",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q4",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of endosperm and embryo",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Select the option that shows the correctly identified ‘U’, ‘X’, ‘Y’ and ‘Z’ in a developing dicot embryo.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "X – Plumule (2n), Y – Suspensor (n), Z – Cotyledon (2n), U – Radicle (2n).",
+   "X – Plumule (2n), Y – Suspensor (2n), Z – Radicle (2n), U – Cotyledon (2n).",
+   "X – Suspensor (2n), Y – Cotyledon (2n), Z – Radicle (2n), U – Plumule (2n).",
+   "X – Cotyledon (2n), Y – Radicle (n), Z – Plumule (n), U – Suspensor (n)."
+  ],
+  "answer": "C",
+  "finalAnswer": "X – Suspensor (2n), Y – Cotyledon (2n), Z – Radicle (2n), U – Plumule (2n).",
+  "solutionSteps": [
+   "[1 mark] X is the suspensor, Y a cotyledon, Z the radicle and U the plumule; all are diploid. (authored)"
+  ],
+  "figure": "a developing dicot embryo with parts labelled U, X, Y and Z",
+  "figurePage": 5,
+  "notes": "Same printed question as C12B-PYQ-2023-57-5-1-12; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-06",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q6",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Human evolution",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "At which stage during evolution did human use hides to protect their bodies and buried their dead ?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Homo habilis",
+   "Neanderthal man",
+   "Java man",
+   "Homo erectus"
+  ],
+  "answer": "B",
+  "finalAnswer": "Neanderthal man",
+  "solutionSteps": [
+   "[1 mark] Neanderthal man used hides to protect the body and buried the dead. (authored)"
+  ],
+  "notes": "Same printed question as C12B-PYQ-2023-57-5-1-01; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-09",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q9",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population attributes: birth rate, death rate and age distribution",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Important attributes belonging to a population but not to an individual are :\n(i) Birth rate and death rate\n(ii) Male and female\n(iii) Birth and death\n(iv) Sex-ratio\nSelect the correct option from the given options :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "(i) only",
+   "(ii) only",
+   "(ii) and (iii)",
+   "(i) and (iv)"
+  ],
+  "answer": "D",
+  "finalAnswer": "(i) and (iv)",
+  "solutionSteps": [
+   "[1 mark] An individual is born, dies and is male or female; only a population has birth and death rates and a sex ratio. (authored)"
+  ],
+  "notes": "Same printed question as C12B-PYQ-2023-57-5-1-11; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-11",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q11",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Restriction enzymes",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Given below is the restriction site of a restriction endonuclease Pst-I and the cleavage sites on a DNA molecule.\n5′ C–T–G–C–A ↓ G 3′\n3′ G ↑ A–C–G–T–C 5′\nChoose the option that gives the correct resultant fragments by the action of the enzyme Pst-I.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies a restriction site to predict fragments",
+  "options": [
+   "5′ C–T–G … C–A–G 3′ / 3′ G–A–C–G–T … C 5′",
+   "5′ C–T … G–C–A–G 3′ / 3′ G–A–G–C … T–C 5′",
+   "5′ C–T–G–C … A–G 3′ / 3′ G–A–C–G … T–C 5′",
+   "5′ C–T–G–C–A … G 3′ / 3′ G … A–C–G–T–C 5′"
+  ],
+  "answer": "D",
+  "finalAnswer": "5′ C–T–G–C–A … G 3′ / 3′ G … A–C–G–T–C 5′",
+  "solutionSteps": [
+   "[1 mark] Pst-I cuts between A and G on each strand, giving 5′ CTGCA and G 3′ on the top strand and 3′ G and ACGTC 5′ on the bottom strand. (authored)"
+  ],
+  "notes": "In each option the two fragments are written with \"…\" marking the gap printed between them, and \"/\" separating the two strands. Same printed question as C12B-PYQ-2023-57-5-1-08; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-13",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q13",
+  "chapter": "Chapter-12: Ecosystem",
+  "subtopic": "Decomposition",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "AR",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A) : Decomposition process is slower if detritus is rich in lignin and cutin.\nReason (R) : Decomposition is largely an oxygen requiring process.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false, but Reason (R) is true."
+  ],
+  "answer": "B",
+  "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+  "solutionSteps": [
+   "[1 mark] Both statements are true, but the need for oxygen does not explain why lignin-rich detritus decomposes slowly. (authored)"
+  ],
+  "notes": "Same printed question as C12B-PYQ-2023-57-5-1-15; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-33",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q33",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Development of male and female gametophytes",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Explain the monosporic development of embryo sac in the ovule of an angiosperm.\n(ii) Draw a diagram of the mature embryo sac of an angiospermic ovule and label any four parts in it.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Meiosis, one functional megaspore, three free nuclear mitoses, 7-celled 8-nucleate embryo sac",
+  "solutionSteps": [
+   "[½ mark] (i) The diploid megaspore mother cell undergoes meiosis.",
+   "[½ mark] (i) A tetrad of four haploid megaspores is formed.",
+   "[½ mark] (i) Three degenerate and one remains functional.",
+   "[½ mark] (i) Its nucleus divides by mitosis three times as free nuclear divisions, giving the 8-nucleate stage.",
+   "[½ mark] (i) Cell walls are then laid down.",
+   "[½ mark] (i) The mature embryo sac is 7-celled and 8-nucleate.",
+   "[2 marks] (ii) Diagram: mature embryo sac, any four labels of antipodals, polar nuclei, central cell, egg, synergids, chalazal end, micropylar end (½ each)."
+  ],
+  "solutionFigure": "Mature embryo sac (NCERT Class 12 Biology, Ch 1): antipodals at the chalazal end, central cell with two polar nuclei, egg and synergids at the micropylar end.",
+  "notes": "Same printed question as C12B-PYQ-2023-57-5-1-31; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-2-33B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q33 OR",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Pregnancy and placenta formation",
+  "inSyllabus2026_27": true,
+  "section": "E",
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(i) Explain the formation of placenta after the implantation in a human female.\n(ii) Draw a diagram showing human foetus within the uterus and label any four parts in it.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "Chorionic villi interdigitate with uterine tissue to form the placenta",
+  "solutionSteps": [
+   "[1 mark] (i) After implantation, finger-like projections, the chorionic villi, appear on the trophoblast.",
+   "[1 mark] (i) The villi are surrounded by uterine tissue and maternal blood.",
+   "[1 mark] (i) The villi and uterine tissue interdigitate to form the placenta, a structural and functional unit between the embryo and the mother.",
+   "[2 marks] (ii) Diagram: foetus within the uterus, any four labels of placental villi, cavity of uterus, umbilical cord with its vessels, yolk sac, embryo, plug of mucus in cervix (½ each)."
+  ],
+  "solutionFigure": "The human foetus within the uterus (NCERT Class 12 Biology, Ch 2): placental villi, cavity of uterus, umbilical cord, yolk sac, embryo, plug of mucus in cervix.",
+  "notes": "Same printed question as C12B-PYQ-2023-57-5-1-31B; answer, marking points and tags carried from that row (the official scheme of that set); this set's own scheme was not re-read."
+ }
+]

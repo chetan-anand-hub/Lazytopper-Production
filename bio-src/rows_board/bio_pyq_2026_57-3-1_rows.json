@@ -801,7 +801,7 @@
   "finalAnswer": "His dihybrid F₂ deviated from 9:3:3:1, which he explained by linkage and recombination."
  },
  {
-  "id": "C12B-PYQ-2026-57-3-1-29",
+  "id": "C12B-PYQ-2026-57-3-1-29A",
   "source": "board",
   "session": "2026",
   "qNo": "Q29",
@@ -813,22 +813,49 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) (i) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\nOR\n(a) (ii) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+  "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a graph of blood nicotine while smoking",
   "solutionSteps": [
-   "[1 mark] (a)(i) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes. OR (a)(ii) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.",
+   "[1 mark] (a) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes.",
    "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
    "[1 mark] (c) Nicotine is an alkaloid.",
    "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
   ],
-  "finalAnswer": "(a) 45 mg/cm³ peak / CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+  "finalAnswer": "(a) Peak of 45 mg/cm³. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
   "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
   "figurePage": 21,
   "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here."
  },
  {
-  "id": "C12B-PYQ-2026-57-3-1-30",
+  "id": "C12B-PYQ-2026-57-3-1-29B",
+  "source": "board",
+  "session": "2026",
+  "qNo": "Q29",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a graph of blood nicotine while smoking",
+  "solutionSteps": [
+   "[1 mark] (a) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.",
+   "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
+   "[1 mark] (c) Nicotine is an alkaloid.",
+   "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
+  ],
+  "finalAnswer": "(a) CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+  "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
+  "figurePage": 21,
+  "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here."
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-30A",
   "source": "board",
   "session": "2026",
   "qNo": "Q30",
@@ -840,16 +867,42 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the questions that follow :\nIndia is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) (i) Write two features of Biodiversity hotspots.\nOR\n(c) (ii) To which category do sacred groves belong and how do they help in bio-conservation?",
+  "questionText": "Read the following passage and answer the questions that follow :\nIndia is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) Write two features of Biodiversity hotspots.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a bar graph of species conserved by method",
   "solutionSteps": [
    "[1 mark] (a) Wildlife sanctuaries conserve the highest number of species (½); this is in situ conservation (½).",
    "[1 mark] (b) Zoological parks and botanical gardens are the opposite (ex situ) methods.",
    "[1 mark] (b) Any one difference: in situ conservation protects the whole ecosystem, and so biodiversity at all levels, in the natural habitat; ex situ conservation takes threatened animals or plants out of their natural habitat to special settings where they are protected and given special care.",
-   "[1 mark] (c)(i) Biodiversity hotspots have a high level of species richness and a high degree of endemism. OR (c)(ii) Sacred groves belong to in situ conservation: tracts of forest were set aside and all trees and wildlife within were venerated and given total protection."
+   "[1 mark] (c) Biodiversity hotspots have a high level of species richness and a high degree of endemism."
   ],
-  "finalAnswer": "(a) Wildlife sanctuaries, in situ. (b) Zoos and botanical gardens, ex situ. (c) Hotspots: high richness and endemism / sacred groves: in situ protection.",
+  "finalAnswer": "(a) Wildlife sanctuaries, in situ. (b) Zoos and botanical gardens, ex situ. (c) High species richness and endemism.",
+  "figure": "bar graph \"Species Conserved under Different Biodiversity Conservation Methods\": National Parks 1100, Wildlife Sanctuaries 2500, Biosphere Reserves 1200, Zoological Parks 990, Botanical Gardens 1100",
+  "figurePage": 23
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-30B",
+  "source": "board",
+  "session": "2026",
+  "qNo": "Q30",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the questions that follow :\nIndia is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) To which category do sacred groves belong and how do they help in bio-conservation?",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a bar graph of species conserved by method",
+  "solutionSteps": [
+   "[1 mark] (a) Wildlife sanctuaries conserve the highest number of species (½); this is in situ conservation (½).",
+   "[1 mark] (b) Zoological parks and botanical gardens are the opposite (ex situ) methods.",
+   "[1 mark] (b) Any one difference: in situ conservation protects the whole ecosystem, and so biodiversity at all levels, in the natural habitat; ex situ conservation takes threatened animals or plants out of their natural habitat to special settings where they are protected and given special care.",
+   "[1 mark] (c) Sacred groves belong to in situ conservation: tracts of forest were set aside and all trees and wildlife within were venerated and given total protection."
+  ],
+  "finalAnswer": "(a) Wildlife sanctuaries, in situ. (b) Zoos and botanical gardens, ex situ. (c) In situ conservation: total protection of the grove.",
   "figure": "bar graph \"Species Conserved under Different Biodiversity Conservation Methods\": National Parks 1100, Wildlife Sanctuaries 2500, Biosphere Reserves 1200, Zoological Parks 990, Botanical Gardens 1100",
   "figurePage": 23
  },

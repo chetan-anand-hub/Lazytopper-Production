@@ -818,7 +818,7 @@
   "solutionFigure": "NCERT Class 12 Biology, Chapter 11, figure of population growth curve."
  },
  {
-  "id": "C12B-PYQ-2025-57-2-1-29",
+  "id": "C12B-PYQ-2025-57-2-1-29A",
   "source": "board",
   "session": "2025",
   "qNo": "Q29",
@@ -830,18 +830,41 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Immunity in our body is of two types : (i) Innate immunity and (ii) acquired immunity. Innate immunity is a non-specific defence mechanism, whereas acquired immunity is pathogen-specific; it is called specific immunity too. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are different types of antibodies produced in our body : they are IgA, IgE, IgG and IgM. It shows primary response when it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same Antigen/Pathogen.\n(a) Name the two types of specialised cells which carry out the primary and secondary immune response.\n(b) Why is the antibody-mediated immunity also called as humoral immune response?\nAttempt either sub-part (c) or (d) :\n(c) The organ transplants are often rejected if not taken from suitable compatible persons.\n(i) Mention the characteristic of our immune system that is responsible for the graft rejection.\n(ii) Name the type of immune response and the cell involved in it.\nOR\n(d) How is active immunity different from passive immunity?",
+  "questionText": "Immunity in our body is of two types : (i) Innate immunity and (ii) acquired immunity. Innate immunity is a non-specific defence mechanism, whereas acquired immunity is pathogen-specific; it is called specific immunity too. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are different types of antibodies produced in our body : they are IgA, IgE, IgG and IgM. It shows primary response when it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same Antigen/Pathogen.\n(a) Name the two types of specialised cells which carry out the primary and secondary immune response.\n(b) Why is the antibody-mediated immunity also called as humoral immune response?\n(c) The organ transplants are often rejected if not taken from suitable compatible persons.\n(i) Mention the characteristic of our immune system that is responsible for the graft rejection.\n(ii) Name the type of immune response and the cell involved in it.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
    "[1 mark] (a) B-lymphocytes (½) and T-lymphocytes (½).",
    "[1 mark] (b) The antibodies are found in the blood, so it is called humoral immune response.",
-   "[2 marks] (c)(i) The ability to differentiate self from non-self (1). (ii) Cell-mediated immune response (½), by T-lymphocytes (½). OR (d) Active immunity: antibodies are produced in the body's own cells, and the response is slow (1); passive immunity: preformed antibodies are given, and the response is quick (1)."
+   "[2 marks] (c) (i) The ability to differentiate self from non-self (1). (ii) Cell-mediated immune response (½), by T-lymphocytes (½)."
   ],
-  "finalAnswer": "B and T cells; antibodies are in blood; self/non-self, cell-mediated T cells / active versus passive."
+  "finalAnswer": "(a) B and T cells. (b) Antibodies are in the blood. (c) (i) Self and non-self recognition. (ii) Cell-mediated, T-lymphocytes."
  },
  {
-  "id": "C12B-PYQ-2025-57-2-1-30",
+  "id": "C12B-PYQ-2025-57-2-1-29B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q29",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Basic concepts of immunology",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Immunity in our body is of two types : (i) Innate immunity and (ii) acquired immunity. Innate immunity is a non-specific defence mechanism, whereas acquired immunity is pathogen-specific; it is called specific immunity too. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are different types of antibodies produced in our body : they are IgA, IgE, IgG and IgM. It shows primary response when it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same Antigen/Pathogen.\n(a) Name the two types of specialised cells which carry out the primary and secondary immune response.\n(b) Why is the antibody-mediated immunity also called as humoral immune response?\n(c) How is active immunity different from passive immunity?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "solutionSteps": [
+   "[1 mark] (a) B-lymphocytes (½) and T-lymphocytes (½).",
+   "[1 mark] (b) The antibodies are found in the blood, so it is called humoral immune response.",
+   "[2 marks] (c) Active immunity: antibodies are produced in the body's own cells, and the response is slow (1); passive immunity: preformed antibodies are given, and the response is quick (1)."
+  ],
+  "finalAnswer": "(a) B and T cells. (b) Antibodies are in the blood. (c) Active: own antibodies, slow; passive: preformed antibodies, quick."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-1-30A",
   "source": "board",
   "session": "2025",
   "qNo": "Q30",
@@ -853,15 +876,40 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "The process of copying the genetic information from one strand of DNA into RNA is termed as transcription. The principle of complementarity of bases governs the process of transcription, also except that uracil comes in place of thymine.\nStudy the complete transcription unit given below and answer the following questions :\n(a) Name the main enzyme involved in the process of transcription.\n(b) Identify coding strand and template strand of DNA in the transcription unit.\nAttempt either sub-part (c) or (d) :\n(c) Identify (C) and (D) in the diagram, mention their significance in the process of transcription.\nOR\n(d) Describe the location of (C) and (D) in the transcription unit.",
+  "questionText": "The process of copying the genetic information from one strand of DNA into RNA is termed as transcription. The principle of complementarity of bases governs the process of transcription, also except that uracil comes in place of thymine.\nStudy the complete transcription unit given below and answer the following questions :\n(a) Name the main enzyme involved in the process of transcription.\n(b) Identify coding strand and template strand of DNA in the transcription unit.\n(c) Identify (C) and (D) in the diagram, mention their significance in the process of transcription.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a diagram of a transcription unit",
   "solutionSteps": [
    "[1 mark] (a) DNA-dependent RNA polymerase.",
    "[1 mark] (b) B is the coding strand (½); A is the template strand (½).",
-   "[2 marks] (c) C is the promoter, where RNA polymerase binds to start transcription (1); D is the terminator, where transcription ends (1). OR (d) C lies towards the 5′ end (upstream) of the coding strand (1); D lies towards its 3′ end (downstream) (1)."
+   "[2 marks] (c) C is the promoter, where RNA polymerase binds to start transcription (1); D is the terminator, where transcription ends (1)."
   ],
-  "finalAnswer": "RNA polymerase; B coding, A template; promoter upstream and terminator downstream.",
+  "finalAnswer": "(a) RNA polymerase. (b) B coding, A template. (c) C promoter (start), D terminator (end).",
+  "figure": "transcription unit with two DNA strands: the upper (A) running 3′ to 5′, the lower (B) 5′ to 3′, with regions C on the left and D on the right",
+  "figurePage": 19
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-1-30B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q30",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The process of copying the genetic information from one strand of DNA into RNA is termed as transcription. The principle of complementarity of bases governs the process of transcription, also except that uracil comes in place of thymine.\nStudy the complete transcription unit given below and answer the following questions :\n(a) Name the main enzyme involved in the process of transcription.\n(b) Identify coding strand and template strand of DNA in the transcription unit.\n(c) Describe the location of (C) and (D) in the transcription unit.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a diagram of a transcription unit",
+  "solutionSteps": [
+   "[1 mark] (a) DNA-dependent RNA polymerase.",
+   "[1 mark] (b) B is the coding strand (½); A is the template strand (½).",
+   "[2 marks] (c) C lies towards the 5′ end (upstream) of the coding strand (1); D lies towards its 3′ end (downstream) (1)."
+  ],
+  "finalAnswer": "(a) RNA polymerase. (b) B coding, A template. (c) C upstream (5′ end), D downstream (3′ end) of the coding strand.",
   "figure": "transcription unit with two DNA strands: the upper (A) running 3′ to 5′, the lower (B) 5′ to 3′, with regions C on the left and D on the right",
   "figurePage": 19
  },

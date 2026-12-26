@@ -806,7 +806,7 @@
   ]
  },
  {
-  "id": "C12B-PYQ-2026-COMPTT-57-7-1-29",
+  "id": "C12B-PYQ-2026-COMPTT-57-7-1-29A",
   "source": "comptt",
   "session": "2026",
   "qNo": "Q29",
@@ -818,22 +818,49 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the questions that follow :\nHaemophilia is a sex-linked recessive disease. Study the pedigree analysis given below showing the inheritance of the disease in a family and answer the questions that follow :\n(a) Analyse the given pedigree chart to explain why Haemophilia is considered a sex-linked recessive disorder.\n(b) (i) The possibility of a human female becoming a haemophilic is extremely rare. Explain.\n(ii) Why do the sons of a haemophilic father never suffer from this disease ?\n(c) (i) Write the possible genotype of the individuals 2 and 5.\nOR\n(c) (ii) Why is haemophilia categorised as a Mendelian disorder ?",
+  "questionText": "Read the following passage and answer the questions that follow :\nHaemophilia is a sex-linked recessive disease. Study the pedigree analysis given below showing the inheritance of the disease in a family and answer the questions that follow :\n(a) Analyse the given pedigree chart to explain why Haemophilia is considered a sex-linked recessive disorder.\n(b) (i) The possibility of a human female becoming a haemophilic is extremely rare. Explain.\n(ii) Why do the sons of a haemophilic father never suffer from this disease ?\n(c) Write the possible genotype of the individuals 2 and 5.",
   "isCompetencyBased": true,
   "competencyReason": "Analyses a haemophilia pedigree",
-  "finalAnswer": "Affected males born to carrier mothers; 2: XXʰ, 5: XʰY (or single gene disorder)",
+  "finalAnswer": "(a) Affected males born to unaffected mothers. (b) (i) Father haemophilic and mother a carrier is rare. (ii) A father passes only the Y to his sons. (c) 2: XXʰ, 5: XʰY.",
   "solutionSteps": [
    "[1 mark] (a) Only males (5, 10, 12) are affected, born to unaffected mothers: a male has one X, so a defective X from a carrier mother expresses itself.",
    "[1 mark] (b) (i) Her father must be haemophilic (XʰY) and her mother at least a carrier (XʰX), and such males are often unviable in later life.",
    "[1 mark] (b) (ii) The defect is on the X chromosome and a father passes only the Y to his sons.",
-   "[½ mark] (c) (i) Individual 2: XXʰ. OR (ii) It is caused by an alteration (mutation)",
-   "[½ mark] (c) (i) Individual 5: XʰY. OR (ii) of a single gene."
+   "[½ mark] (c) Individual 2: XXʰ.",
+   "[½ mark] (c) Individual 5: XʰY."
   ],
   "figure": "pedigree chart. First generation: male 1 married to female 2, both unaffected. Their children: female 4 (married to unaffected male 3), affected male 5, unaffected male 6, female 7 (married to unaffected male 8). Children of 3 and 4: unaffected male 9, affected male 10. Children of 7 and 8: unaffected female 11, affected male 12, unaffected female 13",
   "figurePage": 17
  },
  {
-  "id": "C12B-PYQ-2026-COMPTT-57-7-1-30",
+  "id": "C12B-PYQ-2026-COMPTT-57-7-1-29B",
+  "source": "comptt",
+  "session": "2026",
+  "qNo": "Q29",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the questions that follow :\nHaemophilia is a sex-linked recessive disease. Study the pedigree analysis given below showing the inheritance of the disease in a family and answer the questions that follow :\n(a) Analyse the given pedigree chart to explain why Haemophilia is considered a sex-linked recessive disorder.\n(b) (i) The possibility of a human female becoming a haemophilic is extremely rare. Explain.\n(ii) Why do the sons of a haemophilic father never suffer from this disease ?\n(c) Why is haemophilia categorised as a Mendelian disorder ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Analyses a haemophilia pedigree",
+  "finalAnswer": "(a) Affected males born to unaffected mothers. (b) (i) Father haemophilic and mother a carrier is rare. (ii) A father passes only the Y to his sons. (c) Alteration of a single gene.",
+  "solutionSteps": [
+   "[1 mark] (a) Only males (5, 10, 12) are affected, born to unaffected mothers: a male has one X, so a defective X from a carrier mother expresses itself.",
+   "[1 mark] (b) (i) Her father must be haemophilic (XʰY) and her mother at least a carrier (XʰX), and such males are often unviable in later life.",
+   "[1 mark] (b) (ii) The defect is on the X chromosome and a father passes only the Y to his sons.",
+   "[½ mark] (c) It is caused by an alteration (mutation)",
+   "[½ mark] (c) The alteration is in a single gene."
+  ],
+  "figure": "pedigree chart. First generation: male 1 married to female 2, both unaffected. Their children: female 4 (married to unaffected male 3), affected male 5, unaffected male 6, female 7 (married to unaffected male 8). Children of 3 and 4: unaffected male 9, affected male 10. Children of 7 and 8: unaffected female 11, affected male 12, unaffected female 13",
+  "figurePage": 17
+ },
+ {
+  "id": "C12B-PYQ-2026-COMPTT-57-7-1-30A",
   "source": "comptt",
   "session": "2026",
   "qNo": "Q30",
@@ -845,17 +872,45 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Read the following passage and answer the questions that follow :\nSewage is generated in large quantities in the urban areas. It is treated in sewage treatment-plants (STPs) to make it less polluted before discharging into any natural water body. Observe the flow chart given below and answer the questions that follow :\n(a) Name the two products obtained after primary treatment of sewage.\n(b) What happens to the activated sludge when it is passed into an anaerobic sludge digester ? Explain.\n(c) (i) Name the two groups of microbes present in the primary effluent after it is passed into large aeration tanks.\nOR\n(c) (ii) Define BOD. What happens to the BOD when organic matter present in the wastewater increases ?",
+  "questionText": "Read the following passage and answer the questions that follow :\nSewage is generated in large quantities in the urban areas. It is treated in sewage treatment-plants (STPs) to make it less polluted before discharging into any natural water body. Observe the flow chart given below and answer the questions that follow :\n(a) Name the two products obtained after primary treatment of sewage.\n(b) What happens to the activated sludge when it is passed into an anaerobic sludge digester ? Explain.\n(c) Name the two groups of microbes present in the primary effluent after it is passed into large aeration tanks.",
   "isCompetencyBased": true,
   "competencyReason": "Passage and flow chart on sewage treatment",
-  "finalAnswer": "Primary sludge and effluent; anaerobic digestion gives biogas; aerobic bacteria and fungi (or BOD rises)",
+  "finalAnswer": "(a) Primary sludge and primary effluent. (b) Anaerobic digestion gives biogas. (c) Aerobic bacteria and fungi.",
   "solutionSteps": [
    "[½ mark] (a) Primary sludge.",
    "[½ mark] (a) Primary effluent.",
    "[1 mark] (b) Anaerobic bacteria digest the bacteria and fungi (flocs) in the sludge.",
    "[1 mark] (b) A mixture of gases, methane, hydrogen sulphide and CO₂ (biogas), is produced and can be used as a source of energy.",
-   "[½ mark] (c) (i) Aerobic bacteria. OR (ii) BOD is the oxygen needed by bacteria to oxidise the organic matter in one litre of water.",
-   "[½ mark] (c) (i) Fungi. OR (ii) BOD increases."
+   "[½ mark] (c) Aerobic bacteria.",
+   "[½ mark] (c) Fungi."
+  ],
+  "figure": "flow chart: Primary effluent is passed into large aeration tank → Effluent is passed into settling tank to form the sediment (activated sludge)",
+  "figurePage": 19
+ },
+ {
+  "id": "C12B-PYQ-2026-COMPTT-57-7-1-30B",
+  "source": "comptt",
+  "session": "2026",
+  "qNo": "Q30",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in sewage treatment",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Read the following passage and answer the questions that follow :\nSewage is generated in large quantities in the urban areas. It is treated in sewage treatment-plants (STPs) to make it less polluted before discharging into any natural water body. Observe the flow chart given below and answer the questions that follow :\n(a) Name the two products obtained after primary treatment of sewage.\n(b) What happens to the activated sludge when it is passed into an anaerobic sludge digester ? Explain.\n(c) Define BOD. What happens to the BOD when organic matter present in the wastewater increases ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage and flow chart on sewage treatment",
+  "finalAnswer": "(a) Primary sludge and primary effluent. (b) Anaerobic digestion gives biogas. (c) Oxygen needed to oxidise the organic matter; BOD rises.",
+  "solutionSteps": [
+   "[½ mark] (a) Primary sludge.",
+   "[½ mark] (a) Primary effluent.",
+   "[1 mark] (b) Anaerobic bacteria digest the bacteria and fungi (flocs) in the sludge.",
+   "[1 mark] (b) A mixture of gases, methane, hydrogen sulphide and CO₂ (biogas), is produced and can be used as a source of energy.",
+   "[½ mark] (c) BOD is the oxygen needed by bacteria to oxidise the organic matter in one litre of water.",
+   "[½ mark] (c) BOD increases."
   ],
   "figure": "flow chart: Primary effluent is passed into large aeration tank → Effluent is passed into settling tank to form the sediment (activated sludge)",
   "figurePage": 19

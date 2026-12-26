@@ -804,7 +804,7 @@
   "keyNote": "Official CBSE key differs: the scheme's first difference says more energy flows through the grazing chain and less through the detritus chain; this holds only for aquatic ecosystems."
  },
  {
-  "id": "C12B-PYQ-2025-57-7-1-29",
+  "id": "C12B-PYQ-2025-57-7-1-29A",
   "source": "board",
   "session": "2025",
   "qNo": "Q29",
@@ -816,20 +816,45 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) (i) What changes take place in the settling tank?\nOR\n(c) (ii) How is BOD related to organic matter present in the water?",
+  "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) What changes take place in the settling tank?",
   "isCompetencyBased": true,
   "competencyReason": "Reads a diagram of a sewage aeration and settling system",
   "solutionSteps": [
    "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
    "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
-   "[1 mark] (c)(i) The bacterial flocs settle down to form activated sludge. OR (c)(ii) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential."
+   "[1 mark] (c) The bacterial flocs settle down to form activated sludge."
   ],
-  "finalAnswer": "Sewage treatment; air grows aerobic flocs; flocs settle as activated sludge / higher BOD means more organic matter.",
+  "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) Flocs settle as activated sludge.",
   "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
   "figurePage": 21
  },
  {
-  "id": "C12B-PYQ-2025-57-7-1-30",
+  "id": "C12B-PYQ-2025-57-7-1-29B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q29",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in sewage treatment",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) How is BOD related to organic matter present in the water?",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a diagram of a sewage aeration and settling system",
+  "solutionSteps": [
+   "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
+   "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
+   "[1 mark] (c) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential."
+  ],
+  "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) The higher the BOD, the more the organic matter.",
+  "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
+  "figurePage": 21
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-1-30A",
   "source": "board",
   "session": "2025",
   "qNo": "Q30",
@@ -841,16 +866,42 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) (i) State one advantage and one disadvantage of the process occurring in Figure B.\nOR\n(c) (ii) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.",
+  "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) State one advantage and one disadvantage of the process occurring in Figure B.",
   "isCompetencyBased": true,
   "competencyReason": "Identifies pollination types from two figures",
   "solutionSteps": [
    "[½ mark] (a) Figure A: geitonogamy.",
    "[½ mark] (a) Figure B: autogamy.",
    "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
-   "[1 mark] (c)(i) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½). OR (c)(ii) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½)."
+   "[1 mark] (c) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½)."
   ],
-  "finalAnswer": "Geitonogamy and autogamy; synchrony and closeness of anther and stigma; assured seeds but no variation.",
+  "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Assured seeds but no variation.",
+  "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
+  "figurePage": 23
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-1-30B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q30",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollination: types, agencies and examples",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.",
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies pollination types from two figures",
+  "solutionSteps": [
+   "[½ mark] (a) Figure A: geitonogamy.",
+   "[½ mark] (a) Figure B: autogamy.",
+   "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
+   "[1 mark] (c) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½)."
+  ],
+  "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Viola, Oxalis or Commelina: some flowers never open.",
   "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
   "figurePage": 23
  },

@@ -780,7 +780,7 @@
   ]
  },
  {
-  "id": "C12B-PYQ-2024-57-2-1-29",
+  "id": "C12B-PYQ-2024-57-2-1-29A",
   "source": "board",
   "session": "2024",
   "qNo": "Q29",
@@ -792,13 +792,13 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Read the following passage and answer the questions that follow.\nSpermatogenesis is an important primary sex characteristic in humans and all other vertebrates. The process is coordinated and controlled under the influence of hormones. It starts with the onset of puberty in humans and thereafter continues. The primordial cells within the embryonic testis which differentiate into spermatogonia are the precursors of the sperms. These are located at the outer walls of the seminiferous tubules where the process of spermatogenesis proceeds.\n(a) State the site of action of FSH in the testes and describe its action thereafter.\nOR\n(a) Describe the role of LH in the process of spermatogenesis.\n(b) Name the cells and their products which undergo :\n(i) Mitosis and Differentiation\n(ii) Meiosis I and Meiosis II\nduring the process of spermatogenesis.\n(c) Name the accessory ducts that the sperms travel through from seminiferous tubules to reach the epididymis.",
+  "questionText": "Read the following passage and answer the questions that follow.\nSpermatogenesis is an important primary sex characteristic in humans and all other vertebrates. The process is coordinated and controlled under the influence of hormones. It starts with the onset of puberty in humans and thereafter continues. The primordial cells within the embryonic testis which differentiate into spermatogonia are the precursors of the sperms. These are located at the outer walls of the seminiferous tubules where the process of spermatogenesis proceeds.\n(a) State the site of action of FSH in the testes and describe its action thereafter.\n(b) Name the cells and their products which undergo :\n(i) Mitosis and Differentiation\n(ii) Meiosis I and Meiosis II\nduring the process of spermatogenesis.\n(c) Name the accessory ducts that the sperms travel through from seminiferous tubules to reach the epididymis.",
   "isCompetencyBased": true,
   "competencyReason": "Passage-based questions on the control of spermatogenesis",
-  "finalAnswer": "FSH on Sertoli cells (or LH on Leydig cells for androgens); spermatogonia → primary spermatocytes → secondary spermatocytes → spermatids; rete testis and vasa efferentia",
+  "finalAnswer": "(a) FSH acts on Sertoli cells, which help spermiogenesis. (b) Spermatogonia → primary spermatocytes → secondary spermatocytes → spermatids. (c) Rete testis and vasa efferentia.",
   "solutionSteps": [
-   "[1 mark] (a) FSH acts on the Sertoli cells of the seminiferous tubules. OR (a) LH acts on the Leydig cells.",
-   "[1 mark] (a) It induces the Sertoli cells to secrete factors which help spermiogenesis. OR (a) It stimulates synthesis and secretion of androgens, needed for spermatogenesis.",
+   "[1 mark] (a) FSH acts on the Sertoli cells of the seminiferous tubules.",
+   "[1 mark] (a) It induces the Sertoli cells to secrete factors which help spermiogenesis.",
    "[½ mark] (b)(i) Spermatogonia undergo mitosis and differentiation to give primary spermatocytes.",
    "[½ mark] (b)(ii) Primary spermatocytes undergo meiosis I to give secondary spermatocytes, which undergo meiosis II to give spermatids.",
    "[½ mark] (c) Rete testis.",
@@ -806,7 +806,33 @@
   ]
  },
  {
-  "id": "C12B-PYQ-2024-57-2-1-30",
+  "id": "C12B-PYQ-2024-57-2-1-29B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q29",
+  "chapter": "Chapter-2: Human Reproduction",
+  "subtopic": "Spermatogenesis",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Read the following passage and answer the questions that follow.\nSpermatogenesis is an important primary sex characteristic in humans and all other vertebrates. The process is coordinated and controlled under the influence of hormones. It starts with the onset of puberty in humans and thereafter continues. The primordial cells within the embryonic testis which differentiate into spermatogonia are the precursors of the sperms. These are located at the outer walls of the seminiferous tubules where the process of spermatogenesis proceeds.\n(a) Describe the role of LH in the process of spermatogenesis.\n(b) Name the cells and their products which undergo :\n(i) Mitosis and Differentiation\n(ii) Meiosis I and Meiosis II\nduring the process of spermatogenesis.\n(c) Name the accessory ducts that the sperms travel through from seminiferous tubules to reach the epididymis.",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage-based questions on the control of spermatogenesis",
+  "finalAnswer": "(a) LH acts on Leydig cells, which secrete androgens. (b) Spermatogonia → primary spermatocytes → secondary spermatocytes → spermatids. (c) Rete testis and vasa efferentia.",
+  "solutionSteps": [
+   "[1 mark] (a) LH acts on the Leydig cells.",
+   "[1 mark] (a) It stimulates synthesis and secretion of androgens, needed for spermatogenesis.",
+   "[½ mark] (b)(i) Spermatogonia undergo mitosis and differentiation to give primary spermatocytes.",
+   "[½ mark] (b)(ii) Primary spermatocytes undergo meiosis I to give secondary spermatocytes, which undergo meiosis II to give spermatids.",
+   "[½ mark] (c) Rete testis.",
+   "[½ mark] (c) Vasa efferentia."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-1-30A",
   "source": "board",
   "session": "2024",
   "qNo": "Q30",
@@ -818,16 +844,42 @@
   "format": "CASE",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "Read the following passage and answer the questions that follow.\nIn 1981, the health workers of United States of America had become aware of the increased frequency of Kaposi’s sarcoma, cancer of the skin and blood vessels and another disease pneumocystis pneumonia, a respiratory infection caused by a protozoan. Both these diseases were very rare in the general population, but occurred frequently in more severely “immunosuppressed” individuals. This led to the recognition of the immune system disorder that was named Acquired Immune Deficiency Syndrome (AIDS).\nIn 1983, virologists working in the USA and France had identified a causative agent for ‘AIDS’, now known as Human Immunodeficiency Virus (HIV). ‘HIV’ follows a set path to attack the human body to cause the disease.\n(a) Name the group of cells the HIV attacks after gaining entry into the human body and write the various events that occur within this cell.\n(b) Write the expanded form of the diagnostic test used for detecting AIDS. Write the possible treatment available for the disease at present.\n(c) Mention any two steps suggested by WHO for preventing the spread of this disease.\nOR\n(c) “A patient suffering from AIDS does not die of this disease but from some other infection.” Justify the statement.",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn 1981, the health workers of United States of America had become aware of the increased frequency of Kaposi’s sarcoma, cancer of the skin and blood vessels and another disease pneumocystis pneumonia, a respiratory infection caused by a protozoan. Both these diseases were very rare in the general population, but occurred frequently in more severely “immunosuppressed” individuals. This led to the recognition of the immune system disorder that was named Acquired Immune Deficiency Syndrome (AIDS).\nIn 1983, virologists working in the USA and France had identified a causative agent for ‘AIDS’, now known as Human Immunodeficiency Virus (HIV). ‘HIV’ follows a set path to attack the human body to cause the disease.\n(a) Name the group of cells the HIV attacks after gaining entry into the human body and write the various events that occur within this cell.\n(b) Write the expanded form of the diagnostic test used for detecting AIDS. Write the possible treatment available for the disease at present.\n(c) Mention any two steps suggested by WHO for preventing the spread of this disease.",
   "isCompetencyBased": true,
   "competencyReason": "Passage-based questions on HIV and AIDS",
-  "finalAnswer": "Macrophages, where the virus replicates; ELISA; antiretroviral drugs; safe blood and needles (or loss of helper T cells lets other infections kill)",
+  "finalAnswer": "(a) Macrophages, where the virus replicates. (b) ELISA; antiretroviral drugs. (c) Safe blood; disposable needles.",
   "solutionSteps": [
    "[½ mark] (a) Macrophages.",
    "[½ mark] (a) The virus replicates inside: its RNA genome is copied to viral DNA, incorporated into host DNA and directs production of virus particles. (authored)",
    "[½ mark] (b) Enzyme-linked immunosorbent assay (ELISA) / polymerase chain reaction (PCR).",
    "[½ mark] (b) Antiretroviral drugs, which are only partially effective as they only prolong the life of the patient.",
-   "[2 marks] (c) Any two (1 mark each): making blood in blood banks HIV safe / only disposable needles and syringes in hospitals / free distribution of condoms / controlling drug abuse / advocating safe sex / regular check-ups for HIV in susceptible populations. OR (c) There is a drastic reduction of helper T-lymphocytes that fight infections; the person becomes immune-deficient and cannot protect himself from other bacterial, viral, fungal or parasitic infections."
+   "[2 marks] (c) Any two (1 mark each): making blood in blood banks HIV safe / only disposable needles and syringes in hospitals / free distribution of condoms / controlling drug abuse / advocating safe sex / regular check-ups for HIV in susceptible populations."
+  ],
+  "notes": "The passage is the paper's own; the step (a) detail on replication expands the scheme's \"virus replication (RNA genome)\"."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-1-30B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "HIV and AIDS",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn 1981, the health workers of United States of America had become aware of the increased frequency of Kaposi’s sarcoma, cancer of the skin and blood vessels and another disease pneumocystis pneumonia, a respiratory infection caused by a protozoan. Both these diseases were very rare in the general population, but occurred frequently in more severely “immunosuppressed” individuals. This led to the recognition of the immune system disorder that was named Acquired Immune Deficiency Syndrome (AIDS).\nIn 1983, virologists working in the USA and France had identified a causative agent for ‘AIDS’, now known as Human Immunodeficiency Virus (HIV). ‘HIV’ follows a set path to attack the human body to cause the disease.\n(a) Name the group of cells the HIV attacks after gaining entry into the human body and write the various events that occur within this cell.\n(b) Write the expanded form of the diagnostic test used for detecting AIDS. Write the possible treatment available for the disease at present.\n(c) “A patient suffering from AIDS does not die of this disease but from some other infection.” Justify the statement.",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage-based questions on HIV and AIDS",
+  "finalAnswer": "(a) Macrophages, where the virus replicates. (b) ELISA; antiretroviral drugs. (c) Loss of helper T cells lets other infections kill.",
+  "solutionSteps": [
+   "[½ mark] (a) Macrophages.",
+   "[½ mark] (a) The virus replicates inside: its RNA genome is copied to viral DNA, incorporated into host DNA and directs production of virus particles. (authored)",
+   "[½ mark] (b) Enzyme-linked immunosorbent assay (ELISA) / polymerase chain reaction (PCR).",
+   "[½ mark] (b) Antiretroviral drugs, which are only partially effective as they only prolong the life of the patient.",
+   "[2 marks] (c) There is a drastic reduction of helper T-lymphocytes that fight infections; the person becomes immune-deficient and cannot protect himself from other bacterial, viral, fungal or parasitic infections."
   ],
   "notes": "The passage is the paper's own; the step (a) detail on replication expands the scheme's \"virus replication (RNA genome)\"."
  },

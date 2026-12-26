@@ -1,0 +1,1115 @@
+[
+ {
+  "id": "C12B-PYQ-2026-57-2-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-57-2-1-29A",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Gene manipulation is a fast emerging science. It started with the development of recombinant DNA molecules. This technology which mostly involves cutting and pasting of desired DNA fragments is based on two most important discoveries in bacteria – presence of plasmid and restriction endonucleases. The science of r-DNA technology took birth when Cohen and Boyer (1973) were able to produce a piece of gene containing foreign DNA introduced into plasmid of E.coli.\n(a) Name one core technique of biotechnology that alters the genetic material.\n(b) What is a plasmid? Mention its importance in biotechnology.\n(c) Which gene was isolated by Cohen and Boyer and from which bacteria?",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on recombinant DNA technology with questions on it",
+    "solutionSteps": [
+     "[1 mark] (a) Genetic engineering / recombinant DNA technology.",
+     "[1 mark] (b) A plasmid is an autonomously replicating circular extra-chromosomal DNA.",
+     "[1 mark] (b) Importance: it is used as a vector to transfer foreign genes into host cells.",
+     "[1 mark] (c) Antibiotic resistance gene (½), from Salmonella typhimurium (½)."
+    ],
+    "finalAnswer": "(a) Genetic engineering. (b) Plasmid: circular extra-chromosomal DNA used as a vector. (c) Antibiotic resistance gene from Salmonella typhimurium."
+   },
+   {
+    "id": "C12B-PYQ-2026-57-2-1-29B",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Genetic engineering (recombinant DNA technology)",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Gene manipulation is a fast emerging science. It started with the development of recombinant DNA molecules. This technology which mostly involves cutting and pasting of desired DNA fragments is based on two most important discoveries in bacteria – presence of plasmid and restriction endonucleases. The science of r-DNA technology took birth when Cohen and Boyer (1973) were able to produce a piece of gene containing foreign DNA introduced into plasmid of E.coli.\n(a) Name one core technique of biotechnology that alters the genetic material.\n(b) What is a plasmid? Mention its importance in biotechnology.\n(c) How is the action of exonuclease different from that of endonuclease?",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on recombinant DNA technology with questions on it",
+    "solutionSteps": [
+     "[1 mark] (a) Genetic engineering / recombinant DNA technology.",
+     "[1 mark] (b) A plasmid is an autonomously replicating circular extra-chromosomal DNA.",
+     "[1 mark] (b) Importance: it is used as a vector to transfer foreign genes into host cells.",
+     "[1 mark] (c) Exonucleases remove nucleotides from the ends of a DNA strand (½); endonucleases make cuts at specific positions within the DNA strand (½)."
+    ],
+    "finalAnswer": "(a) Genetic engineering. (b) Plasmid: circular extra-chromosomal DNA used as a vector. (c) Exonuclease cuts at the ends, endonuclease within the DNA."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-5-1-29A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Biological evolution and its evidences",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Highly conserved proteins such as Haemoglobin and Cytochrome-C provide the best biochemical evidences to trace evolutionary relationships between different groups. Cytochrome-C is formed of 104 amino acids. Cytochrome-C is the respiratory pigment present in all eukaryotic cells. It has evolved at a constant rate during evolution. In chimpanzees and humans, Cytochrome-C genes are identical. The given data shows the evolution of the Cytochrome-C gene in different mammals from kangaroos, cows, rodents to humans :\nGroups | Nucleotide substitution in the gene of Cytochrome-C | Millions of years ago\nHuman/Kangaroo | 100 | 125 mya\nHuman/Cow | 75 | 120 mya\nHuman/Rodent | 60 | 75 mya\n(a) Select the correct option for the time of separation of two groups and the number of nucleotide substitutions in the gene of Cytochrome-C :\nOptions | Time of separation of two groups during evolution | Number of nucleotide substitutions\n(i) | Lesser | Greater\n(ii) | Greater | Lesser\n(iii) | Greater | Greater\n(b) What do you infer about the type of evolution (convergent or divergent) for the given pair of groups and why?\n(i) Human and Kangaroo\n(ii) Human and Rodent\n(c) Define convergent evolution.",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets data on cytochrome-C substitutions",
+    "solutionSteps": [
+     "[1 mark] (a) Option (iii): greater time of separation, greater number of nucleotide substitutions.",
+     "[½ mark] (b)(i) Human and kangaroo: divergent evolution.",
+     "[½ mark] (b)(ii) Human and rodent: divergent evolution.",
+     "[1 mark] (b) Both indicate common ancestry, as in both cases cytochrome C is the respiratory pigment.",
+     "[1 mark] (c) Convergent evolution: different structures evolving for the same function and hence having similarity."
+    ],
+    "finalAnswer": "(a) Option (iii). (b) Both divergent (common ancestry). (c) Different structures evolving for the same function."
+   },
+   {
+    "id": "C12B-PYQ-2025-57-5-1-29B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Biological evolution and its evidences",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Highly conserved proteins such as Haemoglobin and Cytochrome-C provide the best biochemical evidences to trace evolutionary relationships between different groups. Cytochrome-C is formed of 104 amino acids. Cytochrome-C is the respiratory pigment present in all eukaryotic cells. It has evolved at a constant rate during evolution. In chimpanzees and humans, Cytochrome-C genes are identical. The given data shows the evolution of the Cytochrome-C gene in different mammals from kangaroos, cows, rodents to humans :\nGroups | Nucleotide substitution in the gene of Cytochrome-C | Millions of years ago\nHuman/Kangaroo | 100 | 125 mya\nHuman/Cow | 75 | 120 mya\nHuman/Rodent | 60 | 75 mya\n(a) Select the correct option for the time of separation of two groups and the number of nucleotide substitutions in the gene of Cytochrome-C :\nOptions | Time of separation of two groups during evolution | Number of nucleotide substitutions\n(i) | Lesser | Greater\n(ii) | Greater | Lesser\n(iii) | Greater | Greater\n(b) What do you infer about the type of evolution (convergent or divergent) for the given pair of groups and why?\n(i) Human and Kangaroo\n(ii) Human and Rodent\n(c) Define divergent evolution.",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets data on cytochrome-C substitutions",
+    "solutionSteps": [
+     "[1 mark] (a) Option (iii): greater time of separation, greater number of nucleotide substitutions.",
+     "[½ mark] (b)(i) Human and kangaroo: divergent evolution.",
+     "[½ mark] (b)(ii) Human and rodent: divergent evolution.",
+     "[1 mark] (b) Both indicate common ancestry, as in both cases cytochrome C is the respiratory pigment.",
+     "[1 mark] (c) Divergent evolution: the same structure developing along different directions due to adaptations to different needs."
+    ],
+    "finalAnswer": "(a) Option (iii). (b) Both divergent (common ancestry). (c) The same structure developing in different directions for different needs."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-5-1-30A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In 2021, 5·3 percent of 15 to 16-year-olds worldwide (13·5 million individuals) had used Cannabis in the past year according to UNODC. The adolescent brain is still developing and drug use can have long-term negative effects. Early drug use initiation can lead to faster development of dependence than in adults and other problems in adulthood. Parts of the Amazon Basin are at the intersection of multiple forms of organised crimes that are accelerating devastation, with severe implications for the security, health and well-being of the population across the region. The direct impact of coca cultivation on deforestation is minimal, but indirectly it acts as a catalyst for “Narco-deforestation”. The laundering of drug trafficking profits into land speculation etc. is posing a growing danger to the world’s largest rainforest.\n(a) Which age group or period of growth people are more vulnerable to drug abuse?\n(b) Explain the negative impact of coca cultivation on the world’s largest rainforest.\n(c) From which part of the plant are cannabinoids mainly obtained? Mention any one negative effect of this drug on adolescents.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage with data on cannabis and coca",
+    "solutionSteps": [
+     "[1 mark] (a) Adolescence (12-18 years of age) / 15-16 years.",
+     "[1 mark] (b) Clearing of forest / deforestation (narco-deforestation), leading to extinction of species and promoting monoculture.",
+     "[2 marks] (c) Cannabinoids are mainly obtained from the inflorescence / flower tops, leaves and resin (1); they affect the cardiovascular system of the body (or any correct effect) (1)."
+    ],
+    "finalAnswer": "(a) Adolescents. (b) Narco-deforestation. (c) Cannabis inflorescence; affects the heart."
+   },
+   {
+    "id": "C12B-PYQ-2025-57-5-1-30B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In 2021, 5·3 percent of 15 to 16-year-olds worldwide (13·5 million individuals) had used Cannabis in the past year according to UNODC. The adolescent brain is still developing and drug use can have long-term negative effects. Early drug use initiation can lead to faster development of dependence than in adults and other problems in adulthood. Parts of the Amazon Basin are at the intersection of multiple forms of organised crimes that are accelerating devastation, with severe implications for the security, health and well-being of the population across the region. The direct impact of coca cultivation on deforestation is minimal, but indirectly it acts as a catalyst for “Narco-deforestation”. The laundering of drug trafficking profits into land speculation etc. is posing a growing danger to the world’s largest rainforest.\n(a) Which age group or period of growth people are more vulnerable to drug abuse?\n(b) Explain the negative impact of coca cultivation on the world’s largest rainforest.\n(c) State the scientific name of the plant from which coca alkaloids are derived and state one negative impact of use of excessive dosage of cocaine.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage with data on cannabis and coca",
+    "solutionSteps": [
+     "[1 mark] (a) Adolescence (12-18 years of age) / 15-16 years.",
+     "[1 mark] (b) Clearing of forest / deforestation (narco-deforestation), leading to extinction of species and promoting monoculture.",
+     "[2 marks] (c) Erythroxylum coca (1); excessive dosage of cocaine causes hallucinations (1)."
+    ],
+    "finalAnswer": "(a) Adolescents. (b) Narco-deforestation. (c) Erythroxylum coca; hallucinations."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-2-1-29A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Basic concepts of immunology",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Immunity in our body is of two types : (i) Innate immunity and (ii) acquired immunity. Innate immunity is a non-specific defence mechanism, whereas acquired immunity is pathogen-specific; it is called specific immunity too. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are different types of antibodies produced in our body : they are IgA, IgE, IgG and IgM. It shows primary response when it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same Antigen/Pathogen.\n(a) Name the two types of specialised cells which carry out the primary and secondary immune response.\n(b) Why is the antibody-mediated immunity also called as humoral immune response?\n(c) The organ transplants are often rejected if not taken from suitable compatible persons.\n(i) Mention the characteristic of our immune system that is responsible for the graft rejection.\n(ii) Name the type of immune response and the cell involved in it.",
+    "isCompetencyBased": false,
+    "competencyReason": "Recall of NCERT textbook content",
+    "solutionSteps": [
+     "[1 mark] (a) B-lymphocytes (½) and T-lymphocytes (½).",
+     "[1 mark] (b) The antibodies are found in the blood, so it is called humoral immune response.",
+     "[2 marks] (c) (i) The ability to differentiate self from non-self (1). (ii) Cell-mediated immune response (½), by T-lymphocytes (½)."
+    ],
+    "finalAnswer": "(a) B and T cells. (b) Antibodies are in the blood. (c) (i) Self and non-self recognition. (ii) Cell-mediated, T-lymphocytes."
+   },
+   {
+    "id": "C12B-PYQ-2025-57-2-1-29B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Basic concepts of immunology",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Immunity in our body is of two types : (i) Innate immunity and (ii) acquired immunity. Innate immunity is a non-specific defence mechanism, whereas acquired immunity is pathogen-specific; it is called specific immunity too. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are different types of antibodies produced in our body : they are IgA, IgE, IgG and IgM. It shows primary response when it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same Antigen/Pathogen.\n(a) Name the two types of specialised cells which carry out the primary and secondary immune response.\n(b) Why is the antibody-mediated immunity also called as humoral immune response?\n(c) How is active immunity different from passive immunity?",
+    "isCompetencyBased": false,
+    "competencyReason": "Recall of NCERT textbook content",
+    "solutionSteps": [
+     "[1 mark] (a) B-lymphocytes (½) and T-lymphocytes (½).",
+     "[1 mark] (b) The antibodies are found in the blood, so it is called humoral immune response.",
+     "[2 marks] (c) Active immunity: antibodies are produced in the body's own cells, and the response is slow (1); passive immunity: preformed antibodies are given, and the response is quick (1)."
+    ],
+    "finalAnswer": "(a) B and T cells. (b) Antibodies are in the blood. (c) Active: own antibodies, slow; passive: preformed antibodies, quick."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-2-1-30A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Transcription",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The process of copying the genetic information from one strand of DNA into RNA is termed as transcription. The principle of complementarity of bases governs the process of transcription, also except that uracil comes in place of thymine.\nStudy the complete transcription unit given below and answer the following questions :\n(a) Name the main enzyme involved in the process of transcription.\n(b) Identify coding strand and template strand of DNA in the transcription unit.\n(c) Identify (C) and (D) in the diagram, mention their significance in the process of transcription.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a diagram of a transcription unit",
+    "solutionSteps": [
+     "[1 mark] (a) DNA-dependent RNA polymerase.",
+     "[1 mark] (b) B is the coding strand (½); A is the template strand (½).",
+     "[2 marks] (c) C is the promoter, where RNA polymerase binds to start transcription (1); D is the terminator, where transcription ends (1)."
+    ],
+    "finalAnswer": "(a) RNA polymerase. (b) B coding, A template. (c) C promoter (start), D terminator (end).",
+    "figure": "transcription unit with two DNA strands: the upper (A) running 3′ to 5′, the lower (B) 5′ to 3′, with regions C on the left and D on the right",
+    "figurePage": 19
+   },
+   {
+    "id": "C12B-PYQ-2025-57-2-1-30B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Transcription",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The process of copying the genetic information from one strand of DNA into RNA is termed as transcription. The principle of complementarity of bases governs the process of transcription, also except that uracil comes in place of thymine.\nStudy the complete transcription unit given below and answer the following questions :\n(a) Name the main enzyme involved in the process of transcription.\n(b) Identify coding strand and template strand of DNA in the transcription unit.\n(c) Describe the location of (C) and (D) in the transcription unit.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a diagram of a transcription unit",
+    "solutionSteps": [
+     "[1 mark] (a) DNA-dependent RNA polymerase.",
+     "[1 mark] (b) B is the coding strand (½); A is the template strand (½).",
+     "[2 marks] (c) C lies towards the 5′ end (upstream) of the coding strand (1); D lies towards its 3′ end (downstream) (1)."
+    ],
+    "finalAnswer": "(a) RNA polymerase. (b) B coding, A template. (c) C upstream (5′ end), D downstream (3′ end) of the coding strand.",
+    "figure": "transcription unit with two DNA strands: the upper (A) running 3′ to 5′, the lower (B) 5′ to 3′, with regions C on the left and D on the right",
+    "figurePage": 19
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-1-1-29A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Menstrual cycle",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the graphs given below for Case 1 and Case 2 showing different levels of certain hormones and answer the question that follows :\n(a) Which hormone is responsible for the peak observed in Case 1 and Case 2? Write one function of that hormone.\n(b) Write changes that take place in the ovary and uterus during follicular phase.\n(c) Name the hormone Q of Case 2. Write one function of hormone Q.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads hormone graphs for two cases",
+    "solutionSteps": [
+     "[1 mark] (a) Luteinising hormone (LH) (½); it induces rupture of the Graafian follicle and ovulation (½).",
+     "[2 marks] (b) Ovary: the primary follicles mature into a Graafian follicle (1). Uterus: the endometrium proliferates (1).",
+     "[1 mark] (c) Q is progesterone (½); it maintains the endometrium and pregnancy (½)."
+    ],
+    "finalAnswer": "(a) LH causes ovulation. (b) Follicle maturation and endometrial proliferation. (c) Progesterone; maintains the endometrium.",
+    "figure": "two hormone graphs, Case 1 and Case 2, each with a mid-cycle peak P at ovulation and a curve Q in the luteal phase; in Case 2 Q keeps rising and HCG appears",
+    "figurePage": 17
+   },
+   {
+    "id": "C12B-PYQ-2025-57-1-1-29B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Menstrual cycle",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the graphs given below for Case 1 and Case 2 showing different levels of certain hormones and answer the question that follows :\n(a) Which hormone is responsible for the peak observed in Case 1 and Case 2? Write one function of that hormone.\n(b) Write changes that take place in the ovary and uterus during follicular phase.\n(c) Which structure in the ovary will remain functional in Case 2? How is it formed?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads hormone graphs for two cases",
+    "solutionSteps": [
+     "[1 mark] (a) Luteinising hormone (LH) (½); it induces rupture of the Graafian follicle and ovulation (½).",
+     "[2 marks] (b) Ovary: the primary follicles mature into a Graafian follicle (1). Uterus: the endometrium proliferates (1).",
+     "[1 mark] (c) The corpus luteum (½), formed by transformation of the ruptured Graafian follicle after ovulation (½)."
+    ],
+    "finalAnswer": "(a) LH causes ovulation. (b) Follicle maturation and endometrial proliferation. (c) Corpus luteum, from the ruptured Graafian follicle.",
+    "figure": "two hormone graphs, Case 1 and Case 2, each with a mid-cycle peak P at ovulation and a curve Q in the luteal phase; in Case 2 Q keeps rising and HCG appears",
+    "figurePage": 17
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-1-1-30A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-11: Organisms and Populations",
+    "subtopic": "Population attributes: birth rate, death rate and age distribution",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following passage and answer the questions that follow :\nIn nature, we rarely find isolated, single individuals of any species; majority of them live in groups in a well-defined geographical area, share or compete for similar resources, potentially interbreed and thus constitute a population. The population has certain attributes whereas, an individual organism does not. A population at a given time is composed of individuals of different ages. The size of the population tells us a lot about its status in the habitat. Whatever ecological processes we wish to investigate in a population, be it the outcome of competition with another species, the impact of the predator or the effect of pesticide application, we always evaluate in terms of any change in the population size. The size, in nature, could be low or go into millions. Population size, technically called population density (N) need not necessarily be measured in numbers only. The size of a population for any species is not a static parameter. It keeps on changing with time depending on various factors including food availability, predation pressure and adverse weather.\n(a) The Monarch butterfly is highly distasteful to its predator because of a special chemical present in its body. How does the butterfly acquire this chemical?\n(b) If population density at a time t + 1 is 800, Emigration = 100, Immigration = 200, Natality = 200 and Mortality = 150, calculate the population density at time t and comment upon the type of age pyramid that will be formed in this case.\n(c) What is the difference in a method of measuring population density in an area if there are 200 carrot grass plants to only single huge banyan tree?",
+    "isCompetencyBased": true,
+    "competencyReason": "Calculates population density from given data in a passage",
+    "solutionSteps": [
+     "[1 mark] (a) The butterfly acquires the chemical during its caterpillar stage by feeding on a poisonous weed.",
+     "[1 mark] (b) Nₜ₊₁ = Nₜ + [(B + I) − (D + E)]: 800 = Nₜ + [(200 + 200) − (150 + 100)] (½), so Nₜ = 800 − 150 = 650 (½).",
+     "[1 mark] (b) The population is increasing, so the age pyramid will be that of an expanding population.",
+     "[1 mark] (c) The huge banyan tree is measured by biomass or percent cover (½); carrot grass by percent cover or number (½)."
+    ],
+    "finalAnswer": "(a) From a poisonous weed as a caterpillar. (b) 650, expanding pyramid. (c) Banyan by biomass or percent cover, carrot grass by percent cover or number.",
+    "keyNote": "Official CBSE key differs: the scheme says carrot grass is measured by percent cover; NCERT contrasts its number (200 plants) with the banyan's percent cover or biomass."
+   },
+   {
+    "id": "C12B-PYQ-2025-57-1-1-30B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-11: Organisms and Populations",
+    "subtopic": "Population attributes: birth rate, death rate and age distribution",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following passage and answer the questions that follow :\nIn nature, we rarely find isolated, single individuals of any species; majority of them live in groups in a well-defined geographical area, share or compete for similar resources, potentially interbreed and thus constitute a population. The population has certain attributes whereas, an individual organism does not. A population at a given time is composed of individuals of different ages. The size of the population tells us a lot about its status in the habitat. Whatever ecological processes we wish to investigate in a population, be it the outcome of competition with another species, the impact of the predator or the effect of pesticide application, we always evaluate in terms of any change in the population size. The size, in nature, could be low or go into millions. Population size, technically called population density (N) need not necessarily be measured in numbers only. The size of a population for any species is not a static parameter. It keeps on changing with time depending on various factors including food availability, predation pressure and adverse weather.\n(a) The Monarch butterfly is highly distasteful to its predator because of a special chemical present in its body. How does the butterfly acquire this chemical?\n(b) If population density at a time t + 1 is 800, Emigration = 100, Immigration = 200, Natality = 200 and Mortality = 150, calculate the population density at time t and comment upon the type of age pyramid that will be formed in this case.\n(c) Name two methods to measure the population density of tigers.",
+    "isCompetencyBased": true,
+    "competencyReason": "Calculates population density from given data in a passage",
+    "solutionSteps": [
+     "[1 mark] (a) The butterfly acquires the chemical during its caterpillar stage by feeding on a poisonous weed.",
+     "[1 mark] (b) Nₜ₊₁ = Nₜ + [(B + I) − (D + E)]: 800 = Nₜ + [(200 + 200) − (150 + 100)] (½), so Nₜ = 800 − 150 = 650 (½).",
+     "[1 mark] (b) The population is increasing, so the age pyramid will be that of an expanding population.",
+     "[1 mark] (c) Pug marks (½) and faecal pellets (½)."
+    ],
+    "finalAnswer": "(a) From a poisonous weed as a caterpillar. (b) 650, expanding pyramid. (c) Pug marks and faecal pellets."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-4-1-29A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Biological evolution and its evidences",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nThe most convincing evidence to trace evolutionary relationships between humans and different groups of animals come from the basic similarities seen at the molecular level. Study the table given below that depicts the number of amino acid differences between the haemoglobin polypeptide of few animals with that of humans and answer the questions that follow.\nS.No. | Animal | No. of amino acid differences in haemoglobin with that of humans\n1. | Macaque | 08\n2. | Dog | 32\n3. | Bird | 45\n4. | Frog | 67\n5. | Lamprey | 125\n(a) To which category of evolution (Divergent or Convergent) do the following evolutionary relationships belong to :\n(i) Humans and Macaque\n(ii) Humans and Frog\n(b) What do the biochemical similarities in haemoglobin suggest about the evolutionary relationship between humans, frog and lamprey?\n(c) Which one of the two – lampreys’ or macaques’ evolution is more closely related to humans and why?",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets a table of haemoglobin differences",
+    "solutionSteps": [
+     "[½ mark] (a)(i) Humans and macaque: divergent evolution.",
+     "[½ mark] (a)(ii) Humans and frog: divergent evolution.",
+     "[1 mark] (b) The biochemical similarities in haemoglobin suggest common ancestry.",
+     "[2 marks] (c) Macaque is more closely related to humans than lamprey (1), because it has fewer amino acid differences / more biochemical similarity in haemoglobin (1)."
+    ],
+    "finalAnswer": "(a) Divergent. (b) Common ancestry. (c) Macaque, fewer differences."
+   },
+   {
+    "id": "C12B-PYQ-2025-57-4-1-29B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Biological evolution and its evidences",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nThe most convincing evidence to trace evolutionary relationships between humans and different groups of animals come from the basic similarities seen at the molecular level. Study the table given below that depicts the number of amino acid differences between the haemoglobin polypeptide of few animals with that of humans and answer the questions that follow.\nS.No. | Animal | No. of amino acid differences in haemoglobin with that of humans\n1. | Macaque | 08\n2. | Dog | 32\n3. | Bird | 45\n4. | Frog | 67\n5. | Lamprey | 125\n(a) To which category of evolution (Divergent or Convergent) do the following evolutionary relationships belong to :\n(i) Humans and Macaque\n(ii) Humans and Frog\n(b) What do the biochemical similarities in haemoglobin suggest about the evolutionary relationship between humans, frog and lamprey?\n(c) Which one of the two – frogs’ or dogs’ evolution is more closely related to humans and why?",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets a table of haemoglobin differences",
+    "solutionSteps": [
+     "[½ mark] (a)(i) Humans and macaque: divergent evolution.",
+     "[½ mark] (a)(ii) Humans and frog: divergent evolution.",
+     "[1 mark] (b) The biochemical similarities in haemoglobin suggest common ancestry.",
+     "[2 marks] (c) Dog is more closely related to humans than frog (1), because it has fewer amino acid differences (1)."
+    ],
+    "finalAnswer": "(a) Divergent. (b) Common ancestry. (c) Dog, fewer differences."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-4-1-30A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following passage and answer the questions that follow. Deaths related to the use of drugs were estimated at about 5,00,000 in 2019, 17·5 percent more than in 2009. Liver diseases attributed to Hepatitis B are a major cause of drug-related deaths, according to UNODC, accounting for more than half of the total number of deaths attributed to the use of drugs. Drug overdoses account for a quarter of drug-related deaths. Opioids contribute to account for the most severe drug-related harm, including fatal overdoses, when used non-medically. At the global level, two-third of direct drug-related deaths are due to opioids, and in some sub-regions the proportion can be as high as three-quarters of such deaths.\n(a) Why are people taking opioids more prone to liver diseases attributed to Hepatitis B?\n(b) What is meant by direct drug-related disease?\n(c) What is the scientific name of the plant from which the opioids are derived and from which part of the plant is it extracted?",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage with data on drug related deaths",
+    "solutionSteps": [
+     "[1 mark] (a) Opioids are generally taken intravenously, and use of contaminated needles or injections increases the chance of hepatitis B (liver disease).",
+     "[1 mark] (b) Direct drug-related diseases are those caused by overdose of the drug, such as fatal overdoses of opioids.",
+     "[2 marks] (c) Papaver somniferum (1); latex (1)."
+    ],
+    "finalAnswer": "(a) Shared needles spread hepatitis B. (b) Diseases caused by overdose. (c) Papaver somniferum; latex."
+   },
+   {
+    "id": "C12B-PYQ-2025-57-4-1-30B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following passage and answer the questions that follow. Deaths related to the use of drugs were estimated at about 5,00,000 in 2019, 17·5 percent more than in 2009. Liver diseases attributed to Hepatitis B are a major cause of drug-related deaths, according to UNODC, accounting for more than half of the total number of deaths attributed to the use of drugs. Drug overdoses account for a quarter of drug-related deaths. Opioids contribute to account for the most severe drug-related harm, including fatal overdoses, when used non-medically. At the global level, two-third of direct drug-related deaths are due to opioids, and in some sub-regions the proportion can be as high as three-quarters of such deaths.\n(a) Why are people taking opioids more prone to liver diseases attributed to Hepatitis B?\n(b) What is meant by direct drug-related disease?\n(c) State two common warning signs of drug abuse among the youth.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage with data on drug related deaths",
+    "solutionSteps": [
+     "[1 mark] (a) Opioids are generally taken intravenously, and use of contaminated needles or injections increases the chance of hepatitis B (liver disease).",
+     "[1 mark] (b) Direct drug-related diseases are those caused by overdose of the drug, such as fatal overdoses of opioids.",
+     "[2 marks] (c) Any two warning signs (1 each): drop in academic performance, unexplained absence from school or college, lack of interest in personal hygiene, withdrawal and isolation, depression, fatigue, aggressive and rebellious behaviour, deteriorating relationships, loss of interest in hobbies, changes in sleeping and eating habits, fluctuations in weight or appetite, stealing."
+    ],
+    "finalAnswer": "(a) Shared needles spread hepatitis B. (b) Diseases caused by overdose. (c) Any two warning signs, such as a drop in academic performance and withdrawal."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-7-1-29A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) What changes take place in the settling tank?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a diagram of a sewage aeration and settling system",
+    "solutionSteps": [
+     "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
+     "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
+     "[1 mark] (c) The bacterial flocs settle down to form activated sludge."
+    ],
+    "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) Flocs settle as activated sludge.",
+    "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
+    "figurePage": 21
+   },
+   {
+    "id": "C12B-PYQ-2025-57-7-1-29B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the figure given below and answer the questions that follow.\n(a) Identify the figure and state its importance.\n(b) Why is air diffused into the aerator tank? Explain.\n(c) How is BOD related to organic matter present in the water?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a diagram of a sewage aeration and settling system",
+    "solutionSteps": [
+     "[1 mark] (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).",
+     "[2 marks] (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).",
+     "[1 mark] (c) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential."
+    ],
+    "finalAnswer": "(a) Sewage treatment. (b) Air grows aerobic flocs. (c) The higher the BOD, the more the organic matter.",
+    "figure": "sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge",
+    "figurePage": 21
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-7-1-30A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) State one advantage and one disadvantage of the process occurring in Figure B.",
+    "isCompetencyBased": true,
+    "competencyReason": "Identifies pollination types from two figures",
+    "solutionSteps": [
+     "[½ mark] (a) Figure A: geitonogamy.",
+     "[½ mark] (a) Figure B: autogamy.",
+     "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
+     "[1 mark] (c) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½)."
+    ],
+    "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Assured seeds but no variation.",
+    "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
+    "figurePage": 23
+   },
+   {
+    "id": "C12B-PYQ-2025-57-7-1-30B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+    "subtopic": "Pollination: types, agencies and examples",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The following question is based on pollination. Study the figures carefully and answer the questions that follow.\n(a) Give the scientific terms for the processes taking place in Figures A and B respectively.\n(b) Mention two conditions necessary for the process occurring in Figure B.\n(c) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.",
+    "isCompetencyBased": true,
+    "competencyReason": "Identifies pollination types from two figures",
+    "solutionSteps": [
+     "[½ mark] (a) Figure A: geitonogamy.",
+     "[½ mark] (a) Figure B: autogamy.",
+     "[2 marks] (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.",
+     "[1 mark] (c) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½)."
+    ],
+    "finalAnswer": "(a) Geitonogamy and autogamy. (b) Closeness and synchrony of anther and stigma. (c) Viola, Oxalis or Commelina: some flowers never open.",
+    "figure": "Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower",
+    "figurePage": 23
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-57-6-1-30A",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (p) shown in Table No. 1.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads an infographic on drug use",
+    "solutionSteps": [
+     "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
+     "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+     "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+     "[1 mark] (c) Cannabis sativa."
+    ],
+    "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Cannabis sativa.",
+    "figure": "infographic: Table No. 1 with 292 million drug users, 20% rise over 10 years, treatment ratios and drawings (p) and (q) of two plants; Table No. 2 with people who inject drugs, living with HIV and with HIV and Hepatitis C",
+    "figurePage": 25,
+    "keyNote": "Official CBSE key differs: the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C."
+   },
+   {
+    "id": "C12B-PYQ-2025-57-6-1-30B",
+    "source": "board",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nPrevention is the frontline response to drug use. Effective interventions address the underlying conditions contributing to drug use, such as a lack of connection to family or community, instability, insecurity, trauma, mental health issues, etc. When addressed, these factors can effectively prevent the initiation of drug use and the progression to drug use disorders. Study the few key figures of drug use given below and answer the questions that follow.\n(a) What do you infer from the figures in Table No. 1 about the people with drug use disorders, 2022 (in million)? State any two of your observations.\n(b) How are Hepatitis C and HIV related to drug use disorders by people, as shown in Table No. 2? State the correlation between the two.\n(c) Give the scientific name of (q) shown in Table No. 1.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads an infographic on drug use",
+    "solutionSteps": [
+     "[1 mark] (a) Any two observations (½ each): 292 million people used drugs in 2022 / the number rose by 20% over 10 years / only 1 in 11 is in treatment / 1 in 7 men against 1 in 18 women is in treatment, so more men are treated than women.",
+     "[1 mark] (b) Sharing of contaminated needles by people who inject drugs transmits HIV and hepatitis C.",
+     "[1 mark] (b) Correlation: both diseases are caused by viruses and spread by the same route, so they occur together; in Table No. 2, 1·6 million are living with HIV and 1·4 million with both HIV and hepatitis C.",
+     "[1 mark] (c) Papaver somniferum."
+    ],
+    "finalAnswer": "(a) More men than women get treatment. (b) Needle sharing spreads HIV and hepatitis C. (c) Papaver somniferum.",
+    "figure": "infographic: Table No. 1 with 292 million drug users, 20% rise over 10 years, treatment ratios and drawings (p) and (q) of two plants; Table No. 2 with people who inject drugs, living with HIV and with HIV and Hepatitis C",
+    "figurePage": 25,
+    "keyNote": "Official CBSE key differs: the scheme's answer to (b) names Hepatitis B; the question and the figure are about Hepatitis C."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-57-3-1-29A",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a graph of blood nicotine while smoking",
+    "solutionSteps": [
+     "[1 mark] (a) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes.",
+     "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
+     "[1 mark] (c) Nicotine is an alkaloid.",
+     "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
+    ],
+    "finalAnswer": "(a) Peak of 45 mg/cm³. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+    "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
+    "figurePage": 21,
+    "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here."
+   },
+   {
+    "id": "C12B-PYQ-2026-57-3-1-29B",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a graph of blood nicotine while smoking",
+    "solutionSteps": [
+     "[1 mark] (a) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.",
+     "[1 mark] (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.",
+     "[1 mark] (c) Nicotine is an alkaloid.",
+     "[1 mark] (c) Another drug of the same class: cocaine (coke / crack) or morphine."
+    ],
+    "finalAnswer": "(a) CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.",
+    "figure": "line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling",
+    "figurePage": 21,
+    "keyNote": "Official CBSE key differs: the scheme also accepts \"cannabinoids\" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-57-3-1-30A",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow :\nIndia is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) Write two features of Biodiversity hotspots.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a bar graph of species conserved by method",
+    "solutionSteps": [
+     "[1 mark] (a) Wildlife sanctuaries conserve the highest number of species (½); this is in situ conservation (½).",
+     "[1 mark] (b) Zoological parks and botanical gardens are the opposite (ex situ) methods.",
+     "[1 mark] (b) Any one difference: in situ conservation protects the whole ecosystem, and so biodiversity at all levels, in the natural habitat; ex situ conservation takes threatened animals or plants out of their natural habitat to special settings where they are protected and given special care.",
+     "[1 mark] (c) Biodiversity hotspots have a high level of species richness and a high degree of endemism."
+    ],
+    "finalAnswer": "(a) Wildlife sanctuaries, in situ. (b) Zoos and botanical gardens, ex situ. (c) High species richness and endemism.",
+    "figure": "bar graph \"Species Conserved under Different Biodiversity Conservation Methods\": National Parks 1100, Wildlife Sanctuaries 2500, Biosphere Reserves 1200, Zoological Parks 990, Botanical Gardens 1100",
+    "figurePage": 23
+   },
+   {
+    "id": "C12B-PYQ-2026-57-3-1-30B",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Biodiversity conservation: hotspots, reserves, parks, sanctuaries and Ramsar sites",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow :\nIndia is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) To which category do sacred groves belong and how do they help in bio-conservation?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a bar graph of species conserved by method",
+    "solutionSteps": [
+     "[1 mark] (a) Wildlife sanctuaries conserve the highest number of species (½); this is in situ conservation (½).",
+     "[1 mark] (b) Zoological parks and botanical gardens are the opposite (ex situ) methods.",
+     "[1 mark] (b) Any one difference: in situ conservation protects the whole ecosystem, and so biodiversity at all levels, in the natural habitat; ex situ conservation takes threatened animals or plants out of their natural habitat to special settings where they are protected and given special care.",
+     "[1 mark] (c) Sacred groves belong to in situ conservation: tracts of forest were set aside and all trees and wildlife within were venerated and given total protection."
+    ],
+    "finalAnswer": "(a) Wildlife sanctuaries, in situ. (b) Zoos and botanical gardens, ex situ. (c) In situ conservation: total protection of the grove.",
+    "figure": "bar graph \"Species Conserved under Different Biodiversity Conservation Methods\": National Parks 1100, Wildlife Sanctuaries 2500, Biosphere Reserves 1200, Zoological Parks 990, Botanical Gardens 1100",
+    "figurePage": 23
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-57-5-1-29A",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Transcription",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nThe process of copying genetic information from template strand of DNA into RNA is called transcription. It is mediated by RNA polymerase. Transcription takes place in the nucleus of eukaryotic cells. In transcription, only a segment of DNA and only one of the strands is copied into RNA.\n(a) Why is the strand of DNA with 3′ → 5′ polarity transcribed and not the other strand of 5′ → 3′ polarity?\n(b) Why is hnRNA required to undergo splicing?\n(c) Why is only one strand of the DNA transcribed? Give two reasons.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on transcription with application questions",
+    "solutionSteps": [
+     "[1 mark] (a) Because RNA polymerase carries out polymerisation only in the 5′→3′ direction.",
+     "[1 mark] (b) hnRNA contains both exons (coding sequences) and introns (non-coding sequences); splicing removes the introns.",
+     "[1 mark] (c) If both strands acted as templates, the same segment would code for two different polypeptides, complicating the genetic information transfer machinery.",
+     "[1 mark] (c) The two complementary RNA molecules produced simultaneously would form double stranded RNA, which would not be translated into polypeptides."
+    ],
+    "finalAnswer": "(a) Polymerase works 5′→3′. (b) To remove introns. (c) Two products and double stranded RNA would result."
+   },
+   {
+    "id": "C12B-PYQ-2026-57-5-1-29B",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Transcription",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nThe process of copying genetic information from template strand of DNA into RNA is called transcription. It is mediated by RNA polymerase. Transcription takes place in the nucleus of eukaryotic cells. In transcription, only a segment of DNA and only one of the strands is copied into RNA.\n(a) Why is the strand of DNA with 3′ → 5′ polarity transcribed and not the other strand of 5′ → 3′ polarity?\n(b) Mention the two additional processes which hnRNA needs to undergo after splicing to become functional.\n(c) Why is only one strand of the DNA transcribed? Give two reasons.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on transcription with application questions",
+    "solutionSteps": [
+     "[1 mark] (a) Because RNA polymerase carries out polymerisation only in the 5′→3′ direction.",
+     "[1 mark] (b) Capping: addition of methyl guanosine triphosphate at the 5′ end; tailing: 200-300 adenylate residues are added at the 3′ end as a poly-A tail in a template-independent manner.",
+     "[1 mark] (c) If both strands acted as templates, the same segment would code for two different polypeptides, complicating the genetic information transfer machinery.",
+     "[1 mark] (c) The two complementary RNA molecules produced simultaneously would form double stranded RNA, which would not be translated into polypeptides."
+    ],
+    "finalAnswer": "(a) Polymerase works 5′→3′. (b) Capping and tailing. (c) Two products and double stranded RNA would result.",
+    "keyNote": "Official CBSE key differs: prints that the poly-A residues are added \"in a template strand\"; they are added in a template-independent manner (NCERT)."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-57-5-1-30A",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Cloning vectors",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow :\nWe know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) Identify :\n(I) The gene in the cloning vector that controls the copy number of the vector.\n(II) The restriction site – C in the ‘rop’ gene.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a diagram of pBR322",
+    "solutionSteps": [
+     "[1 mark] (a) Plasmids and bacteriophages can replicate within bacterial cells independently of the chromosomal DNA, so an alien piece of DNA linked to them is multiplied equal to their copy number.",
+     "[1 mark] (b) (I) ori (½); (II) Pvu II (½).",
+     "[2 marks] (c) Two sites in each selectable marker (½ each): ampᴿ – Pst I and Pvu I; tetᴿ – BamH I and Sal I."
+    ],
+    "finalAnswer": "(a) Autonomous replication. (b) (I) ori, (II) Pvu II. (c) Pst I, Pvu I; BamH I, Sal I.",
+    "figure": "diagram of E. coli cloning vector pBR322 with Cla I and Hind III marked, restriction sites labelled A to F, genes G and H, ori and rop",
+    "figurePage": 19,
+    "pinEligible": false,
+    "pinNote": "key-doubtful",
+    "notes": "Part (c) asks about \"the two genes you have identified as selectable markers\", which only the other alternative of (b) asks for: practice only."
+   },
+   {
+    "id": "C12B-PYQ-2026-57-5-1-30B",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Cloning vectors",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow :\nWe know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) Identify and name two selectable markers shown in the diagram.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a diagram of pBR322",
+    "solutionSteps": [
+     "[1 mark] (a) Plasmids and bacteriophages can replicate within bacterial cells independently of the chromosomal DNA, so an alien piece of DNA linked to them is multiplied equal to their copy number.",
+     "[1 mark] (b) G: ampᴿ, ampicillin resistance gene (½); H: tetᴿ, tetracycline resistance gene (½).",
+     "[2 marks] (c) Two sites in each selectable marker (½ each): ampᴿ – Pst I and Pvu I; tetᴿ – BamH I and Sal I."
+    ],
+    "finalAnswer": "(a) Autonomous replication. (b) ampᴿ and tetᴿ. (c) Pst I, Pvu I; BamH I, Sal I.",
+    "figure": "diagram of E. coli cloning vector pBR322 with Cla I and Hind III marked, restriction sites labelled A to F, genes G and H, ori and rop",
+    "figurePage": 19
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-57-4-1-29A",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nGene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify.\n(b) How are the structural genes activated in the lac operon in E. coli?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on the lac operon",
+    "solutionSteps": [
+     "[1 mark] (a) A very low level of expression is necessary for lactose to enter the cell.",
+     "[1 mark] (b) In the presence of lactose the repressor is inactivated by interaction with the inducer, which allows RNA polymerase access to the promoter, and transcription proceeds.",
+     "[1 mark] (c) In the absence of the inducer the repressor binds to the operator and prevents transcription of the structural genes.",
+     "[1 mark] (c) When the inducer (lactose) is present it prevents the repressor from binding to the operator; hence regulation is at the transcriptional level."
+    ],
+    "finalAnswer": "(a) Needed for lactose entry. (b) The inducer inactivates the repressor. (c) Control is exerted on transcription."
+   },
+   {
+    "id": "C12B-PYQ-2026-57-4-1-29B",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nGene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify.\n(b) Why is the regulation of operon called negative regulation?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on the lac operon",
+    "solutionSteps": [
+     "[1 mark] (a) A very low level of expression is necessary for lactose to enter the cell.",
+     "[1 mark] (b) It is called negative regulation because the operon is switched off in the absence of the inducer, when transcription is prevented by the repressor.",
+     "[1 mark] (c) In the absence of the inducer the repressor binds to the operator and prevents transcription of the structural genes.",
+     "[1 mark] (c) When the inducer (lactose) is present it prevents the repressor from binding to the operator; hence regulation is at the transcriptional level."
+    ],
+    "finalAnswer": "(a) Needed for lactose entry. (b) The repressor switches the operon off. (c) Control is exerted on transcription."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2026-57-4-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-57-4-1-30A",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Basic concepts of immunology",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nImmunity in our body is of two types (i) Innate immunity, and (ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) Name any two barriers present in our body that provide innate immunity.\n(c) How is active immunity different from passive immunity? Write any two differences.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on immunity",
+    "solutionSteps": [
+     "[1 mark] (a) B-lymphocytes (B cells) (½) and T-lymphocytes (T cells) (½).",
+     "[1 mark] (b) Any two barriers (½ each): physical / physiological / cellular / cytokine barriers.",
+     "[2 marks] (c) Any two differences (1 each): in active immunity antibodies are produced in our body in response to an antigen, in passive immunity preformed antibodies are injected / active is slow to give its full response, passive is quick / active lasts longer, passive for a shorter period / memory cells are formed in active and not in passive immunity."
+    ],
+    "finalAnswer": "(a) B and T cells. (b) Physical and cellular barriers. (c) Active: own antibodies, slow, lasting; passive: ready-made, quick, short."
+   },
+   {
+    "id": "C12B-PYQ-2026-57-4-1-30B",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Basic concepts of immunology",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nImmunity in our body is of two types (i) Innate immunity, and (ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) The organ transplants (grafts) are often rejected if not taken from suitable compatible persons. Mention the characteristic of our immune system that is responsible for the rejection.\n(c) How is active immunity different from passive immunity? Write any two differences.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on immunity",
+    "solutionSteps": [
+     "[1 mark] (a) B-lymphocytes (B cells) (½) and T-lymphocytes (T cells) (½).",
+     "[1 mark] (b) The immune system can distinguish between self and non-self cells or tissues.",
+     "[2 marks] (c) Any two differences (1 each): in active immunity antibodies are produced in our body in response to an antigen, in passive immunity preformed antibodies are injected / active is slow to give its full response, passive is quick / active lasts longer, passive for a shorter period / memory cells are formed in active and not in passive immunity."
+    ],
+    "finalAnswer": "(a) B and T cells. (b) Self versus non-self recognition. (c) Active: own antibodies, slow, lasting; passive: ready-made, quick, short."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-57-1-1-29A",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-11: Organisms and Populations",
+    "subtopic": "Population interactions: competition",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The diagram below shows the distribution of two barnacle species, Chthamalus and Balanus on a rocky sea shore. When Balanus is experimentally removed, Chthamalus expands its range in lower intertidal zone.\n(a) Identify and define the ecological phenomenon demonstrated by this observation.\n(b) Two different species can compete for the same resource. Give another example of it.\n(c) How do species avoid competition in nature? Explain with an example.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage and figure on barnacle zonation with application questions",
+    "solutionSteps": [
+     "[1 mark] (a) Competitive release (½): a species whose distribution is restricted to a small geographical area because of a competitively superior species expands its distributional range when the superior competitor is removed (½).",
+     "[1 mark] (b) In shallow South American lakes, visiting flamingos and resident fishes compete for their common food, zooplankton (or any other correct example).",
+     "[2 marks] (c) By resource partitioning (1): species choose different times for feeding or different foraging patterns, e.g. five closely related species of warblers avoid competition and co-exist due to behavioural differences in their foraging activities (1)."
+    ],
+    "finalAnswer": "(a) Competitive release. (b) Flamingos and fishes competing for zooplankton. (c) Resource partitioning, e.g. warblers.",
+    "figure": "rocky shore showing Balanus balanoides and Chthamalus stellatus across upper, middle and lower intertidal zones, with a note for each zone (desiccation, competition, predation)",
+    "figurePage": 19
+   },
+   {
+    "id": "C12B-PYQ-2026-57-1-1-29B",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-11: Organisms and Populations",
+    "subtopic": "Population interactions: competition",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The diagram below shows the distribution of two barnacle species, Chthamalus and Balanus on a rocky sea shore. When Balanus is experimentally removed, Chthamalus expands its range in lower intertidal zone.\n(a) State the principle that explains the elimination of one species.\n(b) Two different species can compete for the same resource. Give another example of it.\n(c) How do species avoid competition in nature? Explain with an example.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage and figure on barnacle zonation with application questions",
+    "solutionSteps": [
+     "[1 mark] (a) Gause's competitive exclusion principle: two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one is eventually eliminated (1).",
+     "[1 mark] (b) In shallow South American lakes, visiting flamingos and resident fishes compete for their common food, zooplankton (or any other correct example).",
+     "[2 marks] (c) By resource partitioning (1): species choose different times for feeding or different foraging patterns, e.g. five closely related species of warblers avoid competition and co-exist due to behavioural differences in their foraging activities (1)."
+    ],
+    "finalAnswer": "(a) Gause's competitive exclusion principle. (b) Flamingos and fishes competing for zooplankton. (c) Resource partitioning, e.g. warblers.",
+    "figure": "rocky shore showing Balanus balanoides and Chthamalus stellatus across upper, middle and lower intertidal zones, with a note for each zone (desiccation, competition, predation)",
+    "figurePage": 19
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-57-1-1-30A",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Mendelian inheritance",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A student performed some crosses in plants and represented the result in the form of bar graphs as shown below. Each graph displays the phenotypic proportion of the progeny. Study the graphs and answer the questions :\n(a) What can you infer about the genotype of parents in crosses I and II?\n(b) Looking at bar graph of cross III, identify the type of cross performed and its importance in genetics.\n(c) What conclusion can you draw from the results of bar graphs of crosses I and II? Name the genetic principle illustrated.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads bar graphs of three crosses and infers genotypes",
+    "solutionSteps": [
+     "[1 mark] (a) Cross I: parents TT and tt, or TT and Tt, or TT and TT (½). Cross II: Tt and Tt (½).",
+     "[1 mark] (b) Test cross.",
+     "[1 mark] (b) It is done to find the genotype of an organism showing the dominant phenotype.",
+     "[1 mark] (c) The tall trait is dominant over the dwarf trait (½). Genetic principle: law of dominance (½)."
+    ],
+    "finalAnswer": "(a) I: TT × tt (all tall); II: Tt × Tt. (b) Test cross, to find the genotype of a dominant-phenotype plant. (c) Tall is dominant: law of dominance.",
+    "figure": "bar graph of number of tall and dwarf plants in three crosses: I tall 500; II tall 375, dwarf 125; III tall 250, dwarf 250",
+    "figurePage": 19
+   },
+   {
+    "id": "C12B-PYQ-2026-57-1-1-30B",
+    "source": "board",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Mendelian inheritance",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A student performed some crosses in plants and represented the result in the form of bar graphs as shown below. Each graph displays the phenotypic proportion of the progeny. Study the graphs and answer the questions :\n(a) Which genetic cross is represented by these crosses?\n(b) Looking at bar graph of cross III, identify the type of cross performed and its importance in genetics.\n(c) What conclusion can you draw from the results of bar graphs of crosses I and II? Name the genetic principle illustrated.",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads bar graphs of three crosses and infers genotypes",
+    "solutionSteps": [
+     "[1 mark] (a) A monohybrid cross.",
+     "[1 mark] (b) Test cross.",
+     "[1 mark] (b) It is done to find the genotype of an organism showing the dominant phenotype.",
+     "[1 mark] (c) The tall trait is dominant over the dwarf trait (½). Genetic principle: law of dominance (½)."
+    ],
+    "finalAnswer": "(a) Monohybrid cross. (b) Test cross, to find the genotype of a dominant-phenotype plant. (c) Tall is dominant: law of dominance.",
+    "figure": "bar graph of number of tall and dwarf plants in three crosses: I tall 500; II tall 375, dwarf 125; III tall 250, dwarf 250",
+    "figurePage": 19
+   }
+  ]
+ }
+]

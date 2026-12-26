@@ -798,7 +798,7 @@
   ]
  },
  {
-  "id": "C12B-PYQ-2024-57-1-1-29",
+  "id": "C12B-PYQ-2024-57-1-1-29A",
   "source": "board",
   "session": "2024",
   "qNo": "Q29",
@@ -810,12 +810,38 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the questions that follow.\nIsn’t it incredible that India’s land area is only 2·4 per cent of the world’s total land area whereas its share of the global species diversity is an impressive 8·1 per cent ! However, in these estimates of species, prokaryotes do not figure anywhere.\nBiologists are always keen on collecting data with respect to species diversity observed in different regions of the world. The data collected based on the survey conducted for species richness of groups of mammals in three different regions of the world is shown in the bar graph given below :\n(a) Why is the species richness maximum in Region III in the bar graph ?\nOR\n(a) Why is the species richness minimum in Region I in the bar graph ?\n(b) Plants and animals do not have uniform diversity in the world but show rather uneven distribution. Mention what this kind of diversity is referred to as.\n(c) Why is it that prokaryotes do not have an estimated number of their species diversity as seen in plants and animals ? Explain.",
+  "questionText": "Read the following passage and answer the questions that follow.\nIsn’t it incredible that India’s land area is only 2·4 per cent of the world’s total land area whereas its share of the global species diversity is an impressive 8·1 per cent ! However, in these estimates of species, prokaryotes do not figure anywhere.\nBiologists are always keen on collecting data with respect to species diversity observed in different regions of the world. The data collected based on the survey conducted for species richness of groups of mammals in three different regions of the world is shown in the bar graph given below :\n(a) Why is the species richness maximum in Region III in the bar graph ?\n(b) Plants and animals do not have uniform diversity in the world but show rather uneven distribution. Mention what this kind of diversity is referred to as.\n(c) Why is it that prokaryotes do not have an estimated number of their species diversity as seen in plants and animals ? Explain.",
   "isCompetencyBased": true,
   "competencyReason": "Interprets a bar graph of species richness in three regions",
-  "finalAnswer": "Region III is tropical (stable, more solar energy, long evolutionary time); latitudinal gradient; microbes cannot be identified conventionally or cultured",
+  "finalAnswer": "(a) Region III is tropical: stable, more solar energy, long evolutionary time. (b) Latitudinal gradient in diversity. (c) Microbes cannot be identified conventionally or cultured.",
   "solutionSteps": [
-   "[1 mark] (a) Region III is less seasonal, with a more constant and predictable environment / more solar energy, so higher productivity and higher diversity / it represents tropical latitudes that remained relatively undisturbed for millions of years and had a long evolutionary time for species diversification. OR (a) Region I represents a temperate region subjected to frequent glaciation, with less evolutionary time for species diversification / more seasonal, less constant and less predictable environment / less solar energy, which reduces productivity and so diversity.",
+   "[1 mark] (a) Region III is less seasonal, with a more constant and predictable environment / more solar energy, so higher productivity and higher diversity / it represents tropical latitudes that remained relatively undisturbed for millions of years and had a long evolutionary time for species diversification.",
+   "[1 mark] (b) Latitudinal gradient in diversity.",
+   "[1 mark] (c) Conventional taxonomic methods are not suitable for identifying microbial species.",
+   "[1 mark] (c) Many species are not culturable under laboratory conditions."
+  ],
+  "figure": "bar graph of taxonomic richness (no values) for Region I, Region II and Region III, lowest in Region I and highest in Region III",
+  "figurePage": 17
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-29B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q29",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Patterns of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the questions that follow.\nIsn’t it incredible that India’s land area is only 2·4 per cent of the world’s total land area whereas its share of the global species diversity is an impressive 8·1 per cent ! However, in these estimates of species, prokaryotes do not figure anywhere.\nBiologists are always keen on collecting data with respect to species diversity observed in different regions of the world. The data collected based on the survey conducted for species richness of groups of mammals in three different regions of the world is shown in the bar graph given below :\n(a) Why is the species richness minimum in Region I in the bar graph ?\n(b) Plants and animals do not have uniform diversity in the world but show rather uneven distribution. Mention what this kind of diversity is referred to as.\n(c) Why is it that prokaryotes do not have an estimated number of their species diversity as seen in plants and animals ? Explain.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a bar graph of species richness in three regions",
+  "finalAnswer": "(a) Region I is temperate: glaciations, more seasonal, less solar energy. (b) Latitudinal gradient in diversity. (c) Microbes cannot be identified conventionally or cultured.",
+  "solutionSteps": [
+   "[1 mark] (a) Region I represents a temperate region subjected to frequent glaciation, with less evolutionary time for species diversification / more seasonal, less constant and less predictable environment / less solar energy, which reduces productivity and so diversity.",
    "[1 mark] (b) Latitudinal gradient in diversity.",
    "[1 mark] (c) Conventional taxonomic methods are not suitable for identifying microbial species.",
    "[1 mark] (c) Many species are not culturable under laboratory conditions."
@@ -850,7 +876,8 @@
   "figurePage": 19,
   "pinEligible": false,
   "pinNote": "key-doubtful",
-  "notes": "Official: for (b) the scheme says \"Award 2 marks to each student\", so the part is defective as printed (the figure shows no insertion site). A colony with an insert in tetR would also need ampR to be called a transformant, as the scheme assumes."
+  "notes": "Official: for (b) the scheme says \"Award 2 marks to each student\", so the part is defective as printed (the figure shows no insertion site). A colony with an insert in tetR would also need ampR to be called a transformant, as the scheme assumes.",
+  "keyNote": "Official CBSE key differs: for (b) the scheme says \"Award 2 marks to each student\" and prints no answer: the part is faulty as printed, so the question is for practice only"
  },
  {
   "id": "C12B-PYQ-2024-57-1-1-31",
@@ -955,13 +982,13 @@
   "competencyReason": "Finds an unknown dihybrid genotype by planning selfing crosses",
   "finalAnswer": "The selfing result tells the genotype: all tall violet TTVV; 3 tall violet : 1 dwarf violet TtVV; 3 : 1 violet : white TTVv; 9 : 3 : 3 : 1 TtVv",
   "solutionSteps": [
-   "[½ mark] Possible genotypes: TTVV, TtVV, TTVv, TtVv.",
-   "[1½ marks] Case I, TTVV selfed: gametes TV only; all offspring TTVV, all tall violet.",
-   "[1½ marks] Case II, TtVV selfed (gametes TV, tV). Punnett rows: TV → TTVV, TtVV; tV → TtVV, ttVV. Phenotypes tall violet : dwarf violet = 3 : 1; genotypes TTVV : TtVV : ttVV = 1 : 2 : 1.",
-   "[1½ marks] Case III, TtVv selfed (gametes TV, Tv, tV, tv). Punnett rows: TV → TTVV, TTVv, TtVV, TtVv; Tv → TTVv, TTvv, TtVv, Ttvv; tV → TtVV, TtVv, ttVV, ttVv; tv → TtVv, Ttvv, ttVv, ttvv. Phenotypes tall violet : dwarf violet : tall white : dwarf white = 9 : 3 : 3 : 1; genotypes TTVV : TTVv : TtVV : TtVv : TTvv : ttVV : ttVv : Ttvv : ttvv = 1 : 2 : 2 : 4 : 1 : 1 : 2 : 2 : 1. Case IV, TTVv selfed: TTVV : TTVv : TTvv = 1 : 2 : 1, tall violet : tall white = 3 : 1."
+   "[2 marks] Four possible genotypes: TTVV, TtVV, TTVv, TtVv (½ each).",
+   "[1 mark] Any three of the four selfings (½ genotypic ratio, ½ phenotypic ratio each). Case I, TTVV selfed: gametes TV only; all offspring TTVV, all tall violet.",
+   "[1 mark] Case II, TtVV selfed (gametes TV, tV). Punnett rows: TV → TTVV, TtVV; tV → TtVV, ttVV. Phenotypes tall violet : dwarf violet = 3 : 1; genotypes TTVV : TtVV : ttVV = 1 : 2 : 1.",
+   "[1 mark] Case III, TtVv selfed (gametes TV, Tv, tV, tv). Punnett rows: TV → TTVV, TTVv, TtVV, TtVv; Tv → TTVv, TTvv, TtVv, Ttvv; tV → TtVV, TtVv, ttVV, ttVv; tv → TtVv, Ttvv, ttVv, ttvv. Phenotypes tall violet : dwarf violet : tall white : dwarf white = 9 : 3 : 3 : 1; genotypes TTVV : TTVv : TtVV : TtVv : TTvv : ttVV : ttVv : Ttvv : ttvv = 1 : 2 : 2 : 4 : 1 : 1 : 2 : 2 : 1. Case IV, TTVv selfed: TTVV : TTVv : TTvv = 1 : 2 : 1, tall violet : tall white = 3 : 1."
   ],
   "solutionFigure": "Punnett squares of the selfing crosses, 2 × 2 for TtVV and TTVv and 4 × 4 for TtVv (NCERT Class 12 Biology, Ch 4 dihybrid cross style).",
-  "notes": "Official: any three self crosses shown and explained with genotypic and phenotypic ratios. The scheme's mark column is uneven (½ x4 for genotypes, then ½ marks), so the split over cases is ours."
+  "notes": "Official: (Any three self cross shown and explained with genotypic and phenotypic ratio); ½ x4 for the genotypes, then ½ + ½ per case."
  },
  {
   "id": "C12B-PYQ-2024-57-1-1-33",

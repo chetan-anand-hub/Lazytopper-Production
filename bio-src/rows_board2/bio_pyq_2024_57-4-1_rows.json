@@ -621,7 +621,7 @@
   "finalAnswer": "Pollen grain with vegetative and generative cells, exine, intine and germ pore",
   "solutionSteps": [
    "[2 marks] Diagram: male gametophyte with any four of vegetative cell, generative cell, exine, intine and germ pore labelled (½ each).",
-   "[1 mark] Functions of any two (½ each): vegetative cell has abundant food reserve for pollen germination / generative cell divides to give male gametes / exine protects / intine is involved in forming the pollen tube / germ pore is where the pollen tube emerges."
+   "[1 mark] Functions of any two correctly labelled parts, each with its own function (½ each): vegetative cell has abundant food reserve for pollen germination / generative cell divides to give male gametes / exine protects / intine is involved in forming the pollen tube / germ pore is where the pollen tube emerges."
   ],
   "solutionFigure": "Stages of a microspore maturing into a pollen grain, last stage (NCERT Class 12 Biology, Ch 1): exine, intine, germ pore, vegetative cell, generative cell, nuclei, vacuoles."
  },
@@ -808,7 +808,7 @@
   ]
  },
  {
-  "id": "C12B-PYQ-2024-57-4-1-29",
+  "id": "C12B-PYQ-2024-57-4-1-29A",
   "source": "board",
   "session": "2024",
   "qNo": "Q29",
@@ -820,15 +820,15 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Populations evolve to maximise their reproductive fitness in the habitat in which they live. Ecologists suggest, the life history of organisms have evolved in relations to the constraints imposed by the biotic and abiotic components of the habitat in which they live. This gets reflected in the population growth pattern of all organisms including humans.\nStudy the population growth curves shown in the given graph and answer the questions that follow :\n(a) Identify the growth curves ‘A’ and ‘B’.\n(b) Mention what does the dotted line in the graph indicate and state its importance also.\nOR\n(b) Growth curve ‘B’ shows a different pattern from that of growth curve ‘A’. Justify giving one reason.\n(c) (i) Which one of the two curves is more “realistic” and why ?\n(ii) Which one of the two curves is relevant in present days with respect to human population in our country and why ?",
+  "questionText": "Populations evolve to maximise their reproductive fitness in the habitat in which they live. Ecologists suggest, the life history of organisms have evolved in relations to the constraints imposed by the biotic and abiotic components of the habitat in which they live. This gets reflected in the population growth pattern of all organisms including humans.\nStudy the population growth curves shown in the given graph and answer the questions that follow :\n(a) Identify the growth curves ‘A’ and ‘B’.\n(b) Mention what does the dotted line in the graph indicate and state its importance also.\n(c) (i) Which one of the two curves is more “realistic” and why ?\n(ii) Which one of the two curves is relevant in present days with respect to human population in our country and why ?",
   "isCompetencyBased": true,
   "competencyReason": "Interprets a graph of two growth curves",
-  "finalAnswer": "A exponential, B logistic; K = carrying capacity; B is realistic; A fits our still growing population",
+  "finalAnswer": "(a) A exponential, B logistic. (b) K, the carrying capacity. (c) (i) B is realistic; (ii) A fits our still growing population.",
   "solutionSteps": [
    "[½ mark] (a) A: exponential (J-shaped) growth curve.",
    "[½ mark] (a) B: logistic (S-shaped / sigmoid) growth curve.",
-   "[½ mark] (b) The line represents the carrying capacity (K). OR (b) B forms when resources (food and space) are limited, with environmental checks.",
-   "[½ mark] (b) It is the maximum possible number beyond which no growth of population is observed. OR (b) A forms when resources are unlimited, with no environmental checks.",
+   "[½ mark] (b) The line represents the carrying capacity (K).",
+   "[½ mark] (b) It is the maximum possible number beyond which no growth of population is observed.",
    "[½ mark] (c)(i) B, the logistic curve.",
    "[½ mark] (c)(i) Resources in nature are never infinite.",
    "[½ mark] (c)(ii) The J-shaped (exponential) curve.",
@@ -838,7 +838,37 @@
   "figurePage": 17
  },
  {
-  "id": "C12B-PYQ-2024-57-4-1-30",
+  "id": "C12B-PYQ-2024-57-4-1-29B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q29",
+  "chapter": "Chapter-11: Organisms and Populations",
+  "subtopic": "Population growth",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Populations evolve to maximise their reproductive fitness in the habitat in which they live. Ecologists suggest, the life history of organisms have evolved in relations to the constraints imposed by the biotic and abiotic components of the habitat in which they live. This gets reflected in the population growth pattern of all organisms including humans.\nStudy the population growth curves shown in the given graph and answer the questions that follow :\n(a) Identify the growth curves ‘A’ and ‘B’.\n(b) Growth curve ‘B’ shows a different pattern from that of growth curve ‘A’. Justify giving one reason.\n(c) (i) Which one of the two curves is more “realistic” and why ?\n(ii) Which one of the two curves is relevant in present days with respect to human population in our country and why ?",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a graph of two growth curves",
+  "finalAnswer": "(a) A exponential, B logistic. (b) B has limited resources, A unlimited. (c) (i) B is realistic; (ii) A fits our still growing population.",
+  "solutionSteps": [
+   "[½ mark] (a) A: exponential (J-shaped) growth curve.",
+   "[½ mark] (a) B: logistic (S-shaped / sigmoid) growth curve.",
+   "[½ mark] (b) B forms when resources (food and space) are limited, with environmental checks.",
+   "[½ mark] (b) A forms when resources are unlimited, with no environmental checks.",
+   "[½ mark] (c)(i) B, the logistic curve.",
+   "[½ mark] (c)(i) Resources in nature are never infinite.",
+   "[½ mark] (c)(ii) The J-shaped (exponential) curve.",
+   "[½ mark] (c)(ii) The population is continuously growing."
+  ],
+  "figure": "graph of population density (N) against time with curves ‘A’ and ‘B’, their growth equations, and a dotted horizontal line marked K",
+  "figurePage": 17
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-30A",
   "source": "board",
   "session": "2024",
   "qNo": "Q30",
@@ -850,10 +880,10 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Read the following passage :\nGenerally, in eukaryotic cells the average length of a transcription unit along a DNA molecule is about 8,000 nucleotides, so the RNA product of the transcription is also that long. But it only takes about 1200 nucleotides from the above RNA product to translate average sized polypeptide of 400 Amino acids.\n(a) Name this RNA product transcribed from the DNA that subsequently translates into a polypeptide of 400 amino acids. Mention the enzyme responsible for transcribing this type of RNA from the DNA.\n(b) Name and explain the process the RNA molecule transcribed from 8000 nucleotide long DNA undergoes to be able to translate a polypeptide of 400 amino acids.\n(c) Write the number of RNA polymerases involved in the transcription of DNA in a prokaryote and eukaryotes.\nOR\n(c) Mention the difference in the site of transcription in a prokaryote and eukaryote cell.",
+  "questionText": "Read the following passage :\nGenerally, in eukaryotic cells the average length of a transcription unit along a DNA molecule is about 8,000 nucleotides, so the RNA product of the transcription is also that long. But it only takes about 1200 nucleotides from the above RNA product to translate average sized polypeptide of 400 Amino acids.\n(a) Name this RNA product transcribed from the DNA that subsequently translates into a polypeptide of 400 amino acids. Mention the enzyme responsible for transcribing this type of RNA from the DNA.\n(b) Name and explain the process the RNA molecule transcribed from 8000 nucleotide long DNA undergoes to be able to translate a polypeptide of 400 amino acids.\n(c) Write the number of RNA polymerases involved in the transcription of DNA in a prokaryote and eukaryotes.",
   "isCompetencyBased": true,
   "competencyReason": "Applies RNA processing to a passage with numbers",
-  "finalAnswer": "hnRNA by RNA polymerase II; processed by capping, tailing and splicing; 1 polymerase in prokaryotes, 3 in eukaryotes (cytoplasm versus nucleus)",
+  "finalAnswer": "(a) hnRNA, by RNA polymerase II. (b) Capping, tailing and splicing. (c) One in prokaryotes, three in eukaryotes.",
   "solutionSteps": [
    "[½ mark] (a) hnRNA (heterogeneous nuclear RNA).",
    "[½ mark] (a) RNA polymerase II.",
@@ -861,8 +891,36 @@
    "[½ mark] (b) Tailing: a poly-A tail is added at the 3′ end.",
    "[½ mark] (b) Splicing: the non-coding introns are removed.",
    "[½ mark] (b) The coding exons are joined together.",
-   "[½ mark] (c) Prokaryotes: one RNA polymerase. OR (c) In prokaryotes transcription occurs in the cytoplasm (cytosol).",
-   "[½ mark] (c) Eukaryotes: three. OR (c) In eukaryotes it occurs in the nucleus."
+   "[½ mark] (c) Prokaryotes: one RNA polymerase.",
+   "[½ mark] (c) Eukaryotes: three."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-30B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q30",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Read the following passage :\nGenerally, in eukaryotic cells the average length of a transcription unit along a DNA molecule is about 8,000 nucleotides, so the RNA product of the transcription is also that long. But it only takes about 1200 nucleotides from the above RNA product to translate average sized polypeptide of 400 Amino acids.\n(a) Name this RNA product transcribed from the DNA that subsequently translates into a polypeptide of 400 amino acids. Mention the enzyme responsible for transcribing this type of RNA from the DNA.\n(b) Name and explain the process the RNA molecule transcribed from 8000 nucleotide long DNA undergoes to be able to translate a polypeptide of 400 amino acids.\n(c) Mention the difference in the site of transcription in a prokaryote and eukaryote cell.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies RNA processing to a passage with numbers",
+  "finalAnswer": "(a) hnRNA, by RNA polymerase II. (b) Capping, tailing and splicing. (c) Cytoplasm in prokaryotes, nucleus in eukaryotes.",
+  "solutionSteps": [
+   "[½ mark] (a) hnRNA (heterogeneous nuclear RNA).",
+   "[½ mark] (a) RNA polymerase II.",
+   "[½ mark] (b) Capping: methyl guanosine triphosphate is added at the 5′ end.",
+   "[½ mark] (b) Tailing: a poly-A tail is added at the 3′ end.",
+   "[½ mark] (b) Splicing: the non-coding introns are removed.",
+   "[½ mark] (b) The coding exons are joined together.",
+   "[½ mark] (c) In prokaryotes transcription occurs in the cytoplasm (cytosol).",
+   "[½ mark] (c) In eukaryotes it occurs in the nucleus."
   ]
  },
  {

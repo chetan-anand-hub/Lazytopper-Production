@@ -472,7 +472,10 @@
    "[1 mark] (ii) Scutellum (the cotyledon) provides nourishment to the embryo."
   ],
   "finalAnswer": "Tassels trap air-borne pollen; the scutellum nourishes the embryo.",
-  "notes": "The official scheme awards the mark for (i) if attempted and prints no answer."
+  "notes": "The official scheme awards the mark for (i) if attempted and prints no answer.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "keyNote": "Official CBSE key differs: for (i) the scheme says \"Award marks if attempted\" and prints no answer (a cob has no tassels), so the question is for practice only"
  },
  {
   "id": "C12B-PYQ-2026-57-5-1-17B",
@@ -791,7 +794,7 @@
   "finalAnswer": "Genetic (rice strains), species (amphibians of the Western Ghats), ecological (rain forests, deserts)."
  },
  {
-  "id": "C12B-PYQ-2026-57-5-1-29",
+  "id": "C12B-PYQ-2026-57-5-1-29A",
   "source": "board",
   "session": "2026",
   "qNo": "Q29",
@@ -803,20 +806,44 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Read the following passage and answer the questions that follow :\nThe process of copying genetic information from template strand of DNA into RNA is called transcription. It is mediated by RNA polymerase. Transcription takes place in the nucleus of eukaryotic cells. In transcription, only a segment of DNA and only one of the strands is copied into RNA.\n(a) Why is the strand of DNA with 3′ → 5′ polarity transcribed and not the other strand of 5′ → 3′ polarity?\n(b) (i) Why is hnRNA required to undergo splicing?\nOR\n(b) (ii) Mention the two additional processes which hnRNA needs to undergo after splicing to become functional.\n(c) Why is only one strand of the DNA transcribed? Give two reasons.",
+  "questionText": "Read the following passage and answer the questions that follow :\nThe process of copying genetic information from template strand of DNA into RNA is called transcription. It is mediated by RNA polymerase. Transcription takes place in the nucleus of eukaryotic cells. In transcription, only a segment of DNA and only one of the strands is copied into RNA.\n(a) Why is the strand of DNA with 3′ → 5′ polarity transcribed and not the other strand of 5′ → 3′ polarity?\n(b) Why is hnRNA required to undergo splicing?\n(c) Why is only one strand of the DNA transcribed? Give two reasons.",
   "isCompetencyBased": true,
   "competencyReason": "Passage on transcription with application questions",
   "solutionSteps": [
    "[1 mark] (a) Because RNA polymerase carries out polymerisation only in the 5′→3′ direction.",
-   "[1 mark] (b)(i) hnRNA contains both exons (coding sequences) and introns (non-coding sequences); splicing removes the introns. OR (b)(ii) Capping: addition of methyl guanosine triphosphate at the 5′ end; tailing: 200-300 adenylate residues are added at the 3′ end as a poly-A tail in a template-independent manner.",
+   "[1 mark] (b) hnRNA contains both exons (coding sequences) and introns (non-coding sequences); splicing removes the introns.",
    "[1 mark] (c) If both strands acted as templates, the same segment would code for two different polypeptides, complicating the genetic information transfer machinery.",
    "[1 mark] (c) The two complementary RNA molecules produced simultaneously would form double stranded RNA, which would not be translated into polypeptides."
   ],
-  "finalAnswer": "(a) Polymerase works 5′→3′. (b) To remove introns / capping and tailing. (c) Two products and double stranded RNA would result.",
+  "finalAnswer": "(a) Polymerase works 5′→3′. (b) To remove introns. (c) Two products and double stranded RNA would result."
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-29B",
+  "source": "board",
+  "session": "2026",
+  "qNo": "Q29",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Transcription",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Read the following passage and answer the questions that follow :\nThe process of copying genetic information from template strand of DNA into RNA is called transcription. It is mediated by RNA polymerase. Transcription takes place in the nucleus of eukaryotic cells. In transcription, only a segment of DNA and only one of the strands is copied into RNA.\n(a) Why is the strand of DNA with 3′ → 5′ polarity transcribed and not the other strand of 5′ → 3′ polarity?\n(b) Mention the two additional processes which hnRNA needs to undergo after splicing to become functional.\n(c) Why is only one strand of the DNA transcribed? Give two reasons.",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage on transcription with application questions",
+  "solutionSteps": [
+   "[1 mark] (a) Because RNA polymerase carries out polymerisation only in the 5′→3′ direction.",
+   "[1 mark] (b) Capping: addition of methyl guanosine triphosphate at the 5′ end; tailing: 200-300 adenylate residues are added at the 3′ end as a poly-A tail in a template-independent manner.",
+   "[1 mark] (c) If both strands acted as templates, the same segment would code for two different polypeptides, complicating the genetic information transfer machinery.",
+   "[1 mark] (c) The two complementary RNA molecules produced simultaneously would form double stranded RNA, which would not be translated into polypeptides."
+  ],
+  "finalAnswer": "(a) Polymerase works 5′→3′. (b) Capping and tailing. (c) Two products and double stranded RNA would result.",
   "keyNote": "Official CBSE key differs: prints that the poly-A residues are added \"in a template strand\"; they are added in a template-independent manner (NCERT)."
  },
  {
-  "id": "C12B-PYQ-2026-57-5-1-30",
+  "id": "C12B-PYQ-2026-57-5-1-30A",
   "source": "board",
   "session": "2026",
   "qNo": "Q30",
@@ -828,15 +855,43 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the questions that follow :\nWe know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) (i) Identify :\n(I) The gene in the cloning vector that controls the copy number of the vector.\n(II) The restriction site – C in the ‘rop’ gene.\nOR\n(b) (ii) Identify and name two selectable markers shown in the diagram.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
+  "questionText": "Read the following passage and answer the questions that follow :\nWe know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) Identify :\n(I) The gene in the cloning vector that controls the copy number of the vector.\n(II) The restriction site – C in the ‘rop’ gene.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a diagram of pBR322",
   "solutionSteps": [
    "[1 mark] (a) Plasmids and bacteriophages can replicate within bacterial cells independently of the chromosomal DNA, so an alien piece of DNA linked to them is multiplied equal to their copy number.",
-   "[1 mark] (b)(i) (I) ori (½); (II) Pvu II (½). OR (b)(ii) G: ampᴿ, ampicillin resistance gene (½); H: tetᴿ, tetracycline resistance gene (½).",
+   "[1 mark] (b) (I) ori (½); (II) Pvu II (½).",
    "[2 marks] (c) Two sites in each selectable marker (½ each): ampᴿ – Pst I and Pvu I; tetᴿ – BamH I and Sal I."
   ],
-  "finalAnswer": "(a) Autonomous replication. (b) ori, Pvu II / ampᴿ and tetᴿ. (c) Pst I, Pvu I; BamH I, Sal I.",
+  "finalAnswer": "(a) Autonomous replication. (b) (I) ori, (II) Pvu II. (c) Pst I, Pvu I; BamH I, Sal I.",
+  "figure": "diagram of E. coli cloning vector pBR322 with Cla I and Hind III marked, restriction sites labelled A to F, genes G and H, ori and rop",
+  "figurePage": 19,
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "Part (c) asks about \"the two genes you have identified as selectable markers\", which only the other alternative of (b) asks for: practice only."
+ },
+ {
+  "id": "C12B-PYQ-2026-57-5-1-30B",
+  "source": "board",
+  "session": "2026",
+  "qNo": "Q30",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Cloning vectors",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Read the following passage and answer the questions that follow :\nWe know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) Identify and name two selectable markers shown in the diagram.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a diagram of pBR322",
+  "solutionSteps": [
+   "[1 mark] (a) Plasmids and bacteriophages can replicate within bacterial cells independently of the chromosomal DNA, so an alien piece of DNA linked to them is multiplied equal to their copy number.",
+   "[1 mark] (b) G: ampᴿ, ampicillin resistance gene (½); H: tetᴿ, tetracycline resistance gene (½).",
+   "[2 marks] (c) Two sites in each selectable marker (½ each): ampᴿ – Pst I and Pvu I; tetᴿ – BamH I and Sal I."
+  ],
+  "finalAnswer": "(a) Autonomous replication. (b) ampᴿ and tetᴿ. (c) Pst I, Pvu I; BamH I, Sal I.",
   "figure": "diagram of E. coli cloning vector pBR322 with Cla I and Hind III marked, restriction sites labelled A to F, genes G and H, ori and rop",
   "figurePage": 19
  },

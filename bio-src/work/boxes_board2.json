@@ -127,22 +127,6 @@
   "reviewed": true,
   "note": "crop reviewed by eye (BIO-EXTRACT-4)"
  },
- "C12B-PYQ-2023-57-1-1-30": {
-  "pdf": "2023_57-1-1.pdf",
-  "figures": [
-   {
-    "page": 23,
-    "bbox": [
-     64.3,
-     116.3,
-     344.3,
-     375.5
-    ]
-   }
-  ],
-  "reviewed": true,
-  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
- },
  "C12B-PYQ-2023-57-1-1-32": {
   "pdf": "2023_57-1-1.pdf",
   "figures": [
@@ -319,22 +303,6 @@
   "reviewed": true,
   "note": "crop reviewed by eye (BIO-EXTRACT-4)"
  },
- "C12B-PYQ-2023-57-3-1-30": {
-  "pdf": "2023_57-3-1.pdf",
-  "figures": [
-   {
-    "page": 27,
-    "bbox": [
-     64.3,
-     120.3,
-     495.5,
-     409.1
-    ]
-   }
-  ],
-  "reviewed": true,
-  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
- },
  "C12B-PYQ-2023-57-3-1-33": {
   "pdf": "2023_57-3-1.pdf",
   "figures": [
@@ -441,22 +409,6 @@
      181.9,
      437.9,
      271.5
-    ]
-   }
-  ],
-  "reviewed": true,
-  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
- },
- "C12B-PYQ-2024-57-1-1-29": {
-  "pdf": "2024_57-1-1.pdf",
-  "figures": [
-   {
-    "page": 17,
-    "bbox": [
-     195.5,
-     356.3,
-     397.9,
-     573.9
     ]
    }
   ],
@@ -713,22 +665,6 @@
      420.3,
      375.5,
      629.9
-    ]
-   }
-  ],
-  "reviewed": true,
-  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
- },
- "C12B-PYQ-2024-57-4-1-29": {
-  "pdf": "2024_57-4-1.pdf",
-  "figures": [
-   {
-    "page": 17,
-    "bbox": [
-     125.1,
-     376.3,
-     337.9,
-     539.5
     ]
    }
   ],
@@ -1071,22 +1007,6 @@
   "reviewed": true,
   "note": "crop reviewed by eye (BIO-EXTRACT-4)"
  },
- "C12B-PYQ-2025-COMPTT-57-S-1-30": {
-  "pdf": "2025_comptt_57-S-1.pdf",
-  "figures": [
-   {
-    "page": 21,
-    "bbox": [
-     125.9,
-     244.3,
-     437.9,
-     479.5
-    ]
-   }
-  ],
-  "reviewed": true,
-  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
- },
  "C12B-PYQ-2025-COMPTT-57-S-1-31B": {
   "pdf": "2025_comptt_57-S-1.pdf",
   "figures": [
@@ -1135,7 +1055,103 @@
   "reviewed": true,
   "note": "crop reviewed by eye (BIO-EXTRACT-4)"
  },
- "C12B-PYQ-2026-COMPTT-57-7-1-29": {
+ "C12B-PYQ-2024-57-4-1-29A": {
+  "pdf": "2024_57-4-1.pdf",
+  "figures": [
+   {
+    "page": 17,
+    "bbox": [
+     125.1,
+     376.3,
+     337.9,
+     539.5
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2024-57-4-1-29B": {
+  "pdf": "2024_57-4-1.pdf",
+  "figures": [
+   {
+    "page": 17,
+    "bbox": [
+     125.1,
+     376.3,
+     337.9,
+     539.5
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2025-COMPTT-57-S-1-30A": {
+  "pdf": "2025_comptt_57-S-1.pdf",
+  "figures": [
+   {
+    "page": 21,
+    "bbox": [
+     125.9,
+     244.3,
+     437.9,
+     479.5
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2025-COMPTT-57-S-1-30B": {
+  "pdf": "2025_comptt_57-S-1.pdf",
+  "figures": [
+   {
+    "page": 21,
+    "bbox": [
+     125.9,
+     244.3,
+     437.9,
+     479.5
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2023-57-1-1-30A": {
+  "pdf": "2023_57-1-1.pdf",
+  "figures": [
+   {
+    "page": 23,
+    "bbox": [
+     64.3,
+     116.3,
+     344.3,
+     375.5
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2023-57-1-1-30B": {
+  "pdf": "2023_57-1-1.pdf",
+  "figures": [
+   {
+    "page": 23,
+    "bbox": [
+     64.3,
+     116.3,
+     344.3,
+     375.5
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2026-COMPTT-57-7-1-29A": {
   "pdf": "2026_comptt_57-7-1.pdf",
   "figures": [
    {
@@ -1151,7 +1167,23 @@
   "reviewed": true,
   "note": "crop reviewed by eye (BIO-EXTRACT-4)"
  },
- "C12B-PYQ-2026-COMPTT-57-7-1-30": {
+ "C12B-PYQ-2026-COMPTT-57-7-1-29B": {
+  "pdf": "2026_comptt_57-7-1.pdf",
+  "figures": [
+   {
+    "page": 17,
+    "bbox": [
+     56.5,
+     451.2,
+     430.9,
+     579.2
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2026-COMPTT-57-7-1-30A": {
   "pdf": "2026_comptt_57-7-1.pdf",
   "figures": [
    {
@@ -1161,6 +1193,86 @@
      340.0,
      399.7,
      431.2
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2026-COMPTT-57-7-1-30B": {
+  "pdf": "2026_comptt_57-7-1.pdf",
+  "figures": [
+   {
+    "page": 19,
+    "bbox": [
+     94.1,
+     340.0,
+     399.7,
+     431.2
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2023-57-3-1-30A": {
+  "pdf": "2023_57-3-1.pdf",
+  "figures": [
+   {
+    "page": 27,
+    "bbox": [
+     64.3,
+     120.3,
+     495.5,
+     409.1
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2023-57-3-1-30B": {
+  "pdf": "2023_57-3-1.pdf",
+  "figures": [
+   {
+    "page": 27,
+    "bbox": [
+     64.3,
+     120.3,
+     495.5,
+     409.1
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2024-57-1-1-29A": {
+  "pdf": "2024_57-1-1.pdf",
+  "figures": [
+   {
+    "page": 17,
+    "bbox": [
+     195.5,
+     356.3,
+     397.9,
+     573.9
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "crop reviewed by eye (BIO-EXTRACT-4)"
+ },
+ "C12B-PYQ-2024-57-1-1-29B": {
+  "pdf": "2024_57-1-1.pdf",
+  "figures": [
+   {
+    "page": 17,
+    "bbox": [
+     195.5,
+     356.3,
+     397.9,
+     573.9
     ]
    }
   ],

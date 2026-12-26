@@ -790,7 +790,7 @@
   "figurePage": 19
  },
  {
-  "id": "C12B-PYQ-2025-57-5-1-29",
+  "id": "C12B-PYQ-2025-57-5-1-29A",
   "source": "board",
   "session": "2025",
   "qNo": "Q29",
@@ -802,7 +802,7 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Highly conserved proteins such as Haemoglobin and Cytochrome-C provide the best biochemical evidences to trace evolutionary relationships between different groups. Cytochrome-C is formed of 104 amino acids. Cytochrome-C is the respiratory pigment present in all eukaryotic cells. It has evolved at a constant rate during evolution. In chimpanzees and humans, Cytochrome-C genes are identical. The given data shows the evolution of the Cytochrome-C gene in different mammals from kangaroos, cows, rodents to humans :\nGroups | Nucleotide substitution in the gene of Cytochrome-C | Millions of years ago\nHuman/Kangaroo | 100 | 125 mya\nHuman/Cow | 75 | 120 mya\nHuman/Rodent | 60 | 75 mya\n(a) Select the correct option for the time of separation of two groups and the number of nucleotide substitutions in the gene of Cytochrome-C :\nOptions | Time of separation of two groups during evolution | Number of nucleotide substitutions\n(i) | Lesser | Greater\n(ii) | Greater | Lesser\n(iii) | Greater | Greater\n(b) What do you infer about the type of evolution (convergent or divergent) for the given pair of groups and why?\n(i) Human and Kangaroo\n(ii) Human and Rodent\n(c) (i) Define convergent evolution.\nOR\n(c) (ii) Define divergent evolution.",
+  "questionText": "Highly conserved proteins such as Haemoglobin and Cytochrome-C provide the best biochemical evidences to trace evolutionary relationships between different groups. Cytochrome-C is formed of 104 amino acids. Cytochrome-C is the respiratory pigment present in all eukaryotic cells. It has evolved at a constant rate during evolution. In chimpanzees and humans, Cytochrome-C genes are identical. The given data shows the evolution of the Cytochrome-C gene in different mammals from kangaroos, cows, rodents to humans :\nGroups | Nucleotide substitution in the gene of Cytochrome-C | Millions of years ago\nHuman/Kangaroo | 100 | 125 mya\nHuman/Cow | 75 | 120 mya\nHuman/Rodent | 60 | 75 mya\n(a) Select the correct option for the time of separation of two groups and the number of nucleotide substitutions in the gene of Cytochrome-C :\nOptions | Time of separation of two groups during evolution | Number of nucleotide substitutions\n(i) | Lesser | Greater\n(ii) | Greater | Lesser\n(iii) | Greater | Greater\n(b) What do you infer about the type of evolution (convergent or divergent) for the given pair of groups and why?\n(i) Human and Kangaroo\n(ii) Human and Rodent\n(c) Define convergent evolution.",
   "isCompetencyBased": true,
   "competencyReason": "Interprets data on cytochrome-C substitutions",
   "solutionSteps": [
@@ -810,12 +810,37 @@
    "[½ mark] (b)(i) Human and kangaroo: divergent evolution.",
    "[½ mark] (b)(ii) Human and rodent: divergent evolution.",
    "[1 mark] (b) Both indicate common ancestry, as in both cases cytochrome C is the respiratory pigment.",
-   "[1 mark] (c)(i) Convergent evolution: different structures evolving for the same function and hence having similarity. OR (c)(ii) Divergent evolution: the same structure developing along different directions due to adaptations to different needs."
+   "[1 mark] (c) Convergent evolution: different structures evolving for the same function and hence having similarity."
   ],
-  "finalAnswer": "(iii); both divergent (common ancestry); definitions of convergent / divergent evolution."
+  "finalAnswer": "(a) Option (iii). (b) Both divergent (common ancestry). (c) Different structures evolving for the same function."
  },
  {
-  "id": "C12B-PYQ-2025-57-5-1-30",
+  "id": "C12B-PYQ-2025-57-5-1-29B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q29",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Biological evolution and its evidences",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Highly conserved proteins such as Haemoglobin and Cytochrome-C provide the best biochemical evidences to trace evolutionary relationships between different groups. Cytochrome-C is formed of 104 amino acids. Cytochrome-C is the respiratory pigment present in all eukaryotic cells. It has evolved at a constant rate during evolution. In chimpanzees and humans, Cytochrome-C genes are identical. The given data shows the evolution of the Cytochrome-C gene in different mammals from kangaroos, cows, rodents to humans :\nGroups | Nucleotide substitution in the gene of Cytochrome-C | Millions of years ago\nHuman/Kangaroo | 100 | 125 mya\nHuman/Cow | 75 | 120 mya\nHuman/Rodent | 60 | 75 mya\n(a) Select the correct option for the time of separation of two groups and the number of nucleotide substitutions in the gene of Cytochrome-C :\nOptions | Time of separation of two groups during evolution | Number of nucleotide substitutions\n(i) | Lesser | Greater\n(ii) | Greater | Lesser\n(iii) | Greater | Greater\n(b) What do you infer about the type of evolution (convergent or divergent) for the given pair of groups and why?\n(i) Human and Kangaroo\n(ii) Human and Rodent\n(c) Define divergent evolution.",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets data on cytochrome-C substitutions",
+  "solutionSteps": [
+   "[1 mark] (a) Option (iii): greater time of separation, greater number of nucleotide substitutions.",
+   "[½ mark] (b)(i) Human and kangaroo: divergent evolution.",
+   "[½ mark] (b)(ii) Human and rodent: divergent evolution.",
+   "[1 mark] (b) Both indicate common ancestry, as in both cases cytochrome C is the respiratory pigment.",
+   "[1 mark] (c) Divergent evolution: the same structure developing along different directions due to adaptations to different needs."
+  ],
+  "finalAnswer": "(a) Option (iii). (b) Both divergent (common ancestry). (c) The same structure developing in different directions for different needs."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-1-30A",
   "source": "board",
   "session": "2025",
   "qNo": "Q30",
@@ -827,15 +852,38 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "In 2021, 5·3 percent of 15 to 16-year-olds worldwide (13·5 million individuals) had used Cannabis in the past year according to UNODC. The adolescent brain is still developing and drug use can have long-term negative effects. Early drug use initiation can lead to faster development of dependence than in adults and other problems in adulthood. Parts of the Amazon Basin are at the intersection of multiple forms of organised crimes that are accelerating devastation, with severe implications for the security, health and well-being of the population across the region. The direct impact of coca cultivation on deforestation is minimal, but indirectly it acts as a catalyst for “Narco-deforestation”. The laundering of drug trafficking profits into land speculation etc. is posing a growing danger to the world’s largest rainforest.\n(a) Which age group or period of growth people are more vulnerable to drug abuse?\n(b) Explain the negative impact of coca cultivation on the world’s largest rainforest.\n(c) (i) From which part of the plant are cannabinoids mainly obtained? Mention any one negative effect of this drug on adolescents.\nOR\n(c) (ii) State the scientific name of the plant from which coca alkaloids are derived and state one negative impact of use of excessive dosage of cocaine.",
+  "questionText": "In 2021, 5·3 percent of 15 to 16-year-olds worldwide (13·5 million individuals) had used Cannabis in the past year according to UNODC. The adolescent brain is still developing and drug use can have long-term negative effects. Early drug use initiation can lead to faster development of dependence than in adults and other problems in adulthood. Parts of the Amazon Basin are at the intersection of multiple forms of organised crimes that are accelerating devastation, with severe implications for the security, health and well-being of the population across the region. The direct impact of coca cultivation on deforestation is minimal, but indirectly it acts as a catalyst for “Narco-deforestation”. The laundering of drug trafficking profits into land speculation etc. is posing a growing danger to the world’s largest rainforest.\n(a) Which age group or period of growth people are more vulnerable to drug abuse?\n(b) Explain the negative impact of coca cultivation on the world’s largest rainforest.\n(c) From which part of the plant are cannabinoids mainly obtained? Mention any one negative effect of this drug on adolescents.",
   "isCompetencyBased": true,
   "competencyReason": "Passage with data on cannabis and coca",
   "solutionSteps": [
    "[1 mark] (a) Adolescence (12-18 years of age) / 15-16 years.",
    "[1 mark] (b) Clearing of forest / deforestation (narco-deforestation), leading to extinction of species and promoting monoculture.",
-   "[2 marks] (c)(i) Cannabinoids are mainly obtained from the inflorescence / flower tops, leaves and resin (1); they affect the cardiovascular system of the body (or any correct effect) (1). OR (c)(ii) Erythroxylum coca (1); excessive dosage of cocaine causes hallucinations (1)."
+   "[2 marks] (c) Cannabinoids are mainly obtained from the inflorescence / flower tops, leaves and resin (1); they affect the cardiovascular system of the body (or any correct effect) (1)."
   ],
-  "finalAnswer": "Adolescents; narco-deforestation; cannabis inflorescence affects the heart / Erythroxylum coca, hallucinations."
+  "finalAnswer": "(a) Adolescents. (b) Narco-deforestation. (c) Cannabis inflorescence; affects the heart."
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-1-30B",
+  "source": "board",
+  "session": "2025",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "In 2021, 5·3 percent of 15 to 16-year-olds worldwide (13·5 million individuals) had used Cannabis in the past year according to UNODC. The adolescent brain is still developing and drug use can have long-term negative effects. Early drug use initiation can lead to faster development of dependence than in adults and other problems in adulthood. Parts of the Amazon Basin are at the intersection of multiple forms of organised crimes that are accelerating devastation, with severe implications for the security, health and well-being of the population across the region. The direct impact of coca cultivation on deforestation is minimal, but indirectly it acts as a catalyst for “Narco-deforestation”. The laundering of drug trafficking profits into land speculation etc. is posing a growing danger to the world’s largest rainforest.\n(a) Which age group or period of growth people are more vulnerable to drug abuse?\n(b) Explain the negative impact of coca cultivation on the world’s largest rainforest.\n(c) State the scientific name of the plant from which coca alkaloids are derived and state one negative impact of use of excessive dosage of cocaine.",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage with data on cannabis and coca",
+  "solutionSteps": [
+   "[1 mark] (a) Adolescence (12-18 years of age) / 15-16 years.",
+   "[1 mark] (b) Clearing of forest / deforestation (narco-deforestation), leading to extinction of species and promoting monoculture.",
+   "[2 marks] (c) Erythroxylum coca (1); excessive dosage of cocaine causes hallucinations (1)."
+  ],
+  "finalAnswer": "(a) Adolescents. (b) Narco-deforestation. (c) Erythroxylum coca; hallucinations."
  },
  {
   "id": "C12B-PYQ-2025-57-5-1-31",

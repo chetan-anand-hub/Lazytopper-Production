@@ -792,7 +792,7 @@
   "notes": "The scheme prints \"developing seeds without the fruit\"; NCERT says \"within the fruit\", used here."
  },
  {
-  "id": "C12B-PYQ-2024-57-3-1-29",
+  "id": "C12B-PYQ-2024-57-3-1-29A",
   "source": "board",
   "session": "2024",
   "qNo": "Q29",
@@ -804,16 +804,42 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Read the passage given below and answer the questions that follow.\nIn recombinant DNA technology, restriction enzymes are used as they recognize and cut DNA within a specific recognition sequence. BamH I is one such restriction enzyme which binds at the recognition sequence 5′ G-G-A-T-C-C 3′ and cleaves this sequence between G and G on each strand, whereas Alu I binds at the recognition sequence 5′ A-G-C-T 3′ and cleaves these sequences between G and C on each strand.\n(a) If Alu I is used to cut the given DNA strand, how many DNA fragments would be formed ? Write the sequence of each fragment formed with its polarity.\n5′ C–C–G–T–A–G–C–T–A–T–C–A–G–C–T–G–G 3′\n3′ G–G–C–A–T–C–G–A–T–A–G–T–C–G–A–C–C 5′\n(b) Which one of the two restriction enzymes BamH I or Alu I will preferably be used on the same given DNA strand to make a recombinant DNA molecule and why ?\n(c) After binding to the two strands of the double helix DNA, where specifically does the restriction enzyme act to cut the two strands of DNA ? Write the specific term used for the specific nucleotide sequences of DNA recognised by a restriction endonuclease.\nOR\n(c) Write the specific sequence of DNA segment recognised by the restriction endonuclease EcoRI.",
+  "questionText": "Read the passage given below and answer the questions that follow.\nIn recombinant DNA technology, restriction enzymes are used as they recognize and cut DNA within a specific recognition sequence. BamH I is one such restriction enzyme which binds at the recognition sequence 5′ G-G-A-T-C-C 3′ and cleaves this sequence between G and G on each strand, whereas Alu I binds at the recognition sequence 5′ A-G-C-T 3′ and cleaves these sequences between G and C on each strand.\n(a) If Alu I is used to cut the given DNA strand, how many DNA fragments would be formed ? Write the sequence of each fragment formed with its polarity.\n5′ C–C–G–T–A–G–C–T–A–T–C–A–G–C–T–G–G 3′\n3′ G–G–C–A–T–C–G–A–T–A–G–T–C–G–A–C–C 5′\n(b) Which one of the two restriction enzymes BamH I or Alu I will preferably be used on the same given DNA strand to make a recombinant DNA molecule and why ?\n(c) After binding to the two strands of the double helix DNA, where specifically does the restriction enzyme act to cut the two strands of DNA ? Write the specific term used for the specific nucleotide sequences of DNA recognised by a restriction endonuclease.",
   "isCompetencyBased": true,
   "competencyReason": "Applies restriction sites to a given DNA sequence",
-  "finalAnswer": "Three fragments with Alu I; Alu I as BamH I has no site; cuts the sugar-phosphate backbone at a palindromic site (or 5′-GAATTC-3′)",
+  "finalAnswer": "(a) Three fragments with Alu I. (b) Alu I, as BamH I has no site. (c) Sugar-phosphate backbone; palindromic sequence.",
   "solutionSteps": [
    "[½ mark] (a) Three fragments.",
    "[½ mark] (a) 5′-CCGTAG-3′ / 3′-GGCATC-5′; 5′-CTATCAG-3′ / 3′-GATAGTC-5′; 5′-CTGG-3′ / 3′-GACC-5′. (authored)",
    "[1 mark] (b) Alu I, because its recognition site is present in the given sequence and the BamH I site is not.",
-   "[1 mark] (c) At the sugar-phosphate backbone. OR (c) 5′-GAATTC-3′ with 1 mark for polarity.",
-   "[1 mark] (c) The sequence is called a palindromic sequence / recognition site / restriction site. OR (c) 3′-CTTAAG-5′, 1 mark for the correct sequence."
+   "[1 mark] (c) At the sugar-phosphate backbone.",
+   "[1 mark] (c) The sequence is called a palindromic sequence / recognition site / restriction site."
+  ],
+  "notes": "The scheme's fragment sequences for (a) are an image; ours are worked from the given strand."
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-1-29B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q29",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Restriction enzymes",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Read the passage given below and answer the questions that follow.\nIn recombinant DNA technology, restriction enzymes are used as they recognize and cut DNA within a specific recognition sequence. BamH I is one such restriction enzyme which binds at the recognition sequence 5′ G-G-A-T-C-C 3′ and cleaves this sequence between G and G on each strand, whereas Alu I binds at the recognition sequence 5′ A-G-C-T 3′ and cleaves these sequences between G and C on each strand.\n(a) If Alu I is used to cut the given DNA strand, how many DNA fragments would be formed ? Write the sequence of each fragment formed with its polarity.\n5′ C–C–G–T–A–G–C–T–A–T–C–A–G–C–T–G–G 3′\n3′ G–G–C–A–T–C–G–A–T–A–G–T–C–G–A–C–C 5′\n(b) Which one of the two restriction enzymes BamH I or Alu I will preferably be used on the same given DNA strand to make a recombinant DNA molecule and why ?\n(c) Write the specific sequence of DNA segment recognised by the restriction endonuclease EcoRI.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies restriction sites to a given DNA sequence",
+  "finalAnswer": "(a) Three fragments with Alu I. (b) Alu I, as BamH I has no site. (c) 5′-GAATTC-3′ / 3′-CTTAAG-5′.",
+  "solutionSteps": [
+   "[½ mark] (a) Three fragments.",
+   "[½ mark] (a) 5′-CCGTAG-3′ / 3′-GGCATC-5′; 5′-CTATCAG-3′ / 3′-GATAGTC-5′; 5′-CTGG-3′ / 3′-GACC-5′. (authored)",
+   "[1 mark] (b) Alu I, because its recognition site is present in the given sequence and the BamH I site is not.",
+   "[1 mark] (c) 5′-GAATTC-3′ with 1 mark for polarity.",
+   "[1 mark] (c) 3′-CTTAAG-5′, 1 mark for the correct sequence."
   ],
   "notes": "The scheme's fragment sequences for (a) are an image; ours are worked from the given strand."
  },

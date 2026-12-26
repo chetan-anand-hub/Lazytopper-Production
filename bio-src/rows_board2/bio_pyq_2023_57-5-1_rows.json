@@ -660,8 +660,8 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Emasculation, bagging, dusting of desired pollen and re-bagging",
   "solutionSteps": [
-   "[1 mark] Emasculation: removal of the anthers from the flower bud before they dehisce.",
-   "[1 mark] Bagging: covering the emasculated flower with a bag of suitable size to prevent contamination of the stigma with unwanted pollen.",
+   "[1 mark] Emasculation: removal of the anthers from the flower bud before they dehisce (½ if only the name is given).",
+   "[1 mark] Bagging: covering the emasculated flower with a bag of suitable size to prevent contamination of the stigma with unwanted pollen (½ if only the name is given).",
    "[1 mark] Dusting the desired pollen on the mature stigma and re-bagging the flower."
   ]
  },
@@ -798,7 +798,7 @@
   "solutionFigure": "Structure of an antibody molecule (NCERT Class 12 Biology, Ch 7): two heavy chains, two light chains, disulphide bonds, antigen binding sites, N and C ends."
  },
  {
-  "id": "C12B-PYQ-2023-57-5-1-30",
+  "id": "C12B-PYQ-2023-57-5-1-30A",
   "source": "board",
   "session": "2023",
   "qNo": "Q30",
@@ -810,17 +810,43 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "The chromosome number is fixed for all normal organisms leading to species specification whereas any abnormality in the chromosome number of an organism results into abnormal individuals. For example, in humans 46 is the fixed number of chromosomes both in male and female. In male it is ‘44 + XY’ and in female it is ‘44 + XX’. Thus the human male is heterogametic, in other words produces two different types of gametes one with ‘22 + X’ chromosomes and the other with ‘22 + Y’ chromosomes respectively. Human female, on the other hand is homogametic i.e. produces only one type of gamete with ‘22 + X’ chromosomes only.\nSometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate called nondisjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilisation such gametes develop into abnormal individuals.\n(a) State what is aneuploidy.\n(b) If during spermatogenesis, the chromatids of sex chromosomes fail to segregate during meiosis, write only the different types of gametes with altered chromosome number that could possibly be produced.\n(c) A normal human sperm (22 + Y) fertilises an ovum with karyotype ‘22 + XX’. Name the disorder the offspring thus produced would suffer from and write any two symptoms of the disorder.\nOR\n(c) Name a best known and most common autosomal aneuploid abnormality in human and write any two symptoms.",
+  "questionText": "The chromosome number is fixed for all normal organisms leading to species specification whereas any abnormality in the chromosome number of an organism results into abnormal individuals. For example, in humans 46 is the fixed number of chromosomes both in male and female. In male it is ‘44 + XY’ and in female it is ‘44 + XX’. Thus the human male is heterogametic, in other words produces two different types of gametes one with ‘22 + X’ chromosomes and the other with ‘22 + Y’ chromosomes respectively. Human female, on the other hand is homogametic i.e. produces only one type of gamete with ‘22 + X’ chromosomes only.\nSometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate called nondisjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilisation such gametes develop into abnormal individuals.\n(a) State what is aneuploidy.\n(b) If during spermatogenesis, the chromatids of sex chromosomes fail to segregate during meiosis, write only the different types of gametes with altered chromosome number that could possibly be produced.\n(c) A normal human sperm (22 + Y) fertilises an ovum with karyotype ‘22 + XX’. Name the disorder the offspring thus produced would suffer from and write any two symptoms of the disorder.",
   "isCompetencyBased": true,
   "competencyReason": "Passage on aneuploidy with applied questions",
-  "finalAnswer": "Aneuploidy: gain or loss of chromosomes; 22 + XY and 22 + 0; Klinefelter’s (or Down’s) syndrome",
+  "finalAnswer": "(a) Gain or loss of chromosomes. (b) 22 + XY and 22 + 0. (c) Klinefelter’s syndrome.",
   "solutionSteps": [
    "[1 mark] (a) Aneuploidy is the gain or loss of chromosome(s) due to failure of segregation of chromatids during cell division.",
    "[½ mark] (b) 22 + XY.",
    "[½ mark] (b) 22 + 0.",
-   "[1 mark] (c) Klinefelter’s syndrome. OR Down’s syndrome.",
-   "[½ mark] (c) Gynaecomastia (some feminine development). OR Short stature with a small round head.",
-   "[½ mark] (c) Sterility. OR Furrowed tongue with partially open mouth (or broad palm with palm crease, mental retardation)."
+   "[1 mark] (c) Klinefelter’s syndrome.",
+   "[½ mark] (c) Gynaecomastia (some feminine development).",
+   "[½ mark] (c) Sterility."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-1-30B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q30",
+  "chapter": "Chapter-4: Principles of Inheritance and Variation",
+  "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The chromosome number is fixed for all normal organisms leading to species specification whereas any abnormality in the chromosome number of an organism results into abnormal individuals. For example, in humans 46 is the fixed number of chromosomes both in male and female. In male it is ‘44 + XY’ and in female it is ‘44 + XX’. Thus the human male is heterogametic, in other words produces two different types of gametes one with ‘22 + X’ chromosomes and the other with ‘22 + Y’ chromosomes respectively. Human female, on the other hand is homogametic i.e. produces only one type of gamete with ‘22 + X’ chromosomes only.\nSometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate called nondisjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilisation such gametes develop into abnormal individuals.\n(a) State what is aneuploidy.\n(b) If during spermatogenesis, the chromatids of sex chromosomes fail to segregate during meiosis, write only the different types of gametes with altered chromosome number that could possibly be produced.\n(c) Name a best known and most common autosomal aneuploid abnormality in human and write any two symptoms.",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage on aneuploidy with applied questions",
+  "finalAnswer": "(a) Gain or loss of chromosomes. (b) 22 + XY and 22 + 0. (c) Down’s syndrome.",
+  "solutionSteps": [
+   "[1 mark] (a) Aneuploidy is the gain or loss of chromosome(s) due to failure of segregation of chromatids during cell division.",
+   "[½ mark] (b) 22 + XY.",
+   "[½ mark] (b) 22 + 0.",
+   "[1 mark] (c) Down’s syndrome.",
+   "[½ mark] (c) Short stature with a small round head.",
+   "[½ mark] (c) Furrowed tongue with partially open mouth (or broad palm with palm crease, mental retardation)."
   ]
  },
  {

@@ -1,0 +1,1012 @@
+[
+ {
+  "id": "C12B-PYQ-2024-57-2-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2024-57-2-1-29A",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q29",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Spermatogenesis",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nSpermatogenesis is an important primary sex characteristic in humans and all other vertebrates. The process is coordinated and controlled under the influence of hormones. It starts with the onset of puberty in humans and thereafter continues. The primordial cells within the embryonic testis which differentiate into spermatogonia are the precursors of the sperms. These are located at the outer walls of the seminiferous tubules where the process of spermatogenesis proceeds.\n(a) State the site of action of FSH in the testes and describe its action thereafter.\n(b) Name the cells and their products which undergo :\n(i) Mitosis and Differentiation\n(ii) Meiosis I and Meiosis II\nduring the process of spermatogenesis.\n(c) Name the accessory ducts that the sperms travel through from seminiferous tubules to reach the epididymis.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage-based questions on the control of spermatogenesis",
+    "finalAnswer": "(a) FSH acts on Sertoli cells, which help spermiogenesis. (b) Spermatogonia → primary spermatocytes → secondary spermatocytes → spermatids. (c) Rete testis and vasa efferentia.",
+    "solutionSteps": [
+     "[1 mark] (a) FSH acts on the Sertoli cells of the seminiferous tubules.",
+     "[1 mark] (a) It induces the Sertoli cells to secrete factors which help spermiogenesis.",
+     "[½ mark] (b)(i) Spermatogonia undergo mitosis and differentiation to give primary spermatocytes.",
+     "[½ mark] (b)(ii) Primary spermatocytes undergo meiosis I to give secondary spermatocytes, which undergo meiosis II to give spermatids.",
+     "[½ mark] (c) Rete testis.",
+     "[½ mark] (c) Vasa efferentia."
+    ]
+   },
+   {
+    "id": "C12B-PYQ-2024-57-2-1-29B",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q29",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Spermatogenesis",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nSpermatogenesis is an important primary sex characteristic in humans and all other vertebrates. The process is coordinated and controlled under the influence of hormones. It starts with the onset of puberty in humans and thereafter continues. The primordial cells within the embryonic testis which differentiate into spermatogonia are the precursors of the sperms. These are located at the outer walls of the seminiferous tubules where the process of spermatogenesis proceeds.\n(a) Describe the role of LH in the process of spermatogenesis.\n(b) Name the cells and their products which undergo :\n(i) Mitosis and Differentiation\n(ii) Meiosis I and Meiosis II\nduring the process of spermatogenesis.\n(c) Name the accessory ducts that the sperms travel through from seminiferous tubules to reach the epididymis.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage-based questions on the control of spermatogenesis",
+    "finalAnswer": "(a) LH acts on Leydig cells, which secrete androgens. (b) Spermatogonia → primary spermatocytes → secondary spermatocytes → spermatids. (c) Rete testis and vasa efferentia.",
+    "solutionSteps": [
+     "[1 mark] (a) LH acts on the Leydig cells.",
+     "[1 mark] (a) It stimulates synthesis and secretion of androgens, needed for spermatogenesis.",
+     "[½ mark] (b)(i) Spermatogonia undergo mitosis and differentiation to give primary spermatocytes.",
+     "[½ mark] (b)(ii) Primary spermatocytes undergo meiosis I to give secondary spermatocytes, which undergo meiosis II to give spermatids.",
+     "[½ mark] (c) Rete testis.",
+     "[½ mark] (c) Vasa efferentia."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2024-57-2-1-30A",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "HIV and AIDS",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nIn 1981, the health workers of United States of America had become aware of the increased frequency of Kaposi’s sarcoma, cancer of the skin and blood vessels and another disease pneumocystis pneumonia, a respiratory infection caused by a protozoan. Both these diseases were very rare in the general population, but occurred frequently in more severely “immunosuppressed” individuals. This led to the recognition of the immune system disorder that was named Acquired Immune Deficiency Syndrome (AIDS).\nIn 1983, virologists working in the USA and France had identified a causative agent for ‘AIDS’, now known as Human Immunodeficiency Virus (HIV). ‘HIV’ follows a set path to attack the human body to cause the disease.\n(a) Name the group of cells the HIV attacks after gaining entry into the human body and write the various events that occur within this cell.\n(b) Write the expanded form of the diagnostic test used for detecting AIDS. Write the possible treatment available for the disease at present.\n(c) Mention any two steps suggested by WHO for preventing the spread of this disease.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage-based questions on HIV and AIDS",
+    "finalAnswer": "(a) Macrophages, where the virus replicates. (b) ELISA; antiretroviral drugs. (c) Safe blood; disposable needles.",
+    "solutionSteps": [
+     "[½ mark] (a) Macrophages.",
+     "[½ mark] (a) The virus replicates inside: its RNA genome is copied to viral DNA, incorporated into host DNA and directs production of virus particles. (authored)",
+     "[½ mark] (b) Enzyme-linked immunosorbent assay (ELISA) / polymerase chain reaction (PCR).",
+     "[½ mark] (b) Antiretroviral drugs, which are only partially effective as they only prolong the life of the patient.",
+     "[2 marks] (c) Any two (1 mark each): making blood in blood banks HIV safe / only disposable needles and syringes in hospitals / free distribution of condoms / controlling drug abuse / advocating safe sex / regular check-ups for HIV in susceptible populations."
+    ],
+    "notes": "The passage is the paper's own; the step (a) detail on replication expands the scheme's \"virus replication (RNA genome)\"."
+   },
+   {
+    "id": "C12B-PYQ-2024-57-2-1-30B",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "HIV and AIDS",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nIn 1981, the health workers of United States of America had become aware of the increased frequency of Kaposi’s sarcoma, cancer of the skin and blood vessels and another disease pneumocystis pneumonia, a respiratory infection caused by a protozoan. Both these diseases were very rare in the general population, but occurred frequently in more severely “immunosuppressed” individuals. This led to the recognition of the immune system disorder that was named Acquired Immune Deficiency Syndrome (AIDS).\nIn 1983, virologists working in the USA and France had identified a causative agent for ‘AIDS’, now known as Human Immunodeficiency Virus (HIV). ‘HIV’ follows a set path to attack the human body to cause the disease.\n(a) Name the group of cells the HIV attacks after gaining entry into the human body and write the various events that occur within this cell.\n(b) Write the expanded form of the diagnostic test used for detecting AIDS. Write the possible treatment available for the disease at present.\n(c) “A patient suffering from AIDS does not die of this disease but from some other infection.” Justify the statement.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage-based questions on HIV and AIDS",
+    "finalAnswer": "(a) Macrophages, where the virus replicates. (b) ELISA; antiretroviral drugs. (c) Loss of helper T cells lets other infections kill.",
+    "solutionSteps": [
+     "[½ mark] (a) Macrophages.",
+     "[½ mark] (a) The virus replicates inside: its RNA genome is copied to viral DNA, incorporated into host DNA and directs production of virus particles. (authored)",
+     "[½ mark] (b) Enzyme-linked immunosorbent assay (ELISA) / polymerase chain reaction (PCR).",
+     "[½ mark] (b) Antiretroviral drugs, which are only partially effective as they only prolong the life of the patient.",
+     "[2 marks] (c) There is a drastic reduction of helper T-lymphocytes that fight infections; the person becomes immune-deficient and cannot protect himself from other bacterial, viral, fungal or parasitic infections."
+    ],
+    "notes": "The passage is the paper's own; the step (a) detail on replication expands the scheme's \"virus replication (RNA genome)\"."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2023-57-5-1-30A",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q30",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The chromosome number is fixed for all normal organisms leading to species specification whereas any abnormality in the chromosome number of an organism results into abnormal individuals. For example, in humans 46 is the fixed number of chromosomes both in male and female. In male it is ‘44 + XY’ and in female it is ‘44 + XX’. Thus the human male is heterogametic, in other words produces two different types of gametes one with ‘22 + X’ chromosomes and the other with ‘22 + Y’ chromosomes respectively. Human female, on the other hand is homogametic i.e. produces only one type of gamete with ‘22 + X’ chromosomes only.\nSometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate called nondisjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilisation such gametes develop into abnormal individuals.\n(a) State what is aneuploidy.\n(b) If during spermatogenesis, the chromatids of sex chromosomes fail to segregate during meiosis, write only the different types of gametes with altered chromosome number that could possibly be produced.\n(c) A normal human sperm (22 + Y) fertilises an ovum with karyotype ‘22 + XX’. Name the disorder the offspring thus produced would suffer from and write any two symptoms of the disorder.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on aneuploidy with applied questions",
+    "finalAnswer": "(a) Gain or loss of chromosomes. (b) 22 + XY and 22 + 0. (c) Klinefelter’s syndrome.",
+    "solutionSteps": [
+     "[1 mark] (a) Aneuploidy is the gain or loss of chromosome(s) due to failure of segregation of chromatids during cell division.",
+     "[½ mark] (b) 22 + XY.",
+     "[½ mark] (b) 22 + 0.",
+     "[1 mark] (c) Klinefelter’s syndrome.",
+     "[½ mark] (c) Gynaecomastia (some feminine development).",
+     "[½ mark] (c) Sterility."
+    ]
+   },
+   {
+    "id": "C12B-PYQ-2023-57-5-1-30B",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q30",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The chromosome number is fixed for all normal organisms leading to species specification whereas any abnormality in the chromosome number of an organism results into abnormal individuals. For example, in humans 46 is the fixed number of chromosomes both in male and female. In male it is ‘44 + XY’ and in female it is ‘44 + XX’. Thus the human male is heterogametic, in other words produces two different types of gametes one with ‘22 + X’ chromosomes and the other with ‘22 + Y’ chromosomes respectively. Human female, on the other hand is homogametic i.e. produces only one type of gamete with ‘22 + X’ chromosomes only.\nSometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate called nondisjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilisation such gametes develop into abnormal individuals.\n(a) State what is aneuploidy.\n(b) If during spermatogenesis, the chromatids of sex chromosomes fail to segregate during meiosis, write only the different types of gametes with altered chromosome number that could possibly be produced.\n(c) Name a best known and most common autosomal aneuploid abnormality in human and write any two symptoms.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on aneuploidy with applied questions",
+    "finalAnswer": "(a) Gain or loss of chromosomes. (b) 22 + XY and 22 + 0. (c) Down’s syndrome.",
+    "solutionSteps": [
+     "[1 mark] (a) Aneuploidy is the gain or loss of chromosome(s) due to failure of segregation of chromatids during cell division.",
+     "[½ mark] (b) 22 + XY.",
+     "[½ mark] (b) 22 + 0.",
+     "[1 mark] (c) Down’s syndrome.",
+     "[½ mark] (c) Short stature with a small round head.",
+     "[½ mark] (c) Furrowed tongue with partially open mouth (or broad palm with palm crease, mental retardation)."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2024-57-4-1-29A",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q29",
+    "chapter": "Chapter-11: Organisms and Populations",
+    "subtopic": "Population growth",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Populations evolve to maximise their reproductive fitness in the habitat in which they live. Ecologists suggest, the life history of organisms have evolved in relations to the constraints imposed by the biotic and abiotic components of the habitat in which they live. This gets reflected in the population growth pattern of all organisms including humans.\nStudy the population growth curves shown in the given graph and answer the questions that follow :\n(a) Identify the growth curves ‘A’ and ‘B’.\n(b) Mention what does the dotted line in the graph indicate and state its importance also.\n(c) (i) Which one of the two curves is more “realistic” and why ?\n(ii) Which one of the two curves is relevant in present days with respect to human population in our country and why ?",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets a graph of two growth curves",
+    "finalAnswer": "(a) A exponential, B logistic. (b) K, the carrying capacity. (c) (i) B is realistic; (ii) A fits our still growing population.",
+    "solutionSteps": [
+     "[½ mark] (a) A: exponential (J-shaped) growth curve.",
+     "[½ mark] (a) B: logistic (S-shaped / sigmoid) growth curve.",
+     "[½ mark] (b) The line represents the carrying capacity (K).",
+     "[½ mark] (b) It is the maximum possible number beyond which no growth of population is observed.",
+     "[½ mark] (c)(i) B, the logistic curve.",
+     "[½ mark] (c)(i) Resources in nature are never infinite.",
+     "[½ mark] (c)(ii) The J-shaped (exponential) curve.",
+     "[½ mark] (c)(ii) The population is continuously growing."
+    ],
+    "figure": "graph of population density (N) against time with curves ‘A’ and ‘B’, their growth equations, and a dotted horizontal line marked K",
+    "figurePage": 17
+   },
+   {
+    "id": "C12B-PYQ-2024-57-4-1-29B",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q29",
+    "chapter": "Chapter-11: Organisms and Populations",
+    "subtopic": "Population growth",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Populations evolve to maximise their reproductive fitness in the habitat in which they live. Ecologists suggest, the life history of organisms have evolved in relations to the constraints imposed by the biotic and abiotic components of the habitat in which they live. This gets reflected in the population growth pattern of all organisms including humans.\nStudy the population growth curves shown in the given graph and answer the questions that follow :\n(a) Identify the growth curves ‘A’ and ‘B’.\n(b) Growth curve ‘B’ shows a different pattern from that of growth curve ‘A’. Justify giving one reason.\n(c) (i) Which one of the two curves is more “realistic” and why ?\n(ii) Which one of the two curves is relevant in present days with respect to human population in our country and why ?",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets a graph of two growth curves",
+    "finalAnswer": "(a) A exponential, B logistic. (b) B has limited resources, A unlimited. (c) (i) B is realistic; (ii) A fits our still growing population.",
+    "solutionSteps": [
+     "[½ mark] (a) A: exponential (J-shaped) growth curve.",
+     "[½ mark] (a) B: logistic (S-shaped / sigmoid) growth curve.",
+     "[½ mark] (b) B forms when resources (food and space) are limited, with environmental checks.",
+     "[½ mark] (b) A forms when resources are unlimited, with no environmental checks.",
+     "[½ mark] (c)(i) B, the logistic curve.",
+     "[½ mark] (c)(i) Resources in nature are never infinite.",
+     "[½ mark] (c)(ii) The J-shaped (exponential) curve.",
+     "[½ mark] (c)(ii) The population is continuously growing."
+    ],
+    "figure": "graph of population density (N) against time with curves ‘A’ and ‘B’, their growth equations, and a dotted horizontal line marked K",
+    "figurePage": 17
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2024-57-4-1-30A",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q30",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Transcription",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following passage :\nGenerally, in eukaryotic cells the average length of a transcription unit along a DNA molecule is about 8,000 nucleotides, so the RNA product of the transcription is also that long. But it only takes about 1200 nucleotides from the above RNA product to translate average sized polypeptide of 400 Amino acids.\n(a) Name this RNA product transcribed from the DNA that subsequently translates into a polypeptide of 400 amino acids. Mention the enzyme responsible for transcribing this type of RNA from the DNA.\n(b) Name and explain the process the RNA molecule transcribed from 8000 nucleotide long DNA undergoes to be able to translate a polypeptide of 400 amino acids.\n(c) Write the number of RNA polymerases involved in the transcription of DNA in a prokaryote and eukaryotes.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies RNA processing to a passage with numbers",
+    "finalAnswer": "(a) hnRNA, by RNA polymerase II. (b) Capping, tailing and splicing. (c) One in prokaryotes, three in eukaryotes.",
+    "solutionSteps": [
+     "[½ mark] (a) hnRNA (heterogeneous nuclear RNA).",
+     "[½ mark] (a) RNA polymerase II.",
+     "[½ mark] (b) Capping: methyl guanosine triphosphate is added at the 5′ end.",
+     "[½ mark] (b) Tailing: a poly-A tail is added at the 3′ end.",
+     "[½ mark] (b) Splicing: the non-coding introns are removed.",
+     "[½ mark] (b) The coding exons are joined together.",
+     "[½ mark] (c) Prokaryotes: one RNA polymerase.",
+     "[½ mark] (c) Eukaryotes: three."
+    ]
+   },
+   {
+    "id": "C12B-PYQ-2024-57-4-1-30B",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q30",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Transcription",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following passage :\nGenerally, in eukaryotic cells the average length of a transcription unit along a DNA molecule is about 8,000 nucleotides, so the RNA product of the transcription is also that long. But it only takes about 1200 nucleotides from the above RNA product to translate average sized polypeptide of 400 Amino acids.\n(a) Name this RNA product transcribed from the DNA that subsequently translates into a polypeptide of 400 amino acids. Mention the enzyme responsible for transcribing this type of RNA from the DNA.\n(b) Name and explain the process the RNA molecule transcribed from 8000 nucleotide long DNA undergoes to be able to translate a polypeptide of 400 amino acids.\n(c) Mention the difference in the site of transcription in a prokaryote and eukaryote cell.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies RNA processing to a passage with numbers",
+    "finalAnswer": "(a) hnRNA, by RNA polymerase II. (b) Capping, tailing and splicing. (c) Cytoplasm in prokaryotes, nucleus in eukaryotes.",
+    "solutionSteps": [
+     "[½ mark] (a) hnRNA (heterogeneous nuclear RNA).",
+     "[½ mark] (a) RNA polymerase II.",
+     "[½ mark] (b) Capping: methyl guanosine triphosphate is added at the 5′ end.",
+     "[½ mark] (b) Tailing: a poly-A tail is added at the 3′ end.",
+     "[½ mark] (b) Splicing: the non-coding introns are removed.",
+     "[½ mark] (b) The coding exons are joined together.",
+     "[½ mark] (c) In prokaryotes transcription occurs in the cytoplasm (cytosol).",
+     "[½ mark] (c) In eukaryotes it occurs in the nucleus."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-29A",
+    "source": "comptt",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nThe chromosome number is fixed for all normal organisms leading to species specification, whereas any abnormality in the chromosome number of an organism results into abnormal individuals. Sometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate, called non-disjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilization, such gametes develop into abnormal individuals.\n(a) State what is aneuploidy.\n(b) A normal human sperm (22 + Y) fertilizes an ovum with karyotype (22 + XX). Name the disorder of the offspring thus produced and write any two symptoms of the disorder.\n(c) What is meant by trisomy ? Mention the chromosome number that shows trisomy in Down’s syndrome.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on aneuploidy with applied questions",
+    "finalAnswer": "(a) Gain or loss of chromosomes. (b) Klinefelter’s syndrome; gynaecomastia and sterility. (c) An additional copy of a chromosome; chromosome 21.",
+    "solutionSteps": [
+     "[1 mark] (a) Gain or loss of chromosome(s) due to failure of segregation of chromatids during cell division.",
+     "[1 mark] (b) Klinefelter’s syndrome.",
+     "[½ mark] (b) Overall masculine development with some feminine development (gynaecomastia).",
+     "[½ mark] (b) Sterility (tall stature is also accepted).",
+     "[½ mark] (c) Trisomy: presence of an additional copy of a chromosome.",
+     "[½ mark] (c) Chromosome number 21."
+    ]
+   },
+   {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-29B",
+    "source": "comptt",
+    "session": "2025",
+    "qNo": "Q29",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Chromosomal disorders in humans: Down's, Turner's and Klinefelter's syndromes",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nThe chromosome number is fixed for all normal organisms leading to species specification, whereas any abnormality in the chromosome number of an organism results into abnormal individuals. Sometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate, called non-disjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilization, such gametes develop into abnormal individuals.\n(a) State what is aneuploidy.\n(b) A normal human sperm (22 + Y) fertilizes an ovum with karyotype (22 + XX). Name the disorder of the offspring thus produced and write any two symptoms of the disorder.\n(c) Write any two symptoms of Down’s syndrome.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on aneuploidy with applied questions",
+    "finalAnswer": "(a) Gain or loss of chromosomes. (b) Klinefelter’s syndrome; gynaecomastia and sterility. (c) Short stature with a small round head; furrowed tongue.",
+    "solutionSteps": [
+     "[1 mark] (a) Gain or loss of chromosome(s) due to failure of segregation of chromatids during cell division.",
+     "[1 mark] (b) Klinefelter’s syndrome.",
+     "[½ mark] (b) Overall masculine development with some feminine development (gynaecomastia).",
+     "[½ mark] (b) Sterility (tall stature is also accepted).",
+     "[½ mark] (c) Short stature with a small round head.",
+     "[½ mark] (c) Furrowed tongue and partially open mouth (or broad palm with a crease, retarded mental development)."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-30A",
+    "source": "comptt",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Patterns of biodiversity",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Biodiversity shows latitudinal and altitudinal gradients. There is little biodiversity at poles. It increases in temperate areas but reaches the maximum in tropics (latitudinal range of 23·5° N to 23·5° S). It is because the tropical rainforests have favourable environmental conditions not only for speciation, but also for supporting both variety and number of organisms. Harsh conditions exist in temperate areas during the cold season only. Number of vascular species is 118 – 236/0·1 ha in tropical forests and 21 – 48 species/0·1 ha in temperate forests. Their number would be 0·0 – 10·0 species/0·1 ha in arctic regions. Such a correlation occurs also in case of other taxonomic groups like ants, butterflies, birds, etc.\nBased on the above information and graph, answer the following questions :\n(a) What does the graph depict ?\n(b) With the help of graph, show the species-area relationship for a wide variety of taxa in a forest. Write an equation that shows this relationship on a logarithm scale.\n(c) Explain the correlation between latitudinal gradient and number of plant species.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage and graph on latitudinal gradient",
+    "finalAnswer": "(a) Latitudinal gradient. (b) log S = log C + Z log A. (c) Plant species decrease from the tropics to the poles.",
+    "solutionSteps": [
+     "[1 mark] (a) The number of ant species falls as northern latitude increases from 0° to 80°: the latitudinal gradient of biodiversity.",
+     "[1 mark] (b) Diagram: species richness against area, a curve that rises and levels off (rectangular hyperbola).",
+     "[1 mark] (b) log S = log C + Z log A (S species richness, A area, Z slope, C y-intercept).",
+     "[½ mark] (c) Plant species are most numerous at low latitudes.",
+     "[½ mark] (c) Their number decreases towards the poles."
+    ],
+    "figure": "graph of the number of ant species against northern latitude",
+    "figurePage": 21,
+    "solutionFigure": "Species-area relationship (NCERT Class 12 Biology, Ch 13): species richness on the y-axis, area on the x-axis, rectangular hyperbola."
+   },
+   {
+    "id": "C12B-PYQ-2025-COMPTT-57-S-1-30B",
+    "source": "comptt",
+    "session": "2025",
+    "qNo": "Q30",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Patterns of biodiversity",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Biodiversity shows latitudinal and altitudinal gradients. There is little biodiversity at poles. It increases in temperate areas but reaches the maximum in tropics (latitudinal range of 23·5° N to 23·5° S). It is because the tropical rainforests have favourable environmental conditions not only for speciation, but also for supporting both variety and number of organisms. Harsh conditions exist in temperate areas during the cold season only. Number of vascular species is 118 – 236/0·1 ha in tropical forests and 21 – 48 species/0·1 ha in temperate forests. Their number would be 0·0 – 10·0 species/0·1 ha in arctic regions. Such a correlation occurs also in case of other taxonomic groups like ants, butterflies, birds, etc.\nBased on the above information and graph, answer the following questions :\n(a) What does the graph depict ?\n(b) With the help of graph, show the species-area relationship for a wide variety of taxa in a forest. Write an equation that shows this relationship on a logarithm scale.\n(c) Tropics are considered to be more stable where species continue to flourish and evolve undisturbed for millions of years. Give any two reasons.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage and graph on latitudinal gradient",
+    "finalAnswer": "(a) Latitudinal gradient. (b) log S = log C + Z log A. (c) Undisturbed for millions of years; less seasonal, more solar energy.",
+    "solutionSteps": [
+     "[1 mark] (a) The number of ant species falls as northern latitude increases from 0° to 80°: the latitudinal gradient of biodiversity.",
+     "[1 mark] (b) Diagram: species richness against area, a curve that rises and levels off (rectangular hyperbola).",
+     "[1 mark] (b) log S = log C + Z log A (S species richness, A area, Z slope, C y-intercept).",
+     "[½ mark] (c) Tropical latitudes remained undisturbed for millions of years.",
+     "[½ mark] (c) Tropics are less seasonal and constant, with more solar energy and productivity."
+    ],
+    "figure": "graph of the number of ant species against northern latitude",
+    "figurePage": 21,
+    "solutionFigure": "Species-area relationship (NCERT Class 12 Biology, Ch 13): species richness on the y-axis, area on the x-axis, rectangular hyperbola."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-COMPTT-57-S-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-29A",
+    "source": "comptt",
+    "session": "2024",
+    "qNo": "Q29",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Restriction enzymes",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nRestriction endonuclease was isolated for the first time by W. Arber in 1962, in bacteria. DNA, the genetic material can be manipulated by addition or substitution of the desired gene by using a specific restriction endonuclease resulting in rDNA. This is one of the major steps in biotechnology.\n(a) Name the first isolated restriction endonuclease. Why are restriction endonucleases so called ?\n(b) Write the palindrome recognised by EcoRI.\n(c) How does restriction endonuclease function ? Explain.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on restriction endonucleases with applied parts",
+    "finalAnswer": "(a) Hind II; restricts phage growth. (b) GAATTC. (c) Binds the palindrome and cuts both backbones.",
+    "solutionSteps": [
+     "[½ mark] (a) Hind II.",
+     "[½ mark] (a) They restrict the growth of bacteriophage in E. coli.",
+     "[1 mark] (b) 5′-GAATTC-3′ with 3′-CTTAAG-5′.",
+     "[1 mark] (c) It inspects the length of a DNA sequence and binds to its specific palindromic recognition sequence.",
+     "[1 mark] (c) It cuts each of the two strands at specific points in the sugar-phosphate backbone."
+    ]
+   },
+   {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-29B",
+    "source": "comptt",
+    "session": "2024",
+    "qNo": "Q29",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Restriction enzymes",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow.\nRestriction endonuclease was isolated for the first time by W. Arber in 1962, in bacteria. DNA, the genetic material can be manipulated by addition or substitution of the desired gene by using a specific restriction endonuclease resulting in rDNA. This is one of the major steps in biotechnology.\n(a) Name the first isolated restriction endonuclease. Why are restriction endonucleases so called ?\n(b) Write the palindrome recognised by EcoRI.\n(c) Write the convention for naming a restriction endonuclease with the help of an example.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage on restriction endonucleases with applied parts",
+    "finalAnswer": "(a) Hind II; restricts phage growth. (b) GAATTC. (c) Genus, species, strain and order of isolation.",
+    "solutionSteps": [
+     "[½ mark] (a) Hind II.",
+     "[½ mark] (a) They restrict the growth of bacteriophage in E. coli.",
+     "[1 mark] (b) 5′-GAATTC-3′ with 3′-CTTAAG-5′.",
+     "[1 mark] (c) In EcoRI, E stands for the genus Escherichia and co for the species coli.",
+     "[1 mark] (c) R stands for strain RY13 and I for the order in which the enzyme was isolated from that strain."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-COMPTT-57-S-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-30A",
+    "source": "comptt",
+    "session": "2024",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Basic concepts of immunology",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nA senior student, sneezing very badly, with watery eyes and having difficulty in breathing was brought to the school medical room by his fellow friends. The medical room nurse enquired as to what had happened. One of the students said “after the football match we all were sweating profusely, one of our friends sprayed deodorant on us. Soon after the deodorant was sprayed on the senior boy, the symptoms appeared.”\n(a) What are the symptoms seen in the student indicative of ? Elaborate.\n(b) State how the cause of such responses can be confirmed.\n(c) Name the cells in our body and the chemicals produced by them that are responsible for such reactions. Name any two drugs used to reduce these symptoms.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies allergy concepts to a school incident",
+    "finalAnswer": "(a) Allergy. (b) IgE test or skin test. (c) Mast cells; histamine and serotonin; antihistamine and adrenalin.",
+    "solutionSteps": [
+     "[½ mark] (a) Allergy.",
+     "[½ mark] (a) It is the exaggerated response of the immune system to certain antigens present in the environment.",
+     "[1 mark] (b) By testing for IgE antibodies, or by injecting very small doses of possible allergens and studying the reaction.",
+     "[½ mark] (c) Mast cells.",
+     "[½ mark] (c) They release histamine and serotonin.",
+     "[½ mark] (c) Drug: antihistamine.",
+     "[½ mark] (c) Second drug: adrenalin or steroids."
+    ]
+   },
+   {
+    "id": "C12B-PYQ-2024-COMPTT-57-S-1-30B",
+    "source": "comptt",
+    "session": "2024",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Basic concepts of immunology",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nA senior student, sneezing very badly, with watery eyes and having difficulty in breathing was brought to the school medical room by his fellow friends. The medical room nurse enquired as to what had happened. One of the students said “after the football match we all were sweating profusely, one of our friends sprayed deodorant on us. Soon after the deodorant was sprayed on the senior boy, the symptoms appeared.”\n(a) What are the symptoms seen in the student indicative of ? Elaborate.\n(b) State how the cause of such responses can be confirmed.\n(c) ‘In recent times there is a rise in such reactions amongst urban human population.’ Do you agree ? Give three reasons in support of your answer.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies allergy concepts to a school incident",
+    "finalAnswer": "(a) Allergy. (b) IgE test or skin test. (c) Yes: lowered immunity and a protected childhood.",
+    "solutionSteps": [
+     "[½ mark] (a) Allergy.",
+     "[½ mark] (a) It is the exaggerated response of the immune system to certain antigens present in the environment.",
+     "[1 mark] (b) By testing for IgE antibodies, or by injecting very small doses of possible allergens and studying the reaction.",
+     "[½ mark] (c) Yes: modern lifestyle has lowered immunity.",
+     "[½ mark] (c) People are more sensitive to allergens.",
+     "[½ mark] (c) Children grow up in a protected environment.",
+     "[½ mark] (c) This early protection reduces exposure and so raises sensitivity."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2023-57-1-1-29A",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q29",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Gene expresses itself in a cell system as a protein/enzyme. How does an expression of gene occur in a cell system and when does it need to occur, and how the gene expression is regulated in a prokaryote cell system was studied by the combined efforts of Jacque Monod, the biochemist and Francois Jacob, the geneticist. For their work on lactose metabolism in E. coli and introducing the concept of “lac operon” they were awarded the Nobel Prize in 1965.\n(a) Why is lac operon said to be a transcriptionally regulated system ?\n(b) It is said that “the lac operon has to be operational at a very low level in the bacterial cell all the time.” Justify.\n(c) Why is the regulator gene in lac operon marked as ‘i’ gene ?\n(d) Draw a schematic diagram of lac operon in absence of inducer in the culture medium of the bacteria.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage-based questions on the lac operon",
+    "finalAnswer": "(a) Controlled at transcription by the repressor. (b) Basal permease is needed for lactose entry. (c) i = inhibitor. (d) Operon drawn without inducer (repressor on the operator).",
+    "solutionSteps": [
+     "[1 mark] (a) Regulation is at transcription: in the absence of lactose the repressor binds the operator and stops RNA polymerase transcribing the operon; in its presence the repressor does not bind and transcription occurs.",
+     "[½ mark] (b) Permease coded by gene ‘y’ must be present to let lactose enter the cell to switch the operon on.",
+     "[½ mark] (c) ‘i’ stands for inhibitor: it codes for the repressor, which binds the operator and switches the operon off.",
+     "[2 marks] (d) Diagram: p i p o z y a with repressor mRNA and repressor; absence of inducer: repressor bound to the operator (½ per labelled point)."
+    ],
+    "solutionFigure": "The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): p i p o z y a; in absence of inducer the repressor binds the operator."
+   },
+   {
+    "id": "C12B-PYQ-2023-57-1-1-29B",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q29",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Gene expression and regulation: lac operon",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Gene expresses itself in a cell system as a protein/enzyme. How does an expression of gene occur in a cell system and when does it need to occur, and how the gene expression is regulated in a prokaryote cell system was studied by the combined efforts of Jacque Monod, the biochemist and Francois Jacob, the geneticist. For their work on lactose metabolism in E. coli and introducing the concept of “lac operon” they were awarded the Nobel Prize in 1965.\n(a) Why is lac operon said to be a transcriptionally regulated system ?\n(b) It is said that “the lac operon has to be operational at a very low level in the bacterial cell all the time.” Justify.\n(c) Why is the regulator gene in lac operon marked as ‘i’ gene ?\n(d) Draw a schematic diagram of lac operon in the presence of inducer in the culture medium of the bacteria.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage-based questions on the lac operon",
+    "finalAnswer": "(a) Controlled at transcription by the repressor. (b) Basal permease is needed for lactose entry. (c) i = inhibitor. (d) Operon drawn with inducer (structural genes transcribed).",
+    "solutionSteps": [
+     "[1 mark] (a) Regulation is at transcription: in the absence of lactose the repressor binds the operator and stops RNA polymerase transcribing the operon; in its presence the repressor does not bind and transcription occurs.",
+     "[½ mark] (b) Permease coded by gene ‘y’ must be present to let lactose enter the cell to switch the operon on.",
+     "[½ mark] (c) ‘i’ stands for inhibitor: it codes for the repressor, which binds the operator and switches the operon off.",
+     "[2 marks] (d) Diagram: p i p o z y a; presence of inducer: inducer inactivates the repressor, lac mRNA, transcription, translation, β-galactosidase, permease, transacetylase (½ per labelled point)."
+    ],
+    "solutionFigure": "The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): p i p o z y a; in presence of inducer the repressor is inactive and lac mRNA gives β-galactosidase, permease and transacetylase."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2023-57-1-1-30A",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q30",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Patterns of biodiversity",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
+    "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Over 1200 bird species.",
+    "solutionSteps": [
+     "[1 mark] (a) Species diversity decreases from region A to region B.",
+     "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
+     "[1 mark] (a) Second reason from the list above.",
+     "[½ mark] (b) More than 1200 species of birds.",
+     "[½ mark] (b) Much of India's land area is in the tropical latitudes."
+    ],
+    "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
+    "figurePage": 23
+   },
+   {
+    "id": "C12B-PYQ-2023-57-1-1-30B",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q30",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Patterns of biodiversity",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
+    "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Amazonian rain forest.",
+    "solutionSteps": [
+     "[1 mark] (a) Species diversity decreases from region A to region B.",
+     "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
+     "[1 mark] (a) Second reason from the list above.",
+     "[½ mark] (b) Amazonian rain forest (in South America).",
+     "[½ mark] (b) It lies mainly in the tropical region."
+    ],
+    "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
+    "figurePage": 23
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2024-57-3-1-29A",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q29",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Restriction enzymes",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the passage given below and answer the questions that follow.\nIn recombinant DNA technology, restriction enzymes are used as they recognize and cut DNA within a specific recognition sequence. BamH I is one such restriction enzyme which binds at the recognition sequence 5′ G-G-A-T-C-C 3′ and cleaves this sequence between G and G on each strand, whereas Alu I binds at the recognition sequence 5′ A-G-C-T 3′ and cleaves these sequences between G and C on each strand.\n(a) If Alu I is used to cut the given DNA strand, how many DNA fragments would be formed ? Write the sequence of each fragment formed with its polarity.\n5′ C–C–G–T–A–G–C–T–A–T–C–A–G–C–T–G–G 3′\n3′ G–G–C–A–T–C–G–A–T–A–G–T–C–G–A–C–C 5′\n(b) Which one of the two restriction enzymes BamH I or Alu I will preferably be used on the same given DNA strand to make a recombinant DNA molecule and why ?\n(c) After binding to the two strands of the double helix DNA, where specifically does the restriction enzyme act to cut the two strands of DNA ? Write the specific term used for the specific nucleotide sequences of DNA recognised by a restriction endonuclease.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies restriction sites to a given DNA sequence",
+    "finalAnswer": "(a) Three fragments with Alu I. (b) Alu I, as BamH I has no site. (c) Sugar-phosphate backbone; palindromic sequence.",
+    "solutionSteps": [
+     "[½ mark] (a) Three fragments.",
+     "[½ mark] (a) 5′-CCGTAG-3′ / 3′-GGCATC-5′; 5′-CTATCAG-3′ / 3′-GATAGTC-5′; 5′-CTGG-3′ / 3′-GACC-5′. (authored)",
+     "[1 mark] (b) Alu I, because its recognition site is present in the given sequence and the BamH I site is not.",
+     "[1 mark] (c) At the sugar-phosphate backbone.",
+     "[1 mark] (c) The sequence is called a palindromic sequence / recognition site / restriction site."
+    ],
+    "notes": "The scheme's fragment sequences for (a) are an image; ours are worked from the given strand."
+   },
+   {
+    "id": "C12B-PYQ-2024-57-3-1-29B",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q29",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Restriction enzymes",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the passage given below and answer the questions that follow.\nIn recombinant DNA technology, restriction enzymes are used as they recognize and cut DNA within a specific recognition sequence. BamH I is one such restriction enzyme which binds at the recognition sequence 5′ G-G-A-T-C-C 3′ and cleaves this sequence between G and G on each strand, whereas Alu I binds at the recognition sequence 5′ A-G-C-T 3′ and cleaves these sequences between G and C on each strand.\n(a) If Alu I is used to cut the given DNA strand, how many DNA fragments would be formed ? Write the sequence of each fragment formed with its polarity.\n5′ C–C–G–T–A–G–C–T–A–T–C–A–G–C–T–G–G 3′\n3′ G–G–C–A–T–C–G–A–T–A–G–T–C–G–A–C–C 5′\n(b) Which one of the two restriction enzymes BamH I or Alu I will preferably be used on the same given DNA strand to make a recombinant DNA molecule and why ?\n(c) Write the specific sequence of DNA segment recognised by the restriction endonuclease EcoRI.",
+    "isCompetencyBased": true,
+    "competencyReason": "Applies restriction sites to a given DNA sequence",
+    "finalAnswer": "(a) Three fragments with Alu I. (b) Alu I, as BamH I has no site. (c) 5′-GAATTC-3′ / 3′-CTTAAG-5′.",
+    "solutionSteps": [
+     "[½ mark] (a) Three fragments.",
+     "[½ mark] (a) 5′-CCGTAG-3′ / 3′-GGCATC-5′; 5′-CTATCAG-3′ / 3′-GATAGTC-5′; 5′-CTGG-3′ / 3′-GACC-5′. (authored)",
+     "[1 mark] (b) Alu I, because its recognition site is present in the given sequence and the BamH I site is not.",
+     "[1 mark] (c) 5′-GAATTC-3′ with 1 mark for polarity.",
+     "[1 mark] (c) 3′-CTTAAG-5′, 1 mark for the correct sequence."
+    ],
+    "notes": "The scheme's fragment sequences for (a) are an image; ours are worked from the given strand."
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2026-COMPTT-57-7-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-29A",
+    "source": "comptt",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow :\nHaemophilia is a sex-linked recessive disease. Study the pedigree analysis given below showing the inheritance of the disease in a family and answer the questions that follow :\n(a) Analyse the given pedigree chart to explain why Haemophilia is considered a sex-linked recessive disorder.\n(b) (i) The possibility of a human female becoming a haemophilic is extremely rare. Explain.\n(ii) Why do the sons of a haemophilic father never suffer from this disease ?\n(c) Write the possible genotype of the individuals 2 and 5.",
+    "isCompetencyBased": true,
+    "competencyReason": "Analyses a haemophilia pedigree",
+    "finalAnswer": "(a) Affected males born to unaffected mothers. (b) (i) Father haemophilic and mother a carrier is rare. (ii) A father passes only the Y to his sons. (c) 2: XXʰ, 5: XʰY.",
+    "solutionSteps": [
+     "[1 mark] (a) Only males (5, 10, 12) are affected, born to unaffected mothers: a male has one X, so a defective X from a carrier mother expresses itself.",
+     "[1 mark] (b) (i) Her father must be haemophilic (XʰY) and her mother at least a carrier (XʰX), and such males are often unviable in later life.",
+     "[1 mark] (b) (ii) The defect is on the X chromosome and a father passes only the Y to his sons.",
+     "[½ mark] (c) Individual 2: XXʰ.",
+     "[½ mark] (c) Individual 5: XʰY."
+    ],
+    "figure": "pedigree chart. First generation: male 1 married to female 2, both unaffected. Their children: female 4 (married to unaffected male 3), affected male 5, unaffected male 6, female 7 (married to unaffected male 8). Children of 3 and 4: unaffected male 9, affected male 10. Children of 7 and 8: unaffected female 11, affected male 12, unaffected female 13",
+    "figurePage": 17
+   },
+   {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-29B",
+    "source": "comptt",
+    "session": "2026",
+    "qNo": "Q29",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow :\nHaemophilia is a sex-linked recessive disease. Study the pedigree analysis given below showing the inheritance of the disease in a family and answer the questions that follow :\n(a) Analyse the given pedigree chart to explain why Haemophilia is considered a sex-linked recessive disorder.\n(b) (i) The possibility of a human female becoming a haemophilic is extremely rare. Explain.\n(ii) Why do the sons of a haemophilic father never suffer from this disease ?\n(c) Why is haemophilia categorised as a Mendelian disorder ?",
+    "isCompetencyBased": true,
+    "competencyReason": "Analyses a haemophilia pedigree",
+    "finalAnswer": "(a) Affected males born to unaffected mothers. (b) (i) Father haemophilic and mother a carrier is rare. (ii) A father passes only the Y to his sons. (c) Alteration of a single gene.",
+    "solutionSteps": [
+     "[1 mark] (a) Only males (5, 10, 12) are affected, born to unaffected mothers: a male has one X, so a defective X from a carrier mother expresses itself.",
+     "[1 mark] (b) (i) Her father must be haemophilic (XʰY) and her mother at least a carrier (XʰX), and such males are often unviable in later life.",
+     "[1 mark] (b) (ii) The defect is on the X chromosome and a father passes only the Y to his sons.",
+     "[½ mark] (c) It is caused by an alteration (mutation)",
+     "[½ mark] (c) The alteration is in a single gene."
+    ],
+    "figure": "pedigree chart. First generation: male 1 married to female 2, both unaffected. Their children: female 4 (married to unaffected male 3), affected male 5, unaffected male 6, female 7 (married to unaffected male 8). Children of 3 and 4: unaffected male 9, affected male 10. Children of 7 and 8: unaffected female 11, affected male 12, unaffected female 13",
+    "figurePage": 17
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2026-COMPTT-57-7-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-30A",
+    "source": "comptt",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nSewage is generated in large quantities in the urban areas. It is treated in sewage treatment-plants (STPs) to make it less polluted before discharging into any natural water body. Observe the flow chart given below and answer the questions that follow :\n(a) Name the two products obtained after primary treatment of sewage.\n(b) What happens to the activated sludge when it is passed into an anaerobic sludge digester ? Explain.\n(c) Name the two groups of microbes present in the primary effluent after it is passed into large aeration tanks.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage and flow chart on sewage treatment",
+    "finalAnswer": "(a) Primary sludge and primary effluent. (b) Anaerobic digestion gives biogas. (c) Aerobic bacteria and fungi.",
+    "solutionSteps": [
+     "[½ mark] (a) Primary sludge.",
+     "[½ mark] (a) Primary effluent.",
+     "[1 mark] (b) Anaerobic bacteria digest the bacteria and fungi (flocs) in the sludge.",
+     "[1 mark] (b) A mixture of gases, methane, hydrogen sulphide and CO₂ (biogas), is produced and can be used as a source of energy.",
+     "[½ mark] (c) Aerobic bacteria.",
+     "[½ mark] (c) Fungi."
+    ],
+    "figure": "flow chart: Primary effluent is passed into large aeration tank → Effluent is passed into settling tank to form the sediment (activated sludge)",
+    "figurePage": 19
+   },
+   {
+    "id": "C12B-PYQ-2026-COMPTT-57-7-1-30B",
+    "source": "comptt",
+    "session": "2026",
+    "qNo": "Q30",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes in sewage treatment",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\nSewage is generated in large quantities in the urban areas. It is treated in sewage treatment-plants (STPs) to make it less polluted before discharging into any natural water body. Observe the flow chart given below and answer the questions that follow :\n(a) Name the two products obtained after primary treatment of sewage.\n(b) What happens to the activated sludge when it is passed into an anaerobic sludge digester ? Explain.\n(c) Define BOD. What happens to the BOD when organic matter present in the wastewater increases ?",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage and flow chart on sewage treatment",
+    "finalAnswer": "(a) Primary sludge and primary effluent. (b) Anaerobic digestion gives biogas. (c) Oxygen needed to oxidise the organic matter; BOD rises.",
+    "solutionSteps": [
+     "[½ mark] (a) Primary sludge.",
+     "[½ mark] (a) Primary effluent.",
+     "[1 mark] (b) Anaerobic bacteria digest the bacteria and fungi (flocs) in the sludge.",
+     "[1 mark] (b) A mixture of gases, methane, hydrogen sulphide and CO₂ (biogas), is produced and can be used as a source of energy.",
+     "[½ mark] (c) BOD is the oxygen needed by bacteria to oxidise the organic matter in one litre of water.",
+     "[½ mark] (c) BOD increases."
+    ],
+    "figure": "flow chart: Primary effluent is passed into large aeration tank → Effluent is passed into settling tank to form the sediment (activated sludge)",
+    "figurePage": 19
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2024-57-5-1-30A",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\n“Mosquitoes are drastically affecting the human health in almost all the developing tropical countries. Different species of mosquitoes cause very fatal diseases so much so that many humans loose their life and if they survive, are unable to put in productive hours to sustain their life. With the result the health index of the country goes down.”\n(a) Name the form in which Plasmodium gains entry into (i) human body (ii) the female Anopheles body.\n(b) Why do the symptoms of malaria not appear in a person immediately after being bitten by an infected female Anopheles ? Give one reason. Explain when and how do the symptoms of the disease would appear.\n(c) Name a species of mosquito other than female Anopheles and the disease, for which it carries the pathogen.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage-based questions on malaria",
+    "finalAnswer": "(a) Sporozoites; gametocytes. (b) Liver and RBC multiplication comes first; haemozoin causes the fever. (c) Aedes: dengue.",
+    "solutionSteps": [
+     "[½ mark] (a)(i) Sporozoites.",
+     "[½ mark] (a)(ii) Gametocytes.",
+     "[1 mark] (b) Sporozoites entering the body must first undergo asexual reproduction in the liver and RBCs.",
+     "[1 mark] (b) When RBCs burst, haemozoin is released, causing chills and high fever recurring every 3–4 days.",
+     "[½ mark] (c) Aedes (or Culex).",
+     "[½ mark] (c) Aedes: dengue / chikungunya; Culex: filariasis (elephantiasis)."
+    ]
+   },
+   {
+    "id": "C12B-PYQ-2024-57-5-1-30B",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following passage and answer the questions that follow :\n“Mosquitoes are drastically affecting the human health in almost all the developing tropical countries. Different species of mosquitoes cause very fatal diseases so much so that many humans loose their life and if they survive, are unable to put in productive hours to sustain their life. With the result the health index of the country goes down.”\n(a) Name the form in which Plasmodium gains entry into (i) human body (ii) the female Anopheles body.\n(b) Explain the events which occur within a female Anopheles mosquito after it has sucked blood from a malaria patient.\n(c) Name a species of mosquito other than female Anopheles and the disease, for which it carries the pathogen.",
+    "isCompetencyBased": true,
+    "competencyReason": "Passage-based questions on malaria",
+    "finalAnswer": "(a) Sporozoites; gametocytes. (b) Fertilisation in the gut; sporozoites reach the salivary glands. (c) Aedes: dengue.",
+    "solutionSteps": [
+     "[½ mark] (a)(i) Sporozoites.",
+     "[½ mark] (a)(ii) Gametocytes.",
+     "[1 mark] (b) Male and female gametocytes enter with the blood meal; fertilisation occurs in the gut (stomach).",
+     "[1 mark] (b) Sporozoites escape from the gut and migrate into the salivary glands.",
+     "[½ mark] (c) Aedes (or Culex).",
+     "[½ mark] (c) Aedes: dengue / chikungunya; Culex: filariasis (elephantiasis)."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2023-57-3-1-30A",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) Trace the changes the parasite undergoes when the host ‘X’ takes its blood meal from infected host ‘Y’.",
+    "isCompetencyBased": false,
+    "competencyReason": "Recall of NCERT textbook content",
+    "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) Fertilisation and development in the mosquito to sporozoites.",
+    "solutionSteps": [
+     "[1 mark] (i) Sporozoites.",
+     "[1 mark] (ii) It reproduces asexually (and multiplies).",
+     "[½ mark] (iii) In the RBCs it again multiplies asexually.",
+     "[½ mark] (iii) Some parasites finally develop into gametocytes.",
+     "[1 mark] (iv) Fertilisation and development take place in host ‘X’, ultimately forming the infective sporozoites."
+    ],
+    "figure": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs",
+    "figurePage": 27
+   },
+   {
+    "id": "C12B-PYQ-2023-57-3-1-30B",
+    "source": "board",
+    "session": "2023",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Pathogens and parasites causing human diseases and their control",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) At which stage during the life cycle of the pathogen does the host ‘Y’ experience the symptoms of the disease ? Name the disease and the toxic substance responsible for these symptoms.",
+    "isCompetencyBased": false,
+    "competencyReason": "Recall of NCERT textbook content",
+    "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) RBC rupture; malaria; haemozoin.",
+    "solutionSteps": [
+     "[1 mark] (i) Sporozoites.",
+     "[1 mark] (ii) It reproduces asexually (and multiplies).",
+     "[½ mark] (iii) In the RBCs it again multiplies asexually.",
+     "[½ mark] (iii) Some parasites finally develop into gametocytes.",
+     "[1 mark] (iv) At the bursting of the RBCs; the disease is malaria and the toxin is haemozoin (any two earn the mark)."
+    ],
+    "figure": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs",
+    "figurePage": 27
+   }
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-1-29",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-PYQ-2024-57-1-1-29A",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q29",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Patterns of biodiversity",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nIsn’t it incredible that India’s land area is only 2·4 per cent of the world’s total land area whereas its share of the global species diversity is an impressive 8·1 per cent ! However, in these estimates of species, prokaryotes do not figure anywhere.\nBiologists are always keen on collecting data with respect to species diversity observed in different regions of the world. The data collected based on the survey conducted for species richness of groups of mammals in three different regions of the world is shown in the bar graph given below :\n(a) Why is the species richness maximum in Region III in the bar graph ?\n(b) Plants and animals do not have uniform diversity in the world but show rather uneven distribution. Mention what this kind of diversity is referred to as.\n(c) Why is it that prokaryotes do not have an estimated number of their species diversity as seen in plants and animals ? Explain.",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets a bar graph of species richness in three regions",
+    "finalAnswer": "(a) Region III is tropical: stable, more solar energy, long evolutionary time. (b) Latitudinal gradient in diversity. (c) Microbes cannot be identified conventionally or cultured.",
+    "solutionSteps": [
+     "[1 mark] (a) Region III is less seasonal, with a more constant and predictable environment / more solar energy, so higher productivity and higher diversity / it represents tropical latitudes that remained relatively undisturbed for millions of years and had a long evolutionary time for species diversification.",
+     "[1 mark] (b) Latitudinal gradient in diversity.",
+     "[1 mark] (c) Conventional taxonomic methods are not suitable for identifying microbial species.",
+     "[1 mark] (c) Many species are not culturable under laboratory conditions."
+    ],
+    "figure": "bar graph of taxonomic richness (no values) for Region I, Region II and Region III, lowest in Region I and highest in Region III",
+    "figurePage": 17
+   },
+   {
+    "id": "C12B-PYQ-2024-57-1-1-29B",
+    "source": "board",
+    "session": "2024",
+    "qNo": "Q29",
+    "chapter": "Chapter-13: Biodiversity and its Conservation",
+    "subtopic": "Patterns of biodiversity",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following passage and answer the questions that follow.\nIsn’t it incredible that India’s land area is only 2·4 per cent of the world’s total land area whereas its share of the global species diversity is an impressive 8·1 per cent ! However, in these estimates of species, prokaryotes do not figure anywhere.\nBiologists are always keen on collecting data with respect to species diversity observed in different regions of the world. The data collected based on the survey conducted for species richness of groups of mammals in three different regions of the world is shown in the bar graph given below :\n(a) Why is the species richness minimum in Region I in the bar graph ?\n(b) Plants and animals do not have uniform diversity in the world but show rather uneven distribution. Mention what this kind of diversity is referred to as.\n(c) Why is it that prokaryotes do not have an estimated number of their species diversity as seen in plants and animals ? Explain.",
+    "isCompetencyBased": true,
+    "competencyReason": "Interprets a bar graph of species richness in three regions",
+    "finalAnswer": "(a) Region I is temperate: glaciations, more seasonal, less solar energy. (b) Latitudinal gradient in diversity. (c) Microbes cannot be identified conventionally or cultured.",
+    "solutionSteps": [
+     "[1 mark] (a) Region I represents a temperate region subjected to frequent glaciation, with less evolutionary time for species diversification / more seasonal, less constant and less predictable environment / less solar energy, which reduces productivity and so diversity.",
+     "[1 mark] (b) Latitudinal gradient in diversity.",
+     "[1 mark] (c) Conventional taxonomic methods are not suitable for identifying microbial species.",
+     "[1 mark] (c) Many species are not culturable under laboratory conditions."
+    ],
+    "figure": "bar graph of taxonomic richness (no values) for Region I, Region II and Region III, lowest in Region I and highest in Region III",
+    "figurePage": 17
+   }
+  ]
+ }
+]

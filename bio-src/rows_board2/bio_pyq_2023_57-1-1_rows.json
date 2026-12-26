@@ -810,7 +810,7 @@
   ]
  },
  {
-  "id": "C12B-PYQ-2023-57-1-1-29",
+  "id": "C12B-PYQ-2023-57-1-1-29A",
   "source": "board",
   "session": "2023",
   "qNo": "Q29",
@@ -822,20 +822,45 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Gene expresses itself in a cell system as a protein/enzyme. How does an expression of gene occur in a cell system and when does it need to occur, and how the gene expression is regulated in a prokaryote cell system was studied by the combined efforts of Jacque Monod, the biochemist and Francois Jacob, the geneticist. For their work on lactose metabolism in E. coli and introducing the concept of “lac operon” they were awarded the Nobel Prize in 1965.\n(a) Why is lac operon said to be a transcriptionally regulated system ?\n(b) It is said that “the lac operon has to be operational at a very low level in the bacterial cell all the time.” Justify.\n(c) Why is the regulator gene in lac operon marked as ‘i’ gene ?\n(d) Draw a schematic diagram of lac operon in absence of inducer in the culture medium of the bacteria.\nOR\n(d) Draw a schematic diagram of lac operon in the presence of inducer in the culture medium of the bacteria.",
+  "questionText": "Gene expresses itself in a cell system as a protein/enzyme. How does an expression of gene occur in a cell system and when does it need to occur, and how the gene expression is regulated in a prokaryote cell system was studied by the combined efforts of Jacque Monod, the biochemist and Francois Jacob, the geneticist. For their work on lactose metabolism in E. coli and introducing the concept of “lac operon” they were awarded the Nobel Prize in 1965.\n(a) Why is lac operon said to be a transcriptionally regulated system ?\n(b) It is said that “the lac operon has to be operational at a very low level in the bacterial cell all the time.” Justify.\n(c) Why is the regulator gene in lac operon marked as ‘i’ gene ?\n(d) Draw a schematic diagram of lac operon in absence of inducer in the culture medium of the bacteria.",
   "isCompetencyBased": true,
   "competencyReason": "Passage-based questions on the lac operon",
-  "finalAnswer": "Controlled at transcription by the repressor; basal permease needed for lactose entry; i = inhibitor; operon drawn without or with inducer",
+  "finalAnswer": "(a) Controlled at transcription by the repressor. (b) Basal permease is needed for lactose entry. (c) i = inhibitor. (d) Operon drawn without inducer (repressor on the operator).",
   "solutionSteps": [
    "[1 mark] (a) Regulation is at transcription: in the absence of lactose the repressor binds the operator and stops RNA polymerase transcribing the operon; in its presence the repressor does not bind and transcription occurs.",
    "[½ mark] (b) Permease coded by gene ‘y’ must be present to let lactose enter the cell to switch the operon on.",
    "[½ mark] (c) ‘i’ stands for inhibitor: it codes for the repressor, which binds the operator and switches the operon off.",
-   "[2 marks] (d) Diagram: p i p o z y a with repressor mRNA and repressor; absence of inducer: repressor bound to the operator. OR presence of inducer: inducer inactivates the repressor, lac mRNA, transcription, translation, β-galactosidase, permease, transacetylase (½ per labelled point)."
+   "[2 marks] (d) Diagram: p i p o z y a with repressor mRNA and repressor; absence of inducer: repressor bound to the operator (½ per labelled point)."
   ],
-  "solutionFigure": "The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): p i p o z y a; in absence of inducer the repressor binds the operator; in presence of inducer the repressor is inactive and lac mRNA gives β-galactosidase, permease and transacetylase."
+  "solutionFigure": "The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): p i p o z y a; in absence of inducer the repressor binds the operator."
  },
  {
-  "id": "C12B-PYQ-2023-57-1-1-30",
+  "id": "C12B-PYQ-2023-57-1-1-29B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q29",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Gene expression and regulation: lac operon",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Gene expresses itself in a cell system as a protein/enzyme. How does an expression of gene occur in a cell system and when does it need to occur, and how the gene expression is regulated in a prokaryote cell system was studied by the combined efforts of Jacque Monod, the biochemist and Francois Jacob, the geneticist. For their work on lactose metabolism in E. coli and introducing the concept of “lac operon” they were awarded the Nobel Prize in 1965.\n(a) Why is lac operon said to be a transcriptionally regulated system ?\n(b) It is said that “the lac operon has to be operational at a very low level in the bacterial cell all the time.” Justify.\n(c) Why is the regulator gene in lac operon marked as ‘i’ gene ?\n(d) Draw a schematic diagram of lac operon in the presence of inducer in the culture medium of the bacteria.",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage-based questions on the lac operon",
+  "finalAnswer": "(a) Controlled at transcription by the repressor. (b) Basal permease is needed for lactose entry. (c) i = inhibitor. (d) Operon drawn with inducer (structural genes transcribed).",
+  "solutionSteps": [
+   "[1 mark] (a) Regulation is at transcription: in the absence of lactose the repressor binds the operator and stops RNA polymerase transcribing the operon; in its presence the repressor does not bind and transcription occurs.",
+   "[½ mark] (b) Permease coded by gene ‘y’ must be present to let lactose enter the cell to switch the operon on.",
+   "[½ mark] (c) ‘i’ stands for inhibitor: it codes for the repressor, which binds the operator and switches the operon off.",
+   "[2 marks] (d) Diagram: p i p o z y a; presence of inducer: inducer inactivates the repressor, lac mRNA, transcription, translation, β-galactosidase, permease, transacetylase (½ per labelled point)."
+  ],
+  "solutionFigure": "The lac operon (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): p i p o z y a; in presence of inducer the repressor is inactive and lac mRNA gives β-galactosidase, permease and transacetylase."
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-30A",
   "source": "board",
   "session": "2023",
   "qNo": "Q30",
@@ -847,16 +872,43 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.\nOR\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+  "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Stating the reason, mention the approximate number of bird species recorded in India.",
   "isCompetencyBased": true,
   "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
-  "finalAnswer": "Diversity falls from A (tropics) to B; over 1200 bird species in India (or the Amazon rain forest)",
+  "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Over 1200 bird species.",
   "solutionSteps": [
    "[1 mark] (a) Species diversity decreases from region A to region B.",
    "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
    "[1 mark] (a) Second reason from the list above.",
-   "[½ mark] (b) More than 1200 species of birds. OR (b) Amazonian rain forest (in South America).",
-   "[½ mark] (b) Much of India's land area is in the tropical latitudes. OR (b) It lies mainly in the tropical region."
+   "[½ mark] (b) More than 1200 species of birds.",
+   "[½ mark] (b) Much of India's land area is in the tropical latitudes."
+  ],
+  "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
+  "figurePage": 23
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-1-30B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q30",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Patterns of biodiversity",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the diagrammatic representation given below of the Earth with regions marked ‘A’ and ‘B’ respectively. Answer the questions that follow.\n(a) Write the observations made regarding the species diversity when moving from region ‘A’ to region ‘B’. Give two reasons also.\n(b) Name the region in the world that records the greatest biodiversity and mention why.",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the latitudinal gradient to a diagram of the Earth",
+  "finalAnswer": "(a) Diversity falls from A (tropics) to B. (b) Amazonian rain forest.",
+  "solutionSteps": [
+   "[1 mark] (a) Species diversity decreases from region A to region B.",
+   "[1 mark] (a) First reason (any two): less constant mean annual temperature / lesser habitable land area / less solar energy / lower productivity in region B.",
+   "[1 mark] (a) Second reason from the list above.",
+   "[½ mark] (b) Amazonian rain forest (in South America).",
+   "[½ mark] (b) It lies mainly in the tropical region."
   ],
   "figure": "diagram of the Earth with latitude lines from 90° N to 90° S, a band ‘A’ about the equator and a band ‘B’ towards the south pole",
   "figurePage": 23

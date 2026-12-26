@@ -814,7 +814,7 @@
   "notes": "The chart is also consistent with autosomal recessive inheritance (with F a carrier); the key's sex-linked answer rests on more males being affected, which does not exclude the autosomal pattern."
  },
  {
-  "id": "C12B-PYQ-2023-57-3-1-30",
+  "id": "C12B-PYQ-2023-57-3-1-30A",
   "source": "board",
   "session": "2023",
   "qNo": "Q30",
@@ -826,16 +826,43 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) (a) Trace the changes the parasite undergoes when the host ‘X’ takes its blood meal from infected host ‘Y’.\nOR\n(iv) (b) At which stage during the life cycle of the pathogen does the host ‘Y’ experience the symptoms of the disease ? Name the disease and the toxic substance responsible for these symptoms.",
+  "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) Trace the changes the parasite undergoes when the host ‘X’ takes its blood meal from infected host ‘Y’.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
-  "finalAnswer": "Sporozoites; asexual multiplication in liver and RBCs, then gametocytes; (a) fertilisation in mosquito to sporozoites OR (b) RBC rupture, malaria, haemozoin",
+  "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) Fertilisation and development in the mosquito to sporozoites.",
   "solutionSteps": [
    "[1 mark] (i) Sporozoites.",
    "[1 mark] (ii) It reproduces asexually (and multiplies).",
    "[½ mark] (iii) In the RBCs it again multiplies asexually.",
    "[½ mark] (iii) Some parasites finally develop into gametocytes.",
-   "[1 mark] (iv) (a) Fertilisation and development take place in host ‘X’, ultimately forming the infective sporozoites. OR (b) At the bursting of the RBCs; the disease is malaria and the toxin is haemozoin (any two earn the mark)."
+   "[1 mark] (iv) Fertilisation and development take place in host ‘X’, ultimately forming the infective sporozoites."
+  ],
+  "figure": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs",
+  "figurePage": 27
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-30B",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) At which stage during the life cycle of the pathogen does the host ‘Y’ experience the symptoms of the disease ? Name the disease and the toxic substance responsible for these symptoms.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "finalAnswer": "(i) Sporozoites. (ii) Asexual multiplication. (iii) Asexual multiplication, then gametocytes. (iv) RBC rupture; malaria; haemozoin.",
+  "solutionSteps": [
+   "[1 mark] (i) Sporozoites.",
+   "[1 mark] (ii) It reproduces asexually (and multiplies).",
+   "[½ mark] (iii) In the RBCs it again multiplies asexually.",
+   "[½ mark] (iii) Some parasites finally develop into gametocytes.",
+   "[1 mark] (iv) At the bursting of the RBCs; the disease is malaria and the toxin is haemozoin (any two earn the mark)."
   ],
   "figure": "life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs",
   "figurePage": 27

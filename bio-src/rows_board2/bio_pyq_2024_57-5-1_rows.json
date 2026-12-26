@@ -738,7 +738,7 @@
    "[½ mark] (b) DNA-dependent DNA polymerase polymerises only in the 5′ → 3′ direction.",
    "[½ mark] (b) On the template with 3′ → 5′ polarity replication is continuous.",
    "[½ mark] (b) On the template with 5′ → 3′ polarity it is discontinuous.",
-   "[½ mark] (b) Diagram: replication fork with template strands, continuous and discontinuous synthesis, polarity marked."
+   "[½ mark] (b) Diagram: replication fork with template strands, continuous and discontinuous synthesis, polarity marked (no mark if the polarity is not shown correctly)."
   ],
   "solutionFigure": "Replicating fork (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): template DNA (parental strands), newly synthesised strands, continuous synthesis, discontinuous synthesis, 5′ and 3′ ends.",
   "notes": "The scheme awards nothing if polarity is wrong. The reason about separating the whole molecule at once is from NCERT."
@@ -826,7 +826,7 @@
   "notes": "The paper asks for an embryo \"upto 3 blastomeres\" to be put in the uterus (IUT); NCERT puts embryos of up to 8 blastomeres into the fallopian tube (ZIFT) and only those with more than 8 into the uterus, so (b) is defective as printed."
  },
  {
-  "id": "C12B-PYQ-2024-57-5-1-30",
+  "id": "C12B-PYQ-2024-57-5-1-30A",
   "source": "board",
   "session": "2024",
   "qNo": "Q30",
@@ -838,15 +838,41 @@
   "format": "CASE",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "Read the following passage and answer the questions that follow :\n“Mosquitoes are drastically affecting the human health in almost all the developing tropical countries. Different species of mosquitoes cause very fatal diseases so much so that many humans loose their life and if they survive, are unable to put in productive hours to sustain their life. With the result the health index of the country goes down.”\n(a) Name the form in which Plasmodium gains entry into (i) human body (ii) the female Anopheles body.\n(b) Why do the symptoms of malaria not appear in a person immediately after being bitten by an infected female Anopheles ? Give one reason. Explain when and how do the symptoms of the disease would appear.\nOR\n(b) Explain the events which occur within a female Anopheles mosquito after it has sucked blood from a malaria patient.\n(c) Name a species of mosquito other than female Anopheles and the disease, for which it carries the pathogen.",
+  "questionText": "Read the following passage and answer the questions that follow :\n“Mosquitoes are drastically affecting the human health in almost all the developing tropical countries. Different species of mosquitoes cause very fatal diseases so much so that many humans loose their life and if they survive, are unable to put in productive hours to sustain their life. With the result the health index of the country goes down.”\n(a) Name the form in which Plasmodium gains entry into (i) human body (ii) the female Anopheles body.\n(b) Why do the symptoms of malaria not appear in a person immediately after being bitten by an infected female Anopheles ? Give one reason. Explain when and how do the symptoms of the disease would appear.\n(c) Name a species of mosquito other than female Anopheles and the disease, for which it carries the pathogen.",
   "isCompetencyBased": true,
   "competencyReason": "Passage-based questions on malaria",
-  "finalAnswer": "Sporozoites, gametocytes; symptoms after liver and RBC multiplication, from haemozoin; Aedes carries dengue",
+  "finalAnswer": "(a) Sporozoites; gametocytes. (b) Liver and RBC multiplication comes first; haemozoin causes the fever. (c) Aedes: dengue.",
   "solutionSteps": [
    "[½ mark] (a)(i) Sporozoites.",
    "[½ mark] (a)(ii) Gametocytes.",
-   "[1 mark] (b) Sporozoites entering the body must first undergo asexual reproduction in the liver and RBCs. OR (b) Male and female gametocytes enter with the blood meal; fertilisation occurs in the gut (stomach).",
-   "[1 mark] (b) When RBCs burst, haemozoin is released, causing chills and high fever recurring every 3–4 days. OR (b) Sporozoites escape from the gut and migrate into the salivary glands.",
+   "[1 mark] (b) Sporozoites entering the body must first undergo asexual reproduction in the liver and RBCs.",
+   "[1 mark] (b) When RBCs burst, haemozoin is released, causing chills and high fever recurring every 3–4 days.",
+   "[½ mark] (c) Aedes (or Culex).",
+   "[½ mark] (c) Aedes: dengue / chikungunya; Culex: filariasis (elephantiasis)."
+  ]
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-1-30B",
+  "source": "board",
+  "session": "2024",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Read the following passage and answer the questions that follow :\n“Mosquitoes are drastically affecting the human health in almost all the developing tropical countries. Different species of mosquitoes cause very fatal diseases so much so that many humans loose their life and if they survive, are unable to put in productive hours to sustain their life. With the result the health index of the country goes down.”\n(a) Name the form in which Plasmodium gains entry into (i) human body (ii) the female Anopheles body.\n(b) Explain the events which occur within a female Anopheles mosquito after it has sucked blood from a malaria patient.\n(c) Name a species of mosquito other than female Anopheles and the disease, for which it carries the pathogen.",
+  "isCompetencyBased": true,
+  "competencyReason": "Passage-based questions on malaria",
+  "finalAnswer": "(a) Sporozoites; gametocytes. (b) Fertilisation in the gut; sporozoites reach the salivary glands. (c) Aedes: dengue.",
+  "solutionSteps": [
+   "[½ mark] (a)(i) Sporozoites.",
+   "[½ mark] (a)(ii) Gametocytes.",
+   "[1 mark] (b) Male and female gametocytes enter with the blood meal; fertilisation occurs in the gut (stomach).",
+   "[1 mark] (b) Sporozoites escape from the gut and migrate into the salivary glands.",
    "[½ mark] (c) Aedes (or Culex).",
    "[½ mark] (c) Aedes: dengue / chikungunya; Culex: filariasis (elephantiasis)."
   ]
@@ -875,7 +901,10 @@
    "[1 mark] (iv) With insertional inactivation (e.g. blue-white colonies) recombinants are picked out on one plate, without the cumbersome replica plating on two antibiotic plates. (authored)"
   ],
   "solutionFigure": "E. coli cloning vector pBR322 (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): circle with restriction sites EcoR I, Cla I, Hind III, Pvu I, Pst I, BamH I, Sal I, Pvu II; ampᴿ, tetᴿ, ori, rop.",
-  "notes": "Official: (iv) \"1 mark to be awarded if attempted\"."
+  "notes": "Official: (iv) \"1 mark to be awarded if attempted\".",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "keyNote": "Official CBSE key differs: for (iv) the scheme says \"1 mark to be awarded if attempted\" and prints no answer, so the question is for practice only"
  },
  {
   "id": "C12B-PYQ-2024-57-5-1-31B",
