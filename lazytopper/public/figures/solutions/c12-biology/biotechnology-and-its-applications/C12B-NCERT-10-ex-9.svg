@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="466" viewBox="0 0 420 466" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Cloning and expressing a human gene in E. coli</title>
+<desc>Flow chart with small sketches: human DNA, gene for growth hormone isolated, plasmid cut with the same restriction enzyme, ligation, recombinant plasmid, transformation of E. coli, selection of recombinants, culture in a bioreactor, purified growth hormone.</desc>
+<rect width="420" height="466" fill="#ffffff"/>
+<path d="M 50 8 H 250 V 33 H 50 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150" y1="33" x2="150" y2="54" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="150,54 146.4,46 153.6,46" fill="#111111"/>
+<path d="M 50 55 H 250 V 95 H 50 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150" y1="95" x2="150" y2="116" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="150,116 146.4,108 153.6,108" fill="#111111"/>
+<path d="M 50 117 H 250 V 157 H 50 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150" y1="157" x2="150" y2="178" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="150,178 146.4,170 153.6,170" fill="#111111"/>
+<path d="M 50 179 H 250 V 219 H 50 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150" y1="219" x2="150" y2="240" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="150,240 146.4,232 153.6,232" fill="#111111"/>
+<path d="M 50 241 H 250 V 266 H 50 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150" y1="266" x2="150" y2="287" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="150,287 146.4,279 153.6,279" fill="#111111"/>
+<path d="M 50 288 H 250 V 313 H 50 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150" y1="313" x2="150" y2="334" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="150,334 146.4,326 153.6,326" fill="#111111"/>
+<path d="M 50 335 H 250 V 360 H 50 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150" y1="360" x2="150" y2="381" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="150,381 146.4,373 153.6,373" fill="#111111"/>
+<path d="M 50 382 H 250 V 407 H 50 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150" y1="407" x2="150" y2="428" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="150,428 146.4,420 153.6,420" fill="#111111"/>
+<path d="M 50 429 H 250 V 454 H 50 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="280" y1="16.5" x2="400" y2="16.5" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="280" y1="24.5" x2="400" y2="24.5" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="286" y1="16.5" x2="286" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="295" y1="16.5" x2="295" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="304" y1="16.5" x2="304" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="313" y1="16.5" x2="313" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="322" y1="16.5" x2="322" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="331" y1="16.5" x2="331" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="340" y1="16.5" x2="340" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="349" y1="16.5" x2="349" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="358" y1="16.5" x2="358" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="367" y1="16.5" x2="367" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="376" y1="16.5" x2="376" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="385" y1="16.5" x2="385" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="394" y1="16.5" x2="394" y2="24.5" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<path d="M 320 14.5 H 356 V 26.5 H 320 Z" fill="#97a1ae" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 322 69 H 358 V 81 H 322 Z" fill="#97a1ae" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="340" cy="141" r="17" fill="none" stroke="#111111" stroke-width="3"/>
+<polygon points="348.5,129.28 348.5,120 331.5,120 331.5,129.28" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<circle cx="340" cy="249.5" r="20" fill="none" stroke="#111111" stroke-width="3"/>
+<polygon points="350,235.18 350,225.5 330,225.5 330,235.18" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<path d="M 330.00 232.18 A 20 20 0 0 1 350.00 232.18" fill="none" stroke="#97a1ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 306 306.5 C 306 301.83 306.33 295.33 312 292.5 C 317.67 289.67 330.67 289.5 340 289.5 C 349.33 289.5 362.33 289.67 368 292.5 C 373.67 295.33 374 301.83 374 306.5 C 374 311.17 373.67 317.67 368 320.5 C 362.33 323.33 349.33 323.5 340 323.5 C 330.67 323.5 317.67 323.33 312 320.5 C 306.33 317.67 306 311.17 306 306.5 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="352" cy="306.5" r="8" fill="none" stroke="#111111" stroke-width="3"/>
+<polygon points="356,302.57 356,294.5 348,294.5 348,302.57" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<path d="M 348.00 299.57 A 8 8 0 0 1 356.00 299.57" fill="none" stroke="#97a1ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 320 302.5 C 321.33 304 325.5 311.5 328 311.5 C 330.5 311.5 335.33 304.5 335 302.5 C 334.67 300.5 328.5 298.17 326 299.5 C 323.5 300.83 321 308.67 320 310.5" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 322 374.5 C 325.33 369.83 334 370.5 340 370.5 C 346 370.5 354.67 369.83 358 374.5 C 361.33 379.17 360.67 392.17 360 398.5 C 359.33 404.83 357.33 409.5 354 412.5 C 350.67 415.5 344.67 416.5 340 416.5 C 335.33 416.5 329.33 415.5 326 412.5 C 322.67 409.5 320.67 404.83 320 398.5 C 319.33 392.17 318.67 379.17 322 374.5 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="340" y1="362.5" x2="340" y2="404.5" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="330" y1="404.5" x2="350" y2="404.5" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<text x="150" y="25.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Human DNA</text>
+<text x="150" y="72.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gene for growth hormone</text>
+<text x="150" y="87.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">isolated</text>
+<text x="150" y="134.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Plasmid cut with the same</text>
+<text x="150" y="149.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">restriction enzyme</text>
+<text x="150" y="196.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Ligation: DNA ligase joins</text>
+<text x="150" y="211.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">gene and plasmid</text>
+<text x="150" y="258.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Recombinant plasmid</text>
+<text x="150" y="305.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Transformation of E. coli</text>
+<text x="150" y="352.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Selection of recombinants</text>
+<text x="150" y="399.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Culture in a bioreactor</text>
+<text x="150" y="446.05" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Purified growth hormone</text>
+<text x="340" y="97" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">gene</text>
+<text x="382" y="310.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E. coli</text>
+</svg>

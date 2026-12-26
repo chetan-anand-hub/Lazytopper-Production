@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="382" viewBox="0 0 420 382" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Producing human growth hormone outside the body</title>
+<desc>Flow chart. The gene for growth hormone is synthesised chemically from the known amino acid sequence. The gene and the vector, within its lac gene, are cut with the same restriction enzyme and ligated. The recombinant vector is transformed into E. coli, which produces the hormone.</desc>
+<rect width="420" height="382" fill="#ffffff"/>
+<path d="M 13 10 H 203 V 65 H 13 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="108" y1="65" x2="108" y2="86" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="108,86 104.4,78 111.6,78" fill="#111111"/>
+<circle cx="312" cy="40" r="22" fill="none" stroke="#111111" stroke-width="3"/>
+<path d="M 12 87 H 204 V 129 H 12 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 216 87 H 408 V 129 H 216 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="108,129 108,143 210,143" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="312,129 312,143 210,143" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="210" y1="143" x2="210" y2="162" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,162 206.4,154 213.6,154" fill="#111111"/>
+<path d="M 60 163 H 360 V 203 H 60 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="203" x2="210" y2="224" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,224 206.4,216 213.6,216" fill="#111111"/>
+<path d="M 60 225 H 360 V 250 H 60 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="250" x2="210" y2="271" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,271 206.4,263 213.6,263" fill="#111111"/>
+<path d="M 60 272 H 360 V 297 H 60 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="297" x2="210" y2="318" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,318 206.4,310 213.6,310" fill="#111111"/>
+<path d="M 60 319 H 360 V 344 H 60 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="108" y="27.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Known amino acid</text>
+<text x="108" y="42.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">sequence of the active</text>
+<text x="108" y="57.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">growth hormone (GH)</text>
+<text x="312" y="82" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Vector</text>
+<text x="108" y="105.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gene for growth hormone</text>
+<text x="108" y="120.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">synthesised chemically</text>
+<text x="312" y="105.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Vector containing</text>
+<text x="312" y="120.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">the lac gene</text>
+<text x="210" y="180.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gene and vector (within the lac gene) cut</text>
+<text x="210" y="195.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">with the same restriction enzyme</text>
+<text x="210" y="242.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gene ligated into the vector by DNA ligase</text>
+<text x="210" y="289.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Recombinant vector transformed into E. coli</text>
+<text x="210" y="336.05" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Human growth hormone produced</text>
+</svg>

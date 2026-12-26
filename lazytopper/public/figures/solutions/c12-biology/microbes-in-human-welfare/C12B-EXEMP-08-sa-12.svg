@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="376" viewBox="0 0 420 376" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>A bacteriophage</title>
+<desc>Polyhedral head containing DNA, a collar, a long striped tail, and a plate with pins below it and six long bent prongs, the tail fibres.</desc>
+<rect width="420" height="376" fill="#ffffff"/>
+<polygon points="176,20 228,48 228,106 176,136 124,106 124,48" fill="#e4e7eb" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<polyline points="176,20 228,48 228,106 176,136 124,106 124,48 176,20" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<line x1="176" y1="20" x2="146" y2="62" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176" y1="20" x2="206" y2="62" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="146" y1="62" x2="206" y2="62" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="146" y1="62" x2="124" y2="48" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="206" y1="62" x2="228" y2="48" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="146" y1="62" x2="124" y2="106" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="206" y1="62" x2="228" y2="106" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="146" y1="62" x2="176" y2="136" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="206" y1="62" x2="176" y2="136" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<path d="M 164 74 C 164.27 74.59 165.08 76.7 165.63 77.54 C 166.17 78.37 166.71 79 167.25 79 C 167.79 79 168.33 78.37 168.88 77.54 C 169.42 76.7 169.96 75.18 170.5 74 C 171.04 72.82 171.58 71.3 172.13 70.46 C 172.67 69.63 173.21 69 173.75 69 C 174.29 69 174.83 69.63 175.38 70.46 C 175.92 71.3 176.46 72.82 177 74 C 177.54 75.18 178.08 76.7 178.63 77.54 C 179.17 78.37 179.71 79 180.25 79 C 180.79 79 181.33 78.37 181.88 77.54 C 182.42 76.7 182.96 75.18 183.5 74 C 184.04 72.82 184.58 71.3 185.13 70.46 C 185.67 69.63 186.21 69 186.75 69 C 187.29 69 187.83 69.63 188.38 70.46 C 188.92 71.3 189.73 73.41 190 74" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 166 88 C 166.23 88.59 166.92 90.7 167.38 91.54 C 167.83 92.37 168.29 93 168.75 93 C 169.21 93 169.67 92.37 170.13 91.54 C 170.58 90.7 171.04 89.18 171.5 88 C 171.96 86.82 172.42 85.3 172.88 84.46 C 173.33 83.63 173.79 83 174.25 83 C 174.71 83 175.17 83.63 175.63 84.46 C 176.08 85.3 176.54 86.82 177 88 C 177.46 89.18 177.92 90.7 178.38 91.54 C 178.83 92.37 179.29 93 179.75 93 C 180.21 93 180.67 92.37 181.13 91.54 C 181.58 90.7 182.04 89.18 182.5 88 C 182.96 86.82 183.42 85.3 183.88 84.46 C 184.33 83.63 184.79 83 185.25 83 C 185.71 83 186.17 83.63 186.63 84.46 C 187.08 85.3 187.77 87.41 188 88" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 171 135 H 181 V 145 H 171 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 156 144 H 196 V 153 H 156 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 164 153 H 188 V 261 H 164 Z" fill="#ffffff" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="164" y1="162" x2="188" y2="162" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="164" y1="171" x2="188" y2="171" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="164" y1="180" x2="188" y2="180" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="164" y1="189" x2="188" y2="189" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="164" y1="198" x2="188" y2="198" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="164" y1="207" x2="188" y2="207" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="164" y1="216" x2="188" y2="216" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="164" y1="225" x2="188" y2="225" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="164" y1="234" x2="188" y2="234" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="164" y1="243" x2="188" y2="243" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="164" y1="252" x2="188" y2="252" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 150 261 H 202 V 272 H 150 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="153,272 159,272 156,288" fill="#111111" fill-opacity="1" stroke="none"/>
+<polygon points="166,272 172,272 169,288" fill="#111111" fill-opacity="1" stroke="none"/>
+<polygon points="180,272 186,272 183,288" fill="#111111" fill-opacity="1" stroke="none"/>
+<polygon points="193,272 199,272 196,288" fill="#111111" fill-opacity="1" stroke="none"/>
+<polyline points="154,264 112,196 64,330" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="154,264 126,212 98,340" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="154,264 140,226 132,346" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="198,264 240,196 288,330" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="198,264 226,212 254,340" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="198,264 212,226 220,346" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<line x1="300" y1="48" x2="220" y2="62" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="220" cy="62" r="1.7" fill="#111111"/>
+<line x1="300" y1="84" x2="188" y2="77" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="188" cy="77" r="1.7" fill="#111111"/>
+<line x1="300" y1="142" x2="192" y2="148" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="192" cy="148" r="1.7" fill="#111111"/>
+<line x1="300" y1="176" x2="184" y2="182" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="184" cy="182" r="1.7" fill="#111111"/>
+<line x1="300" y1="238" x2="196" y2="266" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="196" cy="266" r="1.7" fill="#111111"/>
+<line x1="300" y1="284" x2="197" y2="278" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="197" cy="278" r="1.7" fill="#111111"/>
+<line x1="300" y1="324" x2="280" y2="308" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="280" cy="308" r="1.7" fill="#111111"/>
+<text x="304" y="52.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Head</text>
+<text x="304" y="88.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">DNA</text>
+<text x="304" y="146.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Collar</text>
+<text x="304" y="180.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Tail</text>
+<text x="304" y="242.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Plate</text>
+<text x="304" y="288.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pins</text>
+<text x="304" y="321" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Prongs</text>
+<text x="304" y="336" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(tail fibres)</text>
+</svg>

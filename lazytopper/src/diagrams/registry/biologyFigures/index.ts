@@ -1,12 +1,14 @@
 /** BIO-SOLUTION-FIGURES-1 - every Class 12 Biology reference drawing by key. Generator code, reached only from kit/authoredFigures.ts. */
 import { Fig, type Draw } from "./bio";
+import { BIOTECH } from "./biotech";
 import { GENETICS } from "./genetics";
 import { GRAPHS } from "./graphs";
+import { HEALTH } from "./health";
 import { HUMAN } from "./human";
 import { MOLECULAR } from "./molecular";
 import { PLANTS } from "./plants";
 
-const ALL: Record<string, Draw> = { ...PLANTS, ...HUMAN, ...MOLECULAR, ...GENETICS, ...GRAPHS };
+const ALL: Record<string, Draw> = { ...PLANTS, ...HUMAN, ...MOLECULAR, ...GENETICS, ...GRAPHS, ...BIOTECH, ...HEALTH };
 export const BIOLOGY_DRAWING_KEYS: readonly string[] = Object.keys(ALL);
 
 export function drawBiology(key: string, title: string, desc: string): Fig {

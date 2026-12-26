@@ -84,6 +84,25 @@ const D: Record<string, readonly [string, string]> = {
   "species-area-log": ["Species-area relationship on a log-log scale", "Graph of log species richness against log area: a straight line with positive slope Z, log S = log C + Z log A, as for bats and fishes."],
   "species-area-both": ["Species-area relationship", "Graph of species richness against area: the solid curve S = CAᶻ rises and then levels off. The dashed straight line is the same relationship on a log-log scale, log S = log C + Z log A."],
   "vertebrate-pie": ["Global diversity of vertebrates", "Pie chart. Fishes fill about half. Clockwise from the top the other sectors are A mammals, B birds, C reptiles and D amphibians."],
+  // Biotechnology: Principles and Processes
+  "rdna-ecori": ["Formation of recombinant DNA by EcoRI and DNA ligase", "Step 1: vector DNA and foreign DNA, each with the sequence GAATTC, are cut by EcoRI between G and A on both strands. Step 2: the pieces have sticky ends, AATT. Step 3: the foreign DNA joins the vector at the sticky ends, DNA ligase seals them, and recombinant DNA is formed."],
+  "rdna-bamhi": ["Formation of recombinant DNA using BamH1", "Step 1: vector DNA and foreign DNA, each with the sequence GGATCC, are cut by BamH1 between G and G on both strands. Step 2: the pieces have sticky ends, GATC. Step 3: the foreign DNA joins the vector at the sticky ends, DNA ligase seals them, and recombinant DNA is formed."],
+  "action-ecori": ["Action of the restriction enzyme EcoRI on DNA", "Double-stranded DNA with 5′-GAATTC-3′ over 3′-CTTAAG-5′ is cut between G and A on each strand. The two fragments have single-stranded sticky ends, AATT."],
+  "action-bamhi": ["Fragments produced by the restriction enzyme BamHI", "Double-stranded DNA with 5′-GGATCC-3′ over 3′-CCTAGG-5′ is cut between G and G on each strand. The left fragment is 5′-G-3′ over 3′-CCTAG-5′ and the right fragment is 5′-GATCC-3′ over 3′-G-5′."],
+  pbr322: ["E. coli cloning vector pBR322", "Circular plasmid. Clockwise from the top: EcoR I, Cla I and Hind III sites; the tetracycline resistance gene with the BamH I and Sal I sites; rop with the Pvu II site; ori; the ampicillin resistance gene with the Pst I and Pvu I sites."],
+  "vector-firefly": ["Possible vector carrying the three genes", "Circular recombinant vector with an origin of replication, a selectable marker and, at the restriction (cloning) site, three inserted genes: for luciferase, luciferin and co-enzyme A."],
+  bioreactor: ["Stirred-tank bioreactor", "Closed tank of culture broth. A motor turns a shaft with a foam breaker above the broth and stirrer blades in it. Sterile air enters through a sparger at the base. Ports: acid or base for pH control, steam for sterilisation, sampling port and outlet."],
+  "gh-synthesis": ["Producing human growth hormone outside the body", "Flow chart. The gene for growth hormone is synthesised chemically from the known amino acid sequence. The gene and the vector, within its lac gene, are cut with the same restriction enzyme and ligated. The recombinant vector is transformed into E. coli, which produces the hormone."],
+  // Biotechnology and its Applications
+  "gh-cloning": ["Cloning and expressing a human gene in E. coli", "Flow chart with small sketches: human DNA, gene for growth hormone isolated, plasmid cut with the same restriction enzyme, ligation, recombinant plasmid, transformation of E. coli, selection of recombinants, culture in a bioreactor, purified growth hormone."],
+  "golden-rice": ["How golden rice can be made", "Flow chart. Genes psy and LCYB from daffodil and gene crtI from Erwinia uredovora are cut out. The Ti plasmid is cut with the same enzyme and the genes are ligated into it. The recombinant plasmid is introduced through Agrobacterium into rice embryos or cells, which are selected and grown into golden rice."],
+  // Human Health and Diseases
+  antibody: ["Structure of an antibody molecule", "Y-shaped molecule of two long heavy chains and two short light chains. Disulphide bonds join the two heavy chains and each light chain to a heavy chain. The two arm tips, at the N ends, are the antigen binding sites; the C ends are at the other ends of the chains."],
+  "retrovirus-replication": ["Flow chart: replication of a retrovirus in an animal cell", "A retrovirus with a viral RNA core and protein coat infects a normal cell. Inside the animal cell viral RNA is introduced, viral DNA is produced by reverse transcriptase and joins the host genome in the nucleus, new viral RNA and then new viruses are produced. They are released and can infect other cells while the infected cell survives."],
+  "plasmodium-life-cycle": ["Life cycle of the malarial parasite, Plasmodium", "Cycle between two hosts. Human host: a bite injects sporozoites; they multiply in liver cells, then in RBCs; gametocytes develop in RBCs. Female Anopheles mosquito: gametocytes are taken up with a blood meal; fertilisation and development take place in the gut; sporozoites migrate to the salivary glands and pass on with the next bite."],
+  // Microbes in Human Welfare
+  "biogas-plant": ["A typical biogas plant", "A digester tank sunk in the ground holds the slurry. A gas holder floats on it, with a gas outlet pipe at the top. Dung and water enter from a chamber on the left through a slanting pipe, and spent slurry leaves to the sludge chamber on the right."],
+  bacteriophage: ["A bacteriophage", "Polyhedral head containing DNA, a collar, a long striped tail, and a plate with pins below it and six long bent prongs, the tail fibres."],
 };
 
 const ROWS: Record<string, Record<string, string>> = {
@@ -193,6 +212,34 @@ const ROWS: Record<string, Record<string, string>> = {
     "PYQ-2025-57-5-1-32B": "3:species-area-both",
     "PYQ-2025-57-6-1-33": "2:species-area",
     "PYQ-2025-COMPTT-57-S-1-30": "2:species-area",
+  },
+  "biotechnology-principles-and-processes": {
+    "PYQ-2023-57-1-1-22": "1:rdna-ecori",
+    "PYQ-2024-57-1-1-27B": "5:action-ecori",
+    "PYQ-2024-57-5-1-31": "1:pbr322",
+    "SQP-2025-26-32B": "2:rdna-bamhi",
+    "APQ-2022-23-31B": "1:gh-synthesis",
+    "CFPQ1-215": "6:vector-firefly",
+    "CFPQ2-016": "5:action-bamhi",
+    "NCERT-09-ex-2": "1:action-ecori",
+    "EXEMP-09-la-3": "1:bioreactor",
+  },
+  "biotechnology-and-its-applications": {
+    "CFPQ2-031": "1:golden-rice",
+    "NCERT-10-ex-9": "1:gh-cloning",
+  },
+  "human-health-and-diseases": {
+    "PYQ-2023-57-5-1-29": "3:antibody",
+    "PYQ-2024-57-2-1-25": "2:antibody",
+    "PYQ-2024-57-4-1-25B": "1:antibody",
+    "PYQ-2026-57-5-1-33": "1:antibody",
+    "SQP-2023-24-33B": "1:retrovirus-replication",
+    "NCERT-07-ex-9": "1:antibody",
+    "EXEMP-07-la-1": "1:plasmodium-life-cycle",
+  },
+  "microbes-in-human-welfare": {
+    "EXEMP-08-la-3": "1:biogas-plant",
+    "EXEMP-08-sa-12": "2:bacteriophage",
   },
 };
 

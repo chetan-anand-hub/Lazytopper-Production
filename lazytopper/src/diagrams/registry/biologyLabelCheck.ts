@@ -21,6 +21,7 @@ export function plain(s: string): string {
     .replace(/[ᴬᴮᴺⁿᶻᴿ²⁶]/gu, (c) => `^${SUPER[c]}`)
     .replace(/['’′]/g, "′")
     .replace(/ö/g, "o")
+    .replace(/\b(EcoR|BamH) I\b/g, "$1I")
     .replace(/(?<=\d),(?=\d)/g, "")
     .replace(/CA\^Z/g, "CA^Z");
 }
@@ -67,6 +68,8 @@ const numbersIn = (s: string): string[] => [...plain(s).replace(/·/g, ".").repl
 export const SCALE_NUMBERS: Record<string, readonly [string, string]> = {
   "plot-bacteria": ["1 3 5 6", "ticks of the population axis"],
   "plot-seals": ["4000 6000 8000", "ticks of the axis of seal numbers"],
+  "rdna-ecori": ["1 2 5", "the numbers of the steps, and the 5′ and 3′ ends"],
+  "rdna-bamhi": ["2", "the number of a step"],
 };
 
 /** Words of a row's drawing steps that are not labels of the drawing: [words, why]. Every entry was read. */
@@ -97,6 +100,17 @@ export const NOT_LABELS: Record<string, readonly [string, string]> = {
   "C12B-PYQ-2024-57-2-1-27": ["pie redrawn", "the kind of chart asked for"],
   "C12B-PYQ-2025-57-4-1-33B": ["rectangular hyperbola", "the name of the curve's shape"],
   "C12B-PYQ-2025-57-5-1-32B": ["rectangular hyperbola equation", "the name of the curve's shape; both equations are drawn"],
+  "C12B-PYQ-2023-57-1-1-22": ["sequence", "'the sequence GAATTC': the letters are drawn"],
+  "C12B-PYQ-2024-57-1-1-27B": ["single stranded", "the sticky ends are drawn as unpaired bases"],
+  "C12B-SQP-2025-26-32B": ["leaving joined site", "what is done to the DNA; the cuts are drawn as arrows, and the joined DNA is Step 3"],
+  "C12B-NCERT-09-ex-2": ["acting molecule", "the enzyme's action on the DNA, drawn as the two cut arrows"],
+  "C12B-NCERT-10-ex-9": ["flow", "the kind of diagram asked for; it is drawn as a flow chart"],
+  "C12B-PYQ-2024-57-4-1-25B": ["terminal bridge", "'C-terminal', 'N-terminal' and 'disulphide bridge' are drawn as NCERT's 'C end', 'N end' and 'disulphide bonds'"],
+  "C12B-PYQ-2026-57-5-1-33": ["h", "the formula H₂L₂: the two heavy and two light chains are drawn"],
+  "C12B-SQP-2023-24-33B": ["start outside", "the virus is drawn first, above the animal cell"],
+  "C12B-EXEMP-07-la-1": ["between", "between the human host and the mosquito: the two halves of the cycle"],
+  "C12B-EXEMP-08-la-3": ["concrete floating over", "the material of the tank, and the place of the gas holder on the slurry"],
+  "C12B-EXEMP-08-sa-12": ["polyhedral containing", "the shape of the head, with DNA drawn inside it"],
 };
 
 /** Every disagreement between a row and its drawings ([] = the drawings are the row's). */

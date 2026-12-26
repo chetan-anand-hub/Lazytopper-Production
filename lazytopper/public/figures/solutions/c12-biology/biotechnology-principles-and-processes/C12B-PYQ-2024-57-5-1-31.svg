@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="332" viewBox="0 0 420 332" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>E. coli cloning vector pBR322</title>
+<desc>Circular plasmid. Clockwise from the top: EcoR I, Cla I and Hind III sites; the tetracycline resistance gene with the BamH I and Sal I sites; rop with the Pvu II site; ori; the ampicillin resistance gene with the Pst I and Pvu I sites.</desc>
+<rect width="420" height="332" fill="#ffffff"/>
+<circle cx="206" cy="172" r="106" fill="#ffffff" stroke="#111111" stroke-width="1.7"/>
+<circle cx="206" cy="172" r="86" fill="#ffffff" stroke="#111111" stroke-width="1.7"/>
+<path d="M 219.10 66.81 A 106 106 0 0 1 308.23 200.03 L 288.94 194.74 A 86 86 0 0 0 216.63 86.66 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100.05 168.60 A 106 106 0 0 1 174.71 70.72 L 180.61 89.83 A 86 86 0 0 0 120.04 169.24 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 245.57 270.34 A 106 106 0 0 1 217.36 277.39 L 215.21 257.51 A 86 86 0 0 0 238.10 251.78 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 164.46 269.52 A 106 106 0 0 1 140.84 255.61 L 153.13 239.83 A 86 86 0 0 0 172.30 251.12 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="206" y1="86" x2="206" y2="61" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="170" y1="21.5" x2="206" y2="61" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="208.97" y1="86.05" x2="209.84" y2="61.07" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="208" y1="29" x2="209.84" y2="61.07" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="209.72" y1="86.08" x2="210.8" y2="61.1" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="236" y1="29.5" x2="210.8" y2="61.1" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="250.24" y1="98.25" x2="263.1" y2="76.81" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="286" y1="65.5" x2="263.1" y2="76.81" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="275.35" y1="121.14" x2="295.5" y2="106.35" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="316" y1="103.5" x2="295.5" y2="106.35" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="220.12" y1="256.83" x2="224.23" y2="281.49" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="222" y1="313.5" x2="224.23" y2="281.49" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="130.01" y1="131.73" x2="107.92" y2="120.02" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="86" y1="117.5" x2="107.92" y2="120.02" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="138.45" y1="118.77" x2="118.82" y2="103.29" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="98" y1="83.5" x2="118.82" y2="103.29" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="88" y1="200" x2="110.24" y2="165.19" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="110.24" cy="165.19" r="1.7" fill="#111111"/>
+<line x1="330" y1="220" x2="301.2" y2="184.38" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="301.2" cy="184.38" r="1.7" fill="#111111"/>
+<text x="166" y="26" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">EcoR I</text>
+<text x="208" y="24" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Cla I</text>
+<text x="240" y="34" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Hind III</text>
+<text x="290" y="70" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">BamH I site</text>
+<text x="320" y="108" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Sal I</text>
+<text x="226" y="318" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pvu II</text>
+<text x="82" y="122" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pst I</text>
+<text x="94" y="88" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pvu I</text>
+<text x="206" y="177" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">pBR322</text>
+<text x="257.97" y="138.2" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">tet<tspan dy="-4.68" font-size="9.62">R</tspan></text>
+<text x="158.14" y="135.82" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">amp<tspan dy="-4.68" font-size="9.62">R</tspan></text>
+<text x="222.54" y="237.96" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rop</text>
+<text x="171.49" y="230.59" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ori</text>
+<text x="84" y="189.5" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gene for</text>
+<text x="84" y="204.5" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ampicillin</text>
+<text x="84" y="219.5" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">resistance</text>
+<text x="334" y="209.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gene for</text>
+<text x="334" y="224.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">tetracycline</text>
+<text x="334" y="239.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">resistance</text>
+</svg>

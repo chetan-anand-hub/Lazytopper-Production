@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="446" viewBox="0 0 420 446" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>How golden rice can be made</title>
+<desc>Flow chart. Genes psy and LCYB from daffodil and gene crtI from Erwinia uredovora are cut out. The Ti plasmid is cut with the same enzyme and the genes are ligated into it. The recombinant plasmid is introduced through Agrobacterium into rice embryos or cells, which are selected and grown into golden rice.</desc>
+<rect width="420" height="446" fill="#ffffff"/>
+<path d="M 18 10 H 198 V 67 H 18 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 222 10 H 402 V 67 H 222 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="108,67 108,81 210,81" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="312,67 312,81 210,81" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="210" y1="81" x2="210" y2="100" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,100 206.4,92 213.6,92" fill="#111111"/>
+<path d="M 51 101 H 369 V 141 H 51 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="141" x2="210" y2="162" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,162 206.4,154 213.6,154" fill="#111111"/>
+<path d="M 51 163 H 369 V 203 H 51 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="203" x2="210" y2="224" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,224 206.4,216 213.6,216" fill="#111111"/>
+<path d="M 51 225 H 369 V 250 H 51 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="250" x2="210" y2="271" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,271 206.4,263 213.6,263" fill="#111111"/>
+<path d="M 51 272 H 369 V 297 H 51 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="297" x2="210" y2="318" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,318 206.4,310 213.6,310" fill="#111111"/>
+<path d="M 51 319 H 369 V 344 H 51 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="344" x2="210" y2="365" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,365 206.4,357 213.6,357" fill="#111111"/>
+<path d="M 51 366 H 369 V 391 H 51 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="118" cy="420" r="17" fill="none" stroke="#111111" stroke-width="3"/>
+<polygon points="126.5,408.28 126.5,399 109.5,399 109.5,408.28" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<path d="M 109.50 405.28 A 17 17 0 0 1 126.50 405.28" fill="none" stroke="#97a1ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="108" y="35.55" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Daffodil:</text>
+<text x="108" y="50.55" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">genes psy and LCYB</text>
+<text x="312" y="28.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Soil bacterium</text>
+<text x="312" y="43.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Erwinia uredovora:</text>
+<text x="312" y="58.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">gene crtI</text>
+<text x="210" y="118.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Genes cut out with a restriction enzyme;</text>
+<text x="210" y="133.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Ti plasmid cut with the same enzyme</text>
+<text x="210" y="180.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Genes ligated into the plasmid by DNA ligase:</text>
+<text x="210" y="195.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">recombinant plasmid</text>
+<text x="210" y="242.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Plasmid introduced into Agrobacterium</text>
+<text x="210" y="289.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Agrobacterium infects rice embryos / cells</text>
+<text x="210" y="336.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Transformed cells selected and grown</text>
+<text x="210" y="383.05" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Golden rice: makes β-carotene</text>
+<text x="144" y="424" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">plasmid with psy, LCYB and crtI</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="428" viewBox="0 0 420 428" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Stirred-tank bioreactor</title>
+<desc>Closed tank of culture broth. A motor turns a shaft with a foam breaker above the broth and stirrer blades in it. Sterile air enters through a sparger at the base. Ports: acid or base for pH control, steam for sterilisation, sampling port and outlet.</desc>
+<rect width="420" height="428" fill="#ffffff"/>
+<path d="M 128 96 C 133 82.67 143 83.33 156 80 C 169 76.67 189.33 76 206 76 C 222.67 76 243 76.67 256 80 C 269 83.33 279 82.67 284 96 C 289 109.33 285.67 131 286 160 C 286.33 189 286.67 242.33 286 270 C 285.33 297.67 287.67 311.67 282 326 C 276.33 340.33 264.67 349.33 252 356 C 239.33 362.67 221.33 366 206 366 C 190.67 366 172.67 362.67 160 356 C 147.33 349.33 135.67 340.33 130 326 C 124.33 311.67 126.67 297.67 126 270 C 125.33 242.33 125.67 189 126 160 C 126.33 131 123 109.33 128 96 Z" fill="#ffffff" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 128 146 C 134.33 136.5 153 143 166 143 C 179 143 192.67 146 206 146 C 219.33 146 233 143 246 143 C 259 143 277.67 136.5 284 146 C 290.33 155.5 284 179.33 284 200 C 284 220.67 284.83 249.33 284 270 C 283.17 290.67 284.67 310.17 279 324 C 273.33 337.83 262.17 346.67 250 353 C 237.83 359.33 220.67 362 206 362 C 191.33 362 174.17 359.33 162 353 C 149.83 346.67 138.67 337.83 133 324 C 127.33 310.17 128.83 290.67 128 270 C 127.17 249.33 128 220.67 128 200 C 128 179.33 121.67 155.5 128 146 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 186 22 H 226 V 56 H 186 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="206" y1="56" x2="206" y2="316" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<line x1="172" y1="120" x2="240" y2="120" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+<line x1="172" y1="112" x2="172" y2="128" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="189" y1="112" x2="189" y2="128" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="223" y1="112" x2="223" y2="128" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="240" y1="112" x2="240" y2="128" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="170" y1="190" x2="242" y2="190" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M 165 179 H 175 V 201 H 165 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 237 179 H 247 V 201 H 237 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="170" y1="246" x2="242" y2="246" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M 165 235 H 175 V 257 H 165 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 237 235 H 247 V 257 H 237 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="170" y1="302" x2="242" y2="302" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M 165 291 H 175 V 313 H 165 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 237 291 H 247 V 313 H 237 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 206 418 C 206 413.33 206 402.67 206 390 C 206 377.33 206 350 206 342" fill="none" stroke="#111111" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 206 418 C 206 413.33 206 402.67 206 390 C 206 377.33 206 350 206 342" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 238 338 C 238 339 236.38 340.13 233.71 341 C 231.05 341.87 226.62 342.7 222 343.2 C 217.38 343.7 211.33 344 206 344 C 200.67 344 194.62 343.7 190 343.2 C 185.38 342.7 180.95 341.87 178.29 341 C 175.62 340.13 174 339 174 338 C 174 337 175.62 335.87 178.29 335 C 180.95 334.13 185.38 333.3 190 332.8 C 194.62 332.3 200.67 332 206 332 C 211.33 332 217.38 332.3 222 332.8 C 226.62 333.3 231.05 334.13 233.71 335 C 236.38 335.87 238 337 238 338 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="184" cy="338" r="1.8" fill="#111111"/>
+<circle cx="195" cy="338" r="1.8" fill="#111111"/>
+<circle cx="206" cy="338" r="1.8" fill="#111111"/>
+<circle cx="217" cy="338" r="1.8" fill="#111111"/>
+<circle cx="228" cy="338" r="1.8" fill="#111111"/>
+<circle cx="180" cy="322" r="3" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="194" cy="326" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="220" cy="325" r="3" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="234" cy="320" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="154" cy="300" r="3" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="260" cy="296" r="3" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="156" cy="262" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="258" cy="254" r="3" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="190" cy="278" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="224" cy="270" r="3" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="152" cy="222" r="3" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="262" cy="212" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="188" cy="218" r="3" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="222" cy="220" r="2.4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="154" cy="178" r="3" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="254" cy="170" r="3" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<path d="M 104 72 C 111 72 137 70 146 72 C 155 74 156 78.67 158 84 C 160 89.33 158 100.67 158 104" fill="none" stroke="#111111" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 104 72 C 111 72 137 70 146 72 C 155 74 156 78.67 158 84 C 160 89.33 158 100.67 158 104" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 104 122 C 106.33 122 113 122 118 122 C 123 122 131.33 122 134 122" fill="none" stroke="#111111" stroke-width="9.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 104 122 C 106.33 122 113 122 118 122 C 123 122 131.33 122 134 122" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 278 236 C 280.67 236 289 236 294 236 C 299 236 305.67 236 308 236" fill="none" stroke="#111111" stroke-width="9.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 278 236 C 280.67 236 289 236 294 236 C 299 236 305.67 236 308 236" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 270 336 C 273 337.67 282 344.33 288 346 C 294 347.67 303 346 306 346" fill="none" stroke="#111111" stroke-width="9.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 270 336 C 273 337.67 282 344.33 288 346 C 294 347.67 303 346 306 346" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="96" y1="72" x2="114" y2="72" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="114,72 106,75.6 106,68.4" fill="#111111"/>
+<line x1="96" y1="122" x2="114" y2="122" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="114,122 106,125.6 106,118.4" fill="#111111"/>
+<line x1="300" y1="236" x2="320" y2="236" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="320,236 312,239.6 312,232.4" fill="#111111"/>
+<line x1="300" y1="346" x2="320" y2="346" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="320,346 312,349.6 312,342.4" fill="#111111"/>
+<line x1="206" y1="424" x2="206" y2="404" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="206,404 209.6,412 202.4,412" fill="#111111"/>
+<line x1="306" y1="40" x2="220" y2="38" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="220" cy="38" r="1.7" fill="#111111"/>
+<line x1="306" y1="92" x2="240" y2="118" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="240" cy="118" r="1.7" fill="#111111"/>
+<line x1="306" y1="148" x2="272" y2="158" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="272" cy="158" r="1.7" fill="#111111"/>
+<line x1="306" y1="186" x2="246" y2="190" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="246" cy="190" r="1.7" fill="#111111"/>
+<line x1="306" y1="300" x2="234" y2="336" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="234" cy="336" r="1.7" fill="#111111"/>
+<line x1="176" y1="412" x2="204" y2="398" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="204" cy="398" r="1.7" fill="#111111"/>
+<text x="206" y="43" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">M</text>
+<text x="92" y="62" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Acid / base</text>
+<text x="92" y="76" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">for pH control</text>
+<text x="92" y="90" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(inlet)</text>
+<text x="92" y="118" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Steam for</text>
+<text x="92" y="132" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">sterilisation</text>
+<text x="310" y="44.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Motor</text>
+<text x="310" y="96.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Foam breaker</text>
+<text x="310" y="152.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Culture broth</text>
+<text x="310" y="183" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Stirrer</text>
+<text x="310" y="198" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(impeller)</text>
+<text x="326" y="240" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Sampling</text>
+<text x="326" y="255" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">port</text>
+<text x="310" y="304.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Sparger</text>
+<text x="326" y="351" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Outlet port</text>
+<text x="172" y="416.5" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Sterile air inlet</text>
+</svg>
