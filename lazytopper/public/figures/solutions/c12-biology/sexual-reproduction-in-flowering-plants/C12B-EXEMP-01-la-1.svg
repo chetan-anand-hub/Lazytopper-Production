@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Stages of embryo development (embryogeny) in a dicot</title>
+<desc>Six stages in order: zygote; two-celled proembryo; proembryo of several cells; globular embryo on its suspensor; heart-shaped embryo; mature embryo with radicle, plumule and two cotyledons.</desc>
+<rect width="420" height="420" fill="#ffffff"/>
+<path d="M 57 70 C 57 74.5 56.14 79.6 54.72 83.5 C 53.31 87.4 50.95 91.13 48.5 93.38 C 46.05 95.63 42.83 97 40 97 C 37.17 97 33.95 95.63 31.5 93.38 C 29.05 91.13 26.69 87.4 25.28 83.5 C 23.86 79.6 23 74.5 23 70 C 23 65.5 23.86 60.4 25.28 56.5 C 26.69 52.6 29.05 48.87 31.5 46.62 C 33.95 44.37 37.17 43 40 43 C 42.83 43 46.05 44.37 48.5 46.62 C 50.95 48.87 53.31 52.6 54.72 56.5 C 56.14 60.4 57 65.5 57 70 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="74" r="5.5" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 116 42 C 121 42 128.33 48.67 131 54 C 133.67 59.33 132.5 67.33 132 74 C 131.5 80.67 130.67 89.33 128 94 C 125.33 98.67 120 102 116 102 C 112 102 106.67 98.67 104 94 C 101.33 89.33 100.5 80.67 100 74 C 99.5 67.33 98.33 59.33 101 54 C 103.67 48.67 111 42 116 42 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="100.5" y1="76" x2="131.5" y2="76" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<circle cx="116" cy="62" r="5" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<circle cx="116" cy="88" r="4.5" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 209 44 C 209 46.83 208.34 50.05 207.26 52.5 C 206.17 54.95 204.38 57.31 202.5 58.72 C 200.62 60.14 198.17 61 196 61 C 193.83 61 191.38 60.14 189.5 58.72 C 187.62 57.31 185.83 54.95 184.74 52.5 C 183.66 50.05 183 46.83 183 44 C 183 41.17 183.66 37.95 184.74 35.5 C 185.83 33.05 187.62 30.69 189.5 29.28 C 191.38 27.86 193.83 27 196 27 C 198.17 27 200.62 27.86 202.5 29.28 C 204.38 30.69 206.17 33.05 207.26 35.5 C 208.34 37.95 209 41.17 209 44 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="44" r="4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 204 67 C 204 68.27 203.59 69.7 202.93 70.8 C 202.26 71.9 201.15 72.95 200 73.58 C 198.85 74.22 197.33 74.6 196 74.6 C 194.67 74.6 193.15 74.22 192 73.58 C 190.85 72.95 189.74 71.9 189.07 70.8 C 188.41 69.7 188 68.27 188 67 C 188 65.73 188.41 64.3 189.07 63.2 C 189.74 62.1 190.85 61.05 192 60.42 C 193.15 59.78 194.67 59.4 196 59.4 C 197.33 59.4 198.85 59.78 200 60.42 C 201.15 61.05 202.26 62.1 202.93 63.2 C 203.59 64.3 204 65.73 204 67 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="67" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 204 81 C 204 82.27 203.59 83.7 202.93 84.8 C 202.26 85.9 201.15 86.95 200 87.58 C 198.85 88.22 197.33 88.6 196 88.6 C 194.67 88.6 193.15 88.22 192 87.58 C 190.85 86.95 189.74 85.9 189.07 84.8 C 188.41 83.7 188 82.27 188 81 C 188 79.73 188.41 78.3 189.07 77.2 C 189.74 76.1 190.85 75.05 192 74.42 C 193.15 73.78 194.67 73.4 196 73.4 C 197.33 73.4 198.85 73.78 200 74.42 C 201.15 75.05 202.26 76.1 202.93 77.2 C 203.59 78.3 204 79.73 204 81 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="81" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 204 95 C 204 96.27 203.59 97.7 202.93 98.8 C 202.26 99.9 201.15 100.95 200 101.58 C 198.85 102.22 197.33 102.6 196 102.6 C 194.67 102.6 193.15 102.22 192 101.58 C 190.85 100.95 189.74 99.9 189.07 98.8 C 188.41 97.7 188 96.27 188 95 C 188 93.73 188.41 92.3 189.07 91.2 C 189.74 90.1 190.85 89.05 192 88.42 C 193.15 87.78 194.67 87.4 196 87.4 C 197.33 87.4 198.85 87.78 200 88.42 C 201.15 89.05 202.26 90.1 202.93 91.2 C 203.59 92.3 204 93.73 204 95 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="95" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 209 112 C 209 113.83 208.34 115.91 207.26 117.5 C 206.17 119.09 204.38 120.61 202.5 121.53 C 200.62 122.44 198.17 123 196 123 C 193.83 123 191.38 122.44 189.5 121.53 C 187.62 120.61 185.83 119.09 184.74 117.5 C 183.66 115.91 183 113.83 183 112 C 183 110.17 183.66 108.09 184.74 106.5 C 185.83 104.91 187.62 103.39 189.5 102.47 C 191.38 101.56 193.83 101 196 101 C 198.17 101 200.62 101.56 202.5 102.47 C 204.38 103.39 206.17 104.91 207.26 106.5 C 208.34 108.09 209 110.17 209 112 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="196" y1="101" x2="196" y2="123" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="190" cy="112" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<circle cx="202" cy="112" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 313 34 C 313 36.83 312.34 40.05 311.26 42.5 C 310.17 44.95 308.38 47.31 306.5 48.72 C 304.62 50.14 302.17 51 300 51 C 297.83 51 295.38 50.14 293.5 48.72 C 291.62 47.31 289.83 44.95 288.74 42.5 C 287.66 40.05 287 36.83 287 34 C 287 31.17 287.66 27.95 288.74 25.5 C 289.83 23.05 291.62 20.69 293.5 19.28 C 295.38 17.86 297.83 17 300 17 C 302.17 17 304.62 17.86 306.5 19.28 C 308.38 20.69 310.17 23.05 311.26 25.5 C 312.34 27.95 313 31.17 313 34 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="34" r="4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 307.5 56.5 C 307.5 57.68 307.12 59.03 306.5 60.05 C 305.87 61.07 304.83 62.06 303.75 62.65 C 302.67 63.24 301.25 63.6 300 63.6 C 298.75 63.6 297.33 63.24 296.25 62.65 C 295.17 62.06 294.13 61.07 293.5 60.05 C 292.88 59.03 292.5 57.68 292.5 56.5 C 292.5 55.32 292.88 53.97 293.5 52.95 C 294.13 51.93 295.17 50.94 296.25 50.35 C 297.33 49.76 298.75 49.4 300 49.4 C 301.25 49.4 302.67 49.76 303.75 50.35 C 304.83 50.94 305.87 51.93 306.5 52.95 C 307.12 53.97 307.5 55.32 307.5 56.5 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="56.5" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 307.5 69.5 C 307.5 70.68 307.12 72.03 306.5 73.05 C 305.87 74.07 304.83 75.06 303.75 75.65 C 302.67 76.24 301.25 76.6 300 76.6 C 298.75 76.6 297.33 76.24 296.25 75.65 C 295.17 75.06 294.13 74.07 293.5 73.05 C 292.88 72.03 292.5 70.68 292.5 69.5 C 292.5 68.32 292.88 66.97 293.5 65.95 C 294.13 64.93 295.17 63.94 296.25 63.35 C 297.33 62.76 298.75 62.4 300 62.4 C 301.25 62.4 302.67 62.76 303.75 63.35 C 304.83 63.94 305.87 64.93 306.5 65.95 C 307.12 66.97 307.5 68.32 307.5 69.5 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="69.5" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 307.5 82.5 C 307.5 83.68 307.12 85.03 306.5 86.05 C 305.87 87.07 304.83 88.06 303.75 88.65 C 302.67 89.24 301.25 89.6 300 89.6 C 298.75 89.6 297.33 89.24 296.25 88.65 C 295.17 88.06 294.13 87.07 293.5 86.05 C 292.88 85.03 292.5 83.68 292.5 82.5 C 292.5 81.32 292.88 79.97 293.5 78.95 C 294.13 77.93 295.17 76.94 296.25 76.35 C 297.33 75.76 298.75 75.4 300 75.4 C 301.25 75.4 302.67 75.76 303.75 76.35 C 304.83 76.94 305.87 77.93 306.5 78.95 C 307.12 79.97 307.5 81.32 307.5 82.5 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="82.5" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 307.5 95.5 C 307.5 96.68 307.12 98.03 306.5 99.05 C 305.87 100.07 304.83 101.06 303.75 101.65 C 302.67 102.24 301.25 102.6 300 102.6 C 298.75 102.6 297.33 102.24 296.25 101.65 C 295.17 101.06 294.13 100.07 293.5 99.05 C 292.88 98.03 292.5 96.68 292.5 95.5 C 292.5 94.32 292.88 92.97 293.5 91.95 C 294.13 90.93 295.17 89.94 296.25 89.35 C 297.33 88.76 298.75 88.4 300 88.4 C 301.25 88.4 302.67 88.76 303.75 89.35 C 304.83 89.94 305.87 90.93 306.5 91.95 C 307.12 92.97 307.5 94.32 307.5 95.5 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="95.5" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 330 129 C 330 133.67 328.48 138.96 325.98 143 C 323.48 147.04 319.33 150.92 315 153.25 C 310.67 155.58 305 157 300 157 C 295 157 289.33 155.58 285 153.25 C 280.67 150.92 276.52 147.04 274.02 143 C 271.52 138.96 270 133.67 270 129 C 270 124.33 271.52 119.04 274.02 115 C 276.52 110.96 280.67 107.08 285 104.75 C 289.33 102.42 295 101 300 101 C 305 101 310.67 102.42 315 104.75 C 319.33 107.08 323.48 110.96 325.98 115 C 328.48 119.04 330 124.33 330 129 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="107" r="1.3" fill="#5b6572"/>
+<circle cx="283.5" cy="118" r="1.3" fill="#5b6572"/>
+<circle cx="294.5" cy="118" r="1.3" fill="#5b6572"/>
+<circle cx="305.5" cy="118" r="1.3" fill="#5b6572"/>
+<circle cx="316.5" cy="118" r="1.3" fill="#5b6572"/>
+<circle cx="278" cy="129" r="1.3" fill="#5b6572"/>
+<circle cx="289" cy="129" r="1.3" fill="#5b6572"/>
+<circle cx="300" cy="129" r="1.3" fill="#5b6572"/>
+<circle cx="311" cy="129" r="1.3" fill="#5b6572"/>
+<circle cx="322" cy="129" r="1.3" fill="#5b6572"/>
+<circle cx="283.5" cy="140" r="1.3" fill="#5b6572"/>
+<circle cx="294.5" cy="140" r="1.3" fill="#5b6572"/>
+<circle cx="305.5" cy="140" r="1.3" fill="#5b6572"/>
+<circle cx="316.5" cy="140" r="1.3" fill="#5b6572"/>
+<circle cx="300" cy="151" r="1.3" fill="#5b6572"/>
+<line x1="344" y1="74" x2="303" y2="74" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="303" cy="74" r="1.7" fill="#111111"/>
+<path d="M 88 222 C 88 224.17 87.49 226.62 86.66 228.5 C 85.83 230.38 84.44 232.17 83 233.26 C 81.56 234.34 79.67 235 78 235 C 76.33 235 74.44 234.34 73 233.26 C 71.56 232.17 70.17 230.38 69.34 228.5 C 68.51 226.62 68 224.17 68 222 C 68 219.83 68.51 217.38 69.34 215.5 C 70.17 213.62 71.56 211.83 73 210.74 C 74.44 209.66 76.33 209 78 209 C 79.67 209 81.56 209.66 83 210.74 C 84.44 211.83 85.83 213.62 86.66 215.5 C 87.49 217.38 88 219.83 88 222 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78" cy="222" r="3" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 84.5 239.5 C 84.5 240.52 84.17 241.67 83.63 242.55 C 83.09 243.43 82.19 244.27 81.25 244.78 C 80.31 245.29 79.08 245.6 78 245.6 C 76.92 245.6 75.69 245.29 74.75 244.78 C 73.81 244.27 72.91 243.43 72.37 242.55 C 71.83 241.67 71.5 240.52 71.5 239.5 C 71.5 238.48 71.83 237.33 72.37 236.45 C 72.91 235.57 73.81 234.73 74.75 234.22 C 75.69 233.71 76.92 233.4 78 233.4 C 79.08 233.4 80.31 233.71 81.25 234.22 C 82.19 234.73 83.09 235.57 83.63 236.45 C 84.17 237.33 84.5 238.48 84.5 239.5 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78" cy="239.5" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 84.5 250.5 C 84.5 251.52 84.17 252.67 83.63 253.55 C 83.09 254.43 82.19 255.27 81.25 255.78 C 80.31 256.29 79.08 256.6 78 256.6 C 76.92 256.6 75.69 256.29 74.75 255.78 C 73.81 255.27 72.91 254.43 72.37 253.55 C 71.83 252.67 71.5 251.52 71.5 250.5 C 71.5 249.48 71.83 248.33 72.37 247.45 C 72.91 246.57 73.81 245.73 74.75 245.22 C 75.69 244.71 76.92 244.4 78 244.4 C 79.08 244.4 80.31 244.71 81.25 245.22 C 82.19 245.73 83.09 246.57 83.63 247.45 C 84.17 248.33 84.5 249.48 84.5 250.5 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78" cy="250.5" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 84.5 261.5 C 84.5 262.52 84.17 263.67 83.63 264.55 C 83.09 265.43 82.19 266.27 81.25 266.78 C 80.31 267.29 79.08 267.6 78 267.6 C 76.92 267.6 75.69 267.29 74.75 266.78 C 73.81 266.27 72.91 265.43 72.37 264.55 C 71.83 263.67 71.5 262.52 71.5 261.5 C 71.5 260.48 71.83 259.33 72.37 258.45 C 72.91 257.57 73.81 256.73 74.75 256.22 C 75.69 255.71 76.92 255.4 78 255.4 C 79.08 255.4 80.31 255.71 81.25 256.22 C 82.19 256.73 83.09 257.57 83.63 258.45 C 84.17 259.33 84.5 260.48 84.5 261.5 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78" cy="261.5" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 78 266 C 84 266 91 270.33 96 276 C 101 281.67 105.33 291.67 108 300 C 110.67 308.33 113 318.67 112 326 C 111 333.33 105.67 342.67 102 344 C 98.33 345.33 94 339 90 334 C 86 329 82 314 78 314 C 74 314 70 329 66 334 C 62 339 57.67 345.33 54 344 C 50.33 342.67 45 333.33 44 326 C 43 318.67 45.33 308.33 48 300 C 50.67 291.67 55 281.67 60 276 C 65 270.33 72 266 78 266 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78" cy="278" r="1.3" fill="#5b6572"/>
+<circle cx="68" cy="290" r="1.3" fill="#5b6572"/>
+<circle cx="80" cy="292" r="1.3" fill="#5b6572"/>
+<circle cx="92" cy="290" r="1.3" fill="#5b6572"/>
+<circle cx="60" cy="306" r="1.3" fill="#5b6572"/>
+<circle cx="72" cy="304" r="1.3" fill="#5b6572"/>
+<circle cx="85" cy="304" r="1.3" fill="#5b6572"/>
+<circle cx="97" cy="306" r="1.3" fill="#5b6572"/>
+<circle cx="56" cy="320" r="1.3" fill="#5b6572"/>
+<circle cx="99" cy="320" r="1.3" fill="#5b6572"/>
+<circle cx="56" cy="333" r="1.3" fill="#5b6572"/>
+<circle cx="101" cy="333" r="1.3" fill="#5b6572"/>
+<line x1="128" y1="244" x2="80" y2="250" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="80" cy="250" r="1.7" fill="#111111"/>
+<path d="M 241 208 C 241 208.77 240.75 209.64 240.33 210.3 C 239.91 210.96 239.22 211.6 238.5 211.98 C 237.78 212.37 236.83 212.6 236 212.6 C 235.17 212.6 234.22 212.37 233.5 211.98 C 232.78 211.6 232.09 210.96 231.67 210.3 C 231.25 209.64 231 208.77 231 208 C 231 207.23 231.25 206.36 231.67 205.7 C 232.09 205.04 232.78 204.4 233.5 204.02 C 234.22 203.63 235.17 203.4 236 203.4 C 236.83 203.4 237.78 203.63 238.5 204.02 C 239.22 204.4 239.91 205.04 240.33 205.7 C 240.75 206.36 241 207.23 241 208 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="236" cy="208" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 241 216 C 241 216.77 240.75 217.64 240.33 218.3 C 239.91 218.96 239.22 219.6 238.5 219.98 C 237.78 220.37 236.83 220.6 236 220.6 C 235.17 220.6 234.22 220.37 233.5 219.98 C 232.78 219.6 232.09 218.96 231.67 218.3 C 231.25 217.64 231 216.77 231 216 C 231 215.23 231.25 214.36 231.67 213.7 C 232.09 213.04 232.78 212.4 233.5 212.02 C 234.22 211.63 235.17 211.4 236 211.4 C 236.83 211.4 237.78 211.63 238.5 212.02 C 239.22 212.4 239.91 213.04 240.33 213.7 C 240.75 214.36 241 215.23 241 216 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="236" cy="216" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 241 224 C 241 224.77 240.75 225.64 240.33 226.3 C 239.91 226.96 239.22 227.6 238.5 227.98 C 237.78 228.37 236.83 228.6 236 228.6 C 235.17 228.6 234.22 228.37 233.5 227.98 C 232.78 227.6 232.09 226.96 231.67 226.3 C 231.25 225.64 231 224.77 231 224 C 231 223.23 231.25 222.36 231.67 221.7 C 232.09 221.04 232.78 220.4 233.5 220.02 C 234.22 219.63 235.17 219.4 236 219.4 C 236.83 219.4 237.78 219.63 238.5 220.02 C 239.22 220.4 239.91 221.04 240.33 221.7 C 240.75 222.36 241 223.23 241 224 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="236" cy="224" r="2.4" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<path d="M 236 228 C 241.17 228 248.67 233.33 252 240 C 255.33 246.67 254.67 259 256 268 C 257.33 277 257.33 286.67 260 294 C 262.67 301.33 267 308.33 272 312 C 277 315.67 285 317.33 290 316 C 295 314.67 299.33 308.67 302 304 C 304.67 299.33 303.33 291.67 306 288 C 308.67 284.33 314.33 281.33 318 282 C 321.67 282.67 327 286 328 292 C 329 298 328 310.33 324 318 C 320 325.67 312 333.67 304 338 C 296 342.33 286 344.67 276 344 C 266 343.33 253 340.33 244 334 C 235 327.67 226.67 317 222 306 C 217.33 295 216.17 279 216 268 C 215.83 257 217.67 246.67 221 240 C 224.33 233.33 230.83 228 236 228 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 322 303 C 319.33 306.17 312.33 317.67 306 322 C 299.67 326.33 291.33 329 284 329 C 276.67 329 267.67 325.5 262 322 C 256.33 318.5 252 310.33 250 308" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 250 308 C 247.33 308.17 242 303 240 300 C 238 297 237 291.17 238 290 C 239 288.83 243.67 293.33 246 293 C 248.33 292.67 250.33 287 252 288 C 253.67 289 256.33 295.67 256 299 C 255.67 302.33 252.67 307.83 250 308 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="236" cy="244" r="1.3" fill="#5b6572"/>
+<circle cx="228" cy="254" r="1.3" fill="#5b6572"/>
+<circle cx="244" cy="256" r="1.3" fill="#5b6572"/>
+<circle cx="234" cy="268" r="1.3" fill="#5b6572"/>
+<circle cx="246" cy="272" r="1.3" fill="#5b6572"/>
+<circle cx="226" cy="278" r="1.3" fill="#5b6572"/>
+<circle cx="236" cy="316" r="1.3" fill="#5b6572"/>
+<circle cx="256" cy="332" r="1.3" fill="#5b6572"/>
+<circle cx="280" cy="337" r="1.3" fill="#5b6572"/>
+<circle cx="302" cy="330" r="1.3" fill="#5b6572"/>
+<circle cx="290" cy="322" r="1.3" fill="#5b6572"/>
+<circle cx="266" cy="316" r="1.3" fill="#5b6572"/>
+<circle cx="232" cy="298" r="1.3" fill="#5b6572"/>
+<line x1="336" y1="232" x2="240" y2="242" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="240" cy="242" r="1.7" fill="#111111"/>
+<line x1="336" y1="262" x2="248" y2="297" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="248" cy="297" r="1.7" fill="#111111"/>
+<line x1="336" y1="316" x2="316" y2="290" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="316" cy="290" r="1.7" fill="#111111"/>
+<line x1="336" y1="316" x2="314" y2="327" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="314" cy="327" r="1.7" fill="#111111"/>
+<text x="40" y="176" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Zygote</text>
+<text x="118" y="176" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Proembryo</text>
+<text x="118" y="190.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(two-celled)</text>
+<text x="206" y="176" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Proembryo</text>
+<text x="206" y="190.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(several cells)</text>
+<text x="303" y="176" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Globular</text>
+<text x="303" y="190.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">embryo</text>
+<text x="348" y="78.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Suspensor</text>
+<text x="78" y="376" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Heart-shaped</text>
+<text x="78" y="390.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">embryo</text>
+<text x="132" y="248.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Suspensor</text>
+<text x="270" y="376" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Mature embryo</text>
+<text x="340" y="236.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Radicle</text>
+<text x="340" y="266.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Plumule</text>
+<text x="340" y="320.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Cotyledons</text>
+</svg>

@@ -17,8 +17,11 @@ import { describe, expect, it } from "vitest";
 import { ALL_ASSET_FIGURE_BINDINGS, ALL_SOLUTION_FIGURE_BINDINGS } from "./index";
 import type { AssetFigureBinding } from "./computedFigureTypes";
 import { guardRowsById, isDiagramStep } from "./solutionFigureGuardRows";
-import { AUTHORED_FIGURES, AUTHORED_PHYSICS_FIGURES, renderAuthored, type AuthoredFigure } from "../kit/authoredFigures";
+import { AUTHORED_BIOLOGY_FIGURES, AUTHORED_FIGURES, AUTHORED_PHYSICS_FIGURES, renderAuthored, type AuthoredFigure } from "../kit/authoredFigures";
 import { boundaryLabel, lppCorners, parseConstraint, parsePoints } from "../kit/lpp";
+import { drawBiology } from "./biologyFigures";
+import { NOT_LABELS as BIO_NOT_LABELS, biologyRowProblems, type BioRow } from "./biologyLabelCheck";
+import { BIOLOGY_COVERED_STEPS, BIOLOGY_SOLUTION_FIGURES } from "./biologySolutionFigures";
 import { drawPhysics } from "./physicsFigures";
 import { NOT_LABELS, physicsRowProblems, type PhysRow } from "./physicsLabelCheck";
 import { PHYSICS_COVERED_STEPS, PHYSICS_SOLUTION_FIGURES } from "./physicsSolutionFigures";
@@ -146,12 +149,12 @@ function lppProblems(f: AuthoredFigure, row: { questionText?: string; solutionSt
 
 describe("solution figure ASSETS — authored figures are generated and checked against the row", () => {
   const rows = guardRowsById();
-  const byPath = new Map([...AUTHORED_FIGURES, ...AUTHORED_PHYSICS_FIGURES].map((f) => [f.filePath, f] as const));
+  const byPath = new Map([...AUTHORED_FIGURES, ...AUTHORED_PHYSICS_FIGURES, ...AUTHORED_BIOLOGY_FIGURES].map((f) => [f.filePath, f] as const));
 
   it("every authored binding has its generator entry, and every generator entry is bound", () => {
     const authored = ALL_ASSET_FIGURE_BINDINGS.filter((b) => b.source.kind === "authored");
     for (const b of authored) expect(byPath.get(b.filePath)?.questionId, `${b.filePath}: no generator entry`).toBe(b.questionId);
-    for (const f of [...AUTHORED_FIGURES, ...AUTHORED_PHYSICS_FIGURES]) expect(authored.some((b) => b.filePath === f.filePath), `${f.filePath}: generated but not bound`).toBe(true);
+    for (const f of [...AUTHORED_FIGURES, ...AUTHORED_PHYSICS_FIGURES, ...AUTHORED_BIOLOGY_FIGURES]) expect(authored.some((b) => b.filePath === f.filePath), `${f.filePath}: generated but not bound`).toBe(true);
   });
 
   for (const f of AUTHORED_FIGURES) {
@@ -229,5 +232,58 @@ describe("solution figure ASSETS — Class 12 Physics drawings are generated and
     expect(run({ ...row, solutionSteps: [...row.solutionSteps!, "[1 mark] Diagram: graph"] })).toMatch(/is a Diagram: step with no drawing/);
     expect(run({ ...row, topicKey: "c12-phys-atoms" })).toMatch(/not in the row's chapter folder/);
     expect(run(row, [{ ...boundTo(id)[0], drawing: "lens-convex-mirror-12-60-10" }])).toMatch(/draws the number 60, which the row does not give/);
+  });
+});
+
+// ───────────── BIO-SOLUTION-FIGURES-1: the kit "biology" ─────────────
+
+describe("solution figure ASSETS — Class 12 Biology drawings are generated and checked against their rows", () => {
+  const rows = guardRowsById() as Map<string, BioRow>;
+  const labelsOf = (drawing: string) => drawBiology(drawing, "t", "d").labels;
+  const boundTo = (id: string) => BIOLOGY_SOLUTION_FIGURES.filter((b) => b.questionId === id);
+  const ids = [...new Set(BIOLOGY_SOLUTION_FIGURES.map((b) => b.questionId))];
+
+  it("every row: chapter folder, every Diagram: step has its drawing, every word the steps name is drawn, every number drawn is the row's", () => {
+    const bad = ids.flatMap((id) => biologyRowProblems(id, rows.get(id) ?? {}, boundTo(id), BIOLOGY_COVERED_STEPS.get(id) ?? [], labelsOf).map((p) => `${id}: ${p}`));
+    expect(bad).toEqual([]);
+  });
+
+  it("every Biology row with a Diagram: step is bound", () => {
+    const missing = [...rows.values()].filter((r) => r.topicKey?.startsWith("c12-bio-") && r.solutionSteps?.some((s) => isDiagramStep(s)) && !ids.includes(r.id!)).map((r) => r.id);
+    expect(missing).toEqual([]);
+  });
+
+  it("every committed Biology file is byte-identical to the generator's output", () => {
+    const stale: string[] = [];
+    for (const f of AUTHORED_BIOLOGY_FIGURES) {
+      const bytes = renderAuthored(f);
+      const abs = join(PUBLIC_DIR, f.filePath);
+      if (WRITE) {
+        mkdirSync(dirname(abs), { recursive: true });
+        writeFileSync(abs, bytes);
+      }
+      if (!existsSync(abs) || readFileSync(abs, "utf8") !== bytes) stale.push(f.filePath);
+    }
+    expect(stale, "run with LT_WRITE_SOLUTION_FIGURES=1").toEqual([]);
+  });
+
+  it("every Biology NOT_LABELS entry has a reason and belongs to a bound row", () => {
+    for (const [id, [words, why]] of Object.entries(BIO_NOT_LABELS)) {
+      expect(ids, id).toContain(id);
+      expect(words.trim() && why.trim(), id).toBeTruthy();
+    }
+  });
+
+  it("CONTROL: the check rejects a missing label, a number the row does not give, an uncovered Diagram step, a wrong chapter and a wrong drawing", () => {
+    const id = "C12B-EXEMP-01-vsa-13";
+    const row = rows.get(id)!;
+    const run = (r: BioRow, bound = boundTo(id)) => biologyRowProblems(id, r, bound, BIOLOGY_COVERED_STEPS.get(id)!, labelsOf).join(" | ");
+    expect(run(row)).toBe("");
+    const [s1, s2] = row.solutionSteps!.map(String);
+    expect(run({ ...row, solutionSteps: [s1, `${s2.replace(/\.$/, "")}, nucellus.`] })).toMatch(/not drawn: nucellu/);
+    expect(run({ ...row, solutionSteps: [s1, s2, "[1 mark] Diagram: ovule"] })).toMatch(/step 3 is a Diagram: step with no drawing/);
+    expect(run({ ...row, topicKey: "c12-bio-evolution" })).toMatch(/not in the row's chapter folder/);
+    expect(run(row, [{ ...boundTo(id)[0], drawing: "embryo-sac-fertilised" }])).toMatch(/not drawn: .*synergid|not drawn: .*polar/);
+    expect(run(row, [{ ...boundTo(id)[0], drawing: "embryo-sac-fertilised" }])).toMatch(/draws the number 3, which the row does not give/);
   });
 });

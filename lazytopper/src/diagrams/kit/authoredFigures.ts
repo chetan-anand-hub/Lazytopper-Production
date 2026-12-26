@@ -7,6 +7,8 @@
  * step names; each "through (p, q)" intercept lies on its line; each constraint is quoted from the question text).
  * Regenerate after an edit: LT_WRITE_SOLUTION_FIGURES=1 npx vitest run src/diagrams/registry/solutionFigureAssets.guard.test.ts
  */
+import { drawBiology } from "../registry/biologyFigures";
+import { BIOLOGY_SOLUTION_FIGURES } from "../registry/biologySolutionFigures";
 import { drawPhysics } from "../registry/physicsFigures";
 import { PHYSICS_SOLUTION_FIGURES } from "../registry/physicsSolutionFigures";
 import { renderLpp, type LppFigureSpec } from "./lpp";
@@ -14,6 +16,8 @@ import { renderLpp, type LppFigureSpec } from "./lpp";
 export type AuthoredFigure = { questionId: string; filePath: string; kit: "lpp"; spec: LppFigureSpec };
 /** PHYS-SOLUTION-FIGURES-1 - a Class 12 Physics drawing (registry/physicsFigures/) for one binding of registry/physicsSolutionFigures.ts. */
 export type AuthoredPhysicsFigure = { questionId: string; filePath: string; kit: "physics"; spec: { drawing: string; title: string; desc: string } };
+/** BIO-SOLUTION-FIGURES-1 - a Class 12 Biology drawing (registry/biologyFigures/) for one binding of registry/biologySolutionFigures.ts. */
+export type AuthoredBiologyFigure = { questionId: string; filePath: string; kit: "biology"; spec: { drawing: string; title: string; desc: string } };
 
 const W = 380;
 const H = 300;
@@ -106,7 +110,15 @@ export const AUTHORED_PHYSICS_FIGURES: readonly AuthoredPhysicsFigure[] = PHYSIC
   spec: { drawing: b.drawing, title: b.caption, desc: b.alt },
 }));
 
+export const AUTHORED_BIOLOGY_FIGURES: readonly AuthoredBiologyFigure[] = BIOLOGY_SOLUTION_FIGURES.map((b) => ({
+  questionId: b.questionId,
+  filePath: b.filePath,
+  kit: "biology",
+  spec: { drawing: b.drawing, title: b.caption, desc: b.alt },
+}));
+
 /** The exact bytes of one authored figure. */
-export function renderAuthored(f: AuthoredFigure | AuthoredPhysicsFigure): string {
+export function renderAuthored(f: AuthoredFigure | AuthoredPhysicsFigure | AuthoredBiologyFigure): string {
+  if (f.kit === "biology") return drawBiology(f.spec.drawing, f.spec.title, f.spec.desc).toString();
   return f.kit === "physics" ? drawPhysics(f.spec.drawing, f.spec.title, f.spec.desc).toString() : renderLpp(f.spec);
 }

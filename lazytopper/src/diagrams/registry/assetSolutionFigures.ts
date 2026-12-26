@@ -9,6 +9,7 @@
  * are never used for these figures.
  */
 import type { AssetFigureBinding } from "./computedFigureTypes";
+import { BIOLOGY_SOLUTION_FIGURES } from "./biologySolutionFigures";
 import { PHYSICS_SOLUTION_FIGURES } from "./physicsSolutionFigures";
 
 const LPP_VERIFIED = "kit:lpp — corners recomputed from the question's constraints = the row's Diagram-step corners; intercepts on their lines (guard test), 2026-12-20";
@@ -47,4 +48,6 @@ export const ASSET_SOLUTION_FIGURES: readonly AssetFigureBinding[] = [
   ),
   // Class 12 Physics (PHYS-SOLUTION-FIGURES-1).
   ...PHYSICS_SOLUTION_FIGURES,
+  // Class 12 Biology (BIO-SOLUTION-FIGURES-1).
+  ...BIOLOGY_SOLUTION_FIGURES,
 ];
