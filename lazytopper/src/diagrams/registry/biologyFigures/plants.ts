@@ -7,7 +7,7 @@ const R = "r" as const;
 const STONE = "#97a1ae";
 
 /** The sac outline: chalazal end at the top, micropylar end at the bottom. */
-const sac = (f: Fig, x: number, y: number, rx: number, ry: number) => blob(f, [[x, y - ry], [x + rx * 0.62, y - ry * 0.82], [x + rx, y - ry * 0.2], [x + rx * 0.88, y + ry * 0.45], [x + rx * 0.5, y + ry * 0.87], [x, y + ry], [x - rx * 0.5, y + ry * 0.87], [x - rx * 0.88, y + ry * 0.45], [x - rx, y - ry * 0.2], [x - rx * 0.62, y - ry * 0.82]], { fill: LIGHT, w: 2 });
+export const sac = (f: Fig, x: number, y: number, rx: number, ry: number) => blob(f, [[x, y - ry], [x + rx * 0.62, y - ry * 0.82], [x + rx, y - ry * 0.2], [x + rx * 0.88, y + ry * 0.45], [x + rx * 0.5, y + ry * 0.87], [x, y + ry], [x - rx * 0.5, y + ry * 0.87], [x - rx * 0.88, y + ry * 0.45], [x - rx, y - ry * 0.2], [x - rx * 0.62, y - ry * 0.82]], { fill: LIGHT, w: 2 });
 
 const embryoSac: Draw = (m) => {
   const f = m(372);

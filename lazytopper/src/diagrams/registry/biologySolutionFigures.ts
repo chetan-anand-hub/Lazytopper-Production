@@ -107,6 +107,12 @@ const D: Record<string, readonly [string, string]> = {
   // Microbes in Human Welfare
   "biogas-plant": ["A typical biogas plant", "A digester tank sunk in the ground holds the slurry. A gas holder floats on it, with a gas outlet pipe at the top. Dung and water enter from a chamber on the left through a slanting pipe, and spent slurry leaves to the sludge chamber on the right."],
   bacteriophage: ["A bacteriophage", "Polyhedral head containing DNA, a collar, a long striped tail, and a plate with pins below it and six long bent prongs, the tail fibres."],
+  // Flowering plants (help figures)
+  "megaspore-to-embryo-sac": ["From the megaspore mother cell to the embryo sac", "The megaspore mother cell (2n) in the nucellus (2n) divides by meiosis into four megaspores (n). Three degenerate; the functional megaspore undergoes three free nuclear mitotic divisions, giving 2-, 4- and 8-nucleate stages, and then the mature embryo sac with 7 cells and 8 nuclei."],
+  "pollen-development": ["Development of the male gametophyte", "The pollen (microspore) mother cell (2n) divides by meiosis into a microspore tetrad (n). A microspore separates and divides by mitosis into a two-celled pollen grain with a vegetative and a generative cell. When the generative cell divides, the pollen grain is three-celled with two male gametes."],
+  "double-fertilisation": ["Double fertilisation", "Embryo sac with the pollen tube entering a synergid at the micropylar end and two male gametes set free. One arrow leads to the egg: syngamy, giving the zygote (2n). The other leads to the two polar nuclei in the central cell: triple fusion, giving the primary endosperm nucleus (3n)."],
+  "grass-embryo": ["L.S. of an embryo of grass (monocot)", "One large cotyledon, the scutellum, lies at the side of the embryonal axis. At the top the shoot apex and leaf primordia are enclosed in the coleoptile; the epicotyl is below. The epiblast is on the side away from the scutellum. At the lower end the radicle with its root cap is enclosed in the coleorhiza."],
+  "pollination-types": ["Autogamy, geitonogamy and xenogamy", "Two plants of one species. Arrows show pollen going from an anther to a stigma: within the same flower (autogamy), to another flower of the same plant (geitonogamy) and to a flower of the other plant (xenogamy)."],
   // Reproductive Health (help figures)
   "art-map": ["Assisted reproductive technologies: where each one works", "Top: in the laboratory an ovum and sperms form a zygote, then an embryo of up to 8 blastomeres, then one of more than 8 blastomeres; in ICSI one sperm is injected directly into the ovum. Below, the female reproductive system: ZIFT places the zygote or early embryo in the fallopian tube, IUT places the later embryo in the uterus, GIFT places a donor ovum in the fallopian tube, and IUI places semen in the vagina or uterus."],
   "ivf-et": ["In vitro fertilisation and embryo transfer", "In the laboratory an ovum and sperms form a zygote, then an embryo of up to 8 blastomeres, then one of more than 8 blastomeres. An arrow marked ZIFT leads to the fallopian tube and an arrow marked IUT to the uterus."],
@@ -255,6 +261,40 @@ const ROWS: Record<string, Record<string, string>> = {
 
 /** Rows without a "Diagram:" step -> the drawing or drawings shown as help with the model solution. */
 const HELP: Record<string, Record<string, string>> = {
+  "sexual-reproduction-in-flowering-plants": {
+    "PYQ-2023-57-1-1-18": "double-fertilisation",
+    "PYQ-2023-57-1-1-33": "pollination-types",
+    "PYQ-2023-57-3-1-17": "pollen-development",
+    "PYQ-2023-57-3-1-33B": "double-fertilisation",
+    "PYQ-2024-57-2-1-31": "double-fertilisation",
+    "PYQ-2024-57-5-1-25": "double-fertilisation",
+    "PYQ-2025-57-1-1-32": "pollen-2-celled pollination-types",
+    "PYQ-2025-57-4-1-31": "double-fertilisation",
+    "PYQ-2025-57-5-1-33": "grass-embryo",
+    "PYQ-2025-57-6-1-32": "embryo-sac double-fertilisation",
+    "PYQ-2025-57-7-1-30": "pollination-types",
+    "PYQ-2025-57-7-1-32B": "megaspore-to-embryo-sac embryo-sac",
+    "PYQ-2026-57-2-1-31": "pistil-pollen-tube double-fertilisation",
+    "PYQ-2026-COMPTT-57-7-1-17B": "megaspore-to-embryo-sac",
+    "SQP-2026-27-17": "pollination-types",
+    "SQP-2026-27-23": "embryo-sac-fertilised",
+    "CFPQ1-025": "pollen-development",
+    "CFPQ1-027": "pollination-types",
+    "CFPQ1-029": "embryo-sac",
+    "CFPQ1-033": "pollen-development",
+    "NCERT-01-ex-2": "pollen-development megaspore-to-embryo-sac",
+    "NCERT-01-ex-5": "megaspore-to-embryo-sac",
+    "NCERT-01-ex-11": "double-fertilisation",
+    "NCERT-01-ex-13": "grass-embryo",
+    "NCERT-01-ex-17": "microsporangium",
+    "EXEMP-01-la-2": "pollination-types",
+    "EXEMP-01-sa-5": "grass-embryo",
+    "EXEMP-01-sa-9": "pollen-development",
+    "EXEMP-01-sa-10": "double-fertilisation",
+    "EXEMP-01-vsa-6": "pistil-pollen-tube",
+    "EXEMP-01-vsa-14": "double-fertilisation",
+    "EXEMP-01-vsa-18": "double-fertilisation",
+  },
   "reproductive-health": {
     "PYQ-2023-57-1-1-28": "art-map",
     "PYQ-2023-57-3-1-23": "art-map",

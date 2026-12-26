@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="372" viewBox="0 0 420 372" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: Fertilised embryo sac</title>
+<desc>Oval embryo sac after double fertilisation. The zygote (2n) and two degenerating synergids are at the micropylar end, the primary endosperm nucleus (3n) is in the primary endosperm cell, and the degenerating antipodals are at the chalazal end.</desc>
+<rect width="420" height="372" fill="#ffffff"/>
+<path d="M 185 36 C 203.19 36 224.89 43 239.56 63 C 254.23 83 269.19 124.25 273 156 C 276.81 187.75 269.77 226.75 262.44 253.5 C 255.11 280.25 241.91 302.75 229 316.5 C 216.09 330.25 199.67 336 185 336 C 170.33 336 153.91 330.25 141 316.5 C 128.09 302.75 114.89 280.25 107.56 253.5 C 100.23 226.75 93.19 187.75 97 156 C 100.81 124.25 115.77 83 130.44 63 C 145.11 43 166.81 36 185 36 Z" fill="#f3f5f7" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 144 63 C 146.13 60.33 153.17 57.17 157 58 C 160.83 58.83 166.33 64.83 167 68 C 167.67 71.17 161.5 74 161 77 C 160.5 80 166 85 164 86 C 162 87 152.3 85 149 83 C 145.7 81 145.03 77.33 144.2 74 C 143.37 70.67 141.87 65.67 144 63 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 174 53 C 176.33 50.33 183.17 47.17 187 48 C 190.83 48.83 196.33 54.83 197 58 C 197.67 61.17 191.5 64 191 67 C 190.5 70 196 75 194 76 C 192 77 182.5 75 179 73 C 175.5 71 173.83 67.33 173 64 C 172.17 60.67 171.67 55.67 174 53 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 204 63 C 206.53 60.33 213.17 57.17 217 58 C 220.83 58.83 226.33 64.83 227 68 C 227.67 71.17 221.5 74 221 77 C 220.5 80 226 85 224 86 C 222 87 212.7 85 209 83 C 205.3 81 202.63 77.33 201.8 74 C 200.97 70.67 201.47 65.67 204 63 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="185" cy="168" r="15" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="185" cy="168" r="5.25" fill="#111111"/>
+<path d="M 185 222 C 194.67 222 209.5 231 214 240 C 218.5 249 216.83 267 212 276 C 207.17 285 194 294 185 294 C 176 294 162.83 285 158 276 C 153.17 267 151.5 249 156 240 C 160.5 231 175.33 222 185 222 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="185" cy="250" r="9" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="185" cy="250" r="3.15" fill="#111111"/>
+<path d="M 177 296 C 174.33 291.83 167.33 288.33 163 287 C 158.67 285.67 152 285.33 151 288 C 150 290.67 156.67 299.17 157 303 C 157.33 306.83 150.67 307.33 153 311 C 155.33 314.67 166.67 324.83 171 325 C 175.33 325.17 178 316.83 179 312 C 180 307.17 179.67 300.17 177 296 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 193 296 C 195.67 291.83 202.67 288.33 207 287 C 211.33 285.67 218 285.33 219 288 C 220 290.67 213.33 299.17 213 303 C 212.67 306.83 219.33 307.33 217 311 C 214.67 314.67 203.33 324.83 199 325 C 194.67 325.17 192 316.83 191 312 C 190 307.17 190.33 300.17 193 296 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="296" y1="62" x2="162" y2="66" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="162" cy="66" r="1.7" fill="#111111"/>
+<line x1="296" y1="62" x2="190" y2="56" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="190" cy="56" r="1.7" fill="#111111"/>
+<line x1="296" y1="62" x2="222" y2="70" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="222" cy="70" r="1.7" fill="#111111"/>
+<line x1="296" y1="122" x2="238" y2="130" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="238" cy="130" r="1.7" fill="#111111"/>
+<line x1="296" y1="176" x2="195" y2="168" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="195" cy="168" r="1.7" fill="#111111"/>
+<line x1="296" y1="244" x2="204" y2="256" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="204" cy="256" r="1.7" fill="#111111"/>
+<line x1="296" y1="304" x2="166" y2="306" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="166" cy="306" r="1.7" fill="#111111"/>
+<line x1="296" y1="304" x2="208" y2="300" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="208" cy="300" r="1.7" fill="#111111"/>
+<text x="185" y="20" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Chalazal end</text>
+<text x="185" y="360" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Micropylar end</text>
+<text x="300" y="59" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Degenerating</text>
+<text x="300" y="74" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">antipodals</text>
+<text x="300" y="119" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Primary</text>
+<text x="300" y="134" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">endosperm cell</text>
+<text x="300" y="165.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Primary</text>
+<text x="300" y="180.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">endosperm</text>
+<text x="300" y="195.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">nucleus (3n)</text>
+<text x="300" y="248.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Zygote (2n)</text>
+<text x="300" y="301" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Degenerating</text>
+<text x="300" y="316" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">synergids</text>
+</svg>

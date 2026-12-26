@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="398" viewBox="0 0 420 398" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: From the megaspore mother cell to the embryo sac</title>
+<desc>The megaspore mother cell (2n) in the nucellus (2n) divides by meiosis into four megaspores (n). Three degenerate; the functional megaspore undergoes three free nuclear mitotic divisions, giving 2-, 4- and 8-nucleate stages, and then the mature embryo sac with 7 cells and 8 nuclei.</desc>
+<rect width="420" height="398" fill="#ffffff"/>
+<path d="M 110 84 C 110 94 107.57 105.34 103.57 114 C 99.57 122.66 92.93 130.96 86 135.96 C 79.07 140.96 70 144 62 144 C 54 144 44.93 140.96 38 135.96 C 31.07 130.96 24.43 122.66 20.43 114 C 16.43 105.34 14 94 14 84 C 14 74 16.43 62.66 20.43 54 C 24.43 45.34 31.07 37.04 38 32.04 C 44.93 27.04 54 24 62 24 C 70 24 79.07 27.04 86 32.04 C 92.93 37.04 99.57 45.34 103.57 54 C 107.57 62.66 110 74 110 84 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 79 78 C 79 82.17 78.14 86.89 76.72 90.5 C 75.31 94.11 72.95 97.57 70.5 99.65 C 68.05 101.73 64.83 103 62 103 C 59.17 103 55.95 101.73 53.5 99.65 C 51.05 97.57 48.69 94.11 47.28 90.5 C 45.86 86.89 45 82.17 45 78 C 45 73.83 45.86 69.11 47.28 65.5 C 48.69 61.89 51.05 58.43 53.5 56.35 C 55.95 54.27 59.17 53 62 53 C 64.83 53 68.05 54.27 70.5 56.35 C 72.95 58.43 75.31 61.89 76.72 65.5 C 78.14 69.11 79 73.83 79 78 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62" cy="78" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="62" cy="78" r="2.28" fill="#111111"/>
+<line x1="112" y1="18" x2="84" y2="46" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="84" cy="46" r="1.7" fill="#111111"/>
+<line x1="122" y1="84" x2="178" y2="84" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="178,84 170,87.6 170,80.4" fill="#111111"/>
+<path d="M 228 52 C 228 54.83 227.29 58.05 226.12 60.5 C 224.96 62.95 223.02 65.31 221 66.72 C 218.98 68.14 216.33 69 214 69 C 211.67 69 209.02 68.14 207 66.72 C 204.98 65.31 203.04 62.95 201.88 60.5 C 200.71 58.05 200 54.83 200 52 C 200 49.17 200.71 45.95 201.88 43.5 C 203.04 41.05 204.98 38.69 207 37.28 C 209.02 35.86 211.67 35 214 35 C 216.33 35 218.98 35.86 221 37.28 C 223.02 38.69 224.96 41.05 226.12 43.5 C 227.29 45.95 228 49.17 228 52 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="214" cy="52" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="214" cy="52" r="1.75" fill="#111111"/>
+<path d="M 202 75 C 203.83 72.83 210.17 72.67 214 73 C 217.83 73.33 223.83 75 225 77 C 226.17 79 220.83 82.67 221 85 C 221.17 87.33 227.5 90.17 226 91 C 224.5 91.83 215.83 90.83 212 90 C 208.17 89.17 204.67 88.5 203 86 C 201.33 83.5 200.17 77.17 202 75 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.1" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 202 98 C 203.83 95.83 210.17 95.67 214 96 C 217.83 96.33 223.83 98 225 100 C 226.17 102 220.83 105.67 221 108 C 221.17 110.33 227.5 113.17 226 114 C 224.5 114.83 215.83 113.83 212 113 C 208.17 112.17 204.67 111.5 203 109 C 201.33 106.5 200.17 100.17 202 98 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.1" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 202 121 C 203.83 118.83 210.17 118.67 214 119 C 217.83 119.33 223.83 121 225 123 C 226.17 125 220.83 128.67 221 131 C 221.17 133.33 227.5 136.17 226 137 C 224.5 137.83 215.83 136.83 212 136 C 208.17 135.17 204.67 134.5 203 132 C 201.33 129.5 200.17 123.17 202 121 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.1" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="276" y1="52" x2="222" y2="54" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="222" cy="54" r="1.7" fill="#111111"/>
+<line x1="276" y1="108" x2="220" y2="82" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="220" cy="82" r="1.7" fill="#111111"/>
+<line x1="276" y1="108" x2="220" y2="105" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="220" cy="105" r="1.7" fill="#111111"/>
+<line x1="276" y1="108" x2="220" y2="128" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="220" cy="128" r="1.7" fill="#111111"/>
+<path d="M 384 56 C 387.67 59.67 402 62.33 406 78 C 410 93.67 410 131 408 150 C 406 169 412 183.83 394 192 C 376 200.17 345.67 197.83 300 199 C 254.33 200.17 162 198.17 120 199 C 78 199.83 60.67 200.17 48 204 C 35.33 207.83 44.67 219 44 222" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="44,222 42.22,213.41 49.25,214.97" fill="#111111"/>
+<path d="M 71 272 C 71 279.33 69.63 287.65 67.38 294 C 65.13 300.35 61.4 306.44 57.5 310.11 C 53.6 313.77 48.5 316 44 316 C 39.5 316 34.4 313.77 30.5 310.11 C 26.6 306.44 22.87 300.35 20.62 294 C 18.37 287.65 17 279.33 17 272 C 17 264.67 18.37 256.35 20.62 250 C 22.87 243.65 26.6 237.56 30.5 233.89 C 34.4 230.23 39.5 228 44 228 C 48.5 228 53.6 230.23 57.5 233.89 C 61.4 237.56 65.13 243.65 67.38 250 C 69.63 256.35 71 264.67 71 272 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="44" cy="244" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<circle cx="44" cy="300" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<path d="M 175 272 C 175 279.33 173.63 287.65 171.38 294 C 169.13 300.35 165.4 306.44 161.5 310.11 C 157.6 313.77 152.5 316 148 316 C 143.5 316 138.4 313.77 134.5 310.11 C 130.6 306.44 126.87 300.35 124.62 294 C 122.37 287.65 121 279.33 121 272 C 121 264.67 122.37 256.35 124.62 250 C 126.87 243.65 130.6 237.56 134.5 233.89 C 138.4 230.23 143.5 228 148 228 C 152.5 228 157.6 230.23 161.5 233.89 C 165.4 237.56 169.13 243.65 171.38 250 C 173.63 256.35 175 264.67 175 272 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="142" cy="242" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<circle cx="155" cy="245" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<circle cx="142" cy="302" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<circle cx="155" cy="299" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<path d="M 279 272 C 279 279.33 277.63 287.65 275.38 294 C 273.13 300.35 269.4 306.44 265.5 310.11 C 261.6 313.77 256.5 316 252 316 C 247.5 316 242.4 313.77 238.5 310.11 C 234.6 306.44 230.87 300.35 228.62 294 C 226.37 287.65 225 279.33 225 272 C 225 264.67 226.37 256.35 228.62 250 C 230.87 243.65 234.6 237.56 238.5 233.89 C 242.4 230.23 247.5 228 252 228 C 256.5 228 261.6 230.23 265.5 233.89 C 269.4 237.56 273.13 243.65 275.38 250 C 277.63 256.35 279 264.67 279 272 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="243" cy="245" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<circle cx="260" cy="244" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<circle cx="252" cy="258" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<circle cx="261" cy="263" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<circle cx="243" cy="299" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<circle cx="260" cy="300" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<circle cx="252" cy="286" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<circle cx="243" cy="281" r="4" fill="#5b6572" stroke="#111111" stroke-width="0.8"/>
+<path d="M 388 272 C 388 280 386.48 289.07 383.98 296 C 381.48 302.93 377.33 309.57 373 313.57 C 368.67 317.57 363 320 358 320 C 353 320 347.33 317.57 343 313.57 C 338.67 309.57 334.52 302.93 332.02 296 C 329.52 289.07 328 280 328 272 C 328 264 329.52 254.93 332.02 248 C 334.52 241.07 338.67 234.43 343 230.43 C 347.33 226.43 353 224 358 224 C 363 224 368.67 226.43 373 230.43 C 377.33 234.43 381.48 241.07 383.98 248 C 386.48 254.93 388 264 388 272 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 355.5 240 C 355.5 241.25 355.12 242.67 354.5 243.75 C 353.87 244.83 352.83 245.87 351.75 246.5 C 350.67 247.12 349.25 247.5 348 247.5 C 346.75 247.5 345.33 247.12 344.25 246.5 C 343.17 245.87 342.13 244.83 341.5 243.75 C 340.88 242.67 340.5 241.25 340.5 240 C 340.5 238.75 340.88 237.33 341.5 236.25 C 342.13 235.17 343.17 234.13 344.25 233.5 C 345.33 232.88 346.75 232.5 348 232.5 C 349.25 232.5 350.67 232.88 351.75 233.5 C 352.83 234.13 353.87 235.17 354.5 236.25 C 355.12 237.33 355.5 238.75 355.5 240 Z" fill="#ffffff" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="348" cy="240" r="2.6" fill="#5b6572"/>
+<path d="M 375.5 240 C 375.5 241.25 375.12 242.67 374.5 243.75 C 373.87 244.83 372.83 245.87 371.75 246.5 C 370.67 247.12 369.25 247.5 368 247.5 C 366.75 247.5 365.33 247.12 364.25 246.5 C 363.17 245.87 362.13 244.83 361.5 243.75 C 360.88 242.67 360.5 241.25 360.5 240 C 360.5 238.75 360.88 237.33 361.5 236.25 C 362.13 235.17 363.17 234.13 364.25 233.5 C 365.33 232.88 366.75 232.5 368 232.5 C 369.25 232.5 370.67 232.88 371.75 233.5 C 372.83 234.13 373.87 235.17 374.5 236.25 C 375.12 237.33 375.5 238.75 375.5 240 Z" fill="#ffffff" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="368" cy="240" r="2.6" fill="#5b6572"/>
+<path d="M 365.5 236 C 365.5 237.25 365.12 238.67 364.5 239.75 C 363.87 240.83 362.83 241.87 361.75 242.5 C 360.67 243.12 359.25 243.5 358 243.5 C 356.75 243.5 355.33 243.12 354.25 242.5 C 353.17 241.87 352.13 240.83 351.5 239.75 C 350.88 238.67 350.5 237.25 350.5 236 C 350.5 234.75 350.88 233.33 351.5 232.25 C 352.13 231.17 353.17 230.13 354.25 229.5 C 355.33 228.88 356.75 228.5 358 228.5 C 359.25 228.5 360.67 228.88 361.75 229.5 C 362.83 230.13 363.87 231.17 364.5 232.25 C 365.12 233.33 365.5 234.75 365.5 236 Z" fill="#ffffff" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="358" cy="236" r="2.6" fill="#5b6572"/>
+<circle cx="353" cy="268" r="3.4" fill="#5b6572"/>
+<circle cx="363" cy="268" r="3.4" fill="#5b6572"/>
+<path d="M 365.5 292 C 365.5 293.5 365.12 295.2 364.5 296.5 C 363.87 297.8 362.83 299.04 361.75 299.79 C 360.67 300.54 359.25 301 358 301 C 356.75 301 355.33 300.54 354.25 299.79 C 353.17 299.04 352.13 297.8 351.5 296.5 C 350.88 295.2 350.5 293.5 350.5 292 C 350.5 290.5 350.88 288.8 351.5 287.5 C 352.13 286.2 353.17 284.96 354.25 284.21 C 355.33 283.46 356.75 283 358 283 C 359.25 283 360.67 283.46 361.75 284.21 C 362.83 284.96 363.87 286.2 364.5 287.5 C 365.12 288.8 365.5 290.5 365.5 292 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="358" cy="290" r="2.6" fill="#5b6572"/>
+<path d="M 356.5 303 C 356.5 304.58 356.12 306.38 355.5 307.75 C 354.87 309.12 353.83 310.44 352.75 311.23 C 351.67 312.02 350.25 312.5 349 312.5 C 347.75 312.5 346.33 312.02 345.25 311.23 C 344.17 310.44 343.13 309.12 342.5 307.75 C 341.88 306.38 341.5 304.58 341.5 303 C 341.5 301.42 341.88 299.62 342.5 298.25 C 343.13 296.88 344.17 295.56 345.25 294.77 C 346.33 293.98 347.75 293.5 349 293.5 C 350.25 293.5 351.67 293.98 352.75 294.77 C 353.83 295.56 354.87 296.88 355.5 298.25 C 356.12 299.62 356.5 301.42 356.5 303 Z" fill="#ffffff" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="349" cy="301" r="2.6" fill="#5b6572"/>
+<path d="M 374.5 303 C 374.5 304.58 374.12 306.38 373.5 307.75 C 372.87 309.12 371.83 310.44 370.75 311.23 C 369.67 312.02 368.25 312.5 367 312.5 C 365.75 312.5 364.33 312.02 363.25 311.23 C 362.17 310.44 361.13 309.12 360.5 307.75 C 359.88 306.38 359.5 304.58 359.5 303 C 359.5 301.42 359.88 299.62 360.5 298.25 C 361.13 296.88 362.17 295.56 363.25 294.77 C 364.33 293.98 365.75 293.5 367 293.5 C 368.25 293.5 369.67 293.98 370.75 294.77 C 371.83 295.56 372.87 296.88 373.5 298.25 C 374.12 299.62 374.5 301.42 374.5 303 Z" fill="#ffffff" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="367" cy="301" r="2.6" fill="#5b6572"/>
+<line x1="76" y1="272" x2="118" y2="272" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="118,272 110,275.6 110,268.4" fill="#111111"/>
+<line x1="180" y1="272" x2="222" y2="272" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="222,272 214,275.6 214,268.4" fill="#111111"/>
+<line x1="284" y1="272" x2="326" y2="272" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="326,272 318,275.6 318,268.4" fill="#111111"/>
+<text x="116" y="22.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Nucellus (2n)</text>
+<text x="62" y="162" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Megaspore</text>
+<text x="62" y="176.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">mother cell (2n)</text>
+<text x="150" y="76" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Meiosis</text>
+<text x="214" y="162" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Four megaspores (n)</text>
+<text x="280" y="49" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Functional</text>
+<text x="280" y="64" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">megaspore (n)</text>
+<text x="280" y="105" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Three megaspores</text>
+<text x="280" y="120" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">degenerate</text>
+<text x="210" y="192" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Three mitotic divisions, free nuclear</text>
+<text x="44" y="338" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2-nucleate</text>
+<text x="148" y="338" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">4-nucleate</text>
+<text x="252" y="338" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">8-nucleate</text>
+<text x="352" y="338" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Mature embryo sac:</text>
+<text x="352" y="352.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">7 cells, 8 nuclei (n)</text>
+<text x="12" y="386" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Chalazal end at the top, micropylar end at the bottom</text>
+</svg>

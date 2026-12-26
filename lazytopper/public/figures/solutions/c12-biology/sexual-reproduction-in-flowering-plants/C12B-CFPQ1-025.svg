@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="318" viewBox="0 0 420 318" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: Development of the male gametophyte</title>
+<desc>The pollen (microspore) mother cell (2n) divides by meiosis into a microspore tetrad (n). A microspore separates and divides by mitosis into a two-celled pollen grain with a vegetative and a generative cell. When the generative cell divides, the pollen grain is three-celled with two male gametes.</desc>
+<rect width="420" height="318" fill="#ffffff"/>
+<path d="M 28 62 C 29 53.33 36.33 42.67 44 38 C 51.67 33.33 65.67 31.33 74 34 C 82.33 36.67 91 45.67 94 54 C 97 62.33 96.33 76.67 92 84 C 87.67 91.33 77 97 68 98 C 59 99 44.67 96 38 90 C 31.33 84 27 70.67 28 62 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="61" cy="66" r="10" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="61" cy="66" r="3.5" fill="#111111"/>
+<line x1="104" y1="66" x2="160" y2="66" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="160,66 152,69.6 152,62.4" fill="#111111"/>
+<circle cx="206" cy="66" r="36" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle cx="192" cy="54" r="13" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<circle cx="192" cy="54" r="4" fill="#5b6572"/>
+<circle cx="220" cy="54" r="13" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<circle cx="220" cy="54" r="4" fill="#5b6572"/>
+<circle cx="192" cy="80" r="13" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<circle cx="192" cy="80" r="4" fill="#5b6572"/>
+<circle cx="220" cy="80" r="13" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<circle cx="220" cy="80" r="4" fill="#5b6572"/>
+<line x1="248" y1="66" x2="306" y2="66" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="306,66 298,69.6 298,62.4" fill="#111111"/>
+<circle cx="350" cy="66" r="33" fill="#f3f5f7" stroke="#97a1ae" stroke-width="5"/>
+<circle cx="350" cy="66" r="30" fill="none" stroke="#111111" stroke-width="1.3"/>
+<circle cx="350" cy="66" r="7" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="350" cy="66" r="2.45" fill="#111111"/>
+<path d="M 350 134 C 348.33 137.67 361.67 151.67 340 156 C 318.33 160.33 258.33 159.33 220 160 C 181.67 160.67 131.33 158 110 160 C 88.67 162 95 170 92 172" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="92,172 96.66,164.57 100.65,170.56" fill="#111111"/>
+<circle cx="90" cy="216" r="38" fill="#f3f5f7" stroke="#97a1ae" stroke-width="5"/>
+<circle cx="90" cy="216" r="35" fill="none" stroke="#111111" stroke-width="1.3"/>
+<path d="M 75 201 C 75.5 198.17 80 193.83 83 193 C 86 192.17 89.83 195.67 93 196 C 96.17 196.33 101 193 102 195 C 103 197 100.83 205.17 99 208 C 97.17 210.83 94.17 211.67 91 212 C 87.83 212.33 82.67 211.83 80 210 C 77.33 208.17 74.5 203.83 75 201 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 68 236 C 68 233.67 75.33 230.17 80 229 C 84.67 227.83 91 227.83 96 229 C 101 230.17 110 233.67 110 236 C 110 238.33 101 241.83 96 243 C 91 244.17 84.67 244.17 80 243 C 75.33 241.83 68 238.33 68 236 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="89" cy="236" r="4" fill="#5b6572"/>
+<line x1="146" y1="200" x2="114" y2="214" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="114" cy="214" r="1.7" fill="#111111"/>
+<line x1="146" y1="236" x2="101" y2="236" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="101" cy="236" r="1.7" fill="#111111"/>
+<line x1="240" y1="218" x2="292" y2="218" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="292,218 284,221.6 284,214.4" fill="#111111"/>
+<circle cx="342" cy="216" r="38" fill="#f3f5f7" stroke="#97a1ae" stroke-width="5"/>
+<circle cx="342" cy="216" r="35" fill="none" stroke="#111111" stroke-width="1.3"/>
+<path d="M 327 199 C 327.5 196.17 332 191.83 335 191 C 338 190.17 341.83 193.67 345 194 C 348.17 194.33 353 191 354 193 C 355 195 352.83 203.17 351 206 C 349.17 208.83 346.17 209.67 343 210 C 339.83 210.33 334.67 209.83 332 208 C 329.33 206.17 326.5 201.83 327 199 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 337.96 236.88 C 337.59 237.72 336.61 238.42 335.38 238.74 C 334.14 239.06 332.31 239.08 330.54 238.79 C 328.78 238.51 326.59 237.84 324.76 237.02 C 322.94 236.21 320.98 235.03 319.58 233.91 C 318.19 232.79 316.98 231.42 316.39 230.29 C 315.8 229.15 315.66 227.96 316.04 227.12 C 316.41 226.28 317.39 225.58 318.62 225.26 C 319.86 224.94 321.69 224.92 323.46 225.21 C 325.22 225.49 327.41 226.16 329.24 226.98 C 331.06 227.79 333.02 228.97 334.42 230.09 C 335.81 231.21 337.02 232.58 337.61 233.71 C 338.2 234.85 338.34 236.04 337.96 236.88 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="327" cy="232" r="3" fill="#5b6572"/>
+<path d="M 367.96 227.12 C 368.34 227.96 368.2 229.15 367.61 230.29 C 367.02 231.42 365.81 232.79 364.42 233.91 C 363.02 235.03 361.06 236.21 359.24 237.02 C 357.41 237.84 355.22 238.51 353.46 238.79 C 351.69 239.08 349.86 239.06 348.62 238.74 C 347.39 238.42 346.41 237.72 346.04 236.88 C 345.66 236.04 345.8 234.85 346.39 233.71 C 346.98 232.58 348.19 231.21 349.58 230.09 C 350.98 228.97 352.94 227.79 354.76 226.98 C 356.59 226.16 358.78 225.49 360.54 225.21 C 362.31 224.92 364.14 224.94 365.38 225.26 C 366.61 225.58 367.59 226.28 367.96 227.12 Z" fill="#ffffff" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="357" cy="232" r="3" fill="#5b6572"/>
+<text x="61" y="124" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pollen (microspore)</text>
+<text x="61" y="138.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">mother cell (2n)</text>
+<text x="132" y="58" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Meiosis</text>
+<text x="206" y="124" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Microspore</text>
+<text x="206" y="138.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">tetrad (n)</text>
+<text x="277" y="58" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">separate</text>
+<text x="350" y="124" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Microspore (n)</text>
+<text x="226" y="154" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Mitosis</text>
+<text x="150" y="204.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Vegetative cell</text>
+<text x="150" y="233" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Generative</text>
+<text x="150" y="248" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">cell</text>
+<text x="90" y="280" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Two-celled</text>
+<text x="90" y="294.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">pollen grain</text>
+<text x="222" y="280" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Generative cell</text>
+<text x="222" y="294.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">divides</text>
+<text x="342" y="280" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Three-celled pollen</text>
+<text x="342" y="294.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">grain (two male</text>
+<text x="342" y="309" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">gametes)</text>
+</svg>
