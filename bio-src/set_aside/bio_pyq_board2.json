@@ -1,0 +1,68 @@
+[
+ {
+  "id": "C12B-PYQ-2023-57-5-1-04",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q4",
+  "chapter": "Chapter-5: Molecular Basis of Inheritance",
+  "subtopic": "Genetic code and mutations",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Given below is a sequence of bases in mRNA of a bacterial cell. Identify the amino acid that would be incorporated at codon position 3 and codon position 5 during the process of its translation.\n3′ AUCAGGUUUGUGAUGGUACGA 5′",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a strand written in the 3′ to 5′ direction and translates it",
+  "options": [
+   "Phenylalanine, Methionine",
+   "Cysteine, Glycine",
+   "Alanine, Proline",
+   "Serine, Valine"
+  ],
+  "answer": "A",
+  "finalAnswer": "Phenylalanine, Methionine",
+  "solutionSteps": [
+   "[1 mark] Taking the codons from the left as printed, AUC AGG UUU GUG AUG: position 3 is UUU (phenylalanine) and position 5 is AUG (methionine). (authored)"
+  ],
+  "keyNote": "Official CBSE key differs: the scheme says no correct option is available and awards the mark for attempting; (A) is stored as the answer obtained by reading left to right",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "The mRNA is printed 3′ to 5′. Read 5′ to 3′ (AGC AUG GUA GUG UUU GGA CUA) no option is correct, with or without starting at AUG.",
+  "reason": "no option is correct when the sequence is read 5′ to 3′"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-1-10",
+  "source": "board",
+  "session": "2023",
+  "qNo": "Q10",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in food processing",
+  "inSyllabus2026_27": true,
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "Identify the fungus that ripens the famous ‘Roquefort’ cheese :",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
+  "options": [
+   "Saccharomyces cerevisiae",
+   "Propionibacterium sharmanii",
+   "Monascus purpureus",
+   "Penicillium notatum"
+  ],
+  "answer": "D",
+  "finalAnswer": "Penicillium notatum",
+  "solutionSteps": [
+   "[1 mark] Roquefort cheese is ripened by growing a specific fungus on it, a Penicillium (P. roqueforti); (D) is the only Penicillium listed. (authored)"
+  ],
+  "keyNote": "Official CBSE key differs: the scheme prints no answer (the mark is to be awarded if attempted)",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "The fungus of Roquefort cheese is Penicillium roqueforti, which is not among the options; no option is strictly correct.",
+  "reason": "no correct option: Penicillium roqueforti is missing"
+ }
+]

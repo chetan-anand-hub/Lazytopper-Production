@@ -69,8 +69,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "Identify the option that gives the correct type of evolution exhibited by the two animals shown, living in the same habitat in Australia.",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a picture of two animals from the same habitat",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "options": [
    "Convergent Evolution",
    "Disruptive Selection",
@@ -257,38 +257,6 @@
   "solutionSteps": [
    "[1 mark] The female Anopheles only takes a blood meal for its eggs and is not considered a parasite. (authored)"
   ]
- },
- {
-  "id": "C12B-PYQ-2023-57-3-1-10",
-  "source": "board",
-  "session": "2023",
-  "qNo": "Q10",
-  "chapter": "Chapter-8: Microbes in Human Welfare",
-  "subtopic": "Microbes in food processing",
-  "inSyllabus2026_27": true,
-  "section": "A",
-  "marks": 1,
-  "format": "MCQ",
-  "difficulty": "Medium",
-  "bloomSkill": "Remembering",
-  "questionText": "Identify the fungus that ripens the famous ‘Roquefort’ cheese :",
-  "isCompetencyBased": false,
-  "competencyReason": "Recall of NCERT textbook content",
-  "options": [
-   "Saccharomyces cerevisiae",
-   "Propionibacterium sharmanii",
-   "Monascus purpureus",
-   "Penicillium notatum"
-  ],
-  "answer": "D",
-  "finalAnswer": "Penicillium notatum",
-  "solutionSteps": [
-   "[1 mark] Roquefort cheese is ripened by growing a specific fungus on it, a Penicillium (P. roqueforti); (D) is the only Penicillium listed. (authored)"
-  ],
-  "keyNote": "Official CBSE key differs: the scheme prints no answer (the mark is to be awarded if attempted)",
-  "pinEligible": false,
-  "pinNote": "key-doubtful",
-  "notes": "The fungus of Roquefort cheese is Penicillium roqueforti, which is not among the options; no option is strictly correct."
  },
  {
   "id": "C12B-PYQ-2023-57-3-1-11",
@@ -698,8 +666,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Given below is a diagrammatic sectional view of a seminiferous tubule. State the developmental process of :\n(a) (i) ‘b’ from ‘a’.\n(ii) ‘e’ from ‘d’.\n(iii) ‘d’ from ‘b’.\n(b) Identify ‘a’, ‘b’ and ‘c’.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a section of a seminiferous tubule",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Meiosis I; spermiogenesis; meiosis II; a primary spermatocyte, b secondary spermatocyte, c Sertoli cell",
   "solutionSteps": [
    "[½ mark] (a)(i) ‘b’ (secondary spermatocytes) is formed from ‘a’ (primary spermatocytes) by the first meiotic division.",
@@ -751,8 +719,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "(a) Name the category of drugs represented by the chemical structure given above.\n(b) If the methyl group is substituted by acetyl group we get a bitter crystalline compound. Name the compound.\n(c) Name the natural source of these compounds.\n(d) State the harmful effects of this class of drugs on the human body.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies a drug class from its chemical structure",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Opioid; diacetylmorphine (heroin, smack); Papaver somniferum; depressant that slows body functions",
   "solutionSteps": [
    "[½ mark] (a) Opioids (the structure is morphine).",
@@ -781,9 +749,9 @@
   "questionText": "(a) Write the scientific name of the nematode that infests the tobacco plants and the part that it infests.\n(b) How is Agrobacterium used to protect tobacco plant from this attack ?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
-  "finalAnswer": "Meloidogyne incognita, roots; RNAi silences the nematode mRNA",
+  "finalAnswer": "Meloidegyne incognitia, roots; RNAi silences the nematode mRNA",
   "solutionSteps": [
-   "[½ mark] (a) Meloidogyne incognita.",
+   "[½ mark] (a) Meloidegyne incognitia.",
    "[½ mark] (a) It infests the roots.",
    "[½ mark] (b) Using Agrobacterium as vector, nematode-specific genes are introduced into the host plant.",
    "[½ mark] (b) The introduced DNA produces both sense and anti-sense RNA in the host cells.",
@@ -859,8 +827,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "The diagram shows the life cycle of a pathogenic protozoan.\n(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.\n(ii) Write the changes the parasite undergoes in the liver.\n(iii) Write the changes the parasite undergoes when it enters the RBC.\n(iv) (a) Trace the changes the parasite undergoes when the host ‘X’ takes its blood meal from infected host ‘Y’.\nOR\n(iv) (b) At which stage during the life cycle of the pathogen does the host ‘Y’ experience the symptoms of the disease ? Name the disease and the toxic substance responsible for these symptoms.",
-  "isCompetencyBased": true,
-  "competencyReason": "Traces a parasite life cycle from a diagram",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Sporozoites; asexual multiplication in liver and RBCs, then gametocytes; (a) fertilisation in mosquito to sporozoites OR (b) RBC rupture, malaria, haemozoin",
   "solutionSteps": [
    "[1 mark] (i) Sporozoites.",
@@ -1002,8 +970,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Given below is a diagrammatic representation of a human ovum.\n(i) Identify the parts ‘a’, ‘b’ and ‘c’.\n(ii) This ovum is released from the ovary with incomplete meiotic division. When, where and how is the meiotic division completed ?\n(iii) How does an ovum ensure the entry of a single sperm during fertilisation ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a diagram of a human ovum",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "a corona radiata, b zona pellucida, c nucleus; meiosis II completes on sperm entry in the fallopian tube; zona pellucida changes block polyspermy",
   "solutionSteps": [
    "[½ mark] (i) a: cells of the corona radiata.",

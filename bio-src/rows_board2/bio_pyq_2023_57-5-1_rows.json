@@ -88,38 +88,6 @@
   "notes": "NCERT: B cells make antibodies with the help of T helper cells, so (B) is the textbook answer; (D) is at best an indirect consequence."
  },
  {
-  "id": "C12B-PYQ-2023-57-5-1-04",
-  "source": "board",
-  "session": "2023",
-  "qNo": "Q4",
-  "chapter": "Chapter-5: Molecular Basis of Inheritance",
-  "subtopic": "Genetic code and mutations",
-  "inSyllabus2026_27": true,
-  "section": "A",
-  "marks": 1,
-  "format": "MCQ",
-  "difficulty": "Hard",
-  "bloomSkill": "Applying",
-  "questionText": "Given below is a sequence of bases in mRNA of a bacterial cell. Identify the amino acid that would be incorporated at codon position 3 and codon position 5 during the process of its translation.\n3′ AUCAGGUUUGUGAUGGUACGA 5′",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a strand written in the 3′ to 5′ direction and translates it",
-  "options": [
-   "Phenylalanine, Methionine",
-   "Cysteine, Glycine",
-   "Alanine, Proline",
-   "Serine, Valine"
-  ],
-  "answer": "A",
-  "finalAnswer": "Phenylalanine, Methionine",
-  "solutionSteps": [
-   "[1 mark] Taking the codons from the left as printed, AUC AGG UUU GUG AUG: position 3 is UUU (phenylalanine) and position 5 is AUG (methionine). (authored)"
-  ],
-  "keyNote": "Official CBSE key differs: the scheme says no correct option is available and awards the mark for attempting; (A) is stored as the answer obtained by reading left to right",
-  "pinEligible": false,
-  "pinNote": "key-doubtful",
-  "notes": "The mRNA is printed 3′ to 5′. Read 5′ to 3′ (AGC AUG GUA GUG UUU GGA CUA) no option is correct, with or without starting at AUG."
- },
- {
   "id": "C12B-PYQ-2023-57-5-1-05",
   "source": "board",
   "session": "2023",
@@ -333,8 +301,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Select the option that shows the correctly identified ‘U’, ‘X’, ‘Y’ and ‘Z’ in a developing dicot embryo.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies the parts of a developing embryo",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "options": [
    "X – Plumule (2n), Y – Suspensor (n), Z – Cotyledon (2n), U – Radicle (2n).",
    "X – Plumule (2n), Y – Suspensor (2n), Z – Radicle (2n), U – Cotyledon (2n).",
@@ -504,8 +472,8 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Calotropis defends itself with poisonous cardiac glycosides",
   "solutionSteps": [
-   "[1 mark] Calotropis produces highly poisonous cardiac glycosides.",
-   "[1 mark] This chemical defence against grazing keeps cattle and goats away from it. (authored)"
+   "[1 mark] Calotropis produces highly poisonous substances.",
+   "[1 mark] These are cardiac glycosides, a chemical defence that keeps cattle and goats from browsing the plant."
   ]
  },
  {
@@ -1012,7 +980,7 @@
   "solutionSteps": [
    "[½ mark] (i)(I) E: the genus, Escherichia.",
    "[½ mark] (i)(I) co: the species, coli.",
-   "[½ mark] (i)(I) R: the strain (RY13).",
+   "[½ mark] (i)(I) R: the strain (RY13). (authored)",
    "[½ mark] (i)(I) I: the order in which the enzyme was isolated from that strain.",
    "[½ mark] (i)(II) Recognition site: 5′ GAATTC 3′ paired with 3′ CTTAAG 5′.",
    "[½ mark] (i)(II) Cleavage between G and A on each strand.",

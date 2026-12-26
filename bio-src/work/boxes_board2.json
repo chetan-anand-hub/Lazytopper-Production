@@ -831,6 +831,22 @@
   "reviewed": true,
   "note": "crop reviewed by eye (BIO-EXTRACT-4)"
  },
+ "C12B-PYQ-2024-57-5-1-18": {
+  "pdf": "2024_57-5-1.pdf",
+  "figures": [
+   {
+    "page": 13,
+    "bbox": [
+     67.0,
+     533.0,
+     196.0,
+     586.0
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "the two printed strands with the cut arrows; crop seen by the coordinator"
+ },
  "C12B-PYQ-2024-57-5-1-19": {
   "pdf": "2024_57-5-1.pdf",
   "figures": [
@@ -853,7 +869,7 @@
    {
     "page": 19,
     "bbox": [
-     99.8,
+     95.8,
      180.8,
      447.0,
      497.6

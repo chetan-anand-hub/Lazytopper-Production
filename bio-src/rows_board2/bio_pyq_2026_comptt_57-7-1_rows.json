@@ -826,8 +826,8 @@
    "[1 mark] (a) Only males (5, 10, 12) are affected, born to unaffected mothers: a male has one X, so a defective X from a carrier mother expresses itself.",
    "[1 mark] (b) (i) Her father must be haemophilic (XʰY) and her mother at least a carrier (XʰX), and such males are often unviable in later life.",
    "[1 mark] (b) (ii) The defect is on the X chromosome and a father passes only the Y to his sons.",
-   "[½ mark] (c) (i) Individual 2: XXʰ. OR (ii) It is due to a mutation in a single gene.",
-   "[½ mark] (c) (i) Individual 5: XʰY. OR (ii) It is inherited following Mendel’s principles."
+   "[½ mark] (c) (i) Individual 2: XXʰ. OR (ii) It is caused by an alteration (mutation)",
+   "[½ mark] (c) (i) Individual 5: XʰY. OR (ii) of a single gene."
   ],
   "figure": "pedigree chart. First generation: male 1 married to female 2, both unaffected. Their children: female 4 (married to unaffected male 3), affected male 5, unaffected male 6, female 7 (married to unaffected male 8). Children of 3 and 4: unaffected male 9, affected male 10. Children of 7 and 8: unaffected female 11, affected male 12, unaffected female 13",
   "figurePage": 17
@@ -880,7 +880,7 @@
   "solutionSteps": [
    "[5 marks] Diagram: flow chart Hypothalamus → GnRH → anterior pituitary → LH and FSH; LH → Leydig cells → testosterone → spermatogenesis; FSH → Sertoli cells → factors → spermiogenesis (½ for each of ten points)."
   ],
-  "solutionFigure": "Flow chart of the hormonal control of spermatogenesis (NCERT Class 12 Biology, Ch 2 Human Reproduction)."
+  "solutionFigure": "Flow chart, not an NCERT figure (built from the NCERT Class 12 Biology, Ch 2 Human Reproduction text on spermatogenesis): Hypothalamus → GnRH → anterior pituitary → LH and FSH; LH → Leydig cells → testosterone → spermatogenesis; FSH → Sertoli cells → factors → spermiogenesis."
  },
  {
   "id": "C12B-PYQ-2026-COMPTT-57-7-1-31B",

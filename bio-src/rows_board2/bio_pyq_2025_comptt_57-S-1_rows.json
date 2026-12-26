@@ -41,8 +41,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Identify the various parts, ‘a’, ‘b’ and ‘c’, in the given diagram of ovule :",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies parts of an ovule from a diagram",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "options": [
    "a – Embryo sac, b – Inner integuments, c – Outer integuments",
    "a – Inner integuments, b – Nucellus, c – Chalazal end",
@@ -183,8 +183,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "Identify the material that helps in the precipitation of purified DNA during the process of isolation of DNA as shown in the given diagram.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a photograph of DNA spooling",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "options": [
    "Protease",
    "Lysozyme",
@@ -515,8 +515,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Given below is a transverse sectional view of an apple. Label the following parts (i) and (ii) and write down their functions.",
-  "isCompetencyBased": true,
-  "competencyReason": "Labels a transverse section of an apple",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "(i) endocarp, protects seed; (ii) thalamus, edible part",
   "solutionSteps": [
    "[½ mark] (i) Endocarp.",
@@ -564,8 +564,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Observe the diagram given below and answer the following questions.\n(i) Name the molecule ‘X’ synthesized by ‘i’ gene.\n(ii) Which one of the structural genes codes for β-galactosidase ?\n(iii) When will the transcription of this gene stop ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a diagram of the lac operon",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Repressor; z gene; stops when lactose is absent",
   "solutionSteps": [
    "[½ mark] (i) X is the repressor.",
@@ -589,8 +589,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Given below is the diagram representing the observation made for separating DNA fragments by gel electrophoresis. Observe the illustration and answer the questions that follow :\n(a) DNA fragments move in the direction A→B. Explain.\n(b) Name the matrix used and its role in gel electrophoresis.\n(c) Mention how the separated fragments can be visualized for further technical use.",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a gel electrophoresis illustration",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Negative DNA moves to the anode; agarose sieves by size; ethidium bromide with UV",
   "solutionSteps": [
    "[½ mark] (a) DNA is negatively charged, so from the A end it moves towards the positive electrode (anode) at B.",
@@ -625,7 +625,7 @@
    "[½ mark] (ii) No, the pyramid of energy is always upright.",
    "[½ mark] (ii) Some energy is always lost as heat on moving from one trophic level to the next."
   ],
-  "solutionFigure": "Inverted pyramid of numbers (NCERT Class 12 Biology, Ch 12 Ecosystem): tree at the base, many insects above it."
+  "solutionFigure": "Inverted pyramid of numbers, not an NCERT figure (NCERT Class 12 Biology, Ch 12 Ecosystem only asks about it in the text): one tree (PP) as the narrow lower bar, many insects (PC) as the wide upper bar."
  },
  {
   "id": "C12B-PYQ-2025-COMPTT-57-S-1-21B",
@@ -641,8 +641,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "(i) What could be the reason for the fast rate of decomposition in the tropics ?\n(ii) Identify ‘x’ and ‘y’ in the figure given below representing proportionate number of major vertebrate taxa.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a pie chart of vertebrate taxa",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Warm, moist conditions; x mammals, y amphibians",
   "solutionSteps": [
    "[1 mark] (i) A warm and moist environment favours decomposition.",
@@ -927,8 +927,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Study the diagram of a typical biogas plant and answer the following questions :\n(i) Identify ‘x’ and ‘y’.\n(ii) Write three components of biogas. Name one microorganism which is involved in biogas production.\n(iii) Name two institutes which developed the technology of biogas production in India.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a diagram of a biogas plant",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "x sludge tank, y gas holder; CH₄, CO₂, H₂; Methanobacterium; IARI and KVIC",
   "solutionSteps": [
    "[½ mark] (i) x: sludge tank.",
@@ -997,7 +997,7 @@
    "[1 mark] (ii) Diagram: clover leaf tRNA with tyrosine attached at the 3′ amino acid acceptor end and the 5′ end shown.",
    "[1 mark] Labels: anticodon 3′-AUG-5′ at the anticodon loop, paired with codon 5′-UAC-3′ on mRNA."
   ],
-  "solutionFigure": "Clover leaf tRNA (NCERT Class 12 Biology, Ch 5): amino acid acceptor end with Tyr, 5′ end, anticodon loop with AUG read 3′ to 5′, mRNA codon UAC."
+  "solutionFigure": "tRNA - the adapter molecule (NCERT Class 12 Biology, Ch 5), drawn as a clover leaf: amino acid acceptor end with Tyr, 5′ end, anticodon loop with AUG read 3′ to 5′, mRNA codon UAC."
  },
  {
   "id": "C12B-PYQ-2025-COMPTT-57-S-1-33",

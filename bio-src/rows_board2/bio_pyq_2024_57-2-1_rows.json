@@ -716,8 +716,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "The picture given below shows :\n(a) Roots of a typical control tobacco crop plant (infected).\n(b) Transgenic tobacco plant showing healthy roots even after deliberate infection by nematode.\nExplain how this transformation was achieved in the tobacco plant.",
-  "isCompetencyBased": true,
-  "competencyReason": "Explains RNAi protection from a photograph of roots",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Agrobacterium-delivered nematode genes make dsRNA; RNAi silences the parasite's mRNA",
   "solutionSteps": [
    "[½ mark] Nematode-specific genes were introduced into the host plant using Agrobacterium vectors.",
@@ -744,8 +744,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Given below is a pie chart representing global diversity of vertebrates.\n(a) Redraw the pie chart identifying the groups ‘A’, ‘B’, ‘C’ and ‘D’ in their respective positions.\n(b) Mention two examples of recently extinct animals.",
-  "isCompetencyBased": true,
-  "competencyReason": "Completes a pie chart of vertebrate diversity",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "A mammals, B birds, C reptiles, D amphibians; e.g. dodo and quagga",
   "solutionSteps": [
    "[2 marks] (a) Diagram: pie chart redrawn with A mammals, B birds, C reptiles, D amphibians beside fishes (½ each).",
@@ -754,7 +754,7 @@
   ],
   "figure": "pie chart of global diversity of vertebrates with one half labelled Fishes and four smaller sectors labelled A, B, C and D",
   "figurePage": 15,
-  "solutionFigure": "Pie chart of global biodiversity of vertebrates (NCERT Class 12 Biology, Ch 13 Biodiversity and Conservation): Mammals, Birds, Reptiles, Amphibians and Fishes, fishes the largest."
+  "solutionFigure": "Representing global biodiversity: proportionate number of species of major taxa, vertebrates pie (NCERT Class 12 Biology, Ch 13 Biodiversity and Conservation): Mammals, Birds, Reptiles, Amphibians and Fishes, fishes the largest."
  },
  {
   "id": "C12B-PYQ-2024-57-2-1-28",
@@ -824,7 +824,7 @@
   "finalAnswer": "Macrophages, where the virus replicates; ELISA; antiretroviral drugs; safe blood and needles (or loss of helper T cells lets other infections kill)",
   "solutionSteps": [
    "[½ mark] (a) Macrophages.",
-   "[½ mark] (a) The virus replicates inside: its RNA genome is copied to viral DNA, incorporated into host DNA and directs production of virus particles.",
+   "[½ mark] (a) The virus replicates inside: its RNA genome is copied to viral DNA, incorporated into host DNA and directs production of virus particles. (authored)",
    "[½ mark] (b) Enzyme-linked immunosorbent assay (ELISA) / polymerase chain reaction (PCR).",
    "[½ mark] (b) Antiretroviral drugs, which are only partially effective as they only prolong the life of the patient.",
    "[2 marks] (c) Any two (1 mark each): making blood in blood banks HIV safe / only disposable needles and syringes in hospitals / free distribution of condoms / controlling drug abuse / advocating safe sex / regular check-ups for HIV in susceptible populations. OR (c) There is a drastic reduction of helper T-lymphocytes that fight infections; the person becomes immune-deficient and cannot protect himself from other bacterial, viral, fungal or parasitic infections."

@@ -211,8 +211,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "Identify the correct labellings in the figure of a fertilised embryo sac of an angiosperm given below :",
-  "isCompetencyBased": true,
-  "competencyReason": "Labels the parts of a fertilised embryo sac from a figure",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "options": [
    "A – zygote, B – degenerating synergids, C – degenerating antipodals, D – PEN",
    "A – degenerating synergids, B – zygote, C – PEN, D – degenerating antipodals",
@@ -430,8 +430,8 @@
   "source": "board",
   "session": "2024",
   "qNo": "Q16",
-  "chapter": "Chapter-12: Ecosystem",
-  "subtopic": "Ecosystem patterns and components",
+  "chapter": "Chapter-13: Biodiversity and its Conservation",
+  "subtopic": "Importance of biodiversity",
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
@@ -451,8 +451,7 @@
   "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
   "solutionSteps": [
    "[1 mark] Both are true: less year-to-year variation in total biomass is what makes species-rich communities more stable (Tilman). (authored)"
-  ],
-  "notes": "Tilman's work is in the Biodiversity chapter; filed here under community structure."
+  ]
  },
  {
   "id": "C12B-PYQ-2024-57-5-1-17",
@@ -519,7 +518,9 @@
    "[½ mark] (a) Palindromic nucleotide sequences.",
    "[½ mark] (b) The sites at which EcoRI cuts the two strands of DNA.",
    "[½ mark] (b) The cuts give rise to ‘sticky ends’."
-  ]
+  ],
+  "figure": "the two DNA strands with one arrow on each strand marking a cut site",
+  "figurePage": 13
  },
  {
   "id": "C12B-PYQ-2024-57-5-1-19",
@@ -733,7 +734,7 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "High energy cost, so a fork; polymerase works 5′→3′, so one strand is continuous and the other discontinuous",
   "solutionSteps": [
-   "[1 mark] (a) Replication is energetically very expensive (needs much energy), and the long strands cannot be separated along the entire length at once.",
+   "[1 mark] (a) Replication is energetically very expensive (needs much energy), and the long strands cannot be separated along the entire length at once. (authored)",
    "[½ mark] (b) DNA-dependent DNA polymerase polymerises only in the 5′ → 3′ direction.",
    "[½ mark] (b) On the template with 3′ → 5′ polarity replication is continuous.",
    "[½ mark] (b) On the template with 5′ → 3′ polarity it is discontinuous.",

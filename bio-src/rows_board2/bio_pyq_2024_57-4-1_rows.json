@@ -41,8 +41,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "Select the option that gives the correct identification of ovum, morula and blastocyst in a human female reproduction system as shown in the following diagram :",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies stages on a diagram of the female tract",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "options": [
    "Ovum – B, Morula – D, Blastocyst – F",
    "Ovum – A, Morula – B, Blastocyst – G",
@@ -82,7 +82,7 @@
   "answer": "C",
   "finalAnswer": "A – III, B – I, C – IV, D – II",
   "solutionSteps": [
-   "[1 mark] The pill inhibits ovulation, the condom keeps sperm from the cervix, vasectomy leaves semen without sperm and the Copper-T (as keyed) prevents implantation. (authored)"
+   "[1 mark] The pill inhibits ovulation, the condom keeps sperm from the cervix and vasectomy leaves semen without sperm, which leaves the Copper-T with preventing implantation. (authored)"
   ]
  },
  {
@@ -157,8 +157,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Study the following diagram of Transverse Section of a young anther of an angiosperm :\nSelect the option where parts ‘A’, ‘B’ and ‘C’ are correctly identified.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies parts on a section of an anther",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "options": [
    "A – Connective, B – Endothecium, C – Pollen grain.",
    "A – Endothecium, B – Connective, C – Pollen grain.",
@@ -215,8 +215,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "Which of the options has correct identification of ‘P’, ‘Q’ and ‘R’ in the illustration of ‘Central Dogma’ given below ?",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads an illustration of the central dogma",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "options": [
    "P – Replication, Q – rRNA, R – Transcription",
    "P – Translation, Q – mRNA, R – Transcription",
@@ -455,7 +455,7 @@
   "answer": "B",
   "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
   "solutionSteps": [
-   "[1 mark] A is true; R, as keyed, is true but does not explain the inverted pyramid, which is due to the small standing biomass of fast-multiplying phytoplankton. (authored)"
+   "[1 mark] A is true; R is taken as true in the official key but does not explain the inverted pyramid, which is due to the small standing biomass of fast-multiplying phytoplankton. (authored)"
   ],
   "pinEligible": false,
   "pinNote": "key-doubtful",
@@ -530,7 +530,7 @@
    "[½ mark] (a) Pancreas of slaughtered cattle or pigs.",
    "[½ mark] (a) Insulin from an animal source may cause allergy or other reactions to the foreign protein.",
    "[½ mark] (b) In humans insulin is made as a prohormone with an extra C-peptide, which must be removed before it works.",
-   "[½ mark] (b) The C-peptide is absent in the Eli Lilly insulin (A and B chains made separately and joined)."
+   "[½ mark] (b) The C-peptide is absent in the Eli Lilly insulin (A and B chains made separately and joined). (authored)"
   ]
  },
  {
@@ -623,7 +623,7 @@
    "[2 marks] Diagram: male gametophyte with any four of vegetative cell, generative cell, exine, intine and germ pore labelled (½ each).",
    "[1 mark] Functions of any two (½ each): vegetative cell has abundant food reserve for pollen germination / generative cell divides to give male gametes / exine protects / intine is involved in forming the pollen tube / germ pore is where the pollen tube emerges."
   ],
-  "solutionFigure": "Mature 2-celled pollen grain (NCERT Class 12 Biology, Ch 1, mature pollen grain): exine, intine, germ pore, vegetative cell, generative cell, nuclei, vacuoles."
+  "solutionFigure": "Stages of a microspore maturing into a pollen grain, last stage (NCERT Class 12 Biology, Ch 1): exine, intine, germ pore, vegetative cell, generative cell, nuclei, vacuoles."
  },
  {
   "id": "C12B-PYQ-2024-57-4-1-23",
@@ -665,8 +665,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "(a) Whose skulls ‘A’, ‘B’, and ‘C’ are shown below ? Which of the two are more similar to each other ?\n(b) Name the (i) ape like (ii) man like primates that existed 1.5 million years ago.",
-  "isCompetencyBased": true,
-  "competencyReason": "Compares drawings of three skulls",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "A adult human, B baby chimpanzee, C adult chimpanzee; A and B; Dryopithecus, Ramapithecus",
   "solutionSteps": [
    "[½ mark] (a) A: modern (adult) human.",
@@ -696,8 +696,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "(i) Name the group of drugs whose skeletal molecule is shown below :\n(ii) How are such drugs consumed ?\n(iii) Name the human body organ affected by the consumption of these drugs.",
-  "isCompetencyBased": true,
-  "competencyReason": "Recognises a drug group from its skeletal structure",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Cannabinoids; inhaled or swallowed; affect the cardiovascular system",
   "solutionSteps": [
    "[1 mark] (i) Cannabinoids.",
@@ -770,8 +770,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Study the steps shown below, that are carried during a specific technique :\n(a) Identify the steps ‘A’ and ‘D’ in the diagram.\n(b) What does ‘B’ represent ?\n(c) Write what is ‘C’ ? Name its source organism.\n(d) Mention the use of this technique in molecular diagnostics.",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a flow diagram of PCR",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "A denaturation, D extension; B primers; C Taq polymerase from Thermus aquaticus; early disease detection",
   "solutionSteps": [
    "[½ mark] (a) A: denaturation.",
@@ -879,8 +879,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "The given diagram shows the sectional view of a seminiferous tubule of Human testis :\n(i) Name and describe the process depicted in the diagram which results in the development of spermatozoa.\n(ii) Identify the cell where you are seeing a cluster of spermatozoa attached in the diagram. Write the function of the cell.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a section of a seminiferous tubule",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Spermatogenesis: spermatogonia → spermatocytes → spermatids → spermatozoa; Sertoli cells nourish them",
   "solutionSteps": [
    "[½ mark] (i) Spermatogenesis.",
@@ -911,8 +911,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Observe the picture of Commelina plant bearing two types of flowers given above.\n(i) Identify the two types of flowers labelled ‘A’ and ‘B’ in the picture.\n(ii) Compare the two types of flowers with reference to :\n(1) Characteristic feature\n(2) modes of pollination\n(iii) List any two ‘out breeding devices’ in flowering plants. Explain why do plants develop such devices.",
-  "isCompetencyBased": true,
-  "competencyReason": "Compares two flower types from a drawing",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Chasmogamous (open, self or cross) and cleistogamous (closed, self only); devices prevent inbreeding depression",
   "solutionSteps": [
    "[½ mark] (i) A: chasmogamous flower.",
@@ -970,8 +970,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "(i) Why is sickle-cell anaemia, a human blood disorder so named ?\n(ii) Explain the genetic basis that results in the expression of this disorder.\n(iii) Work out a cross to explain how normal parents may have a sickle-cell anaemic child.",
-  "isCompetencyBased": true,
-  "competencyReason": "Works out a cross for sickle-cell anaemia",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Sickle-shaped RBCs; Glu → Val at position 6 (GAG → GUG); two carrier parents can have an HbˢHbˢ child",
   "solutionSteps": [
    "[1 mark] (i) The RBCs of patients take up a sickle shape instead of the biconcave shape.",

@@ -495,7 +495,7 @@
   "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Progestogen (with or without estrogen) blocks ovulation, implantation and sperm entry; longer lasting",
   "solutionSteps": [
-   "[1 mark] Implants release progestogen alone or with estrogen under the skin, which inhibits ovulation and implantation and thickens cervical mucus to stop or slow the entry of sperms.",
+   "[1 mark] Implants release progestogen alone or with estrogen under the skin, which inhibits ovulation and implantation and thickens cervical mucus to stop or slow the entry of sperms. (authored)",
    "[1 mark] Advantage: their effective period is much longer than that of pills."
   ]
  },
@@ -513,8 +513,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "(a) Given below is a representation of the “Central dogma” :\nIdentify ‘A’, ‘B’ and ‘C’ in the above representation.\n(b) What does the Central dogma state in molecular biology ? Write an example where it is not applicable.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a schematic of the central dogma",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Replication, transcription, translation; DNA → RNA → protein, reversed in retroviruses",
   "solutionSteps": [
    "[1 mark] (a) A: replication; B: transcription; C: translation (any two earn the mark).",
@@ -608,8 +608,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "Given below is the diagram showing a part of the reproductive system of a human female.\n(a) Identify ‘Y’ and write its function.\n(b) Identify ‘Z’ and write the events that may occur here.\n(c) Mention the stage at which the process of oogenesis temporarily gets arrested and name the cells thus formed in the ‘X’ of a baby girl at the time of her birth.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies parts on a diagram of the female reproductive system",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Y fimbriae collect the ovum; Z isthmus, cleavage; arrest at prophase I as primary oocytes",
   "solutionSteps": [
    "[½ mark] (a) Y: fimbriae.",
@@ -675,7 +675,7 @@
    "[1 mark] (b) Diagram: charged initiator tRNA with methionine at the 3′ end, anticodon UAC paired with the codon AUG on mRNA (½ anticodon, ½ amino acid).",
    "[1 mark] (c) It recognises the start codon AUG and binds to the mRNA, starting translation."
   ],
-  "solutionFigure": "Charged initiator tRNA (NCERT Class 12 Biology, Ch 5): Met at the 3′ end, 5′ end, anticodon UAC, codon AUG on mRNA."
+  "solutionFigure": "tRNA - the adapter molecule (NCERT Class 12 Biology, Ch 5), drawn as the charged initiator tRNA: Met at the 3′ end, 5′ end, anticodon UAC, codon AUG on mRNA."
  },
  {
   "id": "C12B-PYQ-2024-COMPTT-57-S-1-25",

@@ -41,8 +41,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Identify the region ‘X’, the factor ‘Y’ and the enzyme ‘Z’ involved in the process of transcription in prokaryote as shown in the schematic representation given below.\nRegion ‘X’ | Factor ‘Y’ | Enzyme ‘Z’",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a schematic of prokaryotic transcription",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "options": [
    "Terminator | Sigma (σ) | RNA polymerase",
    "Promoter | Rho (ρ) | RNA polymerase",
@@ -264,8 +264,11 @@
   "answer": "A",
   "finalAnswer": "P-ii, Q-iv, R-iii, S-i",
   "solutionSteps": [
-   "[1 mark] Lippes loop increases phagocytosis of sperms, Multiload 375 (as keyed) makes the cervix hostile, Norplant thickens cervical mucus and Saheli inhibits ovulation. (authored)"
-  ]
+   "[1 mark] Lippes loop increases phagocytosis of sperms, Norplant thickens cervical mucus and Saheli inhibits ovulation, which leaves Multiload 375 with making the cervix hostile to sperms. (authored)"
+  ],
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "NCERT gives \"cervix hostile to sperms\" to hormone-releasing IUDs, not Multiload 375."
  },
  {
   "id": "C12B-PYQ-2023-57-1-1-10",
@@ -477,8 +480,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "The diagram given below shows a developmental stage of human embryo. Answer the following questions with reference to it :\n(a) Identify and name the human embryonic stage shown.\n(b) Mention its exact location in the normal pregnancy of a woman.\n(c) Write one function of each of the two parts labelled ‘X’ and ‘Y’.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies an embryonic stage from a diagram",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Blastocyst in the endometrium; X trophoblast implants, Y inner cell mass forms the embryo",
   "solutionSteps": [
    "[½ mark] (a) Blastocyst.",
@@ -527,8 +530,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "(i) Identify and name the structures ‘A’ and ‘B’ marked in the image given below :\n(ii) State their importance in various biotechnology experiments.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies vectors from drawings",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Plasmid and bacteriophage, both cloning vectors with high copy numbers",
   "solutionSteps": [
    "[½ mark] (i) A: circular DNA / plasmid.",
@@ -985,8 +988,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "Study the diagram given below showing the modes of pollination. Answer the questions that follow.\n(i) The given diagram shows three methods of pollen transfer in plants. What are the technical terms used for pollen transfer methods ‘1’, ‘2’ and ‘3’ ?\n(ii) How do the following plants achieve pollination successfully ?\n(1) Water lily\n(2) Vallisneria\n(iii) Flowering plants have developed many devices to avoid inbreeding depression. Explain one hereditary and one physiological device which helps plants to achieve this target.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a diagram of three modes of pollen transfer",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Autogamy, geitonogamy, xenogamy; water lily by insects or wind, Vallisneria by water; self-incompatibility and asynchrony",
   "solutionSteps": [
    "[½ mark] (i)(1) Autogamy.",
@@ -1016,8 +1019,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Observe the diagram given below showing the menstrual cycle of a normal human female and answer the questions that follow :\nNumbers indicate the days of the menstrual cycle\n(i) What are the suitable technical terms used for the following ?\n(1) Days 1 – 7\n(2) Days 8 – 12\n(3) Days 16 – 28\n(4) Days 13 – 15\n(ii) Explain the role of ovarian and pituitary hormones during the following time periods :\n(1) Days 8 – 12\n(2) Days 13 – 15\n(3) Days 16 – 28",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a day wheel of the menstrual cycle",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "finalAnswer": "Menstrual, follicular, luteal and ovulatory phases; FSH and estrogen, LH surge, progesterone",
   "solutionSteps": [
    "[½ mark] (i)(1) Menstrual phase.",
@@ -1027,7 +1030,7 @@
    "[½ mark] (ii)(1) Pituitary hormones stimulate follicular development.",
    "[½ mark] (ii)(1) Growing follicles secrete estrogen, which causes proliferation of the endometrium.",
    "[½ mark] (ii)(2) The follicles mature into the Graafian follicle and the endometrium thickens.",
-   "[½ mark] (ii)(2) The pituitary hormones (LH surge) rupture the Graafian follicle and release the ovum.",
+   "[½ mark] (ii)(2) The pituitary hormones (LH surge) rupture the Graafian follicle and release the ovum. (authored)",
    "[½ mark] (ii)(3) The corpus luteum secretes progesterone.",
    "[½ mark] (ii)(3) Progesterone maintains the endometrium."
   ],
