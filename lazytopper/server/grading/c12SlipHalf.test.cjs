@@ -146,6 +146,12 @@ test('where the ledger lands another loss on the step, "only ½ is lost" is not 
   assert.equal(/only ½ is lost/.test(s.teacherAnnotation), s.marksDeducted === 0.5);
 });
 
+test('a runaway comment is refused quickly', () => {
+  const t0 = process.hrtime.bigint();
+  for (const ann of ['× 4 + 8' + ' '.repeat(20000) + '!', '× ' + '1 '.repeat(5000) + '!', '× ' + '4 + '.repeat(5000)]) assert.equal(one(S + '\n' + L, ann).marksAwarded, 0);
+  assert.ok(Number(process.hrtime.bigint() - t0) / 1e6 < 2000);
+});
+
 test('slipThenCorrect: one false equality, every later line shown right from it', () => {
   assert.ok(slipThenCorrect(SLIP + '\n' + LENS));
   assert.ok(slipThenCorrect('R = 4 + 8 = 13\nV = 13 * 2 = 26'));
