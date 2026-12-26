@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="438" viewBox="0 0 420 438" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: Steps of DNA fingerprinting</title>
+<desc>Flow chart: isolation of DNA, digestion by restriction endonucleases, separation by electrophoresis, blotting on a nylon or nitrocellulose membrane, hybridisation with a labelled VNTR probe, detection by autoradiography. Beside it, an example band pattern in which each band of the child matches the mother or the father.</desc>
+<rect width="420" height="438" fill="#ffffff"/>
+<path d="M 22 10 H 226 V 35 H 22 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="124" y1="35" x2="124" y2="56" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="124,56 120.4,48 127.6,48" fill="#111111"/>
+<path d="M 22 57 H 226 V 97 H 22 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="124" y1="97" x2="124" y2="118" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="124,118 120.4,110 127.6,110" fill="#111111"/>
+<path d="M 22 119 H 226 V 159 H 22 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="124" y1="159" x2="124" y2="180" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="124,180 120.4,172 127.6,172" fill="#111111"/>
+<path d="M 22 181 H 226 V 221 H 22 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="124" y1="221" x2="124" y2="242" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="124,242 120.4,234 127.6,234" fill="#111111"/>
+<path d="M 22 243 H 226 V 283 H 22 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="124" y1="283" x2="124" y2="304" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="124,304 120.4,296 127.6,296" fill="#111111"/>
+<path d="M 22 305 H 226 V 345 H 22 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 252 92 H 408 V 282 H 252 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 261 122 H 295 V 128 H 261 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 261 158 H 295 V 164 H 261 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 261 214 H 295 V 220 H 261 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 261 252 H 295 V 258 H 261 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 313 122 H 347 V 128 H 313 Z" fill="#111111" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 313 176 H 347 V 182 H 313 Z" fill="#111111" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 313 214 H 347 V 220 H 313 Z" fill="#111111" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 313 238 H 347 V 244 H 313 Z" fill="#111111" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 365 140 H 399 V 146 H 365 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 365 176 H 399 V 182 H 365 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 365 238 H 399 V 244 H 365 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 365 264 H 399 V 270 H 365 Z" fill="#5b6572" stroke="#111111" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="124" y="27.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Isolation of DNA</text>
+<text x="124" y="74.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Digestion by restriction</text>
+<text x="124" y="89.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">endonucleases</text>
+<text x="124" y="136.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Separation of fragments</text>
+<text x="124" y="151.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">by electrophoresis</text>
+<text x="124" y="198.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Blotting on nylon or</text>
+<text x="124" y="213.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">nitrocellulose membrane</text>
+<text x="124" y="260.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Hybridisation with a</text>
+<text x="124" y="275.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">labelled VNTR probe</text>
+<text x="124" y="322.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Detection of the bands</text>
+<text x="124" y="337.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">by autoradiography</text>
+<text x="330" y="34" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Band pattern</text>
+<text x="330" y="49" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(example)</text>
+<text x="278" y="84" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Mother</text>
+<text x="330" y="84" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Child</text>
+<text x="382" y="84" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Father</text>
+<text x="330" y="306" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Each band of the child</text>
+<text x="330" y="320.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">matches a band of the</text>
+<text x="330" y="335" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">mother or the father</text>
+<text x="330" y="366" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">VNTRs differ in number</text>
+<text x="330" y="380.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">of repeats from person</text>
+<text x="330" y="395" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">to person</text>
+</svg>

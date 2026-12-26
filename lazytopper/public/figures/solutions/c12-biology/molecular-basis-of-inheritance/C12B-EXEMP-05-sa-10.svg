@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="440" viewBox="0 0 420 440" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: Griffith's transformation experiment</title>
+<desc>Four injections into mice. S strain, smooth and virulent: the mouse dies. R strain, rough and non-virulent: the mouse lives. Heat-killed S strain: the mouse lives. Heat-killed S strain with live R strain: the mouse dies and living S bacteria are recovered. A transforming principle passed from the S strain to the R strain.</desc>
+<rect width="420" height="440" fill="#ffffff"/>
+<circle cx="35" cy="34" r="13" fill="#e4e7eb" stroke="#555555" stroke-width="1.2"/>
+<circle cx="53" cy="34" r="13" fill="#e4e7eb" stroke="#555555" stroke-width="1.2"/>
+<circle cx="35" cy="34" r="8" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<circle cx="53" cy="34" r="8" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<line x1="158" y1="34" x2="208" y2="34" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="208,34 200,37.6 200,30.4" fill="#111111"/>
+<path d="M 262 32 C 259.33 33 250.33 38.33 246 38 C 241.67 37.67 239.67 30.67 236 30 C 232.33 29.33 226 33.33 224 34" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 260 32 C 260 36.5 262.67 46 268 50 C 273.33 54 284.33 56.17 292 56 C 299.67 55.83 307.33 52.33 314 49 C 320.67 45.67 328 39.5 332 36 C 336 32.5 339.33 30.17 338 28 C 336.67 25.83 331 24 324 23 C 317 22 305.33 22 296 22 C 286.67 22 274 21.33 268 23 C 262 24.67 260 27.5 260 32 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="313" cy="51" r="6.5" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<line x1="276" y1="23" x2="279" y2="16" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="288" y1="23" x2="291" y2="16" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="308" y1="23" x2="311" y2="16" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="318" y1="23" x2="321" y2="16" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="321" y1="39" x2="327" y2="33" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="321" y1="33" x2="327" y2="39" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="8" y1="92" x2="412" y2="92" stroke="#555555" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="42" y1="126" x2="46" y2="126" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="39.95" y1="121.05" x2="42.78" y2="118.22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="35" y1="119" x2="35" y2="115" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="30.05" y1="121.05" x2="27.22" y2="118.22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="28" y1="126" x2="24" y2="126" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="30.05" y1="130.95" x2="27.22" y2="133.78" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="35" y1="133" x2="35" y2="137" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="39.95" y1="130.95" x2="42.78" y2="133.78" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="60" y1="126" x2="64" y2="126" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="57.95" y1="121.05" x2="60.78" y2="118.22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="53" y1="119" x2="53" y2="115" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="48.05" y1="121.05" x2="45.22" y2="118.22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="46" y1="126" x2="42" y2="126" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="48.05" y1="130.95" x2="45.22" y2="133.78" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="53" y1="133" x2="53" y2="137" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="57.95" y1="130.95" x2="60.78" y2="133.78" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<circle cx="35" cy="126" r="8" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<circle cx="53" cy="126" r="8" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<line x1="158" y1="126" x2="208" y2="126" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="208,126 200,129.6 200,122.4" fill="#111111"/>
+<path d="M 262 132 C 259.33 131 250.33 125.67 246 126 C 241.67 126.33 239.67 133.33 236 134 C 232.33 134.67 226 130.67 224 130" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 260 132 C 260 127.5 262.67 118 268 114 C 273.33 110 284.33 107.83 292 108 C 299.67 108.17 307.33 111.67 314 115 C 320.67 118.33 328 124.5 332 128 C 336 131.5 339.33 133.83 338 136 C 336.67 138.17 331 140 324 141 C 317 142 305.33 142 296 142 C 286.67 142 274 142.67 268 141 C 262 139.33 260 136.5 260 132 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="313" cy="113" r="6.5" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<line x1="276" y1="141" x2="279" y2="148" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="288" y1="141" x2="291" y2="148" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="308" y1="141" x2="311" y2="148" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="318" y1="141" x2="321" y2="148" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="324" cy="128" r="2" fill="#111111"/>
+<line x1="8" y1="184" x2="412" y2="184" stroke="#555555" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="35" cy="218" r="13" fill="#e4e7eb" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="53" cy="218" r="13" fill="#e4e7eb" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="35" cy="218" r="8" fill="#ffffff" stroke="#111111" stroke-width="1.3" stroke-dasharray="5 4"/>
+<circle cx="53" cy="218" r="8" fill="#ffffff" stroke="#111111" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="158" y1="218" x2="208" y2="218" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="208,218 200,221.6 200,214.4" fill="#111111"/>
+<path d="M 262 224 C 259.33 223 250.33 217.67 246 218 C 241.67 218.33 239.67 225.33 236 226 C 232.33 226.67 226 222.67 224 222" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 260 224 C 260 219.5 262.67 210 268 206 C 273.33 202 284.33 199.83 292 200 C 299.67 200.17 307.33 203.67 314 207 C 320.67 210.33 328 216.5 332 220 C 336 223.5 339.33 225.83 338 228 C 336.67 230.17 331 232 324 233 C 317 234 305.33 234 296 234 C 286.67 234 274 234.67 268 233 C 262 231.33 260 228.5 260 224 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="313" cy="205" r="6.5" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<line x1="276" y1="233" x2="279" y2="240" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="288" y1="233" x2="291" y2="240" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="308" y1="233" x2="311" y2="240" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="318" y1="233" x2="321" y2="240" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="324" cy="220" r="2" fill="#111111"/>
+<line x1="8" y1="276" x2="412" y2="276" stroke="#555555" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="17" cy="310" r="13" fill="#e4e7eb" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="35" cy="310" r="13" fill="#e4e7eb" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="17" cy="310" r="8" fill="#ffffff" stroke="#111111" stroke-width="1.3" stroke-dasharray="5 4"/>
+<circle cx="35" cy="310" r="8" fill="#ffffff" stroke="#111111" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="70" y1="310" x2="74" y2="310" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="67.95" y1="305.05" x2="70.78" y2="302.22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="63" y1="303" x2="63" y2="299" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="58.05" y1="305.05" x2="55.22" y2="302.22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="56" y1="310" x2="52" y2="310" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="58.05" y1="314.95" x2="55.22" y2="317.78" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="63" y1="317" x2="63" y2="321" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="67.95" y1="314.95" x2="70.78" y2="317.78" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="88" y1="310" x2="92" y2="310" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="85.95" y1="305.05" x2="88.78" y2="302.22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="81" y1="303" x2="81" y2="299" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="76.05" y1="305.05" x2="73.22" y2="302.22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="74" y1="310" x2="70" y2="310" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="76.05" y1="314.95" x2="73.22" y2="317.78" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="81" y1="317" x2="81" y2="321" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="85.95" y1="314.95" x2="88.78" y2="317.78" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<circle cx="63" cy="310" r="8" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<circle cx="81" cy="310" r="8" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<line x1="158" y1="310" x2="208" y2="310" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="208,310 200,313.6 200,306.4" fill="#111111"/>
+<path d="M 262 308 C 259.33 309 250.33 314.33 246 314 C 241.67 313.67 239.67 306.67 236 306 C 232.33 305.33 226 309.33 224 310" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 260 308 C 260 312.5 262.67 322 268 326 C 273.33 330 284.33 332.17 292 332 C 299.67 331.83 307.33 328.33 314 325 C 320.67 321.67 328 315.5 332 312 C 336 308.5 339.33 306.17 338 304 C 336.67 301.83 331 300 324 299 C 317 298 305.33 298 296 298 C 286.67 298 274 297.33 268 299 C 262 300.67 260 303.5 260 308 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="313" cy="327" r="6.5" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<line x1="276" y1="299" x2="279" y2="292" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="288" y1="299" x2="291" y2="292" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="308" y1="299" x2="311" y2="292" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="318" y1="299" x2="321" y2="292" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="321" y1="315" x2="327" y2="309" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="321" y1="309" x2="327" y2="315" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 10 388 H 410 V 432 H 10 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="10" y="66" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">S strain (smooth coat,</text>
+<text x="10" y="80.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">virulent)</text>
+<text x="183" y="26" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">injected</text>
+<text x="346" y="40" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Mouse</text>
+<text x="346" y="55" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">dies</text>
+<text x="10" y="158" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">R strain (rough,</text>
+<text x="10" y="172.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">non-virulent)</text>
+<text x="183" y="118" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">injected</text>
+<text x="346" y="132" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Mouse</text>
+<text x="346" y="147" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">lives</text>
+<text x="10" y="250" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Heat-killed S strain</text>
+<text x="183" y="210" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">injected</text>
+<text x="346" y="224" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Mouse</text>
+<text x="346" y="239" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">lives</text>
+<text x="10" y="342" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Heat-killed S strain</text>
+<text x="10" y="356.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+ live R strain</text>
+<text x="183" y="302" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">injected</text>
+<text x="346" y="316" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Mouse</text>
+<text x="346" y="331" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">dies</text>
+<text x="230" y="350" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">living S bacteria are</text>
+<text x="230" y="364.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">recovered from it</text>
+<text x="210" y="405" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A transforming principle passed from the heat-killed</text>
+<text x="210" y="419.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">S strain to the R strain: transfer of genetic material</text>
+</svg>

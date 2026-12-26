@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="452" viewBox="0 0 420 452" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: The Hershey-Chase experiment</title>
+<desc>Two columns with the steps infection, blending and centrifugation. Phages with radioactive ³⁵S have a labelled protein coat: the radioactivity ends in the supernatant. Phages with radioactive ³²P have labelled DNA: the radioactivity ends in the bacteria.</desc>
+<rect width="420" height="452" fill="#ffffff"/>
+<line x1="210" y1="8" x2="210" y2="400" stroke="#555555" stroke-width="1.1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<polygon points="108,47 119,53 119,66 108,72 97,66 97,53" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<path d="M 108 47 L 119 53 V 66 L 108 72 L 97 66 V 53 Z" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="108" y1="72" x2="108" y2="86" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<polyline points="108,86 100,78 96,90" fill="none" stroke="#111111" stroke-width="2.72" stroke-linejoin="round"/>
+<polyline points="108,86 116,78 120,90" fill="none" stroke="#111111" stroke-width="2.72" stroke-linejoin="round"/>
+<path d="M 103 56 C 104.5 55.67 111.83 53.17 112 54 C 112.17 54.83 103.83 59.5 104 61 C 104.17 62.5 111.5 62.67 113 63" fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="108" y1="94" x2="108" y2="118" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="108,118 104.4,110 111.6,110" fill="#111111"/>
+<polygon points="82,111 93,117 93,130 82,136 71,130 71,117" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<path d="M 82 111 L 93 117 V 130 L 82 136 L 71 130 V 117 Z" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="82" y1="136" x2="82" y2="150" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<polyline points="82,150 74,142 70,154" fill="none" stroke="#111111" stroke-width="2.72" stroke-linejoin="round"/>
+<polyline points="82,150 90,142 94,154" fill="none" stroke="#111111" stroke-width="2.72" stroke-linejoin="round"/>
+<path d="M 46 176 C 46 170.33 43.67 162.33 54 159 C 64.33 155.67 90 156 108 156 C 126 156 151.67 155.67 162 159 C 172.33 162.33 170 170.33 170 176 C 170 181.67 172.33 189.67 162 193 C 151.67 196.33 126 196 108 196 C 90 196 64.33 196.33 54 193 C 43.67 189.67 46 181.67 46 176 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 82 162 C 83 163.67 89 169.33 88 172 C 87 174.67 75.67 176 76 178 C 76.33 180 87.67 183 90 184" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="108" y1="200" x2="108" y2="226" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="108,226 104.4,218 111.6,218" fill="#111111"/>
+<polygon points="28,225 39,231 39,244 28,250 17,244 17,231" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<path d="M 28 225 L 39 231 V 244 L 28 250 L 17 244 V 231 Z" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="28" y1="250" x2="28" y2="264" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<polyline points="28,264 20,256 16,268" fill="none" stroke="#111111" stroke-width="2.72" stroke-linejoin="round"/>
+<polyline points="28,264 36,256 40,268" fill="none" stroke="#111111" stroke-width="2.72" stroke-linejoin="round"/>
+<path d="M 50 250 C 50 244.33 47.67 236.33 58 233 C 68.33 229.67 94 230 112 230 C 130 230 155.67 229.67 166 233 C 176.33 236.33 174 244.33 174 250 C 174 255.67 176.33 263.67 166 267 C 155.67 270.33 130 270 112 270 C 94 270 68.33 270.33 58 267 C 47.67 263.67 50 255.67 50 250 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 94 240 C 95.33 242 102.67 249.67 102 252 C 101.33 254.33 89.67 252.33 90 254 C 90.33 255.67 101.67 260.67 104 262" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="108" y1="274" x2="108" y2="300" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="108,300 104.4,292 111.6,292" fill="#111111"/>
+<path d="M 86 304 V 368 Q 86 390 108 390 Q 130 390 130 368 V 304" fill="#f3f5f7" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 87 368 Q 87 389 108 389 Q 129 389 129 368 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="98" cy="318" r="3.6" fill="#111111"/>
+<circle cx="116" cy="330" r="3.6" fill="#111111"/>
+<circle cx="102" cy="346" r="3.6" fill="#111111"/>
+<polygon points="312,47 323,53 323,66 312,72 301,66 301,53" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<path d="M 312 47 L 323 53 V 66 L 312 72 L 301 66 V 53 Z" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="72" x2="312" y2="86" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polyline points="312,86 304,78 300,90" fill="none" stroke="#111111" stroke-width="0.96" stroke-linejoin="round"/>
+<polyline points="312,86 320,78 324,90" fill="none" stroke="#111111" stroke-width="0.96" stroke-linejoin="round"/>
+<path d="M 307 56 C 308.5 55.67 315.83 53.17 316 54 C 316.17 54.83 307.83 59.5 308 61 C 308.17 62.5 315.5 62.67 317 63" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="94" x2="312" y2="118" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="312,118 308.4,110 315.6,110" fill="#111111"/>
+<polygon points="286,111 297,117 297,130 286,136 275,130 275,117" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<path d="M 286 111 L 297 117 V 130 L 286 136 L 275 130 V 117 Z" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="286" y1="136" x2="286" y2="150" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polyline points="286,150 278,142 274,154" fill="none" stroke="#111111" stroke-width="0.96" stroke-linejoin="round"/>
+<polyline points="286,150 294,142 298,154" fill="none" stroke="#111111" stroke-width="0.96" stroke-linejoin="round"/>
+<path d="M 250 176 C 250 170.33 247.67 162.33 258 159 C 268.33 155.67 294 156 312 156 C 330 156 355.67 155.67 366 159 C 376.33 162.33 374 170.33 374 176 C 374 181.67 376.33 189.67 366 193 C 355.67 196.33 330 196 312 196 C 294 196 268.33 196.33 258 193 C 247.67 189.67 250 181.67 250 176 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 286 162 C 287 163.67 293 169.33 292 172 C 291 174.67 279.67 176 280 178 C 280.33 180 291.67 183 294 184" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="200" x2="312" y2="226" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="312,226 308.4,218 315.6,218" fill="#111111"/>
+<polygon points="392,225 403,231 403,244 392,250 381,244 381,231" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<path d="M 392 225 L 403 231 V 244 L 392 250 L 381 244 V 231 Z" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="392" y1="250" x2="392" y2="264" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polyline points="392,264 384,256 380,268" fill="none" stroke="#111111" stroke-width="0.96" stroke-linejoin="round"/>
+<polyline points="392,264 400,256 404,268" fill="none" stroke="#111111" stroke-width="0.96" stroke-linejoin="round"/>
+<path d="M 246 250 C 246 244.33 243.67 236.33 254 233 C 264.33 229.67 290 230 308 230 C 326 230 351.67 229.67 362 233 C 372.33 236.33 370 244.33 370 250 C 370 255.67 372.33 263.67 362 267 C 351.67 270.33 326 270 308 270 C 290 270 264.33 270.33 254 267 C 243.67 263.67 246 255.67 246 250 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 298 240 C 299.33 242 306.67 249.67 306 252 C 305.33 254.33 293.67 252.33 294 254 C 294.33 255.67 305.67 260.67 308 262" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="274" x2="312" y2="300" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="312,300 308.4,292 315.6,292" fill="#111111"/>
+<path d="M 290 304 V 368 Q 290 390 312 390 Q 334 390 334 368 V 304" fill="#f3f5f7" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 291 368 Q 291 389 312 389 Q 333 389 333 368 Z" fill="#5b6572" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="302" cy="318" r="3.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="320" cy="330" r="3.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="306" cy="346" r="3.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="108" y="18" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Radioactive <tspan dy="-4.5" font-size="9.25">35</tspan><tspan dy="4.5">S:</tspan></text>
+<text x="108" y="32.5" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">protein coat labelled</text>
+<text x="108" y="412" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Radioactivity in the</text>
+<text x="108" y="426.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">supernatant (coats),</text>
+<text x="108" y="441" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">not in the bacteria</text>
+<text x="312" y="18" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Radioactive <tspan dy="-4.5" font-size="9.25">32</tspan><tspan dy="4.5">P:</tspan></text>
+<text x="312" y="32.5" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">DNA labelled</text>
+<text x="312" y="412" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Radioactivity in the</text>
+<text x="312" y="426.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">bacteria (DNA went in),</text>
+<text x="312" y="441" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">not in the supernatant</text>
+<text x="210" y="140" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Infection</text>
+<text x="210" y="240" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Blending</text>
+<text x="210" y="336" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Centri-</text>
+<text x="210" y="350.5" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">fugation</text>
+</svg>
