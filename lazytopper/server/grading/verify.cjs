@@ -257,6 +257,72 @@ function falseEqualities(text, opts = {}) {
   return out;
 }
 
+/**
+ * C12-SLIP-HALF-1 · ONE arithmetic slip inside a step whose every later line is shown right from the wrong value. Reads the model's QUOTE of
+ * the step. Returns { bad, symbol } or null. This PROVES a line right (it gives marks), so it is stricter than falseEqualities, which must
+ * never charge a student wrongly: from the slip on, every line has to be "symbol = sum = result unit" (or "1/symbol = …"), true to the result's own last
+ * decimal place, or a value already shown for that same symbol. Anything else, words included, returns null. PURE.
+ *   "v₀ = 15 − 6.25 = 9.75; 1/u₀ = 1/9.75 − 1/2 = −0.397, u₀ = −2.52" -> the slip is 9.75; line 2 holds; u₀ is the reciprocal of 1/u₀.
+ */
+const SLIP_LINE = /\n|;|,(?!\d{3}\b)|⇒|=>|→|∴|\s\/\s|\bso\b|\btherefore\b|\bhence\b|\band\b/i;
+const slipSymbol = (raw) => {
+  const s = String(raw).replace(/[₀-₉]/g, (c) => String(c.charCodeAt(0) - 0x2080)).replace(/[\s_{}]/g, '');
+  const m = /^(1\/)?([A-Za-zα-ωΑ-Ω][A-Za-z0-9]{0,3}'?)$/.exec(s);
+  return m ? { reciprocal: Boolean(m[1]), name: m[2] } : null;
+};
+/** y, as printed in `raw`, is x rounded to its own last place (and never more than 1% away). */
+const roundsTo = (x, y, raw) => {
+  const d = /\.(\d+)/.exec(raw);
+  const gap = Math.abs(x - y);
+  return gap <= 1e-9 * Math.max(1, Math.abs(x)) || (gap <= 0.501 * Math.pow(10, d ? -d[1].length : 0) && gap <= 0.01 * Math.abs(x));
+};
+function slipThenCorrect(text, opts = {}) {
+  const lines = String(text == null ? '' : text).split(SLIP_LINE).map((l) => l.trim()).filter(Boolean);
+  const falseIn = lines.map((l) => falseEqualities(l, { quoted: true, source: opts.source }));
+  const all = falseIn.flat();
+  if (all.length !== 1) return null;
+  const bad = all[0];
+  const wrong = bad.rightValue;
+  const same = (n) => Math.abs(n - wrong) <= 1e-9 * Math.max(1, Math.abs(wrong));
+  // 1 and 2 turn up in any formula (no evidence of use); a negative value could be reused with its sign lost; nor is a value the question or
+  // the slip's own sum prints evidence
+  if (!(wrong > 0) || (Number.isInteger(wrong) && wrong < 3)) return null;
+  if ([...(String(opts.question || '') + ' ' + bad.left).matchAll(/\d+(?:\.\d+)?/g)].some((m) => same(Number(m[0])))) return null;
+  /** "symbol = sum = result unit" or "symbol = value unit" -> its parts; null for anything else. */
+  const read = (line) => {
+    const sides = line.split(/[=≈]/).map((x) => x.trim());
+    const symbol = slipSymbol(sides[0]);
+    if (!symbol || sides.length < 2 || sides.length > 3) return null;
+    const norm = sides.slice(1).map((x, k) => normaliseExpr(k === sides.length - 2 ? withoutTrailingUnit(x) : x));
+    if (norm.some((x) => !x || !PLAIN.test(x) || ambiguousRadical(x))) return null;
+    const values = norm.map(evaluate);
+    if (values.some((v) => v === null || !Number.isFinite(v)) || hasOperator(norm[norm.length - 1].replace(/^-/, ''))) return null;
+    return { symbol, sum: norm.length === 2 ? sides[1] : null, values, result: values[values.length - 1], raw: sides[sides.length - 1] };
+  };
+  const at = falseIn.findIndex((f) => f.length > 0);
+  const slip = read(lines[at]);
+  if (!slip || !slip.sum || slip.symbol.reciprocal) return null;
+  const known = [slip];
+  let used = false;
+  for (const line of lines.slice(at + 1)) {
+    const r = read(line);
+    if (!r) return null;
+    if (r.sum) {
+      if (!roundsTo(r.values[0], r.result, r.raw)) return null;
+      const sum = r.sum.replace(/[−–]/g, '-');
+      if (/(?:^|[(*/x×·+-])\s*-\s*(?:1\s*\/\s*)?\d/.test(sum) && [...sum.matchAll(/(?:^|[(*/x×·+-])\s*-\s*(?:1\s*\/\s*)?(\d+(?:\.\d+)?)/g)].some((m) => same(Number(m[1])))) return null; // the wrong value with its sign turned
+      const nums = [...sum.matchAll(/(?<![\d.\w^])\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+      const others = nums.filter((n) => !same(n) && n !== 0 && !Number.isInteger(Math.log10(n))); // +0, ×1, /100 prove nothing
+      if (nums.some(same) && others.length > 0 && !same(Math.abs(r.result))) used = true;
+    } else if (!known.some((e) => e.symbol.name === r.symbol.name && (e.symbol.reciprocal === r.symbol.reciprocal
+      ? roundsTo(e.result, r.result, r.raw) : e.symbol.reciprocal && e.result !== 0 && roundsTo(1 / e.result, r.result, r.raw)))) return null;
+    known.push(r);
+  }
+  return used ? { bad, symbol: slip.symbol.name } : null;
+}
+/** The one symbol a label or a comment names, normalised ("v₀", "v_o" -> "v0", "vo"); null when it is not a plain symbol. */
+const plainSymbol = (raw) => { const s = slipSymbol(raw); return s && !s.reciprocal ? s.name : null; };
+
 /** Every FALSE plain numeric equality among already-split clauses (the body of falseEqualities). */
 function falseEqualitiesIn(clauses, opts, typedSource) {
   const out = [];
@@ -940,4 +1006,4 @@ function equivalentFinalValue(studentText, keyText, opts = {}) {
   return equivalentFinalValueBase(c12Plain(studentText), c12Plain(keyText), opts);
 }
 
-module.exports = { c12Plain, compareFinalAnswerRaw, normaliseExpr, evaluate, falseEqualities, compareFinalAnswer, numbersIn, fudgedFactorisation, parseQuadratic, parseFactorised, equivalentFinalValue };
+module.exports = { c12Plain, compareFinalAnswerRaw, normaliseExpr, evaluate, falseEqualities, slipThenCorrect, plainSymbol, compareFinalAnswer, numbersIn, fudgedFactorisation, parseQuadratic, parseFactorised, equivalentFinalValue };
