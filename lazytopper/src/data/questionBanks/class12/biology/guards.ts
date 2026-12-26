@@ -30,7 +30,9 @@ export function isLegacyPaper(id: string): boolean {
   return sqp ? Number(sqp[1]) < LEGACY_BEFORE - 1 : false;
 }
 export const BOOKLET_ID = /^C12B-(?:CFPQ\d*|APQ|CBQ|CASE|PQ)-[0-9A-Za-z-]*\d[AB]?$/;
-export const NCERT_ID = /^C12B-(?:NCERT-\d{1,2}-(?:in|ex|eg)-\d{1,3}|EXEMP-\d{1,2}-[a-z]+\d?-\d{1,3})[a-z]?[AB]?$/;
+/** NCERT exercises (C12B-NCERT-07-ex-7) and Exemplar rows (C12B-EXEMP-07-sa-9); mqp = the Exemplar's model paper, fp / x09 = its old
+ *  Food Production chapter, the few questions of it that 2026-27 still teaches. */
+export const NCERT_ID = /^C12B-(?:NCERT-\d\d-ex-\d+|EXEMP-(?:\d\d|x\d\d)-(?:(?:mqp|fp)-)?(?:mcq|vsa|sa|la)-\d+(?:-or)?)$/;
 export const AUTHORED_ID = /^C12B-LT-(?:DGM-)?([A-Z]{3})-\d{3}[AB]?$/;
 
 const BANNED = new Set(CLASS12_BIOLOGY_BANNED_SUBTOPICS);

@@ -26,6 +26,40 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 | CBSE Additional Practice Questions 2023-24 · Set 2 | 33 | 70 | 30 | 43% |
 | CBSE Competency Focused Practice Questions Vol 1 (2023) | 240 | 564 | 354 | 63% |
 | CBSE Competency Focused Practice Questions Vol 2 | 109 | 238 | 135 | 57% |
+| NCERT Biology Class 12 | 170 | 493 | 55 | 11% |
+| NCERT Exemplar Biology Class 12 | 709 | 1505 | 195 | 13% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, LA Q1 | 1 | 5 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, LA Q1 OR | 1 | 5 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, LA Q2 | 1 | 5 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, LA Q2 OR | 1 | 5 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, LA Q3 OR | 1 | 5 | 5 | 100% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q1 | 1 | 1 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q2 | 1 | 1 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q3 | 1 | 1 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q4 | 1 | 1 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q5 | 1 | 1 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q6 | 1 | 1 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q7 | 1 | 1 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q8 | 1 | 1 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q9 | 1 | 1 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, SA Q2 | 1 | 3 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, SA Q3 | 1 | 3 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, SA Q4 | 1 | 3 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, SA Q5 | 1 | 3 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, SA Q6 | 1 | 3 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, SA Q7 | 1 | 3 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q1 | 1 | 2 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q2 | 1 | 2 | 2 | 100% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q3 | 1 | 2 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q4 | 1 | 2 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q5 | 1 | 2 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q6 | 1 | 2 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q7 | 1 | 2 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q8 | 1 | 2 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q9 | 1 | 2 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q10 | 1 | 2 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q11 | 1 | 2 | 0 | 0% |
+| NCERT Exemplar Biology Class 12, old Ch 9 | 2 | 5 | 0 | 0% |
 | SQP 2023-24 | 33 | 70 | 43 | 61% |
 | SQP 2024-25 | 33 | 70 | 30 | 43% |
 | SQP 2025-26 | 33 | 70 | 32 | 46% |
@@ -35,27 +69,27 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
-| A (1 mark) | 410 | 131 | 131 | 34 |
-| B (2 marks) | 227 | 115 | 230 | 5 |
-| C (3 marks) | 214 | 98 | 294 | 11 |
-| D (4 marks) | 43 | 41 | 164 | 4 |
-| E (5 marks) | 153 | 70 | 350 | 8 |
+| A (1 mark) | 762 | 150 | 150 | 141 |
+| B (2 marks) | 427 | 144 | 288 | 12 |
+| C (3 marks) | 444 | 131 | 393 | 16 |
+| D (4 marks) | 46 | 41 | 164 | 7 |
+| E (5 marks) | 274 | 85 | 425 | 11 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
-| Sexual Reproduction in Flowering Plants | VI | 98 | 34 | 81 |
-| Human Reproduction | VI | 88 | 24 | 72 |
-| Reproductive Health | VI | 43 | 18 | 63 |
-| Principles of Inheritance and Variation | VII | 104 | 65 | 161 |
-| Molecular Basis of Inheritance | VII | 120 | 55 | 129 |
-| Evolution | VII | 85 | 44 | 100 |
-| Human Health and Diseases | VIII | 103 | 43 | 113 |
-| Microbes in Human Welfare | VIII | 71 | 29 | 69 |
-| Biotechnology - Principles and Processes | IX | 104 | 48 | 131 |
-| Biotechnology and its Applications | IX | 79 | 23 | 68 |
-| Organisms and Populations | X | 47 | 29 | 84 |
-| Ecosystem | X | 51 | 26 | 51 |
-| Biodiversity and its Conservation | X | 54 | 17 | 47 |
+| Sexual Reproduction in Flowering Plants | VI | 170 | 43 | 101 |
+| Human Reproduction | VI | 157 | 27 | 79 |
+| Reproductive Health | VI | 94 | 19 | 64 |
+| Principles of Inheritance and Variation | VII | 174 | 82 | 202 |
+| Molecular Basis of Inheritance | VII | 208 | 71 | 164 |
+| Evolution | VII | 146 | 50 | 115 |
+| Human Health and Diseases | VIII | 193 | 49 | 129 |
+| Microbes in Human Welfare | VIII | 145 | 33 | 79 |
+| Biotechnology - Principles and Processes | IX | 162 | 57 | 155 |
+| Biotechnology and its Applications | IX | 171 | 26 | 79 |
+| Organisms and Populations | X | 95 | 40 | 120 |
+| Ecosystem | X | 112 | 34 | 81 |
+| Biodiversity and its Conservation | X | 126 | 20 | 52 |
 
 ## Full papers that can reach the CBQ floor
 
@@ -63,18 +97,18 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
-| A (1 mark) | 16 | 376 | 122 | 122 |
-| B (2 marks) | 5 | 179 | 100 | 200 |
-| C (3 marks) | 7 | 198 | 86 | 258 |
+| A (1 mark) | 16 | 621 | 135 | 135 |
+| B (2 marks) | 5 | 372 | 126 | 252 |
+| C (3 marks) | 7 | 423 | 118 | 354 |
 | D (4 marks) | 2 | 34 | 33 | 132 |
-| E (5 marks) | 3 | 93 | 52 | 260 |
+| E (5 marks) | 3 | 211 | 66 | 330 |
 
-Pinnable families (an OR pair is one): 880; CBQ families: 393 (972 marks).
+Pinnable families (an OR pair is one): 1661; CBQ families: 478 (1203 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
 The same conditions hold up to 204 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).
 
 ## Diagram questions
 
-Pinnable question groups that show a figure or ask for a drawing: 172 (45 ask for a drawing).
+Pinnable question groups that show a figure or ask for a drawing: 216 (73 ask for a drawing).
 Upper bound on full papers with 2 diagram questions each (a row on at most 12 papers): **50 of 50**.

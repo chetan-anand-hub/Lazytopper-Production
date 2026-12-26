@@ -11,3 +11,9 @@ names the other paper(s); the copy is listed here.
 | C12B-CFPQ2-034 | CBSE Competency Focused Practice Questions Vol 2 · Q34 | duplicate of C12B-APQ-2022-23-31B (similarity 1) |
 | C12B-CFPQ2-035 | CBSE Competency Focused Practice Questions Vol 2 · Q35 | duplicate of C12B-APQ-2022-23-27 (similarity 1) |
 | C12B-CFPQ2-036 | CBSE Competency Focused Practice Questions Vol 2 · Q36 | duplicate of C12B-APQ-2022-23-18 (similarity 1) |
+| C12B-EXEMP-01-mqp-mcq-1 | NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q1 · Q1 (MCQ, model paper) | duplicate of C12B-EXEMP-01-mcq-6 (similarity 1) |
+| C12B-EXEMP-02-mqp-mcq-2 | NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q2 · Q2 (MCQ, model paper) | duplicate of C12B-EXEMP-02-mcq-8 (similarity 1) |
+| C12B-EXEMP-02-sa-3 | NCERT Exemplar Biology Class 12, Ch 2, Q3 (SA) · Q3 (SA) | duplicate of C12B-EXEMP-02-mqp-sa-2 (similarity 1) |
+| C12B-EXEMP-03-mqp-la-1-or | NCERT Exemplar Biology Class 12, Model Question Paper, LA Q1 OR · Q1 OR (LA, model paper) | duplicate of C12B-EXEMP-03-la-5 (similarity 1) |
+| C12B-EXEMP-04-mqp-la-2 | NCERT Exemplar Biology Class 12, Model Question Paper, LA Q2 · Q2 (LA, model paper) | duplicate of C12B-EXEMP-04-la-2 (similarity 0.952) |
+| C12B-NCERT-04-ex-6 | NCERT Biology Class 12, Ch 4, Exercise 4.6 · Q6 (Ex) | duplicate of C12B-PYQ-2025-57-2-1-24 (similarity 0.935) |

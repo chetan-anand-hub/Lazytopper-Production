@@ -255,7 +255,10 @@ export const C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_PYQ: C12BRow[] = [
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "57/2/1",
-    "sourcePaper": "CBSE Board 2025 · 57/2/1 · Q24"
+    "sourcePaper": "CBSE Board 2025 · 57/2/1 · Q24",
+    "alsoIn": [
+      "NCERT Biology Class 12, Ch 4, Exercise 4.6 · Q6 (Ex)"
+    ]
   },
   {
     "id": "C12B-PYQ-2025-57-4-1-04",

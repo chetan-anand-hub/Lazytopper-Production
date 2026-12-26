@@ -52,6 +52,12 @@ Eleven papers, 428 rows, each checked as 33 questions / 70 marks. The 2025 PDFs 
 the generator gained for them: stems alike but for an opposite word (limited / unlimited) are two questions, and a typeset sequence
 under "shown below" is not a figure.
 
+## NCERT and Exemplar (BIO-INGEST-1)
+
+Chapter exercises of NCERT (13 chapters) and the NCERT Exemplar with its model paper; old Exemplar chapter numbers are mapped to the 2026-27 ones.
+Neither prints marks, so the marks are ours. NCERT prints no answers: those steps are ours, checked against the book by a second person,
+and end up in `authoredStepIdx`. Exemplar chapter 1 (old "Reproduction in Organisms", removed) was not read: the PDF is broken.
+
 ## Guards
 
 `index.test.ts`, `pipeline.test.ts` (fixture `scripts/c12bio/fixtures/booklet_rows.json`), `solveTime/solveTime.guard.test.ts` and
