@@ -57,6 +57,10 @@ under "shown below" is not a figure.
 Eleven papers, 420 questions printed, 418 kept: 2023 57/5/1 Q4 and 57/3/1 Q10 have no correct option as printed and are set aside.
 Naming the parts of a standard NCERT figure is recall, not a competency question.
 
+Marking notes (BIO-GRADER-1): a scheme's own "no mark if", "deduct ½" and "any N" notes are kept in the step they belong to, because the grader sees only
+the row. Four rows whose scheme gives marks "to each student" or "if attempted" are faulty questions, `key-doubtful`, practice only, with the reason in
+`keyNote`: 2024 57/3/1 Q24, 57/1/1 Q30, 57/5/1 Q31, and 2026 57/5/1 Q17.
+
 ## NCERT and Exemplar (BIO-INGEST-1)
 
 Chapter exercises of NCERT (13 chapters) and the NCERT Exemplar with its model paper; old Exemplar chapter numbers are mapped to the 2026-27 ones.

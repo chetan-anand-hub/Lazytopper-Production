@@ -274,8 +274,8 @@ export const C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ: C12BRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "One of the major approaches of crop improvement programme is Artificial Hybridisation. Explain the steps involved in making sure that only the desired pollen grain pollinate the stigma of a bisexual flower by a plant breeder.",
     "solutionSteps": [
-      "[1 mark] Emasculation: removal of the anthers from the flower bud before they dehisce.",
-      "[1 mark] Bagging: covering the emasculated flower with a bag of suitable size to prevent contamination of the stigma with unwanted pollen.",
+      "[1 mark] Emasculation: removal of the anthers from the flower bud before they dehisce (½ if only the name is given).",
+      "[1 mark] Bagging: covering the emasculated flower with a bag of suitable size to prevent contamination of the stigma with unwanted pollen (½ if only the name is given).",
       "[1 mark] Dusting the desired pollen on the mature stigma and re-bagging the flower."
     ],
     "finalAnswer": "Emasculation, bagging, dusting of desired pollen and re-bagging",
@@ -720,7 +720,7 @@ export const C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ: C12BRow[] = [
     "questionText": "Draw a well labelled diagram of sectional view of male gametophyte/microspore of an angiosperm and write the functions of any two parts labelled. (Any four labels).",
     "solutionSteps": [
       "[2 marks] Diagram: male gametophyte with any four of vegetative cell, generative cell, exine, intine and germ pore labelled (½ each).",
-      "[1 mark] Functions of any two (½ each): vegetative cell has abundant food reserve for pollen germination / generative cell divides to give male gametes / exine protects / intine is involved in forming the pollen tube / germ pore is where the pollen tube emerges."
+      "[1 mark] Functions of any two correctly labelled parts, each with its own function (½ each): vegetative cell has abundant food reserve for pollen germination / generative cell divides to give male gametes / exine protects / intine is involved in forming the pollen tube / germ pore is where the pollen tube emerges."
     ],
     "finalAnswer": "Pollen grain with vegetative and generative cells, exine, intine and germ pore",
     "isCompetencyBased": false,
@@ -2145,7 +2145,10 @@ export const C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ: C12BRow[] = [
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "57/5/1",
-    "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q17"
+    "sourcePaper": "CBSE Board 2026 · 57/5/1 · Q17",
+    "keyNote": "Official CBSE key differs: for (i) the scheme says \"Award marks if attempted\" and prints no answer (a cob has no tassels), so the question is for practice only",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
   },
   {
     "id": "C12B-PYQ-2026-57-5-1-17B",

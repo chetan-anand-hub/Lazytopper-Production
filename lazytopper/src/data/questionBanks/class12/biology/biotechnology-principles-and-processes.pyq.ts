@@ -452,6 +452,7 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "sourcePaper": "CBSE Board 2024 · 57/1/1 · Q30",
     "requiresDiagram": true,
     "diagramDescription": "plasmid with ampicillin and tetracycline resistance genes, a recombinant plasmid, and replica plating from Plate M (colonies 1 to 5) to Plate N with tetracycline and ampicillin",
+    "keyNote": "Official CBSE key differs: for (b) the scheme says \"Award 2 marks to each student\" and prints no answer: the part is faulty as printed, so the question is for practice only",
     "pinEligible": false,
     "pinNote": "key-doubtful"
   },
@@ -891,7 +892,10 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ: C12BRow[] = [
     "pyqYear": "2024",
     "pyqSet": "57/5/1",
     "sourcePaper": "CBSE Board 2024 · 57/5/1 · Q31",
-    "solutionFigureSpec": "E. coli cloning vector pBR322 (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): circle with restriction sites EcoR I, Cla I, Hind III, Pvu I, Pst I, BamH I, Sal I, Pvu II; ampᴿ, tetᴿ, ori, rop."
+    "solutionFigureSpec": "E. coli cloning vector pBR322 (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): circle with restriction sites EcoR I, Cla I, Hind III, Pvu I, Pst I, BamH I, Sal I, Pvu II; ampᴿ, tetᴿ, ori, rop.",
+    "keyNote": "Official CBSE key differs: for (iv) the scheme says \"1 mark to be awarded if attempted\" and prints no answer, so the question is for practice only",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
   },
   {
     "id": "C12B-PYQ-2024-COMPTT-57-S-1-10",

@@ -967,7 +967,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
       "[½ mark] (b) DNA-dependent DNA polymerase polymerises only in the 5′ → 3′ direction.",
       "[½ mark] (b) On the template with 3′ → 5′ polarity replication is continuous.",
       "[½ mark] (b) On the template with 5′ → 3′ polarity it is discontinuous.",
-      "[½ mark] (b) Diagram: replication fork with template strands, continuous and discontinuous synthesis, polarity marked."
+      "[½ mark] (b) Diagram: replication fork with template strands, continuous and discontinuous synthesis, polarity marked (no mark if the polarity is not shown correctly)."
     ],
     "authoredStepIdx": [
       0
@@ -2084,7 +2084,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ: C12BRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Draw a labelled schematic sketch of replication fork of DNA. Explain the role of any two enzymes involved in DNA replication.",
     "solutionSteps": [
-      "[1 mark] Diagram: replication fork with template strands, continuous and discontinuous synthesis, newly synthesised strands and 5′, 3′ polarity (any two correct labels).",
+      "[1 mark] Diagram: replication fork with template strands, continuous and discontinuous synthesis, newly synthesised strands and 5′, 3′ polarity (any two correct labels, ½ each; continuous and discontinuous synthesis earn marks only when the polarity is correct).",
       "[½ mark] DNA dependent DNA polymerase.",
       "[½ mark] It polymerises deoxyribonucleotides.",
       "[½ mark] DNA ligase.",
