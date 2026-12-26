@@ -230,7 +230,7 @@ import {
 // "pick" (AWAIT-1): a downloaded paper's Section A picks, before its upload step.
 type Phase = "setup" | "taking" | "results" | "pick";
 // CHEM-PRODUCT-1: "Chemistry" only on a Class 12 Chemistry paper (from its PaperClassContext); Class 10 routes are Maths / Science.
-type SubjectKey = "Maths" | "Science" | "Chemistry" | "Physics"; // PHYS-PRODUCT-1: + Physics
+type SubjectKey = "Maths" | "Science" | "Chemistry" | "Physics" | "Biology"; // PHYS-PRODUCT-1: + Physics; BIO-PRODUCT-1: + Biology
 
 const SECTION_HEAD: Record<string, string> = {
   A: "Section A · Objective · 1 mark each",
@@ -348,12 +348,12 @@ export default function ChapterTestPage() {
     pc ? getSessionRecordsFromCloudIn(uid, "c12").then((rs) => rs.filter((r) => r.id.includes(`-C12${pc.tag}-`))) : getSessionRecordsFromCloud(uid);
   const grade = pc ? "12" : params.grade || "10";
   // CHEM-PRODUCT-1: a Class 12 paper's subject is its PRODUCT's (Chemistry 043 -> "Chemistry", never "Science"), not a hard-coded Maths.
-  // PHYS-PRODUCT-1: Physics (042) -> "Physics" by the same rule.
+  // PHYS-PRODUCT-1: Physics (042) -> "Physics" by the same rule. BIO-PRODUCT-1: Biology (044) -> "Biology".
   const subject: SubjectKey = pc
-    ? pc.product === "chemistry" ? "Chemistry" : pc.product === "physics" ? "Physics" : "Maths"
+    ? pc.product === "chemistry" ? "Chemistry" : pc.product === "physics" ? "Physics" : pc.product === "biology" ? "Biology" : "Maths"
     : subjectFromParam(params.subject || sp.get("subject") || "Maths");
   const sessionSubject: SessionSubject =
-    subject === "Science" ? "science" : subject === "Chemistry" ? "chemistry" : subject === "Physics" ? "physics" : "maths";
+    subject === "Science" ? "science" : subject === "Chemistry" ? "chemistry" : subject === "Physics" ? "physics" : subject === "Biology" ? "biology" : "maths";
   // The Class 10 helpers (series / random draws, tutor, Class 10 offers) only ever run on a Class 10 route: their Maths | Science key.
   const c10Subject: "Maths" | "Science" = subject === "Science" ? "Science" : "Maths";
   const c10SessionSubject: "maths" | "science" = c10Subject === "Science" ? "science" : "maths";

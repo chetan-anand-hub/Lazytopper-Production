@@ -15,9 +15,12 @@ export const C12_CHEM_BOARD_DATE = "2027-02-27";
 /** PHYS-PRODUCT-1: the same date sheet puts Physics (042) on Tue 16 Feb 2027, 10:30 am - 1:30 pm, the first day of the Class 12 theory
  *  exams (careers360 / adda247 copies of it, read 21 Dec 2026). */
 export const C12_PHYS_BOARD_DATE = "2027-02-16";
+/** BIO-PRODUCT-1: the same date sheet puts Biology (044) on Thu 25 Mar 2027, 10:30 am - 1:30 pm (careers360, adda247 and Oswaal copies of it,
+ *  read 26 Dec 2026). */
+export const C12_BIO_BOARD_DATE = "2027-03-25";
 /** A product's board date. */
 export function c12BoardDate(product: C12Product): string {
-  return product === "chemistry" ? C12_CHEM_BOARD_DATE : product === "physics" ? C12_PHYS_BOARD_DATE : C12_MATHS_BOARD_DATE;
+  return product === "chemistry" ? C12_CHEM_BOARD_DATE : product === "physics" ? C12_PHYS_BOARD_DATE : product === "biology" ? C12_BIO_BOARD_DATE : C12_MATHS_BOARD_DATE;
 }
 
 export interface C12ScheduleRow {
@@ -58,8 +61,8 @@ export function c12Schedule(product: C12Product, boardIso: string = c12BoardDate
   const b = Math.min(n, a * 2);
   const lastDay = dayBefore(boardIso);
   // Physics (042): the repo holds no official source for 16 Feb 2027 (only careers360 / adda247 copies of the date sheet), so the
-  // line calls it the expected date. Maths and Chemistry print theirs as before.
-  const boardLine = product === "physics" ? `Board exam expected on ${c12LongDate(boardIso)}, until CBSE's final date sheet confirms it.` : `Board exam on ${c12LongDate(boardIso)}.`;
+  // line calls it the expected date. Maths and Chemistry print theirs as before. BIO-PRODUCT-1: Biology's 25 Mar 2027 likewise.
+  const boardLine = product === "physics" || product === "biology" ? `Board exam expected on ${c12LongDate(boardIso)}, until CBSE's final date sheet confirms it.` : `Board exam on ${c12LongDate(boardIso)}.`;
   const [, lm, ld] = lastDay.split("-").map(Number);
   return [
     {

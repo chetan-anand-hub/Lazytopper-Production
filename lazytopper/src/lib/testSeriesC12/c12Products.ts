@@ -12,22 +12,22 @@ import type { C12Family, C12Product } from "./c12Catalogue";
 import { formatInr } from "../../config/pricing";
 // CHEM-PRODUCT-1: re-exported, never called here - a call would make this chunk depend on c12Flag's and add an entry to the ENTRY
 // chunk's preload map (PERF-3). c12ProductEnabled lives in c12Flag for the same reason.
-export { c12ChemEnabled, c12PhysEnabled, c12ProductEnabled, c12TestSeriesEnabled } from "./c12Flag";
+export { c12BioEnabled, c12ChemEnabled, c12PhysEnabled, c12ProductEnabled, c12TestSeriesEnabled } from "./c12Flag";
 
-export type C12SeriesSku = "test_series_c12_std" | "test_series_c12_app" | "test_series_c12_chem" | "test_series_c12_phys";
+export type C12SeriesSku = "test_series_c12_std" | "test_series_c12_app" | "test_series_c12_chem" | "test_series_c12_phys" | "test_series_c12_bio";
 
 export interface C12ProductInfo {
   product: C12Product;
   /** The registry paper slug (`/class-12/maths/<slug>/...`); Chemistry has one paper, so its slug is the subject's own. */
-  paperSlug: "standard" | "applied" | "chemistry" | "physics";
+  paperSlug: "standard" | "applied" | "chemistry" | "physics" | "biology";
   /** CHEM-PRODUCT-1: the registry subject slug (`/class-12/<subject>`) and the subject's name in copy. */
-  subjectSlug: "maths" | "chemistry" | "physics";
-  subjectLabel: "Maths" | "Chemistry" | "Physics";
+  subjectSlug: "maths" | "chemistry" | "physics" | "biology";
+  subjectLabel: "Maths" | "Chemistry" | "Physics" | "Biology";
   sku: C12SeriesSku;
   /** `<sku>:all` - the packEntitlements doc id the server grants. */
   packId: string;
   family: C12Family;
-  code: "041" | "241" | "043" | "042";
+  code: "041" | "241" | "043" | "042" | "044";
   label: string;
   /** "Standard (041)". */
   shortLabel: string;
@@ -96,6 +96,21 @@ export const C12_PRODUCT_INFO: Readonly<Record<C12Product, C12ProductInfo>> = {
     shortLabel: "Physics (042)",
     baseInr: C12_SERIES_BASE_INR,
   },
+  // BIO-PRODUCT-1: "Class 12 Biology Test Series (044)", Rs 1,499 + GST, valid till 31 Mar 2027, exactly as Physics. Mirrors the server
+  // (packProducts.cjs C12_SERIES test_series_c12_bio, family c12-bio). Dark until VITE_C12_BIO=1.
+  biology: {
+    product: "biology",
+    paperSlug: "biology",
+    subjectSlug: "biology",
+    subjectLabel: "Biology",
+    sku: "test_series_c12_bio",
+    packId: "test_series_c12_bio:all",
+    family: "c12-bio",
+    code: "044",
+    label: "Biology",
+    shortLabel: "Biology (044)",
+    baseInr: C12_SERIES_BASE_INR,
+  },
 };
 
 
@@ -103,6 +118,7 @@ export const C12_PRODUCT_INFO: Readonly<Record<C12Product, C12ProductInfo>> = {
 export function c12ProductOfRoute(subject: string | undefined | null, paper?: string | null): C12Product | null {
   if (subject === "chemistry") return "chemistry";
   if (subject === "physics") return "physics"; // PHYS-PRODUCT-1
+  if (subject === "biology") return "biology"; // BIO-PRODUCT-1
   if (subject === "maths") return c12ProductOfPaper(paper);
   return null;
 }

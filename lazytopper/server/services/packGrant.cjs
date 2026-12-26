@@ -66,7 +66,7 @@ function coveringPackIds(sku, target) {
   // C12-PCM-1: a combo is covered by its three component series (all of them: isAlreadyOwned).
   if (c12ComponentsOf(sku).length > 0) return c12ComponentsOf(sku).map((c) => `${c}:all`);
   // C12-TS-SERVER-1: a Class 12 series is covered by nothing but its own packId (Board Pass / Class 10 series / the other family never cover it).
-  if (sku === 'test_series_c12_std' || sku === 'test_series_c12_app' || sku === 'test_series_c12_chem' || sku === 'test_series_c12_phys') return [`${sku}:all`]; // CHEM-PRODUCT-1: + Chemistry; PHYS-PRODUCT-1: + Physics
+  if (sku === 'test_series_c12_std' || sku === 'test_series_c12_app' || sku === 'test_series_c12_chem' || sku === 'test_series_c12_phys' || sku === 'test_series_c12_bio') return [`${sku}:all`]; // CHEM-PRODUCT-1: + Chemistry; PHYS-PRODUCT-1: + Physics; BIO-PRODUCT-1: + Biology
   if (sku === 'pack_subject') return [...subjectIds(target), bundle];
   return [bundle, ...PACK_SUBJECTS.flatMap(subjectIds)];
 }

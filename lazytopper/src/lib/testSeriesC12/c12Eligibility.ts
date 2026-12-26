@@ -54,10 +54,10 @@ function visibleText(q: CanonicalQuestion): string {
  *                     c12RowSection, since the bank stores D 5 / E 4 case).
  *   no-text         - empty stem.
  *   internal-choice - (Chemistry) the stem prints an "OR" alternative; papers launch without internal choices (owner, 19 Dec).
- *   cross-reference - (Physics) the stem points at a question, example or section the paper does not print.
- *   stray-label     - (Physics) the stem opens with the old paper's question number, or with "(b)" / "(II)" and no part before it.
- *   lone-part       - (Physics) the stem opens with "(a)" (or "(A)", "(i)", "(I)") and prints no next part.
- *   vector-glyph    - (Physics) the question or its answer key uses the combining arrow U+20D7, which printed as an empty box.
+ *   cross-reference - (Physics, Biology) the stem points at a question, example or section the paper does not print.
+ *   stray-label     - (Physics, Biology) the stem opens with the old paper's question number, or with "(b)" / "(II)" and no part before it.
+ *   lone-part       - (Physics, Biology) the stem opens with "(a)" (or "(A)", "(i)", "(I)") and prints no next part.
+ *   vector-glyph    - (Physics, Biology) the question or its answer key uses the combining arrow U+20D7, which printed as an empty box.
  *   held-row        - (Physics) C12_PHYS_HELD_ROWS: the printed question or its official key is not sound.
  *   pin-ineligible  - the bank vetoes the row for pinned papers (`pinEligible: false`, CHEM-CONTENT-2).
  */
@@ -70,8 +70,9 @@ export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "st
   if (!String(q.questionText ?? "").trim()) return "no-text";
   if (/\[Figure/i.test(visibleText(q))) return "figure-tag";
   if (needsMissingFigure(q)) return "figure-missing";
-  if (product === "physics") {
-    if (Object.prototype.hasOwnProperty.call(C12_PHYS_HELD_ROWS, String(q.id)) && !(atDraw && C12_PHYS_HELD_AFTER_DRAW.has(String(q.id)))) return "held-row";
+  if (product === "physics" && Object.prototype.hasOwnProperty.call(C12_PHYS_HELD_ROWS, String(q.id)) && !(atDraw && C12_PHYS_HELD_AFTER_DRAW.has(String(q.id)))) return "held-row";
+  // BIO-PRODUCT-1: Biology takes Physics's text rules (the held rows are Physics's own list).
+  if (product === "physics" || product === "biology") {
     if (C12_PHYS_CROSS_REF.test(String(q.questionText))) return "cross-reference";
     if (C12_PHYS_STRAY_LABEL.test(String(q.questionText))) return "stray-label";
     if (opensWithLonePart(String(q.questionText))) return "lone-part";
@@ -345,6 +346,11 @@ export const C12_PHYS_FM_MIN_DRAWING_CHAPTERS = 8;
 export function isDrawingRow(q: CanonicalQuestion): boolean {
   return (q.solutionSteps ?? []).some((s) => /^\s*\[[^\]]*[\d½][^\]]*\].*\bDiagram:/.test(String(s).replace(/\n/g, " ")));
 }
+/** BIO-PRODUCT-1 - what every Class 12 BIOLOGY full paper must also hold: at least two questions that SHOW a figure (one is bound to the row,
+ *  so it prints) and at least two whose marking scheme pays for a drawing the student makes (isDrawingRow). */
+export const C12_BIO_FM_MIN_FIGURE_QUESTIONS = 2;
+export const C12_BIO_FM_MIN_DRAWING_QUESTIONS = 2;
+export const showsFigure = (q: CanonicalQuestion): boolean => defaultHasBoundFigure(String(q.id));
 /** The 12 MCQ answers use every option letter, none more than half the time. */
 export const C12_PHYS_FM_MAX_SAME_KEY = 6;
 export function mcqKeysBalanced(mcqs: readonly CanonicalQuestion[]): boolean {

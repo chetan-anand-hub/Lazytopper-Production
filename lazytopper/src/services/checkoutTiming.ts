@@ -42,6 +42,7 @@ const SURFACES: Readonly<Record<string, string>> = {
   // PHYS-LAUNCH-1: Chemistry and Physics are Test Series selling pages too.
   "/class-12/chemistry/test-series": "c12_test_series_chem",
   "/class-12/physics/test-series": "c12_test_series_phys",
+  "/class-12/biology/test-series": "c12_test_series_bio", // BIO-PRODUCT-1
   "/class-12/pricing": "c12_pricing",
 };
 

@@ -5,7 +5,7 @@ import { PaperClassContext, type C12PaperClass } from "../../components/testSeri
 import { c12PaperDef, c12PaperReady } from "../../lib/testSeriesC12/c12Paper";
 import { C12_PRODUCT_INFO, c12PaperPath, c12ProductEnabled, c12ProductOfRoute, c12SeriesPath } from "../../lib/testSeriesC12/c12Products";
 import { findSubject } from "../registry";
-import { C12_FM_TOTAL_MARKS_OF } from "../../lib/testSeriesC12/c12Catalogue";
+import { C12_FM_TOTAL_MARKS_OF, c12IsScienceProduct } from "../../lib/testSeriesC12/c12Catalogue";
 import { c12PayName } from "../../lib/testSeriesC12/c12PayNames";
 import { useClass12Title } from "./Class12Page";
 
@@ -18,11 +18,11 @@ import { useClass12Title } from "./Class12Page";
 const FullMockPage = lazy(() => import("../../pages/FullMockPage"));
 const ChapterTestPage = lazy(() => import("../../pages/ChapterTestPage"));
 
-export default function Class12Runner({ science = "chemistry" }: { science?: "chemistry" | "physics" } = {}) {
+export default function Class12Runner({ science = "chemistry" }: { science?: "chemistry" | "physics" | "biology" } = {}) {
   const { subject, paper: paperSlug, kind: kindSeg, n: nSeg } = useParams();
   const entry = findSubject("12", subject);
   // CHEM-PRODUCT-1: /class-12/chemistry/test-series/(ct|fm)/:n has no paper segment (`subject` comes from the static route: undefined).
-  // PHYS-PRODUCT-1: the static physics route passes science="physics".
+  // PHYS-PRODUCT-1: the static physics route passes science="physics"; BIO-PRODUCT-1: the biology one, science="biology".
   const product = c12ProductOfRoute(subject ?? (paperSlug === undefined ? science : undefined), paperSlug);
   const kind = kindSeg === "ct" ? "chapter" : kindSeg === "fm" ? "mock" : null;
   const def = product && kind ? c12PaperDef(product, kind, Number(nSeg)) : null;
@@ -33,7 +33,7 @@ export default function Class12Runner({ science = "chemistry" }: { science?: "ch
     return {
       classLevel: "12",
       product,
-      tag: product === "standard" ? "S" : product === "chemistry" ? "C" : product === "physics" ? "P" : "A",
+      tag: product === "standard" ? "S" : product === "chemistry" ? "C" : product === "physics" ? "P" : product === "biology" ? "B" : "A",
       kind,
       number: def.number,
       paperKey: def.key,
@@ -47,9 +47,10 @@ export default function Class12Runner({ science = "chemistry" }: { science?: "ch
       seriesName: c12PayName(info.sku) ?? `Class 12 ${info.subjectLabel} Test Series · ${info.shortLabel}`,
     };
   }, [product, kind, def]);
-  if (product === "chemistry" || product === "physics") {
+  if (product !== null && c12IsScienceProduct(product)) {
     // CHEM-PRODUCT-1: only a live Chemistry subject, and only a paper whose questions have landed (never an empty runner).
     // PHYS-PRODUCT-1: Physics by the same rule (dark until VITE_C12_PHYS=1; no paper until PHYS-PAPERS-1 pins it).
+    // BIO-PRODUCT-1: Biology likewise (VITE_C12_BIO=1).
     if (!c12ProductEnabled(product)) return <Navigate to={`/class-12/${product}`} replace />;
     if (!pc || !def || !c12PaperReady(def)) return <Navigate to={c12SeriesPath(product)} replace />;
   } else {

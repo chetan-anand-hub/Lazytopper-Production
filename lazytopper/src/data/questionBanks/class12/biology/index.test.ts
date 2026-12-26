@@ -30,7 +30,7 @@ const APP = resolve(__dirname, "../../../../..");
 const PUBLIC = join(APP, "public");
 const figs = (id: string) => getClass12BioFiguresForQuestion(id).length;
 
-/** Non-test source files under src/ that import this bank folder or its figure bindings: none while the subject is dark. */
+/** Non-test source files under src/ that import this bank folder or its figure bindings. */
 function servedImporters(): string[] {
   const SRC = join(APP, "src");
   const hits: string[] = [];
@@ -58,8 +58,12 @@ describe("Class 12 Biology (044) bank guards", () => {
     expect(class12BiologyBank.length).toBeGreaterThan(0);
     expect(checkC12BRows(class12BiologyBank, figs)).toEqual([]);
   });
-  it("DARK and isolated: no served file imports this bank or its figures; no C12B row in another bank", () => {
-    expect(servedImporters()).toEqual([]);
+  it("isolated: only the Test Series paper loader reaches this bank, lazily, and nothing serves its figures yet; no C12B row in another bank", () => {
+    // BIO-PRODUCT-1: c12Paper.loadC12Bank("biology"), called only for a pinned Biology paper (none yet) behind VITE_C12_BIO.
+    expect(servedImporters()).toEqual([join("lib", "testSeriesC12", "c12Paper.ts")]);
+    const loader = readFileSync(join(APP, "src/lib/testSeriesC12/c12Paper.ts"), "utf8");
+    expect(loader).toMatch(/await import\("[^"]*class12\/biology\/index"\)/);
+    expect(loader).not.toMatch(/^import [^;]*class12\/biology/m);
     expect(canonicalQuestionBank.some((q) => q.id.startsWith("C12B-") || q.topicKey.startsWith("c12-bio-"))).toBe(false);
     for (const bank of [class12MathsBank, class12ChemistryBank, class12PhysicsBank]) expect(bank.some((q) => q.id.startsWith("C12B-"))).toBe(false);
     expect(class12BiologyBank.every((q) => q.id.startsWith("C12B-") && q.topicKey.startsWith("c12-bio-") && q.subject === "Biology")).toBe(true);

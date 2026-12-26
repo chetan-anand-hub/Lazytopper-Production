@@ -398,11 +398,11 @@ export default function FullMockPage() {
   // `subject` keys the Class 10 blueprints / draws (Maths | Science). CHEM-PRODUCT-1: a Class 12 paper's OWN subject comes from its
   // product (Chemistry 043 -> "Chemistry", never "Science") and is what its record, sitting and analysis carry.
   const subject = pc ? "Maths" : subjectFromParam(params.subject || sp.get("subject") || "Maths");
-  // PHYS-PRODUCT-1: Physics (042) -> "Physics" by the same rule.
-  const paperClassSubject: FMSubject | "Chemistry" | "Physics" =
-    pc?.product === "chemistry" ? "Chemistry" : pc?.product === "physics" ? "Physics" : subject;
+  // PHYS-PRODUCT-1: Physics (042) -> "Physics" by the same rule. BIO-PRODUCT-1: Biology (044) -> "Biology".
+  const paperClassSubject: FMSubject | "Chemistry" | "Physics" | "Biology" =
+    pc?.product === "chemistry" ? "Chemistry" : pc?.product === "physics" ? "Physics" : pc?.product === "biology" ? "Biology" : subject;
   const sessionSubject: SessionSubject =
-    paperClassSubject === "Chemistry" ? "chemistry" : paperClassSubject === "Physics" ? "physics" : subject === "Science" ? "science" : "maths";
+    paperClassSubject === "Chemistry" ? "chemistry" : paperClassSubject === "Physics" ? "physics" : paperClassSubject === "Biology" ? "biology" : subject === "Science" ? "science" : "maths";
   /** The Class 10 Maths | Science key the Class 10-only helpers (download limits, Board Pass offers) take. */
   const c10SessionSubject: "maths" | "science" = subject === "Science" ? "science" : "maths";
   // TEST-SERIES-1 — `?paper=<n>` opens series Full Mock #n: the SAME paper as PDF Mock #n, for every student.
@@ -3274,7 +3274,7 @@ export default function FullMockPage() {
           <div className="lt-ct__fsbody">
             <div className="lt-ct__fsq">
               <div className="lt-ct__sechead">
-                {sectionHeadOf(activeMock?.paper.questions, currentQuestion.section, pc?.product === "chemistry" || pc?.product === "physics") ?? `Section ${currentQuestion.section}`}
+                {sectionHeadOf(activeMock?.paper.questions, currentQuestion.section, pc?.product === "chemistry" || pc?.product === "physics" || pc?.product === "biology") ?? `Section ${currentQuestion.section}`}
               </div>
               <div className="lt-ct__qhead">
                 <div className="lt-ct__qnum lt-ct__fr">Q{currentQNumber}.</div>

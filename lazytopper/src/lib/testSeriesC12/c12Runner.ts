@@ -102,7 +102,7 @@ export function buildC12FullMockFrom(def: C12PaperDef, bank: readonly CanonicalQ
   const totalMarks = qs.reduce((s, q) => s + q.marks, 0);
   const blueprint: FMBlueprintRow[] = FM_BLUEPRINT.map((s) => {
     const rows = qs.filter((q) => q.section === s.section);
-    // PHYS-PRODUCT-1: Physics (042) prints the same D / E as Chemistry.
+    // PHYS-PRODUCT-1: Physics (042) prints the same D / E as Chemistry; BIO-PRODUCT-1: Biology (044) too.
     return { ...s, ...(c12IsScienceProduct(def.product) ? CHEM_FM_SECTION[s.section] : undefined), actualCount: rows.length, actualMarks: rows.reduce((a, q) => a + q.marks, 0), uniformMarks: uniformMarksOf(rows) };
   });
   const objectiveCount = qs.filter((q) => q.section === "A").length;

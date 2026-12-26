@@ -67,7 +67,7 @@ const TEST_SERIES_UNTIL = VALIDITY_LABEL;
  * C12-TS-SERVER-1 (owner ruling 12 Dec 2026): the two Class 12 Maths Test Series products (Standard 041 / Applied 241) are valid until
  * 31 March 2027, end of day IST - ONE constant (the owner may change it here). Neither is a PDF pack and neither is the Class 10 series.
  */
-const C12_TEST_SERIES_SKUS = Object.freeze(['test_series_c12_std', 'test_series_c12_app', 'test_series_c12_chem', 'test_series_c12_phys', 'test_series_c12_pcm_std', 'test_series_c12_pcm_app']); // C12-PCM-1: + the PCM combos; CHEM-PRODUCT-1: + Chemistry (043); PHYS-PRODUCT-1: + Physics (042)
+const C12_TEST_SERIES_SKUS = Object.freeze(['test_series_c12_std', 'test_series_c12_app', 'test_series_c12_chem', 'test_series_c12_phys', 'test_series_c12_bio', 'test_series_c12_pcm_std', 'test_series_c12_pcm_app']); // BIO-PRODUCT-1: + Biology (044); C12-PCM-1: + the PCM combos; CHEM-PRODUCT-1: + Chemistry (043); PHYS-PRODUCT-1: + Physics (042)
 const C12_TEST_SERIES_ENDS_MS = Date.parse('2027-03-31T23:59:59.999+05:30');
 const C12_TEST_SERIES_UNTIL = '31 March 2027';
 const isC12SeriesSku = (sku) => C12_TEST_SERIES_SKUS.includes(sku);

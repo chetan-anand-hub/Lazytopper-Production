@@ -261,6 +261,7 @@ describe("C12-PAYFIRST-1 · checkoutSurface", () => {
     expect(checkoutSurface("/class-12/maths/applied/test-series/")).toBe("c12_test_series_app");
     expect(checkoutSurface("/class-12/chemistry/test-series")).toBe("c12_test_series_chem");
     expect(checkoutSurface("/class-12/physics/test-series/")).toBe("c12_test_series_phys");
+    expect(checkoutSurface("/class-12/biology/test-series")).toBe("c12_test_series_bio"); // BIO-PRODUCT-1
     expect(checkoutSurface("/class-12/pricing")).toBe("c12_pricing");
     expect(checkoutSurface("/test-series")).toBe("test_series");
     expect(checkoutSurface("/pricing")).toBe("pricing");

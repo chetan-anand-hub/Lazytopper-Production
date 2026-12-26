@@ -7,11 +7,11 @@
 import type { SeriesChapterTest, SeriesFullMock, SeriesMockRound, SeriesProgress, SeriesTestProgress } from "../testSeries/testSeries";
 import { C12_PRODUCT_INFO } from "./c12Products";
 import { c12PaperKeyOfWorksheetId } from "./c12Access";
-import { c12ChapterTests, c12FullPapers, type C12Product } from "./c12Catalogue";
+import { c12ChapterTests, c12FullPapers, c12IsScienceProduct, type C12Product } from "./c12Catalogue";
 import { c12PaperPath } from "./c12Products";
 
 /** CHEM-PRODUCT-1: the picker's subject of a product - "Maths" for both Maths papers, "Chemistry" for 043 (never "Science"). */
-export type C12PickerSubject = "Maths" | "Chemistry" | "Physics"; // PHYS-PRODUCT-1: + Physics (042)
+export type C12PickerSubject = "Maths" | "Chemistry" | "Physics" | "Biology"; // PHYS-PRODUCT-1: + Physics (042); BIO-PRODUCT-1: + Biology (044)
 export function c12PickerSubject(product: C12Product): C12PickerSubject {
   return C12_PRODUCT_INFO[product].subjectLabel;
 }
@@ -76,6 +76,6 @@ export function c12SeriesProgress(product: C12Product, records: readonly Rec[]):
     done: Object.values(byCode).filter((p) => p.status !== "not-started").length,
     total: chapters.length + mocks.length,
     // The Class 10 shape carries Maths / Science only: a Maths product's trend under Maths; Chemistry's is not put under any Class 10 key.
-    mockTrend: { Maths: product === "chemistry" || product === "physics" ? [] : trend, Science: [] },
+    mockTrend: { Maths: c12IsScienceProduct(product) ? [] : trend, Science: [] },
   };
 }

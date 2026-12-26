@@ -51,8 +51,8 @@ const SECTION_MARKS: Record<string, number> = { A: 1, B: 2, C: 3, D: 5, E: 4 };
  *  Only a paper whose subject IS "Chemistry" reads these; every Class 10 / Maths sheet is byte-identical. */
 const CHEM_SECTION_MARK_HINT: Record<string, string> = { ...SECTION_MARK_HINT, D: "4 marks each", E: "5 marks each" };
 const CHEM_SECTION_MARKS: Record<string, number> = { ...SECTION_MARKS, D: 4, E: 5 };
-// PHYS-PRODUCT-1: a Class 12 Physics (042) paper prints the same sections (D 2 case x 4, E 3 long x 5), so it reads the same hints.
-const isChemPaper = (ws: { subject?: unknown }): boolean => ws.subject === "Chemistry" || ws.subject === "Physics";
+// PHYS-PRODUCT-1: a Class 12 Physics (042) paper prints the same sections (D 2 case x 4, E 3 long x 5), so it reads the same hints; BIO-PRODUCT-1: Biology (044) too.
+const isChemPaper = (ws: { subject?: unknown }): boolean => ws.subject === "Chemistry" || ws.subject === "Physics" || ws.subject === "Biology";
 /** CHEM-PAPERS-1: a Chemistry section's header states the marks its questions ACTUALLY carry ("5 marks each" when a chapter test's
  *  Section D holds two 5-mark long answers), never the full paper's fixed hint. Mixed marks read "4 or 5 marks". */
 function chemSectionHint(sec: string, qs: readonly PersistedWorksheetQuestion[]): string {

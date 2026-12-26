@@ -2,7 +2,7 @@
  * C12-ENTRY-DIET-1 (PERF-3) - the Class 12 Test Series helpers that only lazy code reads (the grade services and the Chapter Test /
  * Full Mock pages). Moved unchanged out of ./c12RecordsNs.ts, which ships in the entry chunk through sessionRecords.ts.
  */
-const C12_WORKSHEET = /^(ct|fm)-c12[sacp]-/; // CHEM-PRODUCT-1: + c (Chemistry 043); PHYS-PRODUCT-1: + p (Physics 042)
+const C12_WORKSHEET = /^(ct|fm)-c12[sacpb]-/; // CHEM-PRODUCT-1: + c (Chemistry 043); PHYS-PRODUCT-1: + p (Physics 042); BIO-PRODUCT-1: + b (Biology 044)
 
 /** Is this a Class 12 Test Series paper's worksheetId (a sitting of a C12 chapter test / full paper)? */
 export function isC12WorksheetId(worksheetId: string | null | undefined): boolean {

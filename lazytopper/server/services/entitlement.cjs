@@ -921,6 +921,8 @@ function createEntitlementGate(deps = {}) {
         ...(verdict.examClass === 12 && verdict.examSubject === 'chemistry' ? { examSubject: 'chemistry' } : {}),
         // PHYS-GRADER-1: likewise a Class 12 Physics paper (manifest family 'c12-phys'), for the grader's Physics conventions block.
         ...(verdict.examClass === 12 && verdict.examSubject === 'physics' ? { examSubject: 'physics' } : {}),
+        // BIO-PRODUCT-1: likewise a Class 12 Biology paper (manifest family 'c12-bio').
+        ...(verdict.examClass === 12 && verdict.examSubject === 'biology' ? { examSubject: 'biology' } : {}),
       };
       return 'admit';
     }

@@ -65,7 +65,7 @@ export type SeriesSubject = "Maths" | "Science";
  * Test Series PICKER can group by. Class 10's items stay SeriesSubject (the type parameter's default); only the Class 12 Chemistry
  * series names "Chemistry".
  */
-export type PickerSubject = SeriesSubject | "Chemistry" | "Physics"; // PHYS-PRODUCT-1: + Physics (042), never "Science"
+export type PickerSubject = SeriesSubject | "Chemistry" | "Physics" | "Biology"; // PHYS-PRODUCT-1: + Physics (042); BIO-PRODUCT-1: + Biology (044); never "Science"
 
 export interface SeriesChapterTest<S extends PickerSubject = SeriesSubject> {
   kind: "chapter";

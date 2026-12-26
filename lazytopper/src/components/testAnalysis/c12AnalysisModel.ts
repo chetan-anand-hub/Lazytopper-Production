@@ -36,8 +36,8 @@ export interface C12AnalysedQuestion extends AnalysedQuestion {
 
 /** Which product a Class 12 worksheetId belongs to (`ct-c12s-..` / `fm-c12a-..`), or null for anything else (incl. Class 10). */
 export function c12ProductOfWorksheetId(worksheetId: string | null | undefined): C12Product | null {
-  const m = /^(?:ct|fm)-c12([sacp])-/.exec(String(worksheetId ?? "")); // PHYS-PRODUCT-1: + p (Physics 042)
-  return m ? (m[1] === "s" ? "standard" : m[1] === "c" ? "chemistry" : m[1] === "p" ? "physics" : "applied") : null;
+  const m = /^(?:ct|fm)-c12([sacpb])-/.exec(String(worksheetId ?? "")); // PHYS-PRODUCT-1: + p (Physics 042); BIO-PRODUCT-1: + b (Biology 044)
+  return m ? (m[1] === "s" ? "standard" : m[1] === "c" ? "chemistry" : m[1] === "p" ? "physics" : m[1] === "b" ? "biology" : "applied") : null;
 }
 
 /** Knowledge-gap marks of ONE graded question (owner rule: weak = knowledge gaps only). */
@@ -83,7 +83,7 @@ export function analyseC12Test(src: C12TestSource, bank: ReadonlyMap<string, Can
       testTitle: src.title,
       surface: src.surface,
       // CHEM-PRODUCT-1: the analysed row carries the PAPER's subject (Chemistry 043 -> "Chemistry"), never a hard-coded Maths.
-      subject: src.product === "chemistry" ? "Chemistry" : src.product === "physics" ? "Physics" : "Maths", // PHYS-PRODUCT-1: + Physics
+      subject: src.product === "chemistry" ? "Chemistry" : src.product === "physics" ? "Physics" : src.product === "biology" ? "Biology" : "Maths", // PHYS-PRODUCT-1: + Physics; BIO-PRODUCT-1: + Biology
       gradedAt: src.gradedAt,
       qNumber: r.qNumber,
       id,

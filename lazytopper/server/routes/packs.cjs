@@ -270,6 +270,8 @@ function createPackRoutes(deps = {}) {
       if (String((env && env.TS_C12_CHEM_ENABLED) || '').trim() === '1' || packs.some((p) => p && p.sku === 'test_series_c12_chem')) c12Rows.push(['chem', 'c12-chem', 'test_series_c12_chem']);
       // PHYS-PRODUCT-1: Physics (042) likewise, once TS_C12_PHYS_ENABLED=1 or the caller holds a Physics pack (an admin grant).
       if (String((env && env.TS_C12_PHYS_ENABLED) || '').trim() === '1' || packs.some((p) => p && p.sku === 'test_series_c12_phys')) c12Rows.push(['phys', 'c12-phys', 'test_series_c12_phys']);
+      // BIO-PRODUCT-1: Biology (044) likewise, once TS_C12_BIO_ENABLED=1 or the caller holds a Biology pack.
+      if (String((env && env.TS_C12_BIO_ENABLED) || '').trim() === '1' || packs.some((p) => p && p.sku === 'test_series_c12_bio')) c12Rows.push(['bio', 'c12-bio', 'test_series_c12_bio']);
       for (const [field, family, sku] of c12Rows) {
         // `owns` = a LIVE pack of this product (its own sku + packId, not past its end date) - an expired one never reads "can check".
         const owns = packs.some((p) => p && p.sku === sku && isLivePack(p, c12Now, family));

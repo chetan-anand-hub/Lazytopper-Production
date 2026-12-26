@@ -538,7 +538,7 @@ export function storedFullMockScorecardVariant(
             (r) => {
               const slot = sectionFromTotalMarks(r.totalMarks);
               // CHEM-SECTION-LABELS-1 - Chemistry (043) prints the 4-mark case studies as D and the 5-mark long answers as E.
-              // PHYS-PRODUCT-1: Physics (042) prints the same D / E as Chemistry.
+              // PHYS-PRODUCT-1: Physics (042) prints the same D / E as Chemistry; BIO-PRODUCT-1: Biology (044) too.
               const printed = slot && isC12ScienceSubject(record.subject) ? (slot === "D" ? "E" : slot === "E" ? "D" : slot) : slot;
               return printed ? { section: printed, sectionBasis: "bank" } : null;
             },

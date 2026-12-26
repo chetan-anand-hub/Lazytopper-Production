@@ -100,9 +100,9 @@ export default function PaperCheckExtras({
     // C12-CHECKS-1: a Class 12 paper reads ITS product's state (GET /api/packs/mine?c12=1), never the Class 10 fetch.
     const readC12 = async (): Promise<MineChecks | null> => {
       const { readC12Ownership } = await import("../../lib/testSeriesC12/c12Ownership");
-      // CHEM-PRODUCT-1: + TS12C; PHYS-PRODUCT-1: + TS12P.
+      // CHEM-PRODUCT-1: + TS12C; PHYS-PRODUCT-1: + TS12P; BIO-PRODUCT-1: + TS12B.
       const o = await readC12Ownership(
-        c12Key!.startsWith("TS12S-") ? "standard" : c12Key!.startsWith("TS12C-") ? "chemistry" : c12Key!.startsWith("TS12P-") ? "physics" : "applied",
+        c12Key!.startsWith("TS12S-") ? "standard" : c12Key!.startsWith("TS12C-") ? "chemistry" : c12Key!.startsWith("TS12P-") ? "physics" : c12Key!.startsWith("TS12B-") ? "biology" : "applied",
       );
       if (!o) return null;
       return { ...(o.owns && o.status ? { testSeries: o.status as TestSeriesStatus } : {}), ...(o.freeTest ? { freeTest: o.freeTest as TestSeriesFreeTest } : {}) };

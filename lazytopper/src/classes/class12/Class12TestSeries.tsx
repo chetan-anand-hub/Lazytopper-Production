@@ -16,7 +16,7 @@ import { testSeriesChecksExplainer } from "../../lib/packs/packLabels";
 import { checksPolicyLive, CHECKS_FAQ_A } from "../../lib/checksPolicy/checksPolicy";
 import { freeWrittenCheckDisabled } from "../../lib/testSeries/seriesAccess";
 import { isC12SignedOutSample } from "../../lib/testSeries/signedOutAttempt";
-import { C12_FM_MIN_CBQ_MARKS, C12_FM_TOTAL_MARKS_OF, type C12Product } from "../../lib/testSeriesC12/c12Catalogue";
+import { C12_FM_MIN_CBQ_MARKS, C12_FM_TOTAL_MARKS_OF, c12IsScienceProduct, type C12Product } from "../../lib/testSeriesC12/c12Catalogue";
 import { c12ReadyCount } from "../../lib/testSeriesC12/c12Paper";
 import { buyC12Series, c12PayFirstMode, readC12BuyParam, type C12BuyOutcome, type C12PayFirstMode } from "../../lib/testSeriesC12/c12Checkout";
 // C12-PAYFIRST-1: Class 10's own signed-out pay-first pieces (in-app hop / guard, the up-front "Pay in Chrome" option, the parent panel,
@@ -113,9 +113,9 @@ export function c12SeriesName(product: C12Product): string {
 }
 
 /** CHEM-PRODUCT-1: competency-based marks per full paper - Maths at least 40 of 80 (owner 12 Dec); Chemistry at least half of 70.
- *  PHYS-PRODUCT-1: Physics the same as Chemistry (half of its 70). */
+ *  PHYS-PRODUCT-1: Physics the same as Chemistry (half of its 70); BIO-PRODUCT-1: Biology too. */
 function cbqMarksOf(product: C12Product): number {
-  return product === "chemistry" || product === "physics" ? Math.ceil(C12_FM_TOTAL_MARKS_OF[product] / 2) : C12_FM_MIN_CBQ_MARKS;
+  return c12IsScienceProduct(product) ? Math.ceil(C12_FM_TOTAL_MARKS_OF[product] / 2) : C12_FM_MIN_CBQ_MARKS;
 }
 
 /** The message a student forwards to a parent: what it is, the price, the link, and how the payment reaches the STUDENT's account. */
@@ -666,7 +666,7 @@ function Calendar({ rows, current }: { rows: C12ScheduleRow[]; current: C12Sched
 }
 
 /** Class 10's footer row (PublicLegalFooter's classes and order), Class 12 links only. */
-function Class12Footer({ paperSlug, maths = true, physics = false }: { paperSlug: string; maths?: boolean; physics?: boolean }) {
+function Class12Footer({ paperSlug, maths = true, physics = false, biology = false }: { paperSlug: string; maths?: boolean; physics?: boolean; biology?: boolean }) {
   return (
     <footer className="lt-public-legal lt-c12-ts-foot" aria-label="Legal" data-testid="c12-ts-footer">
       <span>{`© 2026 ${LEGAL_ENTITY_NAME}`}</span>
@@ -674,7 +674,8 @@ function Class12Footer({ paperSlug, maths = true, physics = false }: { paperSlug
       {maths && <Link to={class12SurfacePath("maths", "exam-trends", paperSlug)}>Class 12 Maths exam trends</Link>}
       {/* CHIPS-2027-1: Chemistry's footer names its own Exam Trends (the Chemistry page is on only with VITE_C12_CHEM=1). */}
       {/* PHYS-LAUNCH-1: Physics has its own Exam Trends page now, so its footer names it (never a link to another subject's). */}
-      {!maths && !physics && <Link to={class12SurfacePath("chemistry", "exam-trends")}>Class 12 Chemistry exam trends</Link>}
+      {/* BIO-PRODUCT-1: Biology has no Exam Trends page yet, so its footer names none. */}
+      {!maths && !physics && !biology && <Link to={class12SurfacePath("chemistry", "exam-trends")}>Class 12 Chemistry exam trends</Link>}
       {physics && <Link to={class12SurfacePath("physics", "exam-trends")}>Class 12 Physics exam trends</Link>}
       <Link to="/legal/privacy">Privacy</Link>
       <Link to="/legal/terms">Terms</Link>
@@ -1050,7 +1051,7 @@ function SeriesBody({ product }: { product: C12Product }) {
         )}
       </main>
       <div className="lt-ts-foot lt-c12-ts-footwrap">
-        <Class12Footer paperSlug={info.paperSlug} maths={isMaths} physics={product === "physics"} />
+        <Class12Footer paperSlug={info.paperSlug} maths={isMaths} physics={product === "physics"} biology={product === "biology"} />
       </div>
       {sheet}
       <C12PayFirstHosts />
@@ -1083,18 +1084,18 @@ function SeriesBody({ product }: { product: C12Product }) {
  * `/class-12/maths/:paper/test-series` and (CHEM-PRODUCT-1) `/class-12/chemistry/test-series` - the SAME page for every Class 12 product.
  * Chemistry is served only while the registry marks it live (VITE_C12_CHEM=1); otherwise its honest coming-soon subject page.
  */
-export default function Class12TestSeries({ science = "chemistry" }: { science?: "chemistry" | "physics" } = {}) {
+export default function Class12TestSeries({ science = "chemistry" }: { science?: "chemistry" | "physics" | "biology" } = {}) {
   const { subject: subjectParam, paper: paperSlug } = useParams();
   // The static `chemistry/test-series` route carries no params: it is the Chemistry page. PHYS-PRODUCT-1: the static
-  // `physics/test-series` route passes science="physics".
+  // `physics/test-series` route passes science="physics"; BIO-PRODUCT-1: `biology/test-series` passes science="biology".
   const subject = subjectParam ?? (paperSlug === undefined ? science : undefined);
   const entry = findSubject("12", subject);
   const paper = entry ? findPaper(entry, paperSlug) : null;
   const product = c12ProductOfRoute(entry?.slug, paper?.slug);
-  const label = product ? (product === "chemistry" || product === "physics" ? C12_PRODUCT_INFO[product].label : paper?.label) : null;
+  const label = product ? (c12IsScienceProduct(product) ? C12_PRODUCT_INFO[product].label : paper?.label) : null;
   useClass12Title(label ? `Class 12 ${label} Test Series` : "Class 12");
   if (!entry) return <Navigate to="/class-12" replace />;
-  if (!product || ((product === "chemistry" || product === "physics") && entry.status !== "live")) return <Navigate to={`/class-12/${entry.slug}`} replace />;
+  if (!product || (c12IsScienceProduct(product) && entry.status !== "live")) return <Navigate to={`/class-12/${entry.slug}`} replace />;
   return (
     <Class12Page title="Test Series" subtitle={`Class 12 ${label}`} bare>
       {c12ProductEnabled(product) ? <SeriesBody product={product} /> : <ComingSoon product={product} />}

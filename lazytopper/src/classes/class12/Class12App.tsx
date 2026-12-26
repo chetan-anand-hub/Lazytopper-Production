@@ -22,6 +22,7 @@ import Class12SubjectPicker from "./Class12SubjectPicker";
  *   /class-12/:subject/:paper/test-series/(ct|fm)/:n   one chapter test / full paper of it, on the Class 10 runner (C12-TS-RUNNER-1)
  *   /class-12/chemistry/test-series[/(ct|fm)/:n]   CHEM-PRODUCT-1: the Chemistry (043) Test Series (VITE_C12_CHEM=1)
  *   /class-12/physics/test-series[/(ct|fm)/:n]     PHYS-PRODUCT-1: the Physics (042) Test Series (VITE_C12_PHYS=1)
+ *   /class-12/biology/test-series[/(ct|fm)/:n]     BIO-PRODUCT-1: the Biology (044) Test Series (VITE_C12_BIO=1)
  *   /class-12/chemistry/exam-trends         CHIPS-2027-1: Chemistry (043) Exam Trends (VITE_C12_CHEM=1; else the subject page),
  *                                           via :subject/:seg (a one-paper subject's surface)
  *   anything else                           back inside Class 12
@@ -59,6 +60,9 @@ export default function Class12App() {
           coming-soon subject page). */}
       <Route path="physics/test-series" element={<Suspense fallback={null}><Class12TestSeries science="physics" /></Suspense>} />
       <Route path="physics/test-series/:kind/:n" element={<Suspense fallback={null}><Class12Runner science="physics" /></Suspense>} />
+      {/* BIO-PRODUCT-1: Biology (044) likewise, at /class-12/biology/test-series (flag-off: back to the coming-soon subject page). */}
+      <Route path="biology/test-series" element={<Suspense fallback={null}><Class12TestSeries science="biology" /></Suspense>} />
+      <Route path="biology/test-series/:kind/:n" element={<Suspense fallback={null}><Class12Runner science="biology" /></Suspense>} />
       <Route path=":subject" element={<Class12SubjectHome />} />
       <Route path=":subject/:seg" element={<Class12SubjectSegment />} />
       <Route path=":subject/:paper/exam-trends" element={<Class12ExamTrends />} />

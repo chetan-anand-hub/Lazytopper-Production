@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { C12_CHEM_BOARD_DATE, C12_MATHS_BOARD_DATE, C12_PHYS_BOARD_DATE, c12CurrentRow, c12Schedule } from "./c12Schedule";
+import { C12_BIO_BOARD_DATE, C12_CHEM_BOARD_DATE, C12_MATHS_BOARD_DATE, C12_PHYS_BOARD_DATE, c12CurrentRow, c12Schedule } from "./c12Schedule";
 
 describe("C12-TS-UI-REVAMP-1 - the Class 12 Maths pre-boards calendar", () => {
   it("the board date is CBSE's 9 Mar 2027 (date sheet of 6 Nov 2026), the same for Standard and Applied", () => {
@@ -41,5 +41,12 @@ describe("C12-TS-UI-REVAMP-1 - the Class 12 Maths pre-boards calendar", () => {
     const rows = c12Schedule("physics")!;
     expect(rows[3]).toMatchObject({ when: "1 Feb – 15 Feb 2027", from: "2027-02-01", to: "2027-02-15" });
     expect(rows[3].body).toContain("Board exam expected on 16 Feb 2027, until CBSE's final date sheet confirms it.");
+  });
+
+  it("BIO-PRODUCT-1: Biology (044) runs to its own board date, Thu 25 Mar 2027, called the expected date", () => {
+    expect(C12_BIO_BOARD_DATE).toBe("2027-03-25");
+    const rows = c12Schedule("biology")!;
+    expect(rows[3]).toMatchObject({ from: "2027-02-01", to: "2027-03-24" });
+    expect(rows[3].body).toContain("Board exam expected on 25 Mar 2027, until CBSE's final date sheet confirms it.");
   });
 });

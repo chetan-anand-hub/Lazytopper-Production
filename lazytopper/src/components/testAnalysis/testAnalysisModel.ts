@@ -32,10 +32,10 @@ export type AnalysisSurface = "chapter-test" | "full-mock";
 export type DisplaySubject = "Maths" | "Science";
 /** CHEM-PRODUCT-1: the subject an analysed row may carry - a Class 12 Chemistry row is "Chemistry" (never "Science"). Class 10 rows are
  *  DisplaySubject as before; the Class 10-only helpers (practice links, mock trend) keep DisplaySubject. */
-export type AnalysedSubject = DisplaySubject | "Chemistry" | "Physics"; // PHYS-PRODUCT-1: + Physics (042)
+export type AnalysedSubject = DisplaySubject | "Chemistry" | "Physics" | "Biology"; // PHYS-PRODUCT-1: + Physics (042); BIO-PRODUCT-1: + Biology (044)
 /** A row whose subject is a Class 10 one (the Class 10 practice-link helpers below take only these). PURE. */
 export const isClass10Row = <R extends { subject: AnalysedSubject }>(r: R): r is R & { subject: DisplaySubject } =>
-  r.subject !== "Chemistry" && r.subject !== "Physics";
+  r.subject !== "Chemistry" && r.subject !== "Physics" && r.subject !== "Biology";
 export type MissKind = "wrong" | "partial" | "not-attempted";
 
 import { TS_RETRY_SRC } from "./retrySrc";

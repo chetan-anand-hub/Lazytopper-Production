@@ -4,6 +4,8 @@
  * The SERVER decides everything that matters (POST /api/admin/grant-series, server/services/adminGrantSeries.cjs): who may give,
  * which series exist, price 0, the audit record. This sends only { uid, sku, requestId } - never a price.
  */
+import { c12BioEnabled } from "../../lib/testSeriesC12/c12Flag";
+
 export const GRANT_SERIES_API = "/api/admin/grant-series";
 
 /** The five series, in the server's order (adminGrantSeries.cjs GRANTABLE_SERIES_SKUS; the test compares the two lists). */
@@ -14,10 +16,17 @@ export const GRANT_SERIES_OPTIONS = [
   { sku: "test_series_c12_chem", name: "Class 12 Chemistry Test Series (043)" },
   { sku: "test_series_c12_phys", name: "Class 12 Physics Test Series (042)" },
 ] as const;
-export type GrantSeriesSku = (typeof GRANT_SERIES_OPTIONS)[number]["sku"];
+/** BIO-PRODUCT-1: Biology (044), offered only on a build with VITE_C12_BIO=1 (the server gives it only with TS_C12_BIO_ENABLED=1). */
+const GRANT_BIO_OPTION = { sku: "test_series_c12_bio", name: "Class 12 Biology Test Series (044)" } as const;
+export type GrantSeriesSku = (typeof GRANT_SERIES_OPTIONS)[number]["sku"] | typeof GRANT_BIO_OPTION.sku;
+
+/** The series the control offers on this build. */
+export function grantSeriesOptions(): ReadonlyArray<{ sku: GrantSeriesSku; name: string }> {
+  return c12BioEnabled() ? [...GRANT_SERIES_OPTIONS, GRANT_BIO_OPTION] : GRANT_SERIES_OPTIONS;
+}
 
 export function seriesName(sku: GrantSeriesSku): string {
-  return GRANT_SERIES_OPTIONS.find((o) => o.sku === sku)?.name ?? sku;
+  return [...GRANT_SERIES_OPTIONS, GRANT_BIO_OPTION].find((o) => o.sku === sku)?.name ?? sku;
 }
 
 export function grantConfirmLine(maskedStudent: string, sku: GrantSeriesSku): string {

@@ -279,6 +279,8 @@ function benefitLine(product) {
       return `Class 12 Chemistry full-length and chapter tests, with your written answers checked step by step, valid till ${C12_TEST_SERIES_UNTIL}.`;
     case 'test_series_c12_phys': // PHYS-PRODUCT-1
       return `Class 12 Physics full-length and chapter tests, with your written answers checked step by step, valid till ${C12_TEST_SERIES_UNTIL}.`;
+    case 'test_series_c12_bio': // BIO-PRODUCT-1
+      return `Class 12 Biology full-length and chapter tests, with your written answers checked step by step, valid till ${C12_TEST_SERIES_UNTIL}.`;
     case 'test_series':
       return `Numbered chapter tests and full mocks, with your written answers checked step by step, valid till ${VALIDITY_LABEL}.`;
     default:
