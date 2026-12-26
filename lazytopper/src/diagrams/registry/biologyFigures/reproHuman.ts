@@ -2,7 +2,6 @@
 import { BLACK, DARK, GREY, LIGHT, MID, SHADE, WHITE, add, blob, box, cap, ell, flow, lab, nuc, polar, pt, rect, strand, tube, words, type Draw, type XY } from "./bio";
 import { spermAt } from "./repro";
 
-const L = "l" as const;
 const R = "r" as const;
 
 const spermatogenesis: Draw = (m) => {

@@ -256,7 +256,7 @@ describe("solution figure ASSETS — Class 12 Biology drawings are generated and
   it("every help figure is display only: a 2+ mark row without a Diagram: step, no step number, solution slot, a caption that says it is not needed", () => {
     expect(BIOLOGY_HELP_FIGURES.flatMap((b) => biologyHelpProblems(rows.get(b.questionId), b, HELP_CAPTION).map((p) => `${b.questionId}: ${p}`))).toEqual([]);
     // CONTROL: the same check refuses a row that asks for a drawing, a step number, a question slot and a plain caption.
-    const b = { ...BIOLOGY_HELP_FIGURES[0], step: 1, slot: "question", caption: "Embryo sac" };
+    const b = { ...BIOLOGY_HELP_FIGURES.find((h) => h.filePath.includes("/reproductive-health/"))!, step: 1, slot: "question", caption: "Embryo sac" };
     const p = biologyHelpProblems(rows.get("C12B-EXEMP-01-vsa-13"), b, HELP_CAPTION).join(" | ");
     for (const w of [/marked Diagram: step/, /chapter folder/, /names a step/, /solution slot/, /only a help/]) expect(p).toMatch(w);
   });
