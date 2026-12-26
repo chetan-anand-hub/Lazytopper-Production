@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="284" viewBox="0 0 420 284" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Expected gel: a 12 kb DNA cut with E, with H and with both</title>
+<desc>Three lanes. E: bands at 7, 3 and 2 kb. H: bands at 7 and 5 kb. E + H: bands at 4 kb, 3 kb (two fragments of this size, drawn thicker) and 2 kb. The wells are at the cathode end and the anode is at the far end.</desc>
+<rect width="420" height="284" fill="#ffffff"/>
+<line x1="67" y1="202.61" x2="72" y2="202.61" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="167.39" x2="72" y2="167.39" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="142.4" x2="72" y2="142.4" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="123.01" x2="72" y2="123.01" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="93.78" x2="72" y2="93.78" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="46.95" x2="72" y2="46.95" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="79.5" y="26" width="68.33" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="86.17" y="90.78" width="55" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="86.17" y="164.39" width="55" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="86.17" y="199.61" width="55" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="162.83" y="26" width="68.33" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="169.5" y="90.78" width="55" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="169.5" y="120.01" width="55" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="246.17" y="26" width="68.33" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="252.83" y="139.4" width="55" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="252.83" y="164.39" width="55" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="252.83" y="199.61" width="55" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<line x1="336" y1="38" x2="336" y2="224" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 336 224 L 339.26 216.7 L 332.74 216.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="252.83" y="162.39" width="55" height="10" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<text x="64" y="207.11" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="64" y="171.89" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="64" y="146.9" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="64" y="127.51" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">5</text>
+<text x="64" y="98.28" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">7</text>
+<text x="64" y="51.45" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
+<text x="64" y="20" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">kb</text>
+<text x="113.67" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">E</text>
+<text x="197" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">H</text>
+<text x="280.33" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">E + H</text>
+<text x="354" y="131" font-size="12" text-anchor="middle" fill="#111111" transform="rotate(-90 354 131)">DNA moves</text>
+<text x="197" y="254" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">In the lane E + H the 3 kb band holds two fragments,</text>
+<text x="197" y="268" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2–5 kb and 9–12 kb, so it is about twice as bright.</text>
+<text x="64" y="18" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">wells (–)</text>
+<text x="346" y="240" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">anode (+)</text>
+</svg>

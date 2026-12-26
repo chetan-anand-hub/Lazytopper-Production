@@ -81,7 +81,8 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     ],
     "finalAnswer": "1.0 mm",
     "isCompetencyBased": true,
-    "sourcePaper": "LazyTopper"
+    "sourcePaper": "LazyTopper",
+    "variantFamily": "BTA-meristem"
   },
   {
     "id": "C12B-LT-BTA-004",
@@ -254,20 +255,20 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The pro-insulin made in the human body has 86 amino acids. The mature insulin has chain A of 21 and chain B of 30 amino acids. How many amino acids are removed when pro-insulin matures?",
+    "questionText": "Four preparations were analysed after their disulphide bonds had been broken. The table shows the chains found in each.\nPreparation | Chains found (number of amino acids)\nP | one chain of 86\nQ | one chain of 51\nR | two chains, of 21 and of 30\nS | two chains, of 21 and of 35\nWhich preparation is mature human insulin, and how many amino acids were lost from the chain of P to form it?",
     "options": [
-      "9",
-      "35",
-      "51",
-      "65"
+      "P; 0",
+      "Q; 35",
+      "R; 35",
+      "R; 51"
     ],
-    "answer": "35",
+    "answer": "R; 35",
     "solutionSteps": [
-      "[1 mark] Mature insulin has 21 + 30 = 51 amino acids, so 86 – 51 = 35 are removed; this is the stretch that has the C peptide. Correct option: (B)"
+      "[1 mark] Mature insulin has two chains joined by disulphide bonds, so only R can be it: 21 + 30 = 51 amino acids. P, of 86, is pro-insulin, so 86 – 51 = 35 amino acids (the stretch with the C peptide) were removed. Q has 51 amino acids but in one chain. Correct option: (C)"
     ],
-    "finalAnswer": "35",
+    "finalAnswer": "R; 35",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "BTA-C-peptide"
@@ -676,7 +677,8 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     ],
     "finalAnswer": "Assertion (A) is true but Reason (R) is false.",
     "isCompetencyBased": true,
-    "sourcePaper": "LazyTopper"
+    "sourcePaper": "LazyTopper",
+    "variantFamily": "BTA-chains"
   },
   {
     "id": "C12B-LT-BTA-026",
@@ -1114,7 +1116,8 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     ],
     "finalAnswer": "(a) Chains not joined; disulphide bonds not made (b) No C peptide has to be removed. (c) No; 2.4 and 3.4",
     "isCompetencyBased": true,
-    "sourcePaper": "LazyTopper"
+    "sourcePaper": "LazyTopper",
+    "variantFamily": "BTA-chains"
   },
   {
     "id": "C12B-LT-BTA-045",
@@ -1325,7 +1328,8 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     ],
     "finalAnswer": "(a) Apical meristem, 0.03 as in a healthy plant (b) To be sure no infected piece was multiplied (c) No, they were infected again in the field; use fresh virus-free plants",
     "isCompetencyBased": true,
-    "sourcePaper": "LazyTopper"
+    "sourcePaper": "LazyTopper",
+    "variantFamily": "BTA-meristem"
   },
   {
     "id": "C12B-LT-BTA-053B",
@@ -1347,7 +1351,8 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     ],
     "finalAnswer": "(a) Apical meristem, 0.03 as in a healthy plant (b) To be sure no infected piece was multiplied (c) No, stem cuttings carry the virus, meristems do not.",
     "isCompetencyBased": true,
-    "sourcePaper": "LazyTopper"
+    "sourcePaper": "LazyTopper",
+    "variantFamily": "BTA-meristem"
   },
   {
     "id": "C12B-LT-BTA-054A",
@@ -1382,14 +1387,14 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nBefore a Bt crop is released, its protein is fed to different animals. The table shows the results for one Bt protein. (The data are imaginary.)\nAnimal | pH of the gut | Toxin binds to gut cells | Animals that died (%)\ncotton bollworm | 10.2 | yes | 94\nbeetle | 9.8 | no | 2\nmouse | 2 to 7 | no | 0\nwater insect | 6.5 | yes | 1\n(a) From the table, state the two conditions that must both be met for the protein to kill an animal. (1)\n(b) Why did the beetle survive though its gut is alkaline? (1)\n(c) The bacterium that makes this protein is not killed by it. Give the reason. What change would you expect in the midgut cells of the bollworm after it eats the protein? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nBefore a Bt crop is released, its protein is fed to different animals. The table shows the results for one Bt protein. (The data are imaginary.)\nAnimal | pH of the gut | Toxin binds to gut cells | Animals that died (%)\ncotton bollworm | 10.2 | yes | 94\nbeetle | 9.8 | no | 2\nmouse | 2 to 7 | no | 0\nwater insect | 6.5 | yes | 1\n(a) From the table, state the two conditions that must both be met for the protein to kill an animal. (1)\n(b) Why did the beetle survive though its gut is alkaline? (1)\n(c) A sixth kind of insect was then tested: the pH of its gut is 10.0 and 3% of them died. Using the table, say which step of the action of the toxin has most likely failed in it, and name the test that would settle the matter. (2)",
     "solutionSteps": [
       "[1 mark] (a) An alkaline gut, and gut cells to which the toxin can bind.",
       "[1 mark] (b) The toxin becomes active there but cannot bind to its midgut cells, so no pores are formed; Bt toxins are insect-group specific.",
-      "[1 mark] (c) In the bacterium the protein exists as an inactive protoxin; it becomes active only in an alkaline medium such as the gut of the insect.",
-      "[1 mark] The active toxin binds to the surface of the cells and creates pores; the cells swell and burst (lysis), and the insect dies."
+      "[1 mark] (c) Its gut is alkaline, so the crystals dissolve and the toxin becomes active; the step that has failed must be the binding of the toxin to its gut cells, as in the beetle (pH 9.8, no binding, 2% died).",
+      "[1 mark] Test whether the active toxin binds to its midgut cells (the third column of the table); if it does not, no pores are formed."
     ],
-    "finalAnswer": "(a) Alkaline gut and binding to gut cells (b) No binding (c) It is an inactive protoxin in the bacterium; pores, swelling and lysis of midgut cells",
+    "finalAnswer": "(a) Alkaline gut and binding to gut cells (b) No binding (c) Binding to the gut cells has failed; test the binding",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -1470,14 +1475,14 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Read the following passage and answer the questions that follow.\nBefore 1983 insulin was extracted from the pancreas of slaughtered cattle and pigs. About 8 kg of pancreas gives 1 g of insulin. A patient needs about 0.75 g of insulin in a year. A company now grows E. coli in a vessel of 1000 litres; suppose that every litre of the culture gives 0.15 g of insulin.\n(a) How much pancreas is needed to treat one patient for a year? (1)\n(b) For how many patients does one batch of the culture supply insulin for a year? (1)\n(c) The human DNA put into E. coli is for chains A and B and not for pro-insulin. Give the reason. What has to be done after the chains are extracted? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nBefore 1983 insulin was extracted from the pancreas of slaughtered cattle and pigs. About 8 kg of pancreas gives 1 g of insulin. A patient needs about 0.75 g of insulin in a year. A company now grows E. coli in a vessel of 1000 litres; suppose that every litre of the culture gives 0.15 g of insulin.\n(a) How much pancreas is needed to treat one patient for a year? (1)\n(b) For how many patients does one batch of the culture supply insulin for a year? (1)\n(c) One litre of a later run gave 80 units of chain A and 50 units of chain B, one unit of each being needed for one unit of insulin. How many units of insulin can be made from this litre, and what must be done to the chains? (2)",
     "solutionSteps": [
       "[1 mark] (a) 0.75 × 8 = 6 kg.",
       "[1 mark] (b) 1000 × 0.15 = 150 g; 150 ÷ 0.75 = 200 patients.",
-      "[1 mark] (c) Pro-insulin has an extra stretch, the C peptide, which has to be removed to form mature insulin; this step is avoided with separate chains.",
-      "[1 mark] Chains A and B are combined by creating disulphide bonds to form human insulin."
+      "[1 mark] (c) 50 units: chain B is the smaller number, so 30 units of chain A are left over.",
+      "[1 mark] The two chains must be combined by creating disulphide bonds between them."
     ],
-    "finalAnswer": "(a) 6 kg (b) 200 patients (c) No C peptide to remove; chains joined by disulphide bonds",
+    "finalAnswer": "(a) 6 kg (b) 200 patients (c) 50 units; join the chains by disulphide bonds",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -1786,14 +1791,14 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nThe first vaccine against hepatitis B was made from the blood plasma of infected persons, from which the surface protein of the virus was separated. Later the gene for this protein was put into yeast, and the protein made by yeast is used as the vaccine. The graph shows the doses of both made by an imaginary company.\n(a) Why did the number of doses of the first vaccine remain low? (1)\n(b) In year 5, how many times as many doses came from yeast as from plasma? (1)\n(c) Explain, in order, the main steps by which yeast is made to produce the protein of a virus. (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nThe first vaccine against hepatitis B was made from the blood plasma of infected persons, from which the surface protein of the virus was separated. Later the gene for this protein was put into yeast, and the protein made by yeast is used as the vaccine. The graph shows the doses of both made by an imaginary company.\n(a) Why did the number of doses of the first vaccine remain low? (1)\n(b) In year 5, how many times as many doses came from yeast as from plasma? (1)\n(c) The company did not collect more plasma in any year than in year 1. Using the graph, state the year in which the vaccine from yeast first passed the vaccine from plasma, and explain why its number could be raised year after year while the other could not. (2)",
     "solutionSteps": [
       "[1 mark] (a) It depended on the plasma of infected persons, of which only a limited amount can be collected.",
       "[1 mark] (b) 100 ÷ 5 = 20 times.",
-      "[1 mark] (c) The gene for the surface protein is isolated from the virus and linked with a vector; the recombinant DNA is introduced into yeast.",
-      "[1 mark] The yeast is grown on a large scale; the gene is expressed and the protein is extracted and purified."
+      "[1 mark] (c) Year 2: 15 lakh doses from yeast against 4 lakh from plasma.",
+      "[1 mark] The yeast with the gene can be grown in larger and larger vessels whenever more is needed, while the first vaccine depended on the plasma of infected persons, which is limited (4 to 5 lakh doses every year)."
     ],
-    "finalAnswer": "(a) Limited plasma of infected persons (b) 20 times (c) Isolate gene, link to vector, put into yeast, grow, extract and purify",
+    "finalAnswer": "(a) Limited plasma of infected persons (b) 20 times (c) Year 2; yeast can be grown in any amount, plasma cannot",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
@@ -1922,7 +1927,7 @@ export const C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED: C12BRow[] = [
       "[1 mark] (b) Probe (½): a single-stranded DNA pairs only with its complementary sequence, so it shows whether the changed gene is present though she has no symptoms (½).",
       "[1 mark] (c) ELISA for antibodies (½): antibodies stay in the blood long after the virus is gone (½).",
       "[1 mark] (d) Culture (½): living bacteria are needed to see which antibiotic stops their growth (½).",
-      "[1 mark] (e) PCR (½): it makes many copies of the gene from the DNA of a few cells, so that the mutation can be found (½)."
+      "[1 mark] (e) PCR (½), or PCR followed by a probe for the changed gene: it makes many copies of the gene from the DNA of a few cells, so that the mutation can be found (½)."
     ],
     "finalAnswer": "(a) PCR (b) Probe (c) ELISA for antibodies (d) Culture (e) PCR",
     "isCompetencyBased": true,

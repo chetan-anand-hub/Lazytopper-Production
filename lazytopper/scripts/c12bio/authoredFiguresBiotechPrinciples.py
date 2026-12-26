@@ -218,3 +218,20 @@ def _():
     a.at(10, 11.4, "inducer added to Q", 7, 5, size=12)
     key(f, [("culture P", dict(w=2, dash=True)), ("culture Q", dict(w=2))])
     return f
+
+@fig("BPP-056-solution")
+def _():
+    """Model answer drawing for BPP-056(b): the gel of a 12 kb DNA cut with E, with H and with both."""
+    lo, hi, w, h, top, x0 = 1.6, 13, 250, 210, 26, 72
+    f = gel("Expected gel: a 12 kb DNA cut with E, with H and with both",
+            "Three lanes. E: bands at 7, 3 and 2 kb. H: bands at 7 and 5 kb. E + H: bands at 4 kb, 3 kb (two fragments of this size, drawn thicker) and 2 kb. The wells are at the cathode end and the anode is at the far end.",
+            [("E", [7, 3, 2]), ("H", [7, 5]), ("E + H", [4, 3, 2])], [2, 3, 4, 5, 7, 12], "kb", lo, hi, h=h, w=w, x0=x0,
+            note="In the lane E + H the 3 kb band holds two fragments,")
+    step = w / 3
+    y = top + 14 + (h - 28) * (math.log(hi) - math.log(3)) / (math.log(hi) - math.log(lo))
+    f.rect(x0 + 2 * step + step * 0.09 + step * 0.08, y - 5, step * 0.66, 10, BLACK, lw=0.5)
+    f.t(x0 + w / 2, top + h + 32, "2\u20135 kb and 9\u201312 kb, so it is about twice as bright.", "middle", 12)
+    f.t(x0 - 8, top - 8, "wells (\u2013)", "end", 12)
+    f.t(x0 + w + 24, top + h + 4, "anode (+)", "middle", 12)
+    f.h += 22
+    return f

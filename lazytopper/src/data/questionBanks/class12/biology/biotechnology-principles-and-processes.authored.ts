@@ -380,7 +380,8 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED: C12BRow[] = [
     ],
     "finalAnswer": "A gene gun suits plants that Agrobacterium hardly infects.",
     "isCompetencyBased": true,
-    "sourcePaper": "LazyTopper"
+    "sourcePaper": "LazyTopper",
+    "variantFamily": "BPP-transfer"
   },
   {
     "id": "C12B-LT-BPP-015",
@@ -450,16 +451,16 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED: C12BRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "In place of the thermostable enzyme, a student uses DNA polymerase of E. coli, which is destroyed at 94 °C. She adds it once, before the first cycle (94 °C, then 55 °C, then a suitable temperature for the enzyme). She starts with 1000 molecules of DNA and runs 3 cycles. How many double-stranded copies can she get?",
     "options": [
-      "Not more than 1000",
+      "1000",
       "2000",
       "4000",
       "8000"
     ],
-    "answer": "Not more than 1000",
+    "answer": "1000",
     "solutionSteps": [
       "[1 mark] The first step of the very first cycle (94 °C) already destroys the enzyme, so no strand is copied in any cycle: at most the original 1000 molecules are there. A thermostable polymerase remains active. Correct option: (A)"
     ],
-    "finalAnswer": "Not more than 1000",
+    "finalAnswer": "1000",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -709,7 +710,7 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED: C12BRow[] = [
     "solutionSteps": [
       "[1 mark] (a) The two sticky ends of the same vector are complementary; ligase joined them again, so the β-galactosidase gene is complete and its enzyme gives the blue colour.",
       "[½ mark] (b) In these the vector closed on itself without taking up foreign DNA (non-recombinants).",
-      "[½ mark] By adding more foreign DNA than vector, so that a cut vector meets an insert more often (or by cutting with two different enzymes, so that the ends of the vector cannot join each other)."
+      "[½ mark] By adding more foreign DNA than vector, so that a cut vector meets an insert more often; or by cutting with two different enzymes, so that the two ends of the vector are not complementary; or by treating the cut vector so that its own ends can no longer be joined to each other while they can still be joined to the insert."
     ],
     "finalAnswer": "(a) The vector ends joined again. (b) Non-recombinants; use more foreign DNA or two enzymes",
     "isCompetencyBased": true,
@@ -1037,7 +1038,8 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED: C12BRow[] = [
     ],
     "finalAnswer": "(a) Q: delivers the gene without a tumour (b) The borders are needed for transfer. (c) Not pathogenic but still delivers genes; retrovirus",
     "isCompetencyBased": true,
-    "sourcePaper": "LazyTopper"
+    "sourcePaper": "LazyTopper",
+    "variantFamily": "BPP-transfer"
   },
   {
     "id": "C12B-LT-BPP-042",
@@ -1142,14 +1144,14 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nA phage was grown in two strains, K and R, of E. coli. The phages obtained from each strain were then used to infect both strains again. The table shows how many of 100 million phages could multiply. (The data are imaginary.)\nPhages grown in | Infect strain K | Infect strain R\nstrain K | 100 million | 10 thousand\nstrain R | 100 million | 100 million\n(a) Which strain has a restriction enzyme? Give the evidence. (1)\n(b) Why can phages grown in strain R infect strain R without difficulty? (1)\n(c) Of what use is the restriction enzyme to the bacterium, and why did its discovery make recombinant DNA technology possible? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nA phage was grown in two strains, K and R, of E. coli. The phages obtained from each strain were then used to infect both strains again. The table shows how many of 100 million phages could multiply. (The data are imaginary.)\nPhages grown in | Infect strain K | Infect strain R\nstrain K | 100 million | 10 thousand\nstrain R | 100 million | 100 million\n(a) Which strain has a restriction enzyme? Give the evidence. (1)\n(b) Why can phages grown in strain R infect strain R without difficulty? (1)\n(c) The 10 thousand phages that did multiply in strain R were collected and used to infect strain K. How many of 100 million will multiply there? What does your answer show about the strain in which a phage was last grown? (2)",
     "solutionSteps": [
       "[1 mark] (a) Strain R: most phages grown in K fail to multiply in it (10 thousand of 100 million), as their DNA is cut.",
       "[1 mark] (b) Their DNA was made in strain R, where methyl groups were added to it; the enzyme does not cut such DNA.",
-      "[1 mark] (c) It restricts the growth of phages: it cuts the foreign DNA that enters the cell.",
-      "[1 mark] It cuts DNA at a specific sequence and can leave sticky ends, so a desired gene can be cut out and linked with a vector."
+      "[1 mark] (c) About 100 million: the table shows that phages grown in either strain multiply fully in strain K, which does not restrict them.",
+      "[1 mark] Whether a phage is restricted depends on the strain in which its DNA was last made, not on the strain of its parents; the marking is put on the DNA afresh in every host."
     ],
-    "finalAnswer": "(a) R; phages from K are restricted there. (b) Their DNA has the methyl groups of R. (c) It destroys phage DNA; it cuts at specific sites, which allows genes to be joined",
+    "finalAnswer": "(a) R; phages from K are restricted there. (b) Their DNA has the methyl groups of R. (c) About 100 million; the marking comes from the last host",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -1212,14 +1214,14 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nA museum has the skin of an animal that died out more than a hundred years ago. A tiny sample of the skin was used for PCR with primers for one gene. The figure shows the gel along with DNA of living animals, of the scientist who did the work, and water. (The data are imaginary.)\n(a) To which living animal is the museum animal more closely related, going by this gene? What is seen in the gel? (1)\n(b) Why did the scientist test his own DNA and water? (1)\n(c) Explain why PCR could be used with such old and scanty material, and why a very long gene could perhaps not be copied from it. (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nA museum has the skin of an animal that died out more than a hundred years ago. A tiny sample of the skin was used for PCR with primers for one gene. The figure shows the gel along with DNA of living animals, of the scientist who did the work, and water. (The data are imaginary.)\n(a) Which living animal does it resemble in the length of this gene? What is seen in the gel? (1)\n(b) Why did the scientist test his own DNA and water? (1)\n(c) Explain why PCR could be used with such old and scanty material, and why a very long gene could perhaps not be copied from it. (2)",
     "solutionSteps": [
       "[1 mark] (a) The zebra: both give a band of the same size (220 bp), while the horse gives one of 260 bp.",
       "[1 mark] (b) To be sure that the band does not come from his own DNA or from DNA in the materials; both lanes are empty, so the result can be trusted.",
       "[1 mark] (c) PCR makes about a billion copies from very little DNA.",
       "[1 mark] In old material the DNA is broken into short pieces, so a complete template for a long gene may not be left."
     ],
-    "finalAnswer": "(a) Zebra, same size of band (b) Controls against contamination (c) PCR amplifies tiny amounts; old DNA is broken",
+    "finalAnswer": "(a) The zebra, same size of band (b) Controls against contamination (c) PCR amplifies tiny amounts; old DNA is broken",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
@@ -1236,14 +1238,14 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nA museum has the skin of an animal that died out more than a hundred years ago. A tiny sample of the skin was used for PCR with primers for one gene. The figure shows the gel along with DNA of living animals, of the scientist who did the work, and water. (The data are imaginary.)\n(a) To which living animal is the museum animal more closely related, going by this gene? What is seen in the gel? (1)\n(b) Why did the scientist test his own DNA and water? (1)\n(c) Both the zebra and the skin gave a band at 220 bp. Does this prove that their genes have the same base sequence? How can this be found out from the bands? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nA museum has the skin of an animal that died out more than a hundred years ago. A tiny sample of the skin was used for PCR with primers for one gene. The figure shows the gel along with DNA of living animals, of the scientist who did the work, and water. (The data are imaginary.)\n(a) Which living animal does it resemble in the length of this gene? What is seen in the gel? (1)\n(b) Why did the scientist test his own DNA and water? (1)\n(c) Two of the lanes have their bands at the same height. Does this prove that these two pieces of DNA have the same base sequence? How can that be found out, starting from the bands on this gel? (2)",
     "solutionSteps": [
       "[1 mark] (a) The zebra: both give a band of the same size (220 bp), while the horse gives one of 260 bp.",
       "[1 mark] (b) To be sure that the band does not come from his own DNA or from DNA in the materials; both lanes are empty, so the result can be trusted.",
-      "[1 mark] (c) No. A gel separates fragments by size only; fragments of the same length can have different sequences.",
-      "[1 mark] The DNA is taken out of the gel (elution) and its bases are sequenced (or it is cut with restriction enzymes and the fragments are compared)."
+      "[1 mark] (c) No. A gel separates fragments by their size only, and two fragments of the same length can have different base sequences.",
+      "[1 mark] The two bands are cut out and the DNA is taken out of the gel (elution); its bases are then sequenced (or it is cut with restriction enzymes and the fragments are compared)."
     ],
-    "finalAnswer": "(a) Zebra, same size of band (b) Controls against contamination (c) No, only size is shown; elute and sequence",
+    "finalAnswer": "(a) The zebra, same size of band (b) Controls against contamination (c) No, only size is shown; elute the bands and sequence them",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
@@ -1375,14 +1377,14 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nThe figure shows one run of a stirred-tank bioreactor in which bacteria make a recombinant protein. The operator writes: 'Hour 12: the motor of the stirrer stopped. Hour 16: repaired.' (The data are imaginary.) The upper graph gives the oxygen dissolved in the medium, the lower one the product.\n(a) What happened to the oxygen when the stirrer stopped, though air was still being let in? Explain. (1)\n(b) What was the effect on the product? Use values from the graph. (1)\n(c) Suppose that the same run had been done in twenty shake flasks of 5 litres in place of one vessel of 100 litres. Give two advantages of the single bioreactor. (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nThe figure shows one run of a stirred-tank bioreactor in which bacteria make a recombinant protein. The operator writes: 'Hour 12: the motor of the stirrer stopped. Hour 16: repaired.' (The data are imaginary.) The upper graph gives the oxygen dissolved in the medium, the lower one the product.\n(a) What happened to the oxygen when the stirrer stopped, though air was still being let in? Explain. (1)\n(b) What was the effect on the product? Use values from the graph. (1)\n(c) Between hour 18 and hour 24 the oxygen stayed near 49% and the product rose from about 3.5 to 8 g per litre. In which part of the run is most of the product formed? Advise the operator when to stop this run, with a reason from the two graphs. (2)",
     "solutionSteps": [
       "[1 mark] (a) It fell from about 50% to about 2%: without stirring the air is not mixed evenly in the medium, while the cells go on using oxygen.",
       "[1 mark] (b) It hardly increased between hours 12 and 16 (about 3 to 3.3 g per litre), while it had risen steadily before.",
-      "[1 mark] (c) Temperature, pH, oxygen and foam can be controlled in one vessel for the whole culture, so conditions are uniform and optimal.",
-      "[1 mark] Samples can be withdrawn through ports without stopping the run (also: less work, less risk of contamination than with twenty flasks)."
+      "[1 mark] (c) In the later hours: more than half of the product (3.5 to 8 g per litre) is formed between hours 18 and 24, while only 3 g per litre was formed in the first 12 hours.",
+      "[1 mark] Not before hour 24: the product is still rising steeply there and the oxygen is steady, so the cells are still working; the run should go on until the curve of the product becomes level."
     ],
-    "finalAnswer": "(a) It fell to 2%; no even mixing (b) Almost no increase from hour 12 to 16 (c) Controlled uniform conditions; easy sampling, less contamination",
+    "finalAnswer": "(a) It fell to 2%; no even mixing (b) Almost no increase from hour 12 to 16 (c) Most of it comes late in the run; do not stop at hour 24, the curve is still rising",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
@@ -1453,7 +1455,8 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED: C12BRow[] = [
     ],
     "finalAnswer": "(a) Agrobacterium for tobacco, gene gun for maize (b) Shoots DNA-coated gold or tungsten particles; physical method (c) Pathogen of dicots; tumour genes removed, delivery kept",
     "isCompetencyBased": true,
-    "sourcePaper": "LazyTopper"
+    "sourcePaper": "LazyTopper",
+    "variantFamily": "BPP-transfer"
   },
   {
     "id": "C12B-LT-BPP-052B",
@@ -1475,7 +1478,8 @@ export const C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_AUTHORED: C12BRow[] = [
     ],
     "finalAnswer": "(a) Agrobacterium for tobacco, gene gun for maize (b) Shoots DNA-coated gold or tungsten particles; physical method (c) An insert can inactivate a plant gene; Agrobacterium",
     "isCompetencyBased": true,
-    "sourcePaper": "LazyTopper"
+    "sourcePaper": "LazyTopper",
+    "variantFamily": "BPP-transfer"
   },
   {
     "id": "C12B-LT-BPP-053A",
