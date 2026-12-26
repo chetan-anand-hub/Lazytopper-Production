@@ -53,7 +53,7 @@ The Class 12 checks were keyed on `examClass 12` alone, so they reached Biology 
 
 - **Wrong relation:** a later line loses its marks only if it rests on the wrong relation: it reads its symbol or a value the question does not give, or
   puts numbers into it for the same quantity ("R = GPP + NPP", then "4000 + 2000 = 6000" or "Respiration = …"). Position, comments and the verdict on
-  the final answer are not evidence, and a value the key prints too is kept.
+  the final answer are not evidence, and a value the key gives for the SAME quantity is kept.
 - **Error carried forward, miscopy at ½:** the same test the other way: "p = 0.47" (slip), then "2pq = 0.59", earns its mark. Where the line can be checked
   against the student's own values it must agree, and a comment that names the line's own fault ("p² is p × p, not 2p") stops it.
 - **Units (B14):** the shared unit ruling and its comment. Biology adds only which numbers owe a unit (the key value has one, READ FROM THE KEY, or the question asks) and

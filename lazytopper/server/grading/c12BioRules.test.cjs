@@ -278,6 +278,36 @@ test('printed caps: "any two" without part labels, only when the sizes leave no 
   assert.equal(grade([...four, wrong('wrong', 2, '× No.')], key).marksAwarded, 1);
   assert.equal(grade([...four, right('half the mechanism', 1), wrong('other half', 1, '× No.')], { ...key, solutionSteps: [key.solutionSteps[0], '[1 mark] x (½ + ½)', '[1 mark] y'] }).marksAwarded, 3, 'another ½ point in the key: left to the marker');
 });
+/* Third review (9550f3aa) */
+test('error carried forward: a comment that blames an EARLIER value is not a fault of the line; one that blames the line is', () => {
+  const p47 = slip('p = 0.47', 1, '× 1 − 0.63 is 0.37.');
+  const ask = (ann, work = '2pq = 2 × 0.47 × 0.63 = 0.59') => grade([right('q = 0.63', 1), p47, unpaid(work, 1, ann)], { ...HW, marks: 3 }).marksAwarded;
+  for (const ann of ['× Not correct, because p is wrong above.', '× Not right: uses your earlier wrong p.', '× From the wrong value of p.', '× Wrong since p was wrong above']) assert.equal(ask(ann), 2, ann);
+  for (const ann of ['× Not correct, because the formula is wrong.', '× p² is p × p, not 2p.', '× This is not the frequency asked for.']) assert.equal(ask(ann), 1, ann);
+});
+test('a value is kept only when the key gives it for the SAME quantity', () => {
+  const raw = { finalAnswerCorrect: false };
+  const sq = { ...HW, marks: 2, solutionSteps: ['[1 mark] q² = 0.4, so q = 0.63', '[1 mark] p² = 0.37 × 0.37 = 0.14'], finalAnswer: 'q² = 0.4; p² = 0.14' };
+  assert.equal(grade([wrong('p = q = 0.63', 1, '× p is 1 − q.'), right('p² = 0.63 × 0.63 = 0.4', 1)], sq, raw).marksAwarded, 0);
+  assert.equal(grade([wrong('p = q = 0.63', 1, '× p is 1 − q.'), right('q² = 0.63 × 0.63 = 0.4', 1)], sq, raw).marksAwarded, 1);
+  const two = { marks: 2, questionText: 'GPP is 4000 and NPP is 2000. Find R.', solutionSteps: ['[1 mark] (a) Any 2 of the 2 reasons', '[1 mark] R = 2000 g C/m²/year'], finalAnswer: 'R = 2000 g C/m²/year' };
+  assert.equal(grade([wrong('R = GPP / NPP', 1, '× Wrong relation.'), right('R = GPP / NPP = 2', 1)], two, raw).marksAwarded, 0);
+  assert.equal(grade([wrong('R = GPP + NPP', 1, '× Wrong relation.'), right('Respiration = 2000 g C/m²/year', 1)], two, raw).marksAwarded, 1);
+});
+test('a wrong relation written the other way round, and an unnamed answer after it, pay nothing', () => {
+  const key = { marks: 3, questionText: 'GPP is 4000 and NPP is 2000. Find R.', solutionSteps: ['[1 mark] point', '[1 mark] GPP − R = NPP', '[1 mark] R = 2000 g C/m²/year'], finalAnswer: 'R = 2000 g C/m²/year' };
+  for (const rel of ['GPP + NPP = R', 'R = GPP + NPP']) {
+    for (const work of ['4000 + 2000 = 6000', 'Ans: 6000', 'Answer = 6000 g C/m²/year', 'So 6000']) assert.equal(grade([right('point', 1), wrong(rel, 1, '× Wrong relation.'), right(work, 1)], key).marksAwarded, 1, rel + ' / ' + work);
+    for (const work of ['Ans: 2000 g C/m²/year', '1500', 'Producers trap sunlight']) assert.equal(grade([right('point', 1), wrong(rel, 1, '× Wrong relation.'), right(work, 1)], key).marksAwarded, 2, rel + ' / ' + work);
+  }
+  assert.equal(grade([wrong('GPP + NPP = R', 1, '× Wrong.'), right('4000 + 2000 = 6000', 1), right('Ans: 6000', 1)], key).marksAwarded, 0);
+});
+test('units: "per cent", "per cell" and a rate per head are none; "million bp" is one', () => {
+  const B = require('./c12Bio.cjs');
+  const unit = (line) => B.keyUnits({ solutionSteps: ['[1 mark] ' + line] }).map((k) => k.unit).join();
+  for (const line of ['N₂ = 78 per cent', 'n = 23 per cell', 'DNA = 46 molecules per cell', 'B = 25 per 1000 people']) assert.equal(unit(line), '', line);
+  for (const [line, want] of [['Genome = 3000 million bp', 'million bp'], ['D = 25 plants per m²', 'plants per m²'], ['r = 0.231 per year', 'per year']]) assert.equal(unit(line), want, line);
+});
 test('a perfect reply to EVERY Biology bank row keeps full marks, however the marker groups it', () => {
   const dir = path.join(__dirname, '..', '..', 'src', 'data', 'questionBanks', 'class12', 'biology');
   const half = (l) => { const m = /^\s*\[\s*(\d+)?\s*(½)?\s*marks?\s*\]\s*/.exec(l); return { m: m ? Number(m[1] || 0) + (m[2] ? 0.5 : 0) : null, text: m ? l.slice(m[0].length) : l }; };

@@ -42,6 +42,8 @@ function parse(work) {
   return lines(work).map((l) => {
     const sides = l.replace(DASH, '-').split(/[=≈]/).map((x) => x.trim());
     if (sides.length < 2) return null;
+    // "GPP + NPP = R" is "R = GPP + NPP"
+    if (sides.length === 2 && /^[A-Za-z][A-Za-z²₀-₉]{0,4}$/.test(sides[1]) && shape(sides[0])) sides.reverse();
     const left = sides[0].replace(/^.*[,:]\s*/, '');
     const named = (left.match(/[^\s]+$/) || [''])[0];
     const last = sides[sides.length - 1];
@@ -97,8 +99,32 @@ function produces(work, part = '') {
   }
   return made;
 }
-/** Every number the key prints: a value the key has too is never taken away as "built on" something wrong. */
-const inKey = (q, v) => v !== null && [...(Array.isArray(q && q.solutionSteps) ? q.solutionSteps : []), (q && q.finalAnswer) || ''].some((l) => numbersOf(String(l).replace(/^\s*\[[^\]]*\]/, '')).some((n) => near(n, v)));
+/** Does the key give THIS quantity this value? Then it is right and is never taken away. The same number printed for another quantity (0.4 for q², not p²)
+ *  proves nothing. `names`: how the line calls the quantity, or the wrong relation's symbol when it names none. PURE. */
+function inKey(q, names, v) {
+  if (v === null) return false;
+  const same = (key) => names.some((n) => n && (n === key || namesSymbol(n, key) || namesSymbol(key, n) || (n.length > 3 && n.toLowerCase() === key.toLowerCase())));
+  for (const line of [...(Array.isArray(q && q.solutionSteps) ? q.solutionSteps : []), (q && q.finalAnswer) || '']) {
+    for (const clause of String(line).replace(/^\s*\[[^\]]*\]\s*(?:\([^)]*\)\s*)*/, '').split(/[,;:]\s|\.\s|\b(?:so|and|or|OR|i\.e\.)\b/)) {
+      for (const p of parse(clause)) if (p.value !== null && near(p.value, v) && same(p.named)) return true;
+      const said = new RegExp('([A-Za-z]{4,})\\s*\\(?(' + NUM + ')').exec(clause); // "zygote 10"
+      if (said && !/=/.test(clause) && near(numbersOf(said[2])[0], v) && same(said[1])) return true;
+    }
+  }
+  return false;
+}
+/** "Ans: 6000", "So 6000 g": a value given as the answer without naming it. Null for anything else. PURE. */
+function bareAnswer(work) {
+  const m = new RegExp('^\\s*(?:(?:final\\s+)?ans(?:wer)?|result|so|hence|therefore|thus|∴)?[\\s:.=≈-]*(' + NUM + ')(?:\\s*[A-Za-zµ°][^=+*×÷;,]{0,25})?\\s*\\.?\\s*$', 'i').exec(String(work || '').replace(DASH, '-'));
+  return m ? numbersOf(m[1])[0] : null;
+}
+/** Is v what the relation gives for two of the question's own numbers? PURE. */
+function givesFrom(shapeOf, given, v) {
+  if (shapeOf.operands.length !== 2) return false;
+  const pool = shapeOf.operands.map((o) => (isNumber(o) ? numbersOf(o) : given));
+  const f = { '+': (x, y) => x + y, '-': (x, y) => x - y, '×': (x, y) => x * y, '÷': (x, y) => x / y }[shapeOf.ops];
+  return pool[0].some((x, i) => pool[1].some((y, j) => (pool[0] !== pool[1] || i !== j) && agrees(v, f(x, y))));
+}
 /** The last value of a line, with a bare sum read too ("4000 + 2000 = 6000"). */
 const lastValue = (work) => { const v = parse(work).map((p) => p.value).filter((x) => x !== null); return v.length ? v[v.length - 1] : null; };
 /**
@@ -125,6 +151,7 @@ function uses(work, made, q, { env = new Map(), part = '' } = {}) {
     for (const rel of made.relations) {
       const same = bare ? part === made.part : p.named === rel.symbol || namesSymbol(left, rel.symbol);
       if (same && [...p.read, ...(bare ? [left] : [])].some((e) => fills(shape(e), rel.shape))) return 'yes';
+      if (same && p.read.some((e) => JSON.stringify(shape(e)) === JSON.stringify(rel.shape))) return 'yes'; // the wrong relation written again
       // "R = 6000" straight after "R = GPP + NPP": the relation's value, unless the key prints it (the caller asks)
       if (same && !bare && !p.read.length && p.value !== null) return 'yes';
     }
@@ -136,6 +163,15 @@ function learn(env, work) { for (const p of parse(work)) if (p.named && p.value 
 const DONE = ['withdrawn', 'unattempted', 'missing'];
 /** The marker names a fault of this line itself ("p² is p × p, not 2p"), so what it lost was not carried. */
 const OWN_FAULT = /\bnot\b|\bshould\b|\b(?:formula|relation|equation|method|rule|definition|concept)\b|\binstead\b|\bmeans\b/i;
+/** The marker blames a value from ABOVE: "because p is wrong above", "from the wrong p", "uses your earlier value". */
+const BLAMES_EARLIER = /\b(?:because|since|as|due to|from|uses?|used|using|with|on)\b[^.;]*\b(?:wrong|incorrect|earlier|above|previous|slip|carried)\b[^.;,]*/i;
+function ownFault(comment) {
+  const c = String(comment || '');
+  const m = BLAMES_EARLIER.exec(c);
+  if (!m) return OWN_FAULT.test(c);
+  if (OWN_FAULT.test(m[0])) return true; // "because the formula is wrong"
+  return OWN_FAULT.test(c.replace(m[0], ' ').replace(/\bnot (?:quite |fully )?(?:correct|right)\b/gi, ' '));
+}
 /** Error carried forward (G.I. 10): a line the marker charged with no mistake of its own, which uses a slipped value and is itself worked right. */
 function carriedForward(steps, q, { zeroedBy, isSlip, falseEqualities }) {
   const slips = [];
@@ -148,7 +184,7 @@ function carriedForward(steps, q, { zeroedBy, isSlip, falseEqualities }) {
     const carried = s._statusContradiction !== 'downgraded' && from();
     // "p² = 2 × 0.47" reads the slipped value but is not p²: where the line can be checked against the student's own values, it must agree
     const wrongAlone = parse(s.studentWork).some((p) => { const v = COMPOSITE.test(p.named) ? composite(p.named, env) : null; const said = p.value; return v !== null && said !== null && !agrees(said, v); });
-    if (carried && lost && !wrongAlone && !OWN_FAULT.test(String(s.teacherAnnotation || '')) && !falseEqualities(s.studentWork, { quoted: true, source: q.textAnswer }).length) s._ecf = true;
+    if (carried && lost && !wrongAlone && !ownFault(s.teacherAnnotation) && !falseEqualities(s.studentWork, { quoted: true, source: q.textAnswer }).length) s._ecf = true;
     if (carried) slips.push(produces(s.studentWork, partName(s)));
     learn(env, s.studentWork);
   });
@@ -160,12 +196,22 @@ function builtOnWrong(steps, q, { skip, isWrong }) {
   const env = new Map();
   steps.forEach((s, i) => {
     const bareSum = lines(s.studentWork).some((l) => /=/.test(l) && SUM.test(flat(l)));
-    if (skip(s, i) || !(isValueLine(s.studentWork) || bareSum)) return;
     const part = partName(s);
+    const answer = bareAnswer(String(s.studentWork || '').replace(/^\s*(?:final\s+)?ans(?:wer)?\s*=/i, 'Ans:'));
+    if (skip(s, i)) return;
+    if (answer !== null) {
+      // an unnamed answer in the same part: the wrong relation's own value, unless the key gives that quantity this value
+      const src = sources.find((x) => x.made.part === part && (x.made.values.some((v) => near(v, answer)) || x.made.relations.some((rel) => givesFrom(rel.shape, numbersOf((q && q.questionText) || ''), answer))));
+      if (src && !inKey(q, src.names, answer)) out.set(i, src.index);
+      return;
+    }
+    if (!(isValueLine(s.studentWork) || bareSum)) return;
+    const left = parse(s.studentWork).map((p) => p.sides[0]).filter((x) => HAS_LETTERS.test(x));
+    const names = left.flatMap((x) => [x.trim(), (x.match(/[^\s]+$/) || [''])[0]]);
     const src = sources.find((x) => uses(s.studentWork, x.made, q, { env, part }) === 'yes');
     const wrongHere = isWrong(s) && isCalculation(s.studentWork);
-    if (src && !inKey(q, lastValue(s.studentWork))) { out.set(i, src.index); sources.push({ index: src.index, made: produces(s.studentWork, part) }); }
-    else if (wrongHere) sources.push({ index: i, made: produces(s.studentWork, part) });
+    if (src && !inKey(q, names.length ? names : src.names, lastValue(s.studentWork))) { out.set(i, src.index); sources.push({ index: src.index, names: names.length ? names : src.names, made: produces(s.studentWork, part) }); }
+    else if (wrongHere) sources.push({ index: i, names, made: produces(s.studentWork, part) });
     learn(env, s.studentWork);
   });
   return out;
@@ -188,11 +234,12 @@ function readUnit(after) {
   const u = String(after || '').replace(/\s+(?:so|and|or|which|is|are|was|were|i\.e|in|of|for|at|by|to|from|with|because|as)\b.*$/i, '').replace(/\.(?:\s.*)?$/, '').trim();
   if (!u) return '';
   const rate = /^[A-Za-zµ°][A-Za-zµ° ]{0,20}(?:\/\s?(?:[A-Za-zµ]{1,5}|hectare|person|second|minute|litre)[²³]?(?![A-Za-z]))+/.exec(u) // g C/m²/year, plants/m²
-    || /^(?:[A-Za-z]{1,15}(?: [A-Za-z]{2,12})? )?per (?:\d+ )?[A-Za-zµ]+[²³]?/.exec(u) // plants per m², births per 1000 people
+    || /^(?:[A-Za-z]{1,15}(?: [A-Za-z]{2,12})? )?per (?:[kcm]?m[²³]?|sq(?:uare)? (?:k?m|metre)|hectare|acre|year|month|week|day|hour|minute|second|lit(?:re|er)|[kKmM]?[lLgG]|gram|cm[²³])(?![A-Za-z])/.exec(u) // plants per m²; "per cent", "per cell", "per 1000 people" are none
     || /^[A-Za-zµ ]{1,12}⁻[¹²³](?:\s*[A-Za-z]{1,5}⁻[¹²³])*/.exec(u); // KJ m⁻² y⁻¹
   if (rate) return rate[0].trim();
-  const known = KNOWN_UNIT.exec(u);
-  return known ? known[0] : '';
+  const many = /^(?:thousand|million|billion|lakh|crore)\s+/.exec(u); // 3.2 million bp
+  const known = KNOWN_UNIT.exec(many ? u.slice(many[0].length) : u);
+  return known ? (many ? many[0] : '') + known[0] : '';
 }
 function keyUnits(q) {
   const out = [];
