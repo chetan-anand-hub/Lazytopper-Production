@@ -280,10 +280,10 @@ const processing: Draw = (m) => {
   };
   const ends = (y: number, x1: number, o: { cap?: boolean; tail?: boolean }) => {
     if (o.cap) {
-      f.circle(pt(x0 - 10, y), 10, { fill: MID, stroke: BLACK, width: 1.4 });
-      f.t(x0 - 10, y + 4, "^mG", { a: "middle", size: 11 });
+      f.circle(pt(x0 - 14, y), 14, { fill: MID, stroke: BLACK, width: 1.4 });
+      f.t(x0 - 14, y + 6, "^mG", { a: "middle", size: 15 });
     }
-    f.t(x0 - (o.cap ? 28 : 12), y + 5, "5′", { a: "end" });
+    f.t(x0 - (o.cap ? 34 : 12), y + 5, "5′", { a: "end" });
     if (o.tail) {
       f.l(pt(x1, y), pt(x1 + 8, y), { w: 2 });
       f.t(x1 + 10, y + 4.5, "AAAA");

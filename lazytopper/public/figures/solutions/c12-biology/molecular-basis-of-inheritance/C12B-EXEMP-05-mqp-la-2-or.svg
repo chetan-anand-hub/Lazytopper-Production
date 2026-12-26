@@ -16,14 +16,14 @@
 <path d="M 80 111 H 124 V 125 H 80 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 160 111 H 196 V 125 H 160 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 232 111 H 280 V 125 H 232 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="70" cy="118" r="10" fill="#c5ccd5" stroke="#111111" stroke-width="1.4"/>
+<circle cx="66" cy="118" r="14" fill="#c5ccd5" stroke="#111111" stroke-width="1.4"/>
 <line x1="180" y1="154" x2="180" y2="184" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
 <polygon points="180,184 176.4,176 183.6,176" fill="#111111"/>
 <line x1="80" y1="210" x2="280" y2="210" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
 <path d="M 80 203 H 124 V 217 H 80 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 160 203 H 196 V 217 H 160 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 232 203 H 280 V 217 H 232 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="70" cy="210" r="10" fill="#c5ccd5" stroke="#111111" stroke-width="1.4"/>
+<circle cx="66" cy="210" r="14" fill="#c5ccd5" stroke="#111111" stroke-width="1.4"/>
 <line x1="280" y1="210" x2="288" y2="210" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
 <line x1="308" y1="238" x2="308" y2="220" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
 <circle cx="308" cy="220" r="1.7" fill="#111111"/>
@@ -37,14 +37,14 @@
 <path d="M 124 302 C 125.33 300 131.33 294 132 290 C 132.67 286 126.33 281.5 128 278 C 129.67 274.5 137.33 269 142 269 C 146.67 269 154.33 274.5 156 278 C 157.67 281.5 151.33 286 152 290 C 152.67 294 158.67 300 160 302" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="197,299 231,299 231,305 197,305" fill="#ffffff" fill-opacity="1" stroke="none"/>
 <path d="M 196 302 C 197.33 300 203.33 294 204 290 C 204.67 286 198.33 281.5 200 278 C 201.67 274.5 209.33 269 214 269 C 218.67 269 226.33 274.5 228 278 C 229.67 281.5 223.33 286 224 290 C 224.67 294 230.67 300 232 302" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="70" cy="302" r="10" fill="#c5ccd5" stroke="#111111" stroke-width="1.4"/>
+<circle cx="66" cy="302" r="14" fill="#c5ccd5" stroke="#111111" stroke-width="1.4"/>
 <line x1="280" y1="302" x2="288" y2="302" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
 <line x1="180" y1="338" x2="180" y2="368" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
 <polygon points="180,368 176.4,360 183.6,360" fill="#111111"/>
 <path d="M 80 387 H 124 V 401 H 80 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 124 387 H 160 V 401 H 124 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 160 387 H 208 V 401 H 160 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="70" cy="394" r="10" fill="#c5ccd5" stroke="#111111" stroke-width="1.4"/>
+<circle cx="66" cy="394" r="14" fill="#c5ccd5" stroke="#111111" stroke-width="1.4"/>
 <line x1="208" y1="394" x2="216" y2="394" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
 <text x="68" y="49" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
 <text x="290" y="49" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3′</text>
@@ -52,24 +52,24 @@
 <text x="68" y="22.5" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Exon</text>
 <text x="156" y="22.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Intron</text>
 <text x="190" y="80" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Capping</text>
-<text x="70" y="122" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"><tspan dy="-3.96" font-size="8.14">m</tspan><tspan dy="3.96">G</tspan></text>
-<text x="52" y="123" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
+<text x="66" y="124" font-size="15" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"><tspan dy="-5.4" font-size="11.1">m</tspan><tspan dy="5.4">G</tspan></text>
+<text x="46" y="123" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
 <text x="290" y="123" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3′</text>
 <text x="32" y="148" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Cap (methyl guanosine triphosphate)</text>
 <text x="190" y="174" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Tailing (polyadenylation)</text>
-<text x="70" y="214" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"><tspan dy="-3.96" font-size="8.14">m</tspan><tspan dy="3.96">G</tspan></text>
-<text x="52" y="215" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
+<text x="66" y="216" font-size="15" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"><tspan dy="-5.4" font-size="11.1">m</tspan><tspan dy="5.4">G</tspan></text>
+<text x="46" y="215" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
 <text x="290" y="214.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">AAAA</text>
 <text x="334" y="215" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3′</text>
 <text x="312" y="242.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Poly A tail</text>
 <text x="170" y="242" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Splicing</text>
-<text x="70" y="306" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"><tspan dy="-3.96" font-size="8.14">m</tspan><tspan dy="3.96">G</tspan></text>
-<text x="52" y="307" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
+<text x="66" y="308" font-size="15" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"><tspan dy="-5.4" font-size="11.1">m</tspan><tspan dy="5.4">G</tspan></text>
+<text x="46" y="307" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
 <text x="290" y="306.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">AAAA</text>
 <text x="334" y="307" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3′</text>
 <text x="180" y="332" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">introns removed, exons joined</text>
-<text x="70" y="398" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"><tspan dy="-3.96" font-size="8.14">m</tspan><tspan dy="3.96">G</tspan></text>
-<text x="52" y="399" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
+<text x="66" y="400" font-size="15" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"><tspan dy="-5.4" font-size="11.1">m</tspan><tspan dy="5.4">G</tspan></text>
+<text x="46" y="399" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
 <text x="218" y="398.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">AAAA</text>
 <text x="262" y="399" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3′</text>
 <text x="140" y="424" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">mRNA (mature)</text>

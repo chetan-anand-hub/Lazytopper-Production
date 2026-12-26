@@ -54,14 +54,14 @@ const rdna = (s: Site, name = s.enzyme): Draw => (m) => {
   words(f, 8, 20, "Step 1", { bold: true });
   words(f, xv + 35, 40, "Vector DNA", { a: "middle", bold: true });
   words(f, xf + 35, 40, "Foreign DNA", { a: "middle", bold: true });
-  duplex(f, xv, 92, [0, s.top], [0, all], { l: VECTOR, r: VECTOR });
-  duplex(f, xf, 92, [0, s.top], [0, all], { l: FOREIGN, r: FOREIGN });
+  duplex(f, xv, 92, [0, s.top], [0, all], { l: VECTOR, r: VECTOR }, 34);
+  duplex(f, xf, 92, [0, s.top], [0, all], { l: FOREIGN, r: FOREIGN }, 34);
   for (const x of [xv, xf]) {
     cutLine(f, x, 92, s);
-    words(f, x - 54, 92, "5′", { a: "end", size: 11 });
-    words(f, x - 54, 92 + GAP, "3′", { a: "end", size: 11 });
-    words(f, x + 122, 92, "3′", { size: 11 });
-    words(f, x + 122, 92 + GAP, "5′", { size: 11 });
+    words(f, x - 48, 92, "5′", { a: "end", size: 12.5 });
+    words(f, x - 48, 92 + GAP, "3′", { a: "end", size: 12.5 });
+    words(f, x + 116, 92, "3′", { size: 12.5 });
+    words(f, x + 116, 92 + GAP, "5′", { size: 12.5 });
   }
   words(f, 210, 158, `${name} cuts both DNA between ${between}`, { a: "middle" });
   flow(f, [210, 166], [210, 192]);
@@ -78,10 +78,10 @@ const rdna = (s: Site, name = s.enzyme): Draw => (m) => {
   words(f, 220, 314, "Foreign DNA joins the vector\nat the sticky ends;\nDNA ligase seals them", { size: 12 });
   words(f, 8, 346, "Step 3", { bold: true });
   duplex(f, 175, 386, [0, s.top], [0, all], { l: VECTOR, r: FOREIGN }, 90);
-  words(f, 68, 386, "5′", { a: "end", size: 11 });
-  words(f, 68, 386 + GAP, "3′", { a: "end", size: 11 });
-  words(f, 352, 386, "3′", { size: 11 });
-  words(f, 352, 386 + GAP, "5′", { size: 11 });
+  words(f, 68, 386, "5′", { a: "end", size: 12.5 });
+  words(f, 68, 386 + GAP, "3′", { a: "end", size: 12.5 });
+  words(f, 352, 386, "3′", { size: 12.5 });
+  words(f, 352, 386 + GAP, "5′", { size: 12.5 });
   words(f, 210, 440, "Recombinant DNA", { a: "middle", bold: true });
   return f;
 };
