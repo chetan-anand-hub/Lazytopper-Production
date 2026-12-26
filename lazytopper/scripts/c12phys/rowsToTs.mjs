@@ -490,7 +490,7 @@ export const numbersOf = (r) =>
 const KEEP_RANK = { board: 0, comptt: 1, sqp: 2 };
 const keepRank = (r) => KEEP_RANK[r.source] ?? 3;
 /** [{ keep, drop, score }]: rows of DIFFERENT papers that are one question (board > SQP > booklet, then the first by id, is kept). */
-export function findDuplicates(rows) {
+export function findDuplicates(rows, P = PHYSICS_PROFILE) {
   const out = [];
   const sorted = [...rows].sort((a, b) => keepRank(a) - keepRank(b) || byId(a.id, b.id));
   const sig = new Map(sorted.map((r) => [r.id, signature(r)]));
@@ -505,6 +505,8 @@ export function findDuplicates(rows) {
       const s = similarity(sig.get(a.id), sig.get(b.id));
       // PHYS-INGEST-3 ruling 4: a changed number is a NEW question, however alike the words (55/4/1 and 55/4/3 print one stem with
       // 2 L0 and 1.5 L0). Rows whose stems and options do not carry the same numbers are never merged.
+      // A subject may also say when two alike stems ask opposite things (Biology: limited / unlimited resources). Physics sets none.
+      if (P.opposite?.(a, b)) continue;
       if (s >= DUP_SIMILARITY && numbersOf(a) === numbersOf(b)) {
         out.push({ keep: a.id, drop: b.id, score: Math.round(s * 1000) / 1000 });
         dropped.add(b.id);
@@ -643,7 +645,7 @@ export function plan(rows, ctx) {
     warnings.push(`${r.id}: out of syllabus per the extraction, but "${r.subtopicRaw}" is not in ${P.curriculum}Banned.ts (listed in EXCLUDED_ROWS.md; coordinator to rule)`);
   const explicitDup = inRows.filter((r) => present(r.duplicateOf));
   const cand = inRows.filter((r) => !present(r.duplicateOf));
-  const dups = findDuplicates(cand);
+  const dups = findDuplicates(cand, P);
   const dropIds = new Set([...dups.map((d) => d.drop), ...explicitDup.map((r) => r.id)]);
   const kept = cand.filter((r) => !dropIds.has(r.id)).map((r) => ({ ...r, alsoIn: [] }));
   const byKeep = new Map(kept.map((r) => [r.id, r]));
@@ -952,7 +954,7 @@ export function run(argv, P = PHYSICS_PROFILE) {
   // Question figures: reviewed boxes first; findFigures.py proposes the rest (recorded unreviewed).
   // Only rows that will be bank rows: a merged duplicate's copy gets no box (the kept row carries the figure).
   const inSyl = rows.filter((r) => r.inSyllabus2026_27 !== false);
-  const dropped = new Set([...findDuplicates(inSyl.filter((r) => !present(r.duplicateOf))).map((d) => d.drop), ...inSyl.filter((r) => present(r.duplicateOf)).map((r) => r.id)]);
+  const dropped = new Set([...findDuplicates(inSyl.filter((r) => !present(r.duplicateOf)), P).map((d) => d.drop), ...inSyl.filter((r) => present(r.duplicateOf)).map((r) => r.id)]);
   const need = inSyl.filter((r) => !dropped.has(r.id) && (r.figure || P.figureRef.test(r.questionText)) && !boxes[r.id] && figureSource(a.srcRoot, r, P));
   const found = {};
   if (need.length) {

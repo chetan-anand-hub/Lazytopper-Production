@@ -4,58 +4,84 @@
  * c12-bio-*. NEVER spread this array into `canonicalQuestionBank`; served only through the Class 12 Test Series. See ./README.md.
  */
 import type { C12BRow } from "./chapters";
+import { C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ } from "./biodiversity-and-its-conservation.pyq";
 import { C12B_BIODIVERSITY_AND_ITS_CONSERVATION_SQP } from "./biodiversity-and-its-conservation.sqp";
 import { C12B_BIODIVERSITY_AND_ITS_CONSERVATION_CBQ } from "./biodiversity-and-its-conservation.cbq";
+import { C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_PYQ } from "./biotechnology-and-its-applications.pyq";
 import { C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_SQP } from "./biotechnology-and-its-applications.sqp";
 import { C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_CBQ } from "./biotechnology-and-its-applications.cbq";
+import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ } from "./biotechnology-principles-and-processes.pyq";
 import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_SQP } from "./biotechnology-principles-and-processes.sqp";
 import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_CBQ } from "./biotechnology-principles-and-processes.cbq";
+import { C12B_ECOSYSTEM_PYQ } from "./ecosystem.pyq";
 import { C12B_ECOSYSTEM_SQP } from "./ecosystem.sqp";
 import { C12B_ECOSYSTEM_CBQ } from "./ecosystem.cbq";
+import { C12B_EVOLUTION_PYQ } from "./evolution.pyq";
 import { C12B_EVOLUTION_SQP } from "./evolution.sqp";
 import { C12B_EVOLUTION_CBQ } from "./evolution.cbq";
+import { C12B_HUMAN_HEALTH_AND_DISEASES_PYQ } from "./human-health-and-diseases.pyq";
 import { C12B_HUMAN_HEALTH_AND_DISEASES_SQP } from "./human-health-and-diseases.sqp";
 import { C12B_HUMAN_HEALTH_AND_DISEASES_CBQ } from "./human-health-and-diseases.cbq";
+import { C12B_HUMAN_REPRODUCTION_PYQ } from "./human-reproduction.pyq";
 import { C12B_HUMAN_REPRODUCTION_SQP } from "./human-reproduction.sqp";
 import { C12B_HUMAN_REPRODUCTION_CBQ } from "./human-reproduction.cbq";
+import { C12B_MICROBES_IN_HUMAN_WELFARE_PYQ } from "./microbes-in-human-welfare.pyq";
 import { C12B_MICROBES_IN_HUMAN_WELFARE_SQP } from "./microbes-in-human-welfare.sqp";
 import { C12B_MICROBES_IN_HUMAN_WELFARE_CBQ } from "./microbes-in-human-welfare.cbq";
+import { C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ } from "./molecular-basis-of-inheritance.pyq";
 import { C12B_MOLECULAR_BASIS_OF_INHERITANCE_SQP } from "./molecular-basis-of-inheritance.sqp";
 import { C12B_MOLECULAR_BASIS_OF_INHERITANCE_CBQ } from "./molecular-basis-of-inheritance.cbq";
+import { C12B_ORGANISMS_AND_POPULATIONS_PYQ } from "./organisms-and-populations.pyq";
 import { C12B_ORGANISMS_AND_POPULATIONS_SQP } from "./organisms-and-populations.sqp";
 import { C12B_ORGANISMS_AND_POPULATIONS_CBQ } from "./organisms-and-populations.cbq";
+import { C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_PYQ } from "./principles-of-inheritance-and-variation.pyq";
 import { C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_SQP } from "./principles-of-inheritance-and-variation.sqp";
 import { C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_CBQ } from "./principles-of-inheritance-and-variation.cbq";
+import { C12B_REPRODUCTIVE_HEALTH_PYQ } from "./reproductive-health.pyq";
 import { C12B_REPRODUCTIVE_HEALTH_SQP } from "./reproductive-health.sqp";
 import { C12B_REPRODUCTIVE_HEALTH_CBQ } from "./reproductive-health.cbq";
+import { C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ } from "./sexual-reproduction-in-flowering-plants.pyq";
 import { C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_SQP } from "./sexual-reproduction-in-flowering-plants.sqp";
 import { C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_CBQ } from "./sexual-reproduction-in-flowering-plants.cbq";
 
 export const class12BiologyBank: C12BRow[] = [
+  ...C12B_BIODIVERSITY_AND_ITS_CONSERVATION_PYQ,
   ...C12B_BIODIVERSITY_AND_ITS_CONSERVATION_SQP,
   ...C12B_BIODIVERSITY_AND_ITS_CONSERVATION_CBQ,
+  ...C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_PYQ,
   ...C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_SQP,
   ...C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_CBQ,
+  ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ,
   ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_SQP,
   ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_CBQ,
+  ...C12B_ECOSYSTEM_PYQ,
   ...C12B_ECOSYSTEM_SQP,
   ...C12B_ECOSYSTEM_CBQ,
+  ...C12B_EVOLUTION_PYQ,
   ...C12B_EVOLUTION_SQP,
   ...C12B_EVOLUTION_CBQ,
+  ...C12B_HUMAN_HEALTH_AND_DISEASES_PYQ,
   ...C12B_HUMAN_HEALTH_AND_DISEASES_SQP,
   ...C12B_HUMAN_HEALTH_AND_DISEASES_CBQ,
+  ...C12B_HUMAN_REPRODUCTION_PYQ,
   ...C12B_HUMAN_REPRODUCTION_SQP,
   ...C12B_HUMAN_REPRODUCTION_CBQ,
+  ...C12B_MICROBES_IN_HUMAN_WELFARE_PYQ,
   ...C12B_MICROBES_IN_HUMAN_WELFARE_SQP,
   ...C12B_MICROBES_IN_HUMAN_WELFARE_CBQ,
+  ...C12B_MOLECULAR_BASIS_OF_INHERITANCE_PYQ,
   ...C12B_MOLECULAR_BASIS_OF_INHERITANCE_SQP,
   ...C12B_MOLECULAR_BASIS_OF_INHERITANCE_CBQ,
+  ...C12B_ORGANISMS_AND_POPULATIONS_PYQ,
   ...C12B_ORGANISMS_AND_POPULATIONS_SQP,
   ...C12B_ORGANISMS_AND_POPULATIONS_CBQ,
+  ...C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_PYQ,
   ...C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_SQP,
   ...C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_CBQ,
+  ...C12B_REPRODUCTIVE_HEALTH_PYQ,
   ...C12B_REPRODUCTIVE_HEALTH_SQP,
   ...C12B_REPRODUCTIVE_HEALTH_CBQ,
+  ...C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_PYQ,
   ...C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_SQP,
   ...C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_CBQ,
 ];

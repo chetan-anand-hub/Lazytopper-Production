@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { BIOLOGY_PROFILE, ASCII_NOTATION as G_ASCII, DRAW_ASK as G_DRAW, FIGURE_REF as G_FIG, LABELS_STEP as G_LABELS, runBiology } from "../../../../../scripts/c12bio/rowsToTs.mjs";
+import { BIOLOGY_PROFILE, ASCII_NOTATION as G_ASCII, DRAW_ASK as G_DRAW, FIGURE_REF as G_FIG, LABELS_STEP as G_LABELS, oppositeStems, runBiology } from "../../../../../scripts/c12bio/rowsToTs.mjs";
 import { DIAGRAM_STEP as G_DIAGRAM, INTERNAL_CHOICE as G_CHOICE } from "../../../../../scripts/c12phys/rowsToTs.mjs";
 import type { C12BRow } from "./chapters";
 import { ASCII_NOTATION, checkC12BRows, DIAGRAM_STEP, DRAW_ASK, FIGURE_REF, INTERNAL_CHOICE, LABELS_STEP } from "./guards";
@@ -22,6 +22,13 @@ describe("BIO-INFRA-1 generator (Biology profile)", () => {
       expect(a.source).toBe(b.source);
       expect(a.flags).toBe(b.flags);
     }
+  });
+  it("stems that differ by an opposite word are two questions; a typeset sequence below the stem is not a figure", () => {
+    const q = (questionText: string) => ({ questionText });
+    expect(oppositeStems(q("growth with limited resources"), q("growth with unlimited resources"))).toBe(true);
+    expect(oppositeStems(q("growth with limited resources"), q("growth when resources are limited"))).toBe(false);
+    expect(FIGURE_REF.test("a DNA molecule that is shown below and answer the questions.\n5′ – GAATTC – 3′")).toBe(false);
+    expect(FIGURE_REF.test("Study the diagram shown below and answer the questions.")).toBe(true);
   });
   it("writes Biology rows, types and paths: key resolved, sections from content, provenance, exclusion, R3 / R5 pins", async () => {
     expect(p.rowCount).toBe(4);

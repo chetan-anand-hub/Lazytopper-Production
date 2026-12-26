@@ -33,11 +33,19 @@ export const BIO_CHAPTER_CODES = {
   "c12-bio-biodiversity-and-its-conservation": ["BDC"],
 };
 
+/** Word pairs that turn a question round: two stems alike but for one of these are two questions (2025 57/4/1 Q33 asks for growth with
+ *  limited resources, 57/5/1 Q32 with unlimited ones), so they are never merged. */
+export const OPPOSITES = [["limited", "unlimited"], ["male", "female"], ["increase", "decrease"], ["increases", "decreases"], ["primary", "secondary"], ["natality", "mortality"], ["inducer", "repressor"]];
+export function oppositeStems(a, b) {
+  const count = (r, w) => (`${r.questionText ?? ""}`.toLowerCase().match(new RegExp(`\\b${w}\\b`, "g")) ?? []).length;
+  return OPPOSITES.some(([x, y]) => count(a, x) !== count(b, x) && count(a, y) !== count(b, y));
+}
+
 // ── Content rules (class12/biology/guards.ts holds the same patterns; pipeline.test.ts pins each pair equal) ──
 /** A stem that points at a printed figure (R5). A typeset table is not a figure: "shown in the table" does not match,
  *  nor does a typeset sequence ("shown below: 3′—TAC...") or a number ("not given any figures"). */
 export const FIGURE_REF =
-  /(?<!\bany\s+)\bfigures?\b|\bfig\s*\.|\bshown\s+(?:alongside|adjacent|below(?!\s*:\s*[35]′))|\b(?:given|following|adjoining|above)\s+(?:graphs?|diagrams?|illustrations?|images?|pictures?|pedigrees?|karyotypes?|flow\s?charts?|sketch(?:es)?)\b|\b(?:graphs?|diagrams?|images?|illustrations?|pictures?|structure|schematic\s+representation)\s+(?:given\s+)?(?:shows?|shown|below|given|represents?|depicts?)\b|\b(?:observe|study)\s+the\s+(?:schematic\s+)?(?:graphs?|diagrams?|images?|pedigrees?|pictures?)\b|\bgiven\s+below\s+is\s+(?:the\s+|a\s+|an\s+)?(?:schematic|illustration|pattern)\b/i;
+  /(?<!\bany\s+)\bfigures?\b|\bfig\s*\.|\bshown\s+(?:alongside|adjacent|below(?!\s*:\s*[35]′|[^\n]{0,60}\n\s*[35]′))|\b(?:given|following|adjoining|above)\s+(?:graphs?|diagrams?|illustrations?|images?|pictures?|pedigrees?|karyotypes?|flow\s?charts?|sketch(?:es)?)\b|\b(?:graphs?|diagrams?|images?|illustrations?|pictures?|structure|schematic\s+representation)\s+(?:given\s+)?(?:shows?|shown|below|given|represents?|depicts?)\b|\b(?:observe|study)\s+the\s+(?:schematic\s+)?(?:graphs?|diagrams?|images?|pedigrees?|pictures?)\b|\bgiven\s+below\s+is\s+(?:the\s+|a\s+|an\s+)?(?:schematic|illustration|pattern)\b/i;
 /** A stem that asks the student to draw (R3): a diagram, graph, pyramid, flow chart or a drawn Punnett square. "Using a Punnett
  *  square", "with the help of a genetic cross" are written working, not a drawing; "draw conclusions" is not a drawing. */
 export const DRAW_ASK =
@@ -101,6 +109,7 @@ export const BIOLOGY_PROFILE = {
   paperPatterns: { "SQP 2022-23 onward": PAPER_PATTERNS["2024 onward (SQP 2026-27)"] },
   groupNote: { ...PHYSICS_PROFILE.groupNote, ncert: "NCERT Class 12 Biology textbook questions.", exemplar: "NCERT Exemplar Class 12 Biology questions." },
   figureRef: FIGURE_REF,
+  opposite: oppositeStems,
   drawAsk: DRAW_ASK,
   // The Physics symbol fixer rewrites units and vectors; Biology text (species names, sequences, genotypes) is stored as delivered.
   fixRow: (r) => r,

@@ -46,6 +46,12 @@ product, not only for papers: recall and odd-shape questions are in, practice-on
 - Set aside, not in the bank: removed chapters and Environmental Issues, plus two questions that cannot be answered as printed (Vol 2 Q100, Vol 1 Q245).
 - Every row whose official key we do not follow carries `keyNote`; keys that cannot be settled are `key-doubtful` and never on a paper.
 
+## Board papers 2025 and 2026, set 1 of each series (BIO-INGEST-1)
+
+Eleven papers, 428 rows, each checked as 33 questions / 70 marks. The 2025 PDFs are scans: every page was compared by eye with the rows. Two rules
+the generator gained for them: stems alike but for an opposite word (limited / unlimited) are two questions, and a typeset sequence
+under "shown below" is not a figure.
+
 ## Guards
 
 `index.test.ts`, `pipeline.test.ts` (fixture `scripts/c12bio/fixtures/booklet_rows.json`), `solveTime/solveTime.guard.test.ts` and
