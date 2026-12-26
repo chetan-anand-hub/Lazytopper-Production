@@ -1,0 +1,458 @@
+[
+ {
+  "id": "C12B-LT-MBI-001",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-MBI-002",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-MBI-003",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-MBI-004",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-MBI-005",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-MBI-006",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-MBI-007",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-MBI-008",
+  "answer": "D"
+ },
+ {
+  "id": "C12B-LT-MBI-009",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-MBI-010",
+  "answer": "D"
+ },
+ {
+  "id": "C12B-LT-MBI-011",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-MBI-012",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-MBI-013",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-MBI-014",
+  "answer": "D"
+ },
+ {
+  "id": "C12B-LT-MBI-015",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-MBI-016",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-MBI-017",
+  "answer": "D"
+ },
+ {
+  "id": "C12B-LT-MBI-018",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-MBI-019",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-MBI-020",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-MBI-021",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-MBI-022",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-MBI-023",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-MBI-024",
+  "answer": "D"
+ },
+ {
+  "id": "C12B-LT-MBI-025",
+  "valuePoints": [
+   "Q; 2'-OH ",
+   " P"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-026",
+  "valuePoints": [
+   "600 ",
+   " (150+130+170)/3-1=149"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-027",
+  "valuePoints": [
+   "2 H bonds ",
+   " high energy"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-028",
+  "valuePoints": [
+   "dNTP substrate; energy ",
+   " costly"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-029",
+  "valuePoints": [
+   "P euchromatin ",
+   " no, same genome; R heterochromatin"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-030",
+  "valuePoints": [
+   "UTRs needed for efficient translation ",
+   " no start codon"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-031",
+  "valuePoints": [
+   "makes unneeded enzymes; both need in lactose ",
+   " economy"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-032",
+  "valuePoints": [
+   "2.84% ",
+   " introns/regulatory"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-033",
+  "valuePoints": [
+   "350, 550 ",
+   " 350; two alleles"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-034",
+  "valuePoints": [
+   "reverse transcriptase V2 ",
+   " RNA->DNA->RNA->protein"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-035",
+  "valuePoints": [
+   "Met Ala His Val Glu; Met Leu Thr Leu Asn ",
+   " Met Leu Thr Val Glu, frame restored ",
+   " one aa Ala missing"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-036",
+  "valuePoints": [
+   "93.75 ",
+   " two old strands persist ",
+   " 0"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-037",
+  "valuePoints": [
+   "X->Y RNA longer ",
+   " transcription+translation ",
+   " no"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-038",
+  "valuePoints": [
+   "introns ",
+   " no introns ",
+   " universal"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-039",
+  "valuePoints": [
+   "die, live, live"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-040",
+  "valuePoints": [
+   "missense; nonsense; 3-base deletion"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-041",
+  "valuePoints": [
+   "permease lets lactose in ",
+   " inducer ",
+   " repressor binds"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-042",
+  "valuePoints": [
+   "L transcription; M processing/transport; N translation"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-043",
+  "valuePoints": [
+   "Y ",
+   " not under selection, polymorphic ",
+   " polymorphism, mutation"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-044",
+  "valuePoints": [
+   "V2 ",
+   " 16x ",
+   " escape"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-045A",
+  "valuePoints": [
+   "initiation ",
+   " 23S rRNA ",
+   " release factor"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-045B",
+  "valuePoints": [
+   "initiation",
+   "23S rRNA",
+   "aminoacylation"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-046A",
+  "valuePoints": [
+   "T only DNA",
+   "one new strand each",
+   "one chromatid"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-046B",
+  "valuePoints": [
+   "..",
+   "..",
+   "one chromosome 1 labelled chromatid, other none"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-047A",
+  "valuePoints": [
+   "control",
+   "23S rRNA, tubes 2,3",
+   "RNA catalyst+info"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-047B",
+  "valuePoints": [
+   "..",
+   "..",
+   "2'OH reactive; DNA stable"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-048A",
+  "valuePoints": [
+   "z broken y ok",
+   "NO/very little: no permease so lactose cannot enter to induce",
+   "no repressor; operator cannot bind"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-048B",
+  "valuePoints": [
+   "..",
+   "..",
+   "strain 1 only, repressor diffuses"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-049A",
+  "valuePoints": [
+   "length limit",
+   "overlap to order",
+   "annotation; EST expressed only"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-049B",
+  "valuePoints": [
+   "..",
+   "..",
+   "BAC (plasmid); amplify; computer align"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-050A",
+  "valuePoints": [
+   "universal",
+   "efficiency",
+   "no nucleus, no RT"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-050B",
+  "valuePoints": [
+   "..",
+   "..",
+   "2'OH"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-051A",
+  "valuePoints": [
+   "T3",
+   "same DNA",
+   "blot, probe, autoradiography"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-051B",
+  "valuePoints": [
+   "T3",
+   "..",
+   "need all bands; inheritance"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-052A",
+  "valuePoints": [
+   "390",
+   "intron retained 730-600=130",
+   "frameshift, 130 not x3, early stop"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-052B",
+  "valuePoints": [
+   "..",
+   "..",
+   "Pol II, nucleus, no introns"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-053A",
+  "valuePoints": [
+   "20h",
+   "many origins; bubble 2",
+   "polyploidy"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-053B",
+  "valuePoints": [
+   "..",
+   "..",
+   "no ori"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-054A",
+  "valuePoints": [
+   "Phe",
+   "any could be needed",
+   "Ser-Leu alternating"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-054B",
+  "valuePoints": [
+   "..",
+   "..",
+   "polynucleotide phosphorylase, no template; no own mRNA"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-055",
+  "valuePoints": [
+   "I",
+   "AUGAAGUGGUGCAAAUAG",
+   "Met-Lys-Trp-Cys-Lys",
+   "C->T; Met-Lys",
+   "dsRNA/2 proteins"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-056",
+  "valuePoints": [
+   "15N many gens",
+   "40,80",
+   "heavy+light at 40",
+   "not radioactive"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-057",
+  "valuePoints": [
+   "repressor/inducer",
+   "control",
+   "no repressor",
+   "normal i, add lactose late"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-058",
+  "valuePoints": [
+   "1 35S, 2 32P",
+   "coats not shaken off",
+   "protein enters",
+   "tube 2"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-059",
+  "valuePoints": [
+   "splicing",
+   "540,690",
+   "same start, differ end",
+   "cap, polyA",
+   "processing"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-060",
+  "valuePoints": [
+   "S1 pure,S2 mixed,S3 other",
+   "cut,separate,detect",
+   "polymorphic",
+   "PCR"
+  ]
+ }
+]

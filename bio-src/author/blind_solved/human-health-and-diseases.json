@@ -1,0 +1,456 @@
+[
+ {
+  "id": "C12B-LT-HHD-001",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-HHD-002",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-HHD-003",
+  "answer": "D"
+ },
+ {
+  "id": "C12B-LT-HHD-004",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-HHD-005",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-HHD-006",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-HHD-007",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-HHD-008",
+  "answer": "D"
+ },
+ {
+  "id": "C12B-LT-HHD-009",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-HHD-010",
+  "answer": "D"
+ },
+ {
+  "id": "C12B-LT-HHD-011",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-HHD-012",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-HHD-013",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-HHD-014",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-HHD-015",
+  "answer": "D"
+ },
+ {
+  "id": "C12B-LT-HHD-016",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-HHD-017",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-HHD-018",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-HHD-019",
+  "answer": "D"
+ },
+ {
+  "id": "C12B-LT-HHD-020",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-HHD-021",
+  "answer": "A"
+ },
+ {
+  "id": "C12B-LT-HHD-022",
+  "answer": "B"
+ },
+ {
+  "id": "C12B-LT-HHD-023",
+  "answer": "C"
+ },
+ {
+  "id": "C12B-LT-HHD-024",
+  "answer": "D"
+ },
+ {
+  "id": "C12B-LT-HHD-025",
+  "valuePoints": [
+   "Healthy carrier; handled food with unwashed hands, faecal-oral ",
+   " remove cook from kitchen+treat; handwashing, screen food handlers"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-026",
+  "valuePoints": [
+   "Filariasis, Wuchereria; lymphatic vessels of lower limbs ",
+   " slow chronic inflammation over years, repeated bites"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-027",
+  "valuePoints": [
+   "Open defaecation puts eggs in soil/water/vegetables ",
+   " contaminated veg/water/soil outside home"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-028",
+  "valuePoints": [
+   "Level falls below protective by 5 months; dose 3 raises and keeps high ",
+   " memory cells, anamnestic response"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-029",
+  "valuePoints": [
+   "Rejected; cell-mediated (T) ",
+   " immunosuppressants weaken response"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-030",
+  "valuePoints": [
+   "IgG across placenta; passive (natural) ",
+   " antibodies die out, no memory"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-031",
+  "valuePoints": [
+   "Lymph nodes (groin); lymph drains from foot ",
+   " trap microbes; antigens activate lymphocytes"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-032",
+  "valuePoints": [
+   "Spleen filters blood-borne microbes ",
+   " lymph nodes, MALT, marrow have B/T cells"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-033",
+  "valuePoints": [
+   "MRI, no ionising radiation ",
+   " radiation damages DNA of normal cells->cancer; focused high dose kills tumour cells"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-034",
+  "valuePoints": [
+   "Drug/alcohol abuse; signs also from stress/illness/family ",
+   " talk with parents, counsellor/medical help"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-035",
+  "valuePoints": [
+   "parasites in liver, no RBC rupture ",
+   " synchronous RBC rupture releases haemozoin ",
+   " No: day 5 only liver stage, no gametocytes in blood"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-036",
+  "valuePoints": [
+   "Aedes; chikungunya ",
+   " standing water left, time for breeding, virus incubation ",
+   " Jun/Jul-Sep; empty coolers; drain/fog/Gambusia"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-037",
+  "valuePoints": [
+   "P physiological; Q cellular; R physical + effects"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-038",
+  "valuePoints": [
+   "P (T cells present) ",
+   " P no B cells; Q no helper T ",
+   " Q, T maturation in thymus"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-039",
+  "valuePoints": [
+   "inverse ",
+   " herd protection ",
+   " continue; smallpox"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-040",
+  "valuePoints": [
+   "13 times ",
+   " carcinogens (benzpyrene) mutate DNA/activate oncogenes ",
+   " lower than smokers at each dose; still above non-smokers, rises with past dose"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-041",
+  "valuePoints": [
+   "ii, iv, vi; body fluid/blood contact ",
+   " sterile needle, screen blood, condom"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-042",
+  "valuePoints": [
+   "metastasis ",
+   " activates immune system ",
+   " before spread; CT/MRI"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-043",
+  "valuePoints": [
+   "withdrawal; anxiety, shakiness, nausea, sweating ",
+   " drug replaced; dependence continues, discomfort returns by 96 h ",
+   " falls to near normal; symptoms can be severe"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-044",
+  "valuePoints": [
+   "less exposure early, sensitive immune system ",
+   " IgE on mast cells, histamine/serotonin ",
+   " skin test; antihistamine, adrenaline, steroid"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-045A",
+  "valuePoints": [
+   "L, kills in liver before RBC ",
+   " M; parasites already in RBC ",
+   " N kills gametocytes -> no transmission"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-045B",
+  "valuePoints": [
+   "L ",
+   " M ",
+   " in <1h sporozoites hide in liver; no chills/fever as no RBC rupture"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-046A",
+  "valuePoints": [
+   "salad 62 v 6 ",
+   " amoebiasis, Entamoeba histolytica ",
+   " flies mechanical carriers faeces->food; unwashed hands/water"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-046B",
+  "valuePoints": [
+   "same ",
+   " same ",
+   " heat kills; cover food, handwash"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-047A",
+  "valuePoints": [
+   "self ",
+   " memory ",
+   " specific; T cells, CMI"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-047B",
+  "valuePoints": [
+   "self ",
+   " memory ",
+   " tissue+blood group; suppress immunity, infections"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-048A",
+  "valuePoints": [
+   "control ",
+   " rDNA gene in yeast; pure, no infection, large scale ",
+   " memory cells"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-048B",
+  "valuePoints": [
+   "control ",
+   " same ",
+   " no, active immunity takes time; needs antibodies"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-049A",
+  "valuePoints": [
+   "active, makes own antibodies ",
+   " memory, higher titre ",
+   " passive; too slow"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-049B",
+  "valuePoints": [
+   "active ",
+   " booster ",
+   " yes, passive no memory; horse has"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-050A",
+  "valuePoints": [
+   "HIV multiplies in and kills TH ",
+   " ~6.5 yr below 200; TH low ",
+   " drugs do not cure, only delay; count would fall"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-050B",
+  "valuePoints": [
+   "same ",
+   " same ",
+   " can pass; condom, no blood donation/needle share"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-051A",
+  "valuePoints": [
+   "K 88 v 12 ",
+   " dividing hair root and marrow cells 55% killed ",
+   " surgery removes, radiation kills, immunotherapy"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-051B",
+  "valuePoints": [
+   "K ",
+   " same ",
+   " contact inhibition; continuous division so hit"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-052A",
+  "valuePoints": [
+   "nicotine, gum gives same rise ",
+   " adrenal -> adrenaline, noradrenaline ",
+   " less O2; gum leaves 2%"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-052B",
+  "valuePoints": [
+   "nicotine ",
+   " same ",
+   " gum raises HR/BP without smoke; oral cancer"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-053A",
+  "valuePoints": [
+   "35% ",
+   " addictive ",
+   " peer 24, exam stress 14; measures"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-053B",
+  "valuePoints": [
+   "35% ",
+   " addictive ",
+   " tolerance -> more dose -> dependence, withdrawal"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-054A",
+  "valuePoints": [
+   "~20% of birth size ",
+   " gr1 accept, no T; gr2 reject, T cells already seeded ",
+   " no helper T"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-054B",
+  "valuePoints": [
+   "same ",
+   " same ",
+   " peripheral lymphoid organs, blood; long-lived, memory"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-055",
+  "valuePoints": [
+   "typhoid S. typhi food/water; pneumonia S. pneumoniae droplets; ringworm Trichophyton etc towels; malaria Plasmodium Anopheles; ascariasis Ascaris vegetables"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-056",
+  "valuePoints": [
+   "A d0, A+B d28-40; control saline; measure titres ",
+   " graph ",
+   " secondary A > primary; B only primary"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-057",
+  "valuePoints": [
+   "H2L2 ",
+   " 4: 2H 2L ",
+   " two binding sites cross-link ",
+   " specificity"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-058",
+  "valuePoints": [
+   "P benign Q malignant: growth, metastasis ",
+   " cells shed, metastasis ",
+   " compete for nutrients ",
+   " biopsy ",
+   " surgery, radio, chemo, immuno"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-059",
+  "valuePoints": [
+   "P falls 200->30, Q falls then 205 ",
+   " adults killed; breeding resumes ",
+   " larvae in water, no vector ",
+   " fewer gametocyte sources"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-060",
+  "valuePoints": [
+   "A heroin Papaver somniferum; B cocaine Erythroxylum coca ",
+   " blocks receptors ",
+   " no, dopamine transport ",
+   " AIDS, hep B"
+  ]
+ }
+]
