@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="292" viewBox="0 0 420 292" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Growth curve of the bacteria</title>
+<desc>Graph of population in 10⁶ cells per mL against time in days through the seven points of the table. The S-shaped curve levels off at the dashed line of the carrying capacity, about 5.3.</desc>
+<rect width="420" height="292" fill="#ffffff"/>
+<line x1="62" y1="236" x2="374" y2="236" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="374,236 366,239.6 366,232.4" fill="#111111"/>
+<line x1="62" y1="236" x2="62" y2="28" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="62,28 65.6,36 58.4,36" fill="#111111"/>
+<line x1="62" y1="233" x2="62" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="102" y1="233" x2="102" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="142" y1="233" x2="142" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="202" y1="233" x2="202" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="242" y1="233" x2="242" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="282" y1="233" x2="282" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="342" y1="233" x2="342" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="59" y1="206.3" x2="65" y2="206.3" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="59" y1="176.61" x2="65" y2="176.61" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="59" y1="146.91" x2="65" y2="146.91" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="59" y1="117.21" x2="65" y2="117.21" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="59" y1="87.52" x2="65" y2="87.52" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="59" y1="57.82" x2="65" y2="57.82" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polyline points="62,221.15 64.92,220.94 67.83,220.75 70.75,220.57 73.67,220.39 76.58,220.22 79.5,220.04 82.42,219.86 85.33,219.67 88.25,219.47 91.17,219.24 94.08,219 97,218.72 99.92,218.42 102.83,218.08 105.75,217.67 108.67,217.18 111.58,216.62 114.5,215.98 117.42,215.26 120.33,214.47 123.25,213.6 126.17,212.66 129.08,211.65 132,210.56 134.92,209.4 137.83,208.18 140.75,206.88 143.67,205.48 146.58,203.8 149.5,201.85 152.42,199.64 155.33,197.19 158.25,194.52 161.17,191.65 164.08,188.6 167,185.39 169.92,182.04 172.83,178.55 175.75,174.96 178.67,171.29 181.58,167.54 184.5,163.75 187.42,159.92 190.33,156.08 193.25,152.25 196.17,148.44 199.08,144.67 202,140.97 204.92,136.95 207.83,132.3 210.75,127.19 213.67,121.75 216.58,116.12 219.5,110.46 222.42,104.92 225.33,99.63 228.25,94.75 231.17,90.41 234.08,86.78 237,83.98 239.92,82.18 242.83,81.46 245.75,81.07 248.67,80.7 251.58,80.36 254.5,80.05 257.42,79.77 260.33,79.52 263.25,79.29 266.17,79.1 269.08,78.94 272,78.8 274.92,78.71 277.83,78.64 280.75,78.61 283.67,78.61 286.58,78.61 289.5,78.61 292.42,78.61 295.33,78.61 298.25,78.61 301.17,78.61 304.08,78.61 307,78.61 309.92,78.61 312.83,78.61 315.75,78.61 318.67,78.61 321.58,78.61 324.5,78.61 327.42,78.61 330.33,78.61 333.25,78.61 336.17,78.61 339.08,78.61 342,78.61" fill="none" stroke="#111111" stroke-width="1.9" stroke-linejoin="round"/>
+<circle cx="62" cy="221.15" r="3.2" fill="#111111"/>
+<circle cx="102" cy="218.18" r="3.2" fill="#111111"/>
+<circle cx="142" cy="206.3" r="3.2" fill="#111111"/>
+<circle cx="202" cy="140.97" r="3.2" fill="#111111"/>
+<circle cx="242" cy="81.58" r="3.2" fill="#111111"/>
+<circle cx="282" cy="78.61" r="3.2" fill="#111111"/>
+<circle cx="342" cy="78.61" r="3.2" fill="#111111"/>
+<line x1="62" y1="78.61" x2="362" y2="78.61" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="374" y="270" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Time (in days)</text>
+<text x="71" y="33" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Population (×10<tspan dy="-4.68" font-size="9.62">6</tspan><tspan dy="4.68"> cells/mL)</tspan></text>
+<text x="62" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">0</text>
+<text x="102" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2</text>
+<text x="142" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">4</text>
+<text x="202" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">7</text>
+<text x="242" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">9</text>
+<text x="282" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">11</text>
+<text x="342" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">14</text>
+<text x="56" y="210.3" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1</text>
+<text x="56" y="180.61" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2</text>
+<text x="56" y="150.91" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3</text>
+<text x="56" y="121.21" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">4</text>
+<text x="56" y="91.52" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5</text>
+<text x="56" y="61.82" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">6</text>
+<text x="74" y="70.61" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Carrying capacity (about 5.3)</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="204" viewBox="0 0 420 204" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Inverted pyramid of biomass</title>
+<desc>Bars widening upwards. From the base: phytoplankton 4 kg/m² (primary producer), zooplankton 11 kg/m² (primary consumer), small fishes 25 kg/m² (secondary consumer), large fishes 37 kg/m² (tertiary consumer).</desc>
+<rect width="420" height="204" fill="#ffffff"/>
+<path d="M 202.27 150 H 221.73 V 190 H 202.27 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 185.24 110 H 238.76 V 150 H 185.24 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 151.19 70 H 272.81 V 110 H 151.19 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 122 30 H 302 V 70 H 122 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="210" y="20" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Inverted pyramid of biomass</text>
+<text x="8" y="167" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Primary</text>
+<text x="8" y="182" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">producer</text>
+<text x="308" y="167" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Phytoplankton</text>
+<text x="308" y="182" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">4 kg/m<tspan dy="-4.68" font-size="9.62">2</tspan></text>
+<text x="8" y="127" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Primary</text>
+<text x="8" y="142" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">consumer</text>
+<text x="308" y="127" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Zooplankton</text>
+<text x="308" y="142" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">11 kg/m<tspan dy="-4.68" font-size="9.62">2</tspan></text>
+<text x="8" y="87" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Secondary</text>
+<text x="8" y="102" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">consumer</text>
+<text x="308" y="87" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Small fishes</text>
+<text x="308" y="102" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">25 kg/m<tspan dy="-4.68" font-size="9.62">2</tspan></text>
+<text x="8" y="47" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Tertiary</text>
+<text x="8" y="62" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">consumer</text>
+<text x="308" y="47" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Large fishes</text>
+<text x="308" y="62" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">37 kg/m<tspan dy="-4.68" font-size="9.62">2</tspan></text>
+</svg>

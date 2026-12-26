@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="242" viewBox="0 0 420 242" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Punnett square: Pp × Pp</title>
+<desc>Two by two Punnett square with gametes P and p on both sides. Cells: PP purple, Pp purple, Pp purple, pp yellow.</desc>
+<rect width="420" height="242" fill="#ffffff"/>
+<line x1="254" y1="38" x2="274" y2="38" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="274,38 266,41.6 266,34.4" fill="#111111"/>
+<line x1="38" y1="196" x2="38" y2="214" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="38,214 34.4,206 41.6,206" fill="#111111"/>
+<circle cx="171" cy="74" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<circle cx="281" cy="74" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<circle cx="96" cy="131" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<circle cx="96" cy="193" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<path d="M 116 100 H 226 V 162 H 116 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 226 100 H 336 V 162 H 226 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 116 162 H 226 V 224 H 116 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 226 162 H 336 V 224 H 226 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="226" y="20" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Purple kernel: Pp</text>
+<text x="226" y="42" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gametes</text>
+<text x="38" y="136" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Purple</text>
+<text x="38" y="150" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">kernel:</text>
+<text x="38" y="164" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pp</text>
+<text x="38" y="188" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gametes</text>
+<text x="171" y="79" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="281" y="79" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p</text>
+<text x="96" y="136" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="96" y="198" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p</text>
+<text x="171" y="129" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">PP</text>
+<text x="171" y="148" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">purple</text>
+<text x="281" y="129" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pp</text>
+<text x="281" y="148" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">purple</text>
+<text x="171" y="191" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pp</text>
+<text x="171" y="210" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">purple</text>
+<text x="281" y="191" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">pp</text>
+<text x="281" y="210" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">yellow</text>
+</svg>

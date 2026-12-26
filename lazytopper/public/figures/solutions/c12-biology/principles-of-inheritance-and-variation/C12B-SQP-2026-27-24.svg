@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="278" viewBox="0 0 420 278" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Punnett square: female Rrbb × male RrBb</title>
+<desc>Four by four Punnett square. Male gametes RB, Rb, rB and rb are along the top; female gametes Rb, Rb, rb and rb are down the side. Rows for Rb: RRBb, RRbb, RrBb, Rrbb. Rows for rb: RrBb, Rrbb, rrBb, rrbb.</desc>
+<rect width="420" height="278" fill="#ffffff"/>
+<line x1="292" y1="38" x2="312" y2="38" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="312,38 304,41.6 304,34.4" fill="#111111"/>
+<line x1="38" y1="214" x2="38" y2="232" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="38,232 34.4,224 41.6,224" fill="#111111"/>
+<circle cx="153" cy="74" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<circle cx="227" cy="74" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<circle cx="301" cy="74" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<circle cx="375" cy="74" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<circle cx="96" cy="120" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<circle cx="96" cy="160" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<circle cx="96" cy="200" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<circle cx="96" cy="240" r="17" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<path d="M 116 100 H 190 V 140 H 116 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 100 H 264 V 140 H 190 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 264 100 H 338 V 140 H 264 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 338 100 H 412 V 140 H 338 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 116 140 H 190 V 180 H 116 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 140 H 264 V 180 H 190 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 264 140 H 338 V 180 H 264 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 338 140 H 412 V 180 H 338 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 116 180 H 190 V 220 H 116 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 180 H 264 V 220 H 190 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 264 180 H 338 V 220 H 264 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 338 180 H 412 V 220 H 338 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 116 220 H 190 V 260 H 116 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 220 H 264 V 260 H 190 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 264 220 H 338 V 260 H 264 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 338 220 H 412 V 260 H 338 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="264" y="20" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Male: RrBb</text>
+<text x="264" y="42" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gametes</text>
+<text x="38" y="154" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Female:</text>
+<text x="38" y="168" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Rrbb</text>
+<text x="38" y="206" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gametes</text>
+<text x="153" y="79" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">RB</text>
+<text x="227" y="79" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Rb</text>
+<text x="301" y="79" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rB</text>
+<text x="375" y="79" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rb</text>
+<text x="96" y="125" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Rb</text>
+<text x="96" y="165" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Rb</text>
+<text x="96" y="205" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rb</text>
+<text x="96" y="245" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rb</text>
+<text x="153" y="125" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">RRBb</text>
+<text x="227" y="125" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">RRbb</text>
+<text x="301" y="125" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">RrBb</text>
+<text x="375" y="125" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Rrbb</text>
+<text x="153" y="165" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">RRBb</text>
+<text x="227" y="165" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">RRbb</text>
+<text x="301" y="165" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">RrBb</text>
+<text x="375" y="165" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Rrbb</text>
+<text x="153" y="205" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">RrBb</text>
+<text x="227" y="205" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Rrbb</text>
+<text x="301" y="205" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rrBb</text>
+<text x="375" y="205" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rrbb</text>
+<text x="153" y="245" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">RrBb</text>
+<text x="227" y="245" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Rrbb</text>
+<text x="301" y="245" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rrBb</text>
+<text x="375" y="245" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rrbb</text>
+</svg>

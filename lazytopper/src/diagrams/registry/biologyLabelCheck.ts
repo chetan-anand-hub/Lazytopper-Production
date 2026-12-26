@@ -29,7 +29,17 @@ const PROSE = new Set(
   (
     "a an and any the of in on at to by with from as is are its it each both into for or that this than one two three four five six seven eight ten per be either other all some " +
     "draw drawn drawing diagram diagrammatic diagrams label labelled labels labelling show showing shown marked schematic sectional section structure view l.s t.s transverse longitudinal l s t enlarged " +
-    "neat typical mature young internal named order part parts point points step steps stage stages process through correct correctly above below top bottom beside side given gives give which mark attached paired"
+    "neat typical mature young internal named order part parts point points step steps stage stages process through correct correctly above below top bottom beside side given gives give which mark attached paired giving his their"
+  )
+    .split(" ")
+    .map(stem),
+);
+/** Words for the look of a curve, bar or symbol: drawn as a shape, never written on the figure. Shapes were checked by eye, and the
+ *  curves, bars and crosses are also tested in biologyFigures.test.ts. */
+const SHAPE = new Set(
+  (
+    "graph plot chart curve against axis axes x y rising rise rises levelling levels off shifted positive shaped base bar bars tier tiers narrow narrower wide wider widening upwards broad very larger " +
+    "taller mean open filled circle square line lines"
   )
     .split(" ")
     .map(stem),
@@ -54,7 +64,10 @@ export function wordsIn(text: string, genotypes = false): string[] {
 const numbersIn = (s: string): string[] => [...plain(s).replace(/·/g, ".").replace(/\^\d+/g, " ").matchAll(/(?<![A-Za-z_0-9.])\d+(?:\.\d+)?/g)].map((m) => m[0]);
 
 /** Numbers a drawing may show that a row need not give: [numbers, why]. */
-export const SCALE_NUMBERS: Record<string, readonly [string, string]> = {};
+export const SCALE_NUMBERS: Record<string, readonly [string, string]> = {
+  "plot-bacteria": ["1 3 5 6", "ticks of the population axis"],
+  "plot-seals": ["4000 6000 8000", "ticks of the axis of seal numbers"],
+};
 
 /** Words of a row's drawing steps that are not labels of the drawing: [words, why]. Every entry was read. */
 export const NOT_LABELS: Record<string, readonly [string, string]> = {
@@ -69,6 +82,21 @@ export const NOT_LABELS: Record<string, readonly [string, string]> = {
   "C12B-PYQ-2026-57-5-1-23": ["growing", "the way the new strands grow is drawn by their arrowheads"],
   "C12B-PYQ-2026-COMPTT-57-7-1-32B": ["inactivating", "drawn as the inactive repressor with the inducer bound to it"],
   "C12B-SQP-2025-26-31": ["end polarity", "the ends and the polarity are drawn as 5′ and 3′"],
+  "C12B-SQP-2026-27-24": ["row twice", "the rows of the square; each repeated row is drawn"],
+  "C12B-CFPQ2-094": ["grandparent parent unshaded horizontal vertical", "the four grandparents, the father and the mother are labelled one by one; open symbols and the two kinds of line are in the key"],
+  "C12B-EXEMP-04-la-3": ["married man", "the marriage line to the husband, who is labelled"],
+  "C12B-SQP-2023-24-25": ["b c same right away shaded original", "the names Graph B and Graph C of the question's figure, and where the peaks go; the shaded side is on that figure"],
+  "C12B-APQ-2023-24-S2-30": ["size without limit", "population size is drawn as population density (N); 'without limit' is the shape of the curve"],
+  "C12B-APQ-2023-24-S2-30B": ["grow exponentially then resource run short", "the story of the curve; its parts are drawn"],
+  "C12B-CFPQ1-230": ["value plotted", "the seven points are drawn"],
+  "C12B-CFPQ1-234": ["value plotted", "the eight points are drawn"],
+  "C12B-EXEMP-11-sa-15": ["about equal", "the widths of the two tiers"],
+  "C12B-PYQ-2025-57-2-1-21B": ["value", "the four energy values are drawn"],
+  "C12B-PYQ-2025-57-4-1-21B": ["standing crop", "the unit of the number 40, which is drawn"],
+  "C12B-SQP-2023-24-21": ["trophic", "the heading of the four level names, which are drawn"],
+  "C12B-PYQ-2024-57-2-1-27": ["pie redrawn", "the kind of chart asked for"],
+  "C12B-PYQ-2025-57-4-1-33B": ["rectangular hyperbola", "the name of the curve's shape"],
+  "C12B-PYQ-2025-57-5-1-32B": ["rectangular hyperbola equation", "the name of the curve's shape; both equations are drawn"],
 };
 
 /** Every disagreement between a row and its drawings ([] = the drawings are the row's). */
@@ -84,7 +112,7 @@ export function biologyRowProblems(id: string, row: BioRow, bound: readonly { st
     if (d && !covered.includes(i + 1)) out.push(`step ${i + 1} is a Diagram: step with no drawing`);
     if (!d && covered.includes(i + 1)) out.push(`step ${i + 1} is not a Diagram: step`);
     const from = d ?? /\bLabels?:/.exec(s);
-    if (from) for (const w of wordsIn(s.slice(from.index + from[0].length), genetic)) if (!PROSE.has(w)) need.add(w);
+    if (from) for (const w of wordsIn(s.slice(from.index + from[0].length), genetic)) if (!PROSE.has(w) && !SHAPE.has(w)) need.add(w);
   });
   const drawn = new Set<string>();
   const rowNumbers = new Set(numbersIn([row.questionText, ...steps, row.finalAnswer, row.solutionFigureSpec, row.diagramDescription].join(" ")));

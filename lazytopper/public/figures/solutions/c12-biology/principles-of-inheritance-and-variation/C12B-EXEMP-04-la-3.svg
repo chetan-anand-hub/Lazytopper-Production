@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="388" viewBox="0 0 420 388" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Pedigree chart for colour blindness</title>
+<desc>Generation I: colour-blind grandfather, a filled square, and grandmother with normal vision. Generation II: their daughter, an unaffected carrier, married to a normal man. Generation III: two unaffected daughters, one of them a carrier, one normal son and one affected son.</desc>
+<rect width="420" height="388" fill="#ffffff"/>
+<line x1="92" y1="62" x2="188" y2="62" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="140" y1="62" x2="140" y2="117" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="140" y1="117" x2="140" y2="117" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="140" y1="117" x2="140" y2="172" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 78 48 H 106 V 76 H 78 Z" fill="#5b6572" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="188" cy="62" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.7"/>
+<line x1="140" y1="172" x2="290" y2="172" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="215" y1="172" x2="215" y2="224" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="80" y1="224" x2="350" y2="224" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="80" y1="224" x2="80" y2="276" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="170" y1="224" x2="170" y2="276" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="260" y1="224" x2="260" y2="276" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="350" y1="224" x2="350" y2="276" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="140" cy="172" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.7"/>
+<path d="M 276 158 H 304 V 186 H 276 Z" fill="#ffffff" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80" cy="276" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.7"/>
+<circle cx="170" cy="276" r="14" fill="#ffffff" stroke="#111111" stroke-width="1.7"/>
+<path d="M 246 262 H 274 V 290 H 246 Z" fill="#ffffff" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 336 262 H 364 V 290 H 336 Z" fill="#5b6572" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 12 360 H 28 V 376 H 12 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80" cy="368" r="8" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<path d="M 148 360 H 164 V 376 H 148 Z" fill="#5b6572" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="178" cy="368" r="8" fill="#5b6572" stroke="#111111" stroke-width="1.4"/>
+<text x="12" y="67" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="12" y="177" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">II</text>
+<text x="12" y="281" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">III</text>
+<text x="92" y="26" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Grandfather</text>
+<text x="92" y="40" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(colour-blind)</text>
+<text x="188" y="26" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Grandmother</text>
+<text x="188" y="40" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(normal)</text>
+<text x="118" y="188" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Daughter X<tspan dy="-4.32" font-size="8.88">N</tspan><tspan dy="4.32">X</tspan><tspan dy="-4.32" font-size="8.88">n</tspan></text>
+<text x="118" y="202" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(carrier)</text>
+<text x="312" y="176" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Husband X<tspan dy="-4.32" font-size="8.88">N</tspan><tspan dy="4.32">Y</tspan></text>
+<text x="312" y="190" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(normal)</text>
+<text x="80" y="306" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">X<tspan dy="-4.32" font-size="8.88">N</tspan><tspan dy="4.32">X</tspan><tspan dy="-4.32" font-size="8.88">N</tspan></text>
+<text x="80" y="320" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">daughter</text>
+<text x="80" y="334" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(unaffected)</text>
+<text x="170" y="306" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">X<tspan dy="-4.32" font-size="8.88">N</tspan><tspan dy="4.32">X</tspan><tspan dy="-4.32" font-size="8.88">n</tspan></text>
+<text x="170" y="320" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">daughter</text>
+<text x="170" y="334" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(carrier)</text>
+<text x="260" y="306" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">X<tspan dy="-4.32" font-size="8.88">N</tspan><tspan dy="4.32">Y</tspan></text>
+<text x="260" y="320" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">son</text>
+<text x="260" y="334" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(normal)</text>
+<text x="350" y="306" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">X<tspan dy="-4.32" font-size="8.88">n</tspan><tspan dy="4.32">Y</tspan></text>
+<text x="350" y="320" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">son</text>
+<text x="350" y="334" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(affected)</text>
+<text x="33" y="372" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Male</text>
+<text x="93" y="372" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Female</text>
+<text x="191" y="372" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Affected (colour-blind)</text>
+</svg>

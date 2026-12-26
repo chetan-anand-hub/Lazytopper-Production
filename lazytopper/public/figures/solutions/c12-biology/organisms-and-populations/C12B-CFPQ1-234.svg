@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="292" viewBox="0 0 420 292" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Growth curve of the seal population</title>
+<desc>Graph of the number of seals against the year through the eight points of the table: a steep rise from 1975 to 1990, then nearly level at about 7100.</desc>
+<rect width="420" height="292" fill="#ffffff"/>
+<line x1="62" y1="236" x2="374" y2="236" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="374,236 366,239.6 366,232.4" fill="#111111"/>
+<line x1="62" y1="236" x2="62" y2="28" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="62,28 65.6,36 58.4,36" fill="#111111"/>
+<line x1="84.5" y1="233" x2="84.5" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="122" y1="233" x2="122" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="159.5" y1="233" x2="159.5" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="197" y1="233" x2="197" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="234.5" y1="233" x2="234.5" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="272" y1="233" x2="272" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="309.5" y1="233" x2="309.5" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="347" y1="233" x2="347" y2="239" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="59" y1="192.44" x2="65" y2="192.44" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="59" y1="148.89" x2="65" y2="148.89" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="59" y1="105.33" x2="65" y2="105.33" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="59" y1="61.78" x2="65" y2="61.78" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polyline points="84.5,203.33 87.23,200.99 89.97,198.72 92.7,196.49 95.44,194.3 98.17,192.11 100.91,189.92 103.64,187.7 106.38,185.44 109.11,183.1 111.84,180.69 114.58,178.17 117.31,175.53 120.05,172.75 122.78,169.8 125.52,166.55 128.25,163 130.98,159.18 133.72,155.16 136.45,150.99 139.19,146.7 141.92,142.35 144.66,137.99 147.39,133.67 150.13,129.43 152.86,125.32 155.59,121.41 158.33,117.72 161.06,114.21 163.8,110.49 166.53,106.58 169.27,102.57 172,98.53 174.73,94.55 177.47,90.71 180.2,87.1 182.94,83.8 185.67,80.9 188.41,78.46 191.14,76.59 193.87,75.36 196.61,74.85 199.34,74.88 202.08,75.02 204.81,75.23 207.55,75.52 210.28,75.86 213.02,76.25 215.75,76.66 218.48,77.09 221.22,77.52 223.95,77.94 226.69,78.33 229.42,78.69 232.16,78.99 234.89,79.23 237.63,79.44 240.36,79.64 243.09,79.83 245.83,80.01 248.56,80.19 251.3,80.35 254.03,80.52 256.77,80.67 259.5,80.81 262.23,80.95 264.97,81.08 267.7,81.2 270.44,81.32 273.17,81.42 275.91,81.53 278.64,81.64 281.38,81.75 284.11,81.86 286.84,81.96 289.58,82.06 292.31,82.16 295.05,82.24 297.78,82.31 300.52,82.37 303.25,82.42 305.98,82.45 308.72,82.47 311.45,82.46 314.19,82.43 316.92,82.39 319.66,82.33 322.39,82.25 325.12,82.17 327.86,82.07 330.59,81.97 333.33,81.87 336.06,81.76 338.8,81.66 341.53,81.56 344.27,81.46 347,81.38" fill="none" stroke="#111111" stroke-width="1.9" stroke-linejoin="round"/>
+<circle cx="84.5" cy="203.33" r="3.2" fill="#111111"/>
+<circle cx="122" cy="170.67" r="3.2" fill="#111111"/>
+<circle cx="159.5" cy="116.22" r="3.2" fill="#111111"/>
+<circle cx="197" cy="74.84" r="3.2" fill="#111111"/>
+<circle cx="234.5" cy="79.2" r="3.2" fill="#111111"/>
+<circle cx="272" cy="81.38" r="3.2" fill="#111111"/>
+<circle cx="309.5" cy="82.47" r="3.2" fill="#111111"/>
+<circle cx="347" cy="81.38" r="3.2" fill="#111111"/>
+<text x="374" y="270" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Year</text>
+<text x="71" y="33" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Number of seals</text>
+<text x="84.5" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1975</text>
+<text x="122" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1980</text>
+<text x="159.5" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1985</text>
+<text x="197" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1990</text>
+<text x="234.5" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1995</text>
+<text x="272" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2000</text>
+<text x="309.5" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2005</text>
+<text x="347" y="252" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2010</text>
+<text x="56" y="196.44" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2000</text>
+<text x="56" y="152.89" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">4000</text>
+<text x="56" y="109.33" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">6000</text>
+<text x="56" y="65.78" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">8000</text>
+</svg>

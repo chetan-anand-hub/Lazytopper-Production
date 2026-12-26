@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="316" viewBox="0 0 420 316" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Global diversity of vertebrates</title>
+<desc>Pie chart. Fishes fill about half. Clockwise from the top the other sectors are A mammals, B birds, C reptiles and D amphibians.</desc>
+<rect width="420" height="316" fill="#ffffff"/>
+<path d="M 190 160 L 190 32 A 128 128 0 0 1 261.58 53.88 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 160 L 261.58 53.88 A 128 128 0 0 1 317.69 168.93 Z" fill="#ffffff" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 160 L 317.69 168.93 A 128 128 0 0 1 263.42 264.85 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 160 L 263.42 264.85 A 128 128 0 0 1 185.53 287.92 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 160 L 185.53 287.92 A 128 128 0 0 1 190 32 Z" fill="#ffffff" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="225.08" y1="45.24" x2="306" y2="30" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="225.08" cy="45.24" r="1.7" fill="#111111"/>
+<line x1="297.86" y1="107.4" x2="306" y2="104" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="297.86" cy="107.4" r="1.7" fill="#111111"/>
+<line x1="294.44" y1="219.09" x2="306" y2="222" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="294.44" cy="219.09" r="1.7" fill="#111111"/>
+<line x1="224.08" y1="275.06" x2="306" y2="296" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="224.08" cy="275.06" r="1.7" fill="#111111"/>
+<text x="218.07" y="73.19" font-size="16" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="263.7" y="129.05" font-size="16" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="261.37" y="205.38" font-size="16" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="217.27" y="257.05" font-size="16" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">D</text>
+<text x="120.01" y="163.78" font-size="15" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Fishes</text>
+<text x="310" y="34.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A: Mammals</text>
+<text x="310" y="108.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B: Birds</text>
+<text x="310" y="226.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C: Reptiles</text>
+<text x="310" y="300.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">D: Amphibians</text>
+</svg>

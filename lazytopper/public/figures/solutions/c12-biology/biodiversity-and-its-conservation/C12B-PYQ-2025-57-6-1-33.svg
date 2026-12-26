@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Species-area relationship</title>
+<desc>Graph of species richness against area: the curve S = CAᶻ rises steeply at first and then levels off, a rectangular hyperbola.</desc>
+<rect width="420" height="262" fill="#ffffff"/>
+<line x1="62" y1="218" x2="380" y2="218" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="380,218 372,221.6 372,214.4" fill="#111111"/>
+<line x1="62" y1="218" x2="62" y2="28" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="62,28 65.6,36 58.4,36" fill="#111111"/>
+<polyline points="62,218 62,212.01 62,207.93 62.02,204.35 62.04,201.06 62.07,197.97 62.13,195.04 62.2,192.23 62.3,189.51 62.42,186.88 62.58,184.32 62.77,181.82 63,179.39 63.27,177 63.59,174.65 63.96,172.35 64.37,170.09 64.85,167.86 65.38,165.66 65.98,163.5 66.64,161.36 67.37,159.25 68.17,157.16 69.05,155.1 70.01,153.06 71.06,151.04 72.19,149.04 73.41,147.06 74.73,145.1 76.14,143.15 77.65,141.23 79.27,139.32 81,137.42 82.83,135.54 84.79,133.67 86.86,131.82 89.05,129.98 91.36,128.15 93.81,126.34 96.39,124.53 99.1,122.74 101.96,120.96 104.95,119.19 108.09,117.43 111.38,115.68 114.83,113.94 118.43,112.21 122.19,110.49 126.11,108.78 130.2,107.08 134.47,105.39 138.9,103.7 143.51,102.02 148.31,100.36 153.29,98.69 158.45,97.04 163.81,95.4 169.36,93.76 175.11,92.13 181.06,90.5 187.22,88.88 193.59,87.27 200.17,85.67 206.96,84.07 213.97,82.48 221.21,80.9 228.67,79.32 236.36,77.74 244.28,76.18 252.45,74.62 260.85,73.06 269.49,71.51 278.38,69.96 287.52,68.43 296.92,66.89 306.57,65.36 316.49,63.84 326.66,62.32 337.11,60.81 347.83,59.3 358.82,57.79" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="202.76" y1="68.14" x2="169.1" y2="93.83" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="169.1" cy="93.83" r="1.7" fill="#111111"/>
+<text x="380" y="235" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Area</text>
+<text x="71" y="33" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Species richness</text>
+<text x="56" y="232" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="202.76" y="63.14" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">S = CA<tspan dy="-4.68" font-size="9.62">Z</tspan></text>
+<text x="196.64" y="129" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rises steeply, then levels off</text>
+<text x="196.64" y="143.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(rectangular hyperbola)</text>
+</svg>
