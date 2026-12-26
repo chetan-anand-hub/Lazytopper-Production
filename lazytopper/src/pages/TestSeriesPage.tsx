@@ -12,6 +12,8 @@ import { isPaidPremium } from "../services/subscriptionService";
 import { useTestSeriesOwnership } from "../components/testSeries/testSeriesOwnership";
 import { freeWrittenCheckDisabled } from "../lib/testSeries/seriesAccess";
 import PublicLegalFooter from "../components/ux/PublicLegalFooter";
+import { VALIDITY_SHORT } from "../config/validity";
+import { RECHECK_PRICE_LABEL } from "../lib/checksPolicy/checksPolicy";
 import { TestSeriesExaminerLine, TestSeriesPerTest } from "../components/packs/TestSeriesPerTest";
 import { BOARD_PASS_BUY_PATH } from "../components/pricing/boardPassBuy";
 import { TsClockSlot } from "../components/packs/TestSeriesFoundingClause";
@@ -31,7 +33,7 @@ import UnpaidOrderNudge from "../components/payRescue/UnpaidOrderNudgeSlot";
 import { isParentPayFirstDisabled, trackParentForward } from "../components/payRescue/parentForward";
 import TestSeriesPaperPicker from "../components/testSeries/TestSeriesPaperPicker";
 import TsFreeSamplePicker, { tsFreePickerOn } from "../components/testSeries/TsFreeSamplePicker";
-import { testSeriesChecksCopy, testSeriesChecksExplainer, TEST_SERIES_VALIDITY, TEST_SERIES_VALIDITY_LONG, TEST_SERIES_WRITTEN_SECTIONS } from "../lib/packs/packLabels";
+import { testSeriesChecksCopy, testSeriesChecksExplainer, BANK_QUESTIONS_CLAIM, TEST_SERIES_VALIDITY, TEST_SERIES_WRITTEN_SECTIONS } from "../lib/packs/packLabels";
 // CHECKS-POLICY-1: the new-buyer words (1 check per full paper, 2 per chapter test, Rs 29 + GST re-check) once the cutoff passes.
 import { checksPolicyLive, CHECKS_FAQ_A, CHECKS_FAQ_Q } from "../lib/checksPolicy/checksPolicy";
 import {
@@ -86,6 +88,31 @@ function RevealPanel() {
 
 // TS-ANALYSIS-1 — the Mistake notebook (signed-in only, its own chunk, opened from the progress line).
 const MistakeNotebookSection = lazy(() => import("../components/testAnalysis/MistakeNotebookSection"));
+
+/** TS-BP-OFFER-1 (owner, 26 Dec 2026): the Board Pass is its question bank, its examiner-style grader AND its tutor - never the tutor alone. */
+const BP_STRENGTHS = [
+  {
+    chip: `${BANK_QUESTIONS_CLAIM} questions`,
+    title: `${BANK_QUESTIONS_CLAIM} practice questions`,
+    line: "Every Maths and Science chapter",
+    icon: "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zm4 5h6m-6 4h6",
+  },
+  {
+    chip: "CBSE-style grader",
+    title: "Grader like a CBSE examiner",
+    line: "Snap any answer, see marks for every step",
+    icon: "M4 6h11M4 11h7M4 16h5m3 1 3 3 6-8",
+  },
+  {
+    chip: "Personal tutor",
+    title: "Personal tutor",
+    line: "Explains the exact step you got wrong",
+    icon: "M4 5h16v11h-9l-4 4v-4H4V5zm5 5h.01M12 10h.01M15 10h.01",
+  },
+] as const;
+const TS_VALID_SHORT = `One payment, ${VALIDITY_SHORT} · covers both boards`;
+/** The allowance and the re-check fee in one line (the owner's CHECKS-POLICY-1 words); the full rule opens under it. */
+const TS_CHECKS_SUMMARY = checksPolicyLive() ? `${testSeriesChecksCopy()} · full-paper re-check ${RECHECK_PRICE_LABEL}` : testSeriesChecksCopy();
 
 /**
  * TEST-SERIES-1 / TS-PAGE-2 (owner, 18 Nov 2026) — /test-series: the Pre-Boards Test Series as a sales page and a cockpit.
@@ -522,18 +549,16 @@ export default function TestSeriesPage() {
       <p className="lt-ts-offer__name">Test Series</p>
       <p className="lt-ts-offer__price">{prices && <span data-lt-clock="" data-testid={hero ? "ts-hero-price" : "till-boards-figures"}>{prices.ts}</span>}</p>
       <p className="lt-ts-offer__valid" data-testid={hero ? "ts-hero-valid" : "ts-offer-valid"}>
-        {TEST_SERIES_VALIDITY_LONG}
+        {TS_VALID_SHORT}
       </p>
       <TestSeriesPerTest testId={hero ? "ts-hero-per-test" : "ts-offer-per-test"} />
-      {!hero && <TestSeriesExaminerLine testId="ts-offer-examiner" />}
       {!hero && (
         <ul className="lt-ts-offer__list">
-          <li>All {totals.total} tests: {totals.chapterTests} chapter tests + {totals.fullMocks} full-length board papers</li>
           <li>
-            Written answers, {TEST_SERIES_WRITTEN_SECTIONS}, checked step by step: <strong>{testSeriesChecksCopy()}</strong>
+            {totals.chapterTests} chapter tests + {totals.fullMocks} full-length board papers
           </li>
-          <li>Full scorecard and your graded answer sheet on screen</li>
-          <li>After-test analysis: weakest chapters, time per question, mistake notebook</li>
+          <li>Written answers marked step by step, like a CBSE examiner</li>
+          <li>Scorecard, weakest chapters and mistake notebook</li>
           <li>Download and print every paper</li>
         </ul>
       )}
@@ -556,9 +581,11 @@ export default function TestSeriesPage() {
         </>
       )}
       {!ownsSeries && !holdsPremium && !ownerUnknown && (
-        <p className="lt-ts-offer__checks" data-testid={hero ? "ts-hero-checks" : "ts-offer-checks"}>
-          {testSeriesChecksExplainer()}
-        </p>
+        <details className="lt-ts-offer__checks" data-testid={hero ? "ts-hero-checks" : "ts-offer-checks"}>
+          {/* TS-BP-OFFER-1 (owner, 26 Dec 2026: "a wall of texts"): the allowance and the re-check fee stay in view; the full rule is one tap away. */}
+          <summary>{TS_CHECKS_SUMMARY}</summary>
+          <p>{testSeriesChecksExplainer()}</p>
+        </details>
       )}
     </div>
   );
@@ -570,18 +597,26 @@ export default function TestSeriesPage() {
         <p className="lt-ts-offer__tag lt-ts-offer__tag--bp">Most complete</p>
         <p className="lt-ts-offer__name">Board Pass</p>
         <p className="lt-ts-offer__price">{prices && <span data-testid="till-boards-figures">{prices.bp}</span>}</p>
-        <p className="lt-ts-offer__valid" data-testid="ts-offer-bp-valid">{TEST_SERIES_VALIDITY_LONG}</p>
-        <ul className="lt-ts-offer__list">
-          <li>Everything in the Test Series, plus:</li>
-          <li>Every answer checked everywhere (Answer Checker, worksheets)</li>
-          <li>Your personal tutor on every lost mark</li>
-          <li>Mistake Intelligence across all your practice</li>
+        <p className="lt-ts-offer__valid" data-testid="ts-offer-bp-valid">{TS_VALID_SHORT}</p>
+        <ul className="lt-ts-bpf" data-testid="ts-bp-strengths">
+          {BP_STRENGTHS.map((f) => (
+            <li key={f.title} className="lt-ts-bpf__row">
+              <svg className="lt-ts-bpf__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d={f.icon} />
+              </svg>
+              <span>
+                <strong>{f.title}</strong>
+                <span>{f.line}</span>
+              </span>
+            </li>
+          ))}
         </ul>
+        <p className="lt-ts-bpf__plus">+ all {totals.total} Test Series tests included</p>
         {!holdsPremium && (
           <p className="lt-ts-offer__later" data-testid="ts-bp-later">
             {ownsSeries
-              ? "You own the Test Series, so you pay only the difference. The amount shows before you pay."
-              : "Bought the Test Series first? Move up any time and pay only the difference."}
+              ? "You own the Test Series, so you pay only the difference."
+              : "Already have the Test Series? Pay only the difference."}
           </p>
         )}
         {holdsPremium ? (
@@ -678,10 +713,15 @@ export default function TestSeriesPage() {
                     {showOffer && (
                       <Link className="lt-ts-bprow" to="/board-pass" data-testid="ts-hero-bp">
                         <span className="lt-ts-bprow__txt">
-                          <strong>Want a personal tutor too?</strong>
-                          <span>
-                            Board Pass <TsClockSlot variant="amt">{boardPassPriceDisplay(Date.now())}</TsClockSlot> · all {totals.total} tests, plus any question marked
+                          <strong>
+                            Board Pass · <TsClockSlot variant="amt">{boardPassPriceDisplay(Date.now())}</TsClockSlot>
+                          </strong>
+                          <span className="lt-ts-bprow__chips">
+                            {BP_STRENGTHS.map((f) => (
+                              <span key={f.chip}>{f.chip}</span>
+                            ))}
                           </span>
+                          <span>Includes all {totals.total} tests</span>
                         </span>
                         <span className="lt-ts-bprow__go" aria-hidden="true">→</span>
                       </Link>

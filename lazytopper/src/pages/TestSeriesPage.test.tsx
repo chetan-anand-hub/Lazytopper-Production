@@ -195,12 +195,12 @@ describe("/test-series — signed out", () => {
     const hero = screen.getByTestId("ts-hero-offer");
     expect(hero.closest("header")).not.toBeNull();
     expect(within(hero).getByTestId("ts-hero-price").textContent).toBe(testSeriesPriceLine());
-    expect(within(hero).getByTestId("ts-hero-valid").textContent).toBe(TEST_SERIES_VALIDITY_LONG);
+    expect(within(hero).getByTestId("ts-hero-valid").textContent).toBe("One payment, valid till 28 Feb 2027 · covers both boards");
     expect(TEST_SERIES_VALIDITY).toBe("valid till 28 Feb 2027");
     expect(within(hero).getByTestId("ts-hero-per-test").textContent).toContain("₹6 per test");
     expect(screen.getByTestId("ts-hero-buy").textContent).toBe(`Get the Test Series · ${packBuyLabel("test_series")}`);
     expect(screen.getByTestId("ts-hero-buy").textContent).toBe("Get the Test Series · ₹999 + GST (₹1,179 total)");
-    expect(within(hero).getByTestId("ts-hero-checks").textContent).toBe(TEST_SERIES_CHECKS_EXPLAINER);
+    expect(within(hero).getByTestId("ts-hero-checks").textContent).toContain(TEST_SERIES_CHECKS_EXPLAINER);
     expect(screen.getByTestId("ts-hero-examiner").textContent).toBe("Your written answers marked step by step like a CBSE examiner, by CBSE's step-marking rules.");
     // The Board Pass founding line is NOT in the hero; it is beside the plan comparison.
     const urgency = screen.getByTestId("ts-urgency");
@@ -218,20 +218,20 @@ describe("/test-series — signed out", () => {
     expect(ts.textContent).toContain("₹999 + GST");
     expect(ts.textContent).not.toMatch(/30 Nov|1,499|then ₹/);
     expect(ts.textContent).toContain("2 checks per paper");
-    expect(ts.textContent).toContain("Sections B–D (B–E in full-length tests)");
+    expect(ts.textContent).toContain("Written answers marked step by step, like a CBSE examiner");
     expect(within(ts).getByTestId("ts-cta-buy").textContent).toBe("Get the Test Series · ₹999 + GST (₹1,179 total)");
-    expect(within(ts).getByTestId("ts-offer-checks").textContent).toBe(TEST_SERIES_CHECKS_EXPLAINER);
+    expect(within(ts).getByTestId("ts-offer-checks").textContent).toContain(TEST_SERIES_CHECKS_EXPLAINER);
     const bp = screen.getByTestId("ts-offer-bp");
     expect(within(bp).getByTestId("till-boards-figures").textContent).toBe("₹1,917 + GST");
     // VALIDITY-FEB27: the validity sentence is fixed text OUTSIDE the clock slot (the prerender keeps it).
-    expect(within(bp).getByTestId("ts-offer-bp-valid").textContent).toBe(TEST_SERIES_VALIDITY_LONG);
-    expect(bp.textContent).toContain("Every answer checked everywhere (Answer Checker, worksheets)");
+    expect(within(bp).getByTestId("ts-offer-bp-valid").textContent).toBe("One payment, valid till 28 Feb 2027 · covers both boards");
     expect(screen.getByTestId("ts-bp-link").getAttribute("href")).toBe("/board-pass");
     // TS-BP-OFFER-1: the Board Pass is bought from its card, and named in one row under the hero card.
     expect(within(bp).getByTestId("ts-bp-buy").getAttribute("href")).toBe("/pricing?buy=board_pass");
     expect(within(bp).getByTestId("ts-bp-buy").textContent).toBe("Get the Board Pass · ₹1,917 + GST (₹2,262 total)");
     expect(screen.getByTestId("ts-hero-bp").getAttribute("href")).toBe("/board-pass");
-    expect(screen.getByTestId("ts-hero-bp").textContent).toContain("Board Pass ₹1,917 + GST");
+    // Owner, 26 Dec 2026: questions, grader AND tutor, never the tutor alone.
+    for (const el of [screen.getByTestId("ts-hero-bp"), bp]) for (const w of ["10,000+", "CBSE", "tutor", "₹1,917 + GST"]) expect(el.textContent).toContain(w);
     expect(screen.queryByTestId("ts-packs")).toBeNull();
     expect(document.querySelector('a[href="/packs"]')).toBeNull();
     expect(document.body.textContent).not.toMatch(/PDF Pack|same papers|Mock Pack|printed/i);
