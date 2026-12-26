@@ -351,8 +351,10 @@ import { CLASS12_MATHS_FIGURE_VISUALS } from "./figures/class12MathsFigureVisual
 import { CLASS12_CHEM_FIGURE_VISUALS } from "./figures/class12ChemistryFigureVisuals";
 // PHYS-PAPERS-1: the Class 12 Physics figures (PHYS-INFRA-1 bindings, public/figures/c12-phys/), served the same way.
 import { CLASS12_PHYS_FIGURE_VISUALS } from "./figures/class12PhysicsFigureVisuals";
+// BIO-CASE-FIGURES-1: the Class 12 Biology figures (BIO-INFRA-1 / BIO-INGEST-1 bindings, public/figures/c12-bio/), served the same way.
+import { CLASS12_BIO_FIGURE_VISUALS } from "./figures/class12BiologyFigureVisuals";
 
-export { MATHS_FIGURE_VISUALS, SCIENCE_FIGURE_VISUALS, CLASS12_MATHS_FIGURE_VISUALS, CLASS12_CHEM_FIGURE_VISUALS, CLASS12_PHYS_FIGURE_VISUALS };
+export { MATHS_FIGURE_VISUALS, SCIENCE_FIGURE_VISUALS, CLASS12_MATHS_FIGURE_VISUALS, CLASS12_CHEM_FIGURE_VISUALS, CLASS12_PHYS_FIGURE_VISUALS, CLASS12_BIO_FIGURE_VISUALS };
 
 /**
  * Resolve the RASTER source figure(s) bound to a specific question id, in source
@@ -363,7 +365,7 @@ export { MATHS_FIGURE_VISUALS, SCIENCE_FIGURE_VISUALS, CLASS12_MATHS_FIGURE_VISU
  */
 export function getFiguresForQuestion(questionId: string | undefined | null): VisualConcept[] {
   if (!questionId) return [];
-  return [...MATHS_FIGURE_VISUALS, ...SCIENCE_FIGURE_VISUALS, ...CLASS12_MATHS_FIGURE_VISUALS, ...CLASS12_CHEM_FIGURE_VISUALS, ...CLASS12_PHYS_FIGURE_VISUALS].filter(
+  return [...MATHS_FIGURE_VISUALS, ...SCIENCE_FIGURE_VISUALS, ...CLASS12_MATHS_FIGURE_VISUALS, ...CLASS12_CHEM_FIGURE_VISUALS, ...CLASS12_PHYS_FIGURE_VISUALS, ...CLASS12_BIO_FIGURE_VISUALS].filter(
     (f) => f.questionId === questionId
   );
 }

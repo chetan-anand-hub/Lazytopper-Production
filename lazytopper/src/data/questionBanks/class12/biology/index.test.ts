@@ -23,6 +23,8 @@ import {
   type C12BRow,
 } from "./chapters";
 import { CLASS12_BIO_FIGURE_VISUALS, getClass12BioFiguresForQuestion } from "../../../figures/class12BiologyFigureVisuals";
+import { getFiguresForQuestion } from "../../../visualConceptRegistry";
+import { needsMissingFigure } from "../../../../lib/figureSafe";
 import { checkC12BRows } from "./guards";
 import { class12BiologyBank } from "./index";
 
@@ -30,7 +32,7 @@ const APP = resolve(__dirname, "../../../../..");
 const PUBLIC = join(APP, "public");
 const figs = (id: string) => getClass12BioFiguresForQuestion(id).length;
 
-/** Non-test source files under src/ that import this bank folder or its figure bindings: none while the subject is dark. */
+/** Non-test source files under src/ that import this bank folder or its figure bindings: only the figure registry (id-keyed, no bank row). */
 function servedImporters(): string[] {
   const SRC = join(APP, "src");
   const hits: string[] = [];
@@ -58,8 +60,8 @@ describe("Class 12 Biology (044) bank guards", () => {
     expect(class12BiologyBank.length).toBeGreaterThan(0);
     expect(checkC12BRows(class12BiologyBank, figs)).toEqual([]);
   });
-  it("DARK and isolated: no served file imports this bank or its figures; no C12B row in another bank", () => {
-    expect(servedImporters()).toEqual([]);
+  it("DARK and isolated: no served file imports this bank, and only the figure registry its figures; no C12B row in another bank", () => {
+    expect(servedImporters().map((p) => p.replace(/\\/g, "/"))).toEqual(["data/visualConceptRegistry.ts"]);
     expect(canonicalQuestionBank.some((q) => q.id.startsWith("C12B-") || q.topicKey.startsWith("c12-bio-"))).toBe(false);
     for (const bank of [class12MathsBank, class12ChemistryBank, class12PhysicsBank]) expect(bank.some((q) => q.id.startsWith("C12B-"))).toBe(false);
     expect(class12BiologyBank.every((q) => q.id.startsWith("C12B-") && q.topicKey.startsWith("c12-bio-") && q.subject === "Biology")).toBe(true);
@@ -96,6 +98,15 @@ describe("Class 12 Biology (044) bank guards", () => {
     expect(Object.entries(boxes).filter(([, b]) => b.reviewed !== true).map(([id]) => id)).toEqual([]);
     expect(Object.keys(boxes).filter((id) => !ids.has(id))).toEqual([]);
     expect(getClass12BioFiguresForQuestion(undefined)).toEqual([]);
+  });
+  it("BIO-CASE-FIGURES-1: every bound figure is served, and no case study waits for one", () => {
+    const served = (id: string) => getFiguresForQuestion(id).map((f) => f.filePath);
+    for (const f of CLASS12_BIO_FIGURE_VISUALS) expect(served(String(f.questionId)), f.id).toContain(f.filePath);
+    const cases = class12BiologyBank.filter((q) => q.format === "Case-Based");
+    expect(cases.filter((q) => q.requiresDiagram && served(q.id).length === 0).map((q) => q.id)).toEqual([]);
+    // 2025 57/4/1 Q29 needs NO figure: "the table given below" is printed in full in its stem (five animals, five numbers), and the source
+    // page shows no picture. The shared phrase rule still flags it. Nothing is bound to it, because there is nothing to bind.
+    expect(cases.filter((q) => needsMissingFigure(q)).map((q) => q.id)).toEqual(["C12B-PYQ-2025-57-4-1-29"]);
   });
   it("CBQ_REPORT.md is current for the bank (sections, full-paper capacity, diagram questions)", () => {
     const report = readFileSync(join(__dirname, "CBQ_REPORT.md"), "utf8");
