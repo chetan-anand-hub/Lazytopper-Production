@@ -76,13 +76,13 @@ a1 (i) Bioprospecting is exploring molecular, genetic and species level diversit
 a1 (ii) Endemism is the confinement of a species to a particular region, where it is found and nowhere else.
 @v15 1 M N 4
 fig Two photographs, A and B, of flowering plants
-box 15 5 198 155 536 268
+box 15 5 198 155 536 274
 a1 Both (Lantana and Eichhornia) are invasive alien species that threaten native species.
 c Identifies species from photographs
 pin key-doubtful the photographs are faint, so the species cannot be identified with certainty
 @v16 1 M N 5
 fig Two photographs, A (a tiger) and B (a faint picture of long-snouted animals)
-box 15 5 198 308 541 410
+box 15 5 198 308 541 428
 a1 Both are threatened (endangered) animals of India that are protected for conservation.
 c Interprets photographs
 pin key-doubtful photograph B is too faint to identify with certainty

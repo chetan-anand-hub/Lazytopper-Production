@@ -1,0 +1,287 @@
+{
+ "rows": {
+  "10": [
+   {
+    "id": "C12B-NCERT-10-ex-1",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.1",
+    "qNo": "Q1 (Ex)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which part of the plant is best suited for making virus-free plants and why?",
+    "finalAnswer": "The meristem (apical and axillary) is best suited. Even in a virus-infected plant the meristem is free of virus, so it can be grown in vitro into virus-free plants.",
+    "solutionSteps": [
+     "[1 mark] The meristem (apical and axillary) is best suited. (authored)",
+     "[1 mark] Even in a virus-infected plant the meristem is free of virus, so it can be grown in vitro into virus-free plants. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo110.pdf p.2"
+   },
+   {
+    "id": "C12B-NCERT-10-ex-2",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.2",
+    "qNo": "Q2 (Ex)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "What is the major advantage of producing plants by micropropagation?",
+    "finalAnswer": "A very large number of genetically identical plants (somaclones) can be produced in a short time.",
+    "solutionSteps": [
+     "[1 mark] A very large number of genetically identical plants (somaclones) can be produced in a short time. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo110.pdf p.2"
+   },
+   {
+    "id": "C12B-NCERT-10-ex-4",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.4",
+    "qNo": "Q4 (Ex)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Crystals of Bt toxin produced by some bacteria do not kill the bacteria themselves because –",
+    "options": [
+     "bacteria are resistant to the toxin",
+     "toxin is immature",
+     "toxin is inactive",
+     "bacteria encloses toxin in a special sac"
+    ],
+    "answer": "C",
+    "finalAnswer": "toxin is inactive",
+    "solutionSteps": [
+     "[1 mark] In the bacterium the protein is an inactive protoxin; it is activated only by the alkaline pH of the insect gut. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo110.pdf p.3"
+   },
+   {
+    "id": "C12B-NCERT-10-ex-5",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.5",
+    "qNo": "Q5 (Ex)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Transgenic animals",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "What are transgenic bacteria? Illustrate using any one example.",
+    "finalAnswer": "Transgenic bacteria are bacteria that carry and express a foreign gene introduced by recombinant DNA technology. Example: E. coli carrying DNA sequences for the A and B chains of human insulin. The two chains are produced separately, extracted and joined by disulphide bonds to give human insulin.",
+    "solutionSteps": [
+     "[1 mark] Transgenic bacteria are bacteria that carry and express a foreign gene introduced by recombinant DNA technology. (authored)",
+     "[1 mark] Example: E. coli carrying DNA sequences for the A and B chains of human insulin. (authored)",
+     "[1 mark] The two chains are produced separately, extracted and joined by disulphide bonds to give human insulin. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo110.pdf p.6"
+   },
+   {
+    "id": "C12B-NCERT-10-ex-6",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.6",
+    "qNo": "Q6 (Ex)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "Compare and contrast the advantages and disadvantages of production of genetically modified crops.",
+    "finalAnswer": "Advantages: tolerance to abiotic stresses and less reliance on chemical pesticides. Lower post-harvest losses and more efficient use of minerals. Better nutritional value, for example golden rice. Disadvantages: possible unpredictable effects on other organisms and ecosystems, and risk of transfer of genes to wild relatives or resistance in pests. Safety concerns, patents and costly seed; hence approval by GEAC is needed.",
+    "solutionSteps": [
+     "[1 mark] Advantages: tolerance to abiotic stresses and less reliance on chemical pesticides. (authored)",
+     "[1 mark] Lower post-harvest losses and more efficient use of minerals. (authored)",
+     "[1 mark] Better nutritional value, for example golden rice. (authored)",
+     "[1 mark] Disadvantages: possible unpredictable effects on other organisms and ecosystems, and risk of transfer of genes to wild relatives or resistance in pests. (authored)",
+     "[1 mark] Safety concerns, patents and costly seed; hence approval by GEAC is needed. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo110.pdf p.3, p.8"
+   },
+   {
+    "id": "C12B-NCERT-10-ex-7",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.7",
+    "qNo": "Q7 (Ex)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "What are Cry proteins? Name an organism that produce it. How has man exploited this protein to his benefit?",
+    "finalAnswer": "Cry proteins are insecticidal proteins coded by cry genes. They are produced by Bacillus thuringiensis. The cry genes have been put into crops such as Bt cotton and Bt corn, which then resist insects and need less insecticide.",
+    "solutionSteps": [
+     "[1 mark] Cry proteins are insecticidal proteins coded by cry genes. (authored)",
+     "[1 mark] They are produced by Bacillus thuringiensis. (authored)",
+     "[1 mark] The cry genes have been put into crops such as Bt cotton and Bt corn, which then resist insects and need less insecticide. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo110.pdf p.3"
+   },
+   {
+    "id": "C12B-NCERT-10-ex-8",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.8",
+    "qNo": "Q8 (Ex)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Gene therapy",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "What is gene therapy? Illustrate using the example of adenosine deaminase (ADA) deficiency.",
+    "finalAnswer": "Gene therapy is the correction of a gene defect by delivering a normal gene into a person's cells or tissues. ADA deficiency is caused by deletion of the gene for adenosine deaminase, needed by the immune system. Lymphocytes from the patient's blood are grown in culture. A functional ADA cDNA is introduced with a retroviral vector and the cells are returned; as they are not immortal, infusions are repeated. Introducing the gene from marrow cells into early embryonic cells could give a permanent cure.",
+    "solutionSteps": [
+     "[1 mark] Gene therapy is the correction of a gene defect by delivering a normal gene into a person's cells or tissues. (authored)",
+     "[1 mark] ADA deficiency is caused by deletion of the gene for adenosine deaminase, needed by the immune system. (authored)",
+     "[1 mark] Lymphocytes from the patient's blood are grown in culture. (authored)",
+     "[1 mark] A functional ADA cDNA is introduced with a retroviral vector and the cells are returned; as they are not immortal, infusions are repeated. (authored)",
+     "[1 mark] Introducing the gene from marrow cells into early embryonic cells could give a permanent cure. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer written from NCERT lebo110.pdf p.6"
+   },
+   {
+    "id": "C12B-NCERT-10-ex-9",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.9",
+    "qNo": "Q9 (Ex)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Gene therapy",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Creating",
+    "questionText": "Digrammatically represent the experimental steps in cloning and expressing an human gene (say the gene for growth hormone) into a bacterium like E. coli?",
+    "finalAnswer": "Diagram of flow chart: human DNA → gene isolated → plasmid cut → ligation → recombinant plasmid → E. coli → selection → bioreactor → purified hormone. Isolate the gene (or its cDNA) and cut it and the plasmid with the same restriction enzyme. Join them with DNA ligase to make a recombinant plasmid. Transform competent E. coli (CaCl₂ and heat shock) and select recombinants using markers. Grow the clone in a bioreactor, induce expression, then purify the growth hormone (downstream processing).",
+    "solutionSteps": [
+     "[1 mark] Diagram: flow chart: human DNA → gene isolated → plasmid cut → ligation → recombinant plasmid → E. coli → selection → bioreactor → purified hormone. (authored)",
+     "[1 mark] Isolate the gene (or its cDNA) and cut it and the plasmid with the same restriction enzyme. (authored)",
+     "[1 mark] Join them with DNA ligase to make a recombinant plasmid. (authored)",
+     "[1 mark] Transform competent E. coli (CaCl₂ and heat shock) and select recombinants using markers. (authored)",
+     "[1 mark] Grow the clone in a bioreactor, induce expression, then purify the growth hormone (downstream processing). (authored)"
+    ],
+    "isCompetencyBased": true,
+    "competencyReason": "Designs an experimental procedure",
+    "figure": "Flow chart of cloning a human gene in E. coli",
+    "figurePage": 11,
+    "solutionFigure": "NCERT Class 12 Biology Ch 9, Figure 9.1 (formation of recombinant DNA and cloning in a host), extended as a flow chart: gene isolation, restriction cut, ligation into plasmid, transformation of E. coli, selection, bioreactor, purified growth hormone.",
+    "notes": "marks set by us; answer written from NCERT lebo110.pdf p.1"
+   },
+   {
+    "id": "C12B-NCERT-10-ex-10",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.10",
+    "qNo": "Q10 (Ex)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Hard",
+    "bloomSkill": "Creating",
+    "questionText": "Can you suggest a method to remove oil (hydrocarbon) from seeds based on your understanding of rDNA technology and chemistry of oil?",
+    "finalAnswer": "Seed oil is made of triglycerides formed from glycerol and fatty acids by specific enzymes. Identify the gene for a key enzyme of this pathway. Silence or knock it out using recombinant DNA methods such as antisense RNA or RNAi, so the seeds make little oil.",
+    "solutionSteps": [
+     "[1 mark] Seed oil is made of triglycerides formed from glycerol and fatty acids by specific enzymes. (authored)",
+     "[1 mark] Identify the gene for a key enzyme of this pathway. (authored)",
+     "[1 mark] Silence or knock it out using recombinant DNA methods such as antisense RNA or RNAi, so the seeds make little oil. (authored)"
+    ],
+    "isCompetencyBased": true,
+    "competencyReason": "Applies rDNA ideas to a new problem",
+    "notes": "marks set by us; answer written from NCERT lebo110.pdf p.4"
+   },
+   {
+    "id": "C12B-NCERT-10-ex-12",
+    "source": "ncert",
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.12",
+    "qNo": "Q12 (Ex)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in health: molecular diagnosis",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Does our blood have proteases and nucleases?",
+    "finalAnswer": "Yes. Blood contains proteases (for example thrombin and other clotting and complement proteins, mostly in inactive forms). It also contains nucleases that degrade free DNA and RNA.",
+    "solutionSteps": [
+     "[1 mark] Yes. Blood contains proteases (for example thrombin and other clotting and complement proteins, mostly in inactive forms). (authored)",
+     "[1 mark] It also contains nucleases that degrade free DNA and RNA. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "pinEligible": false,
+    "pinNote": "key-doubtful",
+    "notes": "marks set by us; not covered directly in the NCERT chapter; answer written from NCERT lebo110.pdf p.1; answered from general biology; NCERT does not discuss it directly"
+   }
+  ]
+ },
+ "aside": {
+  "bio_ncert_c10_rows.json": [
+   {
+    "id": "C12B-NCERT-10-ex-3",
+    "qNo": "Ex 3",
+    "page": 10,
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.3",
+    "reason": "Find-out (collect information) activity",
+    "questionText": "Find out what the various components of the medium used for propagation of an explant in vitro are?"
+   },
+   {
+    "id": "C12B-NCERT-10-ex-11",
+    "qNo": "Ex 11",
+    "page": 11,
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.11",
+    "reason": "Internet-based find-out activity",
+    "questionText": "Find out from internet what is golden rice."
+   },
+   {
+    "id": "C12B-NCERT-10-ex-13",
+    "qNo": "Ex 13",
+    "page": 11,
+    "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.13",
+    "reason": "Internet-based find-out activity",
+    "questionText": "Consult internet and find out how to make orally active protein pharmaceutical. What is the major problem to be encountered?"
+   }
+  ]
+ },
+ "boxes": {}
+}

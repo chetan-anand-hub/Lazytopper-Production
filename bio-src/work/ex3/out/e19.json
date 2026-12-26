@@ -1,0 +1,867 @@
+{
+ "rows": {
+  "1": [
+   {
+    "id": "C12B-EXEMP-01-mqp-mcq-1",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q1",
+    "qNo": "Q1 (MCQ, model paper)",
+    "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+    "subtopic": "Development of male and female gametophytes",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "During microsporogenesis, meiosis occurs in:",
+    "options": [
+     "Endothecium",
+     "Microspore mother cells",
+     "Microspore tetrads",
+     "Pollen grains"
+    ],
+    "answer": "B",
+    "solutionSteps": [
+     "[1 mark] Each microspore mother (pollen mother) cell divides by meiosis to give a tetrad. (authored)"
+    ],
+    "finalAnswer": "Microspore mother cells",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-01-mqp-la-1",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, LA Q1",
+    "qNo": "Q1 (LA, model paper)",
+    "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+    "subtopic": "Development of male and female gametophytes",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Draw a neat, labelled diagram of a mature angiosperm embryo sac. Mention the role of synergids.",
+    "solutionSteps": [
+     "[1 mark] Diagram: mature embryo sac of an angiosperm. (authored)",
+     "[2 marks] Labels: antipodals, central cell, polar nuclei, egg, synergids, filiform apparatus. (authored)",
+     "[1 mark] Synergids have special cellular thickenings (filiform apparatus) at the micropylar tip.",
+     "[1 mark] These guide the pollen tube into the synergid."
+    ],
+    "finalAnswer": "Diagram of mature embryo sac of an angiosperm. Synergids have special cellular thickenings (filiform apparatus) at the micropylar tip. These guide the pollen tube into the synergid.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "figure": "Mature embryo sac",
+    "figurePage": 5,
+    "solutionFigure": "NCERT Class 12 Biology Ch 1, Figure 1.8 (c) (mature embryo sac): antipodals, central cell with polar nuclei, egg, synergids with filiform apparatus.",
+    "notes": "marks as printed in the model paper; choice with LA 1 OR (sex education)"
+   }
+  ],
+  "2": [
+   {
+    "id": "C12B-EXEMP-02-mqp-mcq-2",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q2",
+    "qNo": "Q2 (MCQ, model paper)",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Male and female reproductive systems",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which one of the following is not a male accessory gland?",
+    "options": [
+     "Seminal vesicle",
+     "Ampulla",
+     "Prostate",
+     "Bulbourethral gland"
+    ],
+    "answer": "B",
+    "solutionSteps": [
+     "[1 mark] The male accessory glands are the seminal vesicles, prostate and bulbourethral glands; the ampulla is part of a duct. (authored)"
+    ],
+    "finalAnswer": "Ampulla",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-02-mqp-sa-2",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, SA Q2",
+    "qNo": "Q2 (SA, model paper)",
+    "chapter": "Chapter-2: Human Reproduction",
+    "subtopic": "Pregnancy and placenta formation",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Corpus luteum in pregnancy has a long life. However, if fertilisation does not take place, it remains active only for 10-12 days. Explain.",
+    "solutionSteps": [
+     "[1 mark] In pregnancy the placenta secretes human chorionic gonadotropin (hCG). (authored)",
+     "[1 mark] hCG keeps the corpus luteum active, so it goes on secreting progesterone that maintains the endometrium. (authored)",
+     "[1 mark] Without fertilisation there is no hCG; LH falls, the corpus luteum degenerates and the endometrium breaks down (menstruation). (authored)"
+    ],
+    "finalAnswer": "In pregnancy the placenta secretes human chorionic gonadotropin (hCG). hCG keeps the corpus luteum active, so it goes on secreting progesterone that maintains the endometrium. Without fertilisation there is no hCG; LH falls, the corpus luteum degenerates and the endometrium breaks down (menstruation).",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "keyNote": "Official CBSE key differs: the printed scheme says the endometrium sends a neural signal to the hypothalamus; the corpus luteum is maintained by hCG from the placenta.",
+    "notes": "marks as printed in the model paper"
+   }
+  ],
+  "3": [
+   {
+    "id": "C12B-EXEMP-03-mqp-mcq-3",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q3",
+    "qNo": "Q3 (MCQ, model paper)",
+    "chapter": "Chapter-3: Reproductive Health",
+    "subtopic": "Birth control: need and methods, contraception",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following statements is correct?",
+    "options": [
+     "Surgical methods of contraception does not prevent gamete formation",
+     "In E. T techniques, embryos are always transferred into the uterus",
+     "Oral pills are very popular contraceptives among the rural women",
+     "All STDs are completely curable"
+    ],
+    "answer": "A",
+    "solutionSteps": [
+     "[1 mark] Surgical methods block the transport of gametes; they do not stop gamete formation. (authored)"
+    ],
+    "finalAnswer": "Surgical methods of contraception does not prevent gamete formation",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-03-mqp-vsa-1",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q1",
+    "qNo": "Q1 (VSA, model paper)",
+    "chapter": "Chapter-3: Reproductive Health",
+    "subtopic": "Medical termination of pregnancy (MTP)",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Write two important conditions of MTP to avoid its misuse.",
+    "solutionSteps": [
+     "[1 mark] MTP must be done by a registered medical practitioner, on the grounds the law allows. (authored)",
+     "[1 mark] It must be within the permitted period: up to 12 weeks on the opinion of one practitioner, and from 12 to 24 weeks on the opinion of two. (authored)"
+    ],
+    "finalAnswer": "MTP must be done by a registered medical practitioner, on the grounds the law allows. It must be within the permitted period: up to 12 weeks on the opinion of one practitioner, and from 12 to 24 weeks on the opinion of two.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "keyNote": "Official CBSE key differs: the printed scheme answers with \"illegal female foeticides, misuse of amniocentesis\", which are misuses, not the conditions asked.",
+    "notes": "marks as printed in the model paper; the paper prints \"Right two important conditions\""
+   },
+   {
+    "id": "C12B-EXEMP-03-mqp-la-1-or",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, LA Q1 OR",
+    "qNo": "Q1 OR (LA, model paper)",
+    "chapter": "Chapter-3: Reproductive Health",
+    "subtopic": "Need for reproductive health and prevention of sexually transmitted diseases",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Enumerate and describe any five reasons for introducing sex education to school-going children.",
+    "solutionSteps": [
+     "[1 mark] It gives proper information about reproductive organs and their functioning.",
+     "[1 mark] It discourages myths and misconceptions about sex-related aspects.",
+     "[1 mark] It gives knowledge of safe and hygienic sexual practices.",
+     "[1 mark] It explains adolescence and the related changes.",
+     "[1 mark] It helps in prevention of STDs and AIDS."
+    ],
+    "finalAnswer": "It gives proper information about reproductive organs and their functioning. It discourages myths and misconceptions about sex-related aspects. It gives knowledge of safe and hygienic sexual practices. It explains adolescence and the related changes. It helps in prevention of STDs and AIDS.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   }
+  ],
+  "5": [
+   {
+    "id": "C12B-EXEMP-05-mqp-mcq-4",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q4",
+    "qNo": "Q4 (MCQ, model paper)",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "DNA replication",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The synthesis of DNA is discontinuous on one strand of the replication fork because:",
+    "options": [
+     "DNA molecule being synthesised is very long",
+     "DNA-dependent DNA polymerase catalyse polymerisation only in one direction (5' → 3')",
+     "It is more efficient process",
+     "It help to use DNA ligase"
+    ],
+    "answer": "B",
+    "solutionSteps": [
+     "[1 mark] DNA polymerase adds nucleotides only in the 5'→3' direction, so one strand is made in fragments. (authored)"
+    ],
+    "finalAnswer": "DNA-dependent DNA polymerase catalyse polymerisation only in one direction (5' → 3')",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-05-mqp-sa-4",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, SA Q4",
+    "qNo": "Q4 (SA, model paper)",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Search for genetic material and DNA as genetic material",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "DNA is more suitable genetic material over RNA. Why?",
+    "solutionSteps": [
+     "[1 mark] DNA is chemically less reactive and structurally more stable than RNA.",
+     "[1 mark] RNA has a reactive 2′-OH group and is often catalytic, so it degrades and mutates faster. (authored)",
+     "[1 mark] Thymine in place of uracil and the double-stranded, complementary structure add stability and allow repair. (authored)"
+    ],
+    "finalAnswer": "DNA is chemically less reactive and structurally more stable than RNA. RNA has a reactive 2′-OH group and is often catalytic, so it degrades and mutates faster. Thymine in place of uracil and the double-stranded, complementary structure add stability and allow repair.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-05-mqp-la-2-or",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, LA Q2 OR",
+    "qNo": "Q2 OR (LA, model paper)",
+    "chapter": "Chapter-5: Molecular Basis of Inheritance",
+    "subtopic": "Transcription",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Give an account of post transcriptional modifications of a eukaryotic mRNA with diagramatic representation.",
+    "solutionSteps": [
+     "[1 mark] Diagram: hnRNA with exons and introns → capping → tailing → splicing → mRNA. (authored)",
+     "[1 mark] The primary transcript (hnRNA) has both exons and introns and is non-functional.",
+     "[1 mark] Splicing removes the introns and joins the exons in a defined order.",
+     "[1 mark] Capping adds methyl guanosine triphosphate at the 5′ end.",
+     "[1 mark] Tailing adds 200-300 adenylate residues at the 3′ end; the processed mRNA leaves the nucleus."
+    ],
+    "finalAnswer": "Diagram of hnRNA with exons and introns → capping → tailing → splicing → mRNA. The primary transcript (hnRNA) has both exons and introns and is non-functional. Splicing removes the introns and joins the exons in a defined order. Capping adds methyl guanosine triphosphate at the 5′ end. Tailing adds 200-300 adenylate residues at the 3′ end; the processed mRNA leaves the nucleus.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "figure": "Processing of hnRNA to mRNA",
+    "figurePage": 5,
+    "solutionFigure": "NCERT Class 12 Biology Ch 5, Figure 5.11 (process of transcription in eukaryotes): hnRNA, capping, polyadenylation, splicing, mRNA.",
+    "notes": "marks as printed in the model paper"
+   }
+  ],
+  "4": [
+   {
+    "id": "C12B-EXEMP-04-mqp-mcq-5",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q5",
+    "qNo": "Q5 (MCQ, model paper)",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Mendelian inheritance",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "To analyse the genotype of an organism, it is made to:",
+    "options": [
+     "Self cross",
+     "Cross with recessive parent",
+     "Cross with dominant parent",
+     "Cross with another species"
+    ],
+    "answer": "B",
+    "solutionSteps": [
+     "[1 mark] A test cross with the homozygous recessive parent reveals the genotype. (authored)"
+    ],
+    "finalAnswer": "Cross with recessive parent",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-04-mqp-vsa-3",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q3",
+    "qNo": "Q3 (VSA, model paper)",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Co-dominance",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "How does incomplete dominance differ from co-dominance?",
+    "solutionSteps": [
+     "[1 mark] In incomplete dominance neither allele is fully dominant and the heterozygote is intermediate, for example pink snapdragon flowers. (authored)",
+     "[1 mark] In co-dominance both alleles express themselves fully in the heterozygote, for example blood group AB. (authored)"
+    ],
+    "finalAnswer": "In incomplete dominance neither allele is fully dominant and the heterozygote is intermediate, for example pink snapdragon flowers. In co-dominance both alleles express themselves fully in the heterozygote, for example blood group AB.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-04-mqp-sa-3",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, SA Q3",
+    "qNo": "Q3 (SA, model paper)",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Sex linked inheritance: haemophilia and colour blindness",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Why is the frequency of red-green colour blindness is many times higher in males than in the females?",
+    "solutionSteps": [
+     "[1 mark] The gene for red-green colour blindness is recessive and on the X chromosome. (authored)",
+     "[1 mark] A male has only one X, so one recessive allele makes him colour blind.",
+     "[1 mark] A female must have the allele on both X chromosomes."
+    ],
+    "finalAnswer": "The gene for red-green colour blindness is recessive and on the X chromosome. A male has only one X, so one recessive allele makes him colour blind. A female must have the allele on both X chromosomes.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-04-mqp-la-2",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, LA Q2",
+    "qNo": "Q2 (LA, model paper)",
+    "chapter": "Chapter-4: Principles of Inheritance and Variation",
+    "subtopic": "Sex determination in humans, birds and honey bee",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "a. In humans, males are heterogametic and females are homogametic. Explain. Are there any examples where males are homogametic and females heterogametic?\nb. Who determines the sex of an unborn child? Mention whether temperature has a role in sex determination.",
+    "solutionSteps": [
+     "[1½ marks] a. Females (XX) make only one type of gamete (X), so they are homogametic.",
+     "[1 mark] Males (XY) make X and Y sperms in equal numbers, so they are heterogametic.",
+     "[1 mark] Yes: in birds males are ZZ (homogametic) and females ZW (heterogametic).",
+     "[1 mark] b. In humans the father determines the sex, as his sperm carries X or Y.",
+     "[½ mark] In some reptiles such as crocodiles, incubation temperature influences the sex."
+    ],
+    "finalAnswer": "a. Females (XX) make only one type of gamete (X), so they are homogametic. Males (XY) make X and Y sperms in equal numbers, so they are heterogametic. Yes: in birds males are ZZ (homogametic) and females ZW (heterogametic). b. In humans the father determines the sex, as his sperm carries X or Y. In some reptiles such as crocodiles, incubation temperature influences the sex.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   }
+  ],
+  "6": [
+   {
+    "id": "C12B-EXEMP-06-mqp-mcq-6",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q6",
+    "qNo": "Q6 (MCQ, model paper)",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Origin of life",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "The conditions of the earth atmosphere conducive for the origin of life were:",
+    "options": [
+     "Presence of high temperature, CH₄, NH₃, and O₃",
+     "High temperature, CH₄, NH₃, volcanic eruption",
+     "High temperature, volcanic eruption, O₂, NH₃",
+     "Volcanic eruption, CH₃, NH₃ and O₂"
+    ],
+    "answer": "B",
+    "solutionSteps": [
+     "[1 mark] The early earth had high temperature, volcanic storms and a reducing atmosphere with CH₄ and NH₃ and no free O₂. (authored)"
+    ],
+    "finalAnswer": "High temperature, CH₄, NH₃, volcanic eruption",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-06-mqp-vsa-2",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q2",
+    "qNo": "Q2 (VSA, model paper)",
+    "chapter": "Chapter-6: Evolution",
+    "subtopic": "Biological evolution and its evidences",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Which of the following are homologous or analogous (Indicate H for homologous and A for Analogous)\na. Wing of bat and butterfly\nb. Wing of bat and flipper of whale\nc. Wing of butterfly and flipper of whale\nd. Flipper of whale and wing of bird",
+    "solutionSteps": [
+     "[½ mark] a: A",
+     "[½ mark] b: H",
+     "[½ mark] c: A",
+     "[½ mark] d: H"
+    ],
+    "finalAnswer": "a: A b: H c: A d: H",
+    "isCompetencyBased": true,
+    "competencyReason": "Classifies given pairs of organs",
+    "notes": "marks as printed in the model paper"
+   }
+  ],
+  "10": [
+   {
+    "id": "C12B-EXEMP-10-mqp-mcq-7",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q7",
+    "qNo": "Q7 (MCQ, model paper)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Virus-free plants can be raised in vitro from",
+    "options": [
+     "Any plant part",
+     "Meristems of infected plants",
+     "Stem of infected plants",
+     "Leaves of infected plants"
+    ],
+    "answer": "B",
+    "solutionSteps": [
+     "[1 mark] Meristems are free of virus even in an infected plant. (authored)"
+    ],
+    "finalAnswer": "Meristems of infected plants",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-10-mqp-mcq-8",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q8",
+    "qNo": "Q8 (MCQ, model paper)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in health: molecular diagnosis",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "If a radiolabel is used to tag a DNA molecule, the technique used to localise would be",
+    "options": [
+     "X-ray crystallography",
+     "Autoradiography",
+     "Fluorescence microscopy",
+     "Electron microscopy"
+    ],
+    "answer": "B",
+    "solutionSteps": [
+     "[1 mark] A radioactive label is located by autoradiography. (authored)"
+    ],
+    "finalAnswer": "Autoradiography",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-10-mqp-vsa-8",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q8",
+    "qNo": "Q8 (VSA, model paper)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Human insulin and vaccine production",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "How does human insulin formed using rDNA technique?",
+    "solutionSteps": [
+     "[½ mark] Genes for the A and B chains of human insulin are introduced into E. coli.",
+     "[½ mark] The A and B chains are produced separately.",
+     "[1 mark] They are extracted and joined by disulphide bonds to form human insulin."
+    ],
+    "finalAnswer": "Genes for the A and B chains of human insulin are introduced into E. coli. The A and B chains are produced separately. They are extracted and joined by disulphide bonds to form human insulin.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-10-mqp-sa-6",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, SA Q6",
+    "qNo": "Q6 (SA, model paper)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "What is Bt toxin? Name an organism that produces it? How has man exploited it?",
+    "solutionSteps": [
+     "[1 mark] Bt toxin is an insecticidal (Cry) protein. (authored)",
+     "[1 mark] It is produced by Bacillus thuringiensis.",
+     "[1 mark] Its gene is put into crops such as cotton, so the plant acts as its own biopesticide."
+    ],
+    "finalAnswer": "Bt toxin is an insecticidal (Cry) protein. It is produced by Bacillus thuringiensis. Its gene is put into crops such as cotton, so the plant acts as its own biopesticide.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-10-mqp-sa-7",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, SA Q7",
+    "qNo": "Q7 (SA, model paper)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Genetically modified organisms and Bt crops",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Discuss in detail how RNA can be used to silence specific genes.",
+    "solutionSteps": [
+     "[1 mark] This is RNA interference (RNAi), a method of cellular defence in all eukaryotic organisms.",
+     "[1 mark] A complementary double-stranded RNA molecule binds to the specific mRNA.",
+     "[1 mark] The mRNA is silenced because its translation is prevented."
+    ],
+    "finalAnswer": "This is RNA interference (RNAi), a method of cellular defence in all eukaryotic organisms. A complementary double-stranded RNA molecule binds to the specific mRNA. The mRNA is silenced because its translation is prevented.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   }
+  ],
+  "12": [
+   {
+    "id": "C12B-EXEMP-12-mqp-mcq-9",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q9",
+    "qNo": "Q9 (MCQ, model paper)",
+    "chapter": "Chapter-12: Ecosystem",
+    "subtopic": "Ecological pyramids",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "An inverted Pyramid of biomass is represented by:",
+    "options": [
+     "Aquatic ecosystem",
+     "Ecosystem of a big tree",
+     "Grassland ecosystem",
+     "Tropical fresh ecosystem"
+    ],
+    "answer": "A",
+    "solutionSteps": [
+     "[1 mark] In the sea the biomass of fishes exceeds that of phytoplankton. (authored)"
+    ],
+    "finalAnswer": "Aquatic ecosystem",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-12-mqp-vsa-10",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q10",
+    "qNo": "Q10 (VSA, model paper)",
+    "chapter": "Chapter-12: Ecosystem",
+    "subtopic": "Energy flow",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Differentiate between\na. Grazing food chain and Detritus food chain\nb. Gross primary productivity and Net primary productivity",
+    "solutionSteps": [
+     "[½ mark] a. The grazing food chain begins with producers (living organisms).",
+     "[½ mark] The detritus food chain begins with dead organic matter.",
+     "[½ mark] b. Gross primary productivity is the rate of production of organic matter during photosynthesis.",
+     "[½ mark] Net primary productivity is gross primary productivity minus the respiration loss."
+    ],
+    "finalAnswer": "a. The grazing food chain begins with producers (living organisms). The detritus food chain begins with dead organic matter. b. Gross primary productivity is the rate of production of organic matter during photosynthesis. Net primary productivity is gross primary productivity minus the respiration loss.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-12-mqp-vsa-11",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q11",
+    "qNo": "Q11 (VSA, model paper)",
+    "chapter": "Chapter-12: Ecosystem",
+    "subtopic": "Decomposition",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Arrange the following steps of decomposition in a sequential order: Catabolism, Leaching, Mineralisation, Humification and Fragmentation.",
+    "solutionSteps": [
+     "[2 marks] Fragmentation → Leaching → Catabolism → Humification → Mineralisation."
+    ],
+    "finalAnswer": "Fragmentation → Leaching → Catabolism → Humification → Mineralisation.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   }
+  ],
+  "7": [
+   {
+    "id": "C12B-EXEMP-07-mqp-vsa-4",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q4",
+    "qNo": "Q4 (VSA, model paper)",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Basic concepts of immunology",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "The yellowish fluid colostrum is secreted by mother during initial days of lactation, mention the antibody present in it and mention the type of immunity.",
+    "solutionSteps": [
+     "[1 mark] The antibody is IgA.",
+     "[1 mark] It gives passive immunity (ready-made antibodies from the mother). (authored)"
+    ],
+    "finalAnswer": "The antibody is IgA. It gives passive immunity (ready-made antibodies from the mother).",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "keyNote": "Official CBSE key differs: the printed scheme says \"innate immunity and passive immunity\"; antibodies are part of acquired, not innate, immunity.",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-07-mqp-vsa-6",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q6",
+    "qNo": "Q6 (VSA, model paper)",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Cancer",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Differentiate between\na. Benign and malignant tumours\nb. Viral oncogenes and protooncogenes",
+    "solutionSteps": [
+     "[1 mark] a. A benign tumour stays in its place of origin and causes little damage; a malignant tumour invades surrounding tissue and spreads (metastasis). (authored)",
+     "[1 mark] b. Viral oncogenes are cancer-causing genes carried by oncogenic viruses; proto-oncogenes are genes in normal cells that can cause cancer when activated. (authored)"
+    ],
+    "finalAnswer": "a. A benign tumour stays in its place of origin and causes little damage; a malignant tumour invades surrounding tissue and spreads (metastasis). b. Viral oncogenes are cancer-causing genes carried by oncogenic viruses; proto-oncogenes are genes in normal cells that can cause cancer when activated.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   },
+   {
+    "id": "C12B-EXEMP-07-mqp-sa-5",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, SA Q5",
+    "qNo": "Q5 (SA, model paper)",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A sportsperson was tested positive for cannabinoid what are these? From where are these extracted? What are its effects on human body?",
+    "solutionSteps": [
+     "[1 mark] Cannabinoids are a group of chemicals that interact with cannabinoid receptors, mainly in the brain.",
+     "[1 mark] They are obtained from the flower tops and leaves of Cannabis sativa.",
+     "[1 mark] They affect the cardiovascular system of the body."
+    ],
+    "finalAnswer": "Cannabinoids are a group of chemicals that interact with cannabinoid receptors, mainly in the brain. They are obtained from the flower tops and leaves of Cannabis sativa. They affect the cardiovascular system of the body.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   }
+  ],
+  "8": [
+   {
+    "id": "C12B-EXEMP-08-mqp-vsa-5",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q5",
+    "qNo": "Q5 (VSA, model paper)",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes in industrial production",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "With the help of a suitable example mention the role of microbes in:\na. Single cell protein\nb. Organic farming",
+    "solutionSteps": [
+     "[1 mark] a. Spirulina is grown as a nutritious, protein-rich food.",
+     "[1 mark] b. Rhizobium or Azotobacter act as biofertilisers."
+    ],
+    "finalAnswer": "a. Spirulina is grown as a nutritious, protein-rich food. b. Rhizobium or Azotobacter act as biofertilisers.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "pinEligible": false,
+    "pinNote": "key-doubtful",
+    "notes": "marks as printed in the model paper; part (a) single cell protein is outside the 2026-27 syllabus"
+   },
+   {
+    "id": "C12B-EXEMP-08-mqp-vsa-7",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q7",
+    "qNo": "Q7 (VSA, model paper)",
+    "chapter": "Chapter-8: Microbes in Human Welfare",
+    "subtopic": "Microbes in food processing",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the microbe used for production of Swiss cheese.",
+    "solutionSteps": [
+     "[2 marks] Propionibacterium sharmanii."
+    ],
+    "finalAnswer": "Propionibacterium sharmanii.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   }
+  ],
+  "9": [
+   {
+    "id": "C12B-EXEMP-09-mqp-vsa-9",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q9",
+    "qNo": "Q9 (VSA, model paper)",
+    "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+    "subtopic": "Selection of recombinants",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "What are selectable markers? Give two example.",
+    "solutionSteps": [
+     "[1 mark] A selectable marker helps to identify and eliminate non-transformants and permits the selective growth of transformants.",
+     "[½ mark] Example: ampicillin resistance gene.",
+     "[½ mark] Example: tetracycline resistance gene."
+    ],
+    "finalAnswer": "A selectable marker helps to identify and eliminate non-transformants and permits the selective growth of transformants. Example: ampicillin resistance gene. Example: tetracycline resistance gene.",
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks as printed in the model paper"
+   }
+  ],
+  "11": [
+   {
+    "id": "C12B-EXEMP-11-mqp-la-3-or",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, LA Q3 OR",
+    "qNo": "Q3 OR (LA, model paper)",
+    "chapter": "Chapter-11: Organisms and Populations",
+    "subtopic": "Population attributes: birth rate, death rate and age distribution",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Every year in winter Siberian cranes migrate from Russia to India for breeding. In the year 2006, a survey was done which has the values in the given equation\nN(t+1) = Nt + {(B+I)–(D+E)} as follows\nN(t+1) = 1200 + {(600+700)–(200+800)}\nOn the basis of above answer the followings\na. Natality rate\nb. Mortality rate\nc. Number of cranes immigrated\nd. Number of cranes emigrated\ne. Population of cranes in India in year 2006.",
+    "solutionSteps": [
+     "[1 mark] a. Natality (B) = 600.",
+     "[1 mark] b. Mortality (D) = 200.",
+     "[1 mark] c. Immigrants (I) = 700.",
+     "[1 mark] d. Emigrants (E) = 800. (authored)",
+     "[1 mark] e. Population = 1200 + (1300 − 1000) = 1500. (authored)"
+    ],
+    "finalAnswer": "a. Natality (B) = 600. b. Mortality (D) = 200. c. Immigrants (I) = 700. d. Emigrants (E) = 800. e. Population = 1200 + (1300 − 1000) = 1500.",
+    "isCompetencyBased": true,
+    "competencyReason": "Numerical application of the population equation",
+    "notes": "marks as printed in the model paper; the values are numbers of individuals, not per capita rates"
+   }
+  ]
+ },
+ "aside": {
+  "bio_exemplar_modelpaper_rows.json": [
+   {
+    "id": "C12B-EXEMP-mqp-mcq-10",
+    "qNo": "MCQ 10",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, MCQ Q10",
+    "reason": "Green revolution (food production) is outside the 2026-27 syllabus",
+    "questionText": "Some of the problems that have come in the wake of green revolution are:"
+   },
+   {
+    "id": "C12B-EXEMP-mqp-vsa-12",
+    "qNo": "VSA 12",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, VSA Q12",
+    "reason": "E-waste (Environmental Issues) is outside the 2026-27 syllabus",
+    "questionText": "Write the appropriate method for disposals of e-waste."
+   },
+   {
+    "id": "C12B-EXEMP-mqp-sa-1",
+    "qNo": "SA 1",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, SA Q1",
+    "reason": "Reproduction in Organisms is outside the 2026-27 syllabus",
+    "questionText": "The number of taxa exhibiting asexual reproduction is drastically reduced in higher plants (angiosperms) and higher animals (vertebrates) as compared with lower groups of plants and animals. Analyse the possible reasons for this situation."
+   },
+   {
+    "id": "C12B-EXEMP-mqp-la-3",
+    "qNo": "LA 3",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Model Question Paper, LA Q3",
+    "reason": "Biomes and climate (organisms and environment) are outside the 2026-27 syllabus",
+    "questionText": "Observe the diagram given below and answer the following. a. Which biome shows maximum range of annual precipitation? b. Which biome shows maximum range of annual temperature? c. Give range of mean annual temperature by coniferous forest. d. Give range of mean annual precipitation by temperate forest. e. Which biome has lowest mean annual temperature?"
+   }
+  ]
+ },
+ "boxes": {}
+}

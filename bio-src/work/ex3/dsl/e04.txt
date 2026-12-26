@@ -15,6 +15,7 @@ w Emergency contraceptives work if used within 72 hours of coitus.
 @m7 M U 2 b
 w IUDs increase the phagocytosis of sperms within the uterus; they are inserted by doctors or trained nurses and do not stop gametogenesis.
 @m8 E U 3 c
+note the book prints options (a) and (b) identically
 w MTP is considered relatively safe in the first trimester and must be done by qualified personnel; it is not a method of contraception.
 @m9 E R 1 b
 w HIV attacks the immune system; syphilis, gonorrhoea and genital warts affect the sex organs.

@@ -133,7 +133,7 @@ t a. Fill in (1) and (2)
 t b. Why is the virus called retrovirus?
 t c. Can the infected cell survive while viruses are being replicated and released?
 fig Flow diagram of retrovirus replication with two blank boxes numbered 1 and 2
-box 8 7 162 362 300 665
+box 8 7 162 362 356 665
 a1 a. (1) Viral DNA is produced from the RNA by reverse transcriptase; (2) new viral RNA (and new virus particles) are produced by the host cell.
 a1 b. Its genetic material is RNA, which is reverse transcribed into DNA: the flow of information is the reverse of the usual.
 a1 c. Yes; the infected cell can survive and keeps producing virus, working like a virus factory (as infected macrophages do).

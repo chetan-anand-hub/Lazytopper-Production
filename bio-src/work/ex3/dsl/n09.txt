@@ -1,0 +1,62 @@
+@e1 x Internet-based collect-information activity
+@e2 3 E U 2
+fig Action of a restriction enzyme on DNA
+draw NCERT Class 12 Biology Ch 9, Figure 9.1 (steps in formation of recombinant DNA by action of restriction endonuclease enzyme EcoRI): palindrome GAATTC, cut between G and A, sticky ends, ligation with foreign DNA.
+a1 Diagram: EcoRI acting on a DNA molecule with the site 5'-GAATTC-3' / 3'-CTTAAG-5'.
+a1 Labels: restriction enzyme EcoRI, substrate DNA, cut site between G and A, sticky ends, DNA fragments.
+a1 EcoRI cuts each strand between G and A of the palindrome, giving fragments with single-stranded overhanging (sticky) ends.
+ref ecori
+ref sticky ends
+@e3 2 M N 4
+a1 DNA is bigger in molecular size than enzymes.
+a1 Enzymes (proteins) are coded by genes, which are only small segments of the DNA; DNA can be seen as threads when precipitated with chilled ethanol, unlike enzymes in solution.
+ref chilled ethanol
+c Compares molecular sizes
+@e4 2 H P 1
+a1 A diploid human cell has 46 DNA molecules (chromosomes), so moles of DNA = 46 ÷ (6.022 × 10²³) ≈ 7.6 × 10⁻²³ mol.
+a1 Molar concentration = moles of DNA ÷ volume of the nucleus (or cell) in litres; its value depends on the volume taken, which the question does not give.
+ref restriction
+c Numerical reasoning
+pin key-doubtful no cell or nuclear volume is given, so a single value cannot be fixed
+@e5 3 M N 2
+a1 No, eukaryotic cells do not have restriction endonucleases like those of bacteria.
+a1 Restriction enzymes are a bacterial defence that cuts foreign (bacteriophage) DNA, while the host's own DNA is protected by methylation.
+a1 Eukaryotic cells have other nucleases, but these do not cut at specific palindromic sites in this way.
+ref restriction endonucleases
+@e6 3 E U 7
+a1 They allow control of temperature, pH and foam.
+a1 Oxygen is supplied evenly through the stirrer and sparger.
+a1 They have sampling ports to withdraw small volumes, and can handle large culture volumes, giving more product.
+ref sampling ports
+ref foam control
+@e7 x Collect-information activity with the teacher
+@e8 2 M U 1
+a1 Recombinant DNA is made in meiosis I, during the pachytene stage of prophase I.
+a1 Crossing over between non-sister chromatids of homologous chromosomes exchanges DNA segments.
+ref recombinant dna
+@e9 3 M U 6
+a1 The foreign DNA is inserted within the gene for a reporter enzyme such as β-galactosidase (insertional inactivation).
+a1 With a chromogenic substrate, colonies without the insert turn blue.
+a1 Recombinant colonies give no blue colour, so they are identified on the same plate along with the antibiotic (selectable) marker.
+ref chromogenic
+ref insertional inactivation
+@e10 5 M U 3
+t Describe briefly the following: (a) Origin of replication (b) Bioreactors (c) Downstream processing
+a2 (a) Origin of replication (ori): the sequence where replication starts; any DNA linked to it replicates in the host, and it controls the copy number.
+a2 (b) Bioreactors: large vessels in which raw materials are converted into products by cells or enzymes under optimum temperature, pH, substrate, salts, vitamins and oxygen.
+a1 (c) Downstream processing: separation and purification of the product after synthesis, followed by formulation with preservatives, clinical trials and quality control.
+ref origin of replication
+ref downstream processing
+@e11 5 M U 5
+a2 (a) PCR: in vitro synthesis of many copies of a DNA segment using two primers and Taq polymerase, by repeated denaturation, annealing and extension.
+a2 (b) Restriction enzymes and DNA: these endonucleases recognise specific palindromic sequences and cut the sugar-phosphate backbones, often leaving sticky ends.
+a1 (c) Chitinase: the enzyme that digests chitin, used to break open fungal cells to isolate their DNA.
+ref chitinase
+ref palindromic
+@e12 5 M U 3
+t Distinguish between: (a) Plasmid DNA and Chromosomal DNA (b) RNA and DNA (c) Exonuclease and Endonuclease
+a2 (a) Plasmid DNA is small, circular, extra-chromosomal and replicates on its own; chromosomal DNA is large, carries the essential genes and replicates with the cell cycle.
+a2 (b) RNA has ribose and uracil and is usually single stranded; DNA has deoxyribose and thymine and is usually double stranded.
+a1 (c) Exonucleases remove nucleotides from the ends of DNA; endonucleases cut at specific positions within it.
+ref plasmid
+ref exonucleases

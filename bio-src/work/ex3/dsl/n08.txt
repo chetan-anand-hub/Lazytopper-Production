@@ -1,0 +1,87 @@
+@e1 2 E P 1
+t Bacteria cannot be seen with the naked eyes, but these can be seen with the help of a microscope. If you have to carry a sample from your home to your biology laboratory to demonstrate the presence of microbes with the help of a microscope, which sample would you carry and why?
+a1 A small amount of curd.
+a1 It contains millions of lactic acid bacteria, which are safe to handle and easily seen under a microscope.
+ref curd
+c Chooses a sample for a practical situation
+@e2 2 E U 1
+a1 Dough used for dosa and idli puffs up because of CO₂ released by bacteria during fermentation.
+a1 The large holes in Swiss cheese are due to CO₂ produced by Propionibacterium sharmanii; bread dough also rises due to CO₂ from baker's yeast.
+ref swiss cheese
+ref dosa
+@e3 3 E U 1
+a1 Lactic acid bacteria are found in curd (and other fermented milk and foods).
+a1 They coagulate and partially digest milk proteins, turning milk into curd, and increase vitamin B12.
+a1 In the stomach they check disease-causing microbes.
+ref lactic acid bacteria
+ref vitamin b
+@e4 2 E R 1
+a1 Rice and black gram: idli and dosa (fermented by bacteria); wheat: bread (fermented with baker's yeast, Saccharomyces cerevisiae).
+a1 Bengal gram (besan): dhokla and similar fermented snacks.
+ref idli
+@e5 2 E U 7
+a1 Microbes produce antibiotics, such as penicillin, that kill or check harmful bacteria.
+a1 These have cured deadly diseases like plague, whooping cough, diphtheria and leprosy.
+ref antibiotics
+ref plague
+@e6 1 E R 7
+a½ Penicillium notatum (source of penicillin).
+a½ Penicillium chrysogenum, also used to produce penicillin.
+ref penicillium notatum
+note Penicillium chrysogenum is not named in NCERT
+pin key-doubtful NCERT names only Penicillium notatum for antibiotic production
+@e7 3 E U 3
+a1 Sewage is municipal waste water containing large amounts of organic matter and microbes, mainly from human excreta.
+a1 Untreated sewage pollutes water bodies and raises their BOD, killing aquatic life.
+a1 Many of its microbes are pathogens that cause water-borne diseases.
+ref sewage
+ref pathogenic
+@e8 2 E U 3
+a1 Primary treatment is physical: large and small particles are removed by sequential filtration and sedimentation.
+a1 Secondary treatment is biological: microbes consume the organic matter and reduce the BOD.
+ref primary treatment
+ref secondary treatment
+@e9 2 E U 4
+a1 Yes. Methanogens act anaerobically on cattle dung and other organic waste to produce biogas.
+a1 Biogas, mainly methane, is used as a fuel for cooking and lighting; the spent slurry is used as manure.
+ref methanogens
+@e10 5 M U 6
+a1 Biofertilisers enrich the soil with nutrients: Rhizobium, Azospirillum and Azotobacter fix atmospheric nitrogen.
+a1 Mycorrhizal fungi (Glomus) absorb phosphorus for the plant and cyanobacteria fix nitrogen in paddy fields.
+a1 This reduces dependence on chemical fertilisers.
+a1 Biocontrol agents such as ladybird, dragonflies, Bacillus thuringiensis and Trichoderma check pests and pathogens.
+a1 Baculoviruses act on specific insects without harming others, so fewer chemical pesticides are needed.
+ref rhizobium
+ref baculoviruses
+@e11 3 M N 3
+t Three water samples namely river water, untreated sewage water and secondary effluent discharged from a sewage treatment plant were subjected to BOD test. The samples were labelled A, B and C; but the laboratory attendant did not note which was which. The BOD values of the three samples A, B and C were recorded as 20mg/L, 8mg/L and 400mg/L, respectively. Which sample of the water is most polluted? Can you assign the correct label to each assuming the river water is relatively clean?
+a1 Sample C (400 mg/L) is the most polluted: the higher the BOD, the more organic matter.
+a1 C is untreated sewage and B (8 mg/L) is river water.
+a1 A (20 mg/L) is the secondary effluent.
+ref bod
+c Interprets BOD data
+@e12 2 E R 2
+a1 Cyclosporin A is obtained from the fungus Trichoderma polysporum.
+a1 Statins are obtained from the yeast Monascus purpureus.
+ref trichoderma polysporum
+ref monascus
+@e13 3 M U 2
+a1 (a) Single cell protein: microbes such as Spirulina grown on waste materials give a protein-rich food for humans and animals.
+a1 (b) Soil: microbes decompose organic matter and recycle nutrients.
+a1 Some (Rhizobium, Azotobacter, cyanobacteria, mycorrhiza) enrich the soil as biofertilisers.
+ref biofertilisers
+note part (a) single cell protein belongs to food production, which is outside the 2026-27 syllabus
+pin key-doubtful part (a) is outside the 2026-27 syllabus
+@e14 3 M V 7
+t Arrange the following in the decreasing order (most important first) of their importance, for the welfare of human society. Give reasons for your answer. Biogas, Citric acid, Penicillin and Curd
+a1 Penicillin, Biogas, Curd, Citric acid.
+a1 Penicillin saves lives by curing bacterial infections; biogas gives a clean fuel and manure from waste.
+a1 Curd is a nutritious food rich in vitamin B12, and citric acid is mainly an industrial and food additive.
+ref penicillin
+c Ranks and justifies
+@e15 3 E U 6
+a1 Bacteria such as Rhizobium in legume root nodules, and free-living Azospirillum and Azotobacter, fix atmospheric nitrogen.
+a1 Mycorrhizal fungi (Glomus) absorb phosphorus and pass it to the plant.
+a1 Cyanobacteria (Anabaena, Nostoc, Oscillatoria) fix nitrogen and add organic matter to the soil.
+ref azospirillum
+ref cyanobacteria

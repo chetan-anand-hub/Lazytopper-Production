@@ -119,7 +119,7 @@ p1 In the uterus, the endometrium regenerates through proliferation.
 t Given below is a flow chart showing ovarian changes during menstrual cycle. Fill in the spaces giving the name of the hormones responsible for the events shown.
 t Primary follicle —(a)→ Graafian follicle —(b)→ Ova —(c)→ Corpus luteum
 fig Flow chart of ovarian changes with hormones a, b and c to be named
-box 3 6 282 444 426 570
+box 3 6 282 444 426 576
 p1 a: FSH (with estrogen).
 p1 b: LH.
 p1 c: Progesterone.

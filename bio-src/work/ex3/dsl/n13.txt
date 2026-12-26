@@ -1,0 +1,48 @@
+@e1 1 E R 1
+a1 Genetic diversity, species diversity and ecological (ecosystem) diversity.
+ref genetic diversity
+@e2 2 E U 2
+a1 They make a statistical comparison of temperate and tropical species richness for an exhaustively studied group of insects.
+a1 They extrapolate this ratio to other groups to get a gross estimate of the total (about 7 million).
+ref insects
+@e3 3 E U 2
+a1 Tropics have remained relatively undisturbed for millions of years, giving long time for species diversification.
+a1 Their environments are less seasonal, more constant and predictable, favouring niche specialisation.
+a1 They receive more solar energy, giving higher productivity.
+ref speciation
+@e4 2 M U 2
+a1 The slope (regression coefficient) Z shows how fast species richness rises with area in log S = log C + Z log A.
+a1 It is 0.1-0.2 for small areas whatever the taxon or region, but much steeper (0.6-1.2) for very large areas such as continents.
+ref regression
+@e5 3 E R 4
+a1 Habitat loss and fragmentation, the most important cause.
+a1 Over-exploitation and alien species invasions.
+a1 Co-extinctions, in which one species disappears with another it depends on.
+ref co-extinctions
+ref fragmentation
+@e6 3 E U 3
+a1 Communities with more species show less year-to-year variation in productivity and are more stable.
+a1 They resist or recover from disturbances and resist invasion by alien species.
+a1 The rivet popper hypothesis shows that losing species, especially key ones, weakens ecosystem functioning.
+ref rivet
+@e7 3 E U 6
+a1 Sacred groves are tracts of forest set aside by cultural and religious tradition, in which all trees and wildlife are protected.
+a1 They are found in the Khasi and Jaintia Hills of Meghalaya, the Aravalli Hills of Rajasthan and the Western Ghats, among others.
+a1 They are the last refuges of many rare and threatened plants.
+ref sacred groves
+@e8 2 E U 3
+a1 Plant roots bind the soil and hold it, and vegetation and litter break the force of rain and slow run-off.
+a1 So water soaks into the ground, which reduces floods and soil erosion.
+ref floods
+@e9 3 H U 2
+a1 Animals can move in search of food and mates and to escape unfavourable conditions.
+a1 They have nervous and hormonal systems to receive and respond to signals and a wide range of feeding habits, so they could occupy many niches.
+a1 Their short generation times in groups such as insects, and co-evolution with plants, gave further chances for speciation.
+ref 72 per cent
+pin key-doubtful the textbook leaves this as an open discussion question
+@e10 3 E V 4
+a1 Yes, for example deliberately eradicating a deadly pathogen such as the smallpox virus, or polio virus.
+a1 It is justified because it saves millions of lives and ends great suffering.
+a1 It should be done only after careful study of ecological effects, since every species has a place in nature.
+ref extinction
+c Justifies an ethical position
