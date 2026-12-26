@@ -421,4 +421,17 @@ describe("WHATSAPP-OPTIN-1 · WhatsApp opt-ins on the card", () => {
     await waitFor(() => expect(screen.getByTestId("pu-abandoned")).toBeTruthy());
     expect(screen.queryByTestId("pu-wa-samples")).toBeNull();
   });
+
+  it("ADMIN-SERIES-TOTALS-1: Test Series sales have their own figure (absent from an older server), and a Class 12 order is named", async () => {
+    const base = resp([item({ passType: "test_series_c12_pcm_std", kind: "series", packTarget: null, amountInr: 2950 })]);
+    stub({ ...base, totals: { ...base.totals, last7: { ...base.totals.last7, series: b(3, 5308) } } });
+    render(<PurchasesCard getToken={async () => "tok"} />);
+    fireEvent.click(screen.getByTestId("pu-load"));
+    await waitFor(() => expect(screen.getByTestId("pu-list")).toBeTruthy());
+    const text = screen.getByTestId("pu-totals").textContent ?? "";
+    expect(text).toContain("Packs 2 (₹248) · Test Series 3 (₹5,308)");
+    expect(text.match(/Test Series/g)).toHaveLength(1);
+    expect(screen.getByTestId("pu-row-order_1").textContent).toContain("Class 12 PCM Test Series");
+    expect(productLabel({ passType: "test_series_c12_phys", packTarget: null })).toBe("Class 12 Physics Test Series (042)");
+  });
 });
