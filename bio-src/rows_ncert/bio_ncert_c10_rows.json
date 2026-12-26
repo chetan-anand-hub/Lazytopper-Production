@@ -79,7 +79,7 @@
   "sourceDoc": "NCERT Biology Class 12, Ch 10, Exercise 10.5",
   "qNo": "Q5 (Ex)",
   "chapter": "Chapter-10: Biotechnology and its Applications",
-  "subtopic": "Transgenic animals",
+  "subtopic": "Human insulin and vaccine production",
   "inSyllabus2026_27": true,
   "section": "C",
   "marks": 3,
@@ -197,9 +197,7 @@
   ],
   "isCompetencyBased": true,
   "competencyReason": "Designs an experimental procedure",
-  "figure": "Flow chart of cloning a human gene in E. coli",
-  "figurePage": 11,
-  "solutionFigure": "NCERT Class 12 Biology Ch 9, Figure 9.1 (formation of recombinant DNA and cloning in a host), extended as a flow chart: gene isolation, restriction cut, ligation into plasmid, transformation of E. coli, selection, bioreactor, purified growth hormone.",
+  "solutionFigure": "NCERT Class 12 Biology Ch 9, Figure 9.2 (diagrammatic representation of recombinant DNA technology), extended as a flow chart: gene isolation, restriction cut, ligation into plasmid, transformation of E. coli, selection, bioreactor, purified growth hormone.",
   "notes": "marks set by us; answer written from NCERT lebo110.pdf p.1"
  },
  {

@@ -1006,7 +1006,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "In a nucleus, the number of ribonucleoside triphosphates is 10 times the number of deoxy x10 ribonucleoside triphosphates, but only deoxy ribonucleotides are added during the DNA replication. Suggest a mechanism.",
+  "questionText": "In a nucleus, the number of ribonucleoside triphosphates is 10 times the number of deoxyribonucleoside triphosphates, but only deoxy ribonucleotides are added during the DNA replication. Suggest a mechanism.",
   "finalAnswer": "DNA polymerase is highly specific and recognises only deoxyribonucleoside triphosphates. So it cannot take up ribonucleotides, however numerous they are.",
   "solutionSteps": [
    "[1 mark] DNA polymerase is highly specific and recognises only deoxyribonucleoside triphosphates.",
@@ -1247,7 +1247,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "In an experiment, DNA is treated with a compound which tends to place itself amongst the stacks of nitrogenous base pairs. As a result of this, the distance between two consecutive base increases. from 0.34nm to 0.44 nm calculate the length of DNA double helix (which has 2×109 bp) in the presence of saturating amount of this compound.",
+  "questionText": "In an experiment, DNA is treated with a compound which tends to place itself amongst the stacks of nitrogenous base pairs. As a result of this, the distance between two consecutive base increases. from 0.34nm to 0.44 nm calculate the length of DNA double helix (which has 2×10⁹ bp) in the presence of saturating amount of this compound.",
   "finalAnswer": "0.88 m",
   "keyNote": "Official CBSE key differs: the printed model answer stops at the product 2 × 10⁹ × 0.44 × 10⁻⁹ /bp; the value is 0.88 m",
   "solutionSteps": [
@@ -1319,7 +1319,7 @@
   "format": "SA",
   "difficulty": "Hard",
   "bloomSkill": "Applying",
-  "questionText": "You are repeating the Hershey-Chase experiment and are provided with two isotopes: 32P and 15N (in place of 35S in the original experiment). How do you expect your results to be different?",
+  "questionText": "You are repeating the Hershey-Chase experiment and are provided with two isotopes: ³²P and ¹⁵N (in place of ³⁵S in the original experiment). How do you expect your results to be different?",
   "finalAnswer": "¹⁵N is not radioactive (it is a heavier isotope), so it cannot be detected the way ³²P is. Even a radioactive nitrogen label would enter both the bases of DNA and the amino groups of proteins, appearing both inside the cells and in the supernatant. So the use of ¹⁵N would give no conclusive result.",
   "solutionSteps": [
    "[1 mark] ¹⁵N is not radioactive (it is a heavier isotope), so it cannot be detected the way ³²P is.",
@@ -1924,8 +1924,6 @@
   "finalAnswer": "Diagram of hnRNA with exons and introns → capping → tailing → splicing → mRNA. The primary transcript (hnRNA) has both exons and introns and is non-functional. Splicing removes the introns and joins the exons in a defined order. Capping adds methyl guanosine triphosphate at the 5′ end. Tailing adds 200-300 adenylate residues at the 3′ end; the processed mRNA leaves the nucleus.",
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "figure": "Processing of hnRNA to mRNA",
-  "figurePage": 5,
   "solutionFigure": "NCERT Class 12 Biology Ch 5, Figure 5.11 (process of transcription in eukaryotes): hnRNA, capping, polyadenylation, splicing, mRNA.",
   "notes": "marks as printed in the model paper"
  }

@@ -186,7 +186,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "(p+q)2 = p2 + 2pq + q2 = 1 represents an equation used in:",
+  "questionText": "(p+q)² = p² + 2pq + q² = 1 represents an equation used in:",
   "options": [
    "population genetics",
    "mendelian genetics",
@@ -448,7 +448,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "Match the scientists listed under column ‘I’ with ideas listed column ‘II’.\nColumn I\nColumn II A. Darwin\ni. abiogenesis B. Oparin\nii. use and disuse of organs C. Lamarck\niii. continental drift theory D. Wagner\niv. evolution by natural selection",
+  "questionText": "Match the scientists listed under column ‘I’ with ideas listed column ‘II’.\nColumn I | Column II\nA. Darwin | i. abiogenesis\nB. Oparin | ii. use and disuse of organs\nC. Lamarck | iii. continental drift theory\nD. Wagner | iv. evolution by natural selection",
   "options": [
    "A-i; B-iv; C-ii; D-iii",
    "A-iv; B-i; C-ii; D-iii",
@@ -477,7 +477,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Remembering",
-  "questionText": "In 1953 S. L. Miller created primitive earth conditions in the laboratory and gave experimental evidence for origin of first form of life from pre- existing non-living organic molecules. The primitive earth conditions created include:",
+  "questionText": "In 1953 S. L. Miller created primitive earth conditions in the laboratory and gave experimental evidence for origin of first form of life from pre-existing non-living organic molecules. The primitive earth conditions created include:",
   "options": [
    "low temperature, volcanic storms, atmosphere rich in oxygen",
    "low temperature, volcanic storms, reducing atmosphere",
@@ -1377,5 +1377,29 @@
   "isCompetencyBased": true,
   "competencyReason": "Classifies given pairs of organs",
   "notes": "marks as printed in the model paper"
+ },
+ {
+  "id": "C12B-EXEMP-x09-sa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q18 (SA)",
+  "qNo": "SA 18",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Mechanism of evolution: variation and natural selection",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Discuss natural selection and artificial selection. What are the implications of the latter on the process of evolution?",
+  "solutionSteps": [
+   "[1 mark] Natural selection: nature favours the heritable variations that fit an environment, so the better-adapted individuals leave more progeny. (authored)",
+   "[1 mark] Artificial selection: humans choose plants or animals with useful traits and breed only them, as in breeds of dogs and crop varieties. (authored)",
+   "[1 mark] It shows how selection can produce new breeds within hundreds of years, which supports evolution by selection; it also narrows variation and keeps traits that may not help survival in nature. (authored)"
+  ],
+  "finalAnswer": "Natural selection is by the environment; artificial selection is by humans. The latter creates new breeds quickly, supports the idea of selection, and narrows variation.",
+  "isCompetencyBased": false,
+  "competencyReason": "Explanation or recall of textbook content",
+  "notes": "marks set by us; no model answer printed; written by us from the NCERT text"
  }
 ]

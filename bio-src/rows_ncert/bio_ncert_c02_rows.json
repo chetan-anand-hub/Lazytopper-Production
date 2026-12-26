@@ -45,8 +45,6 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "figure": "Male reproductive system",
-  "figurePage": 15,
   "solutionFigure": "NCERT Class 12 Biology Ch 2, Figure 2.1 (b) (male reproductive system): testis, epididymis, vas deferens, seminal vesicle, prostate, bulbourethral gland, urethra, penis.",
   "notes": "marks set by us; answer written from NCERT lebo102.pdf p.2, p.3"
  },
@@ -72,8 +70,6 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "figure": "Female reproductive system",
-  "figurePage": 15,
   "solutionFigure": "NCERT Class 12 Biology Ch 2, Figure 2.3 (b) (female reproductive system): ovary, fimbriae, infundibulum, ampulla, isthmus, uterine fundus, endometrium, myometrium, perimetrium, cervix, vagina.",
   "notes": "marks set by us; answer written from NCERT lebo102.pdf p.4"
  },
@@ -218,8 +214,6 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "figure": "Structure of a human sperm",
-  "figurePage": 15,
   "solutionFigure": "NCERT Class 12 Biology Ch 2, Figure 2.6 (structure of a sperm): plasma membrane, acrosome, nucleus, neck, middle piece with mitochondria, tail.",
   "notes": "marks set by us; answer written from NCERT lebo102.pdf p.7"
  },
@@ -312,14 +306,12 @@
   "finalAnswer": "Diagram of a section through the ovary. Diagram accuracy: follicles are shown in order of growth, ending in ovulation and the corpus luteum.",
   "solutionSteps": [
    "[1 mark] Diagram: a section through the ovary. (authored)",
-   "[1 mark] Labels: primary follicle, secondary follicle, tertiary follicle showing antrum, Graafian follicle, ovum (released), corpus luteum. (authored)",
+   "[1 mark] Labels: primary follicle, secondary follicle, tertiary follicle showing antrum, Graafian follicle, secondary oocyte (released ovum), corpus luteum. (authored)",
    "[1 mark] Diagram accuracy: follicles are shown in order of growth, ending in ovulation and the corpus luteum. (authored)"
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "figure": "Section through ovary",
-  "figurePage": 15,
-  "solutionFigure": "NCERT Class 12 Biology Ch 2, Figure 2.7 (diagrammatic section view of ovary): primary follicle, tertiary follicle showing antrum, Graafian follicle, ovum, corpus luteum.",
+  "solutionFigure": "NCERT Class 12 Biology Ch 2, Figure 2.7 (diagrammatic section view of ovary): blood vessels, primary follicle, tertiary follicle showing antrum, Graafian follicle, secondary oocyte (released), corpus luteum.",
   "notes": "marks set by us; answer written from NCERT lebo102.pdf p.7, p.10"
  },
  {
@@ -344,9 +336,7 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "figure": "Graafian follicle",
-  "figurePage": 15,
-  "solutionFigure": "NCERT Class 12 Biology Ch 2, Figure 2.7 (Graafian follicle in the section of ovary): theca, membrana granulosa, antrum, secondary oocyte, zona pellucida.",
+  "solutionFigure": "Enlarged Graafian follicle of NCERT Class 12 Biology Ch 2, Figure 2.7 (section of ovary); its layers are not labelled there, they come from the text on p.7-8: theca externa, theca interna, granulosa cells, antrum, secondary oocyte, zona pellucida.",
   "notes": "marks set by us; answer written from NCERT lebo102.pdf p.7, p.8"
  },
  {
@@ -439,9 +429,9 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "What is parturition? Which hormones are involved in induction of parturition?",
-  "finalAnswer": "Parturition is the vigorous contraction of the uterus at the end of pregnancy that delivers the foetus. It is induced by a neuroendocrine mechanism: signals from the fully developed foetus and placenta cause the foetal ejection reflex, releasing oxytocin from the maternal pituitary. Oxytocin causes stronger uterine contractions, which stimulate more oxytocin; oestrogen, cortisol and relaxin are also involved in pregnancy and birth.",
+  "finalAnswer": "Parturition is the process of delivery of the foetus (childbirth), brought about by vigorous contraction of the uterus at the end of pregnancy. It is induced by a neuroendocrine mechanism: signals from the fully developed foetus and placenta cause the foetal ejection reflex, releasing oxytocin from the maternal pituitary. Oxytocin causes stronger uterine contractions, which stimulate more oxytocin; oestrogen, cortisol and relaxin are also involved in pregnancy and birth.",
   "solutionSteps": [
-   "[1 mark] Parturition is the vigorous contraction of the uterus at the end of pregnancy that delivers the foetus. (authored)",
+   "[1 mark] Parturition is the process of delivery of the foetus (childbirth), brought about by vigorous contraction of the uterus at the end of pregnancy. (authored)",
    "[1 mark] It is induced by a neuroendocrine mechanism: signals from the fully developed foetus and placenta cause the foetal ejection reflex, releasing oxytocin from the maternal pituitary. (authored)",
    "[1 mark] Oxytocin causes stronger uterine contractions, which stimulate more oxytocin; oestrogen, cortisol and relaxin are also involved in pregnancy and birth. (authored)"
   ],

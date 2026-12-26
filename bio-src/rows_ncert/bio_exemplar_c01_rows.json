@@ -692,7 +692,7 @@
   "competencyReason": "Explanation or recall of textbook content",
   "figure": "Flow chart: megaspore mother cell to megaspores (1), to embryo sac (2), to egg (3)",
   "figurePage": 5,
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; leep418 prints only \"1 = meiosis\"; the mitosis part is written by us from the NCERT text"
  },
  {
   "id": "C12B-EXEMP-01-vsa-6",
@@ -946,7 +946,9 @@
   "competencyReason": "Identifies carpel types from diagrams",
   "figure": "Two carpel diagrams: (a) a single stigma and fused (syncarpous) ovary; (b) many free carpels on a thalamus",
   "figurePage": 6,
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text The book prints the label Syncarpous ovary on figure (a), which gives away part of the answer.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful"
  },
  {
   "id": "C12B-EXEMP-01-vsa-17",
@@ -1207,9 +1209,7 @@
   "competencyReason": "Labels an unlabelled diagram",
   "figure": "Lower (micropylar) part of an embryo sac with a pollen tube entering; two nuclei above, two large cells inside",
   "figurePage": 8,
-  "pinEligible": false,
-  "pinNote": "key-doubtful",
-  "notes": "marks set by us; the printed figure cannot be labelled with certainty and no official labels are printed; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; labels confirmed from NCERT lebo101.pdf p.16, Figure 1.12 (d) and (e)"
  },
  {
   "id": "C12B-EXEMP-01-la-1",
@@ -1236,7 +1236,7 @@
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
   "solutionFigure": "NCERT Class 12 Biology Ch 1, Figure 1.13 (stages in embryogenesis in a dicot): zygote, proembryo, globular, heart-shaped, mature embryo; suspensor, cotyledons, plumule, radicle.",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; leep418 prints diagrams only; the written steps are by us from the NCERT text"
  },
  {
   "id": "C12B-EXEMP-01-la-2",
@@ -1393,9 +1393,30 @@
   "finalAnswer": "Diagram of mature embryo sac of an angiosperm. Synergids have special cellular thickenings (filiform apparatus) at the micropylar tip. These guide the pollen tube into the synergid.",
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "figure": "Mature embryo sac",
-  "figurePage": 5,
   "solutionFigure": "NCERT Class 12 Biology Ch 1, Figure 1.8 (c) (mature embryo sac): antipodals, central cell with polar nuclei, egg, synergids with filiform apparatus.",
   "notes": "marks as printed in the model paper; choice with LA 1 OR (sex education)"
+ },
+ {
+  "id": "C12B-EXEMP-x09-vsa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q18 (VSA)",
+  "qNo": "VSA 18",
+  "chapter": "Chapter-1: Sexual Reproduction in Flowering Plants",
+  "subtopic": "Pollen-pistil interaction and artificial hybridisation",
+  "inSyllabus2026_27": true,
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "What is emasculation? Why and when is it done?",
+  "solutionSteps": [
+   "[1 mark] Emasculation is the removal of the anthers from a bisexual flower chosen as the female parent, with a pair of forceps, before the anther dehisces (in the bud). (authored)",
+   "[1 mark] It is done in artificial hybridisation to prevent self-pollination, so that only the desired pollen reaches the stigma. (authored)"
+  ],
+  "finalAnswer": "Removal of anthers from a bisexual flower in the bud, before they dehisce, to prevent self-pollination in artificial hybridisation.",
+  "isCompetencyBased": false,
+  "competencyReason": "Explanation or recall of textbook content",
+  "notes": "marks set by us; no model answer printed; written by us from the NCERT text"
  }
 ]

@@ -340,14 +340,6 @@
   "questionText": "What are the duties of a veterinary doctor in management of a poultry farm?"
  },
  {
-  "id": "C12B-EXEMP-x09-vsa-18",
-  "qNo": "VSA 18",
-  "page": 6,
-  "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q18 (VSA)",
-  "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
-  "questionText": "What is emasculation? Why and when is it done?"
- },
- {
   "id": "C12B-EXEMP-x09-vsa-19",
   "qNo": "VSA 19",
   "page": 6,
@@ -482,14 +474,6 @@
   "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q17 (SA)",
   "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
   "questionText": "Define the term ‘stress’ for plants. Discuss briefly the two types of stress encountered by plants."
- },
- {
-  "id": "C12B-EXEMP-x09-sa-18",
-  "qNo": "SA 18",
-  "page": 8,
-  "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q18 (SA)",
-  "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
-  "questionText": "Discuss natural selection and artificial selection. What are the implications of the latter on the process of evolution?"
  },
  {
   "id": "C12B-EXEMP-x09-sa-19",

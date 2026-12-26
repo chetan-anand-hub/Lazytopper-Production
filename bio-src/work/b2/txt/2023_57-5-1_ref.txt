@@ -1,0 +1,475 @@
+Ae
+Obs
+General Instructions :
+
+Read the following instructions very carefully and strictly follow them :
+(i) This question paper contains 33 questions. All questions are compulsory.
+
+(ii) Question paper is divided into FIVE sections - Section A, B, C, D
+and E.
+
+(iii) In Section A - question number 1 to 16 are Multiple Choice (MCQ) type
+
+questions carrying 1 mark each.
+
+(iv) In Section B - question number 17 to 21 are Very Short Answer (VSA)
+
+type questions carrying 2 marks each.
+
+(v) In Section C - question number 22 to 28 are Short Answer (SA) type
+
+questions carrying 3 marks each.
+
+(vi) In Section D - question number 29 and 80 are case-based questions
+carrying 4 marks each. Each question has subparts with internal choice
+
+in one subpart.
+
+(vii) In Section E - question number 31 to 33 are Long Answer (LA) type
+
+questions carrying 5 marks each.
+
+(viii) There is no overall choice. However, an internal choice has been provided
+in 1 question in Section B, 1 question in Section C, 2 questions in Section
+D and 1 question in Section E. A candidate has to attempt only one of
+
+the alternatives in such questions.
+
+(ix) Wherever necessary, neat and properly labelled diagrams should be
+
+drawn.
+
+57/5/1 annR~Y Page 3 P.T.O.
+Bg
+air
+SECTION - A
+
+1. At which stage during evolution did human use hides to protect their bodies
+
+and buried their dead ? 1
+(a) Homo habilis (b) Neanderthal man
+(c) Java man (d) Homo erectus
+
+2. Given below are Column A with a list of certain Assisted Reproductive
+Technologies (ART) and in Column B the procedures followed during ART: 1
+
+Column A Column B
+
+S. No.| Names of ART | S. No. Procedures
+
+(A) GIFT (i) Transfer of ovum from a donor into the
+fallopian tube of another female.
+
+(B) ICSI (ii) Transfer of semen from the donor into the
+vagina of the female.
+
+(C) ZIFT (iii) Injecting sperms directly into the ovum.
+
+(D) IUI (iv) Transfer of early embryos into the
+
+fallopian tube.
+
+Choose the option where ART correctly matches with the procedure.
+(a) (A)-@, (©)-G), (C)-Gi),_- (D)-Gv)
+(b) (A)-Gv), ()-@,  (C)-Gi), ~— D)-Gi)
+(c) (A)-Gv), (B)-Gii), (©)-@,  ()-Gi)
+() ()-@, (©)-Gii), (C)-Gv), ()-Gi)
+
+3. The decrease in the T-lymphocytes count in human blood will result in : 1
+(a) Decrease in antigens (b) Decrease in antibodies
+(c) Increase in antibodies (d) Increase in antigens
+
+57/5/1 annR~Y Page 5 P.T.O.
+Bg
+hes
+
+4. Given below is a sequence of bases in mRNA of a bacterial cell. Identify the
+amino acid that would be incorporated at codon position 3 and codon position
+
+5 during the process of its translation. 1
+3' AUCAGGUUUGUGAUGGUACGA 5'
+(a) Phenylalanine, Methionine (b) Cysteine, Glycine
+
+(c) Alanine, Proline (d) Serine, Valine
+
+5. <A Tight one-to-one relationship between many species of fig tree and certain
+
+wasps is an example of - 1
+(a) Commensalism (b) Parasitism
+(c) Amensalism (d) Mutualism
+
+6. Select the pathogen mismatched with the symptoms of disease caused by it
+
+from the list given below : 1
+
+(a) Entamoeba histolytica : Constipation, abdominal pain.
+
+(b) Epidermophyton : Dry scaly lesions on nail.
+
+(c) Wuchereria bancrofti : Chronic inflammation of lymphatic vessels of
+
+lower limb.
+
+(d) Haemophilus influenzae : Blockage of the intestinal passage.
+
+7. The primary productivity in an ecosystem is expressed as : 1
+(a) gm? yr (b) gm’ yr
+(c) Kealm~ yr! (d) Kealm?
+
+57/5/1 annR~Y Page 7 P.T.O.
+Ae
+
+Obs
+
+8. Given below is the restriction site of a restriction endonuclease Pst-I and the
+cleavage sites on a DNA molecule. 1
+
+sc-T-G-c-a tas
+
+3'G = A-~C-G-T-CS5'
+*
+
+Choose the option that gives the correct resultant fragments by the action of
+the enzyme Pst-I.
+
+(a) 5|'C-T-G C-A-G3'
+3'G-A-C-G-T C5
+
+(b) 5'C-T G-C-A-G3'
+3'G-A-G-C T-CS5'
+
+(c) 5|'C-T-G-C A-Gs3'
+3'G-A-C-G T-CS5'
+
+(d) 5|'C-T-G-C-A G3'
+3'G A-C-G-T-C35'
+
+9. The IUCN Red Data List (2004) in the last 500 years documents the
+
+extinction of nearly 784 species including : 1
+(a) 330 invertebrates (b) 338 invertebrates
+(c) 3859 invertebrates (d) 3862 invertebrates
+
+10. Given below are the list of the commercially important products and their
+
+source organisms. Select the option that gives the correct matches. 1
+List A List B
+S. No. | Bioactive Products |S. No. | Microbes (Source Organism)
+(A) Cyclosporin A (i) Streptococcus
+(B) Statins (ii) Tricoderma polysporum
+(C) Streptokinase (iii) Penicillium notatum
+(D) Penicillin Cv) Monascus purpureus
+Options :
+
+(a) (A)-@,  (B)-Gi),  (C)-Gii), ~(@)-Gv)
+(b) (A)-Gii), (B)-Gv),  (C)-Gi), =~ D)-@)
+(c) (A)-Gv), (B)-Gii), (C)-Gi), D)-@)
+(dq) (A)-G), (B)-Gv),  (C)-@, ~~ (D)-Gaii)
+57/5/1 annR~Y Page 9 P.T.O.
+Bie)
+jo} a
+11. Important attributes belonging to a population but not to an individual are: 1
+G) Birth rate and death rate (ii) Male and female
+(ii) Birth and death (iv) Sex-ratio
+Select the correct option from the given options :
+(a) @ only (b) Gi) only
+
+(c) (i) and (iii) (d) (i) and (iv)
+
+12. Select the option that shows the correctly identified ‘U’, ‘X’, ‘Y and ‘Z’ ina
+
+developing dicot embryo. 1
+
+(a) X-— Plumule (2n), Y — Suspensor (n), Z — Cotyledon (2n), U — Radicle
+(2n).
+
+(b) X-— Plumule (2n), Y — Suspensor (2n), Z — Radicle (2n), U — Cotyledon
+(2n).
+
+(c) X-—Suspensor (2n), Y — Cotyledon (2n), Z — Radicle (2n), U — Plumule
+(2n).
+
+(d) X-—Cotyledon (2n), Y — Radicle (n), Z— Plumule (n), U — Suspensor (n).
+
+57/5/1 wr Page 11 P.T.O.
+Bg
+air
+
+Question Nos. 13 to 16 consists of two statements, Assertion (A) and Reason
+
+(R). Answer these questions selecting the appropriate option given below :
+(a) Both (A) and (R) are true and (R) is the correct explanation of (A).
+
+(b) Both (A) and (R) are true, but (R) is not the correct explanation of (A).
+(c) (A) is true, but (R) is false.
+
+(d) (A) is false, but (R) is true.
+
+13. Assertion (A) : Determining the sex of an unborn child followed by MTP is
+
+an illegal practice.
+
+Reason (R) : Amniocentesis is a practice to test the presence of genetic
+
+disorders also. 1
+
+14. Assertion (A) : Synthetic oligonucleotide polymers are used during
+
+Annealing in a PCR.
+
+Reason (R) : The primers bind to the double stranded DNA at their
+
+complementary regions. 1
+
+15. Assertion (A) : Decomposition process is slower if detritus is rich in lignin
+
+and cutin.
+
+Reason (R) : Decomposition is largely an oxygen requiring process. 1
+
+16. Assertion (A) : In Thalassemia an abnormal myoglobin chain is synthesized
+due to a gene defect.
+Reason (R) : a-Thalassemia is controlled by genes HBA1 and HBA2 on
+
+chromosome 16. 1
+
+57/5/1 annR~Y Page 13 P.T.O.
+Bg
+air
+SECTION - B
+
+17. The graph given below shows the number of primordial follicles per ovary in
+women at different ages. Study the graph and answer the questions that
+
+follow.
+> -
+£100,000 lL Premenopausal Women (regular menses)
+3 10,000+ Perimenopausal Women
+i) (irregular menses for atleast one year).
+= 1000+
+& Post menopausal Women
+= 100F (No menses for atleast one year)
+E  1or
+£ if A
+x z
+Py oL 1 l l 1 ALA
+10 20 30 40 50 60
+
+Age (y)
+(a) What is the average age of the women at the onset of menopause ?
+
+(b) At what age are maximum primordial follicles present in the ovary,
+according to the given graph ? 1+1=2
+
+18. “Cattle and goats do not browse the Calotropis plant.” Justify the statement
+giving reasons. 2
+
+19. By using Punnett square depict the genotypes and phenotypes of test crosses
+(where green pod colour (G) is dominant over yellow pod colour (g)) in Garden
+pea with unknown genotype. 2
+
+20. (a) (G) Give an example of a genus of virus used as narrow spectrum
+insecticidal biocontrol agent.
+
+Gi) How does its use serve as an aid in overall integrated pest
+management programme ? 2
+
+OR
+
+(b) Why a malignant tumour considered to be more damaging than a
+benign tumour ? Explain. 2
+
+57/5/1 annR~Y Page 15 P.T.O.
+Bg
+hes
+
+21. (a) Write the scientific name of the source organism of the themostable
+DNA polymerase used in PCR.
+(b) State the advantage of using Thermostable DNA polymerase. 2
+
+SECTION - C
+22. Name and explain a surgical contraceptive method that can be adopted by
+
+the male partner of a couple. 3
+
+23. Human Genome Project (HGP) was a mega project launched in the year 1990
+with some important goals.
+(a) Enlist any four prime goals of HGP.
+(b) Name any one common non-human animal model organism which has
+
+also been sequenced thereafter. 3
+
+24. Industrial melanism in England after 1850 is an excellent example of
+
+Natural selection. Explain how ? 3
+
+25. One of the major approaches of crop improvement programme is Artificial
+Hybridisation. Explain the steps involved in making sure that only the
+desired pollen grain pollinate the stigma of a bisexual flower by a plant
+
+breeder. 3
+
+26. (a) “Plasmodium protozoan needs both a mosquito and a human host for its
+continuity.” Explain. 3
+OR
+(b) We all must work towards maintaining good health because ‘health is
+
+wealth’. Enlist any six ways of achieving good health. 3
+
+57/5/1 annR~Y Page 17 P.T.O.
+Bie)
+
+jo} a
+
+27. On spraying Bacillus thuringiensis on an infected cotton crop field the pests
+are killed by the toxin, however the toxin although produced by the bacteria
+does not affect it. Explain giving reason. 3
+
+28. “Biodiversity plays a major role in many ecosystem services that nature
+
+provides.”
+
+(a) Describe any two broadly utilatarian arguments to justify the given
+statement.
+
+(b) State one ethical reason of conserving biodiversity. 3
+
+SECTION - D
+
+Q. Nos. 29 and 30 are case based questions. Each question has subparts with
+
+internal choice in one subpart.
+
+29. When a microorganism invades a host, a definite sequence of events usually
+occur leading to infection and disease, causing suffering to the host. This
+process is called pathogenesis. Once a microorganism overcomes the defense
+system of the host, development of the disease follows a certain sequence of
+events as shown in the graph. Study the graph given below for the sequence
+of events leading to appearance of a disease and answer the questions that
+
+follow :
+‘ Incubation Death if immune
+© | period Period of responses and/or
+4 illness medical treatments fail
+S
+po Period of
+8 decline
+]
+aa)
+|
+Ge
+)
+Mw
+o
+we
+& Mild signs or symptoms
+Z No signs or symptoms \
+Time >
+(a) In which period, according to the graph there are maximum chances of a
+person transmitting a disease / infection and why ? 1
+
+(b) Study the graph and write what is an incubation period. Name a
+sexually transmitted disease that can be easily transmitted during this
+period. Name the specific type of lymphocytes that are attacked by the
+pathogen of this disease. 2
+
+OR
+
+(b) Draw a schematic labelled diagram of an antibody. 2
+57/5/1 Qwwnwnr Page 19 P.T.O.
+ae
+
+Obs:
+
+(c) In which period, the number of immune cells forming antibodies will be
+the highest in a person suffering from pneumonia ? 1
+Name the immune cells that produce antibodies.
+
+30. The chromosome number is fixed for all normal organisms leading to
+species specification whereas any abnormality in the chromosome number of
+an organism results into abnormal individuals. For example, in humans 46 is
+the fixed number of chromosomes both in male and female. In male it is ‘44 +
+XY and in female it is ‘44 + XX’. Thus the human male is heterogametic, in
+other words produces two different types of gametes one with ‘22 + X’
+chromosomes and the other with ‘22 + Y chromosomes respectively. Human
+female, on the other hand is homogametic i.e. produces only one type of
+gamete with ‘22 + X’ chromosomes only.
+
+Sometimes an error may occur during meiosis of cell cycle, where the
+sister chromatids fail to segregate called nondisjunction, leading to the
+production of abnormal gametes with altered chromosome number. On
+fertilisation such gametes develop into abnormal individuals.
+
+(a) State what is aneuploidy. 1
+
+(b) If during spermatogenesis, the chromatids of sex chromosomes fail to
+segregate during meiosis, write only the different types of gametes with
+altered chromosome number that could possibly be produced. 1
+
+(c) Anormal human sperm (22 + Y) fertilises an ovum with karyotype ‘22 +
+XX’. Name the disorder the offspring thus produced would suffer from
+and write any two symptoms of the disorder. 2
+
+OR
+(c) Name a best known and most common autosomal aneuploid
+abnormality in human and write any two symptoms. 2
+SECTION - E
+
+31. (a) (@) Explain the monosporic development of embryo sac in the ovule of
+an angiosperm. 3
+
+Gi) Draw a diagram of the mature embryo sac of an angiospermic
+ovule and label any four parts in it. 2
+
+OR
+
+(b) G) Explain the formation of placenta after the implantation in a
+
+human female. 3
+
+Gi) Draw a diagram showing human foetus within the uterus and label
+any four parts in it. 2
+
+57/5/1 annR~Y Page 21 P.T.O.
+Bie)
+Obs:
+32. (a) Name and describe the steps involved in the technique widely used in
+
+forensics that serves as the basis of paternity testing in case of disputes. 5
+OR
+(b) It is sometimes observed that the F, progeny has a phenotype that does
+
+not resemble either of the two parents and has intermediate phenotype.
+
+Explain by taking a suitable example and working out the cross upto F,
+
+progeny. 5
+
+33. (a) Bioreactors are the containment vehicles of any biotechnology-based
+production process. For large scale production and for economic reasons
+the final success of biotechnological process depends on the efficiency of
+
+the bioreactor. 5
+Answer the following questions w.r.t. the given paragraph :
+
+G) List the operational guidelines that must be adhered to so as to
+
+achieve optimisation of the bioreactor system. Enlist any four.
+
+Gi) Mention the phase of the growth we refer to in the statement
+
+“Optimisation of growth and metabolic activity of the cells”.
+
+Gii) Is the biological product formed in the bioreactor suitable for the
+
+intended use immediate ? Give reason in support of your answer.
+OR
+(b) G) ‘EcoRI has played very significant role in r-DNA technology.
+() Explain the convention for naming EcoRI.
+I) Write the recognition site and the cleavage sites of this
+restriction endonuclease. 3
+Gi) What are the protruding and hanging stretches of DNA produced
+by these restriction enzymes called ? Describe their role in
+formation of r-DNA. 2
+
+57/5/1 Qn Page 23

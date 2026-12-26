@@ -157,7 +157,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Applying",
-  "questionText": "A protozoan reproduces by binary fission. What will be the number of protozoans in its population after six generations?\na. b.\nc. d.",
+  "questionText": "A protozoan reproduces by binary fission. What will be the number of protozoans in its population after six generations?",
   "options": [
    "128",
    "24",
@@ -662,8 +662,6 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "figure": "Age pyramid for zero population growth",
-  "figurePage": 7,
   "solutionFigure": "NCERT Class 12 Biology Ch 11, Figure 11.1 (age pyramids for human population): the stable, bell-shaped pyramid with pre-reproductive, reproductive and post-reproductive tiers.",
   "notes": "marks set by us; printed model answer (leep418) with added steps marked authored"
  },
@@ -756,7 +754,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Observe the set of 4 figures A, B, C and D and, answer the following questions\ni. Which one of the figures shows mutualism?\nii. What kind of association is shown in D?\niii. Name the organisms and the association in C.\niv. What role is the insect performing in B? Fig. (A) Fig. (B) Fig. (C) Fig. (D)",
+  "questionText": "Observe the set of 4 figures A, B, C and D and, answer the following questions\ni. Which one of the figures shows mutualism?\nii. What kind of association is shown in D?\niii. Name the organisms and the association in C.\niv. What role is the insect performing in B?",
   "finalAnswer": "i. Fig. A shows mutualism (pollinator and flower); ii. D shows predation. iii. C: cattle egret and cattle (buffaloes), an example of commensalism. iv. The insect in B is acting as a predator.",
   "solutionSteps": [
    "[1 mark] i. Fig. A shows mutualism (pollinator and flower); ii. D shows predation. (authored)",
@@ -810,7 +808,7 @@
   "format": "LA",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "The following diagrams are the age pyramids of different populations. Comment on the status of these populations. A C B Post reproductive Reproductive Pre-reproductive",
+  "questionText": "The following diagrams are the age pyramids of different populations. Comment on the status of these populations.",
   "finalAnswer": "A: a pyramid with a very large pre-reproductive group; the population is expanding and will increase rapidly. B: a bell-shaped pyramid in which pre-reproductive and reproductive groups are about equal; the population is stable. C: an urn-shaped pyramid with fewer pre-reproductive individuals; the population is declining.",
   "solutionSteps": [
    "[2 marks] A: a pyramid with a very large pre-reproductive group; the population is expanding and will increase rapidly.",
@@ -836,7 +834,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Comment on the growth curve given below. Population density (N) Time (t) dN dt = rN K-N K",
+  "questionText": "Comment on the growth curve given below.",
   "finalAnswer": "It is a sigmoid (S-shaped) curve of logistic growth, typical of a habitat with limited resources. It begins with a lag phase, then phases of acceleration and deceleration. It ends in an asymptote when the density reaches the carrying capacity K. The equation is dN/dt = rN((K − N)/K), the Verhulst-Pearl logistic growth. Here N is population density, r the intrinsic rate of natural increase and K the carrying capacity; it is considered more realistic than exponential growth.",
   "solutionSteps": [
    "[1 mark] It is a sigmoid (S-shaped) curve of logistic growth, typical of a habitat with limited resources. (authored)",
@@ -875,8 +873,6 @@
   ],
   "isCompetencyBased": true,
   "competencyReason": "Applies the logistic model to a culture",
-  "figure": "Logistic growth curve",
-  "figurePage": 9,
   "solutionFigure": "NCERT Class 12 Biology Ch 11, Figure 11.3 (population growth curve): curve b, logistic growth, population density against time levelling at carrying capacity K.",
   "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
  },

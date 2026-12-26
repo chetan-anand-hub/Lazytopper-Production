@@ -1,0 +1,349 @@
+## 1 | 1:Double fertilisation | E U n
+@Q In a fertilized ovule of an angiosperm, the cells in which n, 2n and 3n conditions respectively occur are :
+@O antipodal, zygote and endosperm ;; zygote, nucellus and endosperm ;; endosperm, nucellus and zygote ;; antipodals, synergids and integuments
+@K A
+@S 1 Antipodal cells are haploid (n), the zygote diploid (2n) and the endosperm triploid (3n).
+## 2 | 2:Embryo development | M N y | Identifies stages on a diagram of the female tract
+@Q Select the option that gives the correct identification of ovum, morula and blastocyst in a human female reproduction system as shown in the following diagram :
+@O Ovum – B, Morula – D, Blastocyst – F ;; Ovum – A, Morula – B, Blastocyst – G ;; Ovum – A, Morula – E, Blastocyst – G ;; Ovum – B, Morula – D, Blastocyst – G
+@K C
+@S 1 A is the ovum, E the morula and G the blastocyst.
+@G diagram of the human female reproductive tract with magnified stages labelled (A) to (G)
+@B 5 135,333,449,539
+## 3 | 3:Birth control | E U n
+@Q Study the table given below :
+Contraceptive / Contraceptive Method | Mode of Action
+A. The pill | I. Prevent sperm reaching cervix
+B. Condom | II. Prevent implantation
+C. Vasectomy | III. Inhibits ovulation
+D. Copper-T | IV. Semen contains no sperm
+Select the option where contraceptive/contraceptive method are correctly matched with their mode of action.
+@O A – III, B – II, C – I, D – IV ;; A – II, B – III, C – I, D – IV ;; A – III, B – I, C – IV, D – II ;; A – IV, B – III, C – II, D – I
+@K C
+@S 1 The pill inhibits ovulation, the condom keeps sperm from the cervix, vasectomy leaves semen without sperm and the Copper-T (as keyed) prevents implantation.
+## 4 | 4:Mendelian disorders | M N y | Reads a pedigree to find the inheritance pattern
+@Q Identify the category of genetic disorder depicted in the pedigree chart given below :
+@O X-Linked recessive ;; X-Linked dominant ;; Autosomal recessive ;; Autosomal dominant
+@K C
+@S 1 Unaffected parents have affected children, so the trait is recessive; an affected daughter with an unaffected father rules out X-linked recessive: autosomal recessive.
+@G pedigree: generation I an unshaded female married to an unshaded male; generation II, left to right: unshaded female, shaded male, unshaded male, shaded female, shaded male
+@B 7 130,135,368,214
+## 5 | 5:Genome, Human | M R n
+@Q Which was the last of the 24 human chromosome to be completely sequenced ?
+@O Chromosome – 1 ;; Chromosome – 11 ;; Chromosome – 21 ;; Chromosome – X
+@K A
+@S 1 The sequence of chromosome 1 was completed last, in May 2006.
+## 6 | 1:Flower structure | M U y | Identifies parts on a section of an anther
+@Q Study the following diagram of Transverse Section of a young anther of an angiosperm :
+Select the option where parts ‘A’, ‘B’ and ‘C’ are correctly identified.
+@O A – Connective, B – Endothecium, C – Pollen grain. ;; A – Endothecium, B – Connective, C – Pollen grain. ;; A – Pollen grain, B – Connective, C – Endothecium. ;; A – Endothecium, B – Pollen grain, C – Connective.
+@K A
+@S 1 A is the connective, B the endothecium of the wall and C a pollen grain.
+@G transverse section of an anther with parts labelled A, B and C
+@B 7 134,451,385,604
+## 7 | 4:Chromosomal | E U n
+@Q Turner’s syndrome in humans occurs due to
+@O Aneuploidy ;; Euploidy ;; Polyploidy ;; Autosomal abnormality
+@K A
+@S 1 Turner’s syndrome (45, X0) is the loss of one sex chromosome, an aneuploidy.
+## 8 | 5:Central Dogma | E U y | Reads an illustration of the central dogma
+@Q Which of the options has correct identification of ‘P’, ‘Q’ and ‘R’ in the illustration of ‘Central Dogma’ given below ?
+@O P – Replication, Q – rRNA, R – Transcription ;; P – Translation, Q – mRNA, R – Transcription ;; P – Replication, Q – mRNA, R – Translation ;; P – Transcription, Q – mRNA, R – Translation
+@K D
+@S 1 DNA is transcribed (P) into mRNA (Q), which is translated (R) into protein.
+@G flow drawing: DNA replication loop with DNA polymerase, then DNA to a molecule Q by step P, then Q to protein by step R
+@B 9 134,132,388,348
+## 9 | 6:Darwin's contribution | E R n
+@Q Who proposed the mutation theory in favour of organic evolution ?
+@O Weisman ;; Louis Pasteur ;; Darwin ;; Hugo de Vries
+@K D
+@S 1 Hugo de Vries proposed the mutation theory from his work on evening primrose.
+## 10 | 8:Microbes in industrial | E U n
+@Q Study the following list of bioactive substances and their action :
+Bioactive Substance | Role
+A. Statin | I. Removal of oil stains
+B. Cyclosporin A | II. Removal of clots from blood vessels
+C. Streptokinase | III. Lowering of blood cholesterol
+D. Lipase | IV. Immuno-suppressive agent
+Select the option in which the bioactive substances are correctly matched with their action.
+@O A – II, B – III, C – I, D – IV ;; A – III, B – IV, C – II, D – I ;; A – IV, B – I, C – II, D – III ;; A – IV, B – II, C – I, D – III
+@K B
+@S 1 Statin lowers cholesterol, cyclosporin A suppresses immunity, streptokinase removes clots and lipase removes oil stains.
+## 11 | 9:Restriction | E R n
+@Q The ‘molecular scissors’ fall in the category of :
+@O Cleaving enzyme ;; Endonuclease ;; Exonuclease ;; Restriction enzymes
+@K D
+@S 1 Restriction enzymes are called molecular scissors.
+@T Restriction enzymes are themselves endonucleases, so option (B) is also loosely true; the official answer is (D).
+@P two-correct-options
+## 12 | 10:Biotechnology in health | E R n
+@Q ELISA technique is based on the principle of
+@O DNA replication ;; antigen-antibody interaction ;; pathogen – antigen interaction ;; antigen – protein interaction
+@K B
+@S 1 ELISA works on antigen–antibody interaction.
+## 13 | 11:Population interactions: mutualism | M U n
+@AR A given fig species can be pollinated only by its partner’ wasp. || The wasp pollinates the fig inflorescence while searching for suitable egg laying sites.
+@K A
+@S 1 Both are true: the fig and its wasp have co-evolved, and pollination happens as the partner wasp looks for egg-laying sites.
+## 14 | 9:Cloning vectors | E U n
+@AR Plasmids are autonomously replicating circular extra-chromosomal DNA. || Plasmids are usually present in Eukaryotic cells.
+@K C
+@S 1 A is true; R is false: plasmids are usually found in bacteria (prokaryotes).
+## 15 | 10:Biosafety | M U n
+@AR Patents are granted by government to an inventor. || Patents prevents others from commercial use of an invention.
+@K A
+@S 1 Both are true; a patent is the government's grant to an inventor precisely to stop others making commercial use of the invention.
+## 16 | 12:Ecological pyramids | M U n
+@AR Some aquatic ecosystems have inverted biomass pyramids. || More energy is required by the organisms occupying higher trophic levels.
+@K B
+@S 1 A is true; R, as keyed, is true but does not explain the inverted pyramid, which is due to the small standing biomass of fast-multiplying phytoplankton.
+@P key-doubtful
+@T R is doubtful: less energy, not more, is available at higher trophic levels and R is not a textbook statement, so (C) is arguable. Official key (B) kept.
+## 17 | 2:Menstrual cycle | M N y | Reads a graph of uterine wall thickness
+@Q Study the graph given below that represents the changes in the thickening of the uterine wall in women ‘X’ and women ‘Y’ over a period of one month :
+What does the graph with respect to woman ‘X’ and woman ‘Y’ indicate ? Give suitable reason.
+@S ½ X: the thickness of the uterine wall keeps increasing after the middle of the menstrual cycle.
+@S ½ Reason: the egg has been fertilised (pregnancy).
+@S ½ Y: the thickness decreases after the middle of the cycle.
+@S ½ Reason: the egg has not been fertilised, so the lining breaks down (menstruation).
+@F X is pregnant; Y is not, and her lining breaks down
+@G graph of uterine wall thickness against time (0 to 30 days) with two curves X and Y
+@B 11 224,636,466,795
+## 18 | 3:Need for reproductive | M U n
+@Q (a) Intensely lactating mothers generally do not conceive. Why ?
+(b) Our government has intentionally imposed strict conditions for MTP. Why ?
+@S 1 (a) There is no ovulation, so no menstrual cycle, during intense lactation (lactational amenorrhea).
+@S 1 (b) Most MTPs are performed illegally by quacks and are unsafe / to prevent female foeticide.
+@F Lactational amenorrhea; to stop unsafe MTPs and female foeticide
+## 19 | 10:Human insulin | M U n
+@Q (a) Name the source from which insulin was extracted in earlier times. Why is this insulin no more in use by the diabetic patients ?
+(b) Why does the insulin synthesised in the human body undergo processing whereas the insulin produced by Eli Lilly company does not need to undergo any processing ? Explain.
+@S ½ (a) Pancreas of slaughtered cattle or pigs.
+@S ½ (a) Insulin from an animal source may cause allergy or other reactions to the foreign protein.
+@S ½ (b) In humans insulin is made as a prohormone with an extra C-peptide, which must be removed before it works.
+@S ½ (b) The C-peptide is absent in the Eli Lilly insulin (A and B chains made separately and joined).
+@F Animal pancreas (causes allergy); human proinsulin needs C-peptide removal, Eli Lilly's has none
+## 20 | 12:Energy flow | E U n
+@Q Differentiate between grazing food chain and detritus food chain.
+@S 1 Any two corresponding points: GFC starts with producers, DFC with dead organic matter (detritus).
+@S 1 GFC's second trophic level is herbivores, DFC's is detritivores / in aquatic ecosystems most energy flows through GFC, in terrestrial ecosystems much more flows through DFC.
+@F GFC begins with producers and passes to herbivores; DFC begins with detritus and passes to detritivores
+## 20B | 11:Population interactions: parasitism | E U n
+@Q Explain Brood parasitism with the help of a suitable example.
+@S 1 Brood parasitism: the parasitic bird lays its eggs in the nest of a host bird and lets the host incubate them.
+@S ½ Example: the cuckoo lays its eggs in the crow's nest.
+@S ½ The cuckoo's egg resembles the crow's in size and colour, reducing the chance of its being detected and ejected.
+@F A bird lays eggs in another's nest for it to incubate, e.g. cuckoo and crow
+## 21 | 13:Biodiversity conservation | M U n
+@Q (a) Biodiversity hotspots cover less than 2% of Earth’s land area. Strict protection of these areas can reduce the rate of ongoing extinctions. Explain.
+(b) Name any two hotspots in India.
+@S ½ (a) Hotspots are regions with very high species richness.
+@S ½ (a) They also have a high degree of endemism.
+@S ½ (b) Any one of Western Ghats / Himalaya / Indo-Burma.
+@S ½ (b) A second from the list.
+@F Hotspots are species rich with high endemism; Western Ghats and Himalaya
+## 22 | 1:Development of male and female gametophytes | M U n
+@Q Draw a well labelled diagram of sectional view of male gametophyte/microspore of an angiosperm and write the functions of any two parts labelled. (Any four labels).
+@S 2 Diagram: male gametophyte with any four of vegetative cell, generative cell, exine, intine and germ pore labelled (½ each).
+@S 1 Functions of any two (½ each): vegetative cell has abundant food reserve for pollen germination / generative cell divides to give male gametes / exine protects / intine is involved in forming the pollen tube / germ pore is where the pollen tube emerges.
+@F Pollen grain with vegetative and generative cells, exine, intine and germ pore
+@X Mature 2-celled pollen grain (NCERT Class 12 Biology, Ch 1, mature pollen grain): exine, intine, germ pore, vegetative cell, generative cell, nuclei, vacuoles.
+## 23 | 4:Multiple alleles | M P y | Works out a blood group cross from a child's group
+@Q (a) A man with blood group ‘A’ marries a woman with blood group ‘AB’. The first child born to them has blood group ‘B’. Work out a cross to find the genotype of the father. Give the possible blood groups and their genotypes of the children that could be born to this couple. (Use a Punnet square).
+(b) State the basis of ‘ABO’ blood grouping in humans.
+@S ½ (a) Father's genotype: Iᴬi.
+@S ½ (a) Cross Iᴬi × IᴬIᴮ. Punnett rows (father's gametes): Iᴬ → IᴬIᴬ, IᴬIᴮ; i → Iᴬi, Iᴮi.
+@S ½ (a) Possible genotypes: IᴬIᴬ, Iᴬi, Iᴮi, IᴬIᴮ.
+@S ½ (a) Possible blood groups: A, AB and B.
+@S ½ (b) It is controlled by gene I with three alleles, Iᴬ, Iᴮ and i.
+@S ½ (b) The blood group depends on the type of sugar polymer on the plasma membrane of the red blood cells.
+@F Father Iᴬi; children A (IᴬIᴬ, Iᴬi), AB (IᴬIᴮ), B (Iᴮi)
+## 24 | 6:Human evolution | M N y | Compares drawings of three skulls
+@Q (a) Whose skulls ‘A’, ‘B’, and ‘C’ are shown below ? Which of the two are more similar to each other ?
+(b) Name the (i) ape like (ii) man like primates that existed 1.5 million years ago.
+@S ½ (a) A: modern (adult) human.
+@S ½ (a) B: baby chimpanzee.
+@S ½ (a) C: adult chimpanzee.
+@S ½ (a) The baby chimpanzee skull is more like the adult human skull (A and B).
+@S ½ (b)(i) Dryopithecus.
+@S ½ (b)(ii) Ramapithecus.
+@F A adult human, B baby chimpanzee, C adult chimpanzee; A and B; Dryopithecus, Ramapithecus
+@G three skulls labelled ‘A’, ‘B’ and ‘C’
+@B 13 162,696,434,783
+@P key-doubtful
+@T The paper prints "1.5 million years ago"; NCERT dates Dryopithecus and Ramapithecus to about 15 million years ago.
+## 25 | 7:Adolescence | M U y | Recognises a drug group from its skeletal structure
+@Q (i) Name the group of drugs whose skeletal molecule is shown below :
+(ii) How are such drugs consumed ?
+(iii) Name the human body organ affected by the consumption of these drugs.
+@S 1 (i) Cannabinoids.
+@S ½ (ii) Inhalation.
+@S ½ (ii) Oral ingestion.
+@S 1 (iii) Brain / heart (cardiovascular system).
+@F Cannabinoids; inhaled or swallowed; affect the cardiovascular system
+@G skeletal structural formula of a drug molecule: a numbered carbon chain joined to a ring with two hydroxyl groups and a side chain
+@B 15 166,112,440,234
+## 25B | 7:Basic concepts | E U n
+@Q Draw a schematic diagram of an antibody molecule and label any 4 parts. Mention their chemical nature. Name the cells which produce them.
+@S 2 Diagram: antibody molecule with any four of antigen binding site, light chain, heavy chain, C-terminal, N-terminal and disulphide bridge labelled (½ each).
+@S ½ Chemically they are proteins.
+@S ½ They are produced by B-lymphocytes.
+@F Y-shaped H₂L₂ protein made by B-lymphocytes
+@X Structure of an antibody molecule (NCERT Class 12 Biology, Ch 7 Human Health and Disease): two heavy and two light chains, antigen binding sites, disulphide bonds, N and C termini.
+## 26 | 8:Microbes in sewage | E U n
+@Q Explain the role of the following during the sewage treatment :
+(a) flocs
+(b) anaerobic sludge digester
+@S 1 (a) Flocs consume the major part of the organic matter in the effluent.
+@S 1 (a) This significantly reduces the BOD.
+@S ½ (b) Anaerobic digestion of the sludge takes place here.
+@S ½ (b) Biogas is produced in the process.
+@F Flocs lower BOD; the digester breaks down sludge anaerobically giving biogas
+## 27 | 9:Polymerase chain | M U y | Interprets a flow diagram of PCR
+@Q Study the steps shown below, that are carried during a specific technique :
+(a) Identify the steps ‘A’ and ‘D’ in the diagram.
+(b) What does ‘B’ represent ?
+(c) Write what is ‘C’ ? Name its source organism.
+(d) Mention the use of this technique in molecular diagnostics.
+@S ½ (a) A: denaturation.
+@S ½ (a) D: extension.
+@S ½ (b) B: primers.
+@S ½ (c) C: Taq polymerase.
+@S ½ (c) Source: Thermus aquaticus.
+@S ½ (d) Any one: detection of HIV (AIDS) / cancer / genetic disorders / amplification of mutated genes / early diagnosis of disease.
+@F A denaturation, D extension; B primers; C Taq polymerase from Thermus aquaticus; early disease detection
+@G flow diagram of a technique on double-stranded DNA with steps marked ‘A’ to ‘D’, repeated for 30 cycles
+@B 15 133,478,447,740
+## 28 | 10:Transgenic animals | E U n
+@Q Explain the role of transgenic animals in :
+(a) Production of Biological products
+(b) Studying diseases
+(c) Chemical safety testing
+@S 1 (a) Transgenic animals produce useful human proteins, e.g. α-1-antitrypsin to treat emphysema; the transgenic cow Rosie gave human α-lactalbumin-enriched milk.
+@S 1 (b) Transgenic models of human diseases such as cystic fibrosis and cancer show how genes contribute to the development of disease.
+@S 1 (c) Animals carrying genes that make them more sensitive to toxic substances are exposed to them and the effects studied.
+@F Making human proteins, modelling human diseases, testing toxicity
+## 29 | 11:Population growth | M N y | Interprets a graph of two growth curves
+@Q Populations evolve to maximise their reproductive fitness in the habitat in which they live. Ecologists suggest, the life history of organisms have evolved in relations to the constraints imposed by the biotic and abiotic components of the habitat in which they live. This gets reflected in the population growth pattern of all organisms including humans.
+Study the population growth curves shown in the given graph and answer the questions that follow :
+(a) Identify the growth curves ‘A’ and ‘B’.
+(b) Mention what does the dotted line in the graph indicate and state its importance also.
+OR
+(b) Growth curve ‘B’ shows a different pattern from that of growth curve ‘A’. Justify giving one reason.
+(c) (i) Which one of the two curves is more “realistic” and why ?
+(ii) Which one of the two curves is relevant in present days with respect to human population in our country and why ?
+@S ½ (a) A: exponential (J-shaped) growth curve.
+@S ½ (a) B: logistic (S-shaped / sigmoid) growth curve.
+@S ½ (b) The line represents the carrying capacity (K). OR (b) B forms when resources (food and space) are limited, with environmental checks.
+@S ½ (b) It is the maximum possible number beyond which no growth of population is observed. OR (b) A forms when resources are unlimited, with no environmental checks.
+@S ½ (c)(i) B, the logistic curve.
+@S ½ (c)(i) Resources in nature are never infinite.
+@S ½ (c)(ii) The J-shaped (exponential) curve.
+@S ½ (c)(ii) The population is continuously growing.
+@F A exponential, B logistic; K = carrying capacity; B is realistic; A fits our still growing population
+@G graph of population density (N) against time with curves ‘A’ and ‘B’, their growth equations, and a dotted horizontal line marked K
+@B 17 134,423,400,627
+## 30 | 5:Transcription | M P y | Applies RNA processing to a passage with numbers
+@Q Read the following passage :
+Generally, in eukaryotic cells the average length of a transcription unit along a DNA molecule is about 8,000 nucleotides, so the RNA product of the transcription is also that long. But it only takes about 1200 nucleotides from the above RNA product to translate average sized polypeptide of 400 Amino acids.
+(a) Name this RNA product transcribed from the DNA that subsequently translates into a polypeptide of 400 amino acids. Mention the enzyme responsible for transcribing this type of RNA from the DNA.
+(b) Name and explain the process the RNA molecule transcribed from 8000 nucleotide long DNA undergoes to be able to translate a polypeptide of 400 amino acids.
+(c) Write the number of RNA polymerases involved in the transcription of DNA in a prokaryote and eukaryotes.
+OR
+(c) Mention the difference in the site of transcription in a prokaryote and eukaryote cell.
+@S ½ (a) hnRNA (heterogeneous nuclear RNA).
+@S ½ (a) RNA polymerase II.
+@S ½ (b) Capping: methyl guanosine triphosphate is added at the 5′ end.
+@S ½ (b) Tailing: a poly-A tail is added at the 3′ end.
+@S ½ (b) Splicing: the non-coding introns are removed.
+@S ½ (b) The coding exons are joined together.
+@S ½ (c) Prokaryotes: one RNA polymerase. OR (c) In prokaryotes transcription occurs in the cytoplasm (cytosol).
+@S ½ (c) Eukaryotes: three. OR (c) In eukaryotes it occurs in the nucleus.
+@F hnRNA by RNA polymerase II; processed by capping, tailing and splicing; 1 polymerase in prokaryotes, 3 in eukaryotes (cytoplasm versus nucleus)
+## 31 | 2:Spermatogenesis | M U y | Reads a section of a seminiferous tubule
+@Q The given diagram shows the sectional view of a seminiferous tubule of Human testis :
+(i) Name and describe the process depicted in the diagram which results in the development of spermatozoa.
+(ii) Identify the cell where you are seeing a cluster of spermatozoa attached in the diagram. Write the function of the cell.
+@S ½ (i) Spermatogenesis.
+@S ½ (i) Spermatogonia multiply by mitosis.
+@S ½ (i) They differentiate into primary spermatocytes.
+@S ½ (i) Primary spermatocytes undergo the first meiotic division.
+@S ½ (i) This gives secondary spermatocytes.
+@S ½ (i) Secondary spermatocytes undergo the second meiotic division.
+@S ½ (i) This gives spermatids.
+@S ½ (i) Spermatids differentiate into spermatozoa (spermiogenesis).
+@S ½ (ii) Sertoli cell.
+@S ½ (ii) It provides nourishment to the developing sperms.
+@F Spermatogenesis: spermatogonia → spermatocytes → spermatids → spermatozoa; Sertoli cells nourish them
+@G section of the wall of a seminiferous tubule showing cells at different stages and spermatozoa at the inner end
+@B 19 264,546,426,705
+## 31B | 1:Pollination | M U y | Compares two flower types from a drawing
+@Q Observe the picture of Commelina plant bearing two types of flowers given above.
+(i) Identify the two types of flowers labelled ‘A’ and ‘B’ in the picture.
+(ii) Compare the two types of flowers with reference to :
+(1) Characteristic feature
+(2) modes of pollination
+(iii) List any two ‘out breeding devices’ in flowering plants. Explain why do plants develop such devices.
+@S ½ (i) A: chasmogamous flower.
+@S ½ (i) B: cleistogamous flower.
+@S 1 (ii)(1) A is an open flower (blossoms); B is closed and does not blossom.
+@S 1 (ii)(2) A: autogamy as well as geitonogamy and xenogamy (cross-pollination); B: only autogamy (self-pollination).
+@S ½ (iii) Any one device: pollen release and stigma receptivity not synchronised / anther and stigma at different positions / self-incompatibility / unisexual flowers.
+@S ½ (iii) A second device from the list.
+@S 1 (iii) To prevent inbreeding depression / discourage self-pollination and encourage cross-pollination / develop genetic variation.
+@F Chasmogamous (open, self or cross) and cleistogamous (closed, self only); devices prevent inbreeding depression
+@G drawing of a Commelina plant with flowers labelled ‘A’ near the shoot and ‘B’ near the base
+@B 21 208,96,380,353
+## 32 | 5:Translation | M N y | Reads a translation diagram with an mRNA sequence
+@Q Study the schematic diagram given below and answer the questions that follow :
+(i) Identify the polarity from ‘X’ to ‘X̅’ in the mRNA segment shown. Mention how many more amino acids can be added to the polypeptide that is being translated and why.
+(ii) Write the initiating codon for translation, its anticodon and the amino acid it codes for.
+(iii) Explain the charging of an adaptor molecule. Why this molecule needs to be charged ?
+@S ½ (i) X to X̅ is 5′ → 3′.
+@S ½ (i) No more amino acids will be added.
+@S ½ (i) The next (last) codon UAA is a stop codon.
+@S ½ (ii) Initiation codon AUG.
+@S ½ (ii) Anticodon UAC.
+@S ½ (ii) Amino acid methionine.
+@S 1 (iii) Amino acids are activated in the presence of ATP and linked to their cognate tRNA (adaptor molecule).
+@S 1 (iii) Charging is needed so that the activated amino acid has the energy to form a peptide bond.
+@F 5′→3′, none as UAA stops; AUG, UAC, methionine; aminoacylation gives energy for peptide bonds
+@G ribosome on an mRNA running from X to X̅ with its base sequence, tRNAs, and a growing polypeptide chain
+@B 21 192,560,498,820
+## 32B | 4:Mendelian disorders | M P y | Works out a cross for sickle-cell anaemia
+@Q (i) Why is sickle-cell anaemia, a human blood disorder so named ?
+(ii) Explain the genetic basis that results in the expression of this disorder.
+(iii) Work out a cross to explain how normal parents may have a sickle-cell anaemic child.
+@S 1 (i) The RBCs of patients take up a sickle shape instead of the biconcave shape.
+@S 1 (ii) Valine replaces glutamic acid at the sixth position of the β-globin chain of haemoglobin.
+@S 1 (ii) This is due to a single base substitution at the sixth codon of the β-globin gene, GAG to GUG.
+@S ½ (iii) Parents (both carriers): HbᴬHbˢ × HbᴬHbˢ.
+@S ½ (iii) Punnett rows: Hbᴬ → HbᴬHbᴬ, HbᴬHbˢ; Hbˢ → HbᴬHbˢ, HbˢHbˢ.
+@S ½ (iii) HbᴬHbᴬ unaffected : HbᴬHbˢ carrier : HbˢHbˢ sickle cell = 1 : 2 : 1.
+@S ½ (iii) It is an autosomal recessive disorder.
+@F Sickle-shaped RBCs; Glu → Val at position 6 (GAG → GUG); two carrier parents can have an HbˢHbˢ child
+## 33 | 7:HIV | M U n
+@Q Describe the life cycle of HIV from the time of its entry into the human body till full blown AIDS sets in.
+@S ½ HIV enters the human body.
+@S ½ It enters macrophages, where the viral RNA is introduced into the cell.
+@S ½ Viral DNA is produced by reverse transcription.
+@S ½ Viral DNA is incorporated into the host genome.
+@S ½ The infected cell produces new viral RNA.
+@S ½ New viruses are produced.
+@S ½ They enter helper T lymphocytes, replicate and produce progeny.
+@S ½ Progeny viruses attack other helper T cells.
+@S ½ Repetition leads to a progressive decline in the number of helper T cells.
+@S ½ The person becomes immunodeficient and AIDS develops.
+@F Macrophage entry, reverse transcription, integration, virus production, loss of helper T cells, immunodeficiency
+## 33B | 7:Pathogens | M U n
+@Q (i) Write the symptoms of malaria in human and explain what causes these symptoms.
+(ii) Describe the different steps in the sexual mode of reproduction in the life cycle of a malarial parasite from the time of its initiation till where it is completed and ready to start a fresh cycle.
+@S 1 (i) Chills and high fever recurring in cycles, every two to three days.
+@S ½ (i) The fever is due to the toxin haemozoin.
+@S 1 (i) Haemozoin is released when the RBCs rupture.
+@S ½ (ii) Sexual stages (gametocytes) develop in human red blood cells.
+@S ½ (ii) The female Anopheles takes up gametocytes with its blood meal.
+@S ½ (ii) Fertilisation and development take place in the mosquito's intestine (gut).
+@S ½ (ii) Mature infective stages (sporozoites) escape from the intestine and migrate to the salivary glands.
+@S ½ (ii) They are injected into a human at the next bite, starting a fresh cycle.
+@F Cyclic chills and fever from haemozoin; gametocytes, fertilisation in the mosquito gut, sporozoites to salivary glands

@@ -660,7 +660,7 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; printed model answer (leep418) is partly wrong, see keyNote; steps written by us from the NCERT text"
  },
  {
   "id": "C12B-EXEMP-04-vsa-7",
@@ -1159,8 +1159,8 @@
   "source": "ncert-exemplar",
   "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 4, Q13 (SA)",
   "qNo": "Q13 (SA)",
-  "chapter": "Chapter-4: Principles of Inheritance and Variation",
-  "subtopic": "Mendelian inheritance",
+  "chapter": "Chapter-6: Evolution",
+  "subtopic": "Mechanism of evolution: variation and natural selection",
   "inSyllabus2026_27": true,
   "section": "C",
   "marks": 3,

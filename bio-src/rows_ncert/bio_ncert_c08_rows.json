@@ -136,9 +136,7 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "pinEligible": false,
-  "pinNote": "key-doubtful",
-  "notes": "marks set by us; NCERT names only Penicillium notatum for antibiotic production; answer written from NCERT lebo108.pdf p.4; Penicillium chrysogenum is not named in NCERT"
+  "notes": "marks set by us; NCERT names Penicillium notatum (lebo108.pdf p.4); Penicillium chrysogenum is from general biology"
  },
  {
   "id": "C12B-NCERT-08-ex-7",

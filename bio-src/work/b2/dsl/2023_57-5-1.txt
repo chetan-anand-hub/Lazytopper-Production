@@ -1,0 +1,322 @@
+## 1 | 6:Human evolution | E R n
+@Q At which stage during evolution did human use hides to protect their bodies and buried their dead ?
+@O Homo habilis ;; Neanderthal man ;; Java man ;; Homo erectus
+@K B
+@S 1 Neanderthal man used hides to protect the body and buried the dead.
+## 2 | 3:Infertility | M U n
+@Q Given below are Column A with a list of certain Assisted Reproductive Technologies (ART) and in Column B the procedures followed during ART :
+Column A (Names of ART) | Column B (Procedures)
+(A) GIFT | (i) Transfer of ovum from a donor into the fallopian tube of another female.
+(B) ICSI | (ii) Transfer of semen from the donor into the vagina of the female.
+(C) ZIFT | (iii) Injecting sperms directly into the ovum.
+(D) IUI | (iv) Transfer of early embryos into the fallopian tube.
+Choose the option where ART correctly matches with the procedure.
+@O (A)-(i), (B)-(ii), (C)-(iii), (D)-(iv) ;; (A)-(iv), (B)-(i), (C)-(ii), (D)-(iii) ;; (A)-(iv), (B)-(iii), (C)-(i), (D)-(ii) ;; (A)-(i), (B)-(iii), (C)-(iv), (D)-(ii)
+@K D
+@S 1 GIFT transfers a donor ovum into the tube, ICSI injects a sperm into the ovum, ZIFT transfers the early embryo into the tube and IUI introduces semen into the female tract.
+## 3 | 7:HIV and AIDS | M U n
+@Q The decrease in the T-lymphocytes count in human blood will result in :
+@O Decrease in antigens ;; Decrease in antibodies ;; Increase in antibodies ;; Increase in antigens
+@K B
+@S 1 Helper T-lymphocytes help B-lymphocytes to make antibodies, so fewer T-lymphocytes means fewer antibodies.
+@N the key prints (D), increase in antigens
+@P key-doubtful
+@T NCERT: B cells make antibodies with the help of T helper cells, so (B) is the textbook answer; (D) is at best an indirect consequence.
+## 4 | 5:Genetic code | H P y | Reads a strand written in the 3′ to 5′ direction and translates it
+@Q Given below is a sequence of bases in mRNA of a bacterial cell. Identify the amino acid that would be incorporated at codon position 3 and codon position 5 during the process of its translation.
+3′ AUCAGGUUUGUGAUGGUACGA 5′
+@O Phenylalanine, Methionine ;; Cysteine, Glycine ;; Alanine, Proline ;; Serine, Valine
+@K A
+@S 1 Taking the codons from the left as printed, AUC AGG UUU GUG AUG: position 3 is UUU (phenylalanine) and position 5 is AUG (methionine).
+@N the scheme says no correct option is available and awards the mark for attempting; (A) is stored as the answer obtained by reading left to right
+@P key-doubtful
+@T The mRNA is printed 3′ to 5′. Read 5′ to 3′ (AGC AUG GUA GUG UUU GGA CUA) no option is correct, with or without starting at AUG.
+## 5 | 11:Population interactions: mutualism | E R n
+@Q A Tight one-to-one relationship between many species of fig tree and certain wasps is an example of -
+@O Commensalism ;; Parasitism ;; Amensalism ;; Mutualism
+@K D
+@S 1 The fig and its wasp both benefit and have co-evolved: mutualism.
+## 6 | 7:Pathogens and parasites | M U n
+@Q Select the pathogen mismatched with the symptoms of disease caused by it from the list given below :
+@O Entamoeba histolytica : Constipation, abdominal pain. ;; Epidermophyton : Dry scaly lesions on nail. ;; Wuchereria bancrofti : Chronic inflammation of lymphatic vessels of lower limb. ;; Haemophilus influenzae : Blockage of the intestinal passage.
+@K D
+@S 1 Haemophilus influenzae causes pneumonia, which affects the alveoli of the lungs, not a blockage of the intestine.
+## 7 | 12:Productivity | E R n
+@Q The primary productivity in an ecosystem is expressed as :
+@O gm⁻² yr⁻¹ ;; gm⁻² yr ;; K cal m⁻² yr⁻¹ ;; K cal m⁻²
+@K A
+@S 1 Productivity is a rate of production per unit area per unit time, g m⁻² yr⁻¹.
+@P two-correct-options
+@T NCERT expresses productivity as g m⁻² yr⁻¹ or (kcal m⁻²) yr⁻¹, so (C) is also correct; the key gives (A).
+## 8 | 9:Restriction enzymes | M P y | Applies a restriction site to predict fragments
+@Q Given below is the restriction site of a restriction endonuclease Pst-I and the cleavage sites on a DNA molecule.
+5′ C–T–G–C–A ↓ G 3′
+3′ G ↑ A–C–G–T–C 5′
+Choose the option that gives the correct resultant fragments by the action of the enzyme Pst-I.
+@O 5′ C–T–G … C–A–G 3′ / 3′ G–A–C–G–T … C 5′ ;; 5′ C–T … G–C–A–G 3′ / 3′ G–A–G–C … T–C 5′ ;; 5′ C–T–G–C … A–G 3′ / 3′ G–A–C–G … T–C 5′ ;; 5′ C–T–G–C–A … G 3′ / 3′ G … A–C–G–T–C 5′
+@K D
+@S 1 Pst-I cuts between A and G on each strand, giving 5′ CTGCA and G 3′ on the top strand and 3′ G and ACGTC 5′ on the bottom strand.
+@T In each option the two fragments are written with "…" marking the gap printed between them, and "/" separating the two strands.
+## 9 | 13:Loss of biodiversity | E R n
+@Q The IUCN Red Data List (2004) in the last 500 years documents the extinction of nearly 784 species including :
+@O 330 invertebrates ;; 338 invertebrates ;; 359 invertebrates ;; 362 invertebrates
+@K C
+@S 1 The 784 extinctions include 338 vertebrates, 359 invertebrates and 87 plants.
+## 10 | 8:Microbes in industrial production | M R n
+@Q Given below are the list of the commercially important products and their source organisms. Select the option that gives the correct matches.
+List A (Bioactive Products) | List B (Microbes, Source Organism)
+(A) Cyclosporin A | (i) Streptococcus
+(B) Statins | (ii) Tricoderma polysporum
+(C) Streptokinase | (iii) Penicillium notatum
+(D) Penicillin | (iv) Monascus purpureus
+Options :
+@O (A)-(i), (B)-(ii), (C)-(iii), (D)-(iv) ;; (A)-(iii), (B)-(iv), (C)-(ii), (D)-(i) ;; (A)-(iv), (B)-(iii), (C)-(ii), (D)-(i) ;; (A)-(ii), (B)-(iv), (C)-(i), (D)-(iii)
+@K D
+@S 1 Cyclosporin A: Trichoderma polysporum; statins: Monascus purpureus; streptokinase: Streptococcus; penicillin: Penicillium notatum.
+## 11 | 11:Population attributes | E U n
+@Q Important attributes belonging to a population but not to an individual are :
+(i) Birth rate and death rate
+(ii) Male and female
+(iii) Birth and death
+(iv) Sex-ratio
+Select the correct option from the given options :
+@O (i) only ;; (ii) only ;; (ii) and (iii) ;; (i) and (iv)
+@K D
+@S 1 An individual is born, dies and is male or female; only a population has birth and death rates and a sex ratio.
+## 12 | 1:Development of endosperm and embryo | M U y | Identifies the parts of a developing embryo
+@Q Select the option that shows the correctly identified ‘U’, ‘X’, ‘Y’ and ‘Z’ in a developing dicot embryo.
+@O X – Plumule (2n), Y – Suspensor (n), Z – Cotyledon (2n), U – Radicle (2n). ;; X – Plumule (2n), Y – Suspensor (2n), Z – Radicle (2n), U – Cotyledon (2n). ;; X – Suspensor (2n), Y – Cotyledon (2n), Z – Radicle (2n), U – Plumule (2n). ;; X – Cotyledon (2n), Y – Radicle (n), Z – Plumule (n), U – Suspensor (n).
+@K C
+@S 1 X is the suspensor, Y a cotyledon, Z the radicle and U the plumule; all are diploid.
+@G a developing dicot embryo with parts labelled U, X, Y and Z
+@B 11 270,408,420,595
+## 13 | 3:Amniocentesis | E U n
+@AR Determining the sex of an unborn child followed by MTP is an illegal practice. || Amniocentesis is a practice to test the presence of genetic disorders also.
+@K B
+@S 1 Both are true, but that amniocentesis also tests genetic disorders does not explain why sex determination followed by MTP is illegal.
+## 14 | 9:Polymerase chain reaction | M U n
+@AR Synthetic oligonucleotide polymers are used during Annealing in a PCR. || The primers bind to the double stranded DNA at their complementary regions.
+@K C
+@S 1 Primers are synthetic oligonucleotides, but they anneal to the single strands obtained after denaturation, not to double stranded DNA.
+## 15 | 12:Decomposition | E U n
+@AR Decomposition process is slower if detritus is rich in lignin and cutin. || Decomposition is largely an oxygen requiring process.
+@K B
+@S 1 Both statements are true, but the need for oxygen does not explain why lignin-rich detritus decomposes slowly.
+## 16 | 4:Mendelian disorders | M U n
+@AR In Thalassemia an abnormal myoglobin chain is synthesized due to a gene defect. || α-Thalassemia is controlled by genes HBA1 and HBA2 on chromosome 16.
+@K D
+@S 1 Thalassemia affects the globin chains of haemoglobin, not myoglobin, so A is false; R is true.
+## 17 | 2:Oogenesis | M N y | Reads a graph of follicle numbers against age
+@Q The graph given below shows the number of primordial follicles per ovary in women at different ages. Study the graph and answer the questions that follow.
+(a) What is the average age of the women at the onset of menopause ?
+(b) At what age are maximum primordial follicles present in the ovary, according to the given graph ?
+@S 1 (a) About 47 years (all values within 47 ± 2 years are accepted).
+@S 1 (b) At about 6-8 years of age (any value in this range).
+@F (a) about 47 years (b) 6-8 years
+@G graph of primordial follicles per ovary (log scale) against age for premenopausal, perimenopausal and postmenopausal women
+@B 15 96,190,606,391
+@T The scheme prints "47+2" for (a), read as 47 ± 2.
+## 18 | 11:Population interactions: predation | E U n
+@Q “Cattle and goats do not browse the Calotropis plant.” Justify the statement giving reasons.
+@S 1 Calotropis produces highly poisonous cardiac glycosides.
+@S 1 This chemical defence against grazing keeps cattle and goats away from it. (authored)
+@F Calotropis defends itself with poisonous cardiac glycosides
+## 19 | 4:Mendelian inheritance | M P n
+@Q By using Punnett square depict the genotypes and phenotypes of test crosses (where green pod colour (G) is dominant over yellow pod colour (g)) in Garden pea with unknown genotype.
+@S ½ Case I, unknown is homozygous dominant: GG × gg. Punnett square rows (gametes of gg: g, g against G, G): Gg, Gg; Gg, Gg.
+@S ½ Phenotype: all pods green.
+@S ½ Case II, unknown is heterozygous: Gg × gg. Punnett square rows (g, g against G, g): Gg, gg; Gg, gg.
+@S ½ Phenotype: 50% green and 50% yellow pods.
+@F GG × gg: all green; Gg × gg: 1 green : 1 yellow
+@X Punnett squares of the two test crosses GG × gg and Gg × gg (NCERT Class 12 Biology, Ch 4).
+## 20 | 8:Microbes as bio-control | M U n
+@Q (i) Give an example of a genus of virus used as narrow spectrum insecticidal biocontrol agent.
+(ii) How does its use serve as an aid in overall integrated pest management programme ?
+@S 1 (i) Nucleopolyhedrovirus.
+@S ½ (ii) It is species-specific, with no negative impact on plants, mammals, birds, fish or non-target insects.
+@S ½ (ii) Beneficial insects are conserved, which is useful in ecologically sensitive areas.
+@F Nucleopolyhedrovirus; species-specific so it conserves beneficial insects
+## 20B | 7:Cancer | M U n
+@Q Why a malignant tumour considered to be more damaging than a benign tumour ? Explain.
+@S 1 Malignant tumour cells grow very rapidly, invading and damaging the surrounding normal tissues and starving them of nutrients.
+@S 1 They show metastasis: they spread through the body to other parts and form new tumours there.
+@F Malignant tumours invade, starve normal cells and metastasise
+## 21 | 9:Polymerase chain reaction | E R n
+@Q (a) Write the scientific name of the source organism of the themostable DNA polymerase used in PCR.
+(b) State the advantage of using Thermostable DNA polymerase.
+@S 1 (a) Thermus aquaticus.
+@S 1 (b) It remains active at the high temperature used to denature DNA, so it need not be added again in every cycle.
+@F Thermus aquaticus; stays active through denaturation
+## 22 | 3:Birth control | E U n
+@Q Name and explain a surgical contraceptive method that can be adopted by the male partner of a couple.
+@S 1 Vasectomy.
+@S 1 A small part of the vas deferens is removed or tied up through a small incision on the scrotum.
+@S 1 This blocks the transport of sperms, preventing conception.
+@F Vasectomy: the vas deferens is cut or tied so sperms are not transported
+## 23 | 5:Genome, Human | M R n
+@Q Human Genome Project (HGP) was a mega project launched in the year 1990 with some important goals.
+(a) Enlist any four prime goals of HGP.
+(b) Name any one common non-human animal model organism which has also been sequenced thereafter.
+@S ½ (a) Identify all the approximately 20,000-25,000 genes in human DNA.
+@S ½ (a) Determine the sequences of the 3 billion chemical base pairs of human DNA.
+@S ½ (a) Store this information in databases.
+@S ½ (a) Improve tools for data analysis (also accepted: transfer technologies to other sectors; address the ethical, legal and social issues).
+@S 1 (b) Caenorhabditis elegans (or Drosophila).
+@F Genes, sequence, databases, analysis tools; Caenorhabditis elegans
+## 24 | 6:Mechanism of evolution | M U n
+@Q Industrial melanism in England after 1850 is an excellent example of Natural selection. Explain how ?
+@S ½ Before industrialisation, thick growth of almost white lichens covered the tree trunks.
+@S ½ White winged moths were camouflaged against them, survived and increased.
+@S ½ Dark winged moths were picked out by predators and decreased.
+@S ½ After industrialisation the trunks became dark with smoke and soot, and lichens were lost.
+@S ½ Dark winged moths were now camouflaged, survived and increased.
+@S ½ White winged moths were picked out by predators and decreased, showing natural selection.
+@F Predators removed the conspicuous form, so the camouflaged form increased before and after industrialisation
+## 25 | 1:Pollen-pistil interaction | M U n
+@Q One of the major approaches of crop improvement programme is Artificial Hybridisation. Explain the steps involved in making sure that only the desired pollen grain pollinate the stigma of a bisexual flower by a plant breeder.
+@S 1 Emasculation: removal of the anthers from the flower bud before they dehisce.
+@S 1 Bagging: covering the emasculated flower with a bag of suitable size to prevent contamination of the stigma with unwanted pollen.
+@S 1 Dusting the desired pollen on the mature stigma and re-bagging the flower.
+@F Emasculation, bagging, dusting of desired pollen and re-bagging
+## 26 | 7:Pathogens and parasites | M U n
+@Q “Plasmodium protozoan needs both a mosquito and a human host for its continuity.” Explain.
+@S ½ Sporozoites, the infective form, enter human blood through the bite of the female Anopheles.
+@S ½ They multiply asexually in the liver cells.
+@S ½ They multiply asexually in red blood cells and form gametocytes there.
+@S ½ The female Anopheles takes up the gametocytes with its blood meal.
+@S ½ Fertilisation and further development take place in the mosquito’s gut.
+@S ½ Sporozoites are formed and stored in its salivary glands, so both hosts are needed.
+@F Asexual phase in humans, sexual phase in the mosquito
+@X Life cycle of Plasmodium (NCERT Class 12 Biology, Ch 7 Human Health and Disease).
+## 26B | 7:Pathogens and parasites | E U n
+@Q We all must work towards maintaining good health because ‘health is wealth’. Enlist any six ways of achieving good health.
+@S ½ Balanced diet.
+@S ½ Personal hygiene.
+@S ½ Regular exercise or yoga.
+@S ½ Vaccination.
+@S ½ Proper disposal of waste and control of vectors.
+@S ½ Maintenance of hygienic food and water.
+@F Balanced diet, hygiene, exercise, vaccination, waste disposal and vector control, clean food and water
+## 27 | 10:Genetically modified organisms | M U n
+@Q On spraying Bacillus thuringiensis on an infected cotton crop field the pests are killed by the toxin, however the toxin although produced by the bacteria does not affect it. Explain giving reason.
+@S ½ In the bacterium the toxin is produced as an inactive protoxin.
+@S ½ The insect ingests it.
+@S ½ The alkaline pH of the insect gut solubilises it and converts it into the active toxin.
+@S ½ The toxin binds to the epithelial cells of the midgut.
+@S ½ It creates pores in them.
+@S ½ The cells swell and lyse, causing the death of the insect.
+@F The toxin is an inactive protoxin in the bacterium and is activated only in the alkaline insect gut
+## 28 | 13:Importance of biodiversity | M U n
+@Q “Biodiversity plays a major role in many ecosystem services that nature provides.”
+(a) Describe any two broadly utilatarian arguments to justify the given statement.
+(b) State one ethical reason of conserving biodiversity.
+@S 1 (a) Oxygen is produced by photosynthesis in biodiverse ecosystems.
+@S 1 (a) Pollinators provide pollination, without which plants give no fruits or seeds (other accepted services: control of floods and droughts, nutrient cycling, fertile soil, aesthetic pleasure).
+@S 1 (b) Every species has an intrinsic value and it is our moral duty to care for it and pass on our biological legacy in good order to future generations.
+@F Oxygen and pollination; intrinsic value of every species
+## 29 | 7:Basic concepts of immunology | M N y | Reads a graph of the course of an infection
+@Q When a microorganism invades a host, a definite sequence of events usually occur leading to infection and disease, causing suffering to the host. This process is called pathogenesis. Once a microorganism overcomes the defense system of the host, development of the disease follows a certain sequence of events as shown in the graph. Study the graph given below for the sequence of events leading to appearance of a disease and answer the questions that follow :
+(a) In which period, according to the graph there are maximum chances of a person transmitting a disease / infection and why ?
+(b) Study the graph and write what is an incubation period. Name a sexually transmitted disease that can be easily transmitted during this period. Name the specific type of lymphocytes that are attacked by the pathogen of this disease.
+OR
+(b) Draw a schematic labelled diagram of an antibody.
+(c) In which period, the number of immune cells forming antibodies will be the highest in a person suffering from pneumonia ? Name the immune cells that produce antibodies.
+@S ½ (a) Incubation period (the scheme also accepts period of illness).
+@S ½ (a) There are no symptoms, so the infected person takes no precautions (for period of illness: the number of microorganisms is high).
+@S 1 (b) The incubation period is the time between infection and the appearance of symptoms. OR (b) Diagram: antibody with two heavy chains and two light chains.
+@S ½ (b) AIDS. OR Labels: antigen binding sites.
+@S ½ (b) T-lymphocytes (helper T cells). OR Labels: disulphide bonds.
+@S ½ (c) Period of illness.
+@S ½ (c) B-lymphocytes (B cells).
+@F Incubation period; time from infection to symptoms, AIDS, T-lymphocytes (or antibody diagram); period of illness, B-lymphocytes
+@G graph of number of microorganisms against time showing incubation period, period of illness and period of decline
+@B 19 186,470,501,686
+@X Structure of an antibody molecule (NCERT Class 12 Biology, Ch 7): two heavy chains, two light chains, disulphide bonds, antigen binding sites, N and C ends.
+## 30 | 4:Chromosomal disorders | M U y | Passage on aneuploidy with applied questions
+@Q The chromosome number is fixed for all normal organisms leading to species specification whereas any abnormality in the chromosome number of an organism results into abnormal individuals. For example, in humans 46 is the fixed number of chromosomes both in male and female. In male it is ‘44 + XY’ and in female it is ‘44 + XX’. Thus the human male is heterogametic, in other words produces two different types of gametes one with ‘22 + X’ chromosomes and the other with ‘22 + Y’ chromosomes respectively. Human female, on the other hand is homogametic i.e. produces only one type of gamete with ‘22 + X’ chromosomes only.
+Sometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate called nondisjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilisation such gametes develop into abnormal individuals.
+(a) State what is aneuploidy.
+(b) If during spermatogenesis, the chromatids of sex chromosomes fail to segregate during meiosis, write only the different types of gametes with altered chromosome number that could possibly be produced.
+(c) A normal human sperm (22 + Y) fertilises an ovum with karyotype ‘22 + XX’. Name the disorder the offspring thus produced would suffer from and write any two symptoms of the disorder.
+OR
+(c) Name a best known and most common autosomal aneuploid abnormality in human and write any two symptoms.
+@S 1 (a) Aneuploidy is the gain or loss of chromosome(s) due to failure of segregation of chromatids during cell division.
+@S ½ (b) 22 + XY.
+@S ½ (b) 22 + 0.
+@S 1 (c) Klinefelter’s syndrome. OR Down’s syndrome.
+@S ½ (c) Gynaecomastia (some feminine development). OR Short stature with a small round head.
+@S ½ (c) Sterility. OR Furrowed tongue with partially open mouth (or broad palm with palm crease, mental retardation).
+@F Aneuploidy: gain or loss of chromosomes; 22 + XY and 22 + 0; Klinefelter’s (or Down’s) syndrome
+## 31 | 1:Development of male and female gametophytes | M U n
+@Q (i) Explain the monosporic development of embryo sac in the ovule of an angiosperm.
+(ii) Draw a diagram of the mature embryo sac of an angiospermic ovule and label any four parts in it.
+@S ½ (i) The diploid megaspore mother cell undergoes meiosis.
+@S ½ (i) A tetrad of four haploid megaspores is formed.
+@S ½ (i) Three degenerate and one remains functional.
+@S ½ (i) Its nucleus divides by mitosis three times as free nuclear divisions, giving the 8-nucleate stage.
+@S ½ (i) Cell walls are then laid down.
+@S ½ (i) The mature embryo sac is 7-celled and 8-nucleate.
+@S 2 (ii) Diagram: mature embryo sac, any four labels of antipodals, polar nuclei, central cell, egg, synergids, chalazal end, micropylar end (½ each).
+@F Meiosis, one functional megaspore, three free nuclear mitoses, 7-celled 8-nucleate embryo sac
+@X Mature embryo sac (NCERT Class 12 Biology, Ch 1): antipodals at the chalazal end, central cell with two polar nuclei, egg and synergids at the micropylar end.
+## 31B | 2:Pregnancy and placenta | M U n
+@Q (i) Explain the formation of placenta after the implantation in a human female.
+(ii) Draw a diagram showing human foetus within the uterus and label any four parts in it.
+@S 1 (i) After implantation, finger-like projections, the chorionic villi, appear on the trophoblast.
+@S 1 (i) The villi are surrounded by uterine tissue and maternal blood.
+@S 1 (i) The villi and uterine tissue interdigitate to form the placenta, a structural and functional unit between the embryo and the mother.
+@S 2 (ii) Diagram: foetus within the uterus, any four labels of placental villi, cavity of uterus, umbilical cord with its vessels, yolk sac, embryo, plug of mucus in cervix (½ each).
+@F Chorionic villi interdigitate with uterine tissue to form the placenta
+@X The human foetus within the uterus (NCERT Class 12 Biology, Ch 2): placental villi, cavity of uterus, umbilical cord, yolk sac, embryo, plug of mucus in cervix.
+## 32 | 5:DNA fingerprinting | M U n
+@Q Name and describe the steps involved in the technique widely used in forensics that serves as the basis of paternity testing in case of disputes.
+@S 1 The technique is DNA fingerprinting.
+@S ½ Isolation of DNA.
+@S ½ Digestion of the DNA by restriction endonucleases.
+@S 1 Separation of the DNA fragments by electrophoresis.
+@S ½ Transfer (blotting) of the separated fragments to a synthetic membrane such as nitrocellulose or nylon.
+@S 1 Hybridisation using a labelled VNTR probe.
+@S ½ Detection of the hybridised fragments by autoradiography.
+@F DNA fingerprinting: isolation, digestion, electrophoresis, blotting, VNTR hybridisation, autoradiography
+## 32B | 4:Incomplete dominance | M P y | Explains an intermediate phenotype with a worked cross
+@Q It is sometimes observed that the F₁ progeny has a phenotype that does not resemble either of the two parents and has intermediate phenotype. Explain by taking a suitable example and working out the cross upto F₂ progeny.
+@S ½ This is incomplete dominance.
+@S ½ Example: flower colour in snapdragon (dog flower, Antirrhinum).
+@S ½ Parents: RR (red) × rr (white).
+@S ½ F₁: all Rr, pink.
+@S ½ F₁ selfed: Rr × Rr, gametes R and r from each.
+@S ½ Punnett square rows: R → RR (red), Rr (pink); r → Rr (pink), rr (white).
+@S 1 F₂ phenotype ratio: red : pink : white = 1 : 2 : 1.
+@S 1 F₂ genotype ratio: RR : Rr : rr = 1 : 2 : 1.
+@F Incomplete dominance in snapdragon; F₂ red : pink : white = 1 : 2 : 1
+@X Monohybrid cross in the snapdragon showing incomplete dominance (NCERT Class 12 Biology, Ch 4).
+@T The scheme’s Punnett square prints the rr cell as "Rr / White"; it is rr.
+## 33 | 9:Obtaining the foreign gene | M U y | Paragraph-based questions on bioreactors
+@Q Bioreactors are the containment vehicles of any biotechnology-based production process. For large scale production and for economic reasons the final success of biotechnological process depends on the efficiency of the bioreactor.
+Answer the following questions w.r.t. the given paragraph :
+(i) List the operational guidelines that must be adhered to so as to achieve optimisation of the bioreactor system. Enlist any four.
+(ii) Mention the phase of the growth we refer to in the statement “Optimisation of growth and metabolic activity of the cells”.
+(iii) Is the biological product formed in the bioreactor suitable for the intended use immediate ? Give reason in support of your answer.
+@S ½ (i) Optimum temperature.
+@S ½ (i) Optimum pH.
+@S ½ (i) Substrate.
+@S ½ (i) Salts, vitamins or oxygen.
+@S 1 (ii) Log (exponential) phase.
+@S 1 (iii) No.
+@S 1 (iii) It needs downstream processing: separation and purification, formulation with suitable preservatives, quality control and clinical trials.
+@F Temperature, pH, substrate, oxygen; log phase; no, it needs downstream processing
+## 33B | 9:Restriction enzymes | M U n
+@Q (i) ‘EcoRI’ has played very significant role in r-DNA technology.
+(I) Explain the convention for naming EcoRI.
+(II) Write the recognition site and the cleavage sites of this restriction endonuclease.
+(ii) What are the protruding and hanging stretches of DNA produced by these restriction enzymes called ? Describe their role in formation of r-DNA.
+@S ½ (i)(I) E: the genus, Escherichia.
+@S ½ (i)(I) co: the species, coli.
+@S ½ (i)(I) R: the strain (RY13).
+@S ½ (i)(I) I: the order in which the enzyme was isolated from that strain.
+@S ½ (i)(II) Recognition site: 5′ GAATTC 3′ paired with 3′ CTTAAG 5′.
+@S ½ (i)(II) Cleavage between G and A on each strand.
+@S 1 (ii) Sticky ends.
+@S ½ (ii) They form hydrogen bonds with their complementary cut counterparts.
+@S ½ (ii) This stickiness helps DNA ligase join them into recombinant DNA.
+@F Named from genus, species, strain and order; cut between G and A; sticky ends that base-pair and are ligated

@@ -1,0 +1,355 @@
+## 1 | 7:Pathogens and parasites | E U n
+@Q Diseases like pneumonia and common cold are caused by pathogens. Choose the option that correctly indicates the difference between Pneumonia and Common cold :
+@O Pneumonia is a communicable disease, whereas Common cold is a non-communicable disease. ;; Pneumonia is caused by a virus, while the Common cold is caused by bacteria. ;; Pneumonia pathogen infects alveoli of the lungs, whereas Common cold affects nose and respiratory passage but not the lungs. ;; Pneumonia cannot be prevented by vaccine, whereas Common cold can be prevented by vaccine.
+@K C
+@S 1 Pneumonia bacteria infect the alveoli; the cold virus infects the nose and respiratory passage but not the lungs.
+## 2 | 1:Flower structure | M U y | Identifies parts of an ovule from a diagram
+@Q Identify the various parts, ‘a’, ‘b’ and ‘c’, in the given diagram of ovule :
+@O a – Embryo sac, b – Inner integuments, c – Outer integuments ;; a – Inner integuments, b – Nucellus, c – Chalazal end ;; a – Hilum, b – Funicle, c – Embryo sac ;; a – Mycropylar end, b – Hilum, c – Inner integuments
+@K C
+@S 1 a is the hilum, b the funicle and c the embryo sac.
+@G diagram of an ovule with parts labelled a, b and c
+@B 5 157,32,502,240
+## 3 | 2:Pregnancy and placenta | M U n
+@Q Which of the following statements are true in respect of chorionic villi in humans ?
+(i) It appears after implantation of human embryo in the uterus.
+(ii) It becomes interdigitated with cervical tissue of female reproductive tract.
+(iii) It increases the surface area for exchange of materials.
+(iv) It develops from the inner cell mass of blastocyst.
+@O (i) and (ii) ;; (ii) and (iii) ;; (i) and (iv) ;; (i) and (iii)
+@K D
+@S 1 Chorionic villi form on the trophoblast after implantation and increase the surface for exchange; they interdigitate with uterine, not cervical, tissue.
+## 4 | 4:Mendelian disorders | M P y | Infers the mode of inheritance from a family
+@Q A man with a certain disease marries a normal woman. They have four children (three daughters and one son). All the daughters suffer from their father’s disease but the son is not affected. Which of the following mode of inheritance do you suggest for this disease ?
+@O Autosome Linked Recessive ;; Sex-linked Dominant ;; Autosome Linked Dominant ;; Sex-linked Recessive
+@K B
+@S 1 Every daughter gets the father’s X and is affected, while the son gets his Y and is normal: X-linked dominant.
+## 5 | 6:Human evolution | E R n
+@Q The chronological order of evolution of modern man from man-like primates is given below.
+Choose the option that indicates the evolution of man in correct order from early to recent times :
+@O Australopithecines → Ramapithecus → Homo habilis → Homo erectus → Homo sapiens ;; Ramapithecus → Australopithecines → Homo habilis → Homo erectus → Homo sapiens ;; Ramapithecus → Homo habilis → Australopithecines → Homo erectus → Homo sapiens ;; Australopithecines → Homo habilis → Homo sapiens → Ramapithecus → Homo erectus
+@K B
+@S 1 The order is Ramapithecus, Australopithecines, Homo habilis, Homo erectus, Homo sapiens.
+## 6 | 4:Mendelian inheritance | E P n
+@Q What would be the genotype of parents if the F₁ offspring have the phenotypes in 1 : 1 proportion ?
+@O Aa × Aa ;; AA × AA ;; Aa × AA ;; Aa × aa
+@K D
+@S 1 Aa × aa gives Aa and aa in the ratio 1 : 1, two phenotypes.
+## 7 | 9:Separation and isolation of DNA | E U y | Reads a photograph of DNA spooling
+@Q Identify the material that helps in the precipitation of purified DNA during the process of isolation of DNA as shown in the given diagram.
+@O Protease ;; Lysozyme ;; Cellulase ;; Chilled ethanol
+@K D
+@S 1 Adding chilled ethanol precipitates the purified DNA, which is spooled out.
+@G photograph of a tube with a hook lifting threads labelled Precipitated DNA
+@B 7 144,135,544,335
+## 8 | 4:Sex determination | M U n
+@Q Which of the following animals exhibit male heterogamety ?
+(i) Fruit fly
+(ii) Fowl
+(iii) Human
+(iv) Honey bee
+@O (i) and (iii) ;; (ii) and (iv) ;; (ii) and (iii) ;; (i) and (iv)
+@K A
+@S 1 Males of fruit fly and human make two kinds of gametes (X and Y); fowl has female heterogamety and drones are haploid.
+## 9 | 5:Genetic code | M P y | Predicts the effect of a point mutation
+@Q What would happen if in a gene encoding a polypeptide of 51 amino acids, codon present at 32 position (UAU) is mutated to UGA ?
+Select the option that indicates the polypeptide with correct number of amino acids formed after mutation.
+@O A polypeptide of 50 amino acids will be formed. ;; A polypeptide of 32 amino acids will be formed. ;; Two polypeptides of 20 and 31 amino acids will be formed. ;; A polypeptide of 31 amino acids will be formed.
+@K D
+@S 1 UGA is a stop codon, so translation ends after the 31st amino acid.
+## 10 | 3:Infertility | M U n
+@Q Given below is Column A with a list of certain Assisted Reproductive Technologies (ART), and Column B, with the procedures followed during ART :
+Column A (ART) | Column B (Procedures)
+a. GIFT | i. Transfer of ovum from a donor into the fallopian tube of another female
+b. ICSI | ii. Transfer of semen from the donor into the vagina of female
+c. ZIFT | iii. Injecting sperms directly into the ovum
+d. IUI | iv. Transfer of early embryos into the fallopian tube
+Select the correct match :
+@O a-i, b-ii, c-iii, d-iv ;; a-iv, b-i, c-ii, d-iii ;; a-iv, b-iii, c-i, d-ii ;; a-i, b-iii, c-iv, d-ii
+@K D
+@S 1 GIFT: ovum transfer; ICSI: sperm injected into the ovum; ZIFT: early embryo transfer; IUI: semen introduced into the female tract.
+## 11 | 9:Polymerase chain reaction | E R n
+@Q What is the process of binding a primer to the denatured strand called ?
+@O Denaturation ;; Annealing ;; Renaturation ;; Polymerisation
+@K B
+@S 1 Binding of primers to the single strands is annealing.
+@G schematic of two separated DNA strands each with a primer, labelled Primers adhere to DNA strands
+@B 9 140,512,570,620
+## 12 | 10:Genetically modified organisms | E R n
+@Q Golden rice is a promising transgenic crop. When released for cultivation, it will help in :
+@O Producing a petrol-like fuel from rice ;; Enrichment of Vitamin A ;; Pest resistance ;; Herbicide tolerance
+@K B
+@S 1 Golden rice is enriched with vitamin A.
+## 13 | 9:Obtaining the foreign gene | E U n
+@AR In bioreactors, raw materials are biologically converted into desired products. || In bioreactors, optimum growth conditions for microbes such as temperature, pH, substrate, salts, etc. are available.
+@K A
+@S 1 Both are true: the optimum conditions in the bioreactor are what let the microbes convert raw materials into products.
+## 14 | 1:Pollen-pistil interaction | E U n
+@AR All the events starting from pollen landing on stigma till pollen tube entering the ovule are included in pollen-pistil interaction. || Pollen-pistil interaction ensures that only suitable pollens germinate on the stigma.
+@K A
+@S 1 Both statements are true; the key treats R as the explanation of A.
+@P key-doubtful
+@T R states a function of the interaction and hardly explains which events are included in it; (B) is arguable. Official key (A) kept.
+## 15 | 5:Search for genetic material | E U n
+@AR DNA chemically is less reactive and structurally more stable when compared to RNA. || DNA has 2′– OH group present at every nucleotide, which makes it more stable than RNA.
+@K C
+@S 1 The reactive 2′-OH group is in RNA, not DNA, so R is false.
+## 16 | 11:Population interactions: competition | E U n
+@AR Competition is a type of interspecific interaction between two or more species when the resources necessary for them are limited and adversely affect them. || Special adaptation may allow the competing species to coexist in the same geographical area.
+@K B
+@S 1 Both are true, but coexistence does not explain the definition of competition.
+## 17 | 1:Double fertilisation | M P y | Calculates the number of meiotic divisions needed
+@Q How many meiotic divisions will a wheat plant undergo in order to produce 100 zygotes /100 grains ? Calculate and give explanation.
+@S ½ 100 zygotes need 100 eggs; each megaspore mother cell undergoes one meiosis and gives one functional megaspore, so 100 meiotic divisions.
+@S ½ 100 pollen grains are needed; each microspore mother cell gives 4 by one meiosis, so 25 meiotic divisions.
+@S 1 Total = 100 + 25 = 125 meiotic divisions.
+@F 125 meiotic divisions
+## 17B | 1:Development of male and female gametophytes | E P y | Calculates pollen grains and ovules
+@Q How many pollen grains and ovules are likely to be formed in the anther and the ovary of an angiosperm bearing 35 microspore mother cells and 35 megaspore mother cells respectively ?
+@S 1 Pollen grains: 35 × 4 = 140.
+@S 1 Ovules: 35 (one megaspore mother cell per ovule, monosporic development).
+@F 140 pollen grains and 35 ovules
+## 18 | 1:Development of seed and formation of fruit | M U y | Labels a transverse section of an apple
+@Q Given below is a transverse sectional view of an apple. Label the following parts (i) and (ii) and write down their functions.
+@S ½ (i) Endocarp.
+@S ½ (ii) Thalamus.
+@S ½ Endocarp protects the seeds.
+@S ½ Thalamus forms the edible part of the fruit.
+@F (i) endocarp, protects seed; (ii) thalamus, edible part
+@G transverse section of an apple with two parts labelled (i) and (ii)
+@B 13 244,92,444,264
+## 19 | 4:Multiple alleles | M P y | Resolves a disputed parentage with a cross
+@Q A couple believed that hospital authorities have exchanged babies and they have been given another baby by them. The wife is blood group ‘A’, her husband is blood group ‘B’ and the child is blood group ‘O’.
+(i) Could the baby be theirs ?
+(ii) Justify your answer with the help of a cross.
+@S ½ (i) Yes.
+@S 1 (ii) The husband can be Iᴮi and the wife Iᴬi.
+@S ½ (ii) Cross Iᴮi × Iᴬi: gametes Iᴮ, i and Iᴬ, i; Punnett square rows Iᴮ → IᴬIᴮ (AB), Iᴮi (B); i → Iᴬi (A), ii (O). So a group O child is possible.
+@F Yes: Iᴬi × Iᴮi can give an ii (group O) child
+## 19B | 5:Gene expression | M U y | Reads a diagram of the lac operon
+@Q Observe the diagram given below and answer the following questions.
+(i) Name the molecule ‘X’ synthesized by ‘i’ gene.
+(ii) Which one of the structural genes codes for β-galactosidase ?
+(iii) When will the transcription of this gene stop ?
+@S ½ (i) X is the repressor.
+@S ½ (ii) The z gene.
+@S 1 (iii) In the absence of lactose (the inducer).
+@F Repressor; z gene; stops when lactose is absent
+@G schematic of an operon i p o z y a with mRNA, a molecule ‘X’, an inducer and enzymes
+@B 13 166,584,648,732
+## 20 | 9:Genetic engineering | M U y | Interprets a gel electrophoresis illustration
+@Q Given below is the diagram representing the observation made for separating DNA fragments by gel electrophoresis. Observe the illustration and answer the questions that follow :
+(a) DNA fragments move in the direction A→B. Explain.
+(b) Name the matrix used and its role in gel electrophoresis.
+(c) Mention how the separated fragments can be visualized for further technical use.
+@S ½ (a) DNA is negatively charged, so from the A end it moves towards the positive electrode (anode) at B.
+@S ½ (b) The matrix is agarose gel.
+@S ½ (b) Its sieving effect separates the fragments according to size.
+@S ½ (c) Stain with ethidium bromide and view under UV radiation.
+@F Negative DNA moves to the anode; agarose sieves by size; ethidium bromide with UV
+@G gel slab with wells, lanes 1 to 4 holding DNA bands, ends marked A and B and an arrow from A to B
+@B 15 85,58,575,298
+@T The paper prints 1, ½ and ½ for (a), (b), (c); the scheme pays ½, 1 and ½, which is followed.
+## 21 | 12:Ecological pyramids | M U y | Builds a pyramid for a given situation
+@Q (i) Draw a pyramid of numbers where a large number of insects are feeding on the leaves of a tree. What is the shape of this pyramid ?
+(ii) Will the pyramid of energy also be of the same shape in this situation ? Give reason for your response.
+@S ½ (i) Diagram: pyramid of numbers with a narrow tree (producer) bar below a broad insect bar.
+@S ½ (i) Its shape is inverted.
+@S ½ (ii) No, the pyramid of energy is always upright.
+@S ½ (ii) Some energy is always lost as heat on moving from one trophic level to the next.
+@F Inverted pyramid of numbers; energy pyramid is upright because energy is lost at each step
+@X Inverted pyramid of numbers (NCERT Class 12 Biology, Ch 12 Ecosystem): tree at the base, many insects above it.
+## 21B | 13:Patterns of biodiversity | M U y | Reads a pie chart of vertebrate taxa
+@Q (i) What could be the reason for the fast rate of decomposition in the tropics ?
+(ii) Identify ‘x’ and ‘y’ in the figure given below representing proportionate number of major vertebrate taxa.
+@S 1 (i) A warm and moist environment favours decomposition.
+@S ½ (ii) x: mammals.
+@S ½ (ii) y: amphibians.
+@F Warm, moist conditions; x mammals, y amphibians
+@G pie chart of vertebrate taxa with sectors Fishes, Birds, Reptiles and two unnamed sectors (x) and (y)
+@B 15 220,668,440,878
+## 22 | 3:Birth control | E U n
+@Q A woman has certain queries as listed below, before starting with contraceptive pills. Answer them.
+(a) What do contraceptive pills contain ? Why are they considered as contraceptives ?
+(b) What schedule should be followed for taking these pills ?
+@S 1 (a) They contain a progestogen or a progestogen-estrogen combination.
+@S 1 (a) They inhibit ovulation and implantation and alter cervical mucus to stop or slow the entry of sperms, preventing pregnancy.
+@S 1 (b) Daily for 21 days starting within the first five days of the menstrual cycle, repeated after a gap of 7 days (Saheli is taken once a week).
+@F Progestogen (with estrogen); block ovulation, implantation and sperm entry; 21 days with a 7-day gap
+## 23 | 7:Vaccines | M N y | Interprets a graph of antibody response
+@Q The graph given below indicates the administration of the first (L) and second dose (M) of a vaccine. The corresponding response of the body is indicated by X and Y. Interpret the graph and explain the reason for such a response shown by the body.
+@S 1 X: the first dose (L) gives a low primary response, as the immune system meets the antigen for the first time.
+@S 1 Y: the second dose (M) of the same antigen gives a much stronger secondary response.
+@S 1 Memory cells formed at the first encounter make the secondary response faster and stronger.
+@F Weak primary and strong secondary response because of memory cells
+@G graph of antibody concentration against time with two doses L and M and peaks X and Y
+@B 17 135,292,527,496
+## 24 | 5:DNA replication | M U n
+@Q Draw a labelled schematic sketch of replication fork of DNA. Explain the role of any two enzymes involved in DNA replication.
+@S 1 Diagram: replication fork with template strands, continuous and discontinuous synthesis, newly synthesised strands and 5′, 3′ polarity (any two correct labels).
+@S ½ DNA dependent DNA polymerase.
+@S ½ It polymerises deoxyribonucleotides.
+@S ½ DNA ligase.
+@S ½ It joins the discontinuously synthesised fragments.
+@F Fork with continuous and discontinuous strands; DNA polymerase polymerises, ligase joins fragments
+@X Replicating fork (NCERT Class 12 Biology, Ch 5): template DNA 5′ and 3′ ends, continuous synthesis, discontinuous synthesis, newly synthesised strands.
+## 25 | 9:Cloning vectors | M U n
+@Q A vector is genetically engineered with three features which facilitate gene-cloning within the host cell. List the three features and explain each one of them.
+@S ½ Origin of replication (ori).
+@S ½ It is where replication starts; any DNA linked to it replicates in the host, and it decides the copy number.
+@S ½ Selectable marker.
+@S ½ It helps eliminate non-transformants and selectively permits the growth of transformants.
+@S ½ Cloning (recognition) sites.
+@S ½ Few, preferably single, restriction sites are used to link the foreign DNA, often within an antibiotic resistance gene.
+@F ori, selectable marker, cloning sites
+## 26 | 7:Adolescence, drug | M U n
+@Q (a) Why do sportspersons often fall victim to coccaine addiction ? Name the plant from which this drug is derived. Also write down the mode of action of this drug.
+(b) Name one drug and its harmful effect obtained from latex of Poppy plant.
+@S 1 (a) Cocaine strongly stimulates the central nervous system, giving euphoria and increased energy, so sportspersons misuse it.
+@S ½ (a) Plant: Erythroxylum coca.
+@S ½ (a) It interferes with the transport of the neurotransmitter dopamine.
+@S ½ (b) Morphine.
+@S ½ (b) It is a depressant and slows down body functions.
+@F Stimulant giving euphoria; Erythroxylum coca; blocks dopamine transport; morphine, depressant
+## 27 | 11:Population interactions: mutualism | M U n
+@Q (a) How does the Mediterranean orchid ‘Ophyrs’ ensure its pollination by bees without offering any floral rewards ?
+(b) Name the type of interaction seen in each of following examples :
+(i) Ascaris worms living in the intestine of humans.
+(ii) Clown fish living amongst the tentacles of sea anemone.
+@S ½ (a) Ophrys uses sexual deceit.
+@S ½ (a) One petal resembles a female bee in size, colour and markings.
+@S ½ (a) The male bee pseudocopulates with it and gets dusted with pollen.
+@S ½ (a) When it pseudocopulates with another flower, it transfers the pollen.
+@S ½ (b)(i) Parasitism.
+@S ½ (b)(ii) Commensalism.
+@F Sexual deceit and pseudocopulation; (i) parasitism (ii) commensalism
+## 28 | 10:Genetically modified organisms | M U n
+@Q Biotechnology has helped farmers to get pest-resistant cotton crops. Explain the technique adopted along with its mode of action.
+@S ½ The genes for Bt toxin (cryIAc and cryIIAb) are isolated from the bacterium Bacillus thuringiensis.
+@S ½ They are put into cotton plants using a vector (Agrobacterium tumefaciens).
+@S ½ The gene codes for an insecticidal crystal protein in inactive protoxin form, which the insect ingests with plant parts.
+@S ½ The alkaline pH of the insect gut converts it into the active toxin.
+@S ½ The toxin binds to the surface of midgut epithelial cells and creates pores.
+@S ½ The cells swell and lyse, and the insect dies.
+@F cry genes transferred into cotton; protoxin activated in the alkaline gut, lyses midgut cells
+## 29 | 4:Chromosomal disorders | M U y | Passage on aneuploidy with applied questions
+@Q Read the following passage and answer the questions that follow.
+The chromosome number is fixed for all normal organisms leading to species specification, whereas any abnormality in the chromosome number of an organism results into abnormal individuals. Sometimes an error may occur during meiosis of cell cycle, where the sister chromatids fail to segregate, called non-disjunction, leading to the production of abnormal gametes with altered chromosome number. On fertilization, such gametes develop into abnormal individuals.
+(a) State what is aneuploidy.
+(b) A normal human sperm (22 + Y) fertilizes an ovum with karyotype (22 + XX). Name the disorder of the offspring thus produced and write any two symptoms of the disorder.
+(c) (i) What is meant by trisomy ? Mention the chromosome number that shows trisomy in Down’s syndrome.
+OR
+(c) (ii) Write any two symptoms of Down’s syndrome.
+@S 1 (a) Gain or loss of chromosome(s) due to failure of segregation of chromatids during cell division.
+@S 1 (b) Klinefelter’s syndrome.
+@S ½ (b) Overall masculine development with some feminine development (gynaecomastia).
+@S ½ (b) Sterility (tall stature is also accepted).
+@S ½ (c) (i) Trisomy: presence of an additional copy of a chromosome. OR (ii) Short stature with a small round head.
+@S ½ (c) (i) Chromosome number 21. OR (ii) Furrowed tongue and partially open mouth (or broad palm with a crease, retarded mental development).
+@F Aneuploidy; Klinefelter’s syndrome with gynaecomastia and sterility; trisomy of chromosome 21 (or two Down’s symptoms)
+## 30 | 13:Patterns of biodiversity | M N y | Passage and graph on latitudinal gradient
+@Q Biodiversity shows latitudinal and altitudinal gradients. There is little biodiversity at poles. It increases in temperate areas but reaches the maximum in tropics (latitudinal range of 23·5° N to 23·5° S). It is because the tropical rainforests have favourable environmental conditions not only for speciation, but also for supporting both variety and number of organisms. Harsh conditions exist in temperate areas during the cold season only. Number of vascular species is 118 – 236/0·1 ha in tropical forests and 21 – 48 species/0·1 ha in temperate forests. Their number would be 0·0 – 10·0 species/0·1 ha in arctic regions. Such a correlation occurs also in case of other taxonomic groups like ants, butterflies, birds, etc.
+Based on the above information and graph, answer the following questions :
+(a) What does the graph depict ?
+(b) With the help of graph, show the species-area relationship for a wide variety of taxa in a forest. Write an equation that shows this relationship on a logarithm scale.
+(c) (i) Explain the correlation between latitudinal gradient and number of plant species.
+OR
+(c) (ii) Tropics are considered to be more stable where species continue to flourish and evolve undisturbed for millions of years. Give any two reasons.
+@S 1 (a) The number of ant species falls as northern latitude increases from 0° to 80°: the latitudinal gradient of biodiversity.
+@S 1 (b) Diagram: species richness against area, a curve that rises and levels off (rectangular hyperbola).
+@S 1 (b) log S = log C + Z log A (S species richness, A area, Z slope, C y-intercept).
+@S ½ (c) (i) Plant species are most numerous at low latitudes. OR (ii) Tropical latitudes remained undisturbed for millions of years.
+@S ½ (c) (i) Their number decreases towards the poles. OR (ii) Tropics are less seasonal and constant, with more solar energy and productivity.
+@F Latitudinal gradient; log S = log C + Z log A; species decrease from tropics to poles
+@G graph of the number of ant species against northern latitude
+@B 21 135,258,525,552
+@X Species-area relationship (NCERT Class 12 Biology, Ch 13): species richness on the y-axis, area on the x-axis, rectangular hyperbola.
+## 31 | 7:Cancer | M U n
+@Q (i) Identify the disease in which the body cells of the patient lose the property of contact inhibition. State its possible causes (any three). Also name any two methods to detect and to diagnose this disease.
+(ii) Your classmate complains of headache and cough. The doctor confirms that he is suffering from pneumonia and not common cold, on the basis of certain symptoms. List these symptoms and write any two precautions to be followed to prevent the spread of this disease.
+@S ½ (i) Cancer (malignant tumour).
+@S ½ (i) Cause: X-rays or gamma rays.
+@S ½ (i) Cause: UV rays or carcinogens in tobacco smoke.
+@S ½ (i) Cause: oncogenic viruses.
+@S ½ (i) Method: biopsy.
+@S ½ (i) Second method: radiography, CT scan or MRI (PCR or antibodies against cancer antigens also accepted).
+@S ½ (ii) Symptom: fever or chills.
+@S ½ (ii) Symptom: lips and nail tips turning blue or grey.
+@S ½ (ii) Precaution: keep away from the patient and do not share glasses or utensils.
+@S ½ (ii) Precaution: cover the nose and mouth while sneezing so that droplets do not spread.
+@F Cancer; radiation, chemicals, viruses; biopsy and imaging; fever, blue-grey nails; avoid contact, cover sneezes
+## 31B | 8:Microbes in energy | M U y | Reads a diagram of a biogas plant
+@Q Study the diagram of a typical biogas plant and answer the following questions :
+(i) Identify ‘x’ and ‘y’.
+(ii) Write three components of biogas. Name one microorganism which is involved in biogas production.
+(iii) Name two institutes which developed the technology of biogas production in India.
+@S ½ (i) x: sludge tank.
+@S ½ (i) y: gas holder.
+@S ½ (ii) Methane.
+@S ½ (ii) Carbon dioxide.
+@S ½ (ii) Hydrogen.
+@S ½ (ii) Microorganism: Methanobacterium.
+@S 1 (iii) Indian Agricultural Research Institute (IARI).
+@S 1 (iii) Khadi and Village Industries Commission (KVIC).
+@F x sludge tank, y gas holder; CH₄, CO₂, H₂; Methanobacterium; IARI and KVIC
+@G diagram of a biogas plant with Digester and Gas outlet labelled and two parts marked (x) and (y)
+@B 23 109,440,392,686
+@T The scheme expands IARI as Indian Institute of Agricultural Research; the institute is the Indian Agricultural Research Institute.
+## 32 | 6:Types of natural selection | M N y | Reads a distribution graph of moth phenotypes
+@Q (i) Natural selection operates in different ways in nature.
+(I) In England after industrialisation, the population of dark winged moths were more favoured than white winged moths. Explain.
+(II) Identify the type of natural selection depicted in the graph above.
+(ii) State Hugo de Vries’ theory of mutation. How is it different from Darwin’s theory of natural selection ?
+@S 1 (i)(I) After industrialisation tree trunks became dark with soot and smoke.
+@S 1 (i)(I) Against this background dark winged moths survived better than white ones, so their population increased.
+@S 1 (i)(II) Directional natural selection.
+@S 1 (ii) de Vries: large single-step mutations (saltation) lead to speciation.
+@S 1 (ii) Difference: Darwin held that evolution is gradual through small directional variations; mutations are sudden, random and directionless.
+@F Dark moths camouflaged on sooty trunks; directional selection; saltation versus gradual selection
+@G graph of number of individuals against phenotype with two curves, White winged moth and Dark winged moth
+@B 25 150,35,515,238
+## 32B | 5:Search for genetic material | M U n
+@Q (i) (I) Why did Hershey and Chase use ³⁵S and ³²P in their experiments ? Explain.
+(II) Write the conclusion they reached at the end of the experiment.
+(ii) Draw a clover leaf-like structure of tRNA showing the following :
+(I) Tyrosine attached to the amino acid site.
+(II) Anticodon for this amino acid in its correct site (codon for tyrosine is UAC).
+@S ½ (i)(I) Sulphur is in protein but not in DNA, so ³⁵S labels only the protein coat.
+@S ½ (i)(I) Phosphorus is in DNA but not in protein, so ³²P labels only the DNA.
+@S ½ (i)(I) Bacteria infected by ³⁵S phages did not become radioactive.
+@S ½ (i)(I) Bacteria infected by ³²P phages became radioactive.
+@S 1 (i)(II) DNA, not protein, is the genetic material.
+@S 1 (ii) Diagram: clover leaf tRNA with tyrosine attached at the 3′ amino acid acceptor end and the 5′ end shown.
+@S 1 Labels: anticodon 3′-AUG-5′ at the anticodon loop, paired with codon 5′-UAC-3′ on mRNA.
+@F Labels for protein and DNA separately; DNA is the genetic material; tRNA with Tyr and anticodon AUG
+@X Clover leaf tRNA (NCERT Class 12 Biology, Ch 5): amino acid acceptor end with Tyr, 5′ end, anticodon loop with AUG read 3′ to 5′, mRNA codon UAC.
+## 33 | 1:Development of male and female gametophytes | M U n
+@Q (i) Draw a diagram of an enlarged view of transverse section (T.S.) of one microsporangium of an angiosperm and label the following parts :
+(I) Tapetum
+(II) Middle layers
+(III) Endothecium
+(IV) Microspore mother cell
+(ii) Write the function of Tapetum.
+(iii) Explain the following giving reasons :
+(I) Pollen grains are well-preserved as fossils.
+(II) Pollen tablets are in use by people these days.
+@S 2 (i) Diagram: T.S. of a microsporangium labelled with tapetum, middle layers, endothecium and microspore mother cells (½ each).
+@S 1 (ii) Tapetum nourishes the developing pollen grains.
+@S 1 (iii)(I) The exine has sporopollenin, the most resistant organic material, which withstands high temperature, strong acids and alkalis.
+@S 1 (iii)(II) Pollen is rich in nutrients and is used as a food supplement.
+@F Labelled microsporangium; tapetum nourishes; sporopollenin preserves pollen; pollen is nutrient-rich
+@X T.S. of a young anther, enlarged view of one microsporangium (NCERT Class 12 Biology, Ch 1): endothecium, middle layers, tapetum, microspore mother cells.
+## 33B | 2:Spermatogenesis | M U n
+@Q (i) Where does spermatogenesis occur in human testes ? Describe the process of spermatogenesis up to the formation of spermatozoa.
+(ii) Trace the path of movement of spermatozoa from the testes upto the ejaculatory duct.
+@S ½ (i) It occurs in the seminiferous tubules.
+@S ½ (i) At puberty spermatogonia multiply by mitosis.
+@S ½ (i) Some grow into primary spermatocytes.
+@S ½ (i) Primary spermatocytes undergo the first meiotic division to form secondary spermatocytes.
+@S ½ (i) Secondary spermatocytes undergo the second meiotic division to form spermatids.
+@S ½ (i) Spermatids differentiate into spermatozoa (spermiogenesis).
+@S ½ (ii) Seminiferous tubules → rete testis.
+@S ½ (ii) → vasa efferentia.
+@S ½ (ii) → epididymis.
+@S ½ (ii) → vas deferens → ejaculatory duct.
+@F In seminiferous tubules: mitosis, meiosis I and II, spermiogenesis; rete testis, vasa efferentia, epididymis, vas deferens

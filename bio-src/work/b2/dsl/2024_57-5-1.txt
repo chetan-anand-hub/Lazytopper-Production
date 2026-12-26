@@ -1,0 +1,307 @@
+## 1 | 4:Pleiotropy | E R n
+@Q A single gene that controls the expression of more than one trait is said to show
+@O Multiple allelism ;; Polygenic inheritance ;; Incomplete dominance ;; Pleiotropism
+@K D
+@S 1 A single gene with multiple phenotypic effects shows pleiotropy.
+## 2 | 4:Chromosomal | M U n
+@Q A person with trisomy of 21st chromosome shows
+(i) Furrowed tongue
+(ii) Characteristic palm crease
+(iii) Rudimentary ovaries
+(iv) Gynaecomastia
+Select the correct option, from the choices given below :
+@O (ii) and (iv) ;; (i), (ii) and (iv) ;; (ii) and (iii) ;; (i) and (ii)
+@K D
+@S 1 Down's syndrome (trisomy 21) shows a furrowed tongue and a characteristic palm crease; the others belong to Turner's and Klinefelter's syndromes.
+## 3 | 3:Infertility | E U y | Identifies a technique from its diagram
+@Q Observe the schematic representation of assisted reproductive technology given below :
+Identify the most appropriate technique depicted in the above diagram.
+@O IUT ;; IUI ;; ICSI ;; ZIFT
+@K C
+@S 1 A sperm injected directly into the cytoplasm of the ovum is intracytoplasmic sperm injection (ICSI).
+@G schematic of an egg held by a holding tool while a fine needle enters it, with labels
+@B 5 104,480,492,637
+## 4 | 7:Basic concepts | E R n
+@Q Interferons are proteins secreted by
+@O RBC ;; WBC ;; Bacteria infected cell ;; Virus infected cell
+@K D
+@S 1 Virus-infected cells secrete interferons, which protect non-infected cells.
+## 5 | 8:Microbes in sewage | E R n
+@Q During biological treatment of sewage, the masses of bacteria held together by fungal filaments to form mesh like structures are called
+@O primary sludge ;; flocs ;; activated sludge ;; anaerobic sludge
+@K B
+@S 1 Flocs are masses of bacteria associated with fungal filaments to form mesh-like structures.
+## 6 | 9:Separation and isolation | E U n
+@Q Which one of the following statements is correct in the context of observing DNA separation by agarose gel electrophoresis ?
+@O DNA can be seen in visible light. ;; DNA can be seen without staining in visible light. ;; Ethidium bromide stained DNA can be seen in visible light ;; Ethidium bromide stained DNA can be seen under UV light.
+@K D
+@S 1 DNA is seen only after staining with ethidium bromide and exposure to UV light.
+## 7 | 1:Pollination | E R n
+@Q A phenomenon where a male insect mistakenly identified the patterns of a orchid flower as the female insect partner, and tries to copulate and thereby pollinates the flower is said to be :
+@O Pseudocopulation ;; Pseudopollination ;; Pseudoparthenocarpy ;; Pseudofertilisation
+@K A
+@S 1 This is pseudocopulation, as in Ophrys.
+## 8 | 1:Double fertilisation | M N y | Labels the parts of a fertilised embryo sac from a figure
+@Q Identify the correct labellings in the figure of a fertilised embryo sac of an angiosperm given below :
+@O A – zygote, B – degenerating synergids, C – degenerating antipodals, D – PEN ;; A – degenerating synergids, B – zygote, C – PEN, D – degenerating antipodals ;; A – degenerating antipodals, B – PEN, C – degenerating synergids, D – zygote ;; A – degenerating synergids, B – zygote, C – degenerating antipodals, D – PEN
+@K B
+@S 1 A: degenerating synergids; B: zygote at the micropylar end; C: primary endosperm nucleus; D: degenerating antipodals at the chalazal end.
+@G fertilised embryo sac with parts A, B, C and D marked and the primary endosperm cell (PEC) named
+@B 7 105,454,401,660
+## 9 | 4:Mendelian disorders | M N y | Reads a pedigree to find the inheritance pattern
+@Q Study the pedigree chart of a family showing the inheritance pattern of a certain disorder. Select the option that correctly identifies the nature of the trait depicted in the pedigree chart.
+@O Dominant X – linked ;; Recessive X – linked ;; Autosomal dominant ;; Autosomal recessive
+@K D
+@S 1 Unaffected parents have affected children, so the trait is recessive; an affected daughter of an unaffected father rules out X-linkage: autosomal recessive.
+@G pedigree: generation I an unshaded male married to an unshaded female; generation II, left to right: unshaded male, shaded male, an unshaded female married to an unshaded male (drawn on her left), shaded female, unshaded male; generation III, children of that couple: shaded male, unshaded female, unshaded female
+@B 9 106,125,392,302
+## 10 | 5:Gene expression | M R n
+@Q Match the following genes of the lac operon listed in column ‘A’ with their respective products listed in column ‘B’ :
+A (Gene) | B (Products)
+a. ‘i’ gene | (i) β-galactosidase
+b. ‘z’ gene | (ii) lac permease
+c. ‘a’ gene | (iii) repressor
+d. ‘y’ gene | (iv) transacetylase
+Select the correct option (a, b, c, d) :
+@O (i) (iii) (ii) (iv) ;; (iii) (i) (ii) (iv) ;; (iii) (i) (iv) (ii) ;; (iii) (iv) (i) (ii)
+@K C
+@S 1 i codes for the repressor, z for β-galactosidase, a for transacetylase and y for permease.
+## 11 | 4:Mendelian disorders | E P y | Works out the chance of an afflicted child
+@Q If both the parents are carriers for thalassaemia, the chances of an afflicted child to be born to them is :
+@O 25% ;; 50% ;; 75% ;; 100%
+@K A
+@S 1 Thalassaemia is autosomal recessive; two carriers have a 1/4 chance of an affected child.
+## 12 | 5:Transcription | E P y | Writes the transcript of a given coding strand
+@Q If the sequence of nitrogen bases of the coding strand in a transcription unit is 5' – ATGAATG – 3', the sequence of bases in its RNA transcript would be
+@O 5' – AUGAAUG – 3' ;; 5' – UACUUAC – 3' ;; 5' – CAUUCAU – 3' ;; 5' – GUAAGUA – 3'
+@K A
+@S 1 The transcript has the coding strand's sequence with U in place of T: 5′-AUGAAUG-3′.
+## 13 | 7:HIV | E U n
+@AR AIDS is a syndrome caused by HIV. || HIV is a virus that damages the immune system with DNA as its genetic material.
+@K C
+@S 1 A is true; R is false because HIV is a retrovirus with RNA as its genetic material.
+## 14 | 10:Biotechnology in health | M U n
+@AR In molecular diagnosis, single stranded DNA or RNA tagged with radioactive molecule is called a probe. || A probe always searches and hybridises with its complementary DNA in a clone of cells.
+@K A
+@S 1 Both are true: a tagged single strand is a probe because it is used to hybridise with its complementary DNA in a clone of cells.
+## 15 | 4:Sex determination | E U n
+@AR In birds the sex of the offspring is determined by males. || Males are homogametic while females are heterogametic.
+@K D
+@S 1 A is false: in birds the female (ZW) is heterogametic and determines the sex; R is true.
+## 16 | 12:Ecosystem patterns | M U n
+@AR Communities that comprise of more species tend to be more stable. || A higher number of species results in less year to year variation in total biomass.
+@K A
+@S 1 Both are true: less year-to-year variation in total biomass is what makes species-rich communities more stable (Tilman).
+@T Tilman's work is in the Biodiversity chapter; filed here under community structure.
+## 17 | 1:Apomixis | M U n
+@Q “Farmers prefer apomictic seeds to hybrid seeds.” Justify giving two reasons.
+@S 2 Any two (1 mark each): hybrid seeds show segregation of characters in the progeny / production of hybrid seeds is expensive, apomictic seeds would be cheaper / hybrid seeds have to be produced every year / apomixis brings homozygosity, apomictic seeds retain the desirable characters of the plant.
+@F No segregation of desirable traits and no need to buy costly hybrid seed every year
+## 17B | 3:Amniocentesis | E U n
+@Q Mention one advantage and one disadvantage of amniocentesis.
+@S 1 Advantage (any one): it diagnoses chromosomal abnormalities or genetic disorders in the foetus, such as Down's syndrome, haemophilia or sickle-cell anaemia / it helps determine the survivability of the foetus.
+@S 1 Disadvantage: it is used to determine the sex of the foetus, which may lead to female foeticide.
+@F Detects genetic disorders; misused for sex determination
+## 18 | 9:Restriction | E U n
+@Q 5' – G↓A A T T C – 3'
+3' – C T T A A↑G – 5'
+(a) Name the restriction enzyme that recognises the given specific sequence of bases. What are such sequence of bases referred to as ?
+(b) What are the arrows in the given figure indicating ? Write the result obtained thereafter.
+@S ½ (a) EcoRI.
+@S ½ (a) Palindromic nucleotide sequences.
+@S ½ (b) The sites at which EcoRI cuts the two strands of DNA.
+@S ½ (b) The cuts give rise to ‘sticky ends’.
+@F EcoRI; palindromes; cut sites giving sticky ends
+## 19 | 11:Population growth | E U y | Interprets a graph of two growth curves
+@Q Observe the population growth curve and answer the questions given below :
+(a) State the conditions under which growth curve ‘A’ and growth curve ‘B’ plotted in the graph are possible.
+(b) Mention what does ‘K’ in the graph represent.
+@S ½ (a) A: unlimited resources (food and space) / limited competition / no environmental resistance.
+@S ½ (a) B: limited resources / more competition / presence of environmental resistance.
+@S 1 (b) K is the carrying capacity: the maximum number of individuals of a population a habitat can accommodate.
+@F A with unlimited resources, B with limited; K is carrying capacity
+@G graph of population density (N) against time with curves A and B, their growth equations, and a dotted horizontal line marked K
+@B 15 94,113,365,313
+## 20 | 8:Microbes as bio-fertilisers | E U n
+@Q Explain how are plants benefitted by their association with “Glomus species”.
+@S 2 Any two (1 mark each): absorbs phosphorus from the soil and passes it to the plant / gives resistance to root-borne pathogens / tolerance to salinity and drought / overall increase in plant growth and development.
+@F Phosphorus supply and resistance to root diseases, salinity and drought
+## 21 | 5:Structure of DNA | M P y | Applies Chargaff's rules to a given percentage
+@Q If the base adenine constitutes 31% of an isolated DNA fragment, then write what will be the expected percentage of the base cytosine in it. Explain how did you arrive at the answer given.
+@S ½ A = T and G = C (A + G = C + T).
+@S ½ If A = 31% then T = 31%, so A + T = 62%.
+@S ½ G + C = 100 − 62 = 38%.
+@S ½ C = 38 / 2 = 19%.
+@F 19%
+## 22 | 8:Microbes in industrial | E R n
+@Q Identify a, b, c, d, e and f in the table given below :
+Sl. No. | Organism | Bioactive Molecule | Use
+1. | Monascus purpureus | a | b
+2. | c | d | Antibiotic
+3. | e | Cyclosporin A | f
+@S ½ a: statin.
+@S ½ b: blood cholesterol lowering agent.
+@S ½ c: Penicillium notatum (any other correct organism).
+@S ½ d: penicillin (its bioactive molecule).
+@S ½ e: Trichoderma polysporum.
+@S ½ f: immunosuppressant.
+@F a statin, b lowers cholesterol, c Penicillium notatum, d penicillin, e Trichoderma polysporum, f immunosuppressant
+## 23 | 13:Patterns of biodiversity | M U n
+@Q Tropical regions harbour more species than the temperate regions. How have biologists tried to explain this in their own ways ? Explain.
+@S 1 The tropics have a less seasonal, more constant and predictable environment, which promotes niche specialisation and so greater species diversity.
+@S 1 More solar energy is available, contributing to higher productivity.
+@S 1 The tropics were not subjected to frequent glaciations and remained undisturbed for millions of years, giving a long evolutionary time for species diversification.
+@F Stable environment, more solar energy, long undisturbed evolutionary time
+## 23B | 12:Ecological pyramids | M U n
+@Q (i) What does an ecological pyramid represent ?
+(ii) The Ecological pyramids may have an ‘upright’ or an ‘inverted’ shape. Justify with the help of suitable examples.
+@S 1 (i) The relationship between organisms at different trophic levels in terms of energy, biomass or number, shown diagrammatically.
+@S ½ (ii) A pyramid is upright when number, biomass or energy is more in producers than in consumers.
+@S ½ (ii) Example: grassland ecosystem (or any other relevant example).
+@S ½ (ii) A pyramid is inverted when number or biomass is less in producers than in consumers.
+@S ½ (ii) Example: a small standing crop of phytoplankton supports a large standing crop of zooplankton / many insects feed on one big tree.
+@F Trophic levels by number, biomass or energy; upright in grassland, inverted biomass in the sea
+@T Energy pyramids are always upright; the scheme's "energy" applies to the upright case only.
+## 24 | 10:Transgenic animals | E R n
+@Q (a) What are transgenic animals ?
+(b) Name the transgenic animal having the largest number amongst all the existing transgenic animals.
+(c) State any 3 reasons for which these types of animals are being produced.
+@S 1 (a) Animals that have had their DNA manipulated to possess and express an extra (foreign) gene.
+@S ½ (b) Mice.
+@S 1½ (c) Any three (½ each): to study the effect of genes on normal physiology and development / to study how genes contribute to disease / to obtain useful biological products / to test the safety of vaccines / chemical safety (toxicity) testing.
+@F Animals carrying a foreign gene; mice; study of physiology and disease, biological products, safety testing
+## 25 | 1:Double fertilisation | M P y | Applies ploidy to maize chromosome numbers
+@Q If the cells in the leaves of a maize plant contain 10 chromosomes each, write the number of chromosomes in its endosperm and zygote. Name and explain the process by which an endosperm and a zygote are formed in maize.
+@S ½ Endosperm: 15 chromosomes.
+@S ½ Zygote: 10 chromosomes.
+@S ½ Endosperm is formed by triple fusion.
+@S ½ Triple fusion: two polar nuclei fuse with one male gamete.
+@S ½ The zygote is formed by syngamy.
+@S ½ Syngamy: the egg cell fuses with a male gamete.
+@F Endosperm 15 (triple fusion), zygote 10 (syngamy)
+## 26 | 5:DNA replication | M U n
+@Q (a) Why does DNA replication occur within a replication fork and not in its entire length simultaneously ?
+(b) “DNA replication is continuous and discontinuous on the two strands within the replication fork.” Explain with the help of a schematic representation.
+@S 1 (a) Replication is energetically very expensive (needs much energy), and the long strands cannot be separated along the entire length at once.
+@S ½ (b) DNA-dependent DNA polymerase polymerises only in the 5′ → 3′ direction.
+@S ½ (b) On the template with 3′ → 5′ polarity replication is continuous.
+@S ½ (b) On the template with 5′ → 3′ polarity it is discontinuous.
+@S ½ (b) Diagram: replication fork with template strands, continuous and discontinuous synthesis, polarity marked.
+@F High energy cost, so a fork; polymerase works 5′→3′, so one strand is continuous and the other discontinuous
+@X Replicating fork (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): template DNA (parental strands), newly synthesised strands, continuous synthesis, discontinuous synthesis, 5′ and 3′ ends.
+@T The scheme awards nothing if polarity is wrong. The reason about separating the whole molecule at once is from NCERT.
+## 27 | 5:Transcription | M U n
+@Q Explain the processing of heterogeneous nuclear RNA (hnRNA) into a fully functional mRNA in eukaryotes. Where does this processing occur in the cell ?
+@S ½ Capping: methyl guanosine triphosphate (mGppp) is added at the 5′ end.
+@S ½ Tailing: a poly-A tail is added at the 3′ end.
+@S ½ Splicing is carried out.
+@S ½ The non-coding introns are removed.
+@S ½ The coding exons are joined in a defined order.
+@S ½ Site: the nucleus.
+@F Capping, tailing and splicing in the nucleus
+## 28 | 13:Loss of biodiversity | M U n
+@Q The world is facing accelerated rates of species extinction largely due to human activities. Explain any three human activities responsible for accelerated rates of species extinction.
+@S 1 Habitat loss and fragmentation, e.g. clearing Amazon rain forest for cultivable land affects the populations living there.
+@S 1 Over-exploitation of natural resources, e.g. Steller's sea cow, passenger pigeon, marine fish.
+@S 1 Alien species invasion, e.g. Nile perch in Lake Victoria wiped out about 200 cichlid species; African catfish, Parthenium, Lantana, water hyacinth. (Any three activities; co-extinctions, pollution and human colonisation of islands are also accepted.)
+@F Habitat destruction, over-exploitation, alien species invasion
+## 29 | 2:Menstrual cycle | M N y | Interprets a graph of the menstrual cycle
+@Q In a human female, the reproductive phase starts on the onset of puberty and ceases around middle age of the female. Study the graph given below regarding menstrual cycle and answer the questions that follow :
+(a) Name the hormones and their source organ, which are responsible for menstrual cycle at puberty.
+(b) For successful pregnancy, at what phase of the menstrual cycle an early embryo (upto 3 blastomeres) should be Implanted in the Uterus (IUT) of a human female who has opted for Assisted Reproductive Technology (ART) ? Support your answer with a reason.
+(c) Name the hormone and its source organ responsible for the events occurring during proliferative phase of menstrual cycle. Explain the event.
+OR
+(c) In a normal human female, why does menstruation only occurs if the released ovum is not fertilised ? Explain.
+@S ½ (a) Any one hormone with source: FSH / LH from the pituitary gland; estrogen from the ovary (Graafian follicle); progesterone from the ovary (corpus luteum).
+@S ½ (a) A second hormone with its source.
+@S ½ (b) Luteal (secretory) phase.
+@S ½ (b) The endometrium is grown and suitable for implantation.
+@S ½ (c) Estrogen. OR (c) Without fertilisation the corpus luteum degenerates.
+@S ½ (c) Source: ovary (maturing Graafian follicles). OR (c) Progesterone level falls.
+@S ½ (c) The endometrium of the uterus regenerates. OR (c) The endometrium and its blood vessels disintegrate.
+@S ½ (c) It does so through proliferation. OR (c) This leads to menstrual flow.
+@F FSH/LH (pituitary), estrogen/progesterone (ovary); secretory phase; estrogen rebuilds the endometrium (or its breakdown when progesterone falls)
+@G composite chart of one menstrual cycle: pituitary hormone levels, ovarian events, ovarian hormone levels and uterine events against days
+@B 19 104,183,538,579
+@P key-doubtful
+@T The paper asks for an embryo "upto 3 blastomeres" to be put in the uterus (IUT); NCERT puts embryos of up to 8 blastomeres into the fallopian tube (ZIFT) and only those with more than 8 into the uterus, so (b) is defective as printed.
+## 30 | 7:Pathogens | E U y | Passage-based questions on malaria
+@Q Read the following passage and answer the questions that follow :
+“Mosquitoes are drastically affecting the human health in almost all the developing tropical countries. Different species of mosquitoes cause very fatal diseases so much so that many humans loose their life and if they survive, are unable to put in productive hours to sustain their life. With the result the health index of the country goes down.”
+(a) Name the form in which Plasmodium gains entry into (i) human body (ii) the female Anopheles body.
+(b) Why do the symptoms of malaria not appear in a person immediately after being bitten by an infected female Anopheles ? Give one reason. Explain when and how do the symptoms of the disease would appear.
+OR
+(b) Explain the events which occur within a female Anopheles mosquito after it has sucked blood from a malaria patient.
+(c) Name a species of mosquito other than female Anopheles and the disease, for which it carries the pathogen.
+@S ½ (a)(i) Sporozoites.
+@S ½ (a)(ii) Gametocytes.
+@S 1 (b) Sporozoites entering the body must first undergo asexual reproduction in the liver and RBCs. OR (b) Male and female gametocytes enter with the blood meal; fertilisation occurs in the gut (stomach).
+@S 1 (b) When RBCs burst, haemozoin is released, causing chills and high fever recurring every 3–4 days. OR (b) Sporozoites escape from the gut and migrate into the salivary glands.
+@S ½ (c) Aedes (or Culex).
+@S ½ (c) Aedes: dengue / chikungunya; Culex: filariasis (elephantiasis).
+@F Sporozoites, gametocytes; symptoms after liver and RBC multiplication, from haemozoin; Aedes carries dengue
+## 31 | 9:Cloning vectors | M U n
+@Q (i) Draw a schematic diagram of the cloning vector pBR 322 and label (1) Bam HI site (2) gene for ampicillin resistance (3) ‘ori’ (4) ‘rop’ gene.
+(ii) State the role of ‘rop’ gene.
+(iii) A cloning vector does not have a selectable marker. How will it affect the process of cloning ?
+(iv) Why is insertional inactivation preferred over the use of selectable markers in cloning vectors ?
+@S 2 (i) Diagram: pBR322 as a circle labelled BamHI site, ampᴿ gene, ori and rop (½ each).
+@S 1 (ii) rop codes for proteins involved in the replication of the plasmid.
+@S 1 (iii) It will not be possible to differentiate transformants from non-transformants (or recombinants from non-recombinants).
+@S 1 (iv) With insertional inactivation (e.g. blue-white colonies) recombinants are picked out on one plate, without the cumbersome replica plating on two antibiotic plates. (authored)
+@F pBR322 map; rop for replication; transformants cannot be told apart; one-step selection of recombinants
+@X E. coli cloning vector pBR322 (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): circle with restriction sites EcoR I, Cla I, Hind III, Pvu I, Pst I, BamH I, Sal I, Pvu II; ampᴿ, tetᴿ, ori, rop.
+@T Official: (iv) "1 mark to be awarded if attempted".
+## 31B | 10:Genetically modified | M U n
+@Q (i) Name the nematode (scientific name) that infects the roots of tobacco plant and reduces its yield.
+(ii) Name the vector that is used to introduce nematode-specific genes into the host plant (tobacco).
+(iii) How do sense and anti-sense RNAs function ?
+(iv) Why could parasite not survive in a transgenic tobacco plant ?
+@S 1 (i) Meloidegyne incognitia.
+@S 1 (ii) Agrobacterium tumefaciens / Ti plasmid.
+@S 1 (iii) Sense and antisense RNA are complementary to each other.
+@S 1 (iii) They form a double-stranded RNA (dsRNA).
+@S ½ (iv) The dsRNA initiates RNA interference and binds a specific mRNA.
+@S ½ (iv) Translation of the parasite's mRNA is prevented (silencing).
+@F Meloidegyne incognitia; Agrobacterium; dsRNA from sense and antisense strands silences the nematode's mRNA
+## 32 | 2:Male and female reproductive | M U n
+@Q (i) Draw a diagram of a human sperm. Label any four parts and write their functions.
+(ii) In a human female, probability of an ovum to get fertilized by more than one sperm is impossible. Give reason.
+@S 2 (i) Diagram: human sperm with any four parts labelled, of head, acrosome, nucleus, middle piece, mitochondria, tail and plasma membrane (½ each).
+@S 2 (i) Functions of the four labelled (½ each): head contains the genetic material / acrosome has enzymes that help fertilisation / middle piece has mitochondria giving energy / tail gives motility / plasma membrane envelops and protects the sperm / nucleus contains DNA.
+@S ½ (ii) When a sperm contacts the zona pellucida of the ovum,
+@S ½ (ii) it induces changes in the membrane that block the entry of additional sperms.
+@F Sperm head with acrosome and nucleus, middle piece with mitochondria, tail; zona pellucida block to polyspermy
+@X Structure of sperm (NCERT Class 12 Biology, Ch 2 Human Reproduction): plasma membrane, head, acrosome, nucleus, neck, middle piece with mitochondria, tail.
+## 32B | 1:Development of endosperm | M U n
+@Q (i) With the help of labelled diagram only, show the different stages of embryo development in a dicot plant.
+(ii) Endosperm development precedes embryo development. Justify.
+@S 4 (i) Diagram: zygote, globular embryo, heart-shaped embryo and mature embryo, with eight labels (½ each): zygote, globular embryo, suspensor, heart-shaped embryo, radicle, plumule, cotyledon, mature embryo.
+@S 1 (ii) It provides nutrition to the developing embryo.
+@F Zygote → proembryo → globular → heart-shaped → mature embryo; endosperm forms first to feed the embryo
+@X Stages in embryo development in a dicot (NCERT Class 12 Biology, Ch 1): zygote, proembryo, globular embryo, heart-shaped embryo, mature embryo; suspensor, radicle, plumule, cotyledons.
+## 33 | 6:Types of natural selection | M P y | Identifies selection from a graph and applies it
+@Q Natural selection operates in different ways in nature.
+(i) Identify the type of natural selection depicted in the graph above.
+(ii) In England after industrialisation, the population of dark winged moths were more favoured than white winged moth. Explain.
+(iii) Anthropogenic action can enhance the rate of evolution. Explain with the help of an example.
+@S 1 (i) Directional selection.
+@S ½ (ii) After industrialisation smoke and soot darkened tree trunks and lichens could not grow on them.
+@S ½ (ii) White moths could no longer camouflage and were eaten by predators, so their number fell.
+@S ½ (ii) Dark moths were camouflaged against the dark trunks.
+@S ½ (ii) So they were naturally selected and their population increased.
+@S 1 (iii) Human action selects resistant or suited forms in a short time.
+@S 1 (iii) Any one example: industrial melanism in moths / excess use of herbicides, pesticides, antibiotics or drugs selecting resistant organisms or cells.
+@F Directional selection; soot favoured dark moths; pesticide or antibiotic use selects resistant forms quickly
+@G graph of number of individuals against phenotype/trait with two overlapping bell curves, White Winged moth and Dark Winged moth
+@B 23 63,252,370,470
+## 33B | 5:Search for genetic material | M U n
+@Q (i) Why did Hershey and Chase use ‘³⁵S’ and ‘³²P’ in their experiment ? Explain.
+(ii) State the importance of (1) blending and (2) centrifugation in their experiment.
+(iii) Write the conclusion they arrived at the end of their experiment.
+@S ½ (i) ³⁵S is a component of protein.
+@S ½ (i) ³²P is a component of DNA, so they show whether DNA or protein passed from virus to bacteria.
+@S 1 (ii)(1) Blending removed the viral coats from the bacteria by agitation.
+@S 1 (ii)(2) Centrifugation separated the virus particles (coats) from the bacteria by spinning.
+@S 2 (iii) DNA is the genetic material (that passes from virus to bacteria).
+@F Labels for protein and DNA; blending strips coats, centrifugation separates them; DNA is the genetic material

@@ -1142,17 +1142,17 @@
   "difficulty": "Easy",
   "bloomSkill": "Analysing",
   "questionText": "What will happen to an ecosystem if:\na. All producers are removed;\nb. All organisms of herbivore level are eliminated; and\nc. All top carnivore population is removed",
-  "finalAnswer": "(a) Without producers no new organic matter is made. All consumers would starve and the ecosystem would collapse. (b) Without herbivores, carnivores would starve and producers would increase unchecked. (c) Without top carnivores, the animals below them would increase. Herbivores may then overgraze and damage the vegetation, upsetting the balance.",
+  "finalAnswer": "(a) Without producers no new organic matter is made. All consumers would starve and the ecosystem would collapse. (b) Without herbivores, carnivores would starve and producers would increase unchecked. (c) Without top carnivores, the animals below them would increase. Herbivores increase and overgraze, which damages the vegetation and can lead to desertification.",
   "solutionSteps": [
    "[1 mark] (a) Without producers no new organic matter is made. (authored)",
    "[1 mark] All consumers would starve and the ecosystem would collapse. (authored)",
    "[1 mark] (b) Without herbivores, carnivores would starve and producers would increase unchecked. (authored)",
    "[1 mark] (c) Without top carnivores, the animals below them would increase. (authored)",
-   "[1 mark] Herbivores may then overgraze and damage the vegetation, upsetting the balance. (authored)"
+   "[1 mark] Herbivores increase and overgraze, which damages the vegetation and can lead to desertification."
   ],
   "isCompetencyBased": true,
   "competencyReason": "Predicts effects of removing trophic levels",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; answer agrees with the printed model answer (leep418)"
  },
  {
   "id": "C12B-EXEMP-12-la-9",

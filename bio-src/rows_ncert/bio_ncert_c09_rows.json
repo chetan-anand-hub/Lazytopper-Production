@@ -21,8 +21,6 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "figure": "Action of a restriction enzyme on DNA",
-  "figurePage": 15,
   "solutionFigure": "NCERT Class 12 Biology Ch 9, Figure 9.1 (steps in formation of recombinant DNA by action of restriction endonuclease enzyme EcoRI): palindrome GAATTC, cut between G and A, sticky ends, ligation with foreign DNA.",
   "notes": "marks set by us; answer written from NCERT lebo109.pdf p.2, p.5"
  },
@@ -158,7 +156,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Can you think and answer how a reporter enzyme can be used to monitor transformation of host cells by foreign DNA in addition to a selectable marker? product. The processes include separation and purification, which are collectively referred to as downstream processing. The product has to be formulated with suitable preservatives. Such formulation has to undergo thorough clinical trials as in case of drugs. Strict quality control testing for each product is also required. The downstream processing and quality control testing vary from product to product.",
+  "questionText": "Can you think and answer how a reporter enzyme can be used to monitor transformation of host cells by foreign DNA in addition to a selectable marker?",
   "finalAnswer": "The foreign DNA is inserted within the gene for a reporter enzyme such as β-galactosidase (insertional inactivation). With a chromogenic substrate, colonies without the insert turn blue. Recombinant colonies give no blue colour, so they are identified on the same plate along with the antibiotic (selectable) marker.",
   "solutionSteps": [
    "[1 mark] The foreign DNA is inserted within the gene for a reporter enzyme such as β-galactosidase (insertional inactivation). (authored)",
@@ -240,5 +238,32 @@
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
   "notes": "marks set by us; answer written from NCERT lebo109.pdf p.2, p.6"
+ },
+ {
+  "id": "C12B-NCERT-09-ex-7",
+  "source": "ncert",
+  "sourceDoc": "NCERT Biology Class 12, Ch 9, Exercise 9.7",
+  "qNo": "Ex 7",
+  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
+  "subtopic": "Restriction enzymes",
+  "inSyllabus2026_27": true,
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Collect 5 examples of palindromic DNA sequences by consulting your teacher. Better try to create a palindromic sequence by following base-pair rules.",
+  "solutionSteps": [
+   "[½ mark] A palindromic DNA sequence reads the same on both strands when each is read in the 5′ → 3′ direction. (authored)",
+   "[½ mark] 5′-GAATTC-3′ / 3′-CTTAAG-5′ (authored)",
+   "[½ mark] 5′-GGATCC-3′ / 3′-CCTAGG-5′ (authored)",
+   "[½ mark] 5′-AAGCTT-3′ / 3′-TTCGAA-5′ (authored)",
+   "[½ mark] 5′-GTCGAC-3′ / 3′-CAGCTG-5′ (authored)",
+   "[½ mark] 5′-CTGCAG-3′ / 3′-GACGTC-5′ (authored)"
+  ],
+  "finalAnswer": "Any five, e.g. GAATTC, GGATCC, AAGCTT, GTCGAC, CTGCAG (each reads the same 5′ → 3′ on both strands).",
+  "isCompetencyBased": false,
+  "competencyReason": "Explanation or recall of textbook content",
+  "notes": "marks set by us; no model answer printed; written by us from the NCERT text"
  }
 ]

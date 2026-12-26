@@ -4,8 +4,8 @@
   "source": "ncert-exemplar",
   "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 9, Q1 (MCQ)",
   "qNo": "Q1 (MCQ)",
-  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
-  "subtopic": "Genetic engineering (recombinant DNA technology)",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in food processing",
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
@@ -92,7 +92,7 @@
   "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 9, Q4 (MCQ)",
   "qNo": "Q4 (MCQ)",
   "chapter": "Chapter-9: Biotechnology - Principles and Processes",
-  "subtopic": "Restriction enzymes",
+  "subtopic": "Separation and isolation of DNA",
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
@@ -179,7 +179,7 @@
   "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 9, Q7 (MCQ)",
   "qNo": "Q7 (MCQ)",
   "chapter": "Chapter-9: Biotechnology - Principles and Processes",
-  "subtopic": "Restriction enzymes",
+  "subtopic": "Separation and isolation of DNA",
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
@@ -715,8 +715,8 @@
   "source": "ncert-exemplar",
   "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 9, Q8 (VSA)",
   "qNo": "Q8 (VSA)",
-  "chapter": "Chapter-9: Biotechnology - Principles and Processes",
-  "subtopic": "Obtaining the foreign gene product: bioreactors and downstream processing",
+  "chapter": "Chapter-10: Biotechnology and its Applications",
+  "subtopic": "Human insulin and vaccine production",
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
@@ -847,9 +847,7 @@
   ],
   "isCompetencyBased": true,
   "competencyReason": "Analyses an experimental mistake",
-  "pinEligible": false,
-  "pinNote": "key-doubtful",
-  "notes": "marks set by us; the question assumes an effect; a fully ligated circle is not attacked by an exonuclease; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; answer agrees with the printed model answer (leep418)"
  },
  {
   "id": "C12B-EXEMP-09-sa-4",
@@ -873,7 +871,7 @@
   ],
   "isCompetencyBased": true,
   "competencyReason": "Predicts the result of losing sequence specificity",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; answer agrees with the printed model answer (leep418)"
  },
  {
   "id": "C12B-EXEMP-09-sa-5",
@@ -897,7 +895,7 @@
   ],
   "isCompetencyBased": true,
   "competencyReason": "Interprets an electrophoresis result",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; answer agrees with the printed model answer (leep418)"
  },
  {
   "id": "C12B-EXEMP-09-sa-6",
@@ -905,7 +903,7 @@
   "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 9, Q6 (SA)",
   "qNo": "Q6 (SA)",
   "chapter": "Chapter-9: Biotechnology - Principles and Processes",
-  "subtopic": "Restriction enzymes",
+  "subtopic": "Separation and isolation of DNA",
   "inSyllabus2026_27": true,
   "section": "C",
   "marks": 3,
@@ -953,7 +951,7 @@
   "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 9, Q8 (SA)",
   "qNo": "Q8 (SA)",
   "chapter": "Chapter-9: Biotechnology - Principles and Processes",
-  "subtopic": "Restriction enzymes",
+  "subtopic": "Separation and isolation of DNA",
   "inSyllabus2026_27": true,
   "section": "C",
   "marks": 3,
@@ -961,15 +959,15 @@
   "difficulty": "Easy",
   "bloomSkill": "Analysing",
   "questionText": "A mixture of fragmented DNA was electrophoresed in an agarose gel. After staining the gel with ethidium bromide, no DNA bands were observed. What could be the reason?",
-  "finalAnswer": "The DNA may have been degraded by nucleases (for example exonuclease contamination) before or during the run. The DNA may have run out of the gel, for instance by running too long or with the electrodes reversed (DNA moves towards the anode). The gel was not seen under UV light, or too little DNA was loaded.",
+  "finalAnswer": "DNA degraded by nuclease contamination; electrodes reversed, so DNA ran out of the gel; or too little or no ethidium bromide.",
   "solutionSteps": [
-   "[1 mark] The DNA may have been degraded by nucleases (for example exonuclease contamination) before or during the run. (authored)",
-   "[1 mark] The DNA may have run out of the gel, for instance by running too long or with the electrodes reversed (DNA moves towards the anode). (authored)",
-   "[1 mark] The gel was not seen under UV light, or too little DNA was loaded. (authored)"
+   "[1 mark] The DNA sample was contaminated with nuclease (exo- or endonuclease) and completely degraded.",
+   "[1 mark] The electrodes were put in opposite orientation (anode towards the wells), so the negatively charged DNA moved out of the gel towards the anode instead of into the gel.",
+   "[1 mark] Ethidium bromide was not added, or not in sufficient concentration, so the DNA was not visible."
   ],
   "isCompetencyBased": true,
   "competencyReason": "Troubleshoots an experiment",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; printed model answer (leep418)"
  },
  {
   "id": "C12B-EXEMP-09-sa-9",
@@ -1008,15 +1006,15 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "What would happen when one grows a recombinant bacterium in a bioreactor but forget to add antibiotic to the medium in which the recombinant is growing?",
-  "finalAnswer": "The antibiotic gives the selection pressure that keeps cells carrying the recombinant plasmid. Without it, cells that lose the plasmid are not killed and can multiply. They may outgrow the recombinants, lowering the yield of the recombinant protein.",
+  "finalAnswer": "With no antibiotic there is no pressure to retain the plasmid; as it is a metabolic burden, cells tend to lose it and the yield of the recombinant protein falls.",
   "solutionSteps": [
-   "[1 mark] The antibiotic gives the selection pressure that keeps cells carrying the recombinant plasmid. (authored)",
-   "[1 mark] Without it, cells that lose the plasmid are not killed and can multiply. (authored)",
-   "[1 mark] They may outgrow the recombinants, lowering the yield of the recombinant protein. (authored)"
+   "[1 mark] Without the antibiotic there is no selection pressure on the recombinants to retain the plasmid carrying the gene of interest.",
+   "[1 mark] Maintaining a high copy number of plasmids is a metabolic burden on the cells, so they tend to lose the plasmid.",
+   "[1 mark] Cells without the plasmid survive and multiply, so the yield of the recombinant protein falls. (authored)"
   ],
   "isCompetencyBased": true,
   "competencyReason": "Predicts the result of a missing condition",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; printed model answer (leep418) with added steps marked authored"
  },
  {
   "id": "C12B-EXEMP-09-sa-11",
@@ -1096,7 +1094,7 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; answer agrees with the printed model answer (leep418)"
  },
  {
   "id": "C12B-EXEMP-09-la-2",
@@ -1112,17 +1110,17 @@
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
   "questionText": "Describe the role of Agrobacterium tumefaciens in transforming a plant cell.",
-  "finalAnswer": "Agrobacterium tumefaciens is a pathogen of several dicot plants. It delivers a piece of DNA, T-DNA, to transform normal plant cells into a tumour that makes chemicals needed by the pathogen. T-DNA is part of its Ti (tumour inducing) plasmid. The Ti plasmid is disarmed, so it is no longer pathogenic. It is then used as a cloning vector to deliver the gene of interest into plant cells.",
+  "finalAnswer": "Agrobacterium carries the Ti plasmid; its T-DNA is transferred and integrates into the plant DNA. The disarmed Ti plasmid is used as a cloning vector to deliver a gene of interest, which is stably integrated in the plant genome.",
   "solutionSteps": [
    "[1 mark] Agrobacterium tumefaciens is a pathogen of several dicot plants. (authored)",
-   "[1 mark] It delivers a piece of DNA, T-DNA, to transform normal plant cells into a tumour that makes chemicals needed by the pathogen. (authored)",
-   "[1 mark] T-DNA is part of its Ti (tumour inducing) plasmid. (authored)",
+   "[1 mark] It harbours the Ti (tumour inducing) plasmid, which carries a T-DNA region flanked by left and right border sequences.",
+   "[1 mark] The T-DNA is transferred to the plant cell and integrates with the host plant DNA; in nature it turns normal cells into a tumour that makes chemicals needed by the pathogen.",
    "[1 mark] The Ti plasmid is disarmed, so it is no longer pathogenic. (authored)",
-   "[1 mark] It is then used as a cloning vector to deliver the gene of interest into plant cells. (authored)"
+   "[1 mark] The gene of interest is cloned in the modified Ti plasmid, delivered into plant cells and stably integrated in the plant genome, giving recombinant plant cells."
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; printed model answer (leep418) with added steps marked authored"
  },
  {
   "id": "C12B-EXEMP-09-la-3",
@@ -1148,8 +1146,6 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "figure": "Stirred-tank bioreactor",
-  "figurePage": 7,
   "solutionFigure": "NCERT Class 12 Biology Ch 9, Figure 9.7 (bioreactors): (a) simple stirred-tank and (b) sparged stirred-tank bioreactor with motor, stirrer, foam breaker, pH control, sparger, sterile air inlet, culture broth and steam for sterilisation.",
   "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
  },

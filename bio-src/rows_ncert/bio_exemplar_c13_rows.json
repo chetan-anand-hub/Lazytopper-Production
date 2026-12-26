@@ -26,7 +26,9 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "notes": "marks set by us; key from leep417; explanation written by us"
+  "notes": "marks set by us; key from leep417; explanation written by us; South America is a continent, not a country, so the stem and the key (a) do not fit; India is the most diverse country listed",
+  "pinEligible": false,
+  "pinNote": "key-doubtful"
  },
  {
   "id": "C12B-EXEMP-13-mcq-2",
@@ -278,7 +280,7 @@
    "Rauwolfia serpentina",
    "Santalum album (Sandal wood)",
    "Cycas beddonei",
-   "All of the"
+   "All of the above"
   ],
   "answer": "D",
   "finalAnswer": "All of the",
@@ -734,7 +736,7 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; answer agrees with the printed model answer (leep418)"
  },
  {
   "id": "C12B-EXEMP-13-vsa-8",
@@ -779,7 +781,7 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; answer agrees with the printed model answer (leep418)"
  },
  {
   "id": "C12B-EXEMP-13-vsa-10",
@@ -867,7 +869,7 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; answer agrees with the printed model answer (leep418)"
  },
  {
   "id": "C12B-EXEMP-13-vsa-14",
@@ -905,7 +907,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "What is common to the species shown in figures A and B? A B",
+  "questionText": "What is common to the species shown in figures A and B?",
   "finalAnswer": "Both (Lantana and Eichhornia) are invasive alien species that threaten native species.",
   "solutionSteps": [
    "[1 mark] Both (Lantana and Eichhornia) are invasive alien species that threaten native species. (authored)"
@@ -914,9 +916,7 @@
   "competencyReason": "Identifies species from photographs",
   "figure": "Two photographs, A and B, of flowering plants",
   "figurePage": 5,
-  "pinEligible": false,
-  "pinNote": "key-doubtful",
-  "notes": "marks set by us; the photographs are faint, so the species cannot be identified with certainty; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; printed model answer (leep418): both are invasive weed species"
  },
  {
   "id": "C12B-EXEMP-13-vsa-16",
@@ -924,17 +924,17 @@
   "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 13, Q16 (VSA)",
   "qNo": "Q16 (VSA)",
   "chapter": "Chapter-13: Biodiversity and its Conservation",
-  "subtopic": "Endangered organisms, extinction and the Red Data Book",
+  "subtopic": "Importance of biodiversity",
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "What is common to the species shown in figures A and B? A B",
-  "finalAnswer": "Both are threatened (endangered) animals of India that are protected for conservation.",
+  "questionText": "What is common to the species shown in figures A and B?",
+  "finalAnswer": "Both are keystone species.",
   "solutionSteps": [
-   "[1 mark] Both are threatened (endangered) animals of India that are protected for conservation. (authored)"
+   "[1 mark] Both are keystone species."
   ],
   "isCompetencyBased": true,
   "competencyReason": "Interprets photographs",
@@ -942,7 +942,7 @@
   "figurePage": 5,
   "pinEligible": false,
   "pinNote": "key-doubtful",
-  "notes": "marks set by us; photograph B is too faint to identify with certainty; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; photograph B is too faint to identify with certainty; printed model answer (leep418)"
  },
  {
   "id": "C12B-EXEMP-13-sa-1",
@@ -1321,7 +1321,7 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; printed model answer (leep418) is incomplete, see keyNote; steps written by us from the NCERT text"
  },
  {
   "id": "C12B-EXEMP-13-sa-17",

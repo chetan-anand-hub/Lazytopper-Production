@@ -163,7 +163,7 @@
   "bloomSkill": "Understanding",
   "questionText": "Mature Graafian follicle is generally present in the ovary of a healthy human female around:",
   "options": [
-   "– 8 day of menstrual cycle",
+   "5 – 8 day of menstrual cycle",
    "11 – 17 day of menstrual cycle",
    "18 – 23 day of menstrual cycle",
    "24 – 28 day of menstrual cycle"
@@ -335,7 +335,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "Match the following and choose the correct options:\nColumn I\nColumn II\nA. Trophoblast\ni. Embedding of blastocyst in the endome trium\nB. Cleavage\nii. Group of cells that would differentiate as embryo\nC. Inner cell mass\niii. Outer layer of blastocyst attached to the endometrium\nD. Implantation\niv. Mitotic division of zygote\nOptions:",
+  "questionText": "Match the following and choose the correct options:\nColumn I\nColumn II\nA. Trophoblast\ni. Embedding of blastocyst in the endometrium\nB. Cleavage\nii. Group of cells that would differentiate as embryo\nC. Inner cell mass\niii. Outer layer of blastocyst attached to the endometrium\nD. Implantation\niv. Mitotic division of zygote\nOptions:",
   "options": [
    "A-ii, B-i, C-iii, D-iv",
    "A-iii, B-iv, C-ii, D-i",
@@ -937,7 +937,7 @@
   ],
   "isCompetencyBased": true,
   "competencyReason": "Explains why the life of the corpus luteum differs in two situations",
-  "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
+  "notes": "marks set by us; printed model answer (leep418) differs, see keyNote; steps written by us from the NCERT text"
  },
  {
   "id": "C12B-EXEMP-02-sa-4",
@@ -1210,7 +1210,7 @@
   ],
   "isCompetencyBased": false,
   "competencyReason": "Explanation or recall of textbook content",
-  "solutionFigure": "NCERT Class 12 Biology Ch 2, Figure 2.3 (a) (diagrammatic sectional view of the female reproductive system): ovary, fallopian tube parts, uterus layers, cervix, vagina.",
+  "solutionFigure": "NCERT Class 12 Biology Ch 2, Figure 2.3 (b) (diagrammatic sectional view of the female reproductive system): ovary, fallopian tube parts, uterus layers, cervix, vagina.",
   "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text"
  },
  {

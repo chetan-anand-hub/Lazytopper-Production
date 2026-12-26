@@ -1,0 +1,299 @@
+## 1 | 1:Pollination | E R n
+@Q Long ribbon-like pollen grains are seen in some :
+@O Aquatic plants ;; Wind-pollinated grasses ;; Gymnosperms ;; Bird-pollinated flowers
+@K A
+@S 1 Some aquatic plants such as seagrasses have long, ribbon-like pollen grains carried passively in water.
+## 2 | 2:Menstrual cycle | E R n
+@Q Estrogen is secreted by :
+@O Corpus luteum ;; Membrane granulosa of Graafian follicle ;; Pituitary gland ;; Germinal epithelium
+@K B
+@S 1 Estrogens are secreted by the growing ovarian follicles, by the cells of the membrana granulosa.
+## 3 | 3:Amniocentesis | E R n
+@Q Amniocentesis is a technique that is used to :
+@O determine any disease of the heart ;; determine any genetic disorder of the foetus ;; determine any disorder of the brain ;; detect any abnormality in the bone formation
+@K B
+@S 1 Amniocentesis analyses foetal cells and dissolved substances in amniotic fluid to detect genetic disorders of the foetus.
+## 4 | 4:Chromosomal disorders | E R n
+@Q In humans, non-disjunction of the 21ˢᵗ pair of chromosomes leads to :
+@O Acquired Immune Deficiency Syndrome ;; Klinefelter’s Syndrome ;; Turner’s Syndrome ;; Down’s Syndrome
+@K D
+@S 1 Non-disjunction of chromosome 21 gives trisomy 21, Down’s syndrome.
+## 5 | 5:Genetic code | E R n
+@Q Which one of the following codons has dual function ?
+@O AUG ;; AUC ;; ACU ;; ACA
+@K A
+@S 1 AUG codes for methionine and also acts as the initiator codon.
+## 6 | 6:Origin of life | M R n
+@Q Which one of the following options gives the correct temperature condition and the mixture of the gaseous components that were used by S.L. Miller in 1953 to prove abiogenesis of life ?
+@O CH₄, H₂, NO₂ and water vapour at 1800°C ;; CH₄, H₂, NH₃ and water vapour at 1800°C ;; CO₂, H₂, NH₃ and water vapour at 800°C ;; CH₄, H₂, NH₃ and water vapour at 800°C
+@K D
+@S 1 Miller used an electric discharge in a closed flask containing CH₄, H₂, NH₃ and water vapour at 800°C.
+## 7 | 7:Pathogens and parasites | E R n
+@Q The mosquito-borne disease in humans causing chronic inflammation of the lymphatic vessels is :
+@O Elephantiasis ;; Ascariasis ;; Ringworm ;; Amoebiasis
+@K A
+@S 1 Filariasis (elephantiasis), spread by mosquitoes, causes chronic inflammation of the lymphatic vessels.
+## 8 | 8:Microbes as bio-fertilisers | E R n
+@Q In plants, which one of the following helps in the absorption of phosphorus from soil ?
+@O Glomus ;; Rhizobium ;; Frankia ;; Anabaena
+@K A
+@S 1 Fungi of the genus Glomus form mycorrhiza and absorb phosphorus from the soil for the plant.
+## 9 | 6:Human evolution | M R n
+@Q The most primitive ancestor of humans is :
+@O Homo habilis ;; Australopithecus ;; Ramapithecus ;; Homo neanderthalensis
+@K C
+@S 1 Of the options, Ramapithecus (about 15 million years ago) is the earliest.
+## 10 | 9:Cloning vectors | E R n
+@Q The sequence that controls the copy number of linked DNA in the vector is termed :
+@O Selectable marker ;; Ori site ;; Palindromic sequence ;; Recognition site
+@K B
+@S 1 The origin of replication (ori) starts replication and controls the copy number of the linked DNA.
+## 11 | 10:Genetically modified organisms | E U n
+@Q Crystals of Bt toxin produced by some bacteria, do not kill the bacteria producing them because :
+@O bacteria are resistant to the toxin ;; toxin is immature ;; toxin is inactive ;; bacteria encloses ‘toxin’ in a special capsule
+@K C
+@S 1 In the bacterium the toxin exists as an inactive protoxin; it is activated only in the alkaline gut of the insect.
+## 12 | 11:Population interactions: competition | E R n
+@Q The population interaction where one species is harmed and the other is unaffected is :
+@O Amensalism ;; Commensalism ;; Parasitism ;; Predation
+@K A
+@S 1 In amensalism one species is harmed and the other is unaffected.
+## 13 | 3:Birth control | E U n
+@AR Periodic abstinence is a method in which couples avoid coitus from day 10 to 17 of menstrual cycle. || Periodic abstinence has limited effectiveness because menstrual cycles are not always regular.
+@K B
+@S 1 Both statements are true, but the limited effectiveness does not explain what the method is.
+## 14 | 7:Pathogens and parasites | E U n
+@AR Streptococcus pneumoniae and Haemophilus influenzae are responsible for causing infectious diseases in human beings. || A healthy person acquires the infection by inhaling the droplets/aerosols released by an infected person.
+@K A
+@S 1 Both are true: these bacteria cause pneumonia, which spreads to healthy people through inhaled droplets.
+@P key-doubtful
+@T R describes how the disease spreads and hardly explains why the bacteria cause disease; (B) is arguable. Official key (A) kept.
+## 15 | 10:Human insulin and vaccine | M U n
+@AR Biotechnology produces transgenic micro-organisms that act as microfactories for proteins. || To produce proteins for human use like insulin, transgenic microorganisms can be developed.
+@K B
+@S 1 Both statements are true; the key treats R as an application and not as the explanation of A.
+@P key-doubtful
+@T R gives the purpose for which such microorganisms are made, so (A) is arguable. Official key (B) kept.
+## 16 | 12:Productivity | E U n
+@AR Gross primary productivity is always less than net primary productivity. || Rate of synthesis of organic matter by consumers is known as secondary productivity.
+@K D
+@S 1 NPP = GPP − respiration, so GPP is greater than NPP and A is false; R is true.
+## 17 | 2:Male and female reproductive | E R n
+@Q State the cellular nature and functions of myometrium and endometrium.
+@S ½ Myometrium: the middle smooth muscle layer of the uterus.
+@S ½ It contracts strongly during delivery of the baby (parturition).
+@S ½ Endometrium: the inner glandular layer lining the uterine cavity.
+@S ½ It undergoes cyclic changes during the menstrual cycle and supports implantation and pregnancy.
+@F Myometrium: smooth muscle, contracts at parturition; endometrium: glandular, cyclic changes and implantation
+## 18 | 3:Birth control | M U n
+@Q How do ‘implants’ act as an effective method of contraception in human females ? Mention their one advantage over contraceptive pills.
+@S 1 Implants release progestogen alone or with estrogen under the skin, which inhibits ovulation and implantation and thickens cervical mucus to stop or slow the entry of sperms.
+@S 1 Advantage: their effective period is much longer than that of pills.
+@F Progestogen (with or without estrogen) blocks ovulation, implantation and sperm entry; longer lasting
+## 19 | 5:Central Dogma | E U y | Reads a schematic of the central dogma
+@Q (a) Given below is a representation of the “Central dogma” :
+Identify ‘A’, ‘B’ and ‘C’ in the above representation.
+(b) What does the Central dogma state in molecular biology ? Write an example where it is not applicable.
+@S 1 (a) A: replication; B: transcription; C: translation (any two earn the mark).
+@S ½ (b) Genetic information flows from DNA to RNA to protein.
+@S ½ (b) It does not apply in retroviruses such as HIV, where information flows from RNA to DNA.
+@F Replication, transcription, translation; DNA → RNA → protein, reversed in retroviruses
+@G schematic: a circular arrow ‘A’ on DNA, an arrow ‘B’ from DNA to mRNA and an arrow ‘C’ from mRNA to protein
+@B 11 100,340,380,405
+## 20 | 9:Genetic engineering | M U n
+@Q Why is making host cells ‘competent’ essential for rDNA technology ? Mention any two ways by which this can be achieved.
+@S ½ Cells must be able to take up DNA.
+@S ½ DNA is hydrophilic and cannot pass through the cell membrane on its own.
+@S ½ Treating the cells with a specific concentration of a divalent cation such as Ca²⁺.
+@S ½ Heat shock: incubating with rDNA on ice, then briefly at 42°C, then back on ice.
+@F DNA is hydrophilic; Ca²⁺ treatment and heat shock (or microinjection, gene gun)
+## 21 | 11:Population interactions: mutualism | M U n
+@Q Comment on the interaction between a fig tree and wasp. Mention the phenomenon that operates in their relationship.
+@S ½ The fig and the wasp show mutualism.
+@S ½ The female wasp uses the fig fruit to lay eggs and its larvae feed on some developing seeds.
+@S ½ In return the wasp pollinates the fig inflorescence.
+@S ½ The phenomenon operating is co-evolution.
+@F Mutualism: egg laying site and food for pollination; co-evolution
+## 21B | 11:Population interactions: parasitism | E U n
+@Q Explain “brood parasitism” with the help of an example.
+@S 1 In brood parasitism the parasitic bird lays its eggs in the nest of a host bird and lets the host incubate them.
+@S 1 Example: the cuckoo (koel) lays eggs resembling the host’s eggs in size and colour in the nest of the crow.
+@F Eggs laid in a host’s nest; koel and crow
+## 22 | 2:Male and female reproductive | E U y | Identifies parts on a diagram of the female reproductive system
+@Q Given below is the diagram showing a part of the reproductive system of a human female.
+(a) Identify ‘Y’ and write its function.
+(b) Identify ‘Z’ and write the events that may occur here.
+(c) Mention the stage at which the process of oogenesis temporarily gets arrested and name the cells thus formed in the ‘X’ of a baby girl at the time of her birth.
+@S ½ (a) Y: fimbriae.
+@S ½ (a) They help in collecting the ovum after ovulation.
+@S ½ (b) Z: isthmus.
+@S ½ (b) The zygote undergoes cleavage here, moving towards the uterus and forming the morula.
+@S ½ (c) Prophase I of the meiotic division.
+@S ½ (c) Primary oocyte.
+@F Y fimbriae collect the ovum; Z isthmus, cleavage; arrest at prophase I as primary oocytes
+@G diagram of the human female reproductive system with parts labelled X, Y and Z
+@B 13 92,118,335,272
+@T The key calls Z the isthmus; in the figure the leader for Z points to the fallopian tube, where the exact region (isthmus or ampulla) is not clear.
+@P key-doubtful
+## 23 | 4:Multiple alleles | M P y | Reads a blood group pedigree
+@Q Given below is the pedigree chart up to 3 generations (Generation I, Generation II, Generation III) of a family with respect to their blood groups.
+(a) Mention the blood group along with the genotype of the offspring numbered ‘1’ in Generation II.
+(b) Write the possible blood groups along with their genotypes of the offsprings numbered ‘2’ and ‘3’ in Generation III.
+@S ½ (a) Parents ii × IᴬIᴮ. Offspring 1 may be blood group A, genotype Iᴬi.
+@S ½ (a) Or blood group B, genotype Iᴮi.
+@S ½ (b) Offspring 2 (O mother ii × A father Iᴬi): blood group A, genotype Iᴬi.
+@S ½ (b) Or blood group O, genotype ii.
+@S ½ (b) Offspring 3 (mother 1 × IᴬIᴬ father): blood group A, genotype IᴬIᴬ or Iᴬi.
+@S ½ (b) Or blood group AB, genotype IᴬIᴮ (when offspring 1 is Iᴮi).
+@F 1: A (Iᴬi) or B (Iᴮi); 2: A (Iᴬi) or O (ii); 3: A (IᴬIᴬ, Iᴬi) or AB (IᴬIᴮ)
+@G pedigree with blood groups. Generation I: father (male) O married to mother (female) AB. Generation II: a son of group A married to a female of group O; a daughter numbered 1 married to a male marked AA. Generation III: daughter numbered 2 of the first couple; son numbered 3 of the second couple
+@B 13 124,503,586,690
+## 24 | 5:Translation | M U n
+@Q (a) Name the enzyme responsible for the transcription of tRNA.
+(b) Draw a labelled diagram of an initiator tRNA charged with its respective amino acid.
+(c) Explain the role of the initiator tRNA in initiation of protein synthesis.
+@S 1 (a) RNA polymerase III.
+@S 1 (b) Diagram: charged initiator tRNA with methionine at the 3′ end, anticodon UAC paired with the codon AUG on mRNA (½ anticodon, ½ amino acid).
+@S 1 (c) It recognises the start codon AUG and binds to the mRNA, starting translation.
+@F RNA polymerase III; Met-tRNA with anticodon UAC; recognises AUG to start translation
+@X Charged initiator tRNA (NCERT Class 12 Biology, Ch 5): Met at the 3′ end, 5′ end, anticodon UAC, codon AUG on mRNA.
+## 25 | 6:Darwin's contribution | M U n
+@Q Differentiate between the explanations given by Darwin and de Vries respectively on the mechanism of evolution. Write any three differences.
+@S 1 Darwin: evolution is gradual, in small steps. de Vries: it occurs in a single large step (saltation).
+@S 1 Darwin: variations with natural selection over many generations cause speciation. de Vries: a single step mutation causes speciation.
+@S 1 Darwin: variations are small and directional. de Vries: mutations are random and directionless.
+@F Gradual, small directional variations with selection versus sudden, random mutations (saltation)
+## 26 | 10:Gene therapy | M U n
+@Q (a) What is gene therapy ?
+(b) Describe the procedure of such a therapy that could be a permanent cure for a genetic disease. Name the genetic disease.
+@S 1 (a) A collection of methods that allows correction of a gene defect diagnosed in a child or embryo.
+@S ½ (b) The normal gene is isolated from bone marrow cells.
+@S ½ (b) It is introduced into cells at an early embryonic stage.
+@S 1 (b) Disease: adenosine deaminase (ADA) deficiency, a form of severe combined immunodeficiency.
+@F Correcting a defective gene; ADA gene introduced into early embryonic cells cures ADA deficiency
+## 27 | 12:Energy flow | M U n
+@Q Differentiate between :
+(a) Grazing food chain and Detritus food chain (Any three differences)
+(b) Upright pyramid and Inverted pyramid (Any three differences)
+@S ½ (a) Grazing chain starts with green plants (producers); detritus chain starts with dead organic matter and decomposers (saprotrophs).
+@S ½ (a) In aquatic ecosystems a large fraction of energy flows through the grazing chain; in terrestrial ecosystems a much larger fraction flows through the detritus chain.
+@S ½ (a) The grazing chain gets its energy from the sun; the detritus chain from organic remains.
+@S ½ (b) Upright: broad base and narrow apex; inverted: narrow base and broad apex.
+@S ½ (b) Upright: producers exceed herbivores in number and biomass; inverted: producers are fewer or less in biomass than herbivores.
+@S ½ (b) The pyramid of energy is always upright; the pyramid of biomass in the sea is generally inverted.
+@F GFC begins with producers, DFC with detritus; upright pyramids narrow upward, inverted widen upward
+## 28 | 13:Biodiversity conservation | M U n
+@Q (i) What are “biodiversity hotspot” regions ? Mention any two criteria used for determining any region as a “hotspot”.
+(ii) Name any two hotspots of India.
+@S 1 (i) Hotspots are regions with very high species richness and a high degree of endemism.
+@S ½ (i) Criterion: species richness.
+@S ½ (i) Criterion: endemism.
+@S ½ (ii) Western Ghats and Sri Lanka.
+@S ½ (ii) Indo-Burma (the Himalaya is also accepted).
+@F Regions of high species richness and endemism; Western Ghats, Indo-Burma, Himalaya
+## 28B | 13:Patterns of biodiversity | M U n
+@Q Explain giving three reasons, why tropics show greatest level of species diversity.
+@S 1 Tropical latitudes have remained relatively undisturbed and so had a long evolutionary time for species diversification.
+@S 1 Tropical environments are less seasonal, more constant and predictable, which promotes niche specialisation.
+@S 1 More solar energy is available, giving higher productivity.
+@F Long undisturbed evolutionary time, constant climate, more solar energy
+## 29 | 9:Restriction enzymes | M U y | Passage on restriction endonucleases with applied parts
+@Q Read the following passage and answer the questions that follow.
+Restriction endonuclease was isolated for the first time by W. Arber in 1962, in bacteria. DNA, the genetic material can be manipulated by addition or substitution of the desired gene by using a specific restriction endonuclease resulting in rDNA. This is one of the major steps in biotechnology.
+(a) Name the first isolated restriction endonuclease. Why are restriction endonucleases so called ?
+(b) Write the palindrome recognised by EcoRI.
+(c) (i) How does restriction endonuclease function ? Explain.
+OR
+(c) (ii) Write the convention for naming a restriction endonuclease with the help of an example.
+@S ½ (a) Hind II.
+@S ½ (a) They restrict the growth of bacteriophage in E. coli.
+@S 1 (b) 5′-GAATTC-3′ with 3′-CTTAAG-5′.
+@S 1 (c) (i) It inspects the length of a DNA sequence and binds to its specific palindromic recognition sequence. OR (ii) In EcoRI, E stands for the genus Escherichia and co for the species coli.
+@S 1 (c) (i) It cuts each of the two strands at specific points in the sugar-phosphate backbone. OR (ii) R stands for strain RY13 and I for the order in which the enzyme was isolated from that strain.
+@F Hind II, restricts phage growth; GAATTC; binds the palindrome and cuts both backbones (or naming from genus, species, strain, order)
+## 30 | 7:Basic concepts of immunology | M N y | Applies allergy concepts to a school incident
+@Q Read the following passage and answer the questions that follow.
+A senior student, sneezing very badly, with watery eyes and having difficulty in breathing was brought to the school medical room by his fellow friends. The medical room nurse enquired as to what had happened. One of the students said “after the football match we all were sweating profusely, one of our friends sprayed deodorant on us. Soon after the deodorant was sprayed on the senior boy, the symptoms appeared.”
+(a) What are the symptoms seen in the student indicative of ? Elaborate.
+(b) State how the cause of such responses can be confirmed.
+(c) (i) Name the cells in our body and the chemicals produced by them that are responsible for such reactions. Name any two drugs used to reduce these symptoms.
+OR
+(c) (ii) ‘In recent times there is a rise in such reactions amongst urban human population.’ Do you agree ? Give three reasons in support of your answer.
+@S ½ (a) Allergy.
+@S ½ (a) It is the exaggerated response of the immune system to certain antigens present in the environment.
+@S 1 (b) By testing for IgE antibodies, or by injecting very small doses of possible allergens and studying the reaction.
+@S ½ (c) (i) Mast cells. OR (ii) Yes: modern lifestyle has lowered immunity.
+@S ½ (c) (i) They release histamine and serotonin. OR (ii) People are more sensitive to allergens.
+@S ½ (c) (i) Drug: antihistamine. OR (ii) Children grow up in a protected environment.
+@S ½ (c) (i) Second drug: adrenalin or steroids. OR (ii) This early protection reduces exposure and so raises sensitivity.
+@F Allergy; IgE test or skin test; mast cells, histamine and serotonin, antihistamine and adrenalin (or lifestyle reasons)
+## 31 | 1:Double fertilisation | M U n
+@Q (i) Draw a labelled diagram of a fertilised embryo sac of an angiosperm. (label any four parts)
+(ii) Explain double fertilisation in angiospermic plant.
+@S 2 (i) Diagram: fertilised embryo sac, any four labels of zygote (2n), primary endosperm cell, primary endosperm nucleus (3n), degenerating synergids, degenerating antipodals (½ each).
+@S 1 (ii) Syngamy: one male gamete fuses with the egg to form a diploid zygote.
+@S 1 (ii) Triple fusion: the other male gamete fuses with the polar nuclei to form the triploid primary endosperm nucleus.
+@S 1 (ii) Two fusions, syngamy and triple fusion, occur in the embryo sac, so it is called double fertilisation.
+@F Syngamy gives the zygote and triple fusion the PEN
+@X Fertilised embryo sac (NCERT Class 12 Biology, Ch 1): zygote, primary endosperm cell and nucleus, degenerating synergids and antipodals.
+## 31B | 2:Spermatogenesis | M U n
+@Q (i) Draw a labelled diagram of a cross-section of human seminiferous tubule. (label any four parts)
+(ii) Explain the hormonal regulation of spermatogenesis.
+@S 2 (i) Diagram: section of a seminiferous tubule, any four labels of spermatogonia, spermatozoa, Sertoli cells, interstitial cells, spermatocytes, spermatids (½ each).
+@S ½ (ii) GnRH from the hypothalamus acts on the anterior pituitary.
+@S 1 (ii) The anterior pituitary secretes LH and FSH.
+@S 1 (ii) LH acts on Leydig cells, which make androgens; FSH acts on Sertoli cells, which secrete factors.
+@S ½ (ii) Androgens and these factors stimulate spermatogenesis.
+@F GnRH → LH and FSH; Leydig androgens and Sertoli factors drive spermatogenesis
+@X Sectional view of seminiferous tubules (NCERT Class 12 Biology, Ch 2): spermatogonia, spermatozoa, Sertoli cells, interstitial cells.
+## 32 | 5:Gene expression | M U n
+@Q (i) Absence of lactose in the culture medium affects the expression of lac operon in E. coli. Why and how ? Explain.
+(ii) Write any two ways in which the gene expression is regulated in eukaryotes.
+@S 1 (i) Lactose acts as the inducer of the operon.
+@S 1 (i) In its absence the repressor protein binds to the operator region.
+@S 1 (i) RNA polymerase is prevented from transcribing the operon.
+@S 1 (ii) At the transcriptional level: formation of the primary transcript (or its splicing) is controlled.
+@S 1 (ii) Transport of mRNA from the nucleus to the cytoplasm, or the translational level, is controlled.
+@F Without the inducer the repressor binds the operator; regulation at transcription, processing, transport or translation
+## 32B | 4:Mendelian inheritance | M P n
+@Q (i) By taking two suitable traits in a pea plant, work out a dihybrid cross up to F₂ generation.
+(ii) State the Mendel’s law derived from such a cross only.
+@S ½ (i) Parents: RRYY (round yellow) × rryy (wrinkled green).
+@S ½ (i) Gametes: RY and ry.
+@S ½ (i) F₁: RrYy, all round yellow.
+@S ½ (i) F₁ selfed: gametes RY, Ry, rY, ry from each parent.
+@S 1 (i) Punnett rows: RY → RRYY, RRYy, RrYY, RrYy; Ry → RRYy, RRyy, RrYy, Rryy; rY → RrYY, RrYy, rrYY, rrYy; ry → RrYy, Rryy, rrYy, rryy.
+@S 1 (i) F₂: round yellow : round green : wrinkled yellow : wrinkled green = 9 : 3 : 3 : 1.
+@S 1 (ii) Law of independent assortment: when two pairs of traits are combined in a hybrid, segregation of one pair of characters is independent of the other pair.
+@F F₂ 9 : 3 : 3 : 1; law of independent assortment
+@X Dihybrid cross of seed shape and colour (NCERT Class 12 Biology, Ch 4): RRYY × rryy, F₁ RrYy, 4 × 4 Punnett square.
+## 33 | 8:Microbes in sewage | M R n
+@Q Describe the process of wastewater (sewage) treatment under the following heads :
+(i) Primary treatment
+(ii) Secondary treatment
+@S ½ (i) Floating debris is removed by sequential filtration.
+@S ½ (i) Grit (soil and small pebbles) is removed by sedimentation.
+@S ½ (i) Solids that settle form the primary sludge.
+@S ½ (i) The supernatant forms the primary effluent.
+@S ½ (ii) The primary effluent goes to large aeration tanks, with constant mechanical agitation and air pumped in.
+@S ½ (ii) Aerobic microbes grow vigorously into flocs (bacteria associated with fungal filaments).
+@S ½ (ii) They consume most of the organic matter and reduce the BOD greatly.
+@S ½ (ii) The effluent passes to a settling tank where the flocs settle as activated sludge.
+@S ½ (ii) A small part of the activated sludge is returned to the aeration tank as inoculum.
+@S ½ (ii) The rest goes to anaerobic sludge digesters, producing biogas; the effluent is released into rivers.
+@F Filtration and sedimentation, then aerobic flocs lower BOD, settling and anaerobic sludge digestion
+## 33B | 8:Microbes in energy | M U n
+@Q (i) Explain the sequence of events occurring in a biogas plant.
+(ii) Write the components of biogas.
+(iii) Write any three advantages of using cow dung as the raw material.
+@S ½ (i) Bio-wastes are collected in a concrete tank (10-15 feet deep) and a slurry of dung is fed in.
+@S ½ (i) Methanogens (anaerobic bacteria) act on the material.
+@S ½ (i) They break down cellulose and produce biogas.
+@S ½ (i) An outlet pipe supplies the gas to nearby houses.
+@S ½ (ii) Methane.
+@S ½ (ii) Carbon dioxide.
+@S ½ (ii) Hydrogen.
+@S ½ (iii) Cow dung is available in large quantities in rural areas and is cheap.
+@S ½ (iii) It is rich in methanogenic bacteria and cellulosic material.
+@S ½ (iii) The spent slurry can be used as manure; the process is eco-friendly.
+@F Methanogens digest cellulose in the slurry to give CH₄, CO₂ and H₂; cow dung is cheap, plentiful and rich in methanogens

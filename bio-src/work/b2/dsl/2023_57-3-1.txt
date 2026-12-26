@@ -1,0 +1,367 @@
+## 1 | 4:Sex determination | E U n
+@Q Choose the set of sex determining chromosomes that indicates the correct sex of the respective organism.
+@O Homozygous sex chromosomes (ZZ) determine female sex in birds ;; XO type of sex chromosomes determine male sex in grasshoppers ;; XXY condition in humans, as found in Turner Syndrome, determines male sex ;; Homozygous sex chromosomes (XX) produce male sex in Drosophila
+@K B
+@S 1 Grasshoppers show XO type sex determination: males have only one X chromosome besides the autosomes.
+## 2 | 5:DNA replication | M U n
+@Q Given below is a list of steps Meselson and Stahl carried out in their experiment to prove that DNA replication is semi-conservative. Select the option that gives the correct sequence of steps followed by them.
+(i) Bacteria transferred to a N¹⁴ medium and sampled every 20 minutes.
+(ii) All bacteria contain hybrid DNA (N¹⁴ DNA and N¹⁵ DNA).
+(iii) Bacteria grown in N¹⁵ medium for many generations.
+(iv) All bacteria contain N¹⁵ DNA.
+(v) Bacteria contain either all N¹⁴ DNA or all hybrid DNA.
+@O (ii) → (iv) → (iii) → (i) → (v) ;; (i) → (ii) → (v) → (iv) → (iii) ;; (iii) → (iv) → (i) → (ii) → (v) ;; (iv) → (iii) → (ii) → (v) → (i)
+@K C
+@S 1 Grow in ¹⁵N (iii), all DNA heavy (iv), shift to ¹⁴N and sample (i), first generation all hybrid (ii), later generations show the next pattern (v).
+## 3 | 6:Adaptive radiation | E U y | Interprets a picture of two animals from the same habitat
+@Q Identify the option that gives the correct type of evolution exhibited by the two animals shown, living in the same habitat in Australia.
+@O Convergent Evolution ;; Disruptive Selection ;; Divergent Evolution ;; Homologous Ancestry
+@K A
+@S 1 A placental mouse and a marsupial mouse have come to look alike in the same habitat although their ancestry differs: convergent evolution.
+@G drawings of two small animals side by side, labelled Mouse and Marsupial mouse
+@B 5 117,642,552,778
+## 4 | 3:Birth control | E U y | Locates the surgical site on a diagram
+@Q A human male decides to adopt a surgical method for contraception. Identify the point in the diagram where a cut would be made and tied.
+@O Point S ;; Point R ;; Point Q ;; Point P
+@K C
+@S 1 In vasectomy a small part of the vas deferens is removed or tied; point Q marks the vas deferens.
+@G diagram of the male reproductive system with points P, Q, R, S and T marked
+@B 7 208,108,505,443
+## 5 | 2:Pregnancy and placenta | M R n
+@Q Which of the following options correctly matches the name of the hormone to its site of production in the human body ?
+Name of the Hormone | Site of Production
+P. Oxytocin | i. Placenta
+Q. Relaxin | ii. Corpus Luteum
+R. hCG | iii. Pituitary Gland
+S. Progesterone | iv. Ovaries
+@O P-i, Q-iii, R-ii, S-iv ;; P-i, Q-iv, R-iii, S-ii ;; P-iii, Q-iv, R-i, S-ii ;; P-ii, Q-iii, R-i, S-iv
+@K C
+@S 1 Oxytocin: pituitary gland; relaxin: ovaries; hCG: placenta; progesterone: corpus luteum.
+## 6 | 1:Development of seed and formation of fruit | E R n
+@Q Which of the following seeds have remained alive for the longest period ?
+@O Phoenix dactylifera ;; Striga asiatica ;; Mangifera indica ;; Yucca gigantea
+@K A
+@S 1 Seeds of the date palm, Phoenix dactylifera, remained viable for about 2000 years.
+## 7 | 7:Basic concepts of immunology | M U n
+@Q Select the options which is/are incorrect statement(s) with respect to T-lymphocytes in the human body.
+(i) They are a type of white blood cells.
+(ii) They are produced in bone marrow.
+(iii) They remain active at all times in the body.
+(iv) They mature in the bone marrow.
+@O (i) and (iv) only ;; (iii) only ;; (iv) only ;; (iii) and (iv) only
+@K D
+@S 1 T-lymphocytes are not active all the time and they mature in the thymus, not in the bone marrow, so (iii) and (iv) are incorrect.
+@N the scheme accepts either (B), (iii) only, or (D), (iii) and (iv) only
+@P two-correct-options
+## 8 | 13:Loss of biodiversity | M U n
+@Q Human settlement often leads to habitat loss which leads to fragmentation, forming smaller patches of habitats. Select the statements that describe how a small patch differs from a large patch of the same habitat.
+(i) Invasive species will never be seen here.
+(ii) Population of large animals decreases.
+(iii) Biodiversity decreases.
+(iv) Competition from surrounding habitats increases.
+@O (ii), (iii) and (iv) only ;; (ii) and (iv) only ;; (i) and (iii) only ;; (i), (ii) and (iii) only
+@K A
+@S 1 In a small patch large animals decline, biodiversity falls and competition from the surroundings rises; invasive species can still enter it.
+## 9 | 11:Population interactions: parasitism | E U n
+@Q Identify the option that does not exhibit a parasitic relationship.
+@O Head lice in humans ;; Cuscuta on a mango tree ;; Female Anopheles ;; Ticks on dogs
+@K C
+@S 1 The female Anopheles only takes a blood meal for its eggs and is not considered a parasite.
+## 10 | 8:Microbes in food processing | M R n
+@Q Identify the fungus that ripens the famous ‘Roquefort’ cheese :
+@O Saccharomyces cerevisiae ;; Propionibacterium sharmanii ;; Monascus purpureus ;; Penicillium notatum
+@K D
+@S 1 Roquefort cheese is ripened by growing a specific fungus on it, a Penicillium (P. roqueforti); (D) is the only Penicillium listed.
+@N the scheme prints no answer (the mark is to be awarded if attempted)
+@P key-doubtful
+@T The fungus of Roquefort cheese is Penicillium roqueforti, which is not among the options; no option is strictly correct.
+## 11 | 9:Polymerase chain reaction | M U y | Reads a schematic of the PCR steps
+@Q The given schematic illustration shows three steps ‘P’, ‘Q’ and ‘R’ of the polymerase chain reaction.
+Which of the following statements are correct with reference to the illustration given above ?
+(i) Step ‘P’ is showing denaturation at low temperature.
+(ii) Step ‘Q’ is a denaturation of DNA strand at high temperature, followed by annealing.
+(iii) Step ‘R’ is an extension of DNA in presence of thermostable DNA polymerase.
+(iv) Step ‘Q’ is extension with two sets of primers.
+@O (i) and (iii) only ;; (ii) and (iii) only ;; (ii) only ;; (i) only
+@K B
+@S 1 Q shows the separated strands with primers annealed and R shows their extension by a thermostable DNA polymerase; denaturation needs high temperature.
+@G schematic of DNA in three stages marked Step ‘P’, Step ‘Q’ and Step ‘R’, with 5′ and 3′ ends and hatched segments
+@B 11 78,128,545,442
+## 12 | 5:DNA fingerprinting | M N y | Compares DNA band patterns to find parents
+@Q DNA profiles of the child and three individuals 1, 2 and 3 who claim to be the parents of the child are given below. Select the option that shows the correct actual parent/parents of the child.
+@O Individual 1 and 3 ;; Individual 1 and 2 ;; Individual 2 and 3 ;; Individual 1 is the only parent of the child amongst 1, 2 and 3
+@K A
+@S 1 Every band of the child X is present in individual 1 or individual 3, so they are the parents.
+@G DNA band patterns of child X and individuals 1, 2 and 3 side by side
+@B 13 55,200,445,694
+## 13 | 4:Polygenic inheritance | E U n
+@AR In humans the genotype with all the dominant alleles (AABBCC) will have the darkest skin colour. || In a polygenic trait, phenotype reflects the contribution of each allele.
+@K A
+@S 1 Skin colour is polygenic and the effects of the alleles add up, so AABBCC is darkest; R explains A.
+## 14 | 6:Types of natural selection | M U n
+@AR The number of white winged moths decreased drastically after industrialisation in England. || Effects of industrialisation were more marked in rural areas of England.
+@K C
+@S 1 White winged moths declined after industrialisation; the effect was marked in industrial areas, not rural ones, so R is false.
+## 15 | 7:Basic concepts of immunology | E U n
+@AR More and more children in metro cities of India suffer from allergies and asthma due to sensitivity to the environment. || Modern day lifestyle and a protected environment in early life has resulted in lowering the immunity.
+@K A
+@S 1 Both are true: a protected environment early in life lowers immunity, which explains the rise in allergies and asthma.
+## 16 | 11:Population interactions: mutualism | E U n
+@AR The Mediterranean orchid Ophrys uses sexual deceit to get pollinated by a species of bee. || The female bee changes its colour depending on the temperature of the area.
+@K C
+@S 1 Ophrys resembles the female bee and is pollinated by pseudocopulation; the female bee does not change colour with temperature.
+## 17 | 1:Development of male and female gametophytes | E U n
+@Q (a) Explain the process of the development of a male gametophyte in an angiosperm.
+(b) Why is it called a male gametophyte ?
+@S ½ (a) Cells of the sporogenous tissue, the pollen mother cells (microspore mother cells) in the anther, undergo meiosis to form microspore tetrads.
+@S ½ (a) The microspores separate and mature into pollen grains, the male gametophytes.
+@S ½ (b) Its generative cell divides.
+@S ½ (b) It forms the two male gametes.
+@F Pollen mother cell → meiosis → microspore tetrad → pollen grain; called male gametophyte as it forms the male gametes
+## 18 | 8:Microbes in sewage | M U n
+@Q (a) Write the first step the primary effluent undergoes when it enters the secondary treatment plant and state the purpose.
+(b) What is the level of B.O.D indicative of in the secondary treatment plant ? Mention its significance.
+@S ½ (a) The primary effluent is passed into aeration tanks, where it is constantly agitated and air is pumped in.
+@S ½ (a) Purpose: vigorous growth of aerobic microbes into flocs, which consume the organic matter and reduce the BOD.
+@S ½ (b) BOD is a measure of the organic matter (polluting potential) in the water.
+@S ½ (b) The greater the BOD, the more is the polluting potential.
+@F Aeration with agitation for floc growth; BOD measures organic matter, higher BOD means more pollution
+## 19 | 12:Energy flow | M N y | Reads a food web of numbered organisms
+@Q Given below is a food web that involves nine organisms.
+(a) Identify two producers and two carnivores shown in the food web.
+(b) Is it possible to make an ecological pyramid depicting this food web ? Give reason in support of your answer.
+@S ½ (a) Producers: any two of 1, 2, 3.
+@S ½ (a) Carnivores: any two of 6, 7, 8, 9.
+@S ½ (b) No.
+@S ½ (b) An ecological pyramid does not accommodate a food web. (The scheme also accepts "Yes, as no organism in this web occupies more than one trophic level".)
+@F Producers 1, 2 (or 3); carnivores 6, 7 (or 8, 9); a pyramid does not accommodate a food web
+@G food web of nine organisms numbered 1 to 9 joined by arrows
+@B 17 110,460,378,642
+## 20 | 13:Loss of biodiversity | M U n
+@Q Illustrate with the help of an example how introduction of an alien species turns invasive and causes decline of an indigenous species.
+@S 1 Example: Nile perch introduced into Lake Victoria in east Africa (also accepted: African catfish Clarias gariepinus, or Parthenium, Lantana, water hyacinth).
+@S 1 Its effect: it led to the extinction of more than 200 species of cichlid fish (catfish threatens the indigenous catfishes; the invasive weeds threaten native plants).
+@F Nile perch in Lake Victoria eliminated over 200 species of cichlid fish
+## 21 | 9:Selection of recombinants | M U n
+@Q ‘Insertional inactivation’ is a method to detect recombinant DNA. Explain the method.
+@S ½ The desired DNA is inserted within the coding sequence of the enzyme β-galactosidase.
+@S ½ The gene for the enzyme is thereby inactivated (insertional inactivation).
+@S ½ With a chromogenic substrate, bacteria whose plasmid has no insert (non-recombinants) give blue colonies.
+@S ½ Bacteria with the insert (recombinants) give colonies with no colour.
+@F Insert inactivates β-galactosidase: recombinants are colourless, non-recombinants blue
+## 21B | 10:Biotechnology in health | M U n
+@Q Explain how recombinant DNA technology is used to detect a disease even before any clinical symptom appears.
+@S ½ PCR (polymerase chain reaction) is used to detect the disease before symptoms appear.
+@S ½ The DNA is denatured by heating.
+@S ½ Primers specific to the pathogen are annealed.
+@S ½ Extension amplifies the pathogen DNA so that even very little of it is detected. (The scheme also accepts the method of a radioactive probe hybridised to cloned DNA and read by autoradiography.)
+@F PCR amplifies pathogen DNA using specific primers (or a radioactive probe detects a mutated gene)
+## 22 | 5:Transcription | M U n
+@Q (i) How many types of RNA polymerases are there in a eukaryote cell ? Mention which one of them transcribes hnRNA.
+(ii) Write the changes that hnRNA undergoes before it leaves the nucleus as mRNA.
+@S ½ (i) Three types of RNA polymerases.
+@S 1 (i) RNA polymerase II transcribes hnRNA.
+@S ½ (ii) Splicing: introns are removed and exons are joined in a defined order.
+@S ½ (ii) Capping: methyl guanosine triphosphate is added at the 5′ end.
+@S ½ (ii) Tailing: 200-300 adenylate residues are added at the 3′ end.
+@F Three; RNA polymerase II; splicing, capping and tailing
+## 22B | 5:DNA packaging | M U n
+@Q The length of DNA in any cell is far greater than the dimension of its nucleus. Explain how this enormous DNA is packaged in a eukaryotic cell.
+@S ½ There is a set of positively charged basic proteins called histones.
+@S ½ Histones are rich in the basic amino acids lysine and arginine.
+@S ½ The negatively charged DNA is wrapped around the positively charged histones.
+@S ½ Eight histone molecules form a unit called the histone octamer.
+@S ½ DNA wound on the octamer forms a nucleosome, which typically contains 200 bp of DNA helix.
+@S ½ Nucleosomes are the repeating units of chromatin, seen as a ‘beads-on-string’ structure.
+@F DNA wraps around histone octamers to form nucleosomes, the repeating units of chromatin
+## 23 | 3:Infertility | M U n
+@Q Expand and explain the following techniques used in the ‘Test Tube Baby’ programme :
+(a) GIFT
+(b) ZIFT
+(c) IUI
+@S ½ (a) Gamete Intra Fallopian Transfer.
+@S ½ (a) An ovum collected from a donor is transferred into the fallopian tube of another female who cannot produce one but can provide a suitable environment for fertilisation and development.
+@S ½ (b) Zygote Intra Fallopian Transfer.
+@S ½ (b) The zygote or early embryo with up to 8 blastomeres is transferred into the fallopian tube.
+@S ½ (c) Intra Uterine Insemination.
+@S ½ (c) Semen collected from the husband or a healthy donor is artificially introduced into the vagina or uterus of the female.
+@F GIFT: ovum into fallopian tube; ZIFT: zygote or early embryo into fallopian tube; IUI: semen into the uterus
+@T The stem calls all three test tube baby techniques; the scheme also accepts that GIFT and IUI have no role in that programme (fertilisation is inside the body).
+## 24 | 2:Spermatogenesis | M U y | Reads a section of a seminiferous tubule
+@Q Given below is a diagrammatic sectional view of a seminiferous tubule. State the developmental process of :
+(a) (i) ‘b’ from ‘a’.
+(ii) ‘e’ from ‘d’.
+(iii) ‘d’ from ‘b’.
+(b) Identify ‘a’, ‘b’ and ‘c’.
+@S ½ (a)(i) ‘b’ (secondary spermatocytes) is formed from ‘a’ (primary spermatocytes) by the first meiotic division.
+@S ½ (a)(ii) ‘e’ (sperms) is formed from ‘d’ (spermatids) by spermiogenesis.
+@S ½ (a)(iii) ‘d’ (spermatids) is formed from ‘b’ by the second meiotic division.
+@S ½ (b) a: primary spermatocyte.
+@S ½ (b) b: secondary spermatocyte.
+@S ½ (b) c: Sertoli cell.
+@F Meiosis I; spermiogenesis; meiosis II; a primary spermatocyte, b secondary spermatocyte, c Sertoli cell
+@G sectional view of a seminiferous tubule with cells labelled a, b, c, d and e
+@B 21 170,113,552,458
+## 25 | 6:Darwin's contribution | H U n
+@Q (a) Darwin’s theory of Natural Selection is widely accepted but some limitations have been identified by modern biologists. Mention the limitations identified.
+(b) Name and state the most accepted theory of evolution in modern times.
+(c) Mention any two ways the limitations identified in Darwin’s theory of evolution are explained in modern biology.
+@S 1 (a) Darwin’s theory could not explain how the variations arise.
+@S ½ (b) The synthetic theory of evolution.
+@S ½ (b) Origin of species is based on the interaction of genetic variation and natural selection.
+@S ½ (c) Mutation.
+@S ½ (c) Recombination during meiosis (crossing over), hybridisation or sexual reproduction.
+@F Source of variation unexplained; synthetic theory; mutation and recombination
+## 26 | 7:Adolescence, drug | M U y | Identifies a drug class from its chemical structure
+@Q (a) Name the category of drugs represented by the chemical structure given above.
+(b) If the methyl group is substituted by acetyl group we get a bitter crystalline compound. Name the compound.
+(c) Name the natural source of these compounds.
+(d) State the harmful effects of this class of drugs on the human body.
+@S ½ (a) Opioids (the structure is morphine).
+@S ½ (b) Diacetylmorphine (smack).
+@S 1 (c) Papaver somniferum (poppy plant).
+@S ½ (d) They are depressants.
+@S ½ (d) They slow down body functions.
+@F Opioid; diacetylmorphine (heroin, smack); Papaver somniferum; depressant that slows body functions
+@G chemical structure of a drug molecule with fused rings, two HO groups and an N–CH₃ group
+@B 23 108,80,340,268
+@T Stem (b) says the methyl group is substituted; heroin is in fact made by acetylating the two hydroxyl groups of morphine. The intended answer is unaffected.
+## 27 | 10:Genetically modified organisms | M U n
+@Q (a) Write the scientific name of the nematode that infests the tobacco plants and the part that it infests.
+(b) How is Agrobacterium used to protect tobacco plant from this attack ?
+@S ½ (a) Meloidogyne incognita.
+@S ½ (a) It infests the roots.
+@S ½ (b) Using Agrobacterium as vector, nematode-specific genes are introduced into the host plant.
+@S ½ (b) The introduced DNA produces both sense and anti-sense RNA in the host cells.
+@S ½ (b) The two complementary RNAs form double stranded RNA, which initiates RNA interference (RNAi).
+@S ½ (b) The specific mRNA of the nematode is silenced, so the parasite cannot survive in the transgenic host.
+@F Meloidogyne incognita, roots; RNAi silences the nematode mRNA
+## 28 | 11:Population interactions: parasitism | M U n
+@Q Explain the following population interactions with the help of one example each :
+(a) Brood Parasitism
+(b) Co-evolution of mutualists
+@S ½ (a) The parasitic bird lays eggs resembling those of the host in the host bird’s nest and lets the host hatch them.
+@S 1 (a) Example: the cuckoo (koel) lays its eggs in the nest of the crow.
+@S ½ (b) Evolution of one species is tightly linked with the evolution of the other.
+@S 1 (b) Example: plant and pollinator, such as the fig and its wasp.
+@F Cuckoo eggs in a crow’s nest; fig and wasp co-evolve
+## 29 | 4:Mendelian disorders | M N y | Analyses a three-generation pedigree
+@Q The following pedigree chart shows the inheritance of a genetic disorder up to three generations of a family. Observe the chart and answer the questions that follow.
+(i) Is the disease sex-linked or autosomal as per the chart ? Give reasons in support of your answer.
+(ii) Is it a recessive or a dominant disorder ?
+(iii) Write the genotypes of the individuals ‘C’, ‘D’ and ‘H’.
+(iv) (a) If the female ‘D’ marries a normal man, what will be the probability of their daughter being a sufferer of this disease ?
+OR
+(iv) (b) If the mother ‘B’ is a carrier of the disease, what will be the probability of their daughter being a sufferer of this disease ?
+@S ½ (i) Sex-linked disorder.
+@S ½ (i) More males are affected, as a male has only one X chromosome and an affected one expresses itself.
+@S 1 (ii) Recessive.
+@S 1 (iii) C: XXᶜ; D: XXᶜ; H: XXᶜ (Xᶜ carries the affected allele; any two correct earn the mark).
+@S 1 (iv) (a) 0%. OR (b) 50%.
+@F X-linked recessive; C, D, H are carriers XXᶜ; (a) 0% OR (b) 50%
+@G pedigree chart. Generation I: ‘B’ unaffected female married to ‘A’ affected male. Generation II: ‘C’ unaffected female, ‘D’ unaffected female, ‘E’ affected male married to ‘F’ unaffected female. Generation III (children of E and F): ‘G’ unaffected female, ‘H’ unaffected female, ‘I’ affected male
+@B 25 58,328,542,512
+@P key-doubtful
+@T The chart is also consistent with autosomal recessive inheritance (with F a carrier); the key's sex-linked answer rests on more males being affected, which does not exclude the autosomal pattern.
+## 30 | 7:Pathogens and parasites | M U y | Traces a parasite life cycle from a diagram
+@Q The diagram shows the life cycle of a pathogenic protozoan.
+(i) Name the parasitic stage that is being transferred from host ‘X’ to host ‘Y’.
+(ii) Write the changes the parasite undergoes in the liver.
+(iii) Write the changes the parasite undergoes when it enters the RBC.
+(iv) (a) Trace the changes the parasite undergoes when the host ‘X’ takes its blood meal from infected host ‘Y’.
+OR
+(iv) (b) At which stage during the life cycle of the pathogen does the host ‘Y’ experience the symptoms of the disease ? Name the disease and the toxic substance responsible for these symptoms.
+@S 1 (i) Sporozoites.
+@S 1 (ii) It reproduces asexually (and multiplies).
+@S ½ (iii) In the RBCs it again multiplies asexually.
+@S ½ (iii) Some parasites finally develop into gametocytes.
+@S 1 (iv) (a) Fertilisation and development take place in host ‘X’, ultimately forming the infective sporozoites. OR (b) At the bursting of the RBCs; the disease is malaria and the toxin is haemozoin (any two earn the mark).
+@F Sporozoites; asexual multiplication in liver and RBCs, then gametocytes; (a) fertilisation in mosquito to sporozoites OR (b) RBC rupture, malaria, haemozoin
+@G life cycle of a protozoan between Host ‘X’ and Host ‘Y’ with arrows ‘A’, ‘B’, ‘C’, ‘D’, mosquito bites, the liver and RBCs
+@B 27 58,103,597,464
+## 31 | 9:Cloning vectors | M U n
+@Q Answer the following questions with respect to recombinant DNA technology :
+(i) Why is plasmid considered to be an important tool in rDNA technology ? From where can plasmids be isolated ? (Any two sources)
+(ii) Explain the role of ‘ori’ and selectable marker in a cloning vector.
+(iii) “r-DNA technology cannot proceed without restriction endonuclease.” Justify.
+@S 1 (i) A plasmid can act as a vector: it replicates on its own (has ori) to make many copies, carries selectable markers and is small, which eases insertion of foreign DNA.
+@S ½ (i) Source: E. coli (bacteria).
+@S ½ (i) Second source: Salmonella typhimurium or Agrobacterium tumefaciens (any other correct example).
+@S 1 (ii) ‘ori’ is the sequence where replication starts; DNA linked to it replicates in the host, and it controls the copy number.
+@S 1 (ii) A selectable marker helps identify and eliminate non-transformants and lets transformants grow selectively.
+@S 1 (iii) Restriction endonucleases recognise specific palindromic sequences and cut both vector and foreign DNA at those sites, giving sticky ends that can be ligated to form recombinant DNA.
+@F Vector with ori, marker and small size; ori starts replication, marker selects transformants; restriction enzymes make compatible cuts
+@T The scheme prints Salmonella typhi; NCERT names Salmonella typhimurium.
+## 31B | 10:Genetically modified organisms | M U n
+@Q Answer the following questions based on Bt-crops :
+(i) Why do farmers prefer to grow Bt cotton crop than genetically unmodified cotton crops ?
+(ii) Name any two insects that are killed by Bt toxin.
+(iii) Explain the mechanism by which Bt toxin kills the insects but not the bacterium which possesses the toxin.
+@S 1 (i) Bt cotton is resistant to insect pests, so it gives a higher yield.
+@S ½ (ii) Cotton bollworm (or corn borer, tobacco budworm, armyworm).
+@S ½ (ii) Beetles (coleopterans) or flies and mosquitoes (dipterans).
+@S ½ (iii) In the bacterium the Bt toxin exists as an inactive protoxin.
+@S ½ (iii) The insect ingests it.
+@S ½ (iii) The alkaline pH of the insect gut solubilises the crystals and converts the protoxin into the active toxin.
+@S ½ (iii) The activated toxin binds to the surface of the midgut epithelial cells.
+@S ½ (iii) It creates pores in them.
+@S ½ (iii) The cells swell and lyse, and the insect dies.
+@F Pest resistance and higher yield; bollworm, beetles; protoxin activated only in the alkaline insect gut, which lyses midgut cells
+## 32 | 5:Translation | M U n
+@Q Protein synthesis requires the services of all three types of RNAs, namely t-RNA, m-RNA and r-RNA. Explain the role of each of them during the process of protein synthesis in prokaryotes.
+@S ½ tRNA acts as the adapter molecule.
+@S ½ It has an amino acid acceptor end and an anticodon loop.
+@S ½ It brings the specific amino acid to the ribosome.
+@S ½ The initiator tRNA starts translation.
+@S ½ mRNA is the template that carries the information as codons.
+@S ½ Its start codon AUG initiates and a stop codon (UAA, UAG or UGA) terminates protein synthesis.
+@S ½ rRNA with proteins makes up the ribosome.
+@S ½ The large subunit has two sites where charged tRNAs bind close enough for a peptide bond.
+@S ½ The small subunit meets the mRNA and translation begins.
+@S ½ rRNA of the large subunit acts as the catalyst (ribozyme) for peptide bond formation.
+@F tRNA adapter, mRNA template, rRNA structural and catalytic part of the ribosome
+## 32B | 4:Mendelian inheritance | M P y | Works out a dihybrid cross
+@Q A homozygous tall pea plant with green seeds is crossed with a homozygous dwarf pea plant with yellow seeds.
+(i) Write the possible phenotype and genotype of F₁ generation.
+(ii) State the laws of Mendel that are proved true by the F₁ generation.
+(iii) Mention the F₂ phenotypic ratio along with their possible phenotypes.
+(iv) Write the genotypes of the male and female gametes produced by F₁ progeny.
+@S ½ (i) Phenotype: tall plant with yellow seeds.
+@S ½ (i) Genotype: TtYy (from TTyy × ttYY).
+@S 1 (ii) Law of dominance: of two contrasting traits only the dominant one appears in F₁; the recessive one is not expressed.
+@S 1 (ii) Law of segregation: the two factors stay together in the hybrid without blending and separate at gamete formation.
+@S ½ (iii) Tall yellow : tall green : dwarf yellow : dwarf green.
+@S ½ (iii) 9 : 3 : 3 : 1.
+@S ½ (iv) Male gametes of F₁: TY, Ty, tY, ty.
+@S ½ (iv) Female gametes of F₁: TY, Ty, tY, ty.
+@F F₁ TtYy tall yellow; 9 : 3 : 3 : 1; gametes TY, Ty, tY, ty
+@X Punnett square of the dihybrid cross (NCERT Class 12 Biology, Ch 4): TTyy × ttYY, F₁ TtYy, 4 × 4 square for F₂.
+@T Segregation is strictly inferred from F₂, not F₁; the scheme lists it under (ii).
+## 33 | 2:Oogenesis | M U y | Reads a diagram of a human ovum
+@Q Given below is a diagrammatic representation of a human ovum.
+(i) Identify the parts ‘a’, ‘b’ and ‘c’.
+(ii) This ovum is released from the ovary with incomplete meiotic division. When, where and how is the meiotic division completed ?
+(iii) How does an ovum ensure the entry of a single sperm during fertilisation ?
+@S ½ (i) a: cells of the corona radiata.
+@S ½ (i) b: zona pellucida (perivitelline space also accepted).
+@S ½ (i) c: haploid nucleus.
+@S ½ (ii) When: after the sperm enters the cytoplasm of the ovum (secondary oocyte).
+@S ½ (ii) Where: in the fallopian tube.
+@S ½ (ii) How: sperm entry induces completion of the second meiotic division of the secondary oocyte.
+@S ½ (ii) The division is unequal, forming a second polar body and a haploid ovum (ootid).
+@S 1½ (iii) When a sperm contacts the zona pellucida, it induces changes in the membrane that block the entry of additional sperms.
+@F a corona radiata, b zona pellucida, c nucleus; meiosis II completes on sperm entry in the fallopian tube; zona pellucida changes block polyspermy
+@G diagram of a human ovum with parts labelled a, b, c and d
+@B 31 120,142,385,366
+## 33B | 1:Double fertilisation | M U n
+@Q (i) Double fertilisation is an event unique to all flowering plants. Explain the process.
+(ii) Give a reason for the following :
+(1) A seed of an orange has many embryos.
+(2) Cashew is a false fruit but Guava is a true fruit.
+@S 1 (i) Double fertilisation is the occurrence of two fusions, syngamy and triple fusion, in the embryo sac.
+@S 1 (i) Syngamy: one male gamete fuses with the egg cell to form a diploid zygote.
+@S 1 (i) Triple fusion: the other male gamete fuses with the two polar nuclei to form the triploid primary endosperm nucleus.
+@S 1 (ii)(1) Some nucellar cells around the embryo sac divide, protrude into it and develop into many embryos (polyembryony).
+@S ½ (ii)(2) In cashew the thalamus also contributes to fruit formation, so it is a false fruit.
+@S ½ (ii)(2) Guava develops only from the ovary, so it is a true fruit.
+@F Syngamy plus triple fusion; nucellar embryony in orange; cashew includes thalamus, guava only ovary
