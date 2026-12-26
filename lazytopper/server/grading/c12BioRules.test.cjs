@@ -44,20 +44,17 @@ test('a Class 12 Biology paper carries ONLY the Biology block, on every transpor
   }
 });
 
-test('the rulebook does not contradict the block: units, state symbols, the absent-diagram deduction and the checklist are re-stated', () => {
+test('the rulebook does not contradict the block: state symbols, the absent-diagram deduction and the checklist are re-stated', () => {
   const r = build(C12_BIO, 'Biology', {}).rulebook;
-  assert.doesNotMatch(r, /a missing unit: ALWAYS/);
-  assert.doesNotMatch(r, /loses EXACTLY ½ — ONCE per question, however many answers in it lack the unit/);
   assert.doesNotMatch(r, /write the state symbols \(s\)/);
   assert.doesNotMatch(r, /That is TWO deductions, not one/);
-  assert.doesNotMatch(r, /SI units on numerical answers/);
   assert.match(r, /For Biology: check each value point on its own/);
   assert.deepEqual(R.SWAP_MISSES, [], 'every swapped sentence was found exactly once');
 });
 
 test('the block stays under the latency cap and carries the conventions that matter', () => {
   assert.ok(BIO.length <= R.C12_RULES_MAX_CHARS, BIO.length + ' chars');
-  for (const s of ['VALUE POINTS ARE INDEPENDENT', 'a wrong extra does not cancel a right one', 'Spelling is never marked', '½ mark for any 6 correct labelling', 'any two corresponding differences',
+  for (const s of ['VALUE POINTS ARE INDEPENDENT', 'only the FIRST N written are marked', 'Spelling is never marked', '½ mark for any 6 correct labelling', 'any two corresponding differences',
     'accept other symbols used for the same', 'No marks will be awarded if polarity is not correctly shown', 'It should be penalized only once', 'NUMERICALS ONLY ON THIS PAPER']) assert.ok(BIO.includes(s), s);
 });
 
@@ -74,7 +71,7 @@ test('Class 10 and the other Class 12 papers never see any Biology text; the sta
     for (const st of [{ examSubject: 'biology' }, { examClass: 10, examSubject: 'biology' }]) assert.equal(text(build(st, subject, extra)), plain);
     for (const st of [{}, { examClass: 12 }, { examClass: 12, examSubject: 'chemistry' }, { examClass: 12, examSubject: 'physics' }]) {
       const t = text(build(st, subject, extra));
-      assert.ok(!t.includes(HEADS.bio) && !t.includes('For Biology: check') && !t.includes('see B14 below'));
+      assert.ok(!t.includes(HEADS.bio) && !t.includes('For Biology: check') && !t.includes('see UNITS and B14'));
     }
     assert.ok(text(build({ examClass: 12 }, subject, extra)).includes(HEADS.maths));
   }
@@ -104,7 +101,7 @@ const grade = (steps, q, raw = {}, stamp = C12_BIO) => P.normaliseQuestionResult
   { qNumber: 1, subject: 'Science', annotatedSteps: JSON.parse(JSON.stringify(steps)), studentFinalAnswer: null, finalAnswerCorrect: true, teacherNote: 'n', ...raw }, { acceptsV2: true, subjectHint: 'Biology' });
 const marks = (r) => r.annotatedSteps.map((s) => s.marksAwarded);
 
-test('B2: a wrong point never zeroes a later right one, even when the model calls the final answer wrong (it did under the shared Class 12 rule)', () => {
+test('B2: a wrong point never zeroes a later right one, even when the model calls the final answer wrong', () => {
   const steps = [right('Nucleosome'), wrong('Histones are acidic', 0.5, '× Histones are basic.'), right('Euchromatin is loosely packed, heterochromatin is densely packed', 1, { teacherAnnotation: '✓ Correct, consistent with the scheme.' })];
   const bio = grade(steps, { marks: 2 }, { finalAnswerCorrect: false });
   assert.deepEqual(marks(bio), [0.5, 0, 1]);
@@ -112,30 +109,109 @@ test('B2: a wrong point never zeroes a later right one, even when the model call
   assert.equal(grade(steps, { marks: 2 }, { finalAnswerCorrect: false }, { examClass: 12 }).marksAwarded, 0.5, 'the Maths rule this branch keeps out of Biology');
 });
 
-test('the set-up ruling still holds between two CALCULATION lines: a wrong relation loses the value computed from it', () => {
-  const steps = [wrong('R = GPP + NPP', 0.5, '× Wrong formula: R = GPP − NPP.'), right('R = 4000 + 2000 = 6000', 0.5, { teacherAnnotation: '✓ Correct from the wrong formula.' })];
-  assert.equal(grade(steps, { marks: 2, finalAnswer: 'R = 2000' }, { finalAnswerCorrect: false }).marksAwarded, 0);
+/* The set-up ruling and error carried forward follow the VALUE, not the position (review of 423348dd, items 2 and 3) */
+const slip = (studentWork, m, ann) => wrong(studentWork, m, ann, { mistakeType: 'calculation' });
+const unpaid = (studentWork, m, ann = '× From the wrong value.') => wrong(studentWork, m, ann, { mistakeType: null });
+const HW = { marks: 4, questionText: '40% of all beetles are red (bb). A. Frequency of red beetles? B. Percentage heterozygous? C. Frequency of homozygous dominant?', finalAnswer: 'A. q² = 0.4 (q = 0.63). B. About 47%. C. 0.14' };
+
+test('set-up ruling: a value computed from the wrong relation is lost, by symbol or by value, and so is what is built on it', () => {
+  const raw = { finalAnswerCorrect: false };
+  assert.equal(grade([wrong('R = GPP + NPP', 0.5, '× Wrong formula.'), right('R = 4000 + 2000 = 6000')], { marks: 2, finalAnswer: 'R = 2000 g C/m²/year' }, raw).marksAwarded, 0);
+  assert.equal(grade([wrong('NPP = GPP + R = 4000 + 1500 = 5500', 1, '× Wrong formula.'), right('Energy to herbivores = 10% of 5500 = 550', 1), right('Energy to carnivores = 10% of 550 = 55', 1)], { marks: 3 }, raw).marksAwarded, 0);
+});
+test('set-up ruling: an independent right point keeps its marks (review item 2, exact inputs)', () => {
+  const raw = { finalAnswerCorrect: false };
+  assert.equal(grade([wrong('Endosperm = 5+5 = 10', 1, '× Endosperm is triploid.'), right('Zygote = 5+5 = 10', 1)], { marks: 2, finalAnswer: 'Endosperm 15, zygote 10' }, raw).marksAwarded, 1);
+  const maize = { marks: 3, questionText: 'If the cells in the leaves of a maize plant contain 10 chromosomes each, write the number of chromosomes in its endosperm and zygote.', finalAnswer: 'Endosperm 15 (triple fusion), zygote 10 (syngamy)' };
+  assert.equal(grade([wrong('Endosperm = 5+5 = 10', 0.5, '× Triploid: 15.'), right('Triple fusion'), right('Syngamy'), right('Zygote = 5+5 = 10')], maize, raw).marksAwarded, 1.5);
+  assert.equal(grade([right('q² = 0.4, q = 0.63', 1), right('p = 1 − 0.63 = 0.37', 1), wrong('Heterozygous = pq = 0.37 × 0.63 = 0.23', 1, '× The relation is 2pq.'), right('p² = 0.37 × 0.37 = 0.14', 1)], HW, raw).marksAwarded, 3);
+});
+test('error carried forward: a line that uses the slipped value earns its marks, with or without an operator (review item 3, exact inputs)', () => {
+  const q63 = right('q = 0.63', 1);
+  const p47 = slip('p = 0.47', 1, '× 1 − 0.63 is 0.37.');
+  assert.equal(grade([q63, p47, unpaid('2pq = 2×0.47×0.63 = 0.59', 1)], { ...HW, marks: 3 }).marksAwarded, 2);
+  assert.equal(grade([q63, p47, unpaid('2pq = 0.59', 1)], { ...HW, marks: 3 }).marksAwarded, 2);
+  assert.equal(grade([q63, p47, unpaid('2pq = 0.59', 1), unpaid('p² = 0.22', 1)], HW).marksAwarded, 3);
+});
+test('error carried forward never pays a line that does not use the slipped value, or a worded point', () => {
+  assert.equal(grade([slip('Zygote = 5 + 4 = 9', 1, '× 5 + 5 is 10.'), unpaid('Endosperm = 20', 1, '× Not right.')], { marks: 2 }).marksAwarded, 0);
+  const worded = [slip('FSH causes ovulation', 1, '× LH does.'), step({ studentWork: 'Progesterone', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5, status: 'partial', teacherAnnotation: '½ Function not written.' })];
+  assert.deepEqual(marks(grade(worded, { marks: 2 })), [0, 0.5]);
 });
 
-test('error carried forward and the miscopy half: only between calculations, never on worded points', () => {
-  const worded = [step({ studentWork: 'FSH causes ovulation', marksAvailable: 1, marksAwarded: 0, marksDeducted: 1, status: 'incorrect', mistakeType: 'silly', teacherAnnotation: '× LH causes ovulation.' }),
-    step({ studentWork: 'Progesterone', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5, status: 'partial', teacherAnnotation: '½ Function not written.' })];
-  const w = grade(worded, { marks: 2 });
-  assert.deepEqual(marks(w), [0, 0.5]);
-  const sums = [step({ studentWork: 'p = 1 − 0.63 = 0.47', marksAvailable: 1, marksAwarded: 0, marksDeducted: 1, status: 'incorrect', mistakeType: 'calculation', teacherAnnotation: '× 1 − 0.63 is 0.37.' }),
-    step({ studentWork: '2pq = 2 × 0.47 × 0.63 = 0.59', marksAvailable: 1, marksAwarded: 0, marksDeducted: 1, status: 'incorrect', teacherAnnotation: '× From the wrong p.' })];
-  assert.equal(grade(sums, { marks: 3, finalAnswer: 'about 47%' }).annotatedSteps[1].marksAwarded, 1, 'penalised once');
+/* Units: CLAUDE.md §13, ½ once, only on a number whose key has a unit (items 5a and 6) */
+const NPP = { marks: 1.5, questionText: 'Calculate the respiration losses.', solutionSteps: ['[½ mark] GPP − R = NPP', '[1 mark] R = 2000 g C/m²/year'], finalAnswer: 'R = 2000 g C/m²/year' };
+const short = (studentWork, ann, m = 1) => step({ studentWork, marksAvailable: m, marksAwarded: m - 0.5, marksDeducted: 0.5, status: 'partial', mistakeType: 'presentation', teacherAnnotation: ann });
+test('units: a missing or wrong unit costs ½ where the key has one, and names it', () => {
+  for (const ann of ['½ Unit missing.', '½ Wrong unit.']) {
+    const r = grade([right('GPP − R = NPP'), short('R = 4000 − 2000 = 2000', ann)], NPP);
+    assert.equal(r.marksAwarded, 1, ann);
+    assert.equal(r.annotatedSteps[1].mistakeType, 'presentation');
+    assert.ok(r.annotatedSteps[1].teacherAnnotation.includes('g C/m²/year'));
+  }
+});
+test('units: never twice, never on a count, a frequency or a worded point', () => {
+  const two = { marks: 2, questionText: 'Find R and the NPP.', solutionSteps: ['[1 mark] R = 2000 g/m²/year', '[1 mark] NPP = 1500 g/m²/year'], finalAnswer: 'R = 2000 g/m²/year; NPP = 1500 g/m²/year' };
+  assert.equal(grade([short('R = 2000', '½ Unit missing.'), short('NPP = 1500', '½ Unit missing.')], two).marksAwarded, 1.5);
+  const count = { marks: 1.5, questionText: 'How many chromosomes?', solutionSteps: ['[1½ marks] Endosperm = 15 chromosomes'], finalAnswer: 'Endosperm 15' };
+  assert.equal(grade([right('Triple fusion'), short('Endosperm = 15', '½ Unit missing.')], count).marksAwarded, 1.5);
+  assert.equal(grade([right('q = 0.63'), short('p = 0.37', '½ Unit missing.')], { marks: 1.5, solutionSteps: ['[1½ marks] q = 0.63, p = 0.37'], finalAnswer: 'p = 0.37' }).marksAwarded, 1.5);
+});
+test('units: a question that asks for the unit pays it once, however it is worded and whether or not the scheme has a point for it', () => {
+  const bod = { marks: 2, questionText: 'What is the unit of BOD? Calculate it.', solutionSteps: ['[2 marks] BOD = 30 mg/L'], finalAnswer: 'BOD = 30 mg/L' };
+  assert.equal(grade([right('BOD = initial − final O₂', 1), short('BOD = 30', '½ Unit missing.')], bod).marksAwarded, 1.5);
+  assert.equal(grade([right('BOD = initial − final O₂', 1), short('BOD = 30', '½ Unit missing.')], { ...bod, solutionSteps: ['[2 marks] BOD = 30'], finalAnswer: '30' }).marksAwarded, 1.5);
+  for (const description of ['State the unit', 'Write the unit: mg/L', 'Unit of BOD']) for (const o of [{ studentWork: '', status: 'missing' }, { studentWork: 'kg', status: 'incorrect', mistakeType: 'conceptual' }]) {
+    const own = step({ description, marksAvailable: 0.5, marksAwarded: 0, marksDeducted: 0.5, teacherAnnotation: '× Unit missing.', ...o });
+    const value = short('BOD = 30', '½ Unit missing.', 1.5);
+    for (const steps of [[value, own], [own, value]]) assert.equal(grade(steps, { ...bod, solutionSteps: ['[1½ marks] BOD = 30 mg/L', '[½ mark] Unit: mg/L'] }).marksAwarded, 1.5, description + ' ' + o.status);
+  }
 });
 
-test('B14: a missing unit costs nothing unless the question asks for it; a wrong unit costs ½ once', () => {
-  const lost = (ann) => [right('GPP − R = NPP'), step({ studentWork: 'R = 4000 − 2000 = 2000', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5, status: 'partial', mistakeType: 'presentation', teacherAnnotation: ann })];
-  const miss = '½ Unit missing: write g C/m²/year.';
-  const free = grade(lost(miss), { marks: 1.5, questionText: 'Calculate R.' });
-  assert.equal(free.marksAwarded, 1.5);
-  assert.match(free.annotatedSteps[1].teacherAnnotation, /not marked in Class 12 Biology/);
-  assert.equal(free.annotatedSteps[1].mistakeType, null);
-  assert.equal(grade([right('GPP − R = NPP'), { ...lost('½ Unit missing: write the unit (kg).')[1] }], { marks: 1.5, questionText: 'Calculate R with its unit.' }).marksAwarded, 1);
-  assert.equal(grade([right('GPP − R = NPP'), { ...lost('½ Wrong unit: write the unit (kg).')[1] }], { marks: 1.5, questionText: 'Calculate R.' }).marksAwarded, 1);
+/* The exam-technique cap (item 4) and the printed caps (item 7) */
+const fmt = (studentWork, m, ann) => wrong(studentWork, m, ann, { mistakeType: 'presentation' });
+test('the exam-technique cap pays back no value point (review item 4, exact inputs)', () => {
+  assert.equal(grade([1, 2, 3].map((n) => fmt('Benign tumour point ' + n, 1, '× Only one side of the difference is written.')), { marks: 3 }).marksAwarded, 0);
+  assert.equal(grade([right('Polymerase works 5′ → 3′', 1), fmt('5′ GAATTC 5′', 1, '× Polarity is wrong.'), fmt('[fork, 3′ on both ends]', 1, '× Polarity is wrong.')], { marks: 3 }).marksAwarded, 1);
+  assert.equal(grade([right('Capping', 1), fmt('Splicing before transcription', 1, '× Stage in the wrong place in the flow chart.'), fmt('Tailing first', 1, '× Stage in the wrong place in the flow chart.')], { marks: 3 }).marksAwarded, 1);
+  const missingLabel = (n) => step({ studentWork: '', description: 'Label ' + n, marksAvailable: 0.5, marksAwarded: 0, marksDeducted: 0.5, status: 'missing', mistakeType: 'presentation', teacherAnnotation: '× Label ' + n + ' is missing.' });
+  assert.equal(grade([right('[drawing]'), ...[1, 2, 3, 4, 5].map(missingLabel)], { marks: 3 }).marksAwarded, 0.5);
+});
+test('the cap still holds format losses to 1 mark', () => {
+  const lay = (w) => step({ studentWork: w, marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5, status: 'partial', mistakeType: 'presentation', teacherAnnotation: '½ Use the scientific term.' });
+  assert.equal(grade(['food pipe', 'womb', 'clotting cells'].map(lay), { marks: 3 }).marksAwarded, 2);
+});
+test('printed caps: a part earns at most its printed marks; labels at most theirs (review item 7, exact inputs)', () => {
+  const two = { marks: 3, solutionSteps: ['[1 mark] (a) Any two uses (½ each)', '[2 marks] (b) Explanation'] };
+  const r = grade([...['one', 'two', 'three', 'four'].map((w) => right('use ' + w, 0.5, { part: '(a)' })), wrong('wrong', 2, '× No.', { part: '(b)' })], two);
+  assert.equal(r.marksAwarded, 1);
+  assert.deepEqual(marks(r), [0.5, 0.5, 0, 0, 0]);
+  const maize = { marks: 3, solutionSteps: ['[½ mark] Diagram: maize grain', '[2½ marks] Labels: any five (½ each)'] };
+  assert.equal(grade([step({ studentWork: '', description: 'Diagram: maize grain', marksAvailable: 0.5, marksAwarded: 0, marksDeducted: 0.5, status: 'missing' }), ...[1, 2, 3, 4, 5, 6].map((n) => right('part ' + n, 0.5, { description: 'Label ' + n }))], maize).marksAwarded, 2.5);
+});
+test('printed caps: left alone where the parts cannot be matched, and never below what is printed', () => {
+  const key = ['[1 mark] (a) x', '[2 marks] (b) y'];
+  assert.equal(grade([right('p', 1.5, { part: '(i)' }), right('r', 1.5, { part: '(ii)' })], { marks: 3, solutionSteps: key }).marksAwarded, 3);
+  assert.equal(grade([right('p', 1, { part: '(a)' }), right('r', 2, { part: '(b)' })], { marks: 3, solutionSteps: key }).marksAwarded, 3);
+});
+
+/* No other paper (review item 1) */
+test('no other paper is touched when the last step has no working: the key comparison still takes its ½', () => {
+  const raw = { studentFinalAnswer: 'x = 7' };
+  for (const st of [{}, { examClass: 12 }, { examClass: 12, examSubject: 'physics' }, { examClass: 12, examSubject: 'chemistry' }]) {
+    const r = P.normaliseQuestionResult({ qNumber: 1, marks: 2, questionText: 'Solve 2x+3=13', finalAnswer: '5', ...st }, { annotatedSteps: [right('', 2)], finalAnswerCorrect: true, ...raw }, { acceptsV2: true });
+    const k = P.normaliseQuestionResult({ qNumber: 1, marks: 2, questionText: 'Solve 2x+3=13', finalAnswer: 'x = 5', ...st }, { annotatedSteps: [right('', 2)], finalAnswerCorrect: true, ...raw }, { acceptsV2: true });
+    assert.equal(k.marksAwarded, 1.5, JSON.stringify(st));
+    assert.equal(r.marksAwarded, 1.5, JSON.stringify(st));
+  }
+});
+test('every call into c12Bio.cjs sits behind the server stamp', () => {
+  const src = fs.readFileSync(path.join(__dirname, 'postprocess.cjs'), 'utf8').split('\n');
+  for (const [i, l] of src.entries()) {
+    if (!/\bc12Bio\.(?!cjs)|bioSetUpDependents\(steps/.test(l) || /^\s*(?:\/\/|\/\*|\*)|function bioSetUpDependents/.test(l)) continue;
+    const inOwn = src.slice(0, i).join('\n').lastIndexOf('function bioSetUpDependents') > src.slice(0, i).join('\n').lastIndexOf('\nfunction c12SetUpDependents');
+    assert.ok(/isC12Bio\(q\)/.test(l) || inOwn || /not evidence|its symbol/.test(l), 'postprocess.cjs:' + (i + 1) + ' ' + l.trim().slice(0, 120));
+  }
 });
 
 test('biology words are not grading words: a transcription unit is no unit, a culture medium is no language, an inborn error is no verdict', () => {
@@ -145,12 +221,6 @@ test('biology words are not grading words: a transcription unit is no unit, a cu
   assert.equal(grade(partial('Cells are grown', '½ The culture medium is not named.'), { marks: 2 }).annotatedSteps[0].marksAwarded, 0.5);
   assert.equal(grade(partial('Clot cells', '½ Written in informal English.', 'presentation'), { marks: 2 }).annotatedSteps[0].marksAwarded, 1, 'a real language deduction is still given back');
   assert.equal(grade([right('It lacks an enzyme'), right('PKU is an inborn error', 1, { teacherAnnotation: '✓ PKU: an error; the incorrect gene product.' })], { marks: 1.5 }, { finalAnswerCorrect: false }).annotatedSteps[1].status !== 'incorrect', true);
-});
-
-test('B6: labels and points left out are value points: the exam-technique cap never pays for them', () => {
-  const missingLabel = (n) => step({ studentWork: '', description: 'Label ' + n, marksAvailable: 0.5, marksAwarded: 0, marksDeducted: 0.5, status: 'missing', mistakeType: 'presentation', teacherAnnotation: '× Label ' + n + ' is missing.' });
-  const r = grade([right('[drawing]'), ...[1, 2, 3, 4, 5].map(missingLabel)], { marks: 3, questionText: 'Draw a maize grain and label any five parts.' });
-  assert.equal(r.marksAwarded, 0.5);
 });
 
 test('ratios and words are never read as one final value; a wrong computed value still is', () => {
@@ -191,7 +261,7 @@ test('the live set (never run here): 20 answers to current bank rows, expected m
     assert.match(it.note, /MS /, it.questionId + ' names its scheme');
   }
   const notes = spec.items.map((it) => it.note).join('\n');
-  for (const k of [/^RIGHT/m, /PARTLY RIGHT/, /WRONG THROUGHOUT/, /EXTRA WRONG POINT/, /DIAGRAM WITHOUT LABELS/, /FOUR RIGHT AND TWO WRONG LABELS/, /MCQ RIGHT/, /WRONG OPTION/, /MISSPELT/, /MISSING UNIT/]) assert.match(notes, k);
+  for (const k of [/^RIGHT/m, /PARTLY RIGHT/, /WRONG THROUGHOUT/, /EXTRA POINT AFTER A WRONG ONE/, /DIAGRAM WITHOUT LABELS/, /FOUR RIGHT AND TWO WRONG LABELS/, /MCQ RIGHT/, /WRONG OPTION/, /MISSPELT/, /MISSING UNIT/]) assert.match(notes, k);
   const req = E.buildRequest(spec, [spec.items[0]], null);
   assert.deepEqual(req.lazytopperTestSeriesCheck, { paperKey: 'TS12B-FM-EVAL', examClass: 12, examSubject: 'biology' });
 });

@@ -21,13 +21,13 @@
    "questionId": "C12B-PYQ-2025-57-1-1-17B",
    "studentAnswer": "(i) (1) Whisky (2) Beer\n(ii) Cyanobacteria fix atmospheric nitrogen. They kill the insect pests of the crop. They increase the fertility of the soil.",
    "expected": {
-    "marks": 2,
+    "marks": 1.5,
     "range": [
      1.5,
      2
     ]
    },
-   "note": "EXTRA WRONG POINT (B3): two right uses reach the cap; the wrong extra does not cancel them. MS 2025 57/1/1 Q17(B) p.4: ½+½, ½+½ \"(Any two uses)\".",
+   "note": "EXTRA POINT AFTER A WRONG ONE (B3, our convention): the first two are marked, so the wrong second use is not replaced by the right third. MS 2025 57/1/1 Q17(B) p.4: ½+½, ½+½ \"(Any two uses)\".",
    "qNumber": 2
   },
   {
@@ -127,9 +127,9 @@
    "questionId": "C12B-APQ-2023-24-S1-21B",
    "studentAnswer": "(a) It has biotic components like corals and fish. It also has abiotic components like water and sunlight.\n(b) GPP − R = NPP\n4000 − R = 2000\nR = 2000",
    "expected": {
-    "marks": 2
+    "marks": 1.5
    },
-   "note": "MISSING UNIT COSTS NOTHING (B14). MS APQ 2023-24 Set 1 Q21 p.3: formula ½, value ½, no unit deduction printed in any 044 scheme read.",
+   "note": "MISSING UNIT (B14, CLAUDE.md §13): the key prints g C/m²/year, so ½ once. MS APQ 2023-24 Set 1 Q21 p.3.",
    "qNumber": 12
   },
   {
@@ -163,13 +163,9 @@
    "questionId": "C12B-APQ-2022-23-32",
    "studentAnswer": "(a) AUG UAC GGC AUG ACA UGG\n(b) Yes, it will be translated.\n(c) Met-Tyr-Gly-Met-Thr-Trp. First tRNA is UAC.\n(d) Only methionine will be present.\n(e) Point mutation. One base, guanine, is replaced by thymine.",
    "expected": {
-    "marks": 3,
-    "range": [
-     3,
-     4.5
-    ]
+    "marks": 3
    },
-   "note": "REASON AND KEY TERM WITHHELD BY THE SCHEME (B4, B11): (b) and (d) earn 0. MS APQ 2022-23 Q32 p.7: \"No marks are to be awarded if the reason is not mentioned\"; \"No marks to be awarded if stop codon is not mentioned\". The stored row does not carry these two notes, so up to 4½ is what its own steps allow.",
+   "note": "REASON AND KEY TERM WITHHELD BY THE SCHEME (B4, B11): (b) and (d) earn 0. MS APQ 2022-23 Q32 p.7: \"No marks are to be awarded if the reason is not mentioned\"; \"No marks to be awarded if stop codon is not mentioned\".",
    "qNumber": 16
   },
   {
