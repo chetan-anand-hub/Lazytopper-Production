@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="436" viewBox="0 0 420 436" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: Sewage treatment, from primary treatment to the sludge digester</title>
+<desc>Flow chart. Primary treatment: sewage passes through filtration and sedimentation, leaving primary sludge. Secondary treatment: primary effluent enters an aeration tank with air and flocs, then a settling tank where activated sludge settles, and the treated effluent goes to a river. A small part of the sludge returns to the aeration tank as inoculum and the major part goes to an anaerobic sludge digester, which gives biogas: CH₄, H₂S and CO₂.</desc>
+<rect width="420" height="436" fill="#ffffff"/>
+<path d="M 9 32 H 79 V 80 H 9 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 105 32 H 223 V 90 H 105 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 250 32 H 414 V 90 H 250 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="80" y1="60" x2="104" y2="60" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="104,60 96,63.6 96,56.4" fill="#111111"/>
+<line x1="224" y1="60" x2="249" y2="60" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="249,60 241,63.6 241,56.4" fill="#111111"/>
+<polyline points="332,90 332,110 50,110" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="50" y1="110" x2="50" y2="162" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="50,162 46.4,154 53.6,154" fill="#111111"/>
+<polyline points="20,150 20,252 186,252 186,150" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="21.4,168 184.6,168 184.6,250.6 21.4,250.6" fill="#f3f5f7" fill-opacity="1" stroke="none"/>
+<path d="M 36 200 C 37.5 198.67 42.33 192 45 192 C 47.67 192 49.33 199.83 52 200 C 54.67 200.17 59.5 194.17 61 193" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 41 188 C 42.17 189.5 47.17 194 48 197 C 48.83 200 46.33 204.5 46 206" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="41" cy="196" r="2.6" fill="#5b6572"/>
+<circle cx="48" cy="192" r="2.6" fill="#5b6572"/>
+<circle cx="54" cy="197" r="2.6" fill="#5b6572"/>
+<circle cx="49" cy="202" r="2.6" fill="#5b6572"/>
+<path d="M 76 190 C 77.5 188.67 82.33 182 85 182 C 87.67 182 89.33 189.83 92 190 C 94.67 190.17 99.5 184.17 101 183" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 81 178 C 82.17 179.5 87.17 184 88 187 C 88.83 190 86.33 194.5 86 196" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="186" r="2.6" fill="#5b6572"/>
+<circle cx="88" cy="182" r="2.6" fill="#5b6572"/>
+<circle cx="94" cy="187" r="2.6" fill="#5b6572"/>
+<circle cx="89" cy="192" r="2.6" fill="#5b6572"/>
+<path d="M 62 230 C 63.5 228.67 68.33 222 71 222 C 73.67 222 75.33 229.83 78 230 C 80.67 230.17 85.5 224.17 87 223" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 67 218 C 68.17 219.5 73.17 224 74 227 C 74.83 230 72.33 234.5 72 236" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="67" cy="226" r="2.6" fill="#5b6572"/>
+<circle cx="74" cy="222" r="2.6" fill="#5b6572"/>
+<circle cx="80" cy="227" r="2.6" fill="#5b6572"/>
+<circle cx="75" cy="232" r="2.6" fill="#5b6572"/>
+<path d="M 100 222 C 101.5 220.67 106.33 214 109 214 C 111.67 214 113.33 221.83 116 222 C 118.67 222.17 123.5 216.17 125 215" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 105 210 C 106.17 211.5 111.17 216 112 219 C 112.83 222 110.33 226.5 110 228" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="105" cy="218" r="2.6" fill="#5b6572"/>
+<circle cx="112" cy="214" r="2.6" fill="#5b6572"/>
+<circle cx="118" cy="219" r="2.6" fill="#5b6572"/>
+<circle cx="113" cy="224" r="2.6" fill="#5b6572"/>
+<path d="M 26 240 C 27.5 238.67 32.33 232 35 232 C 37.67 232 39.33 239.83 42 240 C 44.67 240.17 49.5 234.17 51 233" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 31 228 C 32.17 229.5 37.17 234 38 237 C 38.83 240 36.33 244.5 36 246" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="31" cy="236" r="2.6" fill="#5b6572"/>
+<circle cx="38" cy="232" r="2.6" fill="#5b6572"/>
+<circle cx="44" cy="237" r="2.6" fill="#5b6572"/>
+<circle cx="39" cy="242" r="2.6" fill="#5b6572"/>
+<path d="M 110 186 C 111.5 184.67 116.33 178 119 178 C 121.67 178 123.33 185.83 126 186 C 128.67 186.17 133.5 180.17 135 179" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 115 174 C 116.17 175.5 121.17 180 122 183 C 122.83 186 120.33 190.5 120 192" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="115" cy="182" r="2.6" fill="#5b6572"/>
+<circle cx="122" cy="178" r="2.6" fill="#5b6572"/>
+<circle cx="128" cy="183" r="2.6" fill="#5b6572"/>
+<circle cx="123" cy="188" r="2.6" fill="#5b6572"/>
+<line x1="156" y1="142" x2="156" y2="244" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="156,244 152.4,236 159.6,236" fill="#111111"/>
+<circle cx="146" cy="240" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="166" cy="238" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="144" cy="222" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="168" cy="216" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="146" cy="202" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="166" cy="194" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<line x1="188" y1="182" x2="235" y2="182" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="235,182 227,185.6 227,178.4" fill="#111111"/>
+<polygon points="237,150 237,216 280,252 312,252 355,216 355,150" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="237,168 355,168 355,216 312,252 280,252 237,216" fill="#f3f5f7" fill-opacity="1" stroke="none"/>
+<polygon points="249,226 343,226 312,252 280,252" fill="#5b6572" fill-opacity="1" stroke="none"/>
+<polyline points="237,150 237,216 280,252 312,252 355,216 355,150" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="357" y1="182" x2="394" y2="182" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="394,182 386,185.6 386,178.4" fill="#111111"/>
+<line x1="296" y1="253" x2="296" y2="350" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="296,350 292.4,342 299.6,342" fill="#111111"/>
+<polyline points="296,326 8,326 8,236" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="8" y1="236" x2="19" y2="236" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="19,236 11,239.6 11,232.4" fill="#111111"/>
+<path d="M 216 424 V 366 Q 296 336 376 366 V 424 Z" fill="#e4e7eb" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="214" y1="392" x2="166" y2="392" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="166,392 174,388.4 174,395.6" fill="#111111"/>
+<text x="10" y="16" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Primary treatment (physical)</text>
+<text x="44" y="60.55" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Sewage</text>
+<text x="164" y="50.88" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Filtration:</text>
+<text x="164" y="65.38" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">floating debris</text>
+<text x="164" y="79.88" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">removed</text>
+<text x="332" y="50.88" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Sedimentation: grit and</text>
+<text x="332" y="65.38" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">solids settle as</text>
+<text x="332" y="79.88" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">primary sludge</text>
+<text x="200" y="105" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Primary effluent</text>
+<text x="72" y="134" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Secondary treatment (biological)</text>
+<text x="162" y="158" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Air</text>
+<text x="10" y="270" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Aeration tank: flocs (bacteria</text>
+<text x="10" y="284.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">with fungal filaments) use up</text>
+<text x="10" y="299" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">organic matter, so BOD falls</text>
+<text x="296" y="200" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Settling tank</text>
+<text x="364" y="200" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Treated</text>
+<text x="364" y="214.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">effluent</text>
+<text x="364" y="229" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">to river</text>
+<text x="312" y="278" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Activated sludge</text>
+<text x="312" y="292.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(settled flocs)</text>
+<text x="150" y="320" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">small part returned as inoculum</text>
+<text x="304" y="344" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">major part</text>
+<text x="296" y="386" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Anaerobic sludge</text>
+<text x="296" y="401" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">digester</text>
+<text x="158" y="388" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Biogas: CH<tspan dy="3.12" font-size="9.62">4</tspan><tspan dy="-3.12">,</tspan></text>
+<text x="158" y="403" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">H<tspan dy="3.12" font-size="9.62">2</tspan><tspan dy="-3.12">S and CO</tspan><tspan dy="3.12" font-size="9.62">2</tspan></text>
+</svg>

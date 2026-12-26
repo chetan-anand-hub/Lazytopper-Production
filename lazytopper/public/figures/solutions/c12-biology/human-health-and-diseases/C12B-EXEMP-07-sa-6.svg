@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="478" viewBox="0 0 420 478" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: Flow chart: replication of a retrovirus in an animal cell</title>
+<desc>A retrovirus with a viral RNA core and protein coat infects a normal cell. Inside the animal cell viral RNA is introduced, viral DNA is produced by reverse transcriptase and joins the host genome in the nucleus, new viral RNA and then new viruses are produced. They are released and can infect other cells while the infected cell survives.</desc>
+<rect width="420" height="478" fill="#ffffff"/>
+<circle cx="206" cy="34" r="20" fill="#e4e7eb" stroke="#111111" stroke-width="2"/>
+<path d="M 196 36 C 197 34.33 200 25.33 202 26 C 204 26.67 205.67 39.33 208 40 C 210.33 40.67 214.67 31.67 216 30" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="112" y1="34" x2="186" y2="34" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="292" y1="20" x2="214" y2="31" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="214" cy="31" r="1.7" fill="#111111"/>
+<line x1="292" y1="48" x2="225" y2="40" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="225" cy="40" r="1.7" fill="#111111"/>
+<line x1="206" y1="56" x2="206" y2="97" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="206,97 202.4,89 209.6,89" fill="#111111"/>
+<path d="M 34 104 H 386 Q 402 104 402 120 V 406 Q 402 422 386 422 H 34 Q 18 422 18 406 V 120 Q 18 104 34 104 Z" fill="#f3f5f7" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="206" y1="104" x2="206" y2="133" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="206,133 202.4,125 209.6,125" fill="#111111"/>
+<path d="M 75 134 H 337 V 159 H 75 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="206" y1="159" x2="206" y2="180" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="206,180 202.4,172 209.6,172" fill="#111111"/>
+<path d="M 75 181 H 337 V 221 H 75 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="206" y1="221" x2="206" y2="242" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="206,242 202.4,234 209.6,234" fill="#111111"/>
+<path d="M 74 238 H 338 Q 382 238 382 264 Q 382 290 338 290 H 74 Q 30 290 30 264 Q 30 238 74 238 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 75 243 H 337 V 283 H 75 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="206" y1="290" x2="206" y2="311" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="206,311 202.4,303 209.6,303" fill="#111111"/>
+<path d="M 75 312 H 337 V 352 H 75 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="206" y1="352" x2="206" y2="373" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="206,373 202.4,365 209.6,365" fill="#111111"/>
+<path d="M 75 374 H 337 V 399 H 75 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="206" y1="399" x2="206" y2="437" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="206,437 202.4,429 209.6,429" fill="#111111"/>
+<circle cx="180" cy="451" r="11" fill="#e4e7eb" stroke="#111111" stroke-width="2"/>
+<path d="M 174.5 453 C 175.05 451.93 176.7 446.38 177.8 446.6 C 178.9 446.82 179.82 453.93 181.1 454.3 C 182.38 454.67 184.77 449.72 185.5 448.8" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="206" cy="451" r="11" fill="#e4e7eb" stroke="#111111" stroke-width="2"/>
+<path d="M 200.5 453 C 201.05 451.93 202.7 446.38 203.8 446.6 C 204.9 446.82 205.82 453.93 207.1 454.3 C 208.38 454.67 210.77 449.72 211.5 448.8" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="232" cy="451" r="11" fill="#e4e7eb" stroke="#111111" stroke-width="2"/>
+<path d="M 226.5 453 C 227.05 451.93 228.7 446.38 229.8 446.6 C 230.9 446.82 231.82 453.93 233.1 454.3 C 234.38 454.67 236.77 449.72 237.5 448.8" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="38" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Retrovirus</text>
+<text x="296" y="24.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Viral RNA core</text>
+<text x="296" y="52.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Viral protein coat</text>
+<text x="216" y="76" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Virus infects a normal cell</text>
+<text x="30" y="124" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Animal cell</text>
+<text x="206" y="151.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Viral RNA is introduced into the cell</text>
+<text x="206" y="198.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Viral DNA is produced by</text>
+<text x="206" y="213.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">reverse transcriptase</text>
+<text x="206" y="260.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Viral DNA incorporates into the host</text>
+<text x="206" y="275.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">genome in the nucleus</text>
+<text x="206" y="329.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">New viral RNA is produced</text>
+<text x="206" y="344.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">by the infected cell</text>
+<text x="206" y="391.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">New viruses are produced</text>
+<text x="252" y="447" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">New viruses are released</text>
+<text x="252" y="461" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">and can infect other cells</text>
+<text x="8" y="447" font-size="12" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">The infected cell</text>
+<text x="8" y="461" font-size="12" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">survives</text>
+</svg>

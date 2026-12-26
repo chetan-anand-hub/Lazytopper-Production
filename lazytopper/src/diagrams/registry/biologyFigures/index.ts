@@ -5,13 +5,14 @@ import { GENETICS } from "./genetics";
 import { GRAPHS } from "./graphs";
 import { HEALTH } from "./health";
 import { HUMAN } from "./human";
+import { MEDICINE } from "./medicine";
 import { MOLECULAR } from "./molecular";
 import { PLANTS } from "./plants";
 import { PROCESSES } from "./processes";
 import { REPRO } from "./repro";
 import { REPRO_HUMAN } from "./reproHuman";
 
-const ALL: Record<string, Draw> = { ...PLANTS, ...HUMAN, ...MOLECULAR, ...GENETICS, ...GRAPHS, ...BIOTECH, ...HEALTH, ...REPRO, ...REPRO_HUMAN, ...PROCESSES };
+const ALL: Record<string, Draw> = { ...PLANTS, ...HUMAN, ...MEDICINE, ...MOLECULAR, ...GENETICS, ...GRAPHS, ...BIOTECH, ...HEALTH, ...REPRO, ...REPRO_HUMAN, ...PROCESSES };
 export const BIOLOGY_DRAWING_KEYS: readonly string[] = Object.keys(ALL);
 
 export function drawBiology(key: string, title: string, desc: string): Fig {
