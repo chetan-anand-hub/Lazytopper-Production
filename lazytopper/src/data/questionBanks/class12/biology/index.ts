@@ -34,6 +34,7 @@ import { C12B_HUMAN_HEALTH_AND_DISEASES_SQP } from "./human-health-and-diseases.
 import { C12B_HUMAN_HEALTH_AND_DISEASES_CBQ } from "./human-health-and-diseases.cbq";
 import { C12B_HUMAN_HEALTH_AND_DISEASES_NCERT } from "./human-health-and-diseases.ncert";
 import { C12B_HUMAN_HEALTH_AND_DISEASES_EXEMPLAR } from "./human-health-and-diseases.exemplar";
+import { C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED } from "./human-health-and-diseases.authored";
 import { C12B_HUMAN_REPRODUCTION_PYQ } from "./human-reproduction.pyq";
 import { C12B_HUMAN_REPRODUCTION_SQP } from "./human-reproduction.sqp";
 import { C12B_HUMAN_REPRODUCTION_CBQ } from "./human-reproduction.cbq";
@@ -102,6 +103,7 @@ export const class12BiologyBank: C12BRow[] = [
   ...C12B_HUMAN_HEALTH_AND_DISEASES_CBQ,
   ...C12B_HUMAN_HEALTH_AND_DISEASES_NCERT,
   ...C12B_HUMAN_HEALTH_AND_DISEASES_EXEMPLAR,
+  ...C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED,
   ...C12B_HUMAN_REPRODUCTION_PYQ,
   ...C12B_HUMAN_REPRODUCTION_SQP,
   ...C12B_HUMAN_REPRODUCTION_CBQ,
