@@ -29,13 +29,15 @@ const PROSE = new Set(
   (
     "a an and any the of in on at to by with from as is are its it each both into for or that this than one two three four five six seven eight ten per be either other all some " +
     "draw drawn drawing diagram diagrammatic diagrams label labelled labels labelling show showing shown marked schematic sectional section structure view l.s t.s transverse longitudinal l s t enlarged " +
-    "neat typical mature young internal named order part parts point points step steps process correct correctly above below top bottom beside side"
+    "neat typical mature young internal named order part parts point points step steps stage stages process through correct correctly above below top bottom beside side"
   )
     .split(" ")
     .map(stem),
 );
 function stem(w: string): string {
   if (w === "thecae") return "theca";
+  if (w === "alveoli") return "alveolu";
+  if (/[a-z]{3}ies$/.test(w) && w !== "species") return `${w.slice(0, -3)}y`;
   return w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w;
 }
 const isGenotype = (w: string) => /^(?:X|Y|I|i)\^|^(?:[RrBbPpAa]{2}|[Rr]{2}[Bb]{2}|[Rr][Bb]|[PpAa]|ii|i)$/.test(w);
@@ -56,9 +58,10 @@ export const SCALE_NUMBERS: Record<string, readonly [string, string]> = {};
 
 /** Words of a row's drawing steps that are not labels of the drawing: [words, why]. Every entry was read. */
 export const NOT_LABELS: Record<string, readonly [string, string]> = {
-  "C12B-PYQ-2024-57-3-1-22": ["germinating growing down through", "what the pollen does; the grains on the stigma and the tube in the style are drawn"],
+  "C12B-PYQ-2024-57-3-1-22": ["germinating growing down", "what the pollen does; the grains on the stigma and the tube in the style are drawn"],
   "C12B-PYQ-2026-57-2-1-24": ["wall", "'wall layers' is the group name of the four layers, each labelled"],
   "C12B-CFPQ1-032": ["corner", "the place of each pollen sac; the four corners are drawn"],
+  "C12B-CFPQ1-057": ["outer layer group", "'outer layer of cells' is the trophoblast and 'inner group of cells' is the inner cell mass, which is labelled"],
 };
 
 /** Every disagreement between a row and its drawings ([] = the drawings are the row's). */

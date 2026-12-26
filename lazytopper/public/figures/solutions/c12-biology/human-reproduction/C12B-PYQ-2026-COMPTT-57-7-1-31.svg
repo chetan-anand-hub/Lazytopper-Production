@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="398" viewBox="0 0 420 398" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Flow chart: hormonal control of the human male reproductive system</title>
+<desc>The hypothalamus releases GnRH, which acts on the anterior pituitary. It releases LH and FSH. LH acts on Leydig cells, which secrete testosterone, which stimulates spermatogenesis. FSH acts on Sertoli cells, which secrete factors that help in spermiogenesis.</desc>
+<rect width="420" height="398" fill="#ffffff"/>
+<path d="M 135 8 H 285 V 33 H 135 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="33" x2="210" y2="49" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,49 206.4,41 213.6,41" fill="#111111"/>
+<path d="M 165 50 H 255 V 75 H 165 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="75" x2="210" y2="91" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,91 206.4,83 213.6,83" fill="#111111"/>
+<path d="M 130 92 H 290 V 117 H 130 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="210,117 210,131 108,131" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="210,131 312,131" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="108" y1="131" x2="108" y2="147" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="108,147 104.4,139 111.6,139" fill="#111111"/>
+<path d="M 73 148 H 143 V 173 H 73 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="108" y1="173" x2="108" y2="210" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="108,210 104.4,202 111.6,202" fill="#111111"/>
+<path d="M 33 211 H 183 V 236 H 33 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="108" y1="236" x2="108" y2="273" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="108,273 104.4,265 111.6,265" fill="#111111"/>
+<path d="M 33 274 H 183 V 299 H 33 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="108" y1="299" x2="108" y2="336" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="108,336 104.4,328 111.6,328" fill="#111111"/>
+<path d="M 33 337 H 183 V 362 H 33 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="131" x2="312" y2="147" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="312,147 308.4,139 315.6,139" fill="#111111"/>
+<path d="M 277 148 H 347 V 173 H 277 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="173" x2="312" y2="210" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="312,210 308.4,202 315.6,202" fill="#111111"/>
+<path d="M 237 211 H 387 V 236 H 237 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="236" x2="312" y2="273" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="312,273 308.4,265 315.6,265" fill="#111111"/>
+<path d="M 237 274 H 387 V 299 H 237 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312" y1="299" x2="312" y2="336" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="312,336 308.4,328 315.6,328" fill="#111111"/>
+<path d="M 237 337 H 387 V 362 H 237 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="210" y="25.05" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Hypothalamus</text>
+<text x="210" y="67.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">GnRH</text>
+<text x="210" y="109.05" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Anterior pituitary</text>
+<text x="108" y="165.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">LH</text>
+<text x="108" y="228.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Leydig cells</text>
+<text x="108" y="291.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Testosterone</text>
+<text x="108" y="354.05" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Spermatogenesis</text>
+<text x="312" y="165.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">FSH</text>
+<text x="312" y="228.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Sertoli cells</text>
+<text x="312" y="291.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Factors</text>
+<text x="312" y="354.05" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Spermiogenesis</text>
+<text x="117" y="190" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">acts on</text>
+<text x="321" y="190" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">acts on</text>
+<text x="117" y="253" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">secrete (androgen)</text>
+<text x="321" y="253" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">secrete</text>
+<text x="117" y="316" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">stimulates</text>
+<text x="321" y="316" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">help in</text>
+<text x="210" y="386" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Hormonal control of the male reproductive system</text>
+</svg>

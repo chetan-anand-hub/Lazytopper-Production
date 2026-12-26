@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Schematic flow chart of oogenesis</title>
+<desc>In foetal life oogonia multiply by mitosis and become primary oocytes, arrested in prophase I. At puberty meiosis I is completed in the tertiary follicle, giving a secondary oocyte and the first polar body. At fertilisation meiosis II is completed, giving the ovum and the second polar body.</desc>
+<rect width="420" height="420" fill="#ffffff"/>
+<polyline points="111,14 104,14 104,178 111,178" fill="none" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polyline points="111,200 104,200 104,296 111,296" fill="none" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polyline points="111,318 104,318 104,408 111,408" fill="none" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="206" cy="30" r="13" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<circle cx="206" cy="30" r="3.9" fill="#5b6572"/>
+<line x1="196.76" y1="44" x2="167.36" y2="78" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="167.36,78 169.87,69.59 175.32,74.3" fill="#111111"/>
+<circle cx="164" cy="90" r="10" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<circle cx="164" cy="90" r="3" fill="#5b6572"/>
+<line x1="202.92" y1="44" x2="193.12" y2="78" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="193.12,78 191.88,69.32 198.79,71.31" fill="#111111"/>
+<circle cx="192" cy="90" r="10" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<circle cx="192" cy="90" r="3" fill="#5b6572"/>
+<line x1="209.08" y1="44" x2="218.88" y2="78" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="218.88,78 213.21,71.31 220.12,69.32" fill="#111111"/>
+<circle cx="220" cy="90" r="10" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<circle cx="220" cy="90" r="3" fill="#5b6572"/>
+<line x1="215.24" y1="44" x2="244.64" y2="78" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="244.64,78 236.68,74.3 242.13,69.59" fill="#111111"/>
+<circle cx="248" cy="90" r="10" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<circle cx="248" cy="90" r="3" fill="#5b6572"/>
+<line x1="220" y1="101" x2="208" y2="137" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="208,137 207.11,128.27 213.95,130.55" fill="#111111"/>
+<circle cx="206" cy="154" r="16" fill="#e4e7eb" stroke="#111111" stroke-width="1.5"/>
+<circle cx="206" cy="154" r="4.8" fill="#5b6572"/>
+<line x1="206" y1="171" x2="206" y2="246" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="206,246 202.4,238 209.6,238" fill="#111111"/>
+<circle cx="206" cy="264" r="16" fill="#c5ccd5" stroke="#111111" stroke-width="1.5"/>
+<circle cx="206" cy="264" r="4.8" fill="#5b6572"/>
+<line x1="206" y1="196" x2="161" y2="238" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="161,238 164.39,229.91 169.3,235.17" fill="#111111"/>
+<circle cx="154" cy="244" r="6.5" fill="#c5ccd5" stroke="#111111" stroke-width="1.5"/>
+<circle cx="154" cy="244" r="1.95" fill="#5b6572"/>
+<line x1="206" y1="281" x2="206" y2="362" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="206,362 202.4,354 209.6,354" fill="#111111"/>
+<circle cx="206" cy="380" r="16" fill="#97a1ae" stroke="#111111" stroke-width="1.5"/>
+<circle cx="206" cy="380" r="4.8" fill="#5b6572"/>
+<line x1="206" y1="312" x2="161" y2="354" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="161,354 164.39,345.91 169.3,351.17" fill="#111111"/>
+<circle cx="154" cy="360" r="6.5" fill="#97a1ae" stroke="#111111" stroke-width="1.5"/>
+<circle cx="154" cy="360" r="1.95" fill="#5b6572"/>
+<text x="96" y="100" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Foetal life</text>
+<text x="96" y="237" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Puberty</text>
+<text x="96" y="252" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(tertiary</text>
+<text x="96" y="267" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">follicle)</text>
+<text x="96" y="367" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Fertilisation</text>
+<text x="230" y="35" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Oogonium</text>
+<text x="266" y="64" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">mitosis</text>
+<text x="266" y="95" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Oogonia</text>
+<text x="232" y="151" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Primary oocyte</text>
+<text x="232" y="166" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(arrested in prophase I)</text>
+<text x="232" y="214" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Meiosis I completed</text>
+<text x="232" y="269" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Secondary oocyte</text>
+<text x="154" y="268" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">First</text>
+<text x="154" y="282" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">polar</text>
+<text x="154" y="296" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">body</text>
+<text x="232" y="332" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Meiosis II completed</text>
+<text x="232" y="385" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Ovum</text>
+<text x="154" y="384" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Second</text>
+<text x="154" y="398" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">polar body</text>
+</svg>

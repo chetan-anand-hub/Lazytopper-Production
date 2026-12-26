@@ -20,6 +20,21 @@ const D: Record<string, readonly [string, string]> = {
   "ovule-embryo-sac": ["L.S. of an anatropous ovule", "The ovule hangs from the funicle, joined to it at the hilum. Outer and inner integuments surround the nucellus and leave the micropyle at the top. In the embryo sac the egg apparatus is near the micropyle, two polar nuclei are in the middle and three antipodal cells are at the chalazal end."],
   "maize-grain": ["L.S. of a maize grain", "Longitudinal section of a maize grain. Under the fused seed coat and fruit wall lies the aleurone layer, one row of cells, round the endosperm. The embryo is at the lower side: the shield-like scutellum, the plumule in its sheath the coleoptile, and the radicle in its sheath the coleorhiza."],
   "anther-ts": ["T.S. of a bilobed, dithecous anther", "Four-cornered anther with two lobes joined by the connective. Each lobe has two thecae, with a pollen sac full of pollen grains at each corner. A line of dehiscence runs in the groove between the two pollen sacs of each lobe."],
+  // Human Reproduction
+  "foetus-uterus": ["The human foetus within the uterus", "Section of a uterus with the embryo in its sac. Placental villi join the sac to the uterine wall at the top. The umbilical cord with its vessels runs from the placenta to the embryo, the yolk sac lies beside it, and a plug of mucus closes the cervix below the cavity of the uterus."],
+  "ovary-section": ["Diagrammatic section view of the ovary", "Oval section of an ovary. Blood vessels enter at the left. Follicles in order of growth: primary follicle, secondary follicle, tertiary follicle showing the antrum, large Graafian follicle, then a ruptured follicle with the released ovum (secondary oocyte) outside, and the corpus luteum."],
+  sperm: ["Structure of a human sperm", "A sperm enclosed by the plasma membrane. The head has a cap-like acrosome over the nucleus; a short neck follows; the middle piece is packed with mitochondria; the tail is long."],
+  "seminiferous-tubule": ["Section of a seminiferous tubule", "Round section of a tubule. From the wall inwards: spermatogonia, primary spermatocytes, secondary spermatocytes, spermatids, and spermatozoa with their tails in the lumen. Tall Sertoli cells stand between the germ cells. Interstitial cells lie outside the tubule."],
+  "graafian-follicle": ["Graafian follicle", "Round follicle with a layered wall and a large fluid-filled antrum. The secondary oocyte sits in a group of cells that projects into the antrum from one side."],
+  "graafian-follicle-layers": ["Graafian follicle", "Round follicle. From outside inwards: theca externa, theca interna, granulosa cells and the fluid-filled antrum. The secondary oocyte, surrounded by the zona pellucida, sits in a group of granulosa cells on one side."],
+  "male-hormones": ["Flow chart: hormonal control of the human male reproductive system", "The hypothalamus releases GnRH, which acts on the anterior pituitary. It releases LH and FSH. LH acts on Leydig cells, which secrete testosterone, which stimulates spermatogenesis. FSH acts on Sertoli cells, which secrete factors that help in spermiogenesis."],
+  blastocyst: ["Blastocyst", "Hollow ball of cells. The outer layer is the trophoblast. The inner cell mass is attached to it at one side, and the cavity is the blastocoel."],
+  "male-system": ["Male reproductive system", "Front view. Each testis lies in the scrotum with the epididymis on its outer edge. The vas deferens climbs, loops over the ureter and passes behind the urinary bladder, where the seminal vesicle joins it. The urethra runs from the bladder through the prostate, past the bulbourethral glands and through the penis to the glans penis, which the foreskin covers."],
+  "female-system": ["Female reproductive system", "Sectional front view. An ovary lies on each side. Each fallopian tube has fimbriae, a funnel-shaped infundibulum, a wide ampulla and a narrow isthmus that joins the uterus. The uterus wall has perimetrium, myometrium and endometrium. The cervix, with its cervical canal, opens into the vagina."],
+  "female-system-functions": ["Female reproductive system with the parts for each function", "Sectional front view. The ovary produces the gamete. Fertilisation takes place at the ampullary-isthmic junction of the fallopian tube, implantation in the endometrium of the uterus, and the cervical canal with the vagina forms the birth canal. Fimbriae, infundibulum, ampulla, isthmus, myometrium, perimetrium and cervix are also labelled."],
+  "mammary-gland": ["Sectional view of a mammary gland", "Side view. Lobes of alveoli lie in fat. Alveoli open into mammary tubules, the tubules of a lobe join into a mammary duct, which widens into an ampulla and continues as a lactiferous duct to the nipple. The areola is the dark skin round the nipple."],
+  "zygote-to-implantation": ["Development of the zygote till implantation", "In order: zygote, 2-celled, 4-celled and 8-celled stages made of blastomeres, morula, then the blastocyst with trophoblast and inner cell mass, and the blastocyst implanted in the endometrium."],
+  oogenesis: ["Schematic flow chart of oogenesis", "In foetal life oogonia multiply by mitosis and become primary oocytes, arrested in prophase I. At puberty meiosis I is completed in the tertiary follicle, giving a secondary oocyte and the first polar body. At fertilisation meiosis II is completed, giving the ovum and the second polar body."],
 };
 
 const ROWS: Record<string, Record<string, string>> = {
@@ -46,6 +61,24 @@ const ROWS: Record<string, Record<string, string>> = {
     "EXEMP-01-la-4": "1:microsporangium",
     "EXEMP-01-mqp-la-1": "1:embryo-sac",
     "EXEMP-01-vsa-13": "1:embryo-sac",
+  },
+  "human-reproduction": {
+    "PYQ-2023-57-5-1-31B": "4:foetus-uterus",
+    "PYQ-2024-57-1-1-31B": "1:ovary-section",
+    "PYQ-2024-57-5-1-32": "1:sperm",
+    "PYQ-2024-COMPTT-57-S-1-31B": "1:seminiferous-tubule",
+    "PYQ-2026-57-2-1-31B": "4:graafian-follicle",
+    "PYQ-2026-COMPTT-57-7-1-31": "1:male-hormones",
+    "CFPQ1-057": "1:blastocyst",
+    "NCERT-02-ex-2": "1:male-system",
+    "NCERT-02-ex-3": "1:female-system",
+    "NCERT-02-ex-9": "1:sperm",
+    "NCERT-02-ex-13": "1:ovary-section",
+    "NCERT-02-ex-14": "1:graafian-follicle-layers",
+    "EXEMP-02-la-3": "1:zygote-to-implantation",
+    "EXEMP-02-la-4": "1:female-system-functions",
+    "EXEMP-02-la-5": "1:mammary-gland",
+    "EXEMP-02-sa-9": "1:oogenesis",
   },
 };
 

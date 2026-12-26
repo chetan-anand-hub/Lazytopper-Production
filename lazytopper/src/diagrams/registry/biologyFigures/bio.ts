@@ -90,6 +90,16 @@ export function lab(f: Fig, side: "l" | "r", x: number, y: number, s: string, ta
   const size = o.size ?? 13;
   words(f, x + (side === "r" ? 4 : -4), y + 4.5 - ((k - 1) * (size + 2)) / 2, s, { ...o, a: side === "r" ? "start" : "end" });
 }
+/** A label centred over (or, `under`, below) the part, its leader running from the text to the target. y: baseline of the first line. */
+export function cap(f: Fig, x: number, y: number, s: string, target: XY, o: Txt & { under?: boolean; via?: XY } = {}): void {
+  const size = o.size ?? 13;
+  const from = pt(x, o.under ? y - size : y + (s.split("\n").length - 1) * (size + 2) + 5);
+  const t = P(target);
+  if (o.via) f.line(from, P(o.via), { colour: GREY, width: LEADER });
+  f.line(o.via ? P(o.via) : from, t, { colour: GREY, width: LEADER });
+  f.circle(t, 1.7, { fill: BLACK });
+  words(f, x, y, s, { ...o, a: "middle" });
+}
 /** An arrow from a to b (flow of a process). */
 export function flow(f: Fig, a: XY, b: XY, w = 1.4): void {
   f.l(P(a), P(b), { arrow: "end", w });
