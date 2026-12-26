@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="456" viewBox="0 0 420 456" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: How Bt toxin kills an insect</title>
+<desc>Flow chart with sketches: Bt toxin is made as inactive protoxin crystals; the insect eats it; the alkaline pH of the gut solubilises the crystals to active toxin; the toxin binds to midgut epithelial cells; it makes pores; the cells swell and lyse and the insect dies. In the bacterium the toxin stays inactive.</desc>
+<rect width="420" height="456" fill="#ffffff"/>
+<path d="M 12 10 H 244 V 54 H 12 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="128" y1="54" x2="128" y2="81" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="128,81 124.4,73 131.6,73" fill="#111111"/>
+<path d="M 12 82 H 244 V 116 H 12 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="128" y1="116" x2="128" y2="143" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="128,143 124.4,135 131.6,135" fill="#111111"/>
+<path d="M 12 144 H 244 V 204 H 12 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="128" y1="204" x2="128" y2="231" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="128,231 124.4,223 131.6,223" fill="#111111"/>
+<path d="M 12 232 H 244 V 276 H 12 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="128" y1="276" x2="128" y2="303" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="128,303 124.4,295 131.6,295" fill="#111111"/>
+<path d="M 12 304 H 244 V 348 H 12 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="128" y1="348" x2="128" y2="375" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="128,375 124.4,367 131.6,367" fill="#111111"/>
+<path d="M 12 376 H 244 V 420 H 12 Z" fill="#f3f5f7" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="290,17 300,32 290,47 280,32" fill="#e4e7eb" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="280" y1="32" x2="300" y2="32" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="322,25 332,40 322,55 312,40" fill="#e4e7eb" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="312" y1="40" x2="332" y2="40" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="354,13 364,28 354,43 344,28" fill="#e4e7eb" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="344" y1="28" x2="364" y2="28" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 377 97 C 377 98.83 376.39 100.91 375.39 102.5 C 374.39 104.09 372.73 105.61 371 106.53 C 369.27 107.44 367 108 365 108 C 363 108 360.73 107.44 359 106.53 C 357.27 105.61 355.61 104.09 354.61 102.5 C 353.61 100.91 353 98.83 353 97 C 353 95.17 353.61 93.09 354.61 91.5 C 355.61 89.91 357.27 88.39 359 87.47 C 360.73 86.56 363 86 365 86 C 367 86 369.27 86.56 371 87.47 C 372.73 88.39 374.39 89.91 375.39 91.5 C 376.39 93.09 377 95.17 377 97 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="366" y1="110" x2="364" y2="117" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 360 101 C 360 102.83 359.39 104.91 358.39 106.5 C 357.39 108.09 355.73 109.61 354 110.53 C 352.27 111.44 350 112 348 112 C 346 112 343.73 111.44 342 110.53 C 340.27 109.61 338.61 108.09 337.61 106.5 C 336.61 104.91 336 102.83 336 101 C 336 99.17 336.61 97.09 337.61 95.5 C 338.61 93.91 340.27 92.39 342 91.47 C 343.73 90.56 346 90 348 90 C 350 90 352.27 90.56 354 91.47 C 355.73 92.39 357.39 93.91 358.39 95.5 C 359.39 97.09 360 99.17 360 101 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="349" y1="110" x2="347" y2="117" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 343 97 C 343 98.83 342.39 100.91 341.39 102.5 C 340.39 104.09 338.73 105.61 337 106.53 C 335.27 107.44 333 108 331 108 C 329 108 326.73 107.44 325 106.53 C 323.27 105.61 321.61 104.09 320.61 102.5 C 319.61 100.91 319 98.83 319 97 C 319 95.17 319.61 93.09 320.61 91.5 C 321.61 89.91 323.27 88.39 325 87.47 C 326.73 86.56 329 86 331 86 C 333 86 335.27 86.56 337 87.47 C 338.73 88.39 340.39 89.91 341.39 91.5 C 342.39 93.09 343 95.17 343 97 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="332" y1="110" x2="330" y2="117" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 326 101 C 326 102.83 325.39 104.91 324.39 106.5 C 323.39 108.09 321.73 109.61 320 110.53 C 318.27 111.44 316 112 314 112 C 312 112 309.73 111.44 308 110.53 C 306.27 109.61 304.61 108.09 303.61 106.5 C 302.61 104.91 302 102.83 302 101 C 302 99.17 302.61 97.09 303.61 95.5 C 304.61 93.91 306.27 92.39 308 91.47 C 309.73 90.56 312 90 314 90 C 316 90 318.27 90.56 320 91.47 C 321.73 92.39 323.39 93.91 324.39 95.5 C 325.39 97.09 326 99.17 326 101 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="315" y1="110" x2="313" y2="117" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 309 97 C 309 98.83 308.39 100.91 307.39 102.5 C 306.39 104.09 304.73 105.61 303 106.53 C 301.27 107.44 299 108 297 108 C 295 108 292.73 107.44 291 106.53 C 289.27 105.61 287.61 104.09 286.61 102.5 C 285.61 100.91 285 98.83 285 97 C 285 95.17 285.61 93.09 286.61 91.5 C 287.61 89.91 289.27 88.39 291 87.47 C 292.73 86.56 295 86 297 86 C 299 86 301.27 86.56 303 87.47 C 304.73 88.39 306.39 89.91 307.39 91.5 C 308.39 93.09 309 95.17 309 97 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="298" y1="110" x2="296" y2="117" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 292 101 C 292 102.83 291.39 104.91 290.39 106.5 C 289.39 108.09 287.73 109.61 286 110.53 C 284.27 111.44 282 112 280 112 C 278 112 275.73 111.44 274 110.53 C 272.27 109.61 270.61 108.09 269.61 106.5 C 268.61 104.91 268 102.83 268 101 C 268 99.17 268.61 97.09 269.61 95.5 C 270.61 93.91 272.27 92.39 274 91.47 C 275.73 90.56 278 90 280 90 C 282 90 284.27 90.56 286 91.47 C 287.73 92.39 289.39 93.91 290.39 95.5 C 291.39 97.09 292 99.17 292 101 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="281" y1="110" x2="279" y2="117" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="275" cy="98" r="1.8" fill="#111111"/>
+<circle cx="284" cy="160" r="5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="312" cy="180" r="5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="338" cy="162" r="5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="364" cy="184" r="5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="296" cy="194" r="5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="346" cy="196" r="5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<path d="M 269 240 H 311 V 278 H 269 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="290" cy="263" r="6" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<circle cx="290" cy="235" r="5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<path d="M 313 240 H 355 V 278 H 313 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="334" cy="263" r="6" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<circle cx="334" cy="235" r="5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<path d="M 357 240 H 399 V 278 H 357 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="378" cy="263" r="6" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<circle cx="378" cy="235" r="5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<path d="M 269 312 H 311 V 350 H 269 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="290" cy="335" r="6" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<polygon points="285,309 295,309 295,316 285,316" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<circle cx="282" cy="312" r="4.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="298" cy="312" r="4.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<path d="M 313 312 H 355 V 350 H 313 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="334" cy="335" r="6" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<polygon points="329,309 339,309 339,316 329,316" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<circle cx="326" cy="312" r="4.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="342" cy="312" r="4.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<path d="M 357 312 H 399 V 350 H 357 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="378" cy="335" r="6" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<polygon points="373,309 383,309 383,316 373,316" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<circle cx="370" cy="312" r="4.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="386" cy="312" r="4.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<path d="M 313 402 C 313 405.67 311.84 409.82 309.92 413 C 308 416.18 304.82 419.22 301.5 421.05 C 298.18 422.89 293.83 424 290 424 C 286.17 424 281.82 422.89 278.5 421.05 C 275.18 419.22 272 416.18 270.08 413 C 268.16 409.82 267 405.67 267 402 C 267 398.33 268.16 394.18 270.08 391 C 272 387.82 275.18 384.78 278.5 382.95 C 281.82 381.11 286.17 380 290 380 C 293.83 380 298.18 381.11 301.5 382.95 C 304.82 384.78 308 387.82 309.92 391 C 311.84 394.18 313 398.33 313 402 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="290" cy="407" r="6" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<path d="M 357 402 C 357 405.67 355.84 409.82 353.92 413 C 352 416.18 348.82 419.22 345.5 421.05 C 342.18 422.89 337.83 424 334 424 C 330.17 424 325.82 422.89 322.5 421.05 C 319.18 419.22 316 416.18 314.08 413 C 312.16 409.82 311 405.67 311 402 C 311 398.33 312.16 394.18 314.08 391 C 316 387.82 319.18 384.78 322.5 382.95 C 325.82 381.11 330.17 380 334 380 C 337.83 380 342.18 381.11 345.5 382.95 C 348.82 384.78 352 387.82 353.92 391 C 355.84 394.18 357 398.33 357 402 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="334" cy="407" r="6" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<path d="M 401 402 C 401 405.67 399.84 409.82 397.92 413 C 396 416.18 392.82 419.22 389.5 421.05 C 386.18 422.89 381.83 424 378 424 C 374.17 424 369.82 422.89 366.5 421.05 C 363.18 419.22 360 416.18 358.08 413 C 356.16 409.82 355 405.67 355 402 C 355 398.33 356.16 394.18 358.08 391 C 360 387.82 363.18 384.78 366.5 382.95 C 369.82 381.11 374.17 380 378 380 C 381.83 380 386.18 381.11 389.5 382.95 C 392.82 384.78 396 387.82 397.92 391 C 399.84 394.18 401 398.33 401 402 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="378" cy="407" r="6" fill="#c5ccd5" stroke="#111111" stroke-width="1.1"/>
+<text x="128" y="29.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Bt toxin is made as inactive</text>
+<text x="128" y="44.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">protoxin crystals</text>
+<text x="128" y="103.55" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Insect eats the protoxin</text>
+<text x="128" y="163.55" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Alkaline pH of the gut</text>
+<text x="128" y="178.55" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">solubilises the crystals:</text>
+<text x="128" y="193.55" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ACTIVE toxin</text>
+<text x="128" y="251.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Toxin binds to the surface of</text>
+<text x="128" y="266.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">midgut epithelial cells</text>
+<text x="128" y="323.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Toxin makes pores</text>
+<text x="128" y="338.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">in the cells</text>
+<text x="128" y="395.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Cells swell and lyse:</text>
+<text x="128" y="410.05" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">the insect dies</text>
+<text x="210" y="446" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">In the bacterium the toxin stays inactive, so it is not harmed</text>
+</svg>

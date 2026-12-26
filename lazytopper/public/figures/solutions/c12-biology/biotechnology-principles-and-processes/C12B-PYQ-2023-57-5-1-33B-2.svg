@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="452" viewBox="0 0 420 452" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: Formation of recombinant DNA by EcoRI and DNA ligase</title>
+<desc>Step 1: vector DNA and foreign DNA, each with the sequence GAATTC, are cut by EcoRI between G and A on both strands. Step 2: the pieces have sticky ends, AATT. Step 3: the foreign DNA joins the vector at the sticky ends, DNA ligase seals them, and recombinant DNA is formed.</desc>
+<rect width="420" height="452" fill="#ffffff"/>
+<line x1="22" y1="87.5" x2="56" y2="87.5" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<line x1="146" y1="87.5" x2="180" y2="87.5" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<line x1="22" y1="109.5" x2="56" y2="109.5" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<line x1="146" y1="109.5" x2="180" y2="109.5" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<line x1="240" y1="87.5" x2="274" y2="87.5" stroke="#97a1ae" stroke-width="4" stroke-linecap="round"/>
+<line x1="364" y1="87.5" x2="398" y2="87.5" stroke="#97a1ae" stroke-width="4" stroke-linecap="round"/>
+<line x1="240" y1="109.5" x2="274" y2="109.5" stroke="#97a1ae" stroke-width="4" stroke-linecap="round"/>
+<line x1="364" y1="109.5" x2="398" y2="109.5" stroke="#97a1ae" stroke-width="4" stroke-linecap="round"/>
+<polyline points="73,79 73,97.5 129,97.5 129,118" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<line x1="73" y1="60" x2="73" y2="78" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="73,78 69.4,70 76.6,70" fill="#111111"/>
+<line x1="129" y1="138" x2="129" y2="120" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="129,120 132.6,128 125.4,128" fill="#111111"/>
+<polyline points="291,79 291,97.5 347,97.5 347,118" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<line x1="291" y1="60" x2="291" y2="78" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="291,78 287.4,70 294.6,70" fill="#111111"/>
+<line x1="347" y1="138" x2="347" y2="120" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="347,120 350.6,128 343.4,128" fill="#111111"/>
+<line x1="210" y1="166" x2="210" y2="192" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,192 206.4,184 213.6,184" fill="#111111"/>
+<line x1="48" y1="231.5" x2="86" y2="231.5" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<line x1="48" y1="253.5" x2="86" y2="253.5" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<line x1="320" y1="231.5" x2="358" y2="231.5" stroke="#97a1ae" stroke-width="4" stroke-linecap="round"/>
+<line x1="320" y1="253.5" x2="358" y2="253.5" stroke="#97a1ae" stroke-width="4" stroke-linecap="round"/>
+<line x1="200" y1="279" x2="131" y2="262" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="131" cy="262" r="1.7" fill="#111111"/>
+<line x1="200" y1="279" x2="275" y2="240" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="275" cy="240" r="1.7" fill="#111111"/>
+<line x1="210" y1="302" x2="210" y2="346" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,346 206.4,338 213.6,338" fill="#111111"/>
+<line x1="75" y1="381.5" x2="165" y2="381.5" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<line x1="255" y1="381.5" x2="345" y2="381.5" stroke="#97a1ae" stroke-width="4" stroke-linecap="round"/>
+<line x1="75" y1="403.5" x2="165" y2="403.5" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+<line x1="255" y1="403.5" x2="345" y2="403.5" stroke="#97a1ae" stroke-width="4" stroke-linecap="round"/>
+<text x="8" y="20" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Step 1</text>
+<text x="101" y="40" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Vector DNA</text>
+<text x="319" y="40" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Foreign DNA</text>
+<text x="66" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">G</text>
+<text x="80" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="94" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="108" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="122" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="136" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="66" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="80" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="94" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="108" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="122" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="136" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">G</text>
+<text x="284" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">G</text>
+<text x="298" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="312" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="326" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="340" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="354" y="92" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="284" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="298" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="312" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="326" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="340" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="354" y="114" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">G</text>
+<text x="18" y="92" font-size="12.5" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
+<text x="18" y="114" font-size="12.5" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3′</text>
+<text x="182" y="92" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3′</text>
+<text x="182" y="114" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
+<text x="236" y="92" font-size="12.5" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
+<text x="236" y="114" font-size="12.5" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3′</text>
+<text x="400" y="92" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3′</text>
+<text x="400" y="114" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
+<text x="210" y="158" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">EcoRI cuts both DNA between G and A</text>
+<text x="8" y="194" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Step 2</text>
+<text x="96" y="236" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">G</text>
+<text x="96" y="258" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="110" y="258" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="124" y="258" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="138" y="258" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="152" y="258" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="254" y="236" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="268" y="236" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="282" y="236" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="296" y="236" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="310" y="236" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="310" y="258" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">G</text>
+<text x="60" y="214" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Vector DNA</text>
+<text x="344" y="214" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Foreign DNA</text>
+<text x="200" y="292" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Sticky ends (AATT)</text>
+<text x="220" y="314" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Foreign DNA joins the vector</text>
+<text x="220" y="328" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">at the sticky ends;</text>
+<text x="220" y="342" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">DNA ligase seals them</text>
+<text x="8" y="346" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Step 3</text>
+<text x="175" y="386" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">G</text>
+<text x="189" y="386" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="203" y="386" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="217" y="386" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="231" y="386" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="245" y="386" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="175" y="408" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="189" y="408" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="203" y="408" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="217" y="408" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="231" y="408" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="245" y="408" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">G</text>
+<text x="68" y="386" font-size="12.5" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
+<text x="68" y="408" font-size="12.5" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3′</text>
+<text x="352" y="386" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3′</text>
+<text x="352" y="408" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5′</text>
+<text x="210" y="440" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Recombinant DNA</text>
+</svg>
