@@ -242,6 +242,77 @@ test('printed caps: left alone where the parts cannot be matched, and never belo
   assert.equal(grade([right('p', 1, { part: '(a)' }), right('r', 2, { part: '(b)' })], { marks: 3, solutionSteps: key }).marksAwarded, 3);
 });
 
+/* Second review (af5147f2) */
+test('a wrong relation pays no value put into it, however the line is written', () => {
+  const Q3 = { marks: 3, questionText: 'GPP is 4000 and NPP is 2000. Find R.', solutionSteps: ['[1 mark] Meaning of GPP', '[1 mark] GPP − R = NPP', '[1 mark] R = 2000 g C/m²/year'], finalAnswer: 'R = 2000 g C/m²/year' };
+  const of = (rel, work, raw) => grade([right('GPP is the total production', 1), wrong(rel, 1, '× Wrong relation.'), right(work, 1)], Q3, raw).marksAwarded;
+  for (const raw of [{ finalAnswerCorrect: false }, { finalAnswerCorrect: undefined }, { finalAnswerCorrect: true }]) {
+    for (const work of ['4000 + 2000 = 6000', 'Respiration = 4000 + 2000 = 6000', 'R = 4000 + 2000 = 6000', 'R = 6000']) assert.equal(of('R = GPP + NPP', work, raw), 1, work);
+    assert.equal(of('R = GPP / NPP', 'R = 4000 / 2000 = 2', raw), 1);
+    assert.equal(of('R = GPP × NPP', 'R = 4000 × 2000 = 8000000', raw), 1);
+    assert.equal(of('R = GPP + NPP', 'R = 4000 − 2000 = 2000 g C/m²/year', raw), 2, 'the student puts the relation right');
+  }
+  const HW3 = { marks: 3, questionText: 'q is 0.6. Find p.', solutionSteps: ['[1 mark] point', '[1 mark] p + q = 1', '[1 mark] p = 0.4'], finalAnswer: 'p = 0.4' };
+  for (const [rel, work] of [['p = 1 + q', 'p = 1 + 0.6 = 1.6'], ['p = 1 / q', 'p = 1 / 0.6 = 1.67']]) assert.equal(grade([right('point', 1), wrong(rel, 1, '× Wrong relation.'), right(work, 1)], HW3, {}).marksAwarded, 1, rel);
+});
+test('a right value is never lost to a wrong one it does not follow from', () => {
+  for (const key of [{ finalAnswer: 'n = 5; 2n = 10', solutionSteps: ['[1 mark] n = 5', '[1 mark] 2n = 10'] }, { finalAnswer: 'a prose key', solutionSteps: ['[2 marks] both'] }]) assert.equal(grade([wrong('n = 10 + 10 = 20', 1, '× n is half of 2n.'), right('2n = 10', 1)], { marks: 2, ...key }, { finalAnswerCorrect: false }).marksAwarded, 1);
+});
+test('error carried forward pays no line that is wrong by itself', () => {
+  const p47 = slip('p = 0.47', 1, '× 1 − 0.63 is 0.37.');
+  const ask = (work, ann) => grade([right('q = 0.63', 1), p47, unpaid(work, 1, ann)], { ...HW, marks: 3 }).marksAwarded;
+  assert.equal(ask('p² = 2 × 0.47', '× p² is p × p, not 2p.'), 1);
+  assert.equal(ask('p² = 2 × 0.47 = 0.94', '× Lost.'), 1);
+  assert.equal(ask('p² = 0.47 × 0.47 = 0.22', '× From the wrong p.'), 2);
+});
+test('units: read from the key, whatever they are; a counted noun is none', () => {
+  const B = require('./c12Bio.cjs');
+  const unit = (line) => B.keyUnits({ solutionSteps: ['[1 mark] ' + line] }).map((k) => k.unit).join();
+  for (const [line, want] of [['CO₂ = 400 ppm', 'ppm'], ['Density = 25 plants per m²', 'plants per m²'], ['D = 12 plants/m², so it is high', 'plants/m²'], ['GPP = 85367 KJ m⁻² y⁻¹.', 'KJ m⁻² y⁻¹'], ['BOD = 30 mg/L', 'mg/L'], ['Peak = 45 mg/cm³ peak / CO rises', 'mg/cm³'], ['Biomass is 10 quintals per acre gives the crop', 'quintals per acre']]) assert.equal(unit(line), want, line);
+  for (const line of ['Endosperm = 15 chromosomes', 'Black = 900 beetles', 'p = 0.37', '2pq = 0.48 = 48%', 'P = 6/16 show running', 'Ratio = 9 : 3 : 3 : 1', '1: diaphragm/cervical cap/vault', 'Offspring = 24 show the Running-Black phenotype']) assert.equal(unit(line), '', line);
+  for (const u of ['ppm', 'plants per m²']) assert.equal(grade([right('point'), short('D = 100/4 = 25', '½ Unit missing.')], { marks: 1.5, questionText: 'Find it.', solutionSteps: ['[½ mark] point', '[1 mark] D = 25 ' + u], finalAnswer: 'D = 25 ' + u }).marksAwarded, 1, u);
+});
+test('printed caps: "any two" without part labels, only when the sizes leave no doubt', () => {
+  const key = { marks: 3, solutionSteps: ['[1 mark] Any two uses (½ each): a / b / c / d', '[2 marks] The mechanism in full'] };
+  const four = ['a', 'b', 'c', 'd'].map((w) => right('use ' + w));
+  assert.equal(grade([...four, wrong('wrong', 2, '× No.')], key).marksAwarded, 1);
+  assert.equal(grade([...four, right('half the mechanism', 1), wrong('other half', 1, '× No.')], { ...key, solutionSteps: [key.solutionSteps[0], '[1 mark] x (½ + ½)', '[1 mark] y'] }).marksAwarded, 3, 'another ½ point in the key: left to the marker');
+});
+test('a perfect reply to EVERY Biology bank row keeps full marks, however the marker groups it', () => {
+  const dir = path.join(__dirname, '..', '..', 'src', 'data', 'questionBanks', 'class12', 'biology');
+  const half = (l) => { const m = /^\s*\[\s*(\d+)?\s*(½)?\s*marks?\s*\]\s*/.exec(l); return { m: m ? Number(m[1] || 0) + (m[2] ? 0.5 : 0) : null, text: m ? l.slice(m[0].length) : l }; };
+  const nested = (text, at) => { const m = /^\s*((?:\(?[A-Za-z0-9]{1,4}[).]\s*)+)/.exec(text); const own = m ? m[1].replace(/\s/g, '') : ''; if (/^\(?[ivx]+[).]/.test(own) && /^\(?[a-hA-H][).]/.test(at.v)) return at.v.split(/(?<=[).])/)[0] + own; if (own) at.v = own; return own || at.v || null; };
+  let rows = 0;
+  const lost = [];
+  for (const f of fs.readdirSync(dir).filter((x) => /\.(pyq|sqp|ncert|exemplar|cbq)\.ts$/.test(x))) {
+    const m = fs.readFileSync(path.join(dir, f), 'utf8').match(/=\s*(\[[\s\S]*\])\s*(?:as const)?\s*;?\s*$/);
+    for (const row of JSON.parse(m[1])) {
+      if (!(row.marks > 1)) continue;
+      const key = row.solutionSteps.map(half);
+      if (key.some((k) => k.m === null)) continue;
+      rows += 1;
+      const at = { v: '' };
+      const own = key.map((k) => right(k.text, k.m, { description: k.text.slice(0, 90), part: nested(k.text, at) }));
+      const point = (k, i) => { // each printed point ("any two (½ each): a / b / c") as its own step, extras included
+        const bits = k.text.replace(/^[^:]*:\s*/, '').split(/\s\/\s|;\s/).filter(Boolean);
+        const w = /½/.test(k.text) ? 0.5 : k.m / Math.max(1, Math.round(k.m));
+        const n = Math.max(Math.round(k.m / w), /\bany\b/i.test(k.text) ? bits.length : 0);
+        return Array.from({ length: n }, (_, j) => right(bits[j] || k.text, w, { description: (bits[j] || k.text).slice(0, 90), part: own[i].part }));
+      };
+      const forms = {
+        named: own, unnamed: own.map((s) => ({ ...s, part: null })), combined: [right(key.map((k) => k.text).join('\n'), row.marks, { description: key[0].text.slice(0, 60) })],
+        points: key.flatMap(point), pointsUnnamed: key.flatMap(point).map((s) => ({ ...s, part: null })), firstPart: own.map((s) => ({ ...s, part: (String(s.part || '').match(/^\(?[A-Za-z0-9]+[).]?/) || [null])[0] })),
+      };
+      for (const [name, steps] of Object.entries(forms)) for (const finalAnswerCorrect of [true, null]) {
+        const got = grade(steps, { ...row, textAnswer: steps.map((s) => s.studentWork).join('\n') }, { studentFinalAnswer: row.finalAnswer, finalAnswerCorrect }).marksAwarded;
+        if (got !== row.marks) lost.push(row.id + ' ' + name + ' ' + got + '/' + row.marks);
+      }
+    }
+  }
+  assert.ok(rows > 1400, rows + ' rows');
+  assert.deepEqual(lost, []);
+});
+
 /* No other paper (review item 1) */
 test('no other paper is touched when the last step has no working: the key comparison still takes its ½', () => {
   const raw = { studentFinalAnswer: 'x = 7' };
@@ -308,7 +379,8 @@ test('the live set (never run here): 20 answers to current bank rows, expected m
     assert.match(it.note, /MS /, it.questionId + ' names its scheme');
   }
   const notes = spec.items.map((it) => it.note).join('\n');
-  for (const k of [/^RIGHT/m, /PARTLY RIGHT/, /WRONG THROUGHOUT/, /EXTRA POINT AFTER A WRONG ONE/, /DIAGRAM WITHOUT LABELS/, /FOUR RIGHT AND TWO WRONG LABELS/, /MCQ RIGHT/, /WRONG OPTION/, /MISSPELT/, /MISSING UNIT/]) assert.match(notes, k);
+  for (const k of [/^RIGHT/m, /PARTLY RIGHT/, /WRONG THROUGHOUT/, /DIAGRAM WITHOUT LABELS/, /FOUR RIGHT AND TWO WRONG LABELS/, /MCQ RIGHT/, /WRONG OPTION/, /MISSPELT/, /MISSING UNIT/]) assert.match(notes, k);
+  assert.ok(spec.items.filter((it) => /FIRST N: WRONG FIRST, RIGHT THIRD/.test(it.note)).length >= 3, 'B3 rests on the prompt, so the live set tests it');
   const req = E.buildRequest(spec, [spec.items[0]], null);
   assert.deepEqual(req.lazytopperTestSeriesCheck, { paperKey: 'TS12B-FM-EVAL', examClass: 12, examSubject: 'biology' });
 });

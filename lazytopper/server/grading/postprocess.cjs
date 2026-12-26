@@ -1719,37 +1719,31 @@ function c12OtherSubPart(steps, si, i, q, zeroedBy) {
   return !steps.some((t, j) => j < i && labels[j] !== mine && (zeroedBy.has(j) || Number(t.marksAwarded) < t._available)
     && [...c12Values(t.studentWork)].some((v) => used.has(v) && !given.has(v)));
 }
-/* BIO-GRADER-1 (B13; 12 Dec 2026 ruling, numericals only): a calculated step earns nothing when it USES what a wrong relation above it produced -
-   its symbol or its value (c12Bio.uses) - directly or through another such step. Position, a comment and the model's verdict on the final answer
-   are not evidence: "Endosperm = 5 + 5 = 10" (wrong) says nothing about "Zygote = 5 + 5 = 10" (right). */
-function bioSetUpDependents(steps, { q, raw, zeroedBy, onZero }) {
+/* BIO-GRADER-1 (B13; 12 Dec 2026 ruling, numericals only): a calculated step earns nothing when it rests on a wrong relation above it: it reads its
+   symbol or value, or puts numbers into it (c12Bio.builtOnWrong). Position, a comment and the model's verdict on the final answer are not evidence, and
+   a value the key prints too is kept. */
+function bioSetUpDependents(steps, { q, zeroedBy, onZero }) {
   const zeroed = [];
-  const sources = []; // { index of the wrong relation, what it (or a step built on it) produced }
-  const finalWrong = Boolean(raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false'))
-    || Boolean(q.finalAnswer && raw && raw.studentFinalAnswer && compareFinalAnswer(String(raw.studentFinalAnswer), q.finalAnswer, { examClass: 12 }) === 'mismatch');
-  steps.forEach((s, i) => {
-    if (zeroedBy.has(i) || C12_ENDED.includes(s.status) || !c12Bio.isValueLine(s.studentWork)) return;
-    const src = sources.find((x) => c12Bio.uses(s.studentWork, x.made, q, { sameSymbol: finalWrong }));
-    if (src && Number(s.marksAwarded) > 0) {
-      s.marksAwarded = 0;
-      s.status = 'incorrect';
-      s.mistakeType = null;
-      s._ecf = false;
-      s._flagged = true;
-      s.teacherAnnotation = '× ' + C12_SETUP_LATER_ANNOTATION(steps[src.index].stepNumber != null ? steps[src.index].stepNumber : src.index + 1);
-      Object.defineProperty(s, '_c12SetUpOf', { value: src.index, enumerable: false, configurable: true, writable: true });
-      zeroedBy.set(i, src.index);
-      zeroed.push(i);
-    }
-    if (src) sources.push({ index: src.index, made: c12Bio.produces(s.studentWork) });
-    else if (c12IsSetUp(s) && c12Bio.isCalculation(s.studentWork)) sources.push({ index: i, made: c12Bio.produces(s.studentWork) });
-  });
+  const built = c12Bio.builtOnWrong(steps, q, { skip: (s, i) => zeroedBy.has(i) || C12_ENDED.includes(s.status), isWrong: (s) => c12IsSetUp(s) });
+  for (const [i, src] of built) {
+    const s = steps[i];
+    if (!(Number(s.marksAwarded) > 0)) continue;
+    s.marksAwarded = 0;
+    s.status = 'incorrect';
+    s.mistakeType = null;
+    s._ecf = false;
+    s._flagged = true;
+    s.teacherAnnotation = '× ' + C12_SETUP_LATER_ANNOTATION(steps[src].stepNumber != null ? steps[src].stepNumber : src + 1);
+    Object.defineProperty(s, '_c12SetUpOf', { value: src, enumerable: false, configurable: true, writable: true });
+    zeroedBy.set(i, src);
+    zeroed.push(i);
+  }
   if (zeroed.length) onZero();
   return { zeroed, keyHalf: null, keyCheck: 'skip' };
 }
 function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   if (!steps.length || (departures && departures.length)) return null;
-  if (R.isC12Bio(q)) return bioSetUpDependents(steps, { q, raw, zeroedBy, onZero });
+  if (R.isC12Bio(q)) return bioSetUpDependents(steps, { q, zeroedBy, onZero });
   steps.forEach((s, i) => {
     if (zeroedBy.has(i) || s._flagged || C12_ENDED.includes(s.status) || !(VALUE_SLIPS.has(s.mistakeType) || s.mistakeType === 'conceptual')) return;
     if (!(Number(s.marksAwarded) < s._available || s.marksDeducted > 0)) return;

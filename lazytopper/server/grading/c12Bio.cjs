@@ -7,17 +7,22 @@ const { evaluate, normaliseExpr } = require('./verify.cjs');
 
 const NUM = '\\d+(?:,\\d{2,3})*(?:\\.\\d+)?';
 const DASH = /[−–]/g;
+const HAS_LETTERS = /[A-Za-z]/;
 const lines = (work) => String(work || '').split(/\n|;/).map((l) => l.trim()).filter(Boolean);
 
 /* ── calculations ── */
 const KARYOTYPE = /\b\d{2}\s*A{0,2}\s*\+\s*[XYO]{1,4}\b/g; // 44 + XXY is a chromosome formula, not a sum
 const SUM = /\d\s*\)?\s*(?:[+*×÷/^²·]|-)\s*\(?\s*\d/;
 const TERM = '\\d{0,2}[A-Za-z]{1,3}[²₀-₉]?';
-const RELATION = new RegExp('(?:^|[\\s=(])' + TERM + '\\s*[-+]\\s*(?:' + TERM + '|' + NUM + ')(?=$|[\\s=)+-])');
+const RELATION = new RegExp('(?:^|[\\s=(])' + TERM + '\\s*[-+]\\s*(?:' + TERM + '|' + NUM + ')(?=$|[\\s=)+-])|=\\s*' + NUM + '\\s*[-+]\\s*' + TERM + '(?=$|[\\s=)])');
+// "R = GPP / NPP", "R = GPP × NPP", "p = 1 / q", "p = 1 + q"; never a unit (mg/L) nor a cross of genotypes (TT × tt)
+const GENOTYPE = /^(?:([A-Za-z])\1)+$/i;
+const RATIO = new RegExp('=\\s*(' + TERM + '|' + NUM + ')\\s*([×*÷/])\\s*(' + TERM + ')(?=$|[\\s=)])');
+const isRatio = (l) => { const m = RATIO.exec(l); return Boolean(m) && !GENOTYPE.test(m[1]) && !GENOTYPE.test(m[3]) && !/^(?:[mµkn]?g|k?J|[km]?m|bp|k?cal)$/.test(m[1]); };
 const PRODUCT = /=\s*(?:\d?[a-z]{1,2}²?|[A-Z]{1,3})\s*(?:$|=)/; // "Heterozygous = pq = ..."
 const flat = (l) => l.replace(DASH, '-').replace(KARYOTYPE, ' ');
 /** "=" with two numbers joined by an operator, or a relation of short symbols (NPP = GPP + R, Aa = pq). PURE. */
-const isCalculation = (work) => lines(work).some((l) => { const f = flat(l); return /[=≈]/.test(f) && (SUM.test(f) || RELATION.test(f) || PRODUCT.test(f)); });
+const isCalculation = (work) => lines(work).some((l) => { const f = flat(l); return /[=≈]/.test(f) && (SUM.test(f) || RELATION.test(f) || isRatio(f) || PRODUCT.test(f)); });
 /** A calculation, or a value assigned plainly ("p = 0.47", "2pq = 0.59"). PURE. */
 const isValueLine = (work) => isCalculation(work) || lines(work).some((l) => new RegExp('[=≈]\\s*-?' + NUM).test(flat(l)));
 
@@ -40,48 +45,132 @@ function parse(work) {
     const left = sides[0].replace(/^.*[,:]\s*/, '');
     const named = (left.match(/[^\s]+$/) || [''])[0];
     const last = sides[sides.length - 1];
-    const plain = last.match(new RegExp('^(-?' + NUM + ')\\s*(%?)(?:\\s*[^\\d+*×÷/^-].*)?$'));
+    const plain = last.match(new RegExp('^(-?' + NUM + ')\\s*(%?)(?:\\s*[^\\s\\d+*×÷/^-].*)?$'));
     const v = plain ? Number(plain[1].replace(/,/g, '')) : evaluate(normaliseExpr(last));
     return { named, sides, read: plain ? sides.slice(1, -1) : sides.slice(1), value: Number.isFinite(v) && v !== null ? v : null };
   }).filter(Boolean);
 }
-/** What a line hands on: the symbols it assigns and the values it ends in. PURE. */
-function produces(work) {
-  const made = { symbols: new Map(), values: [] };
+/** The value as printed: equal within 1 %, or within half a unit of its last decimal place. */
+const agrees = (said, real) => Math.abs(said - real) <= Math.max(0.01 * Math.abs(real), 0.5 * Math.pow(10, -((String(said).split('.')[1] || '').length))) + 1e-9;
+/** A product of known single symbols: "2pq", "p²", "2n". Its value from `env` (symbol → number), or null when a symbol is unknown. PURE. */
+function composite(term, env) {
+  const m = /^(\d*)((?:[A-Za-z][²³]?)+)$/.exec(String(term).replace(/\s+/g, ''));
+  if (!m || !(m[1] || /[²³]/.test(m[2]) || m[2].length === 2)) return null;
+  let v = m[1] ? Number(m[1]) : 1;
+  for (const x of m[2].matchAll(/([A-Za-z])([²³]?)/g)) {
+    if (!env.has(x[1]) || env.get(x[1]) === null) return null;
+    v *= Math.pow(env.get(x[1]), x[2] === '²' ? 2 : x[2] === '³' ? 3 : 1);
+  }
+  return v;
+}
+/** The operators and operands of one side: "GPP + NPP" → + of two; "pq" → × of two; "1 + q" keeps its 1. Null when there is no operator. PURE. */
+function shape(expr) {
+  const e = String(expr).replace(DASH, '-').replace(/[()[\]]/g, ' ').replace(/\b(\d+)([a-z])/g, '$1 × $2').replace(/\b([a-z])([a-z])\b/g, '$1 × $2').trim();
+  const parts = e.split(/\s*([-+×*·÷/])\s*/);
+  if (parts.length < 3 || parts.length % 2 === 0) return null;
+  const operands = parts.filter((x, i) => i % 2 === 0);
+  if (operands.some((x) => !x || /\s/.test(x.trim()))) return null;
+  return { ops: parts.filter((x, i) => i % 2 === 1).map((o) => (/[×*·]/.test(o) ? '×' : /[÷/]/.test(o) ? '÷' : o)).join(''), operands };
+}
+const isNumber = (x) => new RegExp('^' + NUM + '%?$').test(x);
+/** Do these numbers put values into that relation? Same operators, same count, and a number the relation itself holds stays. PURE. */
+function fills(numeric, relation) {
+  if (!numeric || !relation || numeric.ops !== relation.ops || numeric.operands.length !== relation.operands.length || !numeric.operands.every(isNumber)) return false;
+  return relation.operands.every((x, i) => !isNumber(x) || near(numbersOf(x)[0], numbersOf(numeric.operands[i])[0]));
+}
+/** "Respiration" and "respiration losses" are R; "net primary productivity" is NPP. */
+function namesSymbol(left, symbol) {
+  const words = String(left).match(/[A-Za-z]+/g) || [];
+  const s = String(symbol).toLowerCase();
+  if (!/^[a-z]{1,4}$/.test(s)) return false;
+  return words.some((w) => w.toLowerCase() === s || (s.length === 1 && w.length > 4 && w[0].toLowerCase() === s)) || (s.length > 1 && words.map((w) => w[0]).join('').toLowerCase().includes(s));
+}
+const partName = (s) => String(s.part == null ? '' : s.part).toLowerCase().replace(/[^a-z0-9]/g, '');
+/** What a line hands on: the symbols it assigns, the values it ends in, and a relation stated without numbers. PURE. */
+function produces(work, part = '') {
+  const made = { symbols: new Map(), values: [], relations: [], part };
   for (const p of parse(work)) {
+    const rel = p.read.concat(p.value === null ? [p.sides[p.sides.length - 1]] : []).map(shape).find((x) => x && x.operands.some((o) => !isNumber(o)));
     if (p.named) made.symbols.set(p.named, p.value);
+    if (rel) made.relations.push({ symbol: p.named, shape: rel });
     if (p.value !== null) made.values.push(p.value);
   }
   return made;
 }
-/** Does this line use what an earlier one handed on? Its own RESULT is never evidence. sameSymbol: a line that only evaluates the relation above it
- *  ("R = GPP + NPP", then "R = 4000 + 2000") counts as using it. PURE. */
-function uses(work, made, q, { sameSymbol = false } = {}) {
+/** Every number the key prints: a value the key has too is never taken away as "built on" something wrong. */
+const inKey = (q, v) => v !== null && [...(Array.isArray(q && q.solutionSteps) ? q.solutionSteps : []), (q && q.finalAnswer) || ''].some((l) => numbersOf(String(l).replace(/^\s*\[[^\]]*\]/, '')).some((n) => near(n, v)));
+/** The last value of a line, with a bare sum read too ("4000 + 2000 = 6000"). */
+const lastValue = (work) => { const v = parse(work).map((p) => p.value).filter((x) => x !== null); return v.length ? v[v.length - 1] : null; };
+/**
+ * Does this line use what an earlier one handed on? 'yes' / 'no' / 'unsure'. Its own RESULT is never evidence. `env`: the student's values so far.
+ *  - it reads the symbol or a telling value of the earlier line;
+ *  - "2pq = 0.59", "p² = 0.22": it does if its value is what the student's own values give, it does not if they give another, else unsure;
+ *  - it puts numbers into the relation the earlier line stated, for the same quantity or without naming one. PURE.
+ */
+function uses(work, made, q, { env = new Map(), part = '' } = {}) {
   const given = numbersOf((q && q.questionText) || '');
-  return parse(work).some((p) => {
+  let unsure = false;
+  for (const p of parse(work)) {
     const read = new Set(p.read.flatMap((e) => [...symbolsIn(e)]));
-    if (COMPOSITE.test(p.named)) for (const x of symbolsIn(p.named)) read.add(x);
-    for (const [name, value] of made.symbols) {
-      if (read.has(name)) return true;
-      if (sameSymbol && value === null && name === p.named && name.length > 0) return true;
+    for (const name of made.symbols.keys()) if (read.has(name)) return 'yes';
+    const inside = COMPOSITE.test(p.named) ? symbolsIn(p.named) : new Set();
+    if ([...made.symbols.keys()].some((name) => inside.has(name))) {
+      const v = composite(p.named, env);
+      if (v === null || p.value === null) unsure = true;
+      else if (agrees(p.value, v)) return 'yes';
     }
-    return p.read.flatMap(numbersOf).some((n) => telling(n) && !given.some((g) => near(g, n)) && made.values.some((v) => near(v, n)));
-  });
+    if (p.read.flatMap(numbersOf).some((n) => telling(n) && !given.some((g) => near(g, n)) && made.values.some((v) => near(v, n)))) return 'yes';
+    const left = p.sides[0];
+    const bare = !HAS_LETTERS.test(left);
+    for (const rel of made.relations) {
+      const same = bare ? part === made.part : p.named === rel.symbol || namesSymbol(left, rel.symbol);
+      if (same && [...p.read, ...(bare ? [left] : [])].some((e) => fills(shape(e), rel.shape))) return 'yes';
+      // "R = 6000" straight after "R = GPP + NPP": the relation's value, unless the key prints it (the caller asks)
+      if (same && !bare && !p.read.length && p.value !== null) return 'yes';
+    }
+  }
+  return unsure ? 'unsure' : 'no';
 }
+/** The student's own values, line by line. */
+function learn(env, work) { for (const p of parse(work)) if (p.named && p.value !== null && /^[A-Za-z]$/.test(p.named)) env.set(p.named, p.value); return env; }
 const DONE = ['withdrawn', 'unattempted', 'missing'];
+/** The marker names a fault of this line itself ("p² is p × p, not 2p"), so what it lost was not carried. */
+const OWN_FAULT = /\bnot\b|\bshould\b|\b(?:formula|relation|equation|method|rule|definition|concept)\b|\binstead\b|\bmeans\b/i;
 /** Error carried forward (G.I. 10): a line the marker charged with no mistake of its own, which uses a slipped value and is itself worked right. */
 function carriedForward(steps, q, { zeroedBy, isSlip, falseEqualities }) {
   const slips = [];
+  const env = new Map();
   steps.forEach((s, i) => {
     if (zeroedBy.has(i) || DONE.includes(s.status) || !isValueLine(s.studentWork)) return;
     const lost = s.marksDeducted > 0 || s.marksAwarded < s._available;
-    if (s.mistakeType) { if (isSlip(s, i) && lost) slips.push(produces(s.studentWork)); return; }
-    if (s._statusContradiction === 'downgraded' || !slips.some((m) => uses(s.studentWork, m, q))) return;
-    if (lost && !falseEqualities(s.studentWork, { quoted: true, source: q.textAnswer }).length) s._ecf = true;
-    slips.push(produces(s.studentWork));
+    const from = () => slips.some((m) => uses(s.studentWork, m, q, { env, part: partName(s) }) === 'yes');
+    if (s.mistakeType) { if (isSlip(s, i) && lost) slips.push(produces(s.studentWork, partName(s))); learn(env, s.studentWork); return; }
+    const carried = s._statusContradiction !== 'downgraded' && from();
+    // "p² = 2 × 0.47" reads the slipped value but is not p²: where the line can be checked against the student's own values, it must agree
+    const wrongAlone = parse(s.studentWork).some((p) => { const v = COMPOSITE.test(p.named) ? composite(p.named, env) : null; const said = p.value; return v !== null && said !== null && !agrees(said, v); });
+    if (carried && lost && !wrongAlone && !OWN_FAULT.test(String(s.teacherAnnotation || '')) && !falseEqualities(s.studentWork, { quoted: true, source: q.textAnswer }).length) s._ecf = true;
+    if (carried) slips.push(produces(s.studentWork, partName(s)));
+    learn(env, s.studentWork);
   });
 }
-const usedLater = (steps, i, q) => isValueLine(steps[i].studentWork) && steps.some((t, j) => j > i && !DONE.includes(t.status) && uses(t.studentWork, produces(steps[i].studentWork), q));
+/** The calculated steps that rest on a WRONG relation: Map(step index → index of the wrong one). `isWrong(s)`: the marker found the relation wrong. */
+function builtOnWrong(steps, q, { skip, isWrong }) {
+  const out = new Map();
+  const sources = [];
+  const env = new Map();
+  steps.forEach((s, i) => {
+    const bareSum = lines(s.studentWork).some((l) => /=/.test(l) && SUM.test(flat(l)));
+    if (skip(s, i) || !(isValueLine(s.studentWork) || bareSum)) return;
+    const part = partName(s);
+    const src = sources.find((x) => uses(s.studentWork, x.made, q, { env, part }) === 'yes');
+    const wrongHere = isWrong(s) && isCalculation(s.studentWork);
+    if (src && !inKey(q, lastValue(s.studentWork))) { out.set(i, src.index); sources.push({ index: src.index, made: produces(s.studentWork, part) }); }
+    else if (wrongHere) sources.push({ index: i, made: produces(s.studentWork, part) });
+    learn(env, s.studentWork);
+  });
+  return out;
+}
+const usedLater = (steps, i, q) => isValueLine(steps[i].studentWork) && steps.some((t, j) => j > i && !DONE.includes(t.status) && uses(t.studentWork, produces(steps[i].studentWork, partName(steps[i])), q, { part: partName(t) }) === 'yes');
 /** The key is ONE number ("N = 650", "R = 2000 g C/m²/year"), so a different final number is a wrong answer. PURE. */
 const oneNumberKey = (q) => new RegExp('^\\s*(?:[A-Za-z][\\w²₀-₉ₜ]{0,5}\\s*[=≈]\\s*)?(?:about\\s+)?-?' + NUM + '(?:\\s*(?:%|[A-Za-zµ°Å][^\\s,;:]*(?:\\s+[A-Z]\\/[^\\s,;:]+)?))?\\s*\\.?\\s*$').test(String((q && q.finalAnswer) || ''));
 
@@ -91,13 +180,24 @@ const UNIT_PHRASE = /\b(?:transcription(?:al)?|translation(?:al)?|structural|fun
 const noPhrase = (t) => String(t || '').replace(UNIT_PHRASE, ' ').replace(/\b(?:per|as an?|different) units?\b/gi, ' ');
 const ASKS_UNIT = /\b(?:with|state|write|give|mention|name|include|including|appropriate|correct|proper|its|their|SI)\b[^.?;]{0,30}\bunits?\b|\bwhat\s+(?:is|are|will be)\b[^.?;]{0,40}\bunits?\b|\bunits?\s+(?:of|in which|used)\b/i;
 const asksUnit = (q) => ASKS_UNIT.test(noPhrase(q && q.questionText));
-// units a 044 key prints. Counts (15 chromosomes, 1500 beetles), % and pure numbers have none.
-const KEY_UNIT = new RegExp('(' + NUM + ')(?:\\s*×\\s*10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?\\s*((?:k?g|mg|µg)\\s*C?(?:\\s*[/·]?\\s*(?:m|L|l|ml|mL|yr|y|year|day)[²³⁻¹\\d-]*)*|[kK]?J\\s*(?:[/·]?\\s*(?:m|yr|y|year|day)[²³⁻¹\\d-]*)*|k?cal\\b(?:\\/\\S+)?|bp(?:\\/s(?:ec)?)?|nm|µm|mm|cm|km²?|m²?|Å|A°|°\\s?C|mg\\/(?:L|l)|m[lL]|L|kb|mya|moles?|hours?|minutes?|days?|weeks?|months?|years?)(?![A-Za-z])', 'g');
+// The unit is READ FROM THE KEY: what follows the value its line ends in, when it reads as a unit: a known one, or a "per" / "/" / "⁻¹" quantity
+// (plants per m², births per 1000 people). A bare noun is a count (15 chromosomes, 900 beetles); %, a fraction and a ratio have none.
+const KNOWN_UNIT = /^(?:[kmµ]?g|[kK]?J|k?cal|kilocalories|bp|kbp?|kb|[nµmck]?m[²³]?|Å|A°|°\s?C|K|[mµ]?[lL]|lit(?:re|er)s?|ppm|ppb|ppt|atm|ha|hectares?|DU|Hz|mya|mol(?:e|es)?|seconds?|minutes?|hours?|days?|weeks?|months?|years?|yrs?|metres?)(?![A-Za-z])/;
+const KEY_VALUE = new RegExp('(?:[=≈]|^(?:\\([^)]*\\)\\s*)*|\\bis\\b|:)\\s*(?:about\\s+)?(' + NUM + ')((?:\\s*×\\s*10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?)\\s*([^\\d\\s,;:()=×+*÷%/.−–-][^,;()=≈]{0,40})?', 'g');
+function readUnit(after) {
+  const u = String(after || '').replace(/\s+(?:so|and|or|which|is|are|was|were|i\.e|in|of|for|at|by|to|from|with|because|as)\b.*$/i, '').replace(/\.(?:\s.*)?$/, '').trim();
+  if (!u) return '';
+  const rate = /^[A-Za-zµ°][A-Za-zµ° ]{0,20}(?:\/\s?(?:[A-Za-zµ]{1,5}|hectare|person|second|minute|litre)[²³]?(?![A-Za-z]))+/.exec(u) // g C/m²/year, plants/m²
+    || /^(?:[A-Za-z]{1,15}(?: [A-Za-z]{2,12})? )?per (?:\d+ )?[A-Za-zµ]+[²³]?/.exec(u) // plants per m², births per 1000 people
+    || /^[A-Za-zµ ]{1,12}⁻[¹²³](?:\s*[A-Za-z]{1,5}⁻[¹²³])*/.exec(u); // KJ m⁻² y⁻¹
+  if (rate) return rate[0].trim();
+  const known = KNOWN_UNIT.exec(u);
+  return known ? known[0] : '';
+}
 function keyUnits(q) {
   const out = [];
   for (const line of [...(Array.isArray(q && q.solutionSteps) ? q.solutionSteps : []), (q && q.finalAnswer) || '']) {
-    // the value a key line ENDS in is an answer; a unit inside a sentence ("within 24 hours of birth") is not
-    for (const m of String(line).replace(/^\s*\[[^\]]*\]\s*/, '').matchAll(new RegExp('(?:[=≈]|^(?:\\([^)]*\\)\\s*)?|\\bis\\b|:)\\s*(?:about\\s+)?' + KEY_UNIT.source, 'g'))) out.push({ value: Number(m[1].replace(/,/g, '')), unit: m[2].trim() });
+    for (const m of String(line).replace(/^\s*\[[^\]]*\]\s*/, '').matchAll(KEY_VALUE)) { const unit = readUnit(m[3]); if (unit) out.push({ value: Number(m[1].replace(/,/g, '')), unit }); }
   }
   return out;
 }
@@ -129,7 +229,6 @@ function unitContext(steps, q) {
 }
 
 /* ── the relation of a numerical (B13) ── */
-const HAS_LETTERS = /[A-Za-z]/;
 /** A line that only states a relation: "GPP − R = NPP", "p + q = 1", "p² + 2pq + q² = 1", "S = CAᶻ", "dN/dt = rN". PURE. */
 function isRelation(text) {
   const [head, ...rest] = String(text || '').replace(DASH, '-').replace(/^\s*\([^)]*\)\s*/, '').replace(/^\s*(?:formula|relation|equation)\s*:?\s*/i, '').split(/,|;|\bwhere\b/);
@@ -164,7 +263,7 @@ function relationPoints(steps, q, { giveBack, half }) {
     const ann = String(s.teacherAnnotation || '');
     const folded = !blank && isValueLine(s.studentWork) && lost <= 0.5 && (!s.mistakeType || s.mistakeType === 'presentation') && RELATION_MISSING.test(ann) && !RELATION_OTHER_FAULT.test(ann);
     if (!point && !folded) return;
-    const here = steps.filter((t, j) => (point ? j !== i : j === i) && partOf(t) === partOf(s) && isValueLine(t.studentWork)
+    const here = steps.filter((t, j) => (point ? j !== i : j === i) && partName(t) === partName(s) && isValueLine(t.studentWork)
       && (point ? (t.status === 'correct' || t._unitCharged) && !(t.mistakeType && t.mistakeType !== 'presentation') : true));
     if (!here.length) return;
     const applied = here.some((t) => isCalculation(t.studentWork) || lines(t.studentWork).some(isRelation));
@@ -191,8 +290,28 @@ const printedMarks = (line) => {
   const m = /^\s*\[\s*(\d+)?\s*(½)?(?:\.(\d+))?\s*marks?\s*\]/i.exec(String(line));
   return m ? Number((m[1] || '0') + (m[3] ? '.' + m[3] : '')) + (m[2] ? 0.5 : 0) : null;
 };
-const labelOf = (t) => { const m = /^\s*\(?([a-z]|[ivx]+|\d)\)/i.exec(String(t || '')); return m ? m[1].toLowerCase() : null; };
-const partOf = (s) => { const m = /^\s*\(?([a-z]|[ivx]+|\d)\b/i.exec(String(s.part == null ? '' : s.part)); return m ? m[1].toLowerCase() : labelOf(s.description); };
+const LABEL = /^\s*(?:\(([a-z]|[ivx]+|\d)\)|([a-z]|[ivx]+|\d)\)|([A-Z])\.(?=\s))\s*/;
+const partOf = (s) => { const m = /^\s*\(?([a-z]|[ivx]+|\d)\)?(?=$|[\s.):(])/i.exec(String(s.part == null ? '' : s.part)); return m ? m[1].toLowerCase() : null; };
+const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
+/** The key's parts and their marks, ONLY when it is one plain run ((a), (b), (c) or (i), (ii), (iii)) with nothing nested and nothing repeated; else null. */
+function plainParts(key) {
+  const caps = new Map();
+  let at = null;
+  for (const k of key) {
+    const m = LABEL.exec(k.text);
+    if (m) {
+      const l = (m[1] || m[2] || m[3]).toLowerCase();
+      if (/^\(?(?:[a-z]|[ivx]+|\d+|[A-Z])[).]/.test(k.text.slice(m[0].length))) return null; // (a)(i)
+      if (l !== at && caps.has(l)) return null;
+      at = l;
+    }
+    if (!at || /\bOR\s*\(/.test(k.text)) return null;
+    caps.set(at, (caps.get(at) || 0) + k.marks);
+  }
+  const names = [...caps.keys()];
+  const run = names.every((x, i) => x === ROMAN[i]) || names.every((x, i) => x === String.fromCharCode(97 + i)) || names.every((x, i) => x === String(i + 1));
+  return run && names.length > 1 ? caps : null;
+}
 /** Hold a group of steps to the marks printed for it: the LAST paid ones add nothing. */
 function hold(group, cap, half) {
   let excess = half(group.reduce((a, s) => a + (Number(s.marksAwarded) || 0), 0) - cap);
@@ -211,29 +330,42 @@ function hold(group, cap, half) {
   }
   return n;
 }
+const ANY_N = /^(?:any\s+(one|two|three|four|five|six)\b|[^:;/]{0,60}\bany\s+(one|two|three|four|five|six)\b)/i;
+const COUNT = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
 /**
- * Two caps the key itself prints, applied only where the mapping is certain (else the marker's marks stand):
- *  - a PART: every scheme step has its marks in brackets and a part label (its own, or the one above it), they add up to the question, and every
- *    marked step names one of those parts;
- *  - LABELS: the scheme has "Labels:" steps, and the step says it is a label.
- * An "any two" beside other points of the SAME part, or in a question without parts, cannot be told from the reply, so it is left to the prompt (B3).
+ * The caps the key itself prints. PRINCIPLE: a cap that is not certain does nothing; no right answer may lose a mark here.
+ * A reply whose steps are worth no more than the question together has put every mark somewhere, so it is never touched. Beyond that a cap acts only when the
+ * extra marks can sit nowhere else: every OTHER point of the key is already matched in full by other steps, and no single step is worth more than its cap.
+ *  - PARTS: the key is one plain run of parts, nothing nested (plainParts), and every step names one of them;
+ *  - LABELS: the key has "Labels:" steps, and the step's description STARTS with "Label";
+ *  - "ANY N" in a question without parts: the only point of its size in the key, and the steps of that size are the only ones that can answer it.
  */
 function capPrinted(steps, q, { half, totalMarks }) {
   const key = (Array.isArray(q.solutionSteps) ? q.solutionSteps : []).map((l) => ({ marks: printedMarks(l), text: String(l).replace(/^\s*\[[^\]]*\]\s*/, '') }));
   if (!key.length || key.some((k) => k.marks === null) || half(key.reduce((a, k) => a + k.marks, 0)) !== totalMarks) return 0;
-  let n = 0;
-  const labels = key.filter((k) => /^(?:\([^)]*\)\s*)?labels?\s*:/i.test(k.text));
-  if (labels.length) {
-    const isLabel = (s) => /\blabel/i.test(String(s.description || '')) && !/\b(?:diagram|drawing|figure|drawn|sketch)\b/i.test(String(s.description || ''));
-    n += hold(steps.filter(isLabel), labels.reduce((a, k) => a + k.marks, 0), half);
-  }
-  const caps = new Map();
-  let at = null;
-  for (const k of key) { at = labelOf(k.text) || at; if (!at) return n; caps.set(at, (caps.get(at) || 0) + k.marks); }
   const marked = steps.filter((s) => s.status !== 'withdrawn');
-  if (caps.size < 2 || marked.some((s) => !caps.has(partOf(s)))) return n;
-  for (const [p, cap] of caps) n += hold(marked.filter((s) => partOf(s) === p), cap, half);
+  const worth = (g) => half(g.reduce((a, s) => a + (Number(s._available) || 0), 0));
+  const certain = (group, cap) => worth(marked) > totalMarks && worth(group) > cap && group.every((s) => s._available <= cap)
+    && worth(marked.filter((s) => !group.includes(s))) >= half(totalMarks - cap);
+  let n = 0;
+  const parts = plainParts(key);
+  if (parts && marked.every((s) => parts.has(partOf(s)))) {
+    const groups = [...parts].map(([p, cap]) => [marked.filter((s) => partOf(s) === p), cap]);
+    if (groups.every(([g, cap]) => worth(g) >= cap)) for (const [g, cap] of groups) if (certain(g, cap)) n += hold(g, cap, half);
+  }
+  const labels = key.filter((k) => /^(?:\([^)]*\)\s*)?labels?\s*:/i.test(k.text));
+  const named = marked.filter((s) => /^\s*(?:\([^)]*\)\s*)*labels?\b/i.test(String(s.description || '')));
+  const labelCap = labels.reduce((a, k) => a + k.marks, 0);
+  if (labels.length && certain(named, labelCap)) n += hold(named, labelCap, half);
+  const anyN = key.filter((k) => ANY_N.test(k.text));
+  if (!parts && anyN.length === 1 && key.length > 1 && !key.some((k) => LABEL.test(k.text))) {
+    const m = ANY_N.exec(anyN[0].text);
+    const share = anyN[0].marks / COUNT[(m[1] || m[2]).toLowerCase()];
+    const others = key.filter((k) => k !== anyN[0]);
+    const group = marked.filter((s) => s._available === share);
+    if (others.every((k) => k.marks > share && !/½|\beach\b/.test(k.text)) && worth(marked.filter((s) => !group.includes(s))) === half(totalMarks - anyN[0].marks) && certain(group, anyN[0].marks)) n += hold(group, anyN[0].marks, half);
+  }
   return n;
 }
 
-module.exports = { isCalculation, isValueLine, produces, uses, carriedForward, usedLater, oneNumberKey, asksUnit, keyUnits, unitOwed, unitContext, isRelation, relationPoints, formatLoss, languageText, capPrinted };
+module.exports = { isCalculation, isValueLine, produces, uses, carriedForward, builtOnWrong, usedLater, oneNumberKey, asksUnit, keyUnits, unitOwed, unitContext, isRelation, relationPoints, formatLoss, languageText, capPrinted };

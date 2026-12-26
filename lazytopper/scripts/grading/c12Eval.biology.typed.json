@@ -19,15 +19,11 @@
   },
   {
    "questionId": "C12B-PYQ-2025-57-1-1-17B",
-   "studentAnswer": "(i) (1) Whisky (2) Beer\n(ii) Cyanobacteria fix atmospheric nitrogen. They kill the insect pests of the crop. They increase the fertility of the soil.",
+   "studentAnswer": "(i) (1) Whisky (2) Beer\n(ii) Cyanobacteria kill the insect pests of the crop. They fix atmospheric nitrogen. They increase the fertility of the soil.",
    "expected": {
-    "marks": 1.5,
-    "range": [
-     1.5,
-     2
-    ]
+    "marks": 1.5
    },
-   "note": "EXTRA POINT AFTER A WRONG ONE (B3, our convention): the first two are marked, so the wrong second use is not replaced by the right third. MS 2025 57/1/1 Q17(B) p.4: ½+½, ½+½ \"(Any two uses)\".",
+   "note": "FIRST N: WRONG FIRST, RIGHT THIRD (B3, our convention): the first two uses are marked, so only the second earns. MS 2025 57/1/1 Q17(B) p.4: ½+½, ½+½ \"(Any two uses)\".",
    "qNumber": 2
   },
   {
@@ -44,12 +40,12 @@
    "qNumber": 3
   },
   {
-   "questionId": "C12B-PYQ-2025-57-1-1-28",
-   "studentAnswer": "Divergent evolution: same structure develops along different directions because of adaptation to different needs, giving homologous organs.\nConvergent evolution: different structures evolve for the same function, giving analogous organs.\nDivergent evolution shows common ancestry whereas convergent evolution is due to a similar habitat.",
+   "questionId": "C12B-PYQ-2026-57-5-1-17B",
+   "studentAnswer": "1. Apomictic seeds are formed by double fertilisation, so they are stronger.\n2. There is no segregation of characters in the progeny of apomictic hybrids.\n3. Farmers need not buy hybrid seeds every year.",
    "expected": {
-    "marks": 2
+    "marks": 1
    },
-   "note": "SIMILARITY MISSING (B10): the scheme pays 1+1 for differences and 1 for similarities. MS 2025 57/1/1 Q28 p.7-8: \"compare and contrast include both similarities and differences\".",
+   "note": "FIRST N: WRONG FIRST, RIGHT THIRD (B3, our convention): only the second reason earns. MS 2026 57/5/1 Q17(b) p.3: 1+1 \"(any two correct reasons)\".",
    "qNumber": 4
   },
   {
@@ -134,11 +130,11 @@
   },
   {
    "questionId": "C12B-APQ-2023-24-S1-21B",
-   "studentAnswer": "(a) It has biotic components like corals and fish. It is a self-regulating system.\n(b) R = GPP + NPP = 4000 + 2000 = 6000 g C/m²/year",
+   "studentAnswer": "(a) It has no producers. It has biotic components like corals and fish. It is a self-regulating system.\n(b) R = GPP + NPP = 4000 + 2000 = 6000 g C/m²/year",
    "expected": {
-    "marks": 1
+    "marks": 0.5
    },
-   "note": "WRONG RELATION (owner set-up ruling, numericals): (b) earns 0, (a) keeps 1. MS APQ 2023-24 Set 1 Q21 p.3.",
+   "note": "FIRST N: WRONG FIRST, RIGHT THIRD in (a) (B3), ½ of 1. WRONG RELATION in (b) (owner set-up ruling, numericals), 0. MS APQ 2023-24 Set 1 Q21 p.3.",
    "qNumber": 13
   },
   {

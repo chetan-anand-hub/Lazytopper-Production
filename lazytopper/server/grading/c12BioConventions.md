@@ -51,19 +51,23 @@ Biology paper the ruling reaches only a numerical worked from a wrong relation. 
 
 The Class 12 checks were keyed on `examClass 12` alone, so they reached Biology whatever the prompt said. On a Biology question:
 
-- **Wrong relation:** a later line loses its marks only if it USES what the wrong relation produced: its symbol, or a value the question does not
-  give. Position, comments and the verdict on the final answer are not evidence. "Endosperm = 5+5 = 10" does not touch "Zygote = 5+5 = 10".
-- **Error carried forward, miscopy at ½:** the same test the other way: "p = 0.47" (slip), then "2pq = 0.59", earns its mark with or without the working.
-- **Units (B14):** the shared unit ruling and its comment. Biology adds only which numbers owe a unit (the key value has one, or the question asks) and
+- **Wrong relation:** a later line loses its marks only if it rests on the wrong relation: it reads its symbol or a value the question does not give, or
+  puts numbers into it for the same quantity ("R = GPP + NPP", then "4000 + 2000 = 6000" or "Respiration = …"). Position, comments and the verdict on
+  the final answer are not evidence, and a value the key prints too is kept.
+- **Error carried forward, miscopy at ½:** the same test the other way: "p = 0.47" (slip), then "2pq = 0.59", earns its mark. Where the line can be checked
+  against the student's own values it must agree, and a comment that names the line's own fault ("p² is p × p, not 2p") stops it.
+- **Units (B14):** the shared unit ruling and its comment. Biology adds only which numbers owe a unit (the key value has one, READ FROM THE KEY, or the question asks) and
   that a lost scheme point for the unit is the one charge. "Transcription unit" is not a unit.
 - **Relation not written (B13):** its point is given back if a right substitution applies it, or if the scheme pays no such point; else it is
   lost as "presentation" when the rest of the part is right.
 - **Exam-technique cap (1 mark):** only the unit, the medium and a lay term count. One-sided differences, polarity, a misplaced stage and labels
   are value points and are never paid back.
-- **Printed caps:** a part earns at most its printed marks, and labels at most the marks of the "Labels:" steps. Applied only where every scheme step
-  has its marks and part, they add up to the question, and every marked step names one of those parts.
-  *Not enforced:* "any two" beside other points of the SAME part, or in a question without parts. The reply does not say which key point a step
-  answers, and guessing could take a right mark, so B3 leaves it to the marker (the question total still caps it).
+- **Printed caps:** a cap that is not certain does nothing. A reply worth no more than the question is never touched. Beyond that, a part, the "Labels:"
+  steps or a lone "any N" are held to their printed marks only if every other point of the key is already matched in full: parts only when the key is one plain
+  run with nothing nested; a label only when the step's description starts with "Label"; "any N" without parts only when no other point of the key has
+  its size. Tested: a perfect reply to every row of the bank, grouped six ways, keeps full marks.
+  *Not enforced:* "any N" beside other points of the same part or of the same size, and nested parts. The question total still caps them, and B3 tells the marker.
+- **First N (B3)** rests on the prompt alone: the reply does not say in what order the points were written. The live set tests it three times.
 - **Final value:** compared only when the key is one number.
 - **Medium:** a "culture medium" is not the language of the answer.
 - **Mistake type:** a point left out is not "working not shown", and a loss does not take the type of an earlier one.
