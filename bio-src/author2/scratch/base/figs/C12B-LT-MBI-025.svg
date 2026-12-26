@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="278" viewBox="0 0 420 278" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Two nucleic acids in mild alkali</title>
+<desc>Line graph of the percentage of intact molecules against time. Curve P stays near 98 per cent for 60 minutes; curve Q falls from 100 to 5 per cent.</desc>
+<rect width="420" height="278" fill="#ffffff"/>
+<line x1="58" y1="222" x2="62" y2="222" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="177.45" x2="392" y2="177.45" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="177.45" x2="62" y2="177.45" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="132.91" x2="392" y2="132.91" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="132.91" x2="62" y2="132.91" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="88.36" x2="392" y2="88.36" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="88.36" x2="62" y2="88.36" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="43.82" x2="392" y2="43.82" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="43.82" x2="62" y2="43.82" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="222" x2="62" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="144.5" y1="222" x2="144.5" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="227" y1="222" x2="227" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="309.5" y1="222" x2="309.5" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="222" x2="392" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="222" x2="406" y2="222" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 222 L 398.7 218.74 L 398.7 225.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="222" x2="62" y2="12" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 12 L 58.74 19.3 L 65.26 19.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 43.82 L 392 47.38" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 43.82 L 64.75 46.94 L 67.5 50.12 L 70.25 53.36 L 73 56.65 L 75.75 59.98 L 78.5 63.34 L 81.25 66.73 L 84 70.14 L 86.75 73.56 L 89.5 76.99 L 92.25 80.42 L 95 83.84 L 97.75 87.25 L 100.5 90.64 L 103.25 94.01 L 106 97.33 L 108.75 100.62 L 111.5 103.86 L 114.25 107.04 L 117 110.16 L 119.75 113.22 L 122.5 116.19 L 125.25 119.09 L 128 121.9 L 130.75 124.6 L 133.5 127.21 L 136.25 129.71 L 139 132.09 L 141.75 134.35 L 144.5 136.47 L 147.25 138.52 L 150 140.53 L 152.75 142.51 L 155.5 144.46 L 158.25 146.38 L 161 148.26 L 163.75 150.11 L 166.5 151.93 L 169.25 153.72 L 172 155.47 L 174.75 157.18 L 177.5 158.87 L 180.25 160.51 L 183 162.12 L 185.75 163.7 L 188.5 165.24 L 191.25 166.74 L 194 168.21 L 196.75 169.64 L 199.5 171.03 L 202.25 172.38 L 205 173.7 L 207.75 174.98 L 210.5 176.21 L 213.25 177.41 L 216 178.57 L 218.75 179.69 L 221.5 180.77 L 224.25 181.8 L 227 182.8 L 229.75 183.77 L 232.5 184.72 L 235.25 185.66 L 238 186.58 L 240.75 187.48 L 243.5 188.37 L 246.25 189.24 L 249 190.09 L 251.75 190.93 L 254.5 191.75 L 257.25 192.55 L 260 193.33 L 262.75 194.1 L 265.5 194.85 L 268.25 195.58 L 271 196.29 L 273.75 196.98 L 276.5 197.65 L 279.25 198.31 L 282 198.94 L 284.75 199.56 L 287.5 200.15 L 290.25 200.73 L 293 201.28 L 295.75 201.82 L 298.5 202.33 L 301.25 202.83 L 304 203.3 L 306.75 203.75 L 309.5 204.18 L 312.25 204.59 L 315 204.99 L 317.75 205.37 L 320.5 205.74 L 323.25 206.09 L 326 206.43 L 328.75 206.76 L 331.5 207.08 L 334.25 207.39 L 337 207.69 L 339.75 207.99 L 342.5 208.27 L 345.25 208.55 L 348 208.83 L 350.75 209.09 L 353.5 209.36 L 356.25 209.62 L 359 209.88 L 361.75 210.14 L 364.5 210.39 L 367.25 210.65 L 370 210.91 L 372.75 211.17 L 375.5 211.43 L 378.25 211.69 L 381 211.96 L 383.75 212.23 L 386.5 212.51 L 389.25 212.8 L 392 213.09" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="55" y="226.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="181.95" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">25</text>
+<text x="55" y="137.41" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="55" y="92.86" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">75</text>
+<text x="55" y="48.32" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="62" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="144.5" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">15</text>
+<text x="227" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="309.5" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">45</text>
+<text x="392" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="227" y="258" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Time in mild alkali (minutes)</text>
+<text x="18" y="124" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 124)">Intact molecules (%)</text>
+<text x="348" y="64.38" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<text x="202" y="164.55" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Q</text>
+</svg>

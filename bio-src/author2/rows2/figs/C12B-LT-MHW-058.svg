@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="284" viewBox="0 0 420 284" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Mass lost by three flasks</title>
+<desc>Line graph of Loss of mass (g) against Hours. flask 1: 0 at 0, 5 at 8, 16 at 16, 29 at 24, 39 at 32, 44 at 40, 44 at 48. flask 2: 0 at 0, 1 at 8, 4 at 16, 8 at 24, 13 at 32, 18 at 40, 23 at 48. flask 3: 0 at 0, 0 at 8, 0 at 16, 0 at 24, 0 at 32, 0 at 40, 0 at 48.</desc>
+<rect width="420" height="284" fill="#ffffff"/>
+<line x1="58" y1="238" x2="62" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="198.8" x2="392" y2="198.8" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="198.8" x2="62" y2="198.8" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="159.6" x2="392" y2="159.6" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="159.6" x2="62" y2="159.6" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="120.4" x2="392" y2="120.4" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="120.4" x2="62" y2="120.4" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="81.2" x2="392" y2="81.2" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="81.2" x2="62" y2="81.2" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="42" x2="392" y2="42" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="42" x2="62" y2="42" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="238" x2="62" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="117" y1="238" x2="117" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="172" y1="238" x2="172" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="227" y1="238" x2="227" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="282" y1="238" x2="282" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="337" y1="238" x2="337" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="238" x2="392" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="238" x2="406" y2="238" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 238 L 398.7 234.74 L 398.7 241.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="238" x2="62" y2="28" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 28 L 58.74 35.3 L 65.26 35.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="69.75" y1="11" x2="95.75" y2="11" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="82.75" cy="11" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<line x1="163.25" y1="11" x2="189.25" y2="11" stroke="#111111" stroke-width="1.9" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="176.25" cy="11" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<line x1="256.75" y1="11" x2="282.75" y2="11" stroke="#8a94a1" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="269.75" cy="11" r="2.8" fill="#8a94a1" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 238 L 117 218.4 L 172 175.28 L 227 124.32 L 282 85.12 L 337 65.52 L 392 65.52" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="238" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="117" cy="218.4" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="172" cy="175.28" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="227" cy="124.32" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="282" cy="85.12" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="337" cy="65.52" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="65.52" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 238 L 117 234.08 L 172 222.32 L 227 206.64 L 282 187.04 L 337 167.44 L 392 147.84" fill="none" stroke="#111111" stroke-width="1.9" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="238" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="117" cy="234.08" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="172" cy="222.32" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="227" cy="206.64" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="282" cy="187.04" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="337" cy="167.44" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="147.84" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 238 L 117 238 L 172 238 L 227 238 L 282 238 L 337 238 L 392 238" fill="none" stroke="#8a94a1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="238" r="2.8" fill="#8a94a1" stroke="#111111" stroke-width="1.3"/>
+<circle cx="117" cy="238" r="2.8" fill="#8a94a1" stroke="#111111" stroke-width="1.3"/>
+<circle cx="172" cy="238" r="2.8" fill="#8a94a1" stroke="#111111" stroke-width="1.3"/>
+<circle cx="227" cy="238" r="2.8" fill="#8a94a1" stroke="#111111" stroke-width="1.3"/>
+<circle cx="282" cy="238" r="2.8" fill="#8a94a1" stroke="#111111" stroke-width="1.3"/>
+<circle cx="337" cy="238" r="2.8" fill="#8a94a1" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="238" r="2.8" fill="#8a94a1" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="242.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="203.3" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="55" y="164.1" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="124.9" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="55" y="85.7" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="46.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="62" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="117" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="172" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">16</text>
+<text x="227" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">24</text>
+<text x="282" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">32</text>
+<text x="337" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="392" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">48</text>
+<text x="227" y="274" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Hours</text>
+<text x="18" y="140" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 140)">Loss of mass (g)</text>
+<text x="101.75" y="15.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">flask 1</text>
+<text x="195.25" y="15.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">flask 2</text>
+<text x="288.75" y="15.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">flask 3</text>
+</svg>

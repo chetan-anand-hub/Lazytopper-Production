@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="290" viewBox="0 0 420 290" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Birth rate and death rate of a country</title>
+<desc>Two lines against years 1 to 6 of a count made every ten years. Births per 1000 people: 42, 41, 38, 33, 26, 20. Deaths per 1000 people: 32, 24, 14, 10, 8, 7.</desc>
+<rect width="420" height="290" fill="#ffffff"/>
+<line x1="58" y1="236" x2="62" y2="236" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="196.8" x2="392" y2="196.8" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="196.8" x2="62" y2="196.8" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="157.6" x2="392" y2="157.6" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="157.6" x2="62" y2="157.6" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="118.4" x2="392" y2="118.4" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="118.4" x2="62" y2="118.4" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="79.2" x2="392" y2="79.2" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="79.2" x2="62" y2="79.2" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="40" x2="392" y2="40" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="40" x2="62" y2="40" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="236" x2="62" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="128" y1="236" x2="128" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="194" y1="236" x2="194" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="260" y1="236" x2="260" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="326" y1="236" x2="326" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="236" x2="392" y2="240" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="236" x2="406" y2="236" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 236 L 398.7 232.74 L 398.7 239.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="236" x2="62" y2="26" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 26 L 58.74 33.3 L 65.26 33.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="110" y1="12" x2="136" y2="12" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="123" cy="12" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<line x1="196.4" y1="12" x2="222.4" y2="12" stroke="#111111" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="209.4" cy="12" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 71.36 L 128 75.28 L 194 87.04 L 260 106.64 L 326 134.08 L 392 157.6" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="71.36" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="128" cy="75.28" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="194" cy="87.04" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="260" cy="106.64" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="326" cy="134.08" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="157.6" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 110.56 L 128 141.92 L 194 181.12 L 260 196.8 L 326 204.64 L 392 208.56" fill="none" stroke="#111111" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="110.56" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="128" cy="141.92" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="194" cy="181.12" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="260" cy="196.8" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="326" cy="204.64" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="208.56" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="240.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="201.3" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="55" y="162.1" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="122.9" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="55" y="83.7" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="44.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="62" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="128" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="194" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="260" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="326" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">5</text>
+<text x="392" y="253" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="227" y="272" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Number of the census (one every ten years)</text>
+<text x="18" y="138" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 138)">Per 1000 people in a year</text>
+<text x="142" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">births</text>
+<text x="228.4" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">deaths</text>
+<text x="76" y="63.36" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">42</text>
+<text x="74" y="140.56" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">32</text>
+<text x="128" y="67.28" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">41</text>
+<text x="128" y="158.92" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">24</text>
+<text x="194" y="79.04" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">38</text>
+<text x="194" y="198.12" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">14</text>
+<text x="260" y="98.64" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">33</text>
+<text x="260" y="213.8" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="326" y="126.08" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">26</text>
+<text x="326" y="221.64" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="392" y="149.6" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="392" y="225.56" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">7</text>
+</svg>

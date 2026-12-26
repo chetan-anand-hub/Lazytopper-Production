@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Cells and the time of adding the inducer</title>
+<desc>Line graph of cells against hours for cultures P and Q. In P the inducer is added at hour 2 and the cells reach only 2 units. In Q the inducer is added at hour 10 and the cells reach 9 units.</desc>
+<rect width="420" height="300" fill="#ffffff"/>
+<line x1="58" y1="244" x2="62" y2="244" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="192.5" x2="392" y2="192.5" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="192.5" x2="62" y2="192.5" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="141" x2="392" y2="141" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="141" x2="62" y2="141" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="89.5" x2="392" y2="89.5" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="89.5" x2="62" y2="89.5" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="38" x2="392" y2="38" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="38" x2="62" y2="38" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="244" x2="62" y2="248" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="98.67" y1="244" x2="98.67" y2="248" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="135.33" y1="244" x2="135.33" y2="248" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="172" y1="244" x2="172" y2="248" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="208.67" y1="244" x2="208.67" y2="248" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="245.33" y1="244" x2="245.33" y2="248" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="282" y1="244" x2="282" y2="248" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="318.67" y1="244" x2="318.67" y2="248" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="355.33" y1="244" x2="355.33" y2="248" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="244" x2="392" y2="248" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="244" x2="406" y2="244" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 244 L 398.7 240.74 L 398.7 247.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="244" x2="62" y2="24" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 24 L 58.74 31.3 L 65.26 31.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 240.57 L 64.75 240.18 L 67.5 239.81 L 70.25 239.44 L 73 239.07 L 75.75 238.7 L 78.5 238.33 L 81.25 237.96 L 84 237.58 L 86.75 237.2 L 89.5 236.81 L 92.25 236.41 L 95 235.99 L 97.75 235.56 L 100.5 235.12 L 103.25 234.65 L 106 234.15 L 108.75 233.65 L 111.5 233.12 L 114.25 232.59 L 117 232.05 L 119.75 231.51 L 122.5 230.96 L 125.25 230.43 L 128 229.9 L 130.75 229.38 L 133.5 228.88 L 136.25 228.39 L 139 227.91 L 141.75 227.42 L 144.5 226.93 L 147.25 226.43 L 150 225.94 L 152.75 225.44 L 155.5 224.95 L 158.25 224.46 L 161 223.96 L 163.75 223.48 L 166.5 222.99 L 169.25 222.51 L 172 222.03 L 174.75 221.56 L 177.5 221.1 L 180.25 220.64 L 183 220.19 L 185.75 219.75 L 188.5 219.32 L 191.25 218.9 L 194 218.49 L 196.75 218.09 L 199.5 217.71 L 202.25 217.34 L 205 216.98 L 207.75 216.64 L 210.5 216.31 L 213.25 215.98 L 216 215.63 L 218.75 215.29 L 221.5 214.94 L 224.25 214.58 L 227 214.23 L 229.75 213.88 L 232.5 213.53 L 235.25 213.19 L 238 212.86 L 240.75 212.53 L 243.5 212.21 L 246.25 211.91 L 249 211.61 L 251.75 211.33 L 254.5 211.07 L 257.25 210.83 L 260 210.6 L 262.75 210.39 L 265.5 210.21 L 268.25 210.05 L 271 209.92 L 273.75 209.81 L 276.5 209.73 L 279.25 209.68 L 282 209.67 L 284.75 209.67 L 287.5 209.67 L 290.25 209.67 L 293 209.67 L 295.75 209.67 L 298.5 209.67 L 301.25 209.67 L 304 209.67 L 306.75 209.67 L 309.5 209.67 L 312.25 209.67 L 315 209.67 L 317.75 209.67 L 320.5 209.67 L 323.25 209.67 L 326 209.67 L 328.75 209.67 L 331.5 209.67 L 334.25 209.67 L 337 209.67 L 339.75 209.67 L 342.5 209.67 L 345.25 209.67 L 348 209.67 L 350.75 209.67 L 353.5 209.67 L 356.25 209.67 L 359 209.67 L 361.75 209.67 L 364.5 209.67 L 367.25 209.67 L 370 209.67 L 372.75 209.67 L 375.5 209.67 L 378.25 209.67 L 381 209.67 L 383.75 209.67 L 386.5 209.67 L 389.25 209.67 L 392 209.67" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 240.57 L 64.75 240.2 L 67.5 239.85 L 70.25 239.52 L 73 239.21 L 75.75 238.89 L 78.5 238.58 L 81.25 238.25 L 84 237.9 L 86.75 237.53 L 89.5 237.12 L 92.25 236.67 L 95 236.17 L 97.75 235.62 L 100.5 234.97 L 103.25 234.18 L 106 233.23 L 108.75 232.14 L 111.5 230.92 L 114.25 229.59 L 117 228.14 L 119.75 226.6 L 122.5 224.97 L 125.25 223.26 L 128 221.49 L 130.75 219.67 L 133.5 217.8 L 136.25 215.89 L 139 213.81 L 141.75 211.54 L 144.5 209.11 L 147.25 206.51 L 150 203.78 L 152.75 200.92 L 155.5 197.96 L 158.25 194.9 L 161 191.77 L 163.75 188.59 L 166.5 185.36 L 169.25 182.12 L 172 178.86 L 174.75 175.61 L 177.5 172.39 L 180.25 169.21 L 183 166.08 L 185.75 163.04 L 188.5 160.08 L 191.25 157.22 L 194 154.3 L 196.75 151.31 L 199.5 148.24 L 202.25 145.12 L 205 141.98 L 207.75 138.81 L 210.5 135.65 L 213.25 132.51 L 216 129.41 L 218.75 126.36 L 221.5 123.39 L 224.25 120.5 L 227 117.72 L 229.75 115.07 L 232.5 112.56 L 235.25 110.21 L 238 108.03 L 240.75 106.05 L 243.5 104.28 L 246.25 102.73 L 249 101.25 L 251.75 99.79 L 254.5 98.38 L 257.25 97.02 L 260 95.73 L 262.75 94.52 L 265.5 93.4 L 268.25 92.4 L 271 91.52 L 273.75 90.77 L 276.5 90.18 L 279.25 89.75 L 282 89.5 L 284.75 89.35 L 287.5 89.2 L 290.25 89.06 L 293 88.92 L 295.75 88.79 L 298.5 88.67 L 301.25 88.55 L 304 88.44 L 306.75 88.33 L 309.5 88.23 L 312.25 88.14 L 315 88.04 L 317.75 87.95 L 320.5 87.87 L 323.25 87.79 L 326 87.71 L 328.75 87.63 L 331.5 87.56 L 334.25 87.49 L 337 87.42 L 339.75 87.35 L 342.5 87.29 L 345.25 87.22 L 348 87.16 L 350.75 87.1 L 353.5 87.04 L 356.25 86.98 L 359 86.91 L 361.75 86.85 L 364.5 86.79 L 367.25 86.73 L 370 86.66 L 372.75 86.59 L 375.5 86.53 L 378.25 86.46 L 381 86.38 L 383.75 86.31 L 386.5 86.23 L 389.25 86.15 L 392 86.07" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="98.67" y1="123.83" x2="98.67" y2="228.55" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 98.67 228.55 L 101.93 221.25 L 95.4 221.25 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="245.33" y1="48.3" x2="245.33" y2="96.37" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 245.33 96.37 L 248.6 89.06 L 242.07 89.06 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="84" y1="12" x2="108" y2="12" stroke="#111111" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="196" y1="12" x2="220" y2="12" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<text x="55" y="248.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="197" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="55" y="145.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="55" y="94" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">9</text>
+<text x="55" y="42.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
+<text x="62" y="261" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="98.67" y="261" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="135.33" y="261" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="172" y="261" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="208.67" y="261" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="245.33" y="261" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="282" y="261" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
+<text x="318.67" y="261" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">14</text>
+<text x="355.33" y="261" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">16</text>
+<text x="392" y="261" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">18</text>
+<text x="227" y="280" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Time (hours)</text>
+<text x="18" y="141" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 141)">Cells (× 10⁹ per mL)</text>
+<text x="64.67" y="116.83" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">inducer added to P</text>
+<text x="252.33" y="53.3" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">inducer added to Q</text>
+<text x="114" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">culture P</text>
+<text x="226" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">culture Q</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="278" viewBox="0 0 420 278" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Fruits formed by a wild gourd</title>
+<desc>Bar graph of Flowers that form fruits (%). Open, near a forest 68, Open, 5 km from any forest 27, Covered with a net 2, Covered, pollinated by hand 71.</desc>
+<rect width="420" height="278" fill="#ffffff"/>
+<line x1="58" y1="220" x2="62" y2="220" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="171" x2="392" y2="171" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="171" x2="62" y2="171" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="122" x2="392" y2="122" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="122" x2="62" y2="122" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="73" x2="392" y2="73" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="73" x2="62" y2="73" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="24" x2="392" y2="24" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="24" x2="62" y2="24" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="220" x2="406" y2="220" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 220 L 398.7 216.74 L 398.7 223.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="220" x2="62" y2="10" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 10 L 58.74 17.3 L 65.26 17.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="80.25" y="53.4" width="46" height="166.6" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="162.75" y="153.85" width="46" height="66.15" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="245.25" y="215.1" width="46" height="4.9" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="327.75" y="46.05" width="46" height="173.95" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="224.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="175.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="126.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="77.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="55" y="28.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">80</text>
+<text x="227" y="256" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"></text>
+<text x="18" y="122" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 122)">Flowers that form fruits (%)</text>
+<text x="103.25" y="49.4" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">68</text>
+<text x="103.25" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Open,</text>
+<text x="103.25" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">near a</text>
+<text x="103.25" y="264" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">forest</text>
+<text x="185.75" y="149.85" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">27</text>
+<text x="185.75" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Open, 5 km</text>
+<text x="185.75" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">from any</text>
+<text x="185.75" y="264" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">forest</text>
+<text x="268.25" y="211.1" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="268.25" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Covered</text>
+<text x="268.25" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">with a net</text>
+<text x="350.75" y="42.05" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">71</text>
+<text x="350.75" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Covered,</text>
+<text x="350.75" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">pollinated</text>
+<text x="350.75" y="264" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">by hand</text>
+</svg>

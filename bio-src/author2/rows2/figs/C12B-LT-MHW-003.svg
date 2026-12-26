@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="284" viewBox="0 0 420 284" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Sugar and ethanol in a fermentor</title>
+<desc>Line graph of Per cent of the liquid against Days. sugar: 34 at 0, 27 at 2, 17 at 4, 10 at 6, 8 at 8, 8 at 10. ethanol: 0 at 0, 3.5 at 2, 8.5 at 4, 12 at 6, 13 at 8, 13 at 10.</desc>
+<rect width="420" height="284" fill="#ffffff"/>
+<line x1="58" y1="238" x2="62" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="189" x2="392" y2="189" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="189" x2="62" y2="189" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="140" x2="392" y2="140" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="140" x2="62" y2="140" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="91" x2="392" y2="91" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="91" x2="62" y2="91" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="42" x2="392" y2="42" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="42" x2="62" y2="42" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="238" x2="62" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="128" y1="238" x2="128" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="194" y1="238" x2="194" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="260" y1="238" x2="260" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="326" y1="238" x2="326" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="238" x2="392" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="238" x2="406" y2="238" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 238 L 398.7 234.74 L 398.7 241.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="238" x2="62" y2="28" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 28 L 58.74 35.3 L 65.26 35.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="123" y1="11" x2="149" y2="11" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="136" cy="11" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<line x1="203.5" y1="11" x2="229.5" y2="11" stroke="#111111" stroke-width="1.9" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="216.5" cy="11" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 71.4 L 128 105.7 L 194 154.7 L 260 189 L 326 198.8 L 392 198.8" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="71.4" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="128" cy="105.7" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="194" cy="154.7" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="260" cy="189" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="326" cy="198.8" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="198.8" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 238 L 128 220.85 L 194 196.35 L 260 179.2 L 326 174.3 L 392 174.3" fill="none" stroke="#111111" stroke-width="1.9" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="238" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="128" cy="220.85" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="194" cy="196.35" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="260" cy="179.2" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="326" cy="174.3" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="174.3" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="242.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="193.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="55" y="144.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="95.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="55" y="46.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="62" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="128" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="194" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="260" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="326" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="392" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="227" y="274" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Days</text>
+<text x="18" y="140" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 140)">Per cent of the liquid</text>
+<text x="155" y="15.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">sugar</text>
+<text x="235.5" y="15.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">ethanol</text>
+</svg>

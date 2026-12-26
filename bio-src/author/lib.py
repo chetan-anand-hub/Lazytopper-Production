@@ -10,7 +10,7 @@ def pep(m):
     m=m.replace(' ',''); return ' '.join(T3[CODE[m[i:i+3]]] for i in range(0,len(m)-2,3))
 AR=["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).","Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).","Assertion (A) is true but Reason (R) is false.","Assertion (A) is false but Reason (R) is true."]
 FMT={1:'MCQ',2:'VSA',3:'SA',4:'CASE',5:'LA'}
-IMAGINARY={'MBI':{1,2,4,10,15,18,19,23,25,26,27,30,31,34,40,42,43,44,47,51,52,54,57,58,59,60},'HHD':{1,2,6,8,10,13,14,15,16,17,18,22,23,24,25,26,27,28,30,35,36,38,43,46,47,50,54,55,57,58,59}}
+IMAGINARY={'BTA':set(range(1,71))-{7,9,10,14,17,21,23,24,33,34,37,68,40,50,51,53,54,55,56,57,58,59,60,61,62,63,66},'BPP':{1,8,9,10,11,12,13,14,18,19,20,22,23,26,27,29,31,32,33,34,35,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,58,59,60},'MBI':{1,2,4,10,15,18,19,23,25,26,27,30,31,34,40,42,43,44,47,51,52,54,57,58,59,60},'HHD':{1,2,6,8,10,13,14,15,16,17,18,22,23,24,25,26,27,28,30,35,36,38,43,46,47,50,54,55,57,58,59}}
 MARK='(The data are imaginary.)'
 def tag(text):
     """Puts MARK after the lead-in: at the end of the first line, or in a one-line stem after the sentence that names the data."""
@@ -24,7 +24,7 @@ class Ch:
     def __init__(s,code,chapter,stem): s.code,s.chapter,s.stem,s.rows=code,chapter,stem,[]
     def q(s,no,marks,sub,text,steps,final,why,idea,diff='Medium',bloom='Analysing',opts=None,key=None,fig=None,fam=None,solfig=None,ar=False):
         id=f'C12B-LT-{s.code}-{no:03d}'
-        if no in IMAGINARY[s.code]: text=tag(text)
+        if no in IMAGINARY[s.code] and 'imaginary' not in text: text=tag(text)
         r=dict(id=id,source='authored',chapter=s.chapter,subtopic=sub,inSyllabus2026_27=True,marks=marks,format='AR' if ar else FMT[marks],difficulty=diff,bloomSkill=bloom,questionText=text.strip())
         if ar: opts=AR
         if opts:
@@ -54,7 +54,9 @@ class Ch:
             s.rows.append(x)
     def save(s):
         D='/home/claude/bio-src/author/'
-        assert sorted({int(re.search(r'-(\d{3})[AB]?$',r['id']).group(1)) for r in s.rows})==list(range(1,61))
+        got=sorted({int(re.search(r'-(\d{3})[AB]?$',r['id']).group(1)) for r in s.rows}); assert got==list(range(1,len(got)+1)),got
+        L=[(r['id'][-3:],[len(o) for o in r['options']],'ABCD'.index(r['answer'])) for r in s.rows if r['format']=='MCQ']; lg=[i for i,l,k in L if l[k]==max(l) and l.count(max(l))==1]
+        print('longest key:',len(lg),'of',len(L),lg)
         json.dump(s.rows,open(f'{D}rows/{s.stem}_authored_rows.json','w'),ensure_ascii=False,indent=1)
         bl=[{k:v for k,v in dict(id=r['id'],marks=r['marks'],format=r['format'],questionText=r['questionText'],options=r.get('options'),figure=(f"/home/claude/bio-src/author/rows/{r['figureSvg']}" if 'figureSvg' in r else None)).items() if v is not None} for r in s.rows]
         json.dump(bl,open(f'{D}blind/{s.stem}.json','w'),ensure_ascii=False,indent=1)

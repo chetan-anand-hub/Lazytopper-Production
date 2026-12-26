@@ -276,7 +276,7 @@
   "id": "C12B-LT-HHD-023",
   "marks": 1,
   "format": "AR",
-  "questionText": "Two patients had a tumour removed by surgery. (The data are imaginary.)\nPatient | Size of the tumour | One year after surgery\nP | 6 cm | no tumour anywhere\nQ | 2 cm | tumours of the same kind of cells in liver and lungs\nAssertion (A): The tumour of Q was malignant, though it was smaller than that of P.\nReason (R): The larger a tumour is when it is found, the more likely it is that its cells have already spread, as the table shows.",
+  "questionText": "Two patients had a tumour removed by surgery. (The data are imaginary.)\nPatient | Size of the tumour | One year after surgery\nP | 6 cm | no tumour anywhere\nQ | 2 cm | tumours of the same kind of cells in liver and lungs\nAssertion (A): The tumour of Q was malignant, though it was smaller than that of P.\nReason (R): In the table, the larger tumour is the one that had spread.",
   "options": [
    "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
    "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",

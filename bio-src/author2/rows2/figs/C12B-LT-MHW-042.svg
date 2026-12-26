@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="272" viewBox="0 0 420 272" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Sewage of a town and capacity of its plants</title>
+<desc>Bar graph of Million litres per day. Sewage produced: Year 1 40, Year 10 75, Year 20 130. Capacity of the plants: Year 1 30, Year 10 45, Year 20 60.</desc>
+<rect width="420" height="272" fill="#ffffff"/>
+<line x1="58" y1="242" x2="62" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="202.8" x2="392" y2="202.8" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="202.8" x2="62" y2="202.8" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="163.6" x2="392" y2="163.6" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="163.6" x2="62" y2="163.6" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="124.4" x2="392" y2="124.4" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="124.4" x2="62" y2="124.4" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="85.2" x2="392" y2="85.2" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="85.2" x2="62" y2="85.2" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="46" x2="392" y2="46" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="46" x2="62" y2="46" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="242" x2="406" y2="242" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 242 L 398.7 238.74 L 398.7 245.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="242" x2="62" y2="32" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 32 L 58.74 39.3 L 65.26 39.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="77.4" y="189.73" width="39.6" height="52.27" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="117" y="202.8" width="39.6" height="39.2" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="187.4" y="144" width="39.6" height="98" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="227" y="183.2" width="39.6" height="58.8" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="297.4" y="72.13" width="39.6" height="169.87" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="337" y="163.6" width="39.6" height="78.4" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="66" y="6" width="12" height="12" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<rect x="190.5" y="6" width="12" height="12" fill="#e4e7eb" stroke="#111111" stroke-width="1.1"/>
+<text x="55" y="246.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="207.3" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="55" y="168.1" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="55" y="128.9" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">90</text>
+<text x="55" y="89.7" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">120</text>
+<text x="55" y="50.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">150</text>
+<text x="227" y="278" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"></text>
+<text x="18" y="144" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 144)">Million litres per day</text>
+<text x="97.2" y="185.73" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="136.8" y="198.8" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="117" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Year 1</text>
+<text x="207.2" y="140" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">75</text>
+<text x="246.8" y="179.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">45</text>
+<text x="227" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Year 10</text>
+<text x="317.2" y="68.13" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">130</text>
+<text x="356.8" y="159.6" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="337" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Year 20</text>
+<text x="83" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Sewage produced</text>
+<text x="207.5" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Capacity of the plants</text>
+</svg>

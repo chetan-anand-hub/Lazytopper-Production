@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="284" viewBox="0 0 420 284" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Mosquito larvae in two tanks</title>
+<desc>Line graph of Mosquito larvae against Days. tank P: 200 at 0, 204 at 2, 198 at 4, 202 at 6, 196 at 8, 198 at 10. tank Q: young dragonflies: 200 at 0, 142 at 2, 90 at 4, 48 at 6, 20 at 8, 7 at 10.</desc>
+<rect width="420" height="284" fill="#ffffff"/>
+<line x1="58" y1="238" x2="62" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="198.8" x2="392" y2="198.8" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="198.8" x2="62" y2="198.8" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="159.6" x2="392" y2="159.6" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="159.6" x2="62" y2="159.6" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="120.4" x2="392" y2="120.4" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="120.4" x2="62" y2="120.4" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="81.2" x2="392" y2="81.2" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="81.2" x2="62" y2="81.2" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="42" x2="392" y2="42" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="42" x2="62" y2="42" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="238" x2="62" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="128" y1="238" x2="128" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="194" y1="238" x2="194" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="260" y1="238" x2="260" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="326" y1="238" x2="326" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="238" x2="392" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="238" x2="406" y2="238" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 238 L 398.7 234.74 L 398.7 241.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="238" x2="62" y2="28" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 28 L 58.74 35.3 L 65.26 35.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="61.25" y1="11" x2="87.25" y2="11" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="74.25" cy="11" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<line x1="148.25" y1="11" x2="174.25" y2="11" stroke="#111111" stroke-width="1.9" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="161.25" cy="11" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 81.2 L 128 78.06 L 194 82.77 L 260 79.63 L 326 84.34 L 392 82.77" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="81.2" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="128" cy="78.06" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="194" cy="82.77" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="260" cy="79.63" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="326" cy="84.34" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="82.77" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 81.2 L 128 126.67 L 194 167.44 L 260 200.37 L 326 222.32 L 392 232.51" fill="none" stroke="#111111" stroke-width="1.9" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="81.2" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="128" cy="126.67" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="194" cy="167.44" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="260" cy="200.37" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="326" cy="222.32" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="232.51" r="2.8" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="242.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="203.3" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="55" y="164.1" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="55" y="124.9" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">150</text>
+<text x="55" y="85.7" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">200</text>
+<text x="55" y="46.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">250</text>
+<text x="62" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="128" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="194" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="260" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="326" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="392" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="227" y="274" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Days</text>
+<text x="18" y="140" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 140)">Mosquito larvae</text>
+<text x="93.25" y="15.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">tank P</text>
+<text x="180.25" y="15.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">tank Q: young dragonflies</text>
+</svg>

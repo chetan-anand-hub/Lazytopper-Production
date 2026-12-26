@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="236" viewBox="0 0 420 236" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>A forest tree and the species around it</title>
+<desc>Tree T is joined to four species. Wasp W is its only pollinator. Caterpillar C eats only T. Bird B eats the fruits of ten kinds of trees. Fungus F lives on the roots of many trees. Mite M is joined to wasp W and lives only on W.</desc>
+<rect width="420" height="236" fill="#ffffff"/>
+<line x1="210" y1="118" x2="88" y2="40" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="118" x2="330" y2="40" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="118" x2="328" y2="194" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="210" y1="118" x2="90" y2="194" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="88" y1="40" x2="50" y2="118" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="181.9" y="104" width="56.2" height="28" fill="#f3f5f7" stroke="#111111" stroke-width="1.3"/>
+<rect x="29.75" y="19" width="116.5" height="42" fill="#f3f5f7" stroke="#111111" stroke-width="1.3"/>
+<rect x="275.1" y="19" width="109.8" height="42" fill="#f3f5f7" stroke="#111111" stroke-width="1.3"/>
+<rect x="259.7" y="173" width="136.6" height="42" fill="#f3f5f7" stroke="#111111" stroke-width="1.3"/>
+<rect x="31.75" y="173" width="116.5" height="42" fill="#f3f5f7" stroke="#111111" stroke-width="1.3"/>
+<rect x="11.85" y="97" width="76.3" height="42" fill="#f3f5f7" stroke="#111111" stroke-width="1.3"/>
+<text x="210" y="122.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Tree T</text>
+<text x="88" y="37.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Wasp W: its</text>
+<text x="88" y="52" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">only pollinator</text>
+<text x="330" y="37.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Caterpillar C:</text>
+<text x="330" y="52" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">eats only T</text>
+<text x="328" y="191.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Bird B: fruits of</text>
+<text x="328" y="206" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">ten kinds of trees</text>
+<text x="90" y="191.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Fungus F: roots</text>
+<text x="90" y="206" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">of many trees</text>
+<text x="50" y="115.5" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Mite M:</text>
+<text x="50" y="130" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">only on W</text>
+</svg>

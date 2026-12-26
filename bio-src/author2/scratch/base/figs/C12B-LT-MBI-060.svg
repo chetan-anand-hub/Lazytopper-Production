@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>DNA fingerprints of rice plants</title>
+<desc>Four lanes: registered variety R, seed lot S1, seed lot S2 and seed lot S3.</desc>
+<rect width="420" height="262" fill="#ffffff"/>
+<line x1="67" y1="236" x2="72" y2="236" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="183.39" x2="72" y2="183.39" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="130.78" x2="72" y2="130.78" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="100.01" x2="72" y2="100.01" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="69.23" x2="72" y2="69.23" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="78.3" y="40" width="57.4" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="83.9" y="75.17" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="83.9" y="110.84" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="83.9" y="163.45" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="148.3" y="40" width="57.4" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="153.9" y="75.17" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="153.9" y="110.84" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="153.9" y="163.45" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="218.3" y="40" width="57.4" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="223.9" y="75.17" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="223.9" y="90.93" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="223.9" y="110.84" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="223.9" y="140.12" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="223.9" y="163.45" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="223.9" y="192.73" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="288.3" y="40" width="57.4" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="293.9" y="90.93" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="293.9" y="140.12" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="293.9" y="192.73" width="46.2" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<line x1="366" y1="52" x2="366" y2="238" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 366 238 L 369.26 230.7 L 362.74 230.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="64" y="240.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="64" y="187.89" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="64" y="135.28" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="64" y="104.51" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="64" y="73.73" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">9</text>
+<text x="64" y="34" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">kb</text>
+<text x="107" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Variety</text>
+<text x="107" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">R</text>
+<text x="177" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Lot</text>
+<text x="177" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">S1</text>
+<text x="247" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Lot</text>
+<text x="247" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">S2</text>
+<text x="317" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Lot</text>
+<text x="317" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">S3</text>
+<text x="384" y="145" font-size="12" text-anchor="middle" fill="#111111" transform="rotate(-90 384 145)">DNA moves</text>
+</svg>

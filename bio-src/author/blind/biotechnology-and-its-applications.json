@@ -1,0 +1,678 @@
+[
+ {
+  "id": "C12B-LT-BTA-001",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In a tissue culture laboratory every banana shoot placed on fresh medium forms 4 new shoots in 3 weeks. Each new shoot is then moved to fresh medium. (The data are imaginary.) Starting with one shoot, how many shoots will there be after 12 weeks?",
+  "options": [
+   "16",
+   "48",
+   "64",
+   "256"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-002",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Pieces of tobacco stem are placed in four jars under sterile conditions. (The data are imaginary.)\nJar | What is left out of the medium | Result after five weeks\nP | nothing | shoots and roots\nQ | something | the pieces stay alive as a mass of cells, but form no shoots or roots\nR | something | the pieces do not grow and slowly die\nWhat was most likely left out in jars Q and R?",
+  "options": [
+   "Growth regulators in Q; sucrose in R",
+   "Sucrose in Q; growth regulators in R",
+   "Vitamins in Q; growth regulators in R",
+   "Sucrose in Q; water in R"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-003",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Meristems of a virus-infected potato plant were cut to three sizes and 100 pieces of each size were cultured. (The data are imaginary.)\nSize of the piece | Pieces that grew into plants | Plants that were free of virus\n0.3 mm | 20 | 19\n1.0 mm | 60 | 36\n3.0 mm | 90 | 5\nWhich size should a nursery choose to get the largest number of virus-free plants from 100 pieces?",
+  "options": [
+   "0.3 mm",
+   "1.0 mm",
+   "3.0 mm",
+   "All sizes are equally good"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-004",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The table shows the percentage of insects killed by four Bt proteins. (The data are imaginary.)\nProtein | Cotton bollworm | Corn borer | Beetle\nP | 92 | 3 | 0\nQ | 78 | 74 | 2\nR | 4 | 88 | 1\nS | 0 | 2 | 90\nA company can introduce only one gene into a maize variety for a district where both the cotton bollworm and the corn borer attack maize. Which protein should the gene code for?",
+  "options": [
+   "Protein P",
+   "Protein Q",
+   "Protein R",
+   "Protein S"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-005",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows how much of the protein crystals of Bacillus thuringiensis dissolves at different pH. (The data are imaginary.) Three insects eat leaves with the crystals. The pH of the gut is 10.5 in insect J, 7.0 in insect K and 5.5 in insect L, and the gut cells of all three can bind the active toxin. Which of them will most likely be killed?",
+  "options": [
+   "J only",
+   "L only",
+   "J and K",
+   "J, K and L"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-005.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-006",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Some caterpillars of a pest survive on Bt cotton. Tests on them show the following. (The data are imaginary.)\nTest on the gut | Normal caterpillars | Surviving caterpillars\npH of the gut | 10 | 10\nprotein crystals dissolved | yes | yes\nactive toxin formed | yes | yes\ntoxin found on the surface of midgut cells | yes | no\npores in midgut cells | yes | no\nThe survivors are most likely protected by a change in",
+  "options": [
+   "the acidity of the liquid in their gut.",
+   "the enzymes that make the toxin active.",
+   "the Bt gene of the cotton that they eat.",
+   "the surface of their midgut cells."
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-007",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A part of the mRNA of a gene that a nematode needs is 5′-AUGGCUUAC-3′. Which RNA, made in the roots of a transgenic plant, can pair with it to form a double-stranded RNA?",
+  "options": [
+   "5′-AUGGCUUAC-3′",
+   "5′-GUAAGCCAU-3′",
+   "5′-UACCGAAUG-3′",
+   "5′-CAUUCGGUA-3′"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-008",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A transgenic tobacco plant makes sense and anti-sense RNA of a gene of the nematode Meloidogyne incognita. The table shows how far the mRNA of three pests of the root matches this RNA. (The data are imaginary.)\nPest | Match with the RNA made in the plant\nMeloidogyne incognita | 100%\na second kind of nematode | 41%\na root fungus | 12%\nWhat is the most likely result when all three pests attack the plant?",
+  "options": [
+   "It is protected against M. incognita only.",
+   "It is protected against both the nematodes.",
+   "It is protected against all three of the pests.",
+   "It is protected against the root fungus only."
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-009",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Suppose that cooked golden rice has 30 µg of β-carotene in every gram, and that the body forms 1 µg of vitamin A from 12 µg of this β-carotene. A child needs 400 µg of vitamin A a day. How much cooked golden rice would supply all of it?",
+  "options": [
+   "40 g",
+   "100 g",
+   "160 g",
+   "400 g"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-010",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The pro-insulin made in the human body has 86 amino acids. The mature insulin has chain A of 21 and chain B of 30 amino acids. How many amino acids are removed when pro-insulin matures?",
+  "options": [
+   "9",
+   "35",
+   "51",
+   "65"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-011",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In the pancreas one C peptide is released for every molecule of insulin formed from pro-insulin. Insulin made with E. coli has no C peptide. The blood of four persons is tested. (The data are imaginary.)\nPerson | Insulin | C peptide\nP | normal | normal\nQ | high | high\nR | high | almost nil\nS | almost nil | almost nil\nWho has most likely taken an injection of insulin made with E. coli?",
+  "options": [
+   "Person P",
+   "Person Q",
+   "Person R",
+   "Person S"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-012",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A child with ADA deficiency is given her own lymphocytes carrying a functional ADA gene. The graph shows how many of these cells remain in her blood. (The data are imaginary.) She stays healthy as long as at least 25% of them are left. After how many months, at the latest, must the infusion be repeated?",
+  "options": [
+   "2 months",
+   "4 months",
+   "6 months",
+   "8 months"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-012.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-013",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The table shows ADA activity (% of normal) in four children after ONE treatment. None of them received a bone marrow transplant. (The data are imaginary.)\nChild | 1 week | 6 months | 2 years | 5 years\nP | 75 | 0 | 0 | 0\nQ | 60 | 14 | 0 | 0\nR | 70 | 71 | 69 | 70\nS | 0 | 0 | 0 | 0\nIn which child was the ADA gene most likely introduced into cells at an early embryonic stage?",
+  "options": [
+   "Child P",
+   "Child Q",
+   "Child R",
+   "Child S"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-014",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Four patients ask whether gene therapy can help them.\nPatient | Cause of the illness\nP | an extra chromosome 21 in every cell\nQ | bacteria growing in the lungs\nR | too little iodine in the food\nS | one enzyme is missing because both copies of its gene are deleted\nFor whom is it most suitable?",
+  "options": [
+   "Patient P",
+   "Patient Q",
+   "Patient R",
+   "Patient S"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-015",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the number of virus particles in the blood of an infected person. (The data are imaginary.) PCR and an ELISA for the antigen can find the virus only when its amount is at or above the level marked for each. Which test will be positive on day 5?",
+  "options": [
+   "PCR only",
+   "ELISA only",
+   "Both PCR and ELISA",
+   "Neither PCR nor ELISA"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-015.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-016",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A disorder appears only when both alleles of a gene are changed. DNA of three children of a family is tested with two radioactive probes, one that pairs with the normal allele and one that pairs with the changed allele. (The data are imaginary.)\nChild | Probe for the normal allele | Probe for the changed allele\n1 | signal | no signal\n2 | signal | signal\n3 | no signal | signal\nWho has the disorder?",
+  "options": [
+   "Child 1 only",
+   "Child 2 only",
+   "Child 3 only",
+   "Children 2 and 3"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-017",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A drop of blood has 10 copies of the DNA of a pathogen. A test can show this DNA only when there are at least 10 lakh (1,000,000) copies. If every cycle of PCR doubles the DNA, what is the least number of cycles needed?",
+  "options": [
+   "10",
+   "17",
+   "20",
+   "100"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-018",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The figure shows wells of a plate used in an ELISA that finds antibodies against a virus. (The data are imaginary.) A colour appears where antibodies are present. Which patients have been infected with the virus?",
+  "options": [
+   "Patient 1 only",
+   "Patient 3 only",
+   "Patients 2 and 4",
+   "Patients 1 and 3"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-018.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-019",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the effect of a chemical on ordinary mice and on transgenic mice that carry a gene making them more sensitive. (The data are imaginary.) Compared with ordinary mice, the dose that affects half of the transgenic mice is",
+  "options": [
+   "the same.",
+   "one-half.",
+   "one-fourth.",
+   "four times."
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-019.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-020",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Four batches of a vaccine were tested on transgenic mice and on monkeys. (The data are imaginary.)\nBatch | Mice that fell ill (%) | Monkeys that fell ill (%)\n1 | 0 | 0\n2 | 41 | 38\n3 | 0 | 0\n4 | 12 | 10\nWhich conclusion do these data support?",
+  "options": [
+   "The mice may be able to replace monkeys in this test.",
+   "All the four batches are safe enough for use in children.",
+   "Monkeys fall ill much more easily than mice.",
+   "The vaccine protects mice better than monkeys."
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-021",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A foreign gene was injected into 200 fertilised eggs of a rabbit. Of these, 40 developed into young ones. The gene was found in the DNA of 8 of them, but only 3 of the 8 made its protein. (The data are imaginary.) Going by the definition of a transgenic animal in NCERT (it must possess AND express the foreign gene), what percentage of the young ones is transgenic?",
+  "options": [
+   "1.5%",
+   "4%",
+   "7.5%",
+   "20%"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-022",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Pollen from a field of GM maize can fertilise ordinary maize. The graph shows the percentage of seeds with the GM gene in ordinary maize grown at different distances. (The data are imaginary.) A farmer may sell the crop as 'non-GM' only if less than 1% of the seeds have the GM gene. Which is the shortest of these distances at which he can grow it?",
+  "options": [
+   "25 m",
+   "50 m",
+   "100 m",
+   "200 m"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-022.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-023",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Four companies used plants of another country.\nCompany | What it did\nP | signed an agreement with the farmers and shares the profit with them\nQ | got a patent on a rice derived from the farmers' own variety, without asking or paying them\nR | bought the plants for sale from a nursery at the full price\nS | gave money to a village to protect its forest and took nothing\nWhich company's action is biopiracy?",
+  "options": [
+   "Company P",
+   "Company Q",
+   "Company R",
+   "Company S"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-024",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The table describes cells from three sources.\nCells | Can go on dividing | Kinds of cells they can form\nP, inner cell mass of an embryo | yes | all kinds\nQ, bone marrow | yes | blood cells only\nR, surface of the skin | no | none\nA doctor wants to replace nerve cells in one patient and blood cells in another. If a source that forms only the needed kind is preferred, which cells should be chosen?",
+  "options": [
+   "Q for the nerve cells; P for the blood cells",
+   "P for the nerve cells; R for the blood cells",
+   "R for the nerve cells; Q for the blood cells",
+   "P for the nerve cells; Q for the blood cells"
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-025",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Four samples made with E. coli were injected into diabetic mice. (The data are imaginary.)\nSample | Effect on blood sugar\nchain A alone | none\nchain B alone | none\nchains A and B, only mixed | none\nchains A and B joined by disulphide bonds | falls\nAssertion (A): Having both the chains is not enough for insulin to work.\nReason (R): The hormone works only when the C peptide is present between the two chains.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-026",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "A fungus attacked two plots of 500 apple trees each. (The data are imaginary.)\nPlot | Trees raised from | Trees killed\n1 | tissue culture of one explant | 500\n2 | seeds | 170\nAssertion (A): In plot 1, if one tree cannot resist the fungus, it is expected that none can.\nReason (R): Plants grown by micro-propagation from one plant are genetically identical to it and to one another.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-027",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Bt cotton and the same variety without the Bt gene were grown in two districts. (The data are imaginary.)\nDistrict | Yield of Bt cotton (quintals per hectare) | Yield without the Bt gene\nmany bollworms | 20 | 11\nno bollworms | 20 | 20\nAssertion (A): The Bt gene raises the yield of cotton even where there are no bollworms.\nReason (R): Bt cotton makes a protein that kills bollworms.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-028",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "A person's blood was tested one week after contact with a patient. (The data are imaginary.)\nTest | Result\nPCR for the nucleic acid of the virus | positive\nELISA for antibodies against the virus | negative\nAssertion (A): The person is infected though the ELISA is negative.\nReason (R): ELISA is based on the principle of antigen–antibody interaction.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-BTA-029",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Green pieces of a leaf were grown in the light on media with different amounts of sucrose. The graph shows their gain in mass in four weeks. (The data are imaginary.)\n(a) Which amount of sucrose is the best? Why is sucrose needed though the pieces are green and are kept in light? (1)\n(b) A student gets no growth even on the best medium, and finds the jar full of fungus. Which condition was not met? How did the fungus harm the culture? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-029.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-030",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A nursery has a single plant of a new sugarcane variety and wants 10,000 plants of it. In tissue culture the number of shoots increases five times in every 4 weeks. After multiplication the plants must be kept in a green house for 8 weeks. (The data are imaginary.)\n(a) What is the least number of weeks needed? Show your working. (1)\n(b) Give one reason why the nursery should not raise the plants from seeds, though seeds are cheaper. (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-031",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Larvae of the bollworm live inside the cotton boll. The table compares two uses of the same Bt protein. (The data are imaginary.)\nTreatment | Larvae killed (%)\nBt spores sprayed on the crop | 38\nBt gene expressed in the cotton plant | 91\n(a) Suggest a reason for the difference. (1)\n(b) The Bt protein does not harm the farmer who eats food fried in the oil of Bt cotton seeds. Give one reason based on the way the toxin works. (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-032",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Leaves of an ordinary plant were infected with a virus that has an RNA genome. Two weeks later the same leaves, and leaves never infected, were infected with the same virus again. (The data are imaginary.)\nLeaves | Double-stranded RNA of the virus | New virus particles after the second infection\ninfected earlier | present | very few\nnever infected before | absent | very many\n(a) Name the process that protects the leaves infected earlier. Where did the double-stranded RNA come from? (1)\n(b) How does this RNA keep the number of new virus particles low? (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-033",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The insulin of the pig differs from human insulin in one amino acid, and that of cattle in three.\n(a) Which of the two is more likely to cause an immune reaction in a diabetic patient? Give the reason. (1)\n(b) Human insulin made with E. coli comes from a bacterium, an organism much farther from us than the pig. Why does it not cause such a reaction? (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-034",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The gene for ADA is about 32,000 base pairs long, with several introns. Its cDNA, copied from the mature mRNA, is about 1,500 base pairs. A retroviral vector can carry about 8,000 base pairs.\n(a) Why is the cDNA used in gene therapy and not the gene itself? Will the correct enzyme still be formed? Explain. (1)\n(b) What must be done to the retrovirus before it is used, and why? (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-035",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Blood of three persons was tested for HIV by PCR. The figure shows the gel. (The data are imaginary.)\n(a) Who is infected? What does the lane marked 'HIV DNA' tell you? (1)\n(b) In another laboratory a band of 300 bp was seen in the lane 'Water' too. Can the results of its patients be trusted? Explain. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-035.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-036",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A transgenic sheep gives 2 litres of milk a day with 15 g of human α-1-antitrypsin in every litre. One-third of the protein is lost during purification. A hospital needs 2 kg of the pure protein every year. (The data are imaginary.)\n(a) How many days of milk from one sheep will supply it? (1)\n(b) What is this protein used for? Give one advantage of getting it in milk rather than from the blood of the sheep. (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-037",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Read the time line of an imaginary case.\nYear | Event\nbefore 1900 | healers of an Indian village use the bark of a tree to heal wounds; the use is described in an old book\n1995 | a foreign company learns of it from the healers\n1998 | the company gets a patent for 'use of the bark in healing wounds'\n2001 | an Indian institute asks the patent office to cancel the patent\n(a) Which entry of the time line is the strongest evidence for the institute? Why? (1)\n(b) What should the company have done in 1995 to make a fair use of this knowledge? (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-038",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A man has lost the skin of both legs in a fire. Two ways of covering the wounds were tried on different patches. (The data are imaginary.)\nPatch | Skin grown in the laboratory from | After one month\n1 | stem cells of his own skin | healed\n2 | stem cells of another man | rejected\n(a) Which two properties of stem cells made it possible to grow a large sheet of skin from a small piece? (1)\n(b) Explain the difference between the two patches. (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-039",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The graph shows the yield of an ordinary and of a GM variety of wheat at different amounts of nitrogen fertiliser. (The data are imaginary.)\n(a) How much fertiliser does each variety need for a yield of 4 tonnes per hectare? Which trait has been improved in the GM variety? (1)\n(b) State one benefit of this trait to the farmer and one to the soil. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-039.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-040",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A student keeps insulin at 37 °C in four tubes for one hour and then tests its action on diabetic mice. (The data are imaginary.)\nTube | Added to insulin | Fall in blood sugar of the mice\n1 | water | large\n2 | digestive juice of the stomach | none\n3 | boiled digestive juice of the stomach | large\n4 | digestive juice, but insulin is inside a coat that the juice cannot digest | large\n(a) What do tubes 2 and 3 together show about the loss of action of insulin? (1)\n(b) Use the table to explain why insulin is injected, and suggest what an insulin tablet must have. (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-041",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Four kinds of tobacco plants were grown in soil with the nematode Meloidogyne incognita. Plant P has a nematode gene that gives only sense RNA; plant Q has the same gene giving only anti-sense RNA; plant R has the gene in both directions and forms both RNAs. The graph shows the number of nematodes in the roots. (The data are imaginary.)\n(a) What do the results of plants P, Q and R together show? (1)\n(b) Explain what happens in a nematode that feeds on the roots of plant R. (1)\n(c) How was the gene introduced into the plants? Why does the RNA not harm the tobacco plant itself? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-041.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-042",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The graph shows the bollworms that survive on Bt cotton in two districts. In district 1 all the farmers grow only Bt cotton. In district 2 every farmer also grows ordinary cotton on a part of the land. (The data are imaginary.)\n(a) A few bollworms survived on Bt cotton even in year 1. How is this possible? (1)\n(b) Explain the rise in district 1 in terms of natural selection. (1)\n(c) Suggest how the patches of ordinary cotton keep the number of survivors low in district 2. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-042.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-043",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Three plots of cotton of equal size were compared for one season. (The data are imaginary.)\nPlot | Sprays of insecticide | Yield (quintals) | Bees seen in an hour\nP, ordinary cotton | 0 | 9 | 42\nQ, ordinary cotton | 12 | 19 | 6\nR, Bt cotton | 2 | 20 | 39\n(a) Which two plots show that the bollworm causes a great loss? Calculate the percentage of the yield of Q that is lost in P. (1)\n(b) Give two advantages of growing R in place of Q, using the data. (1)\n(c) Why are the bees nearly as many in R as in P, though R kills insects? (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-044",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A student makes the A and B chains of human insulin in two separate cultures of E. coli, extracts and mixes them. The product does not lower blood sugar. She finds the mass of the particles in different samples (in units). (The data are imaginary.)\nSample | Mass of the particles\nchain A | 2.4\nchain B | 3.4\nher product | 2.4 and 3.4\ninsulin from a chemist | 5.8\n(a) What does the table show about her product? Which step did she miss? (1)\n(b) Why are the two chains made separately, and not as pro-insulin, in this method? (1)\n(c) Would insulin from the chemist still have a mass of 5.8 after its disulphide bonds are broken? What masses would be found? (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-045",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Three children with ADA deficiency are treated in different ways. The graph shows the ADA activity in their blood for one year. One receives injections of the enzyme, one her own lymphocytes with a functional ADA gene, and one the bone marrow of a matched healthy brother. (The data are imaginary.)\n(a) Match the children P, Q and R with the three treatments. (1)\n(b) Why does the activity in Q fall between two treatments? (1)\n(c) The doctor of child P says that he treats the disease but does not cure it. Explain. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-045.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-046",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A couple has a child with a disorder that appears only when both alleles of a gene are changed. DNA of the parents and of the foetus of the next pregnancy was placed as dots and tested with two radioactive probes. The figure shows the photographic film. (The data are imaginary.)\n(a) What are the genotypes of the parents? How do the dots show this? (1)\n(b) What do you conclude about the foetus? What was the chance of this result for the couple? (1)\n(c) Why was this result not possible with a serum or urine test of the parents? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-046.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-047",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A person was infected with a virus on day 0. The table shows the results of three tests. (The data are imaginary.)\nTest | Day 3 | Day 12 | Day 90\nPCR for viral nucleic acid | + | + | –\nELISA for viral antigen | – | + | –\nELISA for antibodies | – | – | +\n(a) Why is PCR the only positive test on day 3? (1)\n(b) Why is the ELISA for antibodies positive on day 90, when the virus is no longer present? (1)\n(c) Which test should be used to find (i) who can infect others now, (ii) how many people in a town were infected last year? (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-048",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Transgenic mice carrying a human gene linked with Alzheimer's disease slowly lose their memory. The graph shows the time that three groups of mice take to find food in a maze they have learnt. (The data are imaginary.)\n(a) At about what age does the disease begin to show in the transgenic mice? Give the evidence. (1)\n(b) What do you conclude about drug D? (1)\n(c) Why was the drug tried on these mice before patients, and why were ordinary mice also included? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-048.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-049",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "To learn the role of an insulin-like growth factor, three groups of mice were bred: group 1 ordinary mice, group 2 with extra copies of the gene for this factor, group 3 in which the gene does not work. The graph shows their growth on the same food. (The data are imaginary.)\n(a) What does the comparison of the three groups show about the normal role of the factor? (1)\n(b) Group 3 mice still grew to 17 g. What does this tell about growth? (1)\n(c) Can the mice of group 3 be called transgenic, if nothing was added and only their own gene was made inactive? Answer from the NCERT definition. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-049.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-050",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A company wants to release a GM brinjal. Its report to the approval committee has these results. (The data are imaginary.)\nTest | Result\nRats fed on it for 90 days | as healthy as rats fed on ordinary brinjal\nPollen on wild brinjal 30 m away | 4% of the wild seeds have the new gene\nHoneybees near the crop | same number as near ordinary brinjal\nSoil microbes | not tested\n(a) As given in NCERT, which body in India takes such decisions, and on what two matters? (1)\n(b) Which result should worry the committee most? Explain the possible harm. (1)\n(c) What decision would you suggest? Give a reason. (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-051",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A company claims a patent for its 'new' rice. An Indian laboratory compares it with two older varieties. (The data are imaginary.)\nCharacter | 'New' rice | Farmers' variety from India | Semi-dwarf variety\nAroma | strong | strong | none\nLength of grain (mm) | 7.4 | 7.4 | 5.6\nHeight of plant (cm) | 88 | 140 | 85\nDNA markers shared with the 'new' rice (%) | – | 72 | 28\n(a) How was the 'new' rice most likely produced? Support your answer with two entries. (1)\n(b) Is the claim that the aroma is an invention of the company correct? Explain. (1)\n(c) The patent also covers 'functional equivalents'. How could this harm Indian farmers? (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-052",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A patient has cancer of the blood. The graph shows his white blood cells during treatment: first strong drugs were given for some days and then bone marrow of his healthy brother. (The data are imaginary.)\n(a) Why does the number of white blood cells fall nearly to zero? Why is this stage dangerous? (1)\n(b) Which cells of the marrow cause the later rise? Why does the number stay normal for years after a single treatment? (1)\n(c) A year later the DNA fingerprint of his blood cells is that of his brother, but that of his cheek cells is his own. Explain. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-052.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-053A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe sugarcane of a district is infected with a virus that lowers its yield. A laboratory tested parts of an infected plant for the virus with ELISA; a high value means much virus. (The data are imaginary.)\nPart | ELISA value\nleaf | 1.42\nstem | 1.10\nroot | 0.95\napical meristem | 0.03\nhealthy plant (control) | 0.03\nMeristems were cultured and 5000 plants were raised and given to farmers.\n(a) Which part was right for the culture? How do the data show this? (1)\n(b) Before giving out the plants, the laboratory tested some of them by ELISA again. Why was this needed? (1)\n(c) After two years the plants of some farmers were again infected. Does this mean that tissue culture had failed? Explain, and suggest what the farmers should do every few years. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-053B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe sugarcane of a district is infected with a virus that lowers its yield. A laboratory tested parts of an infected plant for the virus with ELISA; a high value means much virus. (The data are imaginary.)\nPart | ELISA value\nleaf | 1.42\nstem | 1.10\nroot | 0.95\napical meristem | 0.03\nhealthy plant (control) | 0.03\nMeristems were cultured and 5000 plants were raised and given to farmers.\n(a) Which part was right for the culture? How do the data show this? (1)\n(b) Before giving out the plants, the laboratory tested some of them by ELISA again. Why was this needed? (1)\n(c) A farmer plants stem cuttings of an infected plant in clean soil with the best manure. Will his crop be free of the virus? Explain, comparing his method with that of the laboratory. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-054A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nBefore a Bt crop is released, its protein is fed to different animals. The table shows the results for one Bt protein. (The data are imaginary.)\nAnimal | pH of the gut | Toxin binds to gut cells | Animals that died (%)\ncotton bollworm | 10.2 | yes | 94\nbeetle | 9.8 | no | 2\nmouse | 2 to 7 | no | 0\nwater insect | 6.5 | yes | 1\n(a) From the table, state the two conditions that must both be met for the protein to kill an animal. (1)\n(b) Why did the beetle survive though its gut is alkaline? (1)\n(c) A student treats the protein with an alkaline liquid first and then feeds it to the water insect. Predict the result with a reason, and state what this tells about the form in which the bacterium stores the toxin. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-054B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nBefore a Bt crop is released, its protein is fed to different animals. The table shows the results for one Bt protein. (The data are imaginary.)\nAnimal | pH of the gut | Toxin binds to gut cells | Animals that died (%)\ncotton bollworm | 10.2 | yes | 94\nbeetle | 9.8 | no | 2\nmouse | 2 to 7 | no | 0\nwater insect | 6.5 | yes | 1\n(a) From the table, state the two conditions that must both be met for the protein to kill an animal. (1)\n(b) Why did the beetle survive though its gut is alkaline? (1)\n(c) The bacterium that makes this protein is not killed by it. Give the reason. What change would you expect in the midgut cells of the bollworm after it eats the protein? (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-055A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nScientists want to protect a vegetable crop from a root nematode by RNA interference. They have to choose one gene of the nematode to silence. (The data are imaginary.)\nGene of the nematode | Needed for the life of the nematode | Match with a gene of the plant | Match with a human gene\nP | yes | 4% | 3%\nQ | no | 2% | 2%\nR | yes | 96% | 20%\nS | yes | 5% | 91%\n(a) Which gene should be chosen? Give the reason. (1)\n(b) Why is gene Q not useful, though it is safe? (1)\n(c) What harm could follow if gene R were used? Name the vector for the transfer of the chosen gene, and say in what way the DNA must be arranged in the plant. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-055B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nScientists want to protect a vegetable crop from a root nematode by RNA interference. They have to choose one gene of the nematode to silence. (The data are imaginary.)\nGene of the nematode | Needed for the life of the nematode | Match with a gene of the plant | Match with a human gene\nP | yes | 4% | 3%\nQ | no | 2% | 2%\nR | yes | 96% | 20%\nS | yes | 5% | 91%\n(a) Which gene should be chosen? Give the reason. (1)\n(b) Why is gene Q not useful, though it is safe? (1)\n(c) Compare this method with the use of chemicals that kill nematodes in the soil: give one advantage and one limitation of RNA interference. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-056A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nBefore 1983 insulin was extracted from the pancreas of slaughtered cattle and pigs. About 8 kg of pancreas gives 1 g of insulin. A patient needs about 0.75 g of insulin in a year. A company now grows E. coli in a vessel of 1000 litres; suppose that every litre of the culture gives 0.15 g of insulin.\n(a) How much pancreas is needed to treat one patient for a year? (1)\n(b) For how many patients does one batch of the culture supply insulin for a year? (1)\n(c) Apart from the amount, give two reasons why the insulin from the culture is better for the patient. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-056B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nBefore 1983 insulin was extracted from the pancreas of slaughtered cattle and pigs. About 8 kg of pancreas gives 1 g of insulin. A patient needs about 0.75 g of insulin in a year. A company now grows E. coli in a vessel of 1000 litres; suppose that every litre of the culture gives 0.15 g of insulin.\n(a) How much pancreas is needed to treat one patient for a year? (1)\n(b) For how many patients does one batch of the culture supply insulin for a year? (1)\n(c) The human DNA put into E. coli is for chains A and B and not for pro-insulin. Give the reason. What has to be done after the chains are extracted? (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-057A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn a disorder of blood clotting, one protein, factor F, is not formed, as its gene does not work. Factor F is normally made in the liver and released into the blood. Two ways of gene therapy were tried in animals with the same defect. (The data are imaginary.)\nCells that received the normal gene | Factor F after 1 month (% of normal) | After 1 year\nlymphocytes, returned to the blood | 12 | 1\nliver cells | 30 | 28\n(a) Can lymphocytes make factor F, which they normally do not make? What does the table show? (1)\n(b) Why had the effect almost ended after one year in the first group? (1)\n(c) An animal of the second group is mated with one that has the defect. Will the young ones be free of the disorder? Explain, and name the stage at which the gene should be given for a cure that is also inherited. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-057B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn a disorder of blood clotting, one protein, factor F, is not formed, as its gene does not work. Factor F is normally made in the liver and released into the blood. Two ways of gene therapy were tried in animals with the same defect. (The data are imaginary.)\nCells that received the normal gene | Factor F after 1 month (% of normal) | After 1 year\nlymphocytes, returned to the blood | 12 | 1\nliver cells | 30 | 28\n(a) Can lymphocytes make factor F, which they normally do not make? What does the table show? (1)\n(b) Why had the effect almost ended after one year in the first group? (1)\n(c) Name a kind of vector that could deliver the gene into these cells. What makes it suitable, and what must be done to make it safe? (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-058A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nOn 1 March a student came back to a hostel of 200 from a journey. On 9 March he fell ill with a viral fever. On 10 March the doctor tested ten of his friends, who had no symptoms. (The data are imaginary.)\nTest on 10 March | Friends found positive\nPCR for the virus | 4\nELISA for the antigen | 1\nELISA for antibodies | 0\n(a) How many of the friends are infected? Why did the two ELISA tests miss most of them? (1)\n(b) Why is it useful to find these persons before they fall ill? (1)\n(c) One friend had a negative PCR on 10 March but fell ill on 17 March. Give two possible explanations. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-058B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nOn 1 March a student came back to a hostel of 200 from a journey. On 9 March he fell ill with a viral fever. On 10 March the doctor tested ten of his friends, who had no symptoms. (The data are imaginary.)\nTest on 10 March | Friends found positive\nPCR for the virus | 4\nELISA for the antigen | 1\nELISA for antibodies | 0\n(a) How many of the friends are infected? Why did the two ELISA tests miss most of them? (1)\n(b) Why is it useful to find these persons before they fall ill? (1)\n(c) In June the health office wants to know how many of the 200 students had been infected. Which test should it use, and why would PCR be of no use then? (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-059A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA gene for a human protein that is used as a medicine was joined to a DNA region that is active only in the milk glands, and injected into fertilised eggs of a goat. One female, G, had the gene in her DNA. (The data are imaginary.)\nAnimal | Gene in the DNA | Protein in milk (g per litre) | Protein in blood\nG | yes | 3.1 | none\ndaughter 1 of G | yes | 2.9 | none\ndaughter 2 of G | no | 0 | none\nson of G | yes | – | none\n(a) What does the presence of the gene in two generations show? (1)\n(b) The gene is present in all the cells of G. Why is the protein found only in her milk? (1)\n(c) Which young ones of G are useful to the company? Explain the use of the son. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-059B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA gene for a human protein that is used as a medicine was joined to a DNA region that is active only in the milk glands, and injected into fertilised eggs of a goat. One female, G, had the gene in her DNA. (The data are imaginary.)\nAnimal | Gene in the DNA | Protein in milk (g per litre) | Protein in blood\nG | yes | 3.1 | none\ndaughter 1 of G | yes | 2.9 | none\ndaughter 2 of G | no | 0 | none\nson of G | yes | – | none\n(a) What does the presence of the gene in two generations show? (1)\n(b) The gene is present in all the cells of G. Why is the protein found only in her milk? (1)\n(c) Give two reasons why the company prefers milk of goats to extraction of this protein from human blood. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-060A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nSea water has entered the rice fields of a coastal area. A GM variety of rice with a gene for salt tolerance was compared with the ordinary variety. (The data are imaginary.) The graph shows the yields.\n(a) At what salt level does the ordinary variety lose about half of its yield? What is the yield of the GM variety there? (1)\n(b) A farmer far from the sea has no salt in his soil. Should he buy the costlier GM seed? Use the graph. (1)\n(c) Name two other stresses for which crops have been made more tolerant by genetic modification. Why is this called tolerance to abiotic stress, while Bt cotton is not an example of it? (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-060A.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-060B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nSea water has entered the rice fields of a coastal area. A GM variety of rice with a gene for salt tolerance was compared with the ordinary variety. (The data are imaginary.) The graph shows the yields.\n(a) At what salt level does the ordinary variety lose about half of its yield? What is the yield of the GM variety there? (1)\n(b) A farmer far from the sea has no salt in his soil. Should he buy the costlier GM seed? Use the graph. (1)\n(c) A wild grass related to rice grows as a weed near the fields. Explain one risk of growing the GM rice there. Which body in India, as given in NCERT, decides whether it may be grown? (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-060B.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-061A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe people of an imaginary hill village chew the root of a wild plant to stay free of hunger on long walks. A company from a rich country learnt of this from a guide. Its scientists tested 1 plant, found the active substance in 8 months and made a medicine for losing weight. Another company tested 9000 plants at random for the same purpose for 11 years and found nothing useful. The village was not told of the medicine; soon traders began to dig up all the wild plants.\n(a) What does the comparison of the two companies show about the value of traditional knowledge? (1)\n(b) Is this a case of biopiracy? Give the reason. (1)\n(c) Suggest one step that the country can take by law, and one step that the company can take, so that the village also benefits. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-061B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe people of an imaginary hill village chew the root of a wild plant to stay free of hunger on long walks. A company from a rich country learnt of this from a guide. Its scientists tested 1 plant, found the active substance in 8 months and made a medicine for losing weight. Another company tested 9000 plants at random for the same purpose for 11 years and found nothing useful. The village was not told of the medicine; soon traders began to dig up all the wild plants.\n(a) What does the comparison of the two companies show about the value of traditional knowledge? (1)\n(b) Is this a case of biopiracy? Give the reason. (1)\n(c) Industrialised nations and developing nations differ in their biological wealth and their money. Use this case to explain how this leads to exploitation, and state one harm to nature seen here. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-062A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTo make a GM tomato, small pieces of leaf were kept with Agrobacterium that carried the desired gene along with a gene for resistance to the antibiotic kanamycin. The pieces were then grown on media with and without kanamycin. (The data are imaginary.)\nPieces of leaf | Medium | Pieces that formed shoots (out of 100)\nnot kept with Agrobacterium | without kanamycin | 92\nnot kept with Agrobacterium | with kanamycin | 0\nkept with Agrobacterium | with kanamycin | 11\n(a) What is learnt from the first two rows? (1)\n(b) What is special about the 11 pieces in the third row? (1)\n(c) Only a few cells of a leaf piece take up the gene. How is it possible to get a whole plant with the gene in all its cells? Name and explain the property on which this depends. (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-062B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTo make a GM tomato, small pieces of leaf were kept with Agrobacterium that carried the desired gene along with a gene for resistance to the antibiotic kanamycin. The pieces were then grown on media with and without kanamycin. (The data are imaginary.)\nPieces of leaf | Medium | Pieces that formed shoots (out of 100)\nnot kept with Agrobacterium | without kanamycin | 92\nnot kept with Agrobacterium | with kanamycin | 0\nkept with Agrobacterium | with kanamycin | 11\n(a) What is learnt from the first two rows? (1)\n(b) What is special about the 11 pieces in the third row? (1)\n(c) From one such shoot 5000 plants are to be raised for farmers. Name the method. Why should they not be raised from seeds of the first plant? (2)"
+ },
+ {
+  "id": "C12B-LT-BTA-063A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe first vaccine against hepatitis B was made from the blood plasma of infected persons, from which the surface protein of the virus was separated. Later the gene for this protein was put into yeast, and the protein made by yeast is used as the vaccine. The graph shows the doses of both made by an imaginary company.\n(a) Why did the number of doses of the first vaccine remain low? (1)\n(b) In year 5, how many times as many doses came from yeast as from plasma? (1)\n(c) Both vaccines have the same protein. Why is the vaccine from yeast safer? How does the protein protect a person who is later infected? (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-063A.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-063B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe first vaccine against hepatitis B was made from the blood plasma of infected persons, from which the surface protein of the virus was separated. Later the gene for this protein was put into yeast, and the protein made by yeast is used as the vaccine. The graph shows the doses of both made by an imaginary company.\n(a) Why did the number of doses of the first vaccine remain low? (1)\n(b) In year 5, how many times as many doses came from yeast as from plasma? (1)\n(c) Explain, in order, the main steps by which yeast is made to produce the protein of a virus. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-063B.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-064",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Three farms of equal size grow cotton in the same district. Farm P uses chemical fertilisers and insecticides, farm Q is organic, and farm R grows Bt cotton with fertilisers. The graph shows the yield and the number of insecticide sprays. The costs per hectare are: P ₹42,000, Q ₹20,000, R ₹34,000. Cotton sells at ₹6,000 a quintal. (The data are imaginary.)\n(a) Calculate the profit per hectare of each farm. (1½)\n(b) Which farm depends most on agro-chemicals? State two harms of this. (1½)\n(c) How does Bt cotton manage with so few sprays? Why are some sprays still needed? (1)\n(d) A farmer has a sandy soil and no bollworms in his area. Is Bt cotton the right choice for him? Give a reason. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-064.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-065",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A Bt protein was given to four kinds of insects and each step of its action was checked (+ yes, – no). (The data are imaginary.)\nInsect | Eats the leaf | Crystals dissolve in the gut | Toxin binds to midgut cells | Pores are formed | Insect dies\nP | + | + | + | + | +\nQ | + | – | not tested | – | –\nR | + | + | – | – | –\nS | – | – | not tested | – | –\n(a) Explain why insects Q, R and S survive, one reason for each. (1½)\n(b) Which of the insects could be a pest of this crop that needs another cry gene? Give a reason. (1)\n(c) Insect S feeds on the insects that eat the leaves. Why is its survival an advantage to the farmer? (½)\n(d) How do the pores kill insect P? (1)\n(e) A farmer sprays a strong alkali on the leaves to 'help' the toxin act on Q. Why is this not a sensible step? Suggest a better way to control Q. (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-066",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A student writes this plan to make human insulin:\n1. Take chromosomal DNA of a human cell and cut out the whole insulin gene with its introns.\n2. Put the gene for pro-insulin into a plasmid that has no origin of replication.\n3. Transfer the plasmid into E. coli and grow the bacteria in a flask of 100 mL to supply a whole city.\n4. Extract the A and B chains and simply mix them.\n5. Fill the product in bottles and send it to the hospitals the same day.\nFor each of the five steps, state what is wrong and write what should be done."
+ },
+ {
+  "id": "C12B-LT-BTA-067",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Two patients lack enzyme E because its gene does not work. Cells were taken from each patient, given the normal gene with a vector outside the body, and returned once. In one patient the cells were lymphocytes; in the other they were stem cells of the bone marrow. The graph shows the results. (The data are imaginary.)\n(a) Which patient, P or Q, received stem cells? Explain the shape of both curves. (2)\n(b) For how long was each patient above the level needed for good health? (1)\n(c) Why were the patient's own cells used and not those of a healthy friend, whose gene is normal? (1)\n(d) Patient Q later has a child. Can the child inherit the normal gene that was given to Q? Give a reason. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BTA-067.svg"
+ },
+ {
+  "id": "C12B-LT-BTA-068",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A hospital can use: PCR, ELISA for antibodies, a radioactive probe for a changed gene, and a culture of bacteria from the sample. Choose the most suitable one for each situation and give the reason.\n(a) A blood bank has a unit from a donor who may have been infected with HIV only a few days ago.\n(b) A healthy woman wants to know whether she carries the changed gene of a disorder that her brother has.\n(c) A health team wants to know how many children of a district have been infected with a virus during the last two years.\n(d) A doctor wants to know which antibiotic kills the bacteria in the urine of a patient.\n(e) A tiny piece of a tumour has a few cells; the doctor suspects a mutation in one gene."
+ },
+ {
+  "id": "C12B-LT-BTA-069",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Five experiments with transgenic animals are described below. (The data are imaginary.)\nExperiment | Animal | Observation\n1 | mice with a human gene linked with a joint disease | swollen joints; a new drug reduces the swelling\n2 | sheep with a human gene expressed in milk glands | a human protein in the milk\n3 | mice with a gene that makes them sensitive to poisons | ill after 2 weeks on a food colour; ordinary mice only after 9 weeks\n4 | mice that can be infected by the polio virus | none paralysed after an injection of a new batch of polio vaccine\n5 | mice with a gene that changes the formation of a growth factor | larger than ordinary mice\n(a) State the purpose served by the animals in each experiment. (2½)\n(b) In experiment 4, what must be done with other mice of the same kind to be sure that the test can detect a dangerous batch? (1)\n(c) What is gained by using transgenic mice in experiment 3? Use the data. (½)\n(d) Which experiment would you stop if ordinary mice had given the same result as the transgenic ones? Explain for one of them. (1)"
+ },
+ {
+  "id": "C12B-LT-BTA-070",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A GM mustard with a gene that protects it from a weed-killer was grown for three years. A related wild mustard grows as a weed around the fields. (The seeds of the wild plants were tested each year.) (The data are imaginary.)\nYear | Wild plants with the new gene (%) | Seeds of an ordinary mustard field 40 m away with the new gene (%)\n1 | 0.5 | 0.4\n2 | 3 | 0.6\n3 | 11 | 0.5\n(a) How did the gene reach the wild plants? (½)\n(b) The farmers used the weed-killer every year. Explain why the gene increased quickly in the wild plants but not in the ordinary mustard, whose seed is bought new every year. (2)\n(c) What problem will the farmers face after some years? (1)\n(d) Suggest two precautions that could have been taken before or during the cultivation. (1)\n(e) Which Indian body, as given in NCERT, should have examined the risk, and at what stage? (½)"
+ }
+]

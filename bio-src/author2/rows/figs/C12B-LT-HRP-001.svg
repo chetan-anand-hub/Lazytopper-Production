@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="278" viewBox="0 0 420 278" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Sperms formed at different temperatures of the testes</title>
+<desc>Line graph of the number of sperms formed in a day, in per cent of the highest number, against the temperature of the testes: 94 at 33 degrees, 100 at 34, 97 at 35, 68 at 36, 20 at 37 and 3 at 38.</desc>
+<rect width="420" height="278" fill="#ffffff"/>
+<line x1="58" y1="222" x2="62" y2="222" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="177.45" x2="392" y2="177.45" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="177.45" x2="62" y2="177.45" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="132.91" x2="392" y2="132.91" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="132.91" x2="62" y2="132.91" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="88.36" x2="392" y2="88.36" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="88.36" x2="62" y2="88.36" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="43.82" x2="392" y2="43.82" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="43.82" x2="62" y2="43.82" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="222" x2="62" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="128" y1="222" x2="128" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="194" y1="222" x2="194" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="260" y1="222" x2="260" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="326" y1="222" x2="326" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="222" x2="392" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="222" x2="406" y2="222" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 222 L 398.7 218.74 L 398.7 225.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="222" x2="62" y2="12" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 12 L 58.74 19.3 L 65.26 19.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 54.51 L 64.75 54.05 L 67.5 53.55 L 70.25 53.03 L 73 52.48 L 75.75 51.91 L 78.5 51.34 L 81.25 50.75 L 84 50.15 L 86.75 49.56 L 89.5 48.97 L 92.25 48.39 L 95 47.83 L 97.75 47.28 L 100.5 46.76 L 103.25 46.26 L 106 45.8 L 108.75 45.37 L 111.5 44.99 L 114.25 44.65 L 117 44.36 L 119.75 44.13 L 122.5 43.96 L 125.25 43.85 L 128 43.82 L 130.75 43.83 L 133.5 43.86 L 136.25 43.92 L 139 43.99 L 141.75 44.08 L 144.5 44.2 L 147.25 44.33 L 150 44.49 L 152.75 44.66 L 155.5 44.85 L 158.25 45.06 L 161 45.28 L 163.75 45.52 L 166.5 45.78 L 169.25 46.05 L 172 46.34 L 174.75 46.65 L 177.5 46.97 L 180.25 47.3 L 183 47.65 L 185.75 48.01 L 188.5 48.38 L 191.25 48.77 L 194 49.16 L 196.75 49.69 L 199.5 50.45 L 202.25 51.43 L 205 52.62 L 207.75 54.01 L 210.5 55.58 L 213.25 57.32 L 216 59.22 L 218.75 61.27 L 221.5 63.45 L 224.25 65.75 L 227 68.16 L 229.75 70.66 L 232.5 73.25 L 235.25 75.9 L 238 78.61 L 240.75 81.37 L 243.5 84.16 L 246.25 86.96 L 249 89.78 L 251.75 92.58 L 254.5 95.37 L 257.25 98.13 L 260 100.84 L 262.75 103.66 L 265.5 106.75 L 268.25 110.07 L 271 113.59 L 273.75 117.3 L 276.5 121.16 L 279.25 125.15 L 282 129.24 L 284.75 133.4 L 287.5 137.61 L 290.25 141.84 L 293 146.06 L 295.75 150.25 L 298.5 154.37 L 301.25 158.41 L 304 162.33 L 306.75 166.12 L 309.5 169.73 L 312.25 173.15 L 315 176.34 L 317.75 179.29 L 320.5 181.96 L 323.25 184.33 L 326 186.36 L 328.75 188.18 L 331.5 189.9 L 334.25 191.53 L 337 193.08 L 339.75 194.56 L 342.5 195.97 L 345.25 197.31 L 348 198.6 L 350.75 199.84 L 353.5 201.03 L 356.25 202.19 L 359 203.31 L 361.75 204.42 L 364.5 205.5 L 367.25 206.57 L 370 207.63 L 372.75 208.69 L 375.5 209.76 L 378.25 210.84 L 381 211.94 L 383.75 213.07 L 386.5 214.22 L 389.25 215.42 L 392 216.65" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="54.51" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="128" cy="43.82" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="194" cy="49.16" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="260" cy="100.84" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="326" cy="186.36" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="216.65" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="226.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="181.95" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">25</text>
+<text x="55" y="137.41" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="55" y="92.86" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">75</text>
+<text x="55" y="48.32" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="62" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">33</text>
+<text x="128" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">34</text>
+<text x="194" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">35</text>
+<text x="260" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">36</text>
+<text x="326" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">37</text>
+<text x="392" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">38</text>
+<text x="227" y="258" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Temperature of the testes (°C)</text>
+<text x="18" y="124" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 124)">Sperms formed per day (%)</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="278" viewBox="0 0 420 278" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Distance moved by fragments of known size</title>
+<desc>Line graph of the size of DNA fragments in kilobases against the distance moved in the gel: 10 at 1 centimetre, 6 at 2, 3.5 at 3, 2 at 4, 1.2 at 5 and 0.7 at 6.</desc>
+<rect width="420" height="278" fill="#ffffff"/>
+<line x1="58" y1="222" x2="62" y2="222" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="186.36" x2="392" y2="186.36" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="186.36" x2="62" y2="186.36" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="150.73" x2="392" y2="150.73" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="150.73" x2="62" y2="150.73" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="115.09" x2="392" y2="115.09" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="115.09" x2="62" y2="115.09" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="79.45" x2="392" y2="79.45" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="79.45" x2="62" y2="79.45" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="43.82" x2="392" y2="43.82" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="43.82" x2="62" y2="43.82" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="222" x2="62" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="109.14" y1="222" x2="109.14" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="156.29" y1="222" x2="156.29" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="203.43" y1="222" x2="203.43" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="250.57" y1="222" x2="250.57" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="297.71" y1="222" x2="297.71" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="344.86" y1="222" x2="344.86" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="222" x2="392" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="222" x2="406" y2="222" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 222 L 398.7 218.74 L 398.7 225.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="222" x2="62" y2="12" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 12 L 58.74 19.3 L 65.26 19.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 109.14 43.82 L 111.11 46.82 L 113.07 49.86 L 115.04 52.95 L 117 56.08 L 118.96 59.23 L 120.93 62.41 L 122.89 65.6 L 124.86 68.79 L 126.82 71.99 L 128.79 75.18 L 130.75 78.36 L 132.71 81.51 L 134.68 84.64 L 136.64 87.73 L 138.61 90.77 L 140.57 93.77 L 142.54 96.71 L 144.5 99.59 L 146.46 102.39 L 148.43 105.12 L 150.39 107.76 L 152.36 110.3 L 154.32 112.75 L 156.29 115.09 L 158.25 117.36 L 160.21 119.59 L 162.18 121.8 L 164.14 123.96 L 166.11 126.1 L 168.07 128.19 L 170.04 130.26 L 172 132.29 L 173.96 134.28 L 175.93 136.24 L 177.89 138.16 L 179.86 140.04 L 181.82 141.89 L 183.79 143.7 L 185.75 145.47 L 187.71 147.2 L 189.68 148.89 L 191.64 150.55 L 193.61 152.16 L 195.57 153.74 L 197.54 155.27 L 199.5 156.77 L 201.46 158.22 L 203.43 159.64 L 205.39 161.02 L 207.36 162.38 L 209.32 163.73 L 211.29 165.05 L 213.25 166.36 L 215.21 167.64 L 217.18 168.9 L 219.14 170.14 L 221.11 171.35 L 223.07 172.54 L 225.04 173.71 L 227 174.85 L 228.96 175.97 L 230.93 177.06 L 232.89 178.12 L 234.86 179.15 L 236.82 180.16 L 238.79 181.14 L 240.75 182.09 L 242.71 183.01 L 244.68 183.89 L 246.64 184.75 L 248.61 185.57 L 250.57 186.36 L 252.54 187.13 L 254.5 187.88 L 256.46 188.61 L 258.43 189.32 L 260.39 190.01 L 262.36 190.69 L 264.32 191.35 L 266.29 192 L 268.25 192.63 L 270.21 193.25 L 272.18 193.85 L 274.14 194.44 L 276.11 195.02 L 278.07 195.58 L 280.04 196.14 L 282 196.68 L 283.96 197.2 L 285.93 197.72 L 287.89 198.23 L 289.86 198.72 L 291.82 199.21 L 293.79 199.69 L 295.75 200.16 L 297.71 200.62 L 299.68 201.07 L 301.64 201.5 L 303.61 201.93 L 305.57 202.34 L 307.54 202.74 L 309.5 203.13 L 311.46 203.52 L 313.43 203.89 L 315.39 204.26 L 317.36 204.62 L 319.32 204.98 L 321.29 205.33 L 323.25 205.68 L 325.21 206.02 L 327.18 206.37 L 329.14 206.71 L 331.11 207.05 L 333.07 207.4 L 335.04 207.74 L 337 208.09 L 338.96 208.44 L 340.93 208.8 L 342.89 209.16 L 344.86 209.53" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="109.14" cy="43.82" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="156.29" cy="115.09" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="203.43" cy="159.64" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="250.57" cy="186.36" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="297.71" cy="200.62" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="344.86" cy="209.53" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="226.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="190.86" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="55" y="155.23" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="55" y="119.59" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="55" y="83.95" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="55" y="48.32" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="62" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="109.14" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="156.29" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="203.43" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="250.57" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="297.71" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">5</text>
+<text x="344.86" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="392" y="239" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">7</text>
+<text x="227" y="258" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Distance moved from the well (cm)</text>
+<text x="18" y="124" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 124)">Size of the fragment (kb)</text>
+</svg>

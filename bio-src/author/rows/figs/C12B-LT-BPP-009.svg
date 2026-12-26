@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>A digestion checked at two times</title>
+<desc>Lanes: DNA without the enzyme, one band at 6 kb; after 5 minutes with the enzyme, bands at 6, 4 and 2 kb; after 60 minutes, bands at 4 and 2 kb.</desc>
+<rect width="420" height="262" fill="#ffffff"/>
+<line x1="67" y1="228.04" x2="72" y2="228.04" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="175.65" x2="72" y2="175.65" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="123.26" x2="72" y2="123.26" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="92.61" x2="72" y2="92.61" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="61.96" x2="72" y2="61.96" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="79.2" y="40" width="65.6" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="85.6" y="89.61" width="52.8" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="159.2" y="40" width="65.6" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="165.6" y="89.61" width="52.8" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="165.6" y="120.26" width="52.8" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="165.6" y="172.65" width="52.8" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="239.2" y="40" width="65.6" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="245.6" y="120.26" width="52.8" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="245.6" y="172.65" width="52.8" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<line x1="326" y1="52" x2="326" y2="238" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 326 238 L 329.26 230.7 L 322.74 230.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="64" y="232.54" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="64" y="180.15" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="64" y="127.76" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="64" y="97.11" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="64" y="66.46" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">9</text>
+<text x="64" y="34" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">kb</text>
+<text x="112" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">No</text>
+<text x="112" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">enzyme</text>
+<text x="192" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">5</text>
+<text x="192" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">minutes</text>
+<text x="272" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="272" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">minutes</text>
+<text x="344" y="145" font-size="12" text-anchor="middle" fill="#111111" transform="rotate(-90 344 145)">DNA moves</text>
+</svg>

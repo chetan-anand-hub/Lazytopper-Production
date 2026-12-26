@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="290" viewBox="0 0 420 290" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Time taken by mice to find food in a maze</title>
+<desc>Line graph of time in seconds against age in months. Ordinary mice stay near 20. Transgenic mice rise from 21 to 70. Transgenic mice given drug D rise from 21 to 36.</desc>
+<rect width="420" height="290" fill="#ffffff"/>
+<line x1="58" y1="234" x2="62" y2="234" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="185" x2="392" y2="185" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="185" x2="62" y2="185" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="136" x2="392" y2="136" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="136" x2="62" y2="136" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="87" x2="392" y2="87" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="87" x2="62" y2="87" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="38" x2="392" y2="38" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="38" x2="62" y2="38" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="234" x2="62" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="128" y1="234" x2="128" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="194" y1="234" x2="194" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="260" y1="234" x2="260" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="326" y1="234" x2="326" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="234" x2="392" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="234" x2="406" y2="234" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 234 L 398.7 230.74 L 398.7 237.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="234" x2="62" y2="24" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 24 L 58.74 31.3 L 65.26 31.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 185 L 128 187.45 L 194 185 L 260 182.55 L 326 182.55 L 392 180.1" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="185" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="128" cy="187.45" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="194" cy="185" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="260" cy="182.55" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="326" cy="182.55" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="180.1" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 182.55 L 128 175.2 L 194 150.7 L 260 118.85 L 326 87 L 392 62.5" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 182.55 L 128 180.1 L 194 172.75 L 260 162.95 L 326 153.15 L 392 145.8" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="40" y1="12" x2="64" y2="12" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="138" y1="12" x2="162" y2="12" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="248" y1="12" x2="272" y2="12" stroke="#111111" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="55" y="238.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="189.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="140.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="91.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="55" y="42.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">80</text>
+<text x="62" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="128" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="194" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="260" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="326" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="392" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
+<text x="227" y="270" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Age of the mice (months)</text>
+<text x="18" y="136" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 136)">Time to find the food (seconds)</text>
+<text x="70" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">ordinary</text>
+<text x="168" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">transgenic</text>
+<text x="278" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">transgenic + drug D</text>
+</svg>

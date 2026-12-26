@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="268" viewBox="0 0 420 268" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Five places in the female reproductive system</title>
+<desc>Front view of uterus, oviducts and ovaries with numbered places. 1: the finger-like ends of an oviduct near the ovary. 2: the narrow part of the oviduct next to the uterus. 3: the inner lining of the uterus. 4: the thick middle layer of the wall of the uterus. 5: the narrow neck of the uterus.</desc>
+<rect width="420" height="268" fill="#ffffff"/>
+<path d="M 164 76 C 130 42 80 38 58 76" fill="none" stroke="#111111" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 164 76 C 130 42 80 38 58 76" fill="none" stroke="#e4e7eb" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 164 76 C 130 42 80 38 58 76" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 66.5 74 C 68 88 76 98 84 104 L 77 106 L 77 113 L 69 109 L 65 117 L 59 110 L 52 116 L 49 108 L 41 111 L 42 102 C 46 94 49 86 49.5 74 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 104 132 Q 136 126 168 106" fill="none" stroke="#111111" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 104 132 Q 136 126 168 106" fill="none" stroke="#e4e7eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="84" cy="135" rx="25" ry="15" fill="#f3f5f7" stroke="#111111" stroke-width="1.5"/>
+<path d="M 256 76 C 290 42 340 38 362 76" fill="none" stroke="#111111" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 256 76 C 290 42 340 38 362 76" fill="none" stroke="#e4e7eb" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 256 76 C 290 42 340 38 362 76" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 353.5 74 C 352 88 344 98 336 104 L 343 106 L 343 113 L 351 109 L 355 117 L 361 110 L 368 116 L 371 108 L 379 111 L 378 102 C 374 94 371 86 370.5 74 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 316 132 Q 284 126 252 106" fill="none" stroke="#111111" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 316 132 Q 284 126 252 106" fill="none" stroke="#e4e7eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="336" cy="135" rx="25" ry="15" fill="#f3f5f7" stroke="#111111" stroke-width="1.5"/>
+<path d="M 156 70 Q 210 46 264 70 C 268 114 238 142 231 170 L 231 194 L 236 236 H 184 L 189 194 L 189 170 C 182 142 152 114 156 70 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 172 80 Q 210 72 248 80 C 244 110 220 136 215 166 L 215 192 L 226 236 H 194 L 205 192 L 205 166 C 200 136 176 110 172 80 Z" fill="#ffffff" stroke="#111111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 172 80 Q 210 72 248 80 C 244 110 220 136 215 166" fill="none" stroke="#5b6572" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 172 80 C 176 110 200 136 205 166" fill="none" stroke="#5b6572" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="60" y1="112" x2="26" y2="132" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="26" cy="132" r="11" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<line x1="150" y1="60" x2="132" y2="18" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="132" cy="18" r="11" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<line x1="243" y1="97" x2="300" y2="146" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="300" cy="146" r="11" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<line x1="177" y1="126" x2="124" y2="200" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="124" cy="200" r="11" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<line x1="211" y1="186" x2="286" y2="206" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="286" cy="206" r="11" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<text x="26" y="136.5" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="132" y="22.5" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="300" y="150.5" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="124" y="204.5" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="286" y="210.5" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">5</text>
+<text x="84" y="170" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">ovary</text>
+</svg>

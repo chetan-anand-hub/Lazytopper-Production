@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="290" viewBox="0 0 420 290" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Yield of two varieties of rice and salt in the soil</title>
+<desc>Line graph of yield in tonnes per hectare against salt in the soil. Ordinary variety: 5, 4.2, 2.4, 0.8, 0.1 at 0, 2, 4, 6, 8 grams of salt per litre of soil water. GM variety: 4.8, 4.7, 4.3, 3.6, 2.2.</desc>
+<rect width="420" height="290" fill="#ffffff"/>
+<line x1="58" y1="234" x2="62" y2="234" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="201.33" x2="392" y2="201.33" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="201.33" x2="62" y2="201.33" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="168.67" x2="392" y2="168.67" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="168.67" x2="62" y2="168.67" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="136" x2="392" y2="136" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="136" x2="62" y2="136" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="103.33" x2="392" y2="103.33" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="103.33" x2="62" y2="103.33" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="70.67" x2="392" y2="70.67" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="70.67" x2="62" y2="70.67" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="38" x2="392" y2="38" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="38" x2="62" y2="38" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="234" x2="62" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="144.5" y1="234" x2="144.5" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="227" y1="234" x2="227" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="309.5" y1="234" x2="309.5" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="234" x2="392" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="234" x2="406" y2="234" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 234 L 398.7 230.74 L 398.7 237.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="234" x2="62" y2="24" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 24 L 58.74 31.3 L 65.26 31.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 70.67 L 144.5 96.8 L 227 155.6 L 309.5 207.87 L 392 230.73" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="70.67" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="144.5" cy="96.8" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="227" cy="155.6" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="309.5" cy="207.87" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="230.73" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 77.2 L 144.5 80.47 L 227 93.53 L 309.5 116.4 L 392 162.13" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="77.2" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="144.5" cy="80.47" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="227" cy="93.53" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="309.5" cy="116.4" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="162.13" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<line x1="84" y1="12" x2="108" y2="12" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="214" y1="12" x2="238" y2="12" stroke="#111111" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="55" y="238.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="205.83" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="55" y="173.17" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="55" y="140.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="55" y="107.83" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="55" y="75.17" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">5</text>
+<text x="55" y="42.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="62" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="144.5" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="227" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="309.5" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="392" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="227" y="270" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Salt in soil water (g per litre)</text>
+<text x="18" y="136" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 136)">Yield (tonnes per hectare)</text>
+<text x="114" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">GM variety</text>
+<text x="244" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">ordinary variety</text>
+</svg>

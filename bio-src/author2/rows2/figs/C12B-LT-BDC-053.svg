@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="286" viewBox="0 0 420 286" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Biomass before, in and after a drought</title>
+<desc>Bar graph of Biomass (g per m²). Plots with 2 species: Year before 300, Drought year 80, One year later 130, Two years later 210. Plots with 20 species: Year before 380, Drought year 290, One year later 350, Two years later 385.</desc>
+<rect width="420" height="286" fill="#ffffff"/>
+<line x1="58" y1="242" x2="62" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="198.44" x2="392" y2="198.44" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="198.44" x2="62" y2="198.44" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="154.89" x2="392" y2="154.89" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="154.89" x2="62" y2="154.89" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="111.33" x2="392" y2="111.33" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="111.33" x2="62" y2="111.33" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="67.78" x2="392" y2="67.78" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="67.78" x2="62" y2="67.78" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="242" x2="406" y2="242" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 242 L 398.7 238.74 L 398.7 245.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="242" x2="62" y2="32" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 32 L 58.74 39.3 L 65.26 39.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="73.55" y="111.33" width="29.7" height="130.67" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="103.25" y="76.49" width="29.7" height="165.51" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="156.05" y="207.16" width="29.7" height="34.84" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="185.75" y="115.69" width="29.7" height="126.31" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="238.55" y="185.38" width="29.7" height="56.62" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="268.25" y="89.56" width="29.7" height="152.44" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="321.05" y="150.53" width="29.7" height="91.47" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="350.75" y="74.31" width="29.7" height="167.69" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="66" y="6" width="12" height="12" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<rect x="222" y="6" width="12" height="12" fill="#e4e7eb" stroke="#111111" stroke-width="1.1"/>
+<text x="55" y="246.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="202.94" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="55" y="159.39" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">200</text>
+<text x="55" y="115.83" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">300</text>
+<text x="55" y="72.28" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">400</text>
+<text x="227" y="278" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"></text>
+<text x="18" y="144" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 144)">Biomass (g per m²)</text>
+<text x="88.4" y="107.33" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">300</text>
+<text x="118.1" y="72.49" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">380</text>
+<text x="103.25" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Year before</text>
+<text x="170.9" y="203.16" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">80</text>
+<text x="200.6" y="111.69" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">290</text>
+<text x="185.75" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Drought</text>
+<text x="185.75" y="273" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">year</text>
+<text x="253.4" y="181.38" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">130</text>
+<text x="283.1" y="85.56" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">350</text>
+<text x="268.25" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">One year</text>
+<text x="268.25" y="273" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">later</text>
+<text x="335.9" y="146.53" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">210</text>
+<text x="365.6" y="70.31" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">385</text>
+<text x="350.75" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Two years</text>
+<text x="350.75" y="273" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">later</text>
+<text x="83" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Plots with 2 species</text>
+<text x="239" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Plots with 20 species</text>
+</svg>

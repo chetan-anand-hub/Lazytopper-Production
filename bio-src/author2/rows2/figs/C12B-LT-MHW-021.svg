@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="244" viewBox="0 0 420 244" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Two plates with four antibiotics</title>
+<desc>Two plates covered with bacteria (grey), with paper discs of antibiotics P, Q, R and S and clear zones around some of them. Plate 1, bacterium 1: wide zone around P, wide zone around Q, no zone around R, narrow zone around S. Plate 2, bacterium 2: no zone around P, wide zone around Q, wide zone around R, narrow zone around S.</desc>
+<rect width="420" height="244" fill="#ffffff"/>
+<circle cx="106" cy="100" r="92" fill="#c5ccd5" stroke="#111111" stroke-width="2"/>
+<circle cx="70.22" cy="64.22" r="32" fill="#ffffff" stroke="#555555" stroke-width="0.8"/>
+<circle cx="70.22" cy="64.22" r="9" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<circle cx="141.78" cy="64.22" r="30" fill="#ffffff" stroke="#555555" stroke-width="0.8"/>
+<circle cx="141.78" cy="64.22" r="9" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<circle cx="141.78" cy="135.78" r="9" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<circle cx="70.22" cy="135.78" r="14" fill="#ffffff" stroke="#555555" stroke-width="0.8"/>
+<circle cx="70.22" cy="135.78" r="9" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<circle cx="314" cy="100" r="92" fill="#c5ccd5" stroke="#111111" stroke-width="2"/>
+<circle cx="278.22" cy="64.22" r="9" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<circle cx="349.78" cy="64.22" r="31" fill="#ffffff" stroke="#555555" stroke-width="0.8"/>
+<circle cx="349.78" cy="64.22" r="9" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<circle cx="349.78" cy="135.78" r="32" fill="#ffffff" stroke="#555555" stroke-width="0.8"/>
+<circle cx="349.78" cy="135.78" r="9" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<circle cx="278.22" cy="135.78" r="14" fill="#ffffff" stroke="#555555" stroke-width="0.8"/>
+<circle cx="278.22" cy="135.78" r="9" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<text x="70.22" y="68.72" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<text x="141.78" y="68.72" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Q</text>
+<text x="141.78" y="140.28" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">R</text>
+<text x="70.22" y="140.28" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">S</text>
+<text x="106" y="212" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Bacterium 1</text>
+<text x="278.22" y="68.72" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<text x="349.78" y="68.72" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Q</text>
+<text x="349.78" y="140.28" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">R</text>
+<text x="278.22" y="140.28" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">S</text>
+<text x="314" y="212" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Bacterium 2</text>
+<text x="210" y="238" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">grey: bacteria;  white: clear zone</text>
+</svg>

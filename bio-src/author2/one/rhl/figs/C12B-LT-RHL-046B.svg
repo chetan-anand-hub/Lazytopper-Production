@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="292" viewBox="0 0 420 292" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Contraceptives and unsafe terminations in a district</title>
+<desc>Two lines against years 1 to 7. Couples who use a contraceptive, in per cent: 28, 33, 41, 50, 58, 63, 66. Women admitted after unsafe terminations: 72, 68, 55, 40, 28, 20, 16.</desc>
+<rect width="420" height="292" fill="#ffffff"/>
+<line x1="58" y1="242" x2="62" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="196" x2="392" y2="196" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="196" x2="62" y2="196" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="150" x2="392" y2="150" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="150" x2="62" y2="150" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="104" x2="392" y2="104" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="104" x2="62" y2="104" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="58" x2="392" y2="58" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="58" x2="62" y2="58" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="242" x2="62" y2="246" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="117" y1="242" x2="117" y2="246" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="172" y1="242" x2="172" y2="246" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="227" y1="242" x2="227" y2="246" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="282" y1="242" x2="282" y2="246" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="337" y1="242" x2="337" y2="246" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="242" x2="392" y2="246" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="242" x2="406" y2="242" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 242 L 398.7 238.74 L 398.7 245.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="242" x2="62" y2="44" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 44 L 58.74 51.3 L 65.26 51.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="60" y1="12" x2="88" y2="12" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="60" y1="32" x2="88" y2="32" stroke="#111111" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 62 177.6 L 117 166.1 L 172 147.7 L 227 127 L 282 108.6 L 337 97.1 L 392 90.2" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="177.6" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="117" cy="166.1" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="172" cy="147.7" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="227" cy="127" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="282" cy="108.6" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="337" cy="97.1" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="90.2" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<path d="M 62 76.4 L 117 85.6 L 172 115.5 L 227 150 L 282 177.6 L 337 196 L 392 205.2" fill="none" stroke="#111111" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="76.4" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="117" cy="85.6" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="172" cy="115.5" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="227" cy="150" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="282" cy="177.6" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="337" cy="196" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="392" cy="205.2" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="246.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="200.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="154.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="108.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="55" y="62.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">80</text>
+<text x="62" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="117" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="172" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="227" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="282" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">5</text>
+<text x="337" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="392" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">7</text>
+<text x="227" y="278" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Year</text>
+<text x="18" y="150" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 150)">Value (see key)</text>
+<text x="94" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">couples who use a contraceptive (%)</text>
+<text x="94" y="36.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">women admitted after unsafe terminations</text>
+</svg>

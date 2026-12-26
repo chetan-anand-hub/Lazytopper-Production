@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="282" viewBox="0 0 420 282" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Oxytocin in the blood of a mother</title>
+<desc>Line graph of oxytocin against time in hours. It is 2 units at 0, 4 at 2, 9 at 4, 20 at 6, 44 at 8 and 80 at 9.5 hours, when the baby is born. It falls to 12 at 11 hours and 4 at 13 hours.</desc>
+<rect width="420" height="282" fill="#ffffff"/>
+<line x1="58" y1="226" x2="62" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="186.8" x2="392" y2="186.8" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="186.8" x2="62" y2="186.8" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="147.6" x2="392" y2="147.6" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="147.6" x2="62" y2="147.6" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="108.4" x2="392" y2="108.4" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="108.4" x2="62" y2="108.4" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="69.2" x2="392" y2="69.2" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="69.2" x2="62" y2="69.2" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="30" x2="392" y2="30" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="30" x2="62" y2="30" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="226" x2="62" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="109.14" y1="226" x2="109.14" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="156.29" y1="226" x2="156.29" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="203.43" y1="226" x2="203.43" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="250.57" y1="226" x2="250.57" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="297.71" y1="226" x2="297.71" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="344.86" y1="226" x2="344.86" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="226" x2="392" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="226" x2="406" y2="226" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 226 L 398.7 222.74 L 398.7 229.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="226" x2="62" y2="16" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 16 L 58.74 23.3 L 65.26 23.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 222.08 L 64.75 221.86 L 67.5 221.64 L 70.25 221.44 L 73 221.24 L 75.75 221.04 L 78.5 220.84 L 81.25 220.65 L 84 220.45 L 86.75 220.24 L 89.5 220.03 L 92.25 219.81 L 95 219.58 L 97.75 219.34 L 100.5 219.08 L 103.25 218.81 L 106 218.52 L 108.75 218.21 L 111.5 217.87 L 114.25 217.5 L 117 217.1 L 119.75 216.67 L 122.5 216.21 L 125.25 215.72 L 128 215.2 L 130.75 214.65 L 133.5 214.08 L 136.25 213.48 L 139 212.85 L 141.75 212.2 L 144.5 211.52 L 147.25 210.82 L 150 210.1 L 152.75 209.35 L 155.5 208.58 L 158.25 207.78 L 161 206.93 L 163.75 206.02 L 166.5 205.06 L 169.25 204.04 L 172 202.96 L 174.75 201.83 L 177.5 200.65 L 180.25 199.41 L 183 198.12 L 185.75 196.77 L 188.5 195.37 L 191.25 193.91 L 194 192.4 L 196.75 190.83 L 199.5 189.21 L 202.25 187.53 L 205 185.79 L 207.75 183.93 L 210.5 181.94 L 213.25 179.82 L 216 177.58 L 218.75 175.22 L 221.5 172.74 L 224.25 170.14 L 227 167.42 L 229.75 164.6 L 232.5 161.66 L 235.25 158.62 L 238 155.46 L 240.75 152.21 L 243.5 148.85 L 246.25 145.39 L 249 141.84 L 251.75 138.06 L 254.5 133.21 L 257.25 127.31 L 260 120.64 L 262.75 113.45 L 265.5 106.02 L 268.25 98.6 L 271 91.47 L 273.75 84.89 L 276.5 79.12 L 279.25 74.44 L 282 71.1 L 284.75 69.38 L 287.5 69.93 L 290.25 74.4 L 293 82.37 L 295.75 93.13 L 298.5 106.01 L 301.25 120.29 L 304 135.3 L 306.75 150.34 L 309.5 164.72 L 312.25 177.75 L 315 188.74 L 317.75 197 L 320.5 201.83 L 323.25 203.65 L 326 205.2 L 328.75 206.63 L 331.5 207.97 L 334.25 209.21 L 337 210.35 L 339.75 211.4 L 342.5 212.37 L 345.25 213.26 L 348 214.07 L 350.75 214.81 L 353.5 215.49 L 356.25 216.1 L 359 216.65 L 361.75 217.15 L 364.5 217.6 L 367.25 218 L 370 218.36 L 372.75 218.66 L 375.5 218.92 L 378.25 219.14 L 381 219.34 L 383.75 219.53 L 386.5 219.71 L 389.25 219.91 L 392 220.12" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="319.93" y1="61.2" x2="290.93" y2="67.2" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 290.93 67.2 L 298.74 68.91 L 297.42 62.53 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="55" y="230.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="191.3" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="152.1" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="112.9" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="55" y="73.7" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">80</text>
+<text x="55" y="34.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="62" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="109.14" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="156.29" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="203.43" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="250.57" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="297.71" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="344.86" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
+<text x="392" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">14</text>
+<text x="227" y="262" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Time after the first contraction (hours)</text>
+<text x="18" y="128" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 128)">Oxytocin in blood (units)</text>
+<text x="323.93" y="63.2" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">baby born</text>
+</svg>

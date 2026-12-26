@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="278" viewBox="0 0 420 278" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Yield of wheat in four plots</title>
+<desc>Bar graph of Grain (quintals per hectare). Plot 1: no urea 18, Plot 2: half urea 30, Plot 3: half urea and Azotobacter 39, Plot 4: full urea 41.</desc>
+<rect width="420" height="278" fill="#ffffff"/>
+<line x1="58" y1="220" x2="62" y2="220" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="180.8" x2="392" y2="180.8" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="180.8" x2="62" y2="180.8" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="141.6" x2="392" y2="141.6" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="141.6" x2="62" y2="141.6" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="102.4" x2="392" y2="102.4" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="102.4" x2="62" y2="102.4" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="63.2" x2="392" y2="63.2" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="63.2" x2="62" y2="63.2" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="24" x2="392" y2="24" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="24" x2="62" y2="24" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="220" x2="406" y2="220" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 220 L 398.7 216.74 L 398.7 223.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="220" x2="62" y2="10" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 10 L 58.74 17.3 L 65.26 17.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="80.25" y="149.44" width="46" height="70.56" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="162.75" y="102.4" width="46" height="117.6" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="245.25" y="67.12" width="46" height="152.88" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="327.75" y="59.28" width="46" height="160.72" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="224.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="185.3" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="55" y="146.1" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="106.9" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="55" y="67.7" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="28.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="227" y="256" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"></text>
+<text x="18" y="122" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 122)">Grain (quintals per hectare)</text>
+<text x="103.25" y="145.44" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">18</text>
+<text x="103.25" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Plot 1:</text>
+<text x="103.25" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">no urea</text>
+<text x="185.75" y="98.4" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="185.75" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Plot 2:</text>
+<text x="185.75" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">half urea</text>
+<text x="268.25" y="63.12" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">39</text>
+<text x="268.25" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Plot 3: half</text>
+<text x="268.25" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">urea and</text>
+<text x="268.25" y="264" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Azotobacter</text>
+<text x="350.75" y="55.28" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">41</text>
+<text x="350.75" y="237" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Plot 4:</text>
+<text x="350.75" y="250.5" font-size="11.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">full urea</text>
+</svg>

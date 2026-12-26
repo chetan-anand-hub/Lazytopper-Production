@@ -1,0 +1,748 @@
+[
+ {
+  "id": "C12B-LT-HRP-001",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the number of sperms formed at different temperatures of the testes in a mammal whose body temperature is 37 °C. (The data are imaginary.) What does the graph show?",
+  "options": [
+   "Sperms are formed fastest at body temperature.",
+   "The cooler the testes, the more sperms are formed.",
+   "Few sperms are formed in testes at body temperature.",
+   "Temperature does not matter as long as it is below 38 °C."
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-001.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-002",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A harmless dye was put into the uterus of a woman, and its path was seen on a screen, as drawn in the figure. An ovum is usually taken up by the oviduct of its own side. In which cycles could she conceive in the natural way?",
+  "options": [
+   "In no cycle at all",
+   "When ovary 1 ovulates",
+   "When ovary 2 ovulates",
+   "In each and every cycle"
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-002.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-003",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The cells in one section of a seminiferous tubule of a man were counted. The graph shows the result. (The data are imaginary.) Which is the first step that fails in his testes?",
+  "options": [
+   "Mitosis of the spermatogonia",
+   "The second meiotic division",
+   "Spermiogenesis of the spermatids",
+   "The first meiotic division"
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-003.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-004",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The amount of DNA in each of thousands of cells of a testis was measured. The graph shows three peaks. (The data are imaginary.) A sperm has 1 unit of DNA. In a secondary spermatocyte each chromosome still has two chromatids. In which peak are the secondary spermatocytes?",
+  "options": [
+   "Peak P",
+   "Peak Q",
+   "Peak R",
+   "Peaks P and R"
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-004.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-005",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A substance fits into the LH receptors of the Leydig cells and blocks them, but has no action of its own. What will be seen in a man who takes it for some months?",
+  "options": [
+   "Less androgen and fewer sperms",
+   "Less androgen but more sperms",
+   "More androgen but fewer sperms",
+   "More androgen and more sperms"
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-006",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "When the androgen level falls, a healthy pituitary releases more LH. Three men were tested.\nMan | LH (normal 3–9 units) | Androgen (normal 300–1000 units)\nP | 1 | 110\nQ | 26 | 120\nR | 6 | 560\n(The data are imaginary.) In which of them do the testes themselves not work properly?",
+  "options": [
+   "P only",
+   "P and Q",
+   "Q only",
+   "Q and R"
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-007",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the amount of the woman's own DNA in the nucleus of one egg cell, from before her birth onwards. What is event X?",
+  "options": [
+   "The start of the menstrual flow",
+   "Rupture of the Graafian follicle",
+   "Implantation in the uterus",
+   "Entry of a sperm into the oocyte"
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-007.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-008",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A woman ovulates a few days after her 35th birthday. For about how long had the oocyte been resting in prophase I of meiosis?",
+  "options": [
+   "For about 14 days",
+   "For more than 35 years",
+   "Since her puberty",
+   "Since her last menstruation"
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-009",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A woman carries two alleles, B and b, of a gene. The first polar body of one of her oocytes is tested and has only the allele b. No crossing over took place. Which allele will the ovum formed from this oocyte carry?",
+  "options": [
+   "Only b",
+   "Both B and b",
+   "Only B",
+   "Neither B nor b"
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-010",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A woman has 60,000 primary follicles in each ovary at puberty. She has 13 cycles a year for 36 years and releases one ovum in each cycle. About what part of the follicles will release an ovum?",
+  "options": [
+   "Less than 1 per cent",
+   "About 5 per cent",
+   "About 12 per cent",
+   "Nearly 50 per cent"
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-011",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Progesterone raises the body temperature slightly from the day after ovulation. A woman measures her temperature every morning on waking. The graph shows one cycle. (The data are imaginary.) On which day did she most likely ovulate?",
+  "options": [
+   "Day 1",
+   "Day 8",
+   "Day 25",
+   "Day 16"
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-011.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-012",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "To avoid menstruation during an expedition, a mountaineer takes tablets of progesterone every day, on her doctor's advice, from the 20th day of her cycle. Menstruation begins only when she stops the tablets, 12 days later than usual. How did the tablets delay it?",
+  "options": [
+   "They stopped the oocyte from leaving the ovary.",
+   "They kept the lining of the uterus from breaking down.",
+   "They made the corpus luteum form earlier than usual.",
+   "They stopped the pituitary from releasing oxytocin."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-013",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The uterus of a woman of 32 has been removed because of a disease. Her ovaries are healthy and have been left in place. In the months that follow, she will",
+  "options": [
+   "ovulate but not menstruate.",
+   "menstruate but not ovulate.",
+   "both ovulate and menstruate.",
+   "neither ovulate nor menstruate."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-014",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Ova and sperms of a mammal were mixed in three dishes. In dishes 2 and 3 the enzymes of the acrosome were blocked by a chemical.\nDish | Ova | Sperms | Ova entered by a sperm\n1 | normal | normal | 80%\n2 | normal | enzymes blocked | 0%\n3 | zona pellucida removed | enzymes blocked | 46%\n(The data are imaginary.) What do the results show about the enzymes?",
+  "options": [
+   "They give the sperm energy to swim.",
+   "They stop a second sperm from entering.",
+   "They join the two haploid nuclei.",
+   "They help the sperm cross the zona."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-015",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "By an error in meiosis a sperm is formed without any sex chromosome. It fertilises a normal ovum. How many chromosomes will the zygote have, and which sex chromosomes?",
+  "options": [
+   "46, with two X",
+   "45, with one Y",
+   "45, with one X",
+   "44, with none"
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-016",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The figure shows a human embryo on day 5. For a genetic test a few cells must be taken without harming the cells that will form the body of the baby. From which part should they be taken?",
+  "options": [
+   "Part P",
+   "Part Q",
+   "Part R",
+   "Part S"
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-016.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-017",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "An embryo was examined in the first days after fertilisation.\nNumber of cells | 1 | 2 | 4 | 8\nVolume of the whole embryo (units) | 100 | 100 | 99 | 98\n(The data are imaginary.) What happens to the size of the cells in this period?",
+  "options": [
+   "Each cell stays as large as the zygote.",
+   "Each cell is about half its parent cell.",
+   "Each cell grows to double its size.",
+   "Some cells grow while others shrink."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-018",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In a blastocyst two separate inner cell masses are found inside a single trophoblast. Both develop normally. What is the most likely result?",
+  "options": [
+   "Two babies, each with a placenta of its own",
+   "A brother and a sister with a common placenta",
+   "One baby with two placentas joined to it",
+   "Two babies of one sex with a common placenta"
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-019",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The ovaries of some pregnant monkeys had to be removed because of a disease. The weeks have been changed to those of a human pregnancy.\nOvaries removed in | Progesterone injected | Pregnancy\nweek 5 | no | lost\nweek 5 | yes | went on\nweek 20 | no | went on\n(The data are imaginary.) Why did the pregnancy go on after the operation in week 20?",
+  "options": [
+   "Progesterone was not needed any more.",
+   "The corpus luteum had grown again.",
+   "The placenta was making progesterone.",
+   "The foetus was fully developed by then."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-020",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The figure shows two blood vessels of the umbilical cord with the oxygen and the urea in their blood. (The data are imaginary.) Which statement is correct?",
+  "options": [
+   "P carries blood to the foetus.",
+   "Q carries blood to the foetus.",
+   "Both carry blood to the foetus.",
+   "Both carry blood to the placenta."
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-020.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-021",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A woman in the 28th week of pregnancy feels regular contractions of the uterus. The doctor gives her a medicine that blocks the receptors for oxytocin on the muscles of the uterus. What is the aim?",
+  "options": [
+   "To start the flow of milk early",
+   "To make the placenta come out",
+   "To bring the baby out quickly",
+   "To delay the birth of the baby"
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-022",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the antibodies in the milk of a mother. (The data are imaginary.) Her baby takes 50 mL of milk on day 1 and 400 mL on day 10. An aunt says that the little milk of day 1 is of no use. On which day does the baby get more antibodies from the milk?",
+  "options": [
+   "Day 10, because it drinks more milk",
+   "Day 1, though it drinks less milk",
+   "Equal amounts on day 1 and day 10",
+   "None on day 1 and a little on day 10"
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-022.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-023",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In a mother who feeds her baby, the mammary duct coming from one of the lobes of the right breast gets blocked. What is the most likely effect?",
+  "options": [
+   "No milk can come from the right breast.",
+   "The left breast also stops giving milk.",
+   "Milk collects in this one lobe only.",
+   "The alveoli of all the lobes stop working."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-024",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The figure shows four structures that can be seen in sections of a human ovary. In a woman with a cycle of 28 days, which one makes most of the progesterone on day 21?",
+  "options": [
+   "P",
+   "Q",
+   "R",
+   "S"
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-024.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-025",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A boy of six has a deep voice and the beginning of a beard. His LH and FSH are as low as in other boys of six, and his seminiferous tubules look normal for his age. A small growth is found in one testis. Which explanation fits all these findings?",
+  "options": [
+   "Sertoli cells have multiplied and secrete FSH.",
+   "Leydig cells have multiplied without any LH signal.",
+   "The pituitary has begun to send out too much LH.",
+   "Spermatogonia have begun to form sperms too early."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-026",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): A woman with one blocked oviduct can still conceive in the natural way.\nReason (R): Each oviduct is about 10–12 cm long and ends in a funnel near the ovary.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-027",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): After one ovary is removed, a woman can go on having menstrual cycles.\nReason (R): The other ovary goes on forming follicles and secreting estrogen and progesterone.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-028",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "The highest LH and the progesterone were measured in two cycles of one woman.\nCycle | Highest LH (units) | Progesterone on day 21 (units)\n1 | 62 | 14\n2 | 9 | 0.5\n(The data are imaginary.)\nAssertion (A): No corpus luteum was formed in cycle 2.\nReason (R): LH is secreted by the growing follicles of the ovary.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-029",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "A section of a seminiferous tubule of a healthy boy and of a healthy man was studied.\nPerson | Spermatogonia | Sperms | LH and FSH in blood\nBoy of 8 | 35 | 0 | very low\nMan of 30 | 38 | many | normal\n(The data are imaginary.)\nAssertion (A): The boy has no sperms because his tubules have no cells from which sperms can be formed.\nReason (R): The secretion of GnRH increases greatly at the age of puberty.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-030",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): A disease that destroys half of the primary follicles of a girl of five lowers their number for the rest of her life.\nReason (R): No new oogonia are formed in the ovaries after birth.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-HRP-031",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The graph shows the cells counted in one section of a seminiferous tubule of two men, P and Q. Neither has sperms in his semen. (The data are imaginary.)\n(a) Which step fails in man P? What is this step called? (1)\n(b) FSH helps this step through certain cells of the tubule. Name these cells. Why would treatment with FSH alone be of little use to man Q? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-031.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-032",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Three men had their semen tested. (The data are imaginary.)\nMan | Sperms in one ejaculate (million) | Normal in shape and size | Swimming vigorously\nP | 240 | 72% | 22%\nQ | 250 | 41% | 63%\nR | 230 | 66% | 48%\n(a) Which man has values expected for normal fertility? Give a reason. (1)\n(b) The other two men have as many sperms as he has. What is the fault in the semen of each? (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-033",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A medicine kills only those cells that are dividing by mitosis. A man and a woman, both 30, are treated with it for two months. The man's sperm count falls almost to zero and becomes normal again some months after the treatment. The primary oocytes of the woman are hardly affected.\n(a) Why were the primary oocytes not affected? (1)\n(b) What must have survived in the testes of the man? Explain how the sperm count became normal again. (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-034",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "In most women the corpus luteum works for about 14 days, whatever the length of the cycle.\nWoman | Length of the cycle (days)\nP | 24\nQ | 28\nR | 35\n(The data are imaginary.)\n(a) On about which day of the cycle does each of the three women ovulate? (1)\n(b) Which phase of the cycle makes one cycle longer than another? What takes place in the ovary in this phase? (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-035",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "In a woman's body sperms can stay alive for about 3 days, and an ovum for about 1 day after ovulation. The figure shows days 9 to 17 of a cycle. A couple had intercourse only on one of the days P, Q and R.\n(a) On which of these three days could it lead to a pregnancy? Explain. (1)\n(b) An ovum needs three to four days to pass down the oviduct into the uterus. Why can an ovum not be fertilised in the uterus, even if sperms are present there? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-035.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-036",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The figure shows an embryo, E, which has become attached at a wrong place in the reproductive system of a woman.\n(a) Name the part in which it lies. Why is this part of the body a likely place for such an accident? (1)\n(b) Will the test for hCG be positive? Why can this embryo not grow to full term? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-036.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-037",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "In a certain mammal early development takes the same time as in humans. The oviducts and the uterus of three pregnant females were washed out gently, each on a different day after fertilisation. (The data are imaginary.)\nDay | Found in the oviducts | Found in the uterus\n3 | a solid ball of cells | nothing\n5 | nothing | a hollow ball with a small group of cells inside\n10 | nothing | nothing\n(a) Name the stages found on day 3 and on day 5. (1)\n(b) The third female was pregnant too. Why was nothing washed out on day 10? (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-038",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The graph shows the mass of the placenta and the mass of the baby in ten births at a hospital. (The data are imaginary.)\n(a) What relation do nine of the ten births show? Explain it. (1)\n(b) Birth Z does not follow this relation. Suggest one possible reason. (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-038.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-039",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The graph shows the level of oxytocin in the blood of a mother before and after the birth of her baby. (The data are imaginary.)\n(a) Why does the level rise faster and faster up to the birth? (1)\n(b) Why does it fall so soon after the birth, though nothing was given to stop it? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-039.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-040",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Newborn calves were fed in three ways during the first three days. (The data are imaginary.)\nGroup (50 calves each) | Food in the first three days | Calves that fell ill in a month\n1 | colostrum | 5\n2 | colostrum boiled for ten minutes | 21\n3 | ordinary milk | 22\n(a) What does the comparison of groups 1 and 3 show? (1)\n(b) Boiling does not destroy the fat, the sugar and the minerals in colostrum. What does the result of group 2 tell you about the substance that protects the calves? (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-041",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The figure shows the path of the sperms on one side of the body. The fructose in semen comes from the seminal vesicles. The testes of a man form normal sperms, but his semen has no sperms at all. It has the normal amount of fructose.\n(a) At which of the points 1 to 4 can the path be blocked (on both sides)? Give a reason. (1)\n(b) How would the report on the semen be different if both sides were blocked at point 3? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-041.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-042",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A girl of 18 trains for long hours every day and eats very little. She has had no menstruation for five months. Tests show no hCG and very low levels of LH and FSH.\n(a) Explain how low LH and FSH have led to the absence of menstruation. (1)\n(b) When she eats and rests properly, her cycles return. What does this show about her ovaries and uterus? Name one gland or part of the brain that was affected. (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-043",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The figure shows sections of a seminiferous tubule from two healthy persons, one a boy of nine and the other a man of 30.\n(a) Which tubule is from the boy? Give one reason from the drawing. (1)\n(b) The tall, wedge-shaped cells are seen in both. Name them and state why they are needed in much larger measure in tubule Q. (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-043.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-044",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "In a culture of testis tissue 60 primary spermatocytes are about to begin meiosis. A chemical is added that stops the second meiotic division and has no other effect.\n(a) How many secondary spermatocytes, spermatids and sperms will be formed? How many sperms would there be without the chemical? (1)\n(b) How many chromosomes, and how many chromatids in all, are there in each cell at which the process stops? (1)\n(c) If a man took this chemical, would his voice and beard change? Explain. (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-045",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Three men have a low level of androgens. Each was given GnRH for some weeks. (The data are imaginary.)\nMan | LH before | LH after | Androgens before | Androgens after\nP | 1 | 7 | 90 | 430\nQ | 1 | 1 | 85 | 90\nR | 27 | 41 | 95 | 100\n(Normal values: LH 3–9 units, androgens 300–1000 units.)\nFor each man, state whether the fault lies in the hypothalamus, the anterior pituitary or the testes, and give the reason."
+ },
+ {
+  "id": "C12B-LT-HRP-046",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The diameters of some human germ cells are given. (The data are imaginary.)\nCell | Diameter (micrometres)\nPrimary spermatocyte | 16\nEach of its four spermatids | 10\nPrimary oocyte | 120\nSecondary oocyte | 118\nFirst polar body | 20\n(a) How does the first meiotic division of the oocyte differ from that of the spermatocyte in the sharing of the cytoplasm? Use the data. (1)\n(b) For about a week after fertilisation the embryo is not attached to the uterus. How does this unequal division help it? (1)\n(c) Why is an equal division of more use to the male? (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-047",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A fall in the level of estrogens makes the pituitary release more FSH. The hormones of two healthy women were measured. (The data are imaginary.)\nHormone | Woman aged 25 | Woman aged 54\nFSH (units) | 7 | 80\nEstrogens (units) | 150 | 12\nProgesterone on day 21 (units) | 12 | 0.3\n(a) What is this stage of life of the older woman called? What has happened in her ovaries? (1)\n(b) Is her pituitary at fault? Use the data to support your answer. (1)\n(c) Would injections of FSH bring back her cycles? Explain. (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-048",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The ovaries of some monkeys were removed. After a month they were put into four groups and treated as shown in the graph, and the thickness of the endometrium was measured. (The data are imaginary.)\n(a) What is the effect of estrogen, and what further effect does progesterone have? (1)\n(b) Which natural event in the ovary has the same effect on the endometrium as the treatment of group 4? What will be seen in these monkeys? (1)\n(c) Why were the ovaries removed before the experiment? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-048.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-049",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The sperms of three men were studied under a microscope with ova in a dish.\nMan | Observation\nP | tails are normal in shape, but the sperms hardly move; they have very little ATP\nQ | sperms swim well up to the ovum but stay outside the zona pellucida\nR | sperms enter the ovum, but the cell formed has only 23 chromosomes\n(The data are imaginary.)\nFor each man, name the part of the sperm that is most likely defective and explain the observation."
+ },
+ {
+  "id": "C12B-LT-HRP-050",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The two graphs show the number of cells and the mass of a human embryo in the first ten days. (The data are imaginary.)\n(a) The number of cells rises from 1 to about 200 in seven days, but the mass does not change much. Explain. (1)\n(b) In which organ was the embryo on day 2, and in which on day 6? (1)\n(c) Why does the mass begin to rise quickly only after day 7? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-050.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-051",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "During pregnancy progesterone comes from two sources. The graph shows how much each of them makes. (The data are imaginary.)\n(a) Identify the sources P and Q. (1)\n(b) What will happen if P stops working in week 5? How can a doctor save the pregnancy? (1)\n(c) Why is the same failure of P in week 20 not dangerous? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-051.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-052",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The table gives the amounts of four substances in blood near the placenta. (The data are imaginary.)\nSubstance (units) | Mother's blood coming to the placenta | Blood coming from the foetus | Blood going to the foetus\nOxygen | 95 | 45 | 80\nCarbon dioxide | 40 | 55 | 43\nGlucose | 90 | 60 | 73\nUrea | 22 | 31 | 24\n(a) Which substances pass from the foetus to the mother? How does the table show this? (1)\n(b) What feature of the chorionic villi makes this exchange quick? (1)\n(c) Which two organs of the foetus have their work done by the placenta before birth? Support each with the data. (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-053",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The figure shows when some parts of the human body are formed. A certain medicine disturbs the formation of organs.\n(a) Which parts of the embryo are in danger if the medicine is taken in week 6? (1)\n(b) If it is taken in week 32, it will not cause a missing finger. Why? (1)\n(c) Why should a woman who hopes to become pregnant ask a doctor before taking any medicine, even before she knows that she is pregnant? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-053.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-054",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The baby of a woman is overdue, and the doctor starts the birth by slowly putting a hormone into her blood.\n(a) Name the hormone. On which tissue does it act, and how? (1)\n(b) After some hours the doctor gives much less of the hormone, yet the contractions go on getting stronger. Explain. (1)\n(c) Her next baby is delivered by an operation, without contractions of the uterus. Will her breasts still produce milk? Give a reason. (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-055",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The graph shows the mass of the seminal vesicles in three groups of adult male rats, two months after an operation. (The data are imaginary.)\n(a) What do the three results together show about the control of the seminal vesicles? (1)\n(b) Can the rats of group 3 become fathers? Explain. (1)\n(c) Predict the result if the rats of group 2 are given LH instead of androgen. Give a reason. (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-055.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-056A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA couple wants to know the best days for conceiving. For one cycle of 32 days the wife's LH and progesterone were measured every day. The graph shows the result. (The data are imaginary.) Ovulation takes place about one day after the LH peak. Sperms can live for about 3 days in the woman's body and an ovum for about 1 day.\n(a) On which day did ovulation most likely take place? How does the progesterone curve support this? (1)\n(b) Why does the progesterone fall again after day 25? (1)\n(c) On which days of this cycle could intercourse have led to fertilisation? Show how you found them. Why would days 10 to 13, near the middle of a usual 28-day cycle, have been of no use? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-056A.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-056B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA couple wants to know the best days for conceiving. For one cycle of 32 days the wife's LH and progesterone were measured every day. The graph shows the result. (The data are imaginary.) Ovulation takes place about one day after the LH peak. Sperms can live for about 3 days in the woman's body and an ovum for about 1 day.\n(a) On which day did ovulation most likely take place? How does the progesterone curve support this? (1)\n(b) Why does the progesterone fall again after day 25? (1)\n(c) The ovum was not fertilised in this cycle. If it had been fertilised, how would the progesterone curve look from day 25 to day 32? Give the reason, and state the effect on the endometrium. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-056B.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-057A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA man worked for years close to a furnace, and his lower body was exposed to great heat. He and his wife could not have a child, and his sperm count was found to be very low. On the doctor's advice he was given other work in a cool place. The graph shows his sperm count after this change. (The data are imaginary.) It takes about ten weeks for a spermatogonium to give rise to sperms that appear in the semen.\n(a) Why was his sperm count low while he worked near the furnace? (1)\n(b) His level of androgens had been normal all the time. Which cells of the testes were not harmed by the heat? (1)\n(c) Why did the count hardly change in the first eight weeks, though the testes were cool again from the first day? What would you tell a man who repeats the test after three weeks and is disappointed? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-057A.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-057B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA man worked for years close to a furnace, and his lower body was exposed to great heat. He and his wife could not have a child, and his sperm count was found to be very low. On the doctor's advice he was given other work in a cool place. The graph shows his sperm count after this change. (The data are imaginary.) It takes about ten weeks for a spermatogonium to give rise to sperms that appear in the semen.\n(a) Why was his sperm count low while he worked near the furnace? (1)\n(b) His level of androgens had been normal all the time. Which cells of the testes were not harmed by the heat? (1)\n(c) The count became normal again. What does this show about the spermatogonia? If heat had killed all of them, how would the graph look after the change of work, and why? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-057B.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-058A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA woman carries a harmful allele, h, and a normal allele, H, of a gene on an autosome. She and her husband plan to have a child with the help of a clinic. The clinic can test the two polar bodies of an egg cell without touching the egg cell itself. The figure shows the cells. Before the first division every chromosome has already been copied, so cell 1 has the alleles H, H, h, h. There is no crossing over in this case.\n(a) P1 is found to have h and h. Which alleles are in cell 2? (1)\n(b) How many chromosomes are there in P1, and how many in cell 3 before the nucleus of the sperm joins? (1)\n(c) At what time does P2 appear, and what makes it appear? In another egg cell, P1 has H and H. Should the clinic use this egg cell? Give a reason. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-058A.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-058B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA woman carries a harmful allele, h, and a normal allele, H, of a gene on an autosome. She and her husband plan to have a child with the help of a clinic. The clinic can test the two polar bodies of an egg cell without touching the egg cell itself. The figure shows the cells. Before the first division every chromosome has already been copied, so cell 1 has the alleles H, H, h, h. There is no crossing over in this case.\n(a) P1 is found to have h and h. Which alleles are in cell 2? (1)\n(b) How many chromosomes are there in P1, and how many in cell 3 before the nucleus of the sperm joins? (1)\n(c) Why does the removal of P1 and P2 for a test not harm the future embryo? What would the test of P2 show in the egg cell of part (a), and why? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-058B.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-059A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTwo groups of female monkeys with cycles of 28 days were studied. None of them was pregnant. From day 21 on, group 1 got daily injections of salt water and group 2 daily injections of the hormone hCG. The graph shows the progesterone in their blood. (The data are imaginary.)\n(a) On which structure of the ovary does hCG act? What does it do to this structure? (1)\n(b) In which group will menstruation begin about day 28? Give a reason. (1)\n(c) In a natural pregnancy, what makes hCG, and why is it needed in the first weeks? Why is a test for hCG in urine useful, but a test for progesterone alone not enough, to show a pregnancy? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-059A.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-059B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTwo groups of female monkeys with cycles of 28 days were studied. None of them was pregnant. From day 21 on, group 1 got daily injections of salt water and group 2 daily injections of the hormone hCG. The graph shows the progesterone in their blood. (The data are imaginary.)\n(a) On which structure of the ovary does hCG act? What does it do to this structure? (1)\n(b) In which group will menstruation begin about day 28? Give a reason. (1)\n(c) A scientist gives pregnant monkeys, in the second week after implantation, antibodies that bind hCG. Predict the effect on progesterone and on the pregnancy. Would the same antibodies have this effect late in pregnancy? Explain. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-059B.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-060A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA clinic puts healthy embryos into the uterus of women who could not conceive. Before this the thickness of the endometrium is measured. The graph shows how many of the embryos became implanted. (The data are imaginary.)\n(a) What does the graph show up to 10 mm, and what beyond 10 mm? (1)\n(b) Name the two ovarian hormones the clinic should give to a woman whose endometrium is only 5 mm thick. (1)\n(c) In one woman the test for hCG became positive after some days, but later no foetus was found. The doctor thinks that one part of the blastocyst had stopped growing. Which part was alive and which was not? Explain both observations. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-060A.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-060B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA clinic puts healthy embryos into the uterus of women who could not conceive. Before this the thickness of the endometrium is measured. The graph shows how many of the embryos became implanted. (The data are imaginary.)\n(a) What does the graph show up to 10 mm, and what beyond 10 mm? (1)\n(b) Name the two ovarian hormones the clinic should give to a woman whose endometrium is only 5 mm thick. (1)\n(c) In another blastocyst the inner cell mass was healthy, but the cells of the trophoblast had been damaged. Will this embryo become implanted? Will the hCG test be positive? Explain. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-060B.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-061A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe health centre of a district measured the haemoglobin of 700 pregnant women in the eighth month and weighed their babies at birth. The graph shows the average mass of the babies. (The data are imaginary.) Haemoglobin carries oxygen in the blood. All the babies were born after nine months.\n(a) By how much did the mass of the babies differ between mothers with 6 g and with 12 g of haemoglobin? (1)\n(b) The blood of mother and foetus do not mix. How does the oxygen get from the mother's red blood cells to the foetus? (1)\n(c) Explain the shape of the graph from 6 g to 10 g. A tablet of iron raises the haemoglobin. Between which values of haemoglobin will such tablets help the baby most, and where least? Use the graph. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-061A.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-061B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe health centre of a district measured the haemoglobin of 700 pregnant women in the eighth month and weighed their babies at birth. The graph shows the average mass of the babies. (The data are imaginary.) Haemoglobin carries oxygen in the blood. All the babies were born after nine months.\n(a) By how much did the mass of the babies differ between mothers with 6 g and with 12 g of haemoglobin? (1)\n(b) The blood of mother and foetus do not mix. How does the oxygen get from the mother's red blood cells to the foetus? (1)\n(c) During one birth the umbilical cord was pressed for some minutes and the heart of the baby became slow. Which supply was cut off, and what else could collect in the baby's blood? Why is this more dangerous than if the baby does not get milk for a few hours after birth? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-061B.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-062A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn sheep, too, the signals for birth come from the foetus and the placenta. A normal pregnancy of a sheep lasts about 150 days. In some lambs a gland that takes part in sending the signal does not work before birth. (The data are imaginary.)\nGroup | Foetus | Treatment of the ewe | Average length of pregnancy (days)\n1 | normal | none | 150\n2 | gland does not work | none | 168\n3 | gland does not work | oxytocin on day 150 | 150\n(a) What do groups 1 and 2 show about the signal for birth? (1)\n(b) In group 3 the birth took place at the normal time. What does this tell you about the uterus of these ewes? (1)\n(c) In a normal birth, what is the first effect of the signals on the uterus called? How do these mild contractions become strong enough to push the foetus out? (2)"
+ },
+ {
+  "id": "C12B-LT-HRP-062B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn sheep, too, the signals for birth come from the foetus and the placenta. A normal pregnancy of a sheep lasts about 150 days. In some lambs a gland that takes part in sending the signal does not work before birth. (The data are imaginary.)\nGroup | Foetus | Treatment of the ewe | Average length of pregnancy (days)\n1 | normal | none | 150\n2 | gland does not work | none | 168\n3 | gland does not work | oxytocin on day 150 | 150\n(a) What do groups 1 and 2 show about the signal for birth? (1)\n(b) In group 3 the birth took place at the normal time. What does this tell you about the uterus of these ewes? (1)\n(c) How does it help the young one that the signal comes from the foetus and not from the mother? State one danger of birth long before this signal and one danger of a birth that is much delayed. (2)"
+ },
+ {
+  "id": "C12B-LT-HRP-063A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA newborn calf has no antibodies in its blood, because in cattle antibodies do not pass through the placenta. It gets them from colostrum. In the first day of life its intestine can take up whole antibodies into the blood. On a farm the first feed was given at different times after birth, always the same amount. The graph shows the antibodies in the blood of the calves when they were two days old. (The data are imaginary.)\n(a) What advice on feeding would you give to the farmer? Use the graph. (1)\n(b) Suggest why colostrum given after 24 hours has so little effect on the blood. (1)\n(c) Which type of immunity does the calf get in this way? Why does it not last for life? Why are antibodies in milk still useful in the intestine of a baby, even if they do not reach its blood? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-063A.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-063B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA newborn calf has no antibodies in its blood, because in cattle antibodies do not pass through the placenta. It gets them from colostrum. In the first day of life its intestine can take up whole antibodies into the blood. On a farm the first feed was given at different times after birth, always the same amount. The graph shows the antibodies in the blood of the calves when they were two days old. (The data are imaginary.)\n(a) What advice on feeding would you give to the farmer? Use the graph. (1)\n(b) Suggest why colostrum given after 24 hours has so little effect on the blood. (1)\n(c) A calf whose mother has died is given colostrum of another cow from the same farm. Why is this better than colostrum from a cow of a far-away farm? The calf was born six hours ago: about how much antibody can be expected in its blood if it is fed now, and what may happen if it is given none? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-063B.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-064A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nAn athlete injected himself with a steroid that acts like an androgen. Later he was worried, as he and his wife could not have a child. The graph shows his LH and his sperm count. (The data are imaginary.) A high level of androgens in the blood makes the hypothalamus release less GnRH.\n(a) Why did his LH fall soon after the injections began? (1)\n(b) FSH fell together with LH. Which cells of the testes got too little stimulation by FSH, and which step of sperm formation suffers? (1)\n(c) The injected steroid did not raise the sperm count but lowered it. What happened to the androgen made in his own testes, and why? Why did his LH rise again earlier than his sperm count after he had stopped? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-064A.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-064B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nAn athlete injected himself with a steroid that acts like an androgen. Later he was worried, as he and his wife could not have a child. The graph shows his LH and his sperm count. (The data are imaginary.) A high level of androgens in the blood makes the hypothalamus release less GnRH.\n(a) Why did his LH fall soon after the injections began? (1)\n(b) FSH fell together with LH. Which cells of the testes got too little stimulation by FSH, and which step of sperm formation suffers? (1)\n(c) A friend advises him to inject still more steroid to become a father. Why is this wrong? What does the graph show about his chances if he stops, and about how long would he have to wait after stopping to reach half of his first sperm count? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-064B.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-065A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTo learn where sperms become able to swim, a scientist took sperms of a bull from four places and counted those that swam forward. The graph shows the result. (The data are imaginary.)\n(a) In which part do most of the sperms become able to swim? Use the graph. (1)\n(b) A poison that stops the mitochondria is added to the sperms from the semen. What will be seen, and why? (1)\n(c) Sperms from the end of the epididymis were kept in salt water, and others in the fluid of the semen. After six hours 4% of the first and 45% of the second were still swimming. Name the fluid. What does it have that explains this result? Name two glands that form it. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-065A.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-065B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTo learn where sperms become able to swim, a scientist took sperms of a bull from four places and counted those that swam forward. The graph shows the result. (The data are imaginary.)\n(a) In which part do most of the sperms become able to swim? Use the graph. (1)\n(b) A poison that stops the mitochondria is added to the sperms from the semen. What will be seen, and why? (1)\n(c) In a man, the ducts between the testis and the epididymis are blocked. A doctor can take sperms straight from his testes with a needle. Why can these sperms not fertilise an ovum if they are only placed in the vagina of his wife? Why are they not useless, all the same? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-065B.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-066A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe follicles in the ovaries of two women were measured by ultrasound from day 5 to day 14 of the cycle. Woman P had no treatment. Woman Q was given extra FSH by a clinic. The graph shows the results. On day 15 the large follicles could no longer be seen in either woman. (The data are imaginary.)\n(a) What happened to the large follicle of woman P between day 14 and day 15? Which hormone caused this? (1)\n(b) What is the effect of the extra FSH? (1)\n(c) Woman Q wants to conceive in the natural way in this cycle. How many ova may be fertilised at the most? If two of them are, could the babies be a brother and a sister? Explain. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-066A.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-066B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe follicles in the ovaries of two women were measured by ultrasound from day 5 to day 14 of the cycle. Woman P had no treatment. Woman Q was given extra FSH by a clinic. The graph shows the results. On day 15 the large follicles could no longer be seen in either woman. (The data are imaginary.)\n(a) What happened to the large follicle of woman P between day 14 and day 15? Which hormone caused this? (1)\n(b) What is the effect of the extra FSH? (1)\n(c) What becomes of the four small follicles of woman P? With their help explain why a woman uses up many more follicles in her life than she releases ova. What is formed from the large follicle after day 15, and how many such bodies will woman Q have? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-066B.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-067A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nCells were taken from mouse embryos and grown in separate dishes. The scientists then noted which kinds of tissue the cells could form. (The data are imaginary.)\nCells taken from | Tissues formed in the dish\nthe inner cell mass | nerve, muscle, gut lining, blood, skin\nthe trophoblast | only tissue like that of the placenta\nthe ectoderm of an older embryo | only skin and nerve\n(a) What are the cells in the inner cell mass called that can form all these tissues? (1)\n(b) What do the results for the inner cell mass and the ectoderm show about the abilities of cells as the embryo grows older? (1)\n(c) A doctor hopes to repair the heart muscle of a patient with cells grown in a dish. Which of the three kinds of cells should he choose? Give reasons for your choice and for rejecting the other two. (2)"
+ },
+ {
+  "id": "C12B-LT-HRP-067B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nCells were taken from mouse embryos and grown in separate dishes. The scientists then noted which kinds of tissue the cells could form. (The data are imaginary.)\nCells taken from | Tissues formed in the dish\nthe inner cell mass | nerve, muscle, gut lining, blood, skin\nthe trophoblast | only tissue like that of the placenta\nthe ectoderm of an older embryo | only skin and nerve\n(a) What are the cells in the inner cell mass called that can form all these tissues? (1)\n(b) What do the results for the inner cell mass and the ectoderm show about the abilities of cells as the embryo grows older? (1)\n(c) When the two cells of a 2-celled mouse embryo are separated, each can grow into a complete mouse. Which kind of twins does this explain? If a single cell of a blastocyst's trophoblast is put into a uterus, will it grow into a mouse? Explain. (2)"
+ },
+ {
+  "id": "C12B-LT-HRP-068",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A woman has regular cycles of 28 days. In the first cycle the ovum is not fertilised. In the second cycle the ovum is fertilised, and a pregnancy begins.\n(a) Draw a labelled graph of the progesterone in her blood from the first day of the first cycle to day 70. (2)\n(b) Explain why the curve differs in the two cycles after the corpus luteum has been working for about ten days. (1)\n(c) On which day does the menstruation that she expects not take place? What is the state of the endometrium on that day? (1)\n(d) High levels of progesterone and estrogens keep LH and FSH low. Explain why this is useful during pregnancy. (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-069",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Five men cannot have children. The results of their tests are given. (The data are imaginary.)\nMan | LH and FSH | Androgens | Section of the tubules | Semen\nP | normal | normal | all stages, many sperms | no sperms\nQ | very low | low | only spermatogonia | no sperms\nR | high | low | few germ cells, damaged tissue between the tubules | very few sperms\nS | normal | normal | many spermatids, hardly any sperms | hardly any sperms\nT | normal | normal | all stages, many sperms | many sperms, 5% swim\nFor each man, state which part or gland is most likely at fault, or which step fails, and give the reason. (5)"
+ },
+ {
+  "id": "C12B-LT-HRP-070",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "This is the life story of one egg cell. Asha was born on 10 January 1998. Her menstrual cycles began in 2010. In June 2026 she ovulated on the 14th, and a sperm entered the egg cell the same day.\n(a) What was this egg cell called on the day of her birth, and at which stage of division was it? (1)\n(b) Which division did it complete shortly before 14 June 2026? What were the two cells formed? (1)\n(c) How many chromosomes did it have on 1 January 2020, and how many just before the sperm entered? (1)\n(d) Name two changes in the egg cell that were brought about by the entry of the sperm. (1)\n(e) Where was the embryo on 16 June, and where on 24 June? (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-071",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "The figure shows five places, 1 to 5, in the reproductive system of women. In each of five women only one of these places does not work well:\nWoman P: the ends at place 1 are stuck together.\nWoman Q: place 2 is closed on both sides.\nWoman R: place 3 always stays very thin.\nWoman S: place 4 contracts only weakly.\nWoman T: place 5 is closed by a scar.\nFor each woman, name the part and state which event leading to the birth of a baby is affected. (5)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-071.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-072",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A student reads: 'Sperms swim more actively at 37 °C than at 34 °C, but they also stop sooner.' She wants to test this with fresh semen of a bull from a cattle breeding centre.\n(a) Plan the experiment. State what will be changed, what will be measured, and two things that must be kept the same. (3)\n(b) What results would support both parts of the statement? (1)\n(c) Sperms are stored in the epididymis before they are released. Why is it useful that this lies in the scrotum and not inside the abdomen? (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-073",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "In a model, 100 primary spermatocytes and 100 primary oocytes complete both divisions of meiosis.\n(a) How many sperms and how many ova are formed? (1)\n(b) How many polar bodies are formed if no first polar body divides again? How many if all of them divide? (1)\n(c) How many of the sperms, and how many of the ova, carry an X chromosome? (1)\n(d) A couple has three daughters, and relatives blame the wife. Use your numbers in (c) to answer them. What is the chance that the next child is a boy? (1)\n(e) In the body only one ovum, but over 200 million sperms, are released at a time. Give one reason why so many sperms are needed. (1)"
+ },
+ {
+  "id": "C12B-LT-HRP-074",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "The graph shows the average length and mass of a foetus at the end of each month of pregnancy. (The data are imaginary.)\n(a) In which month does the length increase most? In which month does the mass increase most? (1)\n(b) What are the length and the mass at the end of the month in which the first movements are usually observed? (1)\n(c) Most of the major organ systems are formed by the end of the third month, yet the foetus weighs only about 0.03 kg. What is mainly going on in the months that follow? (1)\n(d) A baby is born at the end of the sixth month. State two features of its body that have already developed. Why does it still need special care? (1)\n(e) Use the graph to explain why the food of the mother is of special importance in the last three months. (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-HRP-074.svg"
+ },
+ {
+  "id": "C12B-LT-HRP-075",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Five substances act at different points of the reproductive cycle of a woman.\nSubstance | Action | Given\nP | stops the release of GnRH | from the first day of the cycle\nQ | prevents only the sudden rise of LH in mid-cycle | on days 12 to 15\nR | destroys the corpus luteum | on day 18\nS | blocks the receptors for progesterone in the uterus | in the week after fertilisation\nT | blocks the receptors for oxytocin in the uterus | during labour\nPredict one effect of each substance on the ovary or the uterus, with the reason. (5)"
+ }
+]

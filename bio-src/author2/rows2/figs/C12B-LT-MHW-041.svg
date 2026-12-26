@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="284" viewBox="0 0 420 284" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Changes in an aeration tank</title>
+<desc>Line graph of Value (units) against Hours. organic matter: 95 at 0, 82 at 2, 52 at 4, 26 at 6, 13 at 8, 8 at 10, 6 at 12. aerobic microbes: 12 at 0, 24 at 2, 52 at 4, 74 at 6, 80 at 8, 76 at 10, 68 at 12.</desc>
+<rect width="420" height="284" fill="#ffffff"/>
+<line x1="58" y1="238" x2="62" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="189" x2="392" y2="189" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="189" x2="62" y2="189" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="140" x2="392" y2="140" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="140" x2="62" y2="140" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="91" x2="392" y2="91" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="91" x2="62" y2="91" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="42" x2="392" y2="42" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="42" x2="62" y2="42" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="238" x2="62" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="117" y1="238" x2="117" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="172" y1="238" x2="172" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="227" y1="238" x2="227" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="282" y1="238" x2="282" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="337" y1="238" x2="337" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="238" x2="392" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="238" x2="406" y2="238" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 238 L 398.7 234.74 L 398.7 241.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="238" x2="62" y2="28" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 28 L 58.74 35.3 L 65.26 35.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="64.5" y1="11" x2="90.5" y2="11" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="203.5" y1="11" x2="229.5" y2="11" stroke="#111111" stroke-width="1.9" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 62 51.8 L 64.75 53.05 L 67.5 54.26 L 70.25 55.43 L 73 56.57 L 75.75 57.7 L 78.5 58.81 L 81.25 59.92 L 84 61.02 L 86.75 62.14 L 89.5 63.28 L 92.25 64.44 L 95 65.64 L 97.75 66.87 L 100.5 68.16 L 103.25 69.49 L 106 70.89 L 108.75 72.37 L 111.5 73.92 L 114.25 75.55 L 117 77.28 L 119.75 79.18 L 122.5 81.31 L 125.25 83.66 L 128 86.2 L 130.75 88.91 L 133.5 91.77 L 136.25 94.76 L 139 97.86 L 141.75 101.04 L 144.5 104.3 L 147.25 107.6 L 150 110.93 L 152.75 114.27 L 155.5 117.59 L 158.25 120.88 L 161 124.11 L 163.75 127.27 L 166.5 130.33 L 169.25 133.27 L 172 136.08 L 174.75 138.83 L 177.5 141.62 L 180.25 144.44 L 183 147.28 L 185.75 150.13 L 188.5 152.97 L 191.25 155.81 L 194 158.62 L 196.75 161.4 L 199.5 164.14 L 202.25 166.83 L 205 169.45 L 207.75 172.01 L 210.5 174.48 L 213.25 176.86 L 216 179.14 L 218.75 181.31 L 221.5 183.35 L 224.25 185.27 L 227 187.04 L 229.75 188.72 L 232.5 190.38 L 235.25 192 L 238 193.59 L 240.75 195.14 L 243.5 196.65 L 246.25 198.12 L 249 199.54 L 251.75 200.92 L 254.5 202.26 L 257.25 203.54 L 260 204.77 L 262.75 205.95 L 265.5 207.08 L 268.25 208.14 L 271 209.15 L 273.75 210.09 L 276.5 210.97 L 279.25 211.78 L 282 212.52 L 284.75 213.22 L 287.5 213.89 L 290.25 214.54 L 293 215.17 L 295.75 215.78 L 298.5 216.36 L 301.25 216.93 L 304 217.47 L 306.75 217.99 L 309.5 218.49 L 312.25 218.97 L 315 219.42 L 317.75 219.86 L 320.5 220.27 L 323.25 220.66 L 326 221.04 L 328.75 221.39 L 331.5 221.72 L 334.25 222.03 L 337 222.32 L 339.75 222.59 L 342.5 222.85 L 345.25 223.09 L 348 223.32 L 350.75 223.54 L 353.5 223.74 L 356.25 223.94 L 359 224.13 L 361.75 224.31 L 364.5 224.49 L 367.25 224.66 L 370 224.83 L 372.75 225 L 375.5 225.17 L 378.25 225.34 L 381 225.51 L 383.75 225.68 L 386.5 225.86 L 389.25 226.05 L 392 226.24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 214.48 L 64.75 213.33 L 67.5 212.21 L 70.25 211.13 L 73 210.08 L 75.75 209.04 L 78.5 208.02 L 81.25 207 L 84 205.98 L 86.75 204.94 L 89.5 203.9 L 92.25 202.82 L 95 201.72 L 97.75 200.58 L 100.5 199.4 L 103.25 198.16 L 106 196.87 L 108.75 195.51 L 111.5 194.07 L 114.25 192.56 L 117 190.96 L 119.75 189.19 L 122.5 187.19 L 125.25 184.98 L 128 182.58 L 130.75 180.02 L 133.5 177.31 L 136.25 174.47 L 139 171.54 L 141.75 168.52 L 144.5 165.44 L 147.25 162.32 L 150 159.19 L 152.75 156.06 L 155.5 152.96 L 158.25 149.9 L 161 146.92 L 163.75 144.02 L 166.5 141.23 L 169.25 138.58 L 172 136.08 L 174.75 133.63 L 177.5 131.13 L 180.25 128.58 L 183 126.01 L 185.75 123.42 L 188.5 120.83 L 191.25 118.26 L 194 115.72 L 196.75 113.23 L 199.5 110.79 L 202.25 108.43 L 205 106.16 L 207.75 104 L 210.5 101.95 L 213.25 100.03 L 216 98.26 L 218.75 96.66 L 221.5 95.23 L 224.25 93.99 L 227 92.96 L 229.75 92.04 L 232.5 91.13 L 235.25 90.24 L 238 89.37 L 240.75 88.52 L 243.5 87.7 L 246.25 86.91 L 249 86.16 L 251.75 85.44 L 254.5 84.77 L 257.25 84.14 L 260 83.57 L 262.75 83.04 L 265.5 82.58 L 268.25 82.17 L 271 81.83 L 273.75 81.56 L 276.5 81.36 L 279.25 81.24 L 282 81.2 L 284.75 81.23 L 287.5 81.33 L 290.25 81.48 L 293 81.68 L 295.75 81.94 L 298.5 82.23 L 301.25 82.58 L 304 82.96 L 306.75 83.37 L 309.5 83.81 L 312.25 84.28 L 315 84.78 L 317.75 85.29 L 320.5 85.81 L 323.25 86.34 L 326 86.89 L 328.75 87.43 L 331.5 87.97 L 334.25 88.51 L 337 89.04 L 339.75 89.59 L 342.5 90.18 L 345.25 90.83 L 348 91.51 L 350.75 92.22 L 353.5 92.98 L 356.25 93.76 L 359 94.56 L 361.75 95.38 L 364.5 96.23 L 367.25 97.08 L 370 97.95 L 372.75 98.82 L 375.5 99.69 L 378.25 100.55 L 381 101.42 L 383.75 102.27 L 386.5 103.1 L 389.25 103.92 L 392 104.72" fill="none" stroke="#111111" stroke-width="1.9" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="55" y="242.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="193.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">25</text>
+<text x="55" y="144.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="55" y="95.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">75</text>
+<text x="55" y="46.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="62" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="117" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="172" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="227" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="282" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="337" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="392" y="255" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
+<text x="227" y="274" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Hours</text>
+<text x="18" y="140" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 140)">Value (units)</text>
+<text x="96.5" y="15.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">organic matter</text>
+<text x="235.5" y="15.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">aerobic microbes</text>
+</svg>

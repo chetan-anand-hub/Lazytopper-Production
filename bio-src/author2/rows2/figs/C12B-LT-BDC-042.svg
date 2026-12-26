@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="294" viewBox="0 0 420 294" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Biomass of plots with 1 to 16 species</title>
+<desc>Bar graph of Biomass (g per m²) by Number of plant species sown. Average of ten years: 1 110, 2 170, 4 240, 8 300, 16 330. Usual change in a year: 1 70, 2 60, 4 45, 8 30, 16 20.</desc>
+<rect width="420" height="294" fill="#ffffff"/>
+<line x1="58" y1="242" x2="62" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="193" x2="392" y2="193" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="193" x2="62" y2="193" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="144" x2="392" y2="144" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="144" x2="62" y2="144" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="95" x2="392" y2="95" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="95" x2="62" y2="95" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="46" x2="392" y2="46" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="46" x2="62" y2="46" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="242" x2="406" y2="242" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 242 L 398.7 238.74 L 398.7 245.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="242" x2="62" y2="32" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 32 L 58.74 39.3 L 65.26 39.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="71.24" y="188.1" width="23.76" height="53.9" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="95" y="207.7" width="23.76" height="34.3" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="137.24" y="158.7" width="23.76" height="83.3" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="161" y="212.6" width="23.76" height="29.4" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="203.24" y="124.4" width="23.76" height="117.6" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="227" y="219.95" width="23.76" height="22.05" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="269.24" y="95" width="23.76" height="147" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="293" y="227.3" width="23.76" height="14.7" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="335.24" y="80.3" width="23.76" height="161.7" fill="#5b6572" stroke="#111111" stroke-width="1.3"/>
+<rect x="359" y="232.2" width="23.76" height="9.8" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<rect x="66" y="6" width="12" height="12" fill="#5b6572" stroke="#111111" stroke-width="1.1"/>
+<rect x="222" y="6" width="12" height="12" fill="#e4e7eb" stroke="#111111" stroke-width="1.1"/>
+<text x="55" y="246.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="197.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="55" y="148.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">200</text>
+<text x="55" y="99.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">300</text>
+<text x="55" y="50.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">400</text>
+<text x="227" y="278" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"></text>
+<text x="18" y="144" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 144)">Biomass (g per m²)</text>
+<text x="83.12" y="184.1" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">110</text>
+<text x="106.88" y="203.7" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">70</text>
+<text x="95" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="149.12" y="154.7" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">170</text>
+<text x="172.88" y="208.6" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="161" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="215.12" y="120.4" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">240</text>
+<text x="238.88" y="215.95" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">45</text>
+<text x="227" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="281.12" y="91" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">300</text>
+<text x="304.88" y="223.3" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="293" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="347.12" y="76.3" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">330</text>
+<text x="370.88" y="228.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="359" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">16</text>
+<text x="83" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Average of ten years</text>
+<text x="239" y="16.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Usual change in a year</text>
+<text x="227" y="286" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Number of plant species sown</text>
+</svg>

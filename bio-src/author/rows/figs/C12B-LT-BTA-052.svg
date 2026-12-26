@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="290" viewBox="0 0 420 290" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>White blood cells of a patient</title>
+<desc>Line graph of white blood cells in thousands per cubic millimetre against days. The value is 60 on day 0, falls to 0.1 by day 10, stays near zero to day 22, then rises to 7 by day 50 and stays level.</desc>
+<rect width="420" height="290" fill="#ffffff"/>
+<line x1="58" y1="234" x2="62" y2="234" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="204.57" x2="392" y2="204.57" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="204.57" x2="62" y2="204.57" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="175.14" x2="392" y2="175.14" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="175.14" x2="62" y2="175.14" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="145.71" x2="392" y2="145.71" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="145.71" x2="62" y2="145.71" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="116.29" x2="392" y2="116.29" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="116.29" x2="62" y2="116.29" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="86.86" x2="392" y2="86.86" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="86.86" x2="62" y2="86.86" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="57.43" x2="392" y2="57.43" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="57.43" x2="62" y2="57.43" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="28" x2="392" y2="28" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="28" x2="62" y2="28" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="234" x2="62" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="117" y1="234" x2="117" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="172" y1="234" x2="172" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="227" y1="234" x2="227" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="282" y1="234" x2="282" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="337" y1="234" x2="337" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="234" x2="392" y2="238" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="234" x2="406" y2="234" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 234 L 398.7 230.74 L 398.7 237.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="234" x2="62" y2="14" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 14 L 58.74 21.3 L 65.26 21.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 57.43 L 64.75 71.31 L 67.5 85.36 L 70.25 99.42 L 73 113.3 L 75.75 126.83 L 78.5 139.83 L 81.25 153.23 L 84 167.38 L 86.75 181.23 L 89.5 193.72 L 92.25 203.82 L 95 210.46 L 97.75 214.93 L 100.5 219.13 L 103.25 222.98 L 106 226.35 L 108.75 229.16 L 111.5 231.29 L 114.25 232.64 L 117 233.12 L 119.75 233.12 L 122.5 233.12 L 125.25 233.12 L 128 233.12 L 130.75 233.12 L 133.5 233.12 L 136.25 233.12 L 139 233.12 L 141.75 233.12 L 144.5 233.12 L 147.25 233.12 L 150 233.12 L 152.75 233.12 L 155.5 233.12 L 158.25 233.12 L 161 233.12 L 163.75 233.12 L 166.5 233.12 L 169.25 233.12 L 172 233.12 L 174.75 233.12 L 177.5 233.12 L 180.25 233.12 L 183 233.12 L 185.75 233.07 L 188.5 232.94 L 191.25 232.74 L 194 232.47 L 196.75 232.14 L 199.5 231.76 L 202.25 231.33 L 205 230.88 L 207.75 230.39 L 210.5 229.89 L 213.25 229.37 L 216 228.86 L 218.75 228.35 L 221.5 227.85 L 224.25 227.38 L 227 226.94 L 229.75 226.5 L 232.5 226.04 L 235.25 225.55 L 238 225.05 L 240.75 224.54 L 243.5 224.02 L 246.25 223.49 L 249 222.95 L 251.75 222.42 L 254.5 221.88 L 257.25 221.36 L 260 220.85 L 262.75 220.35 L 265.5 219.86 L 268.25 219.4 L 271 218.96 L 273.75 218.55 L 276.5 218.17 L 279.25 217.83 L 282 217.52 L 284.75 217.23 L 287.5 216.94 L 290.25 216.65 L 293 216.36 L 295.75 216.07 L 298.5 215.79 L 301.25 215.51 L 304 215.24 L 306.75 214.99 L 309.5 214.74 L 312.25 214.51 L 315 214.3 L 317.75 214.1 L 320.5 213.93 L 323.25 213.78 L 326 213.65 L 328.75 213.54 L 331.5 213.46 L 334.25 213.42 L 337 213.4 L 339.75 213.4 L 342.5 213.4 L 345.25 213.4 L 348 213.4 L 350.75 213.4 L 353.5 213.4 L 356.25 213.4 L 359 213.4 L 361.75 213.4 L 364.5 213.4 L 367.25 213.4 L 370 213.4 L 372.75 213.4 L 375.5 213.4 L 378.25 213.4 L 381 213.4 L 383.75 213.4 L 386.5 213.4 L 389.25 213.4 L 392 213.4" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="128" y1="116.29" x2="128" y2="225.17" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 128 225.17 L 131.26 217.87 L 124.74 217.87 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="55" y="238.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="209.07" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="55" y="179.64" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="150.21" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="55" y="120.79" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="91.36" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="55" y="61.93" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="55" y="32.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">70</text>
+<text x="62" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="117" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="172" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="227" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="282" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="337" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="392" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="227" y="270" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Days</text>
+<text x="18" y="131" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 131)">White blood cells (thousand per mm³)</text>
+<text x="76.7" y="43.77" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">strong drugs given</text>
+<text x="135" y="120.29" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">marrow of a healthy</text>
+<text x="135" y="134.29" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">brother given</text>
+</svg>

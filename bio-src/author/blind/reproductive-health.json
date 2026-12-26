@@ -1,0 +1,548 @@
+[
+ {
+  "id": "C12B-LT-RHL-001",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The table shows two properties of four sexually transmitted infections.\nInfection | Completely cured if treated early | Also spreads through shared needles and blood\nP | yes | no\nQ | no | yes\nR | no | no\nS | yes | yes\nWhich of them could be hepatitis-B?",
+  "options": [
+   "P",
+   "Q",
+   "R",
+   "S"
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-002",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The wives of 100 men who were being treated for gonorrhoea were tested, whether they had a complaint or not.\nWives tested | Found infected | Infected and with a complaint\n100 | 58 | 14\n(The data are imaginary.) If only the wives with a complaint had been called for a test, about what part of the infected women would have been missed?",
+  "options": [
+   "About 76 per cent",
+   "About 44 per cent",
+   "About 24 per cent",
+   "About 14 per cent"
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-003",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A woman takes the first pill of a pack of 21 contraceptive pills on 3 June and follows the usual schedule. On which date should she take the first pill of the next pack?",
+  "options": [
+   "24 June",
+   "26 June",
+   "1 July",
+   "3 July"
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-004",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the level of LH in two women during one cycle. One of them takes a combined pill of progestogen and estrogen every day. (The data are imaginary.) Which conclusion is correct?",
+  "options": [
+   "Q takes the pill and does not ovulate.",
+   "P takes the pill and does not ovulate.",
+   "Q takes the pill and ovulates on day 14.",
+   "P takes the pill and ovulates on day 14."
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-004.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-005",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The semen of a man was tested before a vasectomy and four months after it.\nTest | Volume (mL) | Sperms (million)\nBefore | 3.1 | 220\nAfter | 3.0 | 0\n(The data are imaginary.) Why has the volume hardly changed?",
+  "options": [
+   "The testes stop making sperms after the operation.",
+   "Fluid from the testes finds another way out.",
+   "The epididymis now makes much more fluid.",
+   "Nearly all of the fluid comes from other glands."
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-006",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Equal samples of semen were kept in three dishes: with nothing added, with a piece of plastic thread, and with a copper wire of the same size. The graph shows the sperms that still swim. (The data are imaginary.) What does the experiment show about CuT, a copper-releasing IUD?",
+  "options": [
+   "Its copper stops ovulation.",
+   "Its copper makes sperms stop swimming.",
+   "Its plastic makes sperms stop swimming.",
+   "Its copper closes the cervix to sperms."
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-006.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-007",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Four contraceptive methods are compared in the table.\nMethod | Needs a doctor or nurse | Can be undone easily | Releases a hormone | Protects from STIs\nP | no | yes | no | yes\nQ | yes | yes | no | no\nR | yes | yes | yes | no\nS | yes | no | no | no\nWhich of them is CuT?",
+  "options": [
+   "P",
+   "R",
+   "S",
+   "Q"
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-008",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A mother has a baby of eight months, who now takes solid food and is breast-fed only at night. She has had no menstruation since the birth and believes that she cannot conceive. What should she be told?",
+  "options": [
+   "She can conceive even before menstruation returns.",
+   "She is safe as long as she has no menstruation.",
+   "She is safe until the baby is one year old.",
+   "She can conceive only after she stops all feeding."
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-009",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A couple had unprotected intercourse on Friday at 10 p.m. The clinic opens again only on Monday at 9 a.m. Can the emergency pills used by the clinic still be expected to work then?",
+  "options": [
+   "No, because more than 72 hours will have passed",
+   "No, because they must be taken within 24 hours",
+   "Yes, because about 59 hours will have passed",
+   "Yes, because they work at any time of the cycle"
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-010",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the births and deaths per 1000 people in a country at six censuses. (The data are imaginary.) People neither come into the country nor leave it. At which of these censuses was the population growing at the highest rate?",
+  "options": [
+   "Census 1",
+   "Census 2",
+   "Census 3",
+   "Census 5"
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-010.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-011",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In each of these cases the pregnancy brings a risk of grave injury to the health of the woman.\nCase | Weeks of pregnancy | Termination advised by\nP | 10 | one registered medical practitioner\nQ | 16 | one registered medical practitioner\nR | 9 | an experienced person who is not registered\nS | 27 | two registered medical practitioners\nWhich case agrees with the MTP (Amendment) Act, 2017, as it is given in the NCERT textbook?",
+  "options": [
+   "Q",
+   "S",
+   "R",
+   "P"
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-012",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "For a test for sickle-cell anaemia, cells of the foetus are taken from the amniotic fluid. These are mostly skin cells, while the disease affects red blood cells. Why does the test still work?",
+  "options": [
+   "Skin cells of a foetus change into red blood cells.",
+   "All cells of the foetus carry the same genes.",
+   "Skin cells of a foetus make haemoglobin.",
+   "The fluid contains the mother's red blood cells."
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-013",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A DNA test tells the two alleles of the haemoglobin gene apart: the normal allele gives a band of 1.15 kb and the sickle-cell allele a band of 1.35 kb. The figure shows the result for a couple and for cells from the amniotic fluid. (The data are imaginary.) The foetus",
+  "options": [
+   "will have the disease.",
+   "will be a healthy carrier.",
+   "has only normal alleles.",
+   "cannot be the child of this couple."
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-013.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-014",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Both oviducts of a woman have been removed because of a disease. Her uterus is healthy. An embryo formed by IVF from her ovum and her husband's sperm has four blastomeres. What should be done?",
+  "options": [
+   "Put it into the ovary at this stage",
+   "Put it into the oviduct at this stage",
+   "Put it into the vagina at the 8-celled stage",
+   "Put it into the uterus after the 8-celled stage"
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-015",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The table describes four women who cannot conceive. Their husbands have normal sperms.\nWoman | Ova formed | Oviducts | Uterus\nP | yes | blocked | healthy\nQ | no | open | healthy\nR | no | blocked | healthy\nS | no | open | removed\nFor whom is the transfer of a donor's ovum into the oviduct (GIFT) suitable?",
+  "options": [
+   "P",
+   "Q",
+   "R",
+   "S"
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-016",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In 200 couples without children the cause was looked for in both partners. The graph shows the result. (The data are imaginary.) In what percentage of the couples was a cause found in the man, alone or together with one in the woman?",
+  "options": [
+   "22%",
+   "35%",
+   "57%",
+   "79%"
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-016.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-017",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows how many pregnancies occur in a year among 100 couples who use a method. (The data are imaginary.) A couple with one child wants the second child after four years. They want a method that hardly ever fails until then. Which of the four is best for them?",
+  "options": [
+   "Condom",
+   "Tubectomy",
+   "Periodic abstinence",
+   "CuT"
+  ],
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-017.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-018",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The mucus in the cervix of a woman kills sperms. She ovulates normally and her oviducts are open. The semen of her husband is normal. Which is the simplest technique that can help them?",
+  "options": [
+   "Putting his sperms into her uterus",
+   "Putting a donor's ovum into her oviduct",
+   "Putting a sperm into an ovum in a dish",
+   "Putting an embryo into her uterus"
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-019",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): After a vasectomy the voice, the beard and the muscles of a man do not change.\nReason (R): Androgens pass from the Leydig cells into the blood and not through the vas deferens.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-020",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Three groups of women, whose husbands have HIV, were followed for a year.\nMethod used | Pregnancies per 100 women | New HIV infections per 100 women\nnone | 82 | 9\nCuT | 1 | 9\ncondom | 12 | 1\n(The data are imaginary.)\nAssertion (A): CuT prevents pregnancy very well but gives no protection from HIV.\nReason (R): The copper ions released by CuT lower the fertilising capacity of sperms.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-021",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "A clinic compared the success of IVF in two groups of women of the same age.\nOviducts of the woman | Births per 100 embryo transfers into the uterus\nboth open | 38\nboth blocked | 39\n(The data are imaginary.)\nAssertion (A): IVF with transfer into the uterus does not depend on open oviducts.\nReason (R): In IVF the ovum is fertilised by the sperm in the ampulla of the oviduct.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-022",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "The register of a clinic in India lists three requests for amniocentesis.\nRequest | Reason given\n1 | an earlier child has Down's syndrome\n2 | both parents carry the allele for sickle-cell anaemia\n3 | the parents have two daughters and want to know the sex of the foetus\nAssertion (A): The clinic must refuse all three requests by law.\nReason (R): In India there is a statutory ban on amniocentesis for determining the sex of the foetus.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-RHL-023",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A district started free testing for STIs.\nYear | Persons tested | Persons found infected\n1 | 500 | 60\n5 | 3000 | 150\n(The data are imaginary.)\n(a) A newspaper writes: 'STIs in the district have more than doubled.' Is this conclusion right? Support your answer with a calculation. (1)\n(b) Why should women be invited for the test even if they have no complaint? (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-024",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Students of Classes IX to XII answered the same test before and after a programme on reproductive health. The graph shows the correct answers. (The data are imaginary.)\n(a) On which topic did the students gain most, and on which topic is another session needed most? Give the values. (1)\n(b) Why is weak knowledge on this last topic a danger to their health? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-024.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-025",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A couple uses periodic abstinence and avoids intercourse from day 10 to day 17 of each cycle. The wife's cycles are 35 days long. She ovulates 14 days before the next menstruation begins.\n(a) Are they protected from a pregnancy in this way? Explain. (1)\n(b) Suggest one other method without hormones that suits a couple who may want a child later. How does it work? (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-026",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The thickness of the endometrium was measured on day 21 in women without a device and in women who use device P or device Q. One device is CuT, the other is LNG-20. (The data are imaginary.)\n(a) Which device is LNG-20? Give a reason from the graph. (1)\n(b) The endometrium with the other device is normal. How does this device prevent a pregnancy? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-026.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-027",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A woman takes a daily contraceptive pill. In the middle of a pack she forgets it for five days in a row.\n(a) Explain how this can lead to a pregnancy. (1)\n(b) She tells the doctor that she often forgets medicines. Suggest two methods in which there is no pill to remember and which can be stopped when she wants a child. (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-028",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The graph shows how often complications follow a medical termination of pregnancy done in good hospitals. (The data are imaginary.)\n(a) Up to which week is the risk low? What advice follows for a woman who has a legal reason for a termination? (1)\n(b) As given in the NCERT textbook, whose opinion is needed in week 10, and whose in week 16? Use the graph to justify the difference. (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-028.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-029",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A report on a pregnancy says: 'Fluid taken from around the foetus. Cells examined: 30. Chromosomes in each cell: 47, with three copies of chromosome 21. Sex of the foetus: not to be asked for or told.'\n(a) Name the procedure and the disorder found. (1)\n(b) The laboratory has seen all the chromosomes, so it could have told the sex. Why does it not do so? (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-030",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The semen of a man has a normal number of sperms, but none of them can move, because their tails are defective. Their nuclei are normal. His wife is healthy.\n(a) Will it help to put his semen directly into her uterus (IUI)? Explain. (1)\n(b) Which technique can give this couple a child of their own? Why does the defect not matter here? (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-031",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The graph shows the success of IVF at different ages of the woman, with her own ova and with ova of donors aged about 25. (The data are imaginary.)\n(a) Compare the success of women of 44 with their own ova and with donated ova. (1)\n(b) Is it the uterus or the ovum that limits the success of older women? Explain with the graph. (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-031.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-032",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Three persons come to a clinic.\nP: a newborn baby with hepatitis-B, though it has not been given any injection or blood.\nQ: a young man with hepatitis-B, who has shared needles with others.\nR: a woman who cannot conceive. Two years ago she had itching and a discharge, which she told nobody about; her oviducts are now closed by scars.\n(a) How did P and Q get the infection? (1)\n(b) Explain how R's early symptoms and her present problem are connected. Why may she have told nobody? (1)\n(c) Suppose that R had an infection such as gonorrhoea. Which of the three could have been cured completely by early treatment? Give a reason. (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-033",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The table shows a town in two different years. Nobody moves in or out.\n | Year 1 | Year 20\nPopulation | 50,000 | 70,000\nBirths in the year | 1500 | 1750\nDeaths in the year | 700 | 420\nPeople of 15 to 45 years | 19,000 | 33,000\n(The data are imaginary.)\n(a) Calculate the growth rate per 1000 people for both years. (1)\n(b) Births per 1000 people fell from 30 to 25. Why did the growth rate rise all the same? (1)\n(c) Use the last line of the table to explain why the number of births will stay high for many years even if each couple has fewer children. (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-034",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The graph shows the methods used by 1000 couples in a district. (The data are imaginary.)\n(a) What percentage of the couples chose a surgical method? How were the operations shared between men and women? (1)\n(b) Compare the two operations by the place of the cut. Which one is the smaller operation? (1)\n(c) Many men refuse vasectomy as they fear that it 'makes a man weak'. Answer this with biological reasons. (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-034.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-035",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The figure shows six steps, 1 to 6, on the way to a pregnancy.\n(a) One kind of contraceptive acts at step 1, at step 4 and at step 6. Name one contraceptive of this kind and state how it acts at step 4. (1)\n(b) Name the surgical method that acts at step 2 and the one that acts at step 3. Why does neither of them stop ovulation or the formation of sperms? (1)\n(c) A woman wants to block only step 4, without a doctor and without hormones. Suggest a method. Which method acts mainly at step 5? (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-035.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-036",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The graph shows the progestogen in the blood of a woman after one contraceptive injection (P) and of a woman with an implant under the skin (Q). (The data are imaginary.)\n(a) By which week must the woman with method P get the next injection? What can happen in the ovary if she comes in week 16? (1)\n(b) What advantage of the implant can be seen in the graph? (1)\n(c) After three weeks each of the two women wishes that she had not chosen the method, as she wants a child soon. For which of them can the action be ended quickly? Explain. (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-036.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-037",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The table shows terminations of pregnancy in a district in one year.\nPlace | Terminations | Women with serious complications\nGovernment hospital | 400 | 4\nUntrained persons | 80 | 20\n(The data are imaginary.)\n(a) Compare the risk at the two places by calculation. (1)\n(b) Suggest two steps by which the health department can bring down the second number. (1)\n(c) A woman is 14 weeks pregnant, and the pregnancy brings a risk of grave injury to her health. What does the law, as given in the NCERT textbook, require? Name one more ground on which it allows a termination. (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-038",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The graph shows the number of girls born for every 1000 boys in a district. Without interference about 950 girls are born for 1000 boys. (The data are imaginary.)\n(a) What do the values of years 1 to 5 suggest? Name the test that is misused for this purpose. (1)\n(b) What evidence does the graph give that checks on clinics are useful? (1)\n(c) 'Then the test should be banned for every purpose.' Do you agree? Give a reason. (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-038.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-039",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Three embryos have been formed by IVF for three women.\nEmbryo | Blastomeres today | Oviducts of the woman | Uterus of the woman\nP | 6 | open | healthy\nQ | 16 | open | healthy\nR | 6 | blocked | healthy\nFor each embryo, decide whether it can be transferred today, into which organ, and name the technique. Give the reason for R. (3)"
+ },
+ {
+  "id": "C12B-LT-RHL-040",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Report of a couple without children: Husband: 14 million sperms in one ejaculate (usual 200 to 300 million), 68% of normal shape, 52% swim vigorously. Wife: ovulates regularly, oviducts open, uterus healthy. (The data are imaginary.)\n(a) What is the only fault? (1)\n(b) Suggest a technique in which fertilisation still takes place in the wife's body. How does it raise the chance of success? (1)\n(c) This technique fails three times. Suggest the next one, and explain why it needs so few sperms. (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-041A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA health worker shows this table to three women.\nMethod | Pregnancies per 100 couples in a year | Works for | Protects from STIs\nCondom | 12 | one use | yes\nDaily pill | 6 | one day | no\nCuT | 1 | several years | no\nTubectomy | 0.4 | the rest of life | no\n(The data are imaginary.) Rani, 23, has a baby and wants a second child after three or four years. Sita, 38, has three children and wants no more. Tara's husband has an STI and is being treated.\n(a) Which method suits Rani best? Give two reasons from the table. (1)\n(b) What should Tara and her husband use till he is cured? Explain. (1)\n(c) Which method would you suggest to Sita, and why is it not advised to Rani? What could Sita's husband do instead? (2)"
+ },
+ {
+  "id": "C12B-LT-RHL-041B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA health worker shows this table to three women.\nMethod | Pregnancies per 100 couples in a year | Works for | Protects from STIs\nCondom | 12 | one use | yes\nDaily pill | 6 | one day | no\nCuT | 1 | several years | no\nTubectomy | 0.4 | the rest of life | no\n(The data are imaginary.) Rani, 23, has a baby and wants a second child after three or four years. Sita, 38, has three children and wants no more. Tara's husband has an STI and is being treated.\n(a) Which method suits Rani best? Give two reasons from the table. (1)\n(b) What should Tara and her husband use till he is cured? Explain. (1)\n(c) Rani asks about the daily pill. How does it prevent a pregnancy (two points)? The pill itself is very effective, yet 6 of 100 couples had a pregnancy. Suggest a reason. (2)"
+ },
+ {
+  "id": "C12B-LT-RHL-042A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA man of 40 with three children had a vasectomy. His semen was tested every two weeks. The graph shows the sperms in it, compared with the number before the operation. (The data are imaginary.) Cells that die inside the body are taken in and digested by phagocytes.\n(a) Sperms can no longer pass the cut. Where did the sperms found in weeks 2 to 10 come from? (1)\n(b) What advice must the doctor give the couple for the first three months? Use the graph. (1)\n(c) His testes go on forming sperms. What happens to these sperms? What change do you expect in his LH and androgens after the operation? Explain. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-042A.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-042B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA man of 40 with three children had a vasectomy. His semen was tested every two weeks. The graph shows the sperms in it, compared with the number before the operation. (The data are imaginary.) Cells that die inside the body are taken in and digested by phagocytes.\n(a) Sperms can no longer pass the cut. Where did the sperms found in weeks 2 to 10 come from? (1)\n(b) What advice must the doctor give the couple for the first three months? Use the graph. (1)\n(c) Some years later the man wants to have a child again. Why was he told to think well before the operation? How could a clinic help him if the cut ducts cannot be joined successfully? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-042B.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-043A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThree groups of female rabbits were studied. Group 1 had no device in the uterus, group 2 a plastic loop, and group 3 a plastic loop wound with copper wire. Some hours after mating, the uterus was examined.\nGroup | Phagocytes (units) | Sperms that still swim\n1 | 5 | 60%\n2 | 42 | 27%\n3 | 45 | 3%\n(The data are imaginary.)\n(a) How does the plastic loop alone reduce the number of swimming sperms? Use the table. (1)\n(b) What is the additional effect of the copper? How can you be sure that it is not due to more phagocytes? (1)\n(c) Give one human device of the type used in group 2 and one of the type used in group 3. Why are such devices good for a woman who wants to delay her next pregnancy? Against what do they not protect her? (2)"
+ },
+ {
+  "id": "C12B-LT-RHL-043B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThree groups of female rabbits were studied. Group 1 had no device in the uterus, group 2 a plastic loop, and group 3 a plastic loop wound with copper wire. Some hours after mating, the uterus was examined.\nGroup | Phagocytes (units) | Sperms that still swim\n1 | 5 | 60%\n2 | 42 | 27%\n3 | 45 | 3%\n(The data are imaginary.)\n(a) How does the plastic loop alone reduce the number of swimming sperms? Use the table. (1)\n(b) What is the additional effect of the copper? How can you be sure that it is not due to more phagocytes? (1)\n(c) A third type of IUD releases a hormone. Name one. It has two more effects that are not seen in this table. What are they, and which later step of reproduction is stopped by one of them even if an ovum has been fertilised? (2)"
+ },
+ {
+  "id": "C12B-LT-RHL-044A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe graph shows the new cases of STIs in a city, by age. (The data are imaginary.) The clinics also noted that men came to a doctor on average 9 days after they had been infected, but women only after 70 days.\n(a) Which age group should a programme reach first? Why is it better to begin a little before this age? (1)\n(b) Give one biological and one social reason why women come so late. (1)\n(c) What can happen in the body of a woman if the infection is not treated for long (two points)? How does the delay also harm other people? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-044A.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-044B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe graph shows the new cases of STIs in a city, by age. (The data are imaginary.) The clinics also noted that men came to a doctor on average 9 days after they had been infected, but women only after 70 days.\n(a) Which age group should a programme reach first? Why is it better to begin a little before this age? (1)\n(b) Give one biological and one social reason why women come so late. (1)\n(c) A student of 19 writes to the clinic: 'I took the medicine for my infection for three days and I feel well. May I stop it? And must my partner know?' Answer both questions with reasons. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-044B.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-045A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nCountries P and Q have the same number of people today, and nobody moves in or out. The graph shows how their people are shared among three age groups. (The data are imaginary.)\n(a) In which country will the population grow faster in the next 20 years? Give a reason from the graph. (1)\n(b) From today, couples in country P have only two children each. Why will the population of P still go on rising for many years? (1)\n(c) The government of P wants to slow down the growth without force. Suggest four steps. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-045A.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-045B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nCountries P and Q have the same number of people today, and nobody moves in or out. The graph shows how their people are shared among three age groups. (The data are imaginary.)\n(a) In which country will the population grow faster in the next 20 years? Give a reason from the graph. (1)\n(b) From today, couples in country P have only two children each. Why will the population of P still go on rising for many years? (1)\n(c) Fifty years ago P had as many births per 1000 people as in later years, but its population hardly grew. Then MMR and IMR fell quickly. Write these two terms in full and explain their effect on the growth. A minister says: 'Then health care is to blame.' What is the right answer to him? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-045B.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-046A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn a district, health workers visited couples and offered free contraceptives and advice from year 2 on. The graph shows the couples who used a contraceptive and the women who had to be admitted to hospital after unsafe terminations of pregnancy. (The data are imaginary.)\n(a) Describe the change of the two values from year 2 to year 7. (1)\n(b) Explain how the first change can bring about the second. (1)\n(c) Why are terminations by untrained persons unsafe? A woman who is 8 weeks pregnant has a legal ground for a termination. What must she have according to the Act as given in the NCERT textbook, and why should she not wait for another month and a half? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-046A.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-046B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn a district, health workers visited couples and offered free contraceptives and advice from year 2 on. The graph shows the couples who used a contraceptive and the women who had to be admitted to hospital after unsafe terminations of pregnancy. (The data are imaginary.)\n(a) Describe the change of the two values from year 2 to year 7. (1)\n(b) Explain how the first change can bring about the second. (1)\n(c) If every couple used a contraceptive, would there be no need for legal and safe MTP at all? Give two reasons for your answer. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-046B.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-047A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe first child of a healthy couple has sickle-cell anaemia, an autosomal recessive disorder. In each of the next two pregnancies the couple asked for a test of the foetus. The normal allele and the sickle-cell allele of the haemoglobin gene give DNA bands of different length. The figure shows the results. (The data are imaginary.)\n(a) Which band, 1.35 kb or 1.15 kb, belongs to the sickle-cell allele? How do you know? (1)\n(b) Will foetus 1 be ill? Will foetus 2 be ill? Give the reason. (1)\n(c) How do doctors get cells of a foetus for such a test? Before each pregnancy, what was the chance that the child would be ill? Show how you found it. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-047A.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-047B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe first child of a healthy couple has sickle-cell anaemia, an autosomal recessive disorder. In each of the next two pregnancies the couple asked for a test of the foetus. The normal allele and the sickle-cell allele of the haemoglobin gene give DNA bands of different length. The figure shows the results. (The data are imaginary.)\n(a) Which band, 1.35 kb or 1.15 kb, belongs to the sickle-cell allele? How do you know? (1)\n(b) Will foetus 1 be ill? Will foetus 2 be ill? Give the reason. (1)\n(c) A relative asks the laboratory to tell also whether foetus 2 is a boy or a girl. What must the laboratory answer, and why? The couple's use of the test is allowed. What is the difference between the two uses? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-047B.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-048A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nBoth oviducts of Meena are closed. At a clinic she was given hormones, and ova were taken from her ovaries. They were mixed with the sperms of her husband in a dish. The graph shows how many were left at each step. (The data are imaginary.)\n(a) What percentage of the ova was fertilised? Where did fertilisation take place? (1)\n(b) In a normal cycle one ovum matures. Which hormone was most likely given to get 12, and on what does it act? (1)\n(c) The embryo was put into the uterus, not into an oviduct. Give the name of this kind of transfer. Another woman at the clinic has open oviducts, and her embryo has six blastomeres. Where can her embryo be put, and what is that technique called? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-048A.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-048B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nBoth oviducts of Meena are closed. At a clinic she was given hormones, and ova were taken from her ovaries. They were mixed with the sperms of her husband in a dish. The graph shows how many were left at each step. (The data are imaginary.)\n(a) What percentage of the ova was fertilised? Where did fertilisation take place? (1)\n(b) In a normal cycle one ovum matures. Which hormone was most likely given to get 12, and on what does it act? (1)\n(c) There were four blastocysts, but only one was put into the uterus. Give one reason for this. The dish must imitate the conditions in the body. Name two such conditions. Why does the technique help so few of the couples who need it in our country? (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-048B.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-049A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn intra-uterine insemination (IUI) prepared semen is put into the uterus. The graph shows how the success depends on the number of swimming sperms. (The data are imaginary.) Only a few hundred of the sperms put into the uterus reach the ampulla.\n(a) What does the graph show up to 20 million, and what beyond 20 million? (1)\n(b) From the semen of Arun only 2 million swimming sperms can be prepared. What success can be expected with IUI? (1)\n(c) Which technique would you suggest to Arun and his wife, whose reports are normal? Write its steps in the right order, up to the transfer. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-049A.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-049B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn intra-uterine insemination (IUI) prepared semen is put into the uterus. The graph shows how the success depends on the number of swimming sperms. (The data are imaginary.) Only a few hundred of the sperms put into the uterus reach the ampulla.\n(a) What does the graph show up to 20 million, and what beyond 20 million? (1)\n(b) From the semen of Arun only 2 million swimming sperms can be prepared. What success can be expected with IUI? (1)\n(c) The semen of another man has no sperms at all, and his testes do not form any. His wife is healthy. Suggest two different ways in which this couple can become parents. State for each whether the child is genetically related to the wife. (2)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-049B.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-050",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Three new contraceptives for women were tested for a year.\nFeature | X | Y | Z\nHow it is used | injection by a nurse every three months | soft ring that the user puts in herself once a month | cream before each intercourse\nPregnancies per 100 women | 0.3 | 2 | 18\nSide effects | irregular bleeding in 30% | almost none | none\nFertility after stopping | returns after 10 to 18 months | returns in the next cycle | not affected\n(The data are imaginary.)\n(a) Judge the three by four features of an ideal contraceptive. Which one comes nearest to the ideal? (2)\n(b) Name one woman's situation in which X would still be a good choice. (1)\n(c) None of the three protects from STIs. What follows for a woman who is not sure about her partner's health? (1)\n(d) 1500 women in a town use Y. How many pregnancies must be expected in a year? What should the health centre have ready? (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-051",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "The graph shows the births and deaths in a State in three periods. Nobody moves in or out. (The data are imaginary.)\n(a) Calculate the growth rate per 1000 people in each period. (1½)\n(b) What changed most between periods 1 and 2? Give two probable causes. (1½)\n(c) In period 3 the State has 8 crore people. By how many will the population grow in one year? (1)\n(d) The births per 1000 in period 3 are half of those in period 1, yet the population grows faster than in period 1. Explain. (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-051.svg"
+ },
+ {
+  "id": "C12B-LT-RHL-052",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A clinic wants a chart that leads from the test reports of a couple to a suitable technique.\n(a) Draw a labelled flow chart that begins with 'Reports of the couple' and leads to these four: IUI, GIFT, IVF with embryo transfer, and ICSI. Write at each arrow the condition for taking it. (3)\n(b) Use your chart for this couple: after an illness the wife's ovaries form no ova, but her oviducts are open and her uterus is healthy; the husband's semen is normal. (1)\n(c) Why should 'adoption' also be a part of the chart, for all couples? (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-053",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Five young people have put questions into the letter box of a health club. Write what a counsellor should answer to each, with one biological or legal reason. (5)\n(i) 'I have no pain and no discharge, so I cannot have an STI, can I?'\n(ii) 'I am 16. My menstruation is three weeks late during my board examinations. Must I be pregnant?' (She has never had intercourse.)\n(iii) 'My sister has had no child for four years. The family says that it is her fault.'\n(iv) 'My cousin is 17. Her parents have fixed her marriage for next month.'\n(v) 'Some parents say that lessons on reproduction only spoil the students.'"
+ },
+ {
+  "id": "C12B-LT-RHL-054",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "In a trial 40 healthy women took a pill of progestogen and estrogen for 21 days, and 40 others took a tablet without a hormone. All had agreed to the trial.\nMeasured | Without hormone | With hormones\nHighest LH in the cycle (units) | 60 | 7\nWomen who ovulated | 39 | 1\nSperms that pass through the mucus of the cervix | 70% | 8%\nEndometrium on day 21 (mm) | 11 | 4\n(The data are imaginary.)\n(a) Explain the second line of the table with the help of the first. (1)\n(b) One woman ovulated in spite of the pill. Why is a pregnancy still unlikely in her case? Give two reasons with data. (2)\n(c) After the 21 days there was bleeding in the women who had taken the hormones. Explain. (1)\n(d) Why can these women conceive again soon after they give up the pill? (1)"
+ },
+ {
+  "id": "C12B-LT-RHL-055",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "X, a pregnant woman, feels well, but in a blood test she is found to have hepatitis-B. The figure shows six people who had to do with her in the last months.\n(a) Which of the six may have been infected by X? State for each of them how the virus could have reached them. (2)\n(b) Which two need not worry? Give the reason. (1)\n(c) X says: 'I feel well, so I need no doctor, and if I fall ill, medicines will cure me completely.' What is wrong with this? (1)\n(d) Suggest two steps that will stop the virus from reaching more people. (1)",
+  "figure": "/home/claude/bio-src/author/blind/figs2/C12B-LT-RHL-055.svg"
+ }
+]

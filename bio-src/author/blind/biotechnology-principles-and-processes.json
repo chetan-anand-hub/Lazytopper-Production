@@ -1,0 +1,588 @@
+[
+ {
+  "id": "C12B-LT-BPP-001",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A linear DNA molecule is 10 kb long. Restriction enzyme E cuts it at 2 kb and at 5 kb from the left end. Which lane of the gel in the figure shows the DNA after complete digestion? (The data are imaginary.)",
+  "options": [
+   "Lane P",
+   "Lane Q",
+   "Lane R",
+   "Lane S"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-001.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-002",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Enzyme E cuts a circular plasmid completely into 3 fragments. In another tube the same plasmid is first opened at one other place by enzyme H, and then cut completely with E. How many fragments will be formed in the second tube?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "6"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-003",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The table shows where four restriction enzymes cut (↓) in their recognition sequences.\nEnzyme | Sequence (5′ to 3′)\nP | G↓GATCC\nQ | A↓GATCT\nR | G↓AATTC\nS | A↓AGCTT\nA gene cut out with one enzyme can be joined to a vector cut with a different enzyme only if their sticky ends are complementary. Which two enzymes can be used in this way?",
+  "options": [
+   "P and Q",
+   "P and R",
+   "Q and S",
+   "R and S"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-004",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "One strand of a DNA molecule reads 5′-ATCCGTTAACGTCA-3′. Which six bases in it can be the recognition sequence of a restriction endonuclease?",
+  "options": [
+   "CCGTTA",
+   "GTTAAC",
+   "TTAACG",
+   "AACGTC"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-005",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In a DNA with the four bases in equal numbers and random order, a given sequence of six bases is expected once in 4⁶ = 4096 base pairs. About how many times will an enzyme with a six-base recognition sequence cut a bacterial plasmid of 41,000 base pairs of this kind?",
+  "options": [
+   "1",
+   "10",
+   "41",
+   "100"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-006",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A strain of bacteria has a restriction enzyme and a second enzyme that adds methyl groups to DNA. DNA from three sources is mixed with the restriction enzyme.\nDNA | Methyl groups | Cut by the enzyme\nof an invading phage | no | yes\nof the strain itself | yes | no\nof the strain, methyl groups removed | no | yes\nWhat will happen in a mutant of this strain that has the restriction enzyme but cannot add methyl groups?",
+  "options": [
+   "It will be killed by phages more easily than before.",
+   "It will cut the phage DNA, but not its own DNA.",
+   "It will stop making its restriction enzyme.",
+   "It will cut its own DNA and will probably die."
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-007",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A student loads DNA fragments in the wells near one end of a gel. By mistake she joins the anode to the end near the wells and the cathode to the far end. She runs the gel for the usual time and stains it correctly. What will she find?",
+  "options": [
+   "The usual bands, but the largest fragments moved farthest",
+   "The usual bands in the usual places of the gel",
+   "No bands, as the DNA ran out at the end near the wells",
+   "No bands, as ethidium bromide cannot stain this DNA"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-008",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph was made with DNA fragments of known size run on an agarose gel. (The data are imaginary.) A PCR product run on the same gel moved 4.0 cm. Its size is about",
+  "options": [
+   "1.2 kb",
+   "2.0 kb",
+   "3.5 kb",
+   "4.0 kb"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-008.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-009",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A 6 kb linear DNA with a single site for a restriction enzyme was mixed with the enzyme. Samples were run on a gel after different times, as shown in the figure. (The data are imaginary.) The three bands seen at 5 minutes mean that",
+  "options": [
+   "some of the DNA has not been cut yet.",
+   "the enzyme has cut each molecule twice.",
+   "the DNA had two sites for the enzyme.",
+   "the fragments have joined together again."
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-009.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-010",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A gene cut out with EcoRI has to be cloned in E. coli to get as many copies of it as possible. (The data are imaginary.)\nVector | Copies per cell | Antibiotic resistance gene | Sites for EcoRI\nP | 200 | present | 4\nQ | 150 | absent | 1\nR | 100 | present | 1\nS | 2 | present | 1\nWhich vector should be chosen?",
+  "options": [
+   "Vector P",
+   "Vector Q",
+   "Vector R",
+   "Vector S"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-011",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A plasmid has genes for resistance to ampicillin and to tetracycline. A foreign gene is inserted within the ampicillin resistance gene, and E. coli cells are transformed. Four colonies are then tested (+ grows, – does not grow). (The data are imaginary.)\nColony | On plain medium | With ampicillin | With tetracycline\n1 | + | + | +\n2 | + | – | +\n3 | + | – | –\n4 | + | + | –\nWhich colony has the recombinant plasmid?",
+  "options": [
+   "Colony 1",
+   "Colony 2",
+   "Colony 3",
+   "Colony 4"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-012",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A foreign gene is inserted within the tetracycline resistance gene of a plasmid that also has an ampicillin resistance gene. Colonies that grew on ampicillin were transferred to the same positions on a plate with tetracycline. Which colonies in the figure have the recombinant plasmid? (The data are imaginary.)",
+  "options": [
+   "3 and 6 only",
+   "All except 3 and 6",
+   "All the eight",
+   "None of the eight"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-012.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-013",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A foreign gene was inserted in the β-galactosidase gene of a plasmid. After transformation the cells were grown on a plate with ampicillin and a chromogenic substrate: 180 blue and 60 colourless colonies were found. (The data are imaginary.) What percentage of the transformants is recombinant?",
+  "options": [
+   "25%",
+   "33%",
+   "60%",
+   "75%"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-014",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Four ways of putting a gene into wheat cells were compared. (The data are imaginary.)\nMethod | Changed cells per million\nunchanged Agrobacterium, which infects mainly dicots | 3\ncalcium chloride and heat shock, as used for bacteria | 0\nDNA simply added to the medium | 0\ngold particles coated with DNA, shot at the cells | 260\nWhich conclusion is best supported?",
+  "options": [
+   "Wheat cells take up DNA easily from the medium.",
+   "Agrobacterium is the best method for every plant.",
+   "A method that suits bacteria also suits plant cells.",
+   "A gene gun suits plants that Agrobacterium hardly infects."
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-015",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A PCR was started with 5 molecules of a DNA. After some cycles there were 640 molecules. If the DNA doubled in every cycle, how many cycles were completed?",
+  "options": [
+   "5",
+   "7",
+   "64",
+   "128"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-016",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The figure is the temperature record of a PCR machine for three cycles. The primers used can bind to the DNA only at 50 to 58 °C. What was the result?",
+  "options": [
+   "Each cycle took longer, but the DNA was copied.",
+   "The strands did not separate from each other.",
+   "The enzyme lost its activity in the first cycle.",
+   "No copies were made, as the primers did not bind."
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-016.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-017",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In place of the thermostable enzyme, a student uses DNA polymerase of E. coli, which is destroyed at 94 °C. She adds it once, before the first cycle (94 °C, then 55 °C, then a suitable temperature for the enzyme). She starts with 1000 molecules of DNA and runs 3 cycles. How many double-stranded copies can she get?",
+  "options": [
+   "Not more than 1000",
+   "2000",
+   "4000",
+   "8000"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-018",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "DNA was isolated from cells of a bacterium with several enzymes. The purified sample was tested. (The data are imaginary.)\nSubstance | Found in the sample\nDNA | yes\nRNA | yes\nprotein | no\npolysaccharides of the wall | no\nWhich enzyme was most likely left out?",
+  "options": [
+   "Lysozyme",
+   "Protease",
+   "Ribonuclease",
+   "Cellulase"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-019",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The same bacterium was grown in two vessels with the same medium. The graph shows the living cells. (The data are imaginary.) What was most likely done in vessel Q but not in vessel P?",
+  "options": [
+   "More cells were added at the start.",
+   "Used medium was replaced by fresh medium.",
+   "The vessel was made of a better kind of steel.",
+   "An antibiotic was added every six hours."
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-019.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-020",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A recombinant protein is purified from a culture. (The data are imaginary.)\nStage | All proteins (mg) | Desired protein (mg)\nculture | 1000 | 100\nafter step 1 | 300 | 90\nafter step 2 | 100 | 60\nfinal product | 50 | 45\nWhat percentage of the desired protein is recovered, and how pure is the final product?",
+  "options": [
+   "50% recovered; 45% pure",
+   "90% recovered; 45% pure",
+   "45% recovered; 50% pure",
+   "45% recovered; 90% pure"
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-021",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "The table shows three pieces of DNA.\nPiece | Cut with | Single-stranded end (5′ to 3′)\n1, human gene | EcoRI | AATT\n2, plasmid | EcoRI | AATT\n3, plasmid | HindIII | AGCT\nAssertion (A): Piece 1 can be joined by DNA ligase to piece 2 but not to piece 3.\nReason (R): Sticky ends form hydrogen bonds only with complementary single-stranded ends.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-022",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Three fragments of the same DNA were run on a gel for one hour. (The data are imaginary.)\nFragment | Distance from the well (cm)\nP | 1.1\nQ | 2.9\nR | 4.6\nAssertion (A): R is the smallest of the three fragments.\nReason (R): All three fragments are negatively charged and move towards the anode.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-023",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "E. coli cells (100 million) were made competent, mixed with a plasmid that has an ampicillin resistance gene, and spread on plates. (The data are imaginary.)\nCells | Colonies on plain medium | Colonies on medium with ampicillin\nmixed with the plasmid | too many to count | 230\nnot mixed with the plasmid | too many to count | 0\nAssertion (A): The 230 colonies have grown from cells that took up the plasmid.\nReason (R): All the cells that are made competent take up the plasmid.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-024",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "The table shows the number of DNA molecules in a PCR that began with one molecule.\nCycles completed | 0 | 1 | 2 | 3 | 4\nMolecules | 1 | 2 | 4 | 8 | 16\nAssertion (A): After 10 cycles there will be 40 molecules.\nReason (R): The molecules formed in one cycle act as templates in the next cycle.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-BPP-025",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Enzyme P cuts G↓GATCC and enzyme Q cuts A↓GATCT (5′ to 3′). A left-hand piece of DNA cut with P is joined by ligase to a right-hand piece cut with Q.\n(a) Write the sequence of six base pairs at the joint, showing both strands with polarity. (1)\n(b) Can enzyme P or enzyme Q cut the DNA at this joint again? Give a reason. (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-026",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "E. coli cells were mixed with a plasmid after different treatments. (The data are imaginary.)\nTreatment | Transformed cells per million\nnone | 0\ncalcium ions only | 9\nheat shock (42 °C) only | 2\ncalcium ions, ice, heat shock, ice | 840\n(a) What does the table show about the two treatments? (1)\n(b) Why do cells hardly take up DNA without treatment? How do calcium ions help? (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-027",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A vector was cut within its β-galactosidase gene and used in two tubes. Cells transformed with each were grown with ampicillin and a chromogenic substrate. (The data are imaginary.)\nTube | Blue colonies | Colourless colonies\n1: cut vector + ligase | 310 | 2\n2: cut vector + foreign DNA + ligase | 140 | 160\n(a) Why are there blue colonies in tube 1, though the vector had been cut? (1)\n(b) What do the 140 blue colonies of tube 2 show? How could their number be lowered? (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-028",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Tube 1 of a PCR has both primers; in tube 2 one of the two primers was forgotten. Each tube starts with one double-stranded DNA molecule, and every step works perfectly for 10 cycles.\n(a) How many double-stranded molecules are formed in tube 1? (½)\n(b) How many new strands are made in tube 2 in 10 cycles? Explain the great difference. (1½)"
+ },
+ {
+  "id": "C12B-LT-BPP-029",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The graph shows the activity of two restriction enzymes at different temperatures. A student has to cut a DNA with both. (The data are imaginary.)\n(a) She adds both enzymes together and keeps the tube at 37 °C for one hour. What will be wrong with the result? (1)\n(b) Suggest a better way of doing it, using the graph. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-029.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-030",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A gene is to be joined to a plasmid in E. coli and then studied in yeast.\nPart of the plasmid | Vector P | Vector Q\norigin of replication that works in E. coli | yes | yes\norigin of replication that works in yeast | no | yes\ngene for ampicillin resistance | yes | yes\ngene that lets a special yeast strain grow without leucine | no | yes\n(a) Which vector should be chosen? What would happen to the other one in dividing yeast cells? (1)\n(b) Ampicillin does not kill yeast. How can the yeast cells that have the vector be selected? (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-031",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A bacterium that makes a recombinant protein was grown in the same bioreactor in two runs. The graph shows the pH and the number of cells. (The data are imaginary.)\n(a) Why did growth stop early in run 1? Which system of the bioreactor was not working? (1)\n(b) The operator noticed the change of pH only at the end. Which part of the bioreactor lets one follow the culture during a run? How is it used? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-031.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-032",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A recombinant medicine was examined before sale. (The data are imaginary.)\nTest | Result\npurity | 99.5%\nafter 3 months in the bottle | has become cloudy; half of the activity is lost\ngiven to 60 patients | works, but 9 have a severe rash\n(a) Can it be sold, as it is almost pure? Which two stages after purification has it failed? (1)\n(b) What should be done about the loss of activity in the bottle? (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-033",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A DNA with a foreign gene was injected with a very fine needle into fertilised eggs of a mouse. (The data are imaginary.)\nPlace of injection | Eggs injected | Young mice with the gene in all their cells\ncytoplasm | 150 | 1\nnucleus | 150 | 27\n(a) Name this method. Suggest a reason for the difference between the two rows. (1)\n(b) Why is the gene found in ALL the cells of these young mice? (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-034",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The same gene was put into two cultures of E. coli. In one culture it was a short piece of DNA with nothing added; in the other it was joined to a plasmid. The graph shows the cells that still have the gene after each cell division. (The data are imaginary.)\n(a) Which culture, P or Q, received the gene in a plasmid? Explain the curve of P. (1)\n(b) Without a plasmid, in what other way could the gene be kept in all the cells? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-034.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-035",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A 10 kb linear DNA was cut with enzyme E, with enzyme H, and with both together. The figure shows the gel. Each enzyme has one cutting site. (The data are imaginary.)\n(a) At what distances from one end can the site of E be? At what distances can the site of H be? (1)\n(b) Use the lane 'E + H' to find the distance between the two sites. Explain. (1)\n(c) If the two sites were 3 kb from the left end (E) and 4 kb from the right end (H), which bands would be seen in the lane 'E + H'? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-035.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-036",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A gene of 1 kb is cut out with EcoRI and joined into the single EcoRI site of a circular vector of 4 kb. The figure shows the positions of the only HindIII site of the vector and the only HindIII site of the gene.\n(a) The gene can join the vector in two directions. Why? (1)\n(b) A recombinant plasmid is cut completely with HindIII. Find the sizes of the fragments if the start of the gene lies on the left, away from the HindIII site of the vector. (1)\n(c) Find the sizes if the gene has joined the other way round. Why does the direction matter if the gene has to be expressed? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-036.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-037",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "One strand of a DNA to be amplified has these ends:\n5′-ATGCCGTT … … GACATTCAC-3′\nTo keep the example short, take primers of only six bases.\n(a) Write the sequence of the primer that binds to the strand complementary to the one shown. (1)\n(b) Write the sequence of the other primer, in the 5′ → 3′ direction. (1)\n(c) A student uses two primers that both have the sequence of (a). What will she get after many cycles, and why? (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-038",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A foreign gene was joined into the tetracycline resistance gene of a plasmid that also has ampicillin resistance. After transformation, equal samples of the E. coli culture were spread on three plates. (The data are imaginary.)\nPlate | Colonies\nplain medium, culture diluted one million times | 200\nmedium with ampicillin, culture not diluted | 400\nmedium with ampicillin and tetracycline, culture not diluted | 320\n(a) How many living cells were in a sample before dilution? What fraction of them was transformed? (1)\n(b) How many transformants have the recombinant plasmid? What percentage is this? (1)\n(c) The recombinant colonies cannot be taken from the third plate. Why? From where can they be taken? (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-039",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The graph shows the number of copies of a DNA in a PCR that began with one molecule and ran for 40 cycles. (The data are imaginary.)\n(a) How many copies are expected after 20 cycles if the DNA doubles each time? Does the graph agree? (2¹⁰ is about 1000.) (1)\n(b) Why does the curve become level after about 25 cycles? Give two reasons. (1)\n(c) A student wants more copies and runs the same tube for 60 cycles. Will this help? Suggest a better way. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-039.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-040",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The same mixture of three DNA fragments was run on the same kind of gel for different times. (The data are imaginary.)\nTime (minutes) | 1.0 kb (cm) | 1.2 kb (cm) | 0.2 kb (cm)\n10 | 0.6 | 0.5 | 1.2\n60 | 3.6 | 3.1 | 7.2\n150 | 9.0 | 7.8 | not found\nThe gel is 12 cm long, and every band is about 0.4 cm broad.\n(a) Why can the 1.0 kb and 1.2 kb fragments not be told apart at 10 minutes but can be at 60 minutes? (1)\n(b) What has happened to the 0.2 kb fragment at 150 minutes? Support your answer with a calculation. (1)\n(c) A student wants to cut out the pure 1.0 kb fragment from the gel. Which time should he choose, and what is the next step called? (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-041",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The Ti plasmid of Agrobacterium has, within its T-DNA, genes that cause a tumour. Four changed plasmids were tested on tobacco. (The data are imaginary.)\nPlasmid | Tumour genes | Borders of the T-DNA | Desired gene | Tumour | Desired gene found in plant cells\nP | present | present | present | yes | yes\nQ | removed | present | present | no | yes\nR | removed | removed | present | no | no\nS | present | present | absent | yes | no\n(a) Which plasmid is the best vector? Give two reasons. (1)\n(b) What does a comparison of Q and R show? (1)\n(c) Why is plasmid Q called 'disarmed'? Name a similar vector for animal cells. (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-042",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "An aerobic bacterium was grown in three vessels: a flask kept still, a flask that was shaken, and a sparged stirred-tank bioreactor. The graph shows the oxygen dissolved in the medium. (The data are imaginary.)\n(a) Match P, Q and R with the three vessels. (1)\n(b) Why does the oxygen reach zero in P and Q, though air is present above the liquid? (1)\n(c) Which two features of the vessel of curve R keep up the oxygen? Why does this matter for the yield of the product? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-042.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-043",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Choose the most suitable vector for each task and give the reason. Use each vector only once. (The data are imaginary.)\nVector | Host | Special feature\nP | E. coli | 200 copies per cell, promoter that is active in E. coli\nQ | plant cells (dicots) | delivers its DNA into plant cells; does not cause a tumour\nR | animal cells | a virus that enters animal cells; its harmful genes are removed\nTask 1: give a normal gene to the lymphocytes of a patient.\nTask 2: make a large amount of a human protein in a bioreactor at low cost.\nTask 3: make a tomato plant that resists a pest."
+ },
+ {
+  "id": "C12B-LT-BPP-044",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A plasmid has a gene for kanamycin resistance and, next to the desired gene, a gene for a protein that glows green. Plant cells were treated with this plasmid. Later 100 small plants were raised on a medium with kanamycin. (The data are imaginary.)\nPlants | Number | Glow\ngroup 1 | 62 | bright\ngroup 2 | 38 | none\n(a) What is common to all the 100 plants? (1)\n(b) What does the glow tell about the desired gene that kanamycin alone cannot? (1)\n(c) Suggest a reason why the plants of group 2 grow on kanamycin but do not glow. (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-045A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA phage was grown in two strains, K and R, of E. coli. The phages obtained from each strain were then used to infect both strains again. The table shows how many of 100 million phages could multiply. (The data are imaginary.)\nPhages grown in | Infect strain K | Infect strain R\nstrain K | 100 million | 10 thousand\nstrain R | 100 million | 100 million\n(a) Which strain has a restriction enzyme? Give the evidence. (1)\n(b) Why can phages grown in strain R infect strain R without difficulty? (1)\n(c) A few phages grown in strain K do multiply in strain R. Phages formed there are used to infect strain R again. How many of 100 million will multiply? Explain. (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-045B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA phage was grown in two strains, K and R, of E. coli. The phages obtained from each strain were then used to infect both strains again. The table shows how many of 100 million phages could multiply. (The data are imaginary.)\nPhages grown in | Infect strain K | Infect strain R\nstrain K | 100 million | 10 thousand\nstrain R | 100 million | 100 million\n(a) Which strain has a restriction enzyme? Give the evidence. (1)\n(b) Why can phages grown in strain R infect strain R without difficulty? (1)\n(c) Of what use is the restriction enzyme to the bacterium, and why did its discovery make recombinant DNA technology possible? (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-046A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA company offers a new vector. Its map is shown in the figure. It has an origin of replication, a gene for kanamycin resistance and a gene for β-galactosidase. A student wants to insert a gene and find the recombinant colonies by their colour. (The data are imaginary.)\n(a) At which site should the gene be inserted? Give the reason. (1)\n(b) What will the colonies with the recombinant plasmid look like on a medium with kanamycin and a chromogenic substrate? (1)\n(c) The student first tried the site SalI. Give two reasons why this was a poor choice. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-046A.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-046B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA company offers a new vector. Its map is shown in the figure. It has an origin of replication, a gene for kanamycin resistance and a gene for β-galactosidase. A student wants to insert a gene and find the recombinant colonies by their colour. (The data are imaginary.)\n(a) At which site should the gene be inserted? Give the reason. (1)\n(b) What will the colonies with the recombinant plasmid look like on a medium with kanamycin and a chromogenic substrate? (1)\n(c) He inserted another gene at the site HindIII. Will the plasmid be copied in E. coli? How will he know which colonies have the insert, as neither the resistance nor the colour is changed? (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-046B.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-047A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA museum has the skin of an animal that died out more than a hundred years ago. A tiny sample of the skin was used for PCR with primers for one gene. The figure shows the gel along with DNA of living animals, of the scientist who did the work, and water. (The data are imaginary.)\n(a) To which living animal is the museum animal more closely related, going by this gene? What is seen in the gel? (1)\n(b) Why did the scientist test his own DNA and water? (1)\n(c) Explain why PCR could be used with such old and scanty material, and why a very long gene could perhaps not be copied from it. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-047A.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-047B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA museum has the skin of an animal that died out more than a hundred years ago. A tiny sample of the skin was used for PCR with primers for one gene. The figure shows the gel along with DNA of living animals, of the scientist who did the work, and water. (The data are imaginary.)\n(a) To which living animal is the museum animal more closely related, going by this gene? What is seen in the gel? (1)\n(b) Why did the scientist test his own DNA and water? (1)\n(c) Both the zebra and the skin gave a band at 220 bp. Does this prove that their genes have the same base sequence? How can this be found out from the bands? (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-047B.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-048A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA vector with ampicillin resistance has its cloning site in the β-galactosidase gene. A student prepares three tubes, transforms E. coli with each and grows the cells on a medium with ampicillin and a chromogenic substrate. (The data are imaginary.)\nTube | Contents | Blue colonies | Colourless colonies\n1 | vector, not cut | 900 | 0\n2 | vector cut, no ligase | 6 | 0\n3 | vector cut, foreign gene and ligase | 120 | 180\n(a) What is the use of tube 1? (1)\n(b) Why are there so few colonies from tube 2? (1)\n(c) Calculate the percentage of recombinants in tube 3. The student treats the cut vector so that its ends can no longer join each other, but can still join the gene. How will the numbers in tube 3 change? (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-048B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA vector with ampicillin resistance has its cloning site in the β-galactosidase gene. A student prepares three tubes, transforms E. coli with each and grows the cells on a medium with ampicillin and a chromogenic substrate. (The data are imaginary.)\nTube | Contents | Blue colonies | Colourless colonies\n1 | vector, not cut | 900 | 0\n2 | vector cut, no ligase | 6 | 0\n3 | vector cut, foreign gene and ligase | 120 | 180\n(a) What is the use of tube 1? (1)\n(b) Why are there so few colonies from tube 2? (1)\n(c) A colourless colony of tube 3 did not make the protein of the foreign gene. Give two possible reasons. (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-049A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThree groups of students isolate DNA. Each group breaks the cells with one enzyme and then uses the same later steps. (The data are imaginary.)\nGroup | Material | Enzyme for the wall | DNA obtained\n1 | yeast | chitinase | much\n2 | spinach leaf | chitinase | almost none\n3 | bacteria | lysozyme | much\n(a) Why did group 2 fail? Which enzyme should it have used? (1)\n(b) No group used a wall enzyme for human cheek cells in an earlier class, and yet DNA was obtained. Why? (1)\n(c) The DNA of group 1 could not be cut by a restriction enzyme. A test showed that it was full of protein. Which step was missed? Explain why this matters, and state how pure DNA is finally made to separate from the solution. (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-049B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThree groups of students isolate DNA. Each group breaks the cells with one enzyme and then uses the same later steps. (The data are imaginary.)\nGroup | Material | Enzyme for the wall | DNA obtained\n1 | yeast | chitinase | much\n2 | spinach leaf | chitinase | almost none\n3 | bacteria | lysozyme | much\n(a) Why did group 2 fail? Which enzyme should it have used? (1)\n(b) No group used a wall enzyme for human cheek cells in an earlier class, and yet DNA was obtained. Why? (1)\n(c) Group 3 forgot ribonuclease. How would the student find this out on a gel, and why should DNA be free of RNA before it is cut and joined? (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-050A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe figure shows one run of a stirred-tank bioreactor in which bacteria make a recombinant protein. The operator writes: 'Hour 12: the motor of the stirrer stopped. Hour 16: repaired.' (The data are imaginary.) The upper graph gives the oxygen dissolved in the medium, the lower one the product.\n(a) What happened to the oxygen when the stirrer stopped, though air was still being let in? Explain. (1)\n(b) What was the effect on the product? Use values from the graph. (1)\n(c) By hour 24 the product had again increased. What does this show about the cells? Name two other conditions that the bioreactor must control. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-050A.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-050B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe figure shows one run of a stirred-tank bioreactor in which bacteria make a recombinant protein. The operator writes: 'Hour 12: the motor of the stirrer stopped. Hour 16: repaired.' (The data are imaginary.) The upper graph gives the oxygen dissolved in the medium, the lower one the product.\n(a) What happened to the oxygen when the stirrer stopped, though air was still being let in? Explain. (1)\n(b) What was the effect on the product? Use values from the graph. (1)\n(c) Suppose that the same run had been done in twenty shake flasks of 5 litres in place of one vessel of 100 litres. Give two advantages of the single bioreactor. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-050B.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-051A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA recombinant enzyme is formed inside E. coli cells. After the culture is ready the company does these steps. (The data are imaginary.)\nStep | Liquid or solid left | Enzyme in it (g) | Other proteins (g)\nA: spin the culture and throw away the liquid | cells | 50 | 950\nB: break the cells and throw away the solid parts | liquid | 46 | 500\nC: pass through a column that holds only this enzyme | liquid | 40 | 2\nD: add preservatives, fill in bottles | bottles | 40 | 2\n(a) Why is the liquid, and not the cells, thrown away in step A? (1)\n(b) Which step increases the purity most? Support your answer with numbers. (1)\n(c) Two more things must be done before the bottles can be sold as a medicine. Name them. Why can the company not use the same series of steps for every product? (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-051B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA recombinant enzyme is formed inside E. coli cells. After the culture is ready the company does these steps. (The data are imaginary.)\nStep | Liquid or solid left | Enzyme in it (g) | Other proteins (g)\nA: spin the culture and throw away the liquid | cells | 50 | 950\nB: break the cells and throw away the solid parts | liquid | 46 | 500\nC: pass through a column that holds only this enzyme | liquid | 40 | 2\nD: add preservatives, fill in bottles | bottles | 40 | 2\n(a) Why is the liquid, and not the cells, thrown away in step A? (1)\n(b) Which step increases the purity most? Support your answer with numbers. (1)\n(c) For another protein, the bacteria release the product into the medium. Which two steps would change, and why would the work become easier? (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-052A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA laboratory wants to put a gene into two crops, tobacco (a dicot) and maize (a monocot), and compares two methods. (The data are imaginary.)\nMethod | Changed plants from 1000 pieces, tobacco | Maize | Copies of the gene per plant\nAgrobacterium with a disarmed Ti plasmid | 180 | 9 | 1 to 2\ngene gun | 40 | 60 | 5 to 20\n(a) Which method would you use for each crop? (1)\n(b) What is a gene gun? Why does it not depend on the kind of plant? (1)\n(c) Why does Agrobacterium do well with tobacco but not with maize? What was removed from its plasmid, and what was kept? (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-052B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA laboratory wants to put a gene into two crops, tobacco (a dicot) and maize (a monocot), and compares two methods. (The data are imaginary.)\nMethod | Changed plants from 1000 pieces, tobacco | Maize | Copies of the gene per plant\nAgrobacterium with a disarmed Ti plasmid | 180 | 9 | 1 to 2\ngene gun | 40 | 60 | 5 to 20\n(a) Which method would you use for each crop? (1)\n(b) What is a gene gun? Why does it not depend on the kind of plant? (1)\n(c) When many copies join different places of the chromosomes, a plant may lose a useful character. Explain how, and say which method has less of this risk. (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-053A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA gene of 1.5 kb was joined into the single EcoRI site of a 4 kb vector with ampicillin resistance. Five colonies that grew on ampicillin were picked, their plasmids were isolated and cut with EcoRI. The figure shows the gel. (The data are imaginary.)\n(a) Which colonies have the desired recombinant plasmid? Give the evidence. (1)\n(b) What does the plasmid of colony 1 show? (1)\n(c) Colony 3 also has an insert. Why is it not the right one? No DNA at all is seen in lane 5, though colony 5 grew on ampicillin. Suggest a reason. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-053A.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-053B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA gene of 1.5 kb was joined into the single EcoRI site of a 4 kb vector with ampicillin resistance. Five colonies that grew on ampicillin were picked, their plasmids were isolated and cut with EcoRI. The figure shows the gel. (The data are imaginary.)\n(a) Which colonies have the desired recombinant plasmid? Give the evidence. (1)\n(b) What does the plasmid of colony 1 show? (1)\n(c) How would the lanes of colonies 1 and 2 look if the plasmids had been cut with an enzyme that has one site in the vector and none in the insert? Explain. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-053B.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-054A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn a class experiment on the lines of the work of Cohen and Boyer, a gene for resistance to streptomycin was cut out and linked with a plasmid. Harmless E. coli cells that are killed by streptomycin were used. (The data are imaginary.)\nCells were mixed with | Colonies on medium with streptomycin\nnothing | 0\nthe resistance gene alone, not linked | 0\nthe plasmid alone | 0\nthe gene linked with the plasmid | 65\n(a) What do the second and the fourth rows together show? (1)\n(b) Which two kinds of enzymes were needed to link the gene with the plasmid? State what each does. (1)\n(c) One of the 65 colonies is grown overnight and forms a million cells, all resistant. How did the gene get into all of them? What is this multiplying of the gene called? (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-054B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn a class experiment on the lines of the work of Cohen and Boyer, a gene for resistance to streptomycin was cut out and linked with a plasmid. Harmless E. coli cells that are killed by streptomycin were used. (The data are imaginary.)\nCells were mixed with | Colonies on medium with streptomycin\nnothing | 0\nthe resistance gene alone, not linked | 0\nthe plasmid alone | 0\nthe gene linked with the plasmid | 65\n(a) What do the second and the fourth rows together show? (1)\n(b) Which two kinds of enzymes were needed to link the gene with the plasmid? State what each does. (1)\n(c) Why must experiments with genes for antibiotic resistance be done with care? Suggest one other kind of marker that avoids this problem, and say how it works. (2)"
+ },
+ {
+  "id": "C12B-LT-BPP-055",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A student writes this plan to clone a human gene in E. coli:\n1. Cut the human DNA with EcoRI and the plasmid with HindIII.\n2. Use a plasmid that has three sites for the enzyme, one of them in the ori.\n3. Mix the gene and the cut plasmid and add an exonuclease to join them.\n4. Add the recombinant plasmid to E. coli in water at room temperature.\n5. Spread all the cells on a plain nutrient medium and take any colony.\nFor each step, state what is wrong and write what should be done."
+ },
+ {
+  "id": "C12B-LT-BPP-056",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A linear DNA of 12 kb has two sites for enzyme E, at 2 kb and 9 kb from the left end, and one site for enzyme H, at 5 kb from the left end.\n(a) Find the sizes of the fragments after complete digestion with E alone, with H alone, and with both. (1½)\n(b) Draw a labelled diagram of the gel you expect for the three digestions, side by side. Show the wells and the two electrodes. (2)\n(c) In one lane a band is about twice as bright as the others of nearly the same size. Which band is it, and why? (1)\n(d) How will you make the bands visible? (½)"
+ },
+ {
+  "id": "C12B-LT-BPP-057",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A student sets up a PCR as follows and gets no product.\nStep or material | What the student used\nstep 1 | 72 °C, 'to separate the strands'\nstep 2 | 94 °C, 'to let the primers bind'\nstep 3 | 72 °C, 'to extend the primers'\nenzyme | DNA polymerase of E. coli\nprimers | many copies of one primer\nnumber of cycles | 3\n(a) Correct step 1 and step 2, with a reason for each. (Take 50–60 °C as suitable for the primers.) (2)\n(b) Why is the enzyme unsuitable? What should be used? (1)\n(c) What is wrong with the primers? (1)\n(d) After these corrections, how many copies would be formed from one molecule in 3 cycles? Is this enough to be seen on a gel, which needs about 10⁹ molecules? How many cycles are needed at least? (2¹⁰ is about 10³.) (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-058",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "The same foreign gene was cloned in two ways. In way 1 it was inserted in the tetracycline resistance gene of a plasmid that also has ampicillin resistance. In way 2 it was inserted in the β-galactosidase gene of another plasmid with ampicillin resistance. (The data are imaginary.)\nMeasure | Way 1 | Way 2\nplates used one after another | 2 | 1\ncolonies transferred by hand | 300 | 0\ndays needed | 2 | 1\nrecombinants found | 60 of 300 | 75 of 300\n(a) Describe how the recombinants are recognised in each way. (2)\n(b) Why are two plates needed in way 1? (1)\n(c) Use the table to state which way is better and why. (1)\n(d) A colony in way 2 is colourless, but its plasmid is found to have no insert. A student says this can happen if the β-galactosidase gene has a mutation. Is he right? Explain. (1)"
+ },
+ {
+  "id": "C12B-LT-BPP-059",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "The gene for a human protein was put into E. coli behind a promoter that works only when an inducer is added. Making the protein slows down the growth of the cells. In culture P the inducer was added at hour 2, and in culture Q at hour 10. Each cell makes the same amount of protein, 1 unit per 10⁹ cells, in every hour after the inducer is added. The graph shows the number of cells. (The data are imaginary.)\n(a) Compare the growth of the two cultures and explain the difference. (2)\n(b) Estimate the protein formed per mL between hours 12 and 18 in each culture. (1)\n(c) When should a company add the inducer? Give the reason. (1)\n(d) At hour 14 of culture Q the cells no longer increase. How could the company keep them in the active phase for longer? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-BPP-059.svg"
+ },
+ {
+  "id": "C12B-LT-BPP-060",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Competent E. coli cells were treated in five ways and spread on a medium with ampicillin. The plasmid has a gene for ampicillin resistance and one EcoRI site. (The data are imaginary.)\nTube | Added to the cells | Colonies\n1 | nothing | 0\n2 | plasmid, not cut | 800\n3 | plasmid cut with EcoRI | 5\n4 | plasmid cut with EcoRI, then ligase | 350\n5 | plasmid cut with EcoRI, a gene cut with EcoRI, then ligase | 420\n(a) What does each of tubes 1 and 2 show? (1)\n(b) Compare tubes 3 and 4. What is the work of ligase? (1)\n(c) Why can the student not say that all the 420 colonies of tube 5 are recombinant? Which tube shows this? (1)\n(d) The plates of another student have colonies in tube 1 too. Suggest one reason. Can he use the rest of his results? (1)\n(e) Suggest one test to find the true recombinants of tube 5. (1)"
+ }
+]

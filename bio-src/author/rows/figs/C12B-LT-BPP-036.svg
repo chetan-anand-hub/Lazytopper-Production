@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="232" viewBox="0 0 420 232" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>A cut vector and a gene</title>
+<desc>Upper line: the vector, 4 kb, opened at its EcoRI site; a HindIII site lies 0.5 kb to the right of the EcoRI site. Lower line: the gene, 1 kb, with EcoRI ends; a HindIII site lies 0.2 kb from its start.</desc>
+<rect width="420" height="232" fill="#ffffff"/>
+<line x1="24" y1="72" x2="396" y2="72" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="170" y1="42" x2="170" y2="68" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 170 68 L 173.26 60.7 L 166.74 60.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="290" y1="42" x2="290" y2="68" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 290 68 L 293.26 60.7 L 286.74 60.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="170" y1="84" x2="290" y2="84" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="170" y1="80" x2="170" y2="88" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="290" y1="80" x2="290" y2="88" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<rect x="90" y="172" width="240" height="22" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<line x1="138" y1="152" x2="138" y2="170" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 138 170 L 141.26 162.7 L 134.74 162.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="90" y1="204" x2="138" y2="204" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="200" x2="90" y2="208" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="138" y1="200" x2="138" y2="208" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<text x="20" y="22" font-size="12.5" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Vector (circular, 4 kb), part near the cloning site</text>
+<text x="170" y="38" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">EcoRI</text>
+<text x="290" y="38" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">HindIII</text>
+<text x="230" y="102" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0.5 kb</text>
+<text x="20" y="136" font-size="12.5" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Gene (1 kb), cut out with EcoRI</text>
+<text x="84" y="187.5" font-size="12.5" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">start</text>
+<text x="336" y="187.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">end</text>
+<text x="144" y="160" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">HindIII</text>
+<text x="114" y="222" font-size="12.5" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0.2 kb</text>
+</svg>

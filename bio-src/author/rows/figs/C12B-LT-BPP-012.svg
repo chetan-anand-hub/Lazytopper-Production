@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="226" viewBox="0 0 420 226" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>The same colonies on two plates</title>
+<desc>Plate with ampicillin: colonies 1 to 8. Plate with tetracycline, with colonies placed at the same positions: 1, 2, 4, 5, 7 and 8; none at positions 3 and 6.</desc>
+<rect width="420" height="226" fill="#ffffff"/>
+<circle cx="112" cy="100" r="88" fill="#f3f5f7" stroke="#111111" stroke-width="1.8"/>
+<circle cx="72" cy="58" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="116" cy="48" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="156" cy="68" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="56" cy="104" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="106" cy="102" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="162" cy="114" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="86" cy="146" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="136" cy="150" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="308" cy="100" r="88" fill="#f3f5f7" stroke="#111111" stroke-width="1.8"/>
+<circle cx="268" cy="58" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="312" cy="48" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="252" cy="104" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="302" cy="102" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="282" cy="146" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<circle cx="332" cy="150" r="6.5" fill="#5b6572" stroke="#111111" stroke-width="1"/>
+<text x="82" y="62.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="126" y="52.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="166" y="72.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="66" y="108.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="116" y="106.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">5</text>
+<text x="172" y="118.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="96" y="150.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">7</text>
+<text x="146" y="154.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="112" y="212" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Plate with ampicillin</text>
+<text x="278" y="62.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
+<text x="322" y="52.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="362" y="72.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="262" y="108.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="312" y="106.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">5</text>
+<text x="368" y="118.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="292" y="150.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">7</text>
+<text x="342" y="154.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="308" y="212" font-size="12.5" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Plate with tetracycline</text>
+</svg>

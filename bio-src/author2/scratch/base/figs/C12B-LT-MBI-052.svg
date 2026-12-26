@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>RNA of gene B in three cell samples</title>
+<desc>Three lanes: hnRNA of a healthy person at 990 nucleotides, mRNA of the healthy person at 600 and mRNA of the patient at 730.</desc>
+<rect width="420" height="262" fill="#ffffff"/>
+<line x1="67" y1="204.5" x2="72" y2="204.5" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="171.55" x2="72" y2="171.55" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="136.12" x2="72" y2="136.12" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="67" y1="81.07" x2="72" y2="81.07" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="80.1" y="40" width="73.8" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="87.3" y="78.07" width="59.4" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="170.1" y="40" width="73.8" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="177.3" y="168.55" width="59.4" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="260.1" y="40" width="73.8" height="210" fill="#f3f5f7" stroke="#111111" stroke-width="1"/>
+<rect x="267.3" y="133.12" width="59.4" height="6" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<line x1="356" y1="52" x2="356" y2="238" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 356 238 L 359.26 230.7 L 352.74 230.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="64" y="209" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">500</text>
+<text x="64" y="176.05" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">600</text>
+<text x="64" y="140.62" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">730</text>
+<text x="64" y="85.57" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">990</text>
+<text x="64" y="34" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">nt</text>
+<text x="117" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Healthy:</text>
+<text x="117" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">hnRNA</text>
+<text x="207" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Healthy:</text>
+<text x="207" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">mRNA</text>
+<text x="297" y="18" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Patient:</text>
+<text x="297" y="32" font-size="12" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">mRNA</text>
+<text x="374" y="145" font-size="12" text-anchor="middle" fill="#111111" transform="rotate(-90 374 145)">RNA moves</text>
+</svg>

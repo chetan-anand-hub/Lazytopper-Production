@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="282" viewBox="0 0 420 282" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Enzyme in a culture of E. coli</title>
+<desc>Line graph of beta-galactosidase per cell against time. It is just above zero until 10 minutes, rises to 80 units at 40 minutes, then falls slowly to 40 at 70 minutes. Lactose is added at 10 minutes and removed at 40.</desc>
+<rect width="420" height="282" fill="#ffffff"/>
+<line x1="58" y1="226" x2="62" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="186.8" x2="392" y2="186.8" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="186.8" x2="62" y2="186.8" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="147.6" x2="392" y2="147.6" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="147.6" x2="62" y2="147.6" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="108.4" x2="392" y2="108.4" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="108.4" x2="62" y2="108.4" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="69.2" x2="392" y2="69.2" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="69.2" x2="62" y2="69.2" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="30" x2="392" y2="30" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="30" x2="62" y2="30" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="226" x2="62" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="109.14" y1="226" x2="109.14" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="156.29" y1="226" x2="156.29" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="203.43" y1="226" x2="203.43" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="250.57" y1="226" x2="250.57" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="297.71" y1="226" x2="297.71" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="344.86" y1="226" x2="344.86" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="226" x2="392" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="226" x2="406" y2="226" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 226 L 398.7 222.74 L 398.7 229.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="226" x2="62" y2="16" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 16 L 58.74 23.3 L 65.26 23.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 223.06 L 64.75 223.06 L 67.5 223.06 L 70.25 223.06 L 73 223.06 L 75.75 223.06 L 78.5 223.06 L 81.25 223.06 L 84 223.06 L 86.75 223.06 L 89.5 223.06 L 92.25 223.06 L 95 223.06 L 97.75 223.06 L 100.5 223.06 L 103.25 223.06 L 106 223.06 L 108.75 223.06 L 111.5 222.84 L 114.25 222.05 L 117 220.79 L 119.75 219.12 L 122.5 217.14 L 125.25 214.92 L 128 212.55 L 130.75 210.1 L 133.5 207.65 L 136.25 204.89 L 139 201.74 L 141.75 198.24 L 144.5 194.44 L 147.25 190.37 L 150 186.09 L 152.75 181.63 L 155.5 177.05 L 158.25 172.38 L 161 167.68 L 163.75 162.97 L 166.5 158.31 L 169.25 153.75 L 172 149.32 L 174.75 145.07 L 177.5 141.04 L 180.25 137.28 L 183 133.62 L 185.75 129.96 L 188.5 126.32 L 191.25 122.71 L 194 119.15 L 196.75 115.66 L 199.5 112.24 L 202.25 108.91 L 205 105.68 L 207.75 102.58 L 210.5 99.62 L 213.25 96.8 L 216 94.15 L 218.75 91.65 L 221.5 89.08 L 224.25 86.43 L 227 83.76 L 229.75 81.14 L 232.5 78.64 L 235.25 76.3 L 238 74.19 L 240.75 72.38 L 243.5 70.91 L 246.25 69.87 L 249 69.29 L 251.75 69.23 L 254.5 69.53 L 257.25 70.13 L 260 71 L 262.75 72.11 L 265.5 73.44 L 268.25 74.94 L 271 76.6 L 273.75 78.37 L 276.5 80.25 L 279.25 82.19 L 282 84.16 L 284.75 86.14 L 287.5 88.1 L 290.25 90 L 293 91.83 L 295.75 93.54 L 298.5 95.12 L 301.25 96.68 L 304 98.25 L 306.75 99.84 L 309.5 101.44 L 312.25 103.06 L 315 104.68 L 317.75 106.3 L 320.5 107.93 L 323.25 109.56 L 326 111.19 L 328.75 112.82 L 331.5 114.43 L 334.25 116.04 L 337 117.64 L 339.75 119.22 L 342.5 120.79 L 345.25 122.34 L 348 123.87 L 350.75 125.4 L 353.5 126.91 L 356.25 128.41 L 359 129.9 L 361.75 131.39 L 364.5 132.87 L 367.25 134.35 L 370 135.82 L 372.75 137.29 L 375.5 138.76 L 378.25 140.23 L 381 141.69 L 383.75 143.16 L 386.5 144.64 L 389.25 146.12 L 392 147.6" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="109.14" y1="30" x2="109.14" y2="226" stroke="#555555" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="250.57" y1="30" x2="250.57" y2="226" stroke="#555555" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="55" y="230.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="191.3" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="152.1" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="112.9" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="55" y="73.7" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">80</text>
+<text x="55" y="34.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="62" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="109.14" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="156.29" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="203.43" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="250.57" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="297.71" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="344.86" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">60</text>
+<text x="392" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">70</text>
+<text x="227" y="262" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Time (minutes)</text>
+<text x="18" y="128" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 128)">β-galactosidase (units per cell)</text>
+<text x="113.14" y="36" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">lactose</text>
+<text x="113.14" y="50" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">added</text>
+<text x="254.57" y="36" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">lactose</text>
+<text x="254.57" y="50" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">removed</text>
+</svg>
