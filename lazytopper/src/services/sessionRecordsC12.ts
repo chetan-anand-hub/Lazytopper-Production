@@ -14,7 +14,7 @@ import { firstFreeSequenceFor, type SessionRecord } from "./sessionRecords";
  */
 export async function mintUniqueC12SittingCode(
   kind: "chapter-test" | "full-mock",
-  product: "S" | "A" | "C" | "P", // PHYS-PRODUCT-1: + P
+  product: "S" | "A" | "C" | "P" | "B", // PHYS-PRODUCT-1: + P; BIO-PRODUCT-1: + B
   paperNumber: number,
   records: readonly SessionRecord[],
   user: AuthUser | null | undefined,

@@ -23,6 +23,7 @@ const bodyOf = (m: ReturnType<typeof vi.fn>, i: number) => JSON.parse((m.mock.ca
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 describe("GrantSeriesControl", () => {
@@ -90,6 +91,21 @@ describe("GrantSeriesControl", () => {
     const src = readFileSync(path.resolve(__dirname, "../../../server/services/adminGrantSeries.cjs"), "utf8");
     const list = /GRANTABLE_SERIES_SKUS = Object\.freeze\(\[([^\]]+)\]/.exec(src)![1].match(/[a-z0-9_]+/g);
     expect(GRANT_SERIES_OPTIONS.map((o) => o.sku)).toEqual(list);
+  });
+
+  it("BIO-PRODUCT-1: Biology is offered only on a build with both Class 12 flags", () => {
+    const skus = () => {
+      render(<GrantSeriesControl uid="u1" maskedLabel={LABEL} getToken={async () => "tok"} />);
+      const out = [...screen.getByLabelText("Series").querySelectorAll("option")].map((o) => o.value).filter(Boolean);
+      cleanup();
+      return out;
+    };
+    const before = GRANT_SERIES_OPTIONS.map((o) => o.sku);
+    expect(skus()).toEqual(before);
+    vi.stubEnv("VITE_C12_BIO", "1");
+    expect(skus()).toEqual(before);
+    vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    expect(skus()).toEqual([...before, "test_series_c12_bio"]);
   });
 
   it("the student detail always passes the MASKED name (even after Reveal)", () => {

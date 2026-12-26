@@ -38,6 +38,17 @@ function c12PhysEnabled(): boolean {
   }
 }
 
+/** BIO-PRODUCT-1: Biology's launch flags, read the same way (lib/testSeriesC12/c12Flag c12BioEnabled). */
+function c12BioEnabled(): boolean {
+  try {
+    const ts: unknown = import.meta.env.VITE_TS_C12_ENABLED;
+    const bio: unknown = import.meta.env.VITE_C12_BIO;
+    return typeof ts === "string" && ts.trim() === "1" && typeof bio === "string" && bio.trim() === "1";
+  } catch {
+    return false;
+  }
+}
+
 export type OtherClassLevel = "12";
 export type Class12SubjectKey = "maths" | "physics" | "chemistry" | "biology";
 export type SubjectStatus = "live" | "coming-soon" | "hidden";
@@ -157,12 +168,18 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     subject: "biology",
     slug: "biology",
     label: "Biology",
-    status: "coming-soon",
+    // BIO-PRODUCT-1: live with its Test Series once VITE_C12_BIO=1 (and VITE_TS_C12_ENABLED=1); until then the honest coming-soon page,
+    // exactly as before. It has no Exam Trends page yet.
+    get status(): SubjectStatus {
+      return c12BioEnabled() ? "live" : "coming-soon";
+    },
     cbseCode: "044",
     codeLine: "CBSE subject code 044",
     idPrefix: "C12B",
     topicKeyPrefix: "c12-bio-",
-    surfaces: [],
+    get surfaces(): readonly Class12SurfaceKey[] {
+      return c12BioEnabled() ? ["test-series"] : [];
+    },
   },
 ];
 

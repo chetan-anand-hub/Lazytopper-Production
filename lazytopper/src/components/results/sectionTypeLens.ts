@@ -40,11 +40,11 @@ export function isChemistrySubject(subject: unknown): boolean {
   return typeof subject === "string" && subject.trim().toLowerCase() === "chemistry";
 }
 
-/** PHYS-PRODUCT-1 - Chemistry (043) or Physics (042), as a paper's ("Physics") or a stored record's ("physics") subject: the two Class 12
+/** BIO-PRODUCT-1: + Biology (044), the same printed paper. PHYS-PRODUCT-1 - Chemistry (043) or Physics (042), as a paper's ("Physics") or a stored record's ("physics") subject: the two Class 12
  *  papers that PRINT D = 4-mark case study and E = 5-mark long answer (both 2026-27 SQPs). Anything else is not. */
 export function isC12ScienceSubject(subject: unknown): boolean {
   if (isChemistrySubject(subject)) return true;
-  return typeof subject === "string" && subject.trim().toLowerCase() === "physics";
+  return typeof subject === "string" && /^(?:physics|biology)$/.test(subject.trim().toLowerCase());
 }
 
 /** CHEM-SECTION-LABELS-1 - the subject of a paper's questions (every question of one paper carries the paper's subject). */

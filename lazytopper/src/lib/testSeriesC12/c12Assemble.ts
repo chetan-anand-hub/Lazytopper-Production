@@ -28,6 +28,8 @@ import {
   type FmSlotKind,
 } from "./c12Catalogue";
 import {
+  C12_BIO_FM_MIN_DRAWING_QUESTIONS,
+  C12_BIO_FM_MIN_FIGURE_QUESTIONS,
   C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS,
   C12_PHYS_FM_MIN_DRAWING_QUESTIONS,
   C12_PHYS_FM_MIN_SOURCES,
@@ -44,6 +46,7 @@ import {
   nearDupIndex,
   nearDupKey,
   sameIdeaIndex,
+  showsFigure,
   type C12Section,
 } from "./c12Eligibility";
 
@@ -93,11 +96,11 @@ export interface C12Pool {
   near: Map<string, Set<string>>;
 }
 
-/** The pairs a paper may not hold together: near-duplicate wording (both science products), plus Physics's same-question pairs. */
+/** The pairs a paper may not hold together: near-duplicate wording (the science products), plus Physics's and Biology's same-question pairs. */
 function blockedPairs(product: C12Product, rows: readonly CanonicalQuestion[]): Map<string, Set<string>> {
   if (!c12IsScienceProduct(product)) return new Map(); // PHYS-PRODUCT-1: Physics as Chemistry
   const near = nearDupIndex(rows);
-  if (product === "physics") for (const [id, ids] of sameIdeaIndex(rows)) near.set(id, new Set([...(near.get(id) ?? []), ...ids]));
+  if (product === "physics" || product === "biology") for (const [id, ids] of sameIdeaIndex(rows)) near.set(id, new Set([...(near.get(id) ?? []), ...ids]));
   return near;
 }
 
@@ -105,9 +108,10 @@ function blockedPairs(product: C12Product, rows: readonly CanonicalQuestion[]): 
  * PHYS-PAPERS-1: a Physics row whose model answer has a marked "Diagram:" step is pinned only once its solution figure is bound
  * (solutionFigureCoverage.guard.test.ts: Physics has no allow-list, by design). It becomes eligible by itself when the figure lands.
  * Here and not in c12Eligibility, which ships to the browser: this reads the solution-figure registry.
+ * BIO-PRODUCT-1: Biology by the same rule.
  */
 export function lacksSolutionFigure(q: CanonicalQuestion, product: C12Product): boolean {
-  return product === "physics" && (q.solutionSteps ?? []).some((s) => /\bDiagram:/.test(String(s))) && getSolutionFigures(String(q.id)).length === 0;
+  return (product === "physics" || product === "biology") && (q.solutionSteps ?? []).some((s) => /\bDiagram:/.test(String(s))) && getSolutionFigures(String(q.id)).length === 0;
 }
 
 export function buildPool(product: C12Product, bank: readonly CanonicalQuestion[]): C12Pool {
@@ -177,16 +181,22 @@ export function difficultyMixOk(qs: ReadonlyArray<{ difficulty: string; marks: n
 }
 
 /** PHYS-PAPERS-1: a Physics full paper holds >= 2 diagram-based questions, >= 2 with a drawing to make, rows from >= 5 source kinds, no
- *  near-duplicate pair and a balanced MCQ key (other products: no rule). */
-function physicsMixOk(pool: C12Pool, qs: readonly C12DrawnQuestion[]): boolean {
-  if (pool.product !== "physics") return true;
-  const diagrams = qs.filter((d) => isDiagramRow(pool.byId.get(d.id) as CanonicalQuestion)).length;
-  const sources = new Set(qs.map((d) => c12PhysSourceKind(d.id)).filter(Boolean)).size;
+ *  near-duplicate pair and a balanced MCQ key. BIO-PRODUCT-1: a Biology one, >= 2 questions showing a figure, >= 2 with a drawing to make,
+ *  the same pair and key rules (other products: no rule). */
+function scienceMixOk(pool: C12Pool, qs: readonly C12DrawnQuestion[]): boolean {
+  if (pool.product !== "physics" && pool.product !== "biology") return true;
   // pool.near compares rows of one chapter; the paper as a whole is compared here (the guard's test), so a cross-chapter pair retries.
   const keys = qs.map((d) => nearDupKey(pool.byId.get(d.id) as CanonicalQuestion));
   if (keys.some((a, i) => keys.slice(i + 1).some((b) => isNearDup(a, b)))) return false;
   const mcqs = qs.filter((d) => d.kind === "MCQ").map((d) => pool.byId.get(d.id) as CanonicalQuestion);
-  if (qs.filter((d) => isDrawingRow(pool.byId.get(d.id) as CanonicalQuestion)).length < C12_PHYS_FM_MIN_DRAWING_QUESTIONS) return false;
+  const drawings = qs.filter((d) => isDrawingRow(pool.byId.get(d.id) as CanonicalQuestion)).length;
+  if (pool.product === "biology") {
+    const figures = qs.filter((d) => showsFigure(pool.byId.get(d.id) as CanonicalQuestion)).length;
+    return figures >= C12_BIO_FM_MIN_FIGURE_QUESTIONS && drawings >= C12_BIO_FM_MIN_DRAWING_QUESTIONS && mcqKeysBalanced(mcqs);
+  }
+  if (drawings < C12_PHYS_FM_MIN_DRAWING_QUESTIONS) return false;
+  const diagrams = qs.filter((d) => isDiagramRow(pool.byId.get(d.id) as CanonicalQuestion)).length;
+  const sources = new Set(qs.map((d) => c12PhysSourceKind(d.id)).filter(Boolean)).size;
   return diagrams >= C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS && sources >= C12_PHYS_FM_MIN_SOURCES && mcqKeysBalanced(mcqs);
 }
 
@@ -381,7 +391,7 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
       // none above 60% of its marks. Maths keeps its soft 30/50/20 preference (its committed papers are unchanged).
       // PHYS-PRODUCT-1: Physics takes Chemistry's hard rule.
       if (c12IsScienceProduct(pool.product) && !difficultyMixOk(drawn)) continue;
-      if (!physicsMixOk(pool, drawn)) continue;
+      if (!scienceMixOk(pool, drawn)) continue;
       drawn.sort(
         (a, b) =>
           FM_KIND_ORDER.indexOf(a.kind) - FM_KIND_ORDER.indexOf(b.kind) ||
@@ -477,7 +487,7 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
       }
       if (failed) continue;
       // PHYS-PAPERS-1: a Physics chapter test meets the difficulty mix too (Chemistry's and Maths's chapter tests are unchanged).
-      if (pool.product === "physics" && !difficultyMixOk(drawn)) continue;
+      if ((pool.product === "physics" || pool.product === "biology") && !difficultyMixOk(drawn)) continue; // BIO-PRODUCT-1: + Biology
       const secOrder = ["A", "B", "C", "D"];
       drawn.sort(
         (a, b) =>

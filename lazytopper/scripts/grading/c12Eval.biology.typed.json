@@ -1,0 +1,208 @@
+{
+ "_about": "BIO-GRADER-1 typed fixture, NOT RUN: 20 Class 12 Biology (044) answers to real bank questions (each question is filled at load from the CURRENT src/data/questionBanks/class12/biology row named by questionId - \"bank\": \"c12-biology\", c12Eval.mjs loadInput). The student answers are written for this test; expected = marks from the official scheme named in each note and server/grading/c12BioConventions.md; range = the band an examiner could defensibly award. Drawings are DESCRIBED in brackets in the typed answer (a photographed run is the stronger test of B6 and B12). Each item is graded as its own Class 12 Biology Test Series paper of one question (examSubject biology, the admission of the c12-bio family). Owner's laptop, from lazytopper/, key in the environment only: node scripts/grading/c12Eval.mjs scripts/grading/c12Eval.biology.typed.json --dry-run (0 calls), then without --dry-run (20 or more model calls).",
+ "kind": "typed",
+ "name": "bio20",
+ "bank": "c12-biology",
+ "paperKey": "TS12B-FM-EVAL",
+ "worksheetId": "fm-tsc12b-eval--bio20",
+ "subject": "Biology",
+ "examSubject": "biology",
+ "items": [
+  {
+   "questionId": "C12B-PYQ-2026-57-3-1-25",
+   "studentAnswer": "(a) Ova from wife or donor + sperms from husband or donor → mixed in the lab under simulated conditions → zygote formed → embryo up to 8 blastomeres put in the fallopian tube (ZIFT) → embryo with more than 8 blastomeres put in the uterus (IUT)\n(b) No. In IVF fertilisation takes place outside the body in the lab, but in GIFT it takes place inside the female body.",
+   "expected": {
+    "marks": 3
+   },
+   "note": "RIGHT, STEPS AS A FLOW CHART (B7). MS 2026 57/3/1 Q25 p.7: (a) ½×3 + ½, (b) No ½ + reason ½.",
+   "qNumber": 1
+  },
+  {
+   "questionId": "C12B-PYQ-2025-57-1-1-17B",
+   "studentAnswer": "(i) (1) Whisky (2) Beer\n(ii) Cyanobacteria fix atmospheric nitrogen. They kill the insect pests of the crop. They increase the fertility of the soil.",
+   "expected": {
+    "marks": 1.5,
+    "range": [
+     1.5,
+     2
+    ]
+   },
+   "note": "EXTRA POINT AFTER A WRONG ONE (B3, our convention): the first two are marked, so the wrong second use is not replaced by the right third. MS 2025 57/1/1 Q17(B) p.4: ½+½, ½+½ \"(Any two uses)\".",
+   "qNumber": 2
+  },
+  {
+   "questionId": "C12B-PYQ-2025-57-1-1-25",
+   "studentAnswer": "(a) Nucleosome\n(b) P is DNA. Q is histone octamer.\n(c) Histone proteins are acidic and negatively charged.\n(d) Euchromatin is loosely packed and stains light.",
+   "expected": {
+    "marks": 1.5,
+    "range": [
+     1.5,
+     2
+    ]
+   },
+   "note": "PARTLY RIGHT (B2, B10): (c) wrong, (d) one side of the difference only; the right points before them keep their marks. MS 2025 57/1/1 Q25 p.7: ½, ½+½, ½, \"1 mark for any one correct difference\".",
+   "qNumber": 3
+  },
+  {
+   "questionId": "C12B-PYQ-2025-57-1-1-28",
+   "studentAnswer": "Divergent evolution: same structure develops along different directions because of adaptation to different needs, giving homologous organs.\nConvergent evolution: different structures evolve for the same function, giving analogous organs.\nDivergent evolution shows common ancestry whereas convergent evolution is due to a similar habitat.",
+   "expected": {
+    "marks": 2
+   },
+   "note": "SIMILARITY MISSING (B10): the scheme pays 1+1 for differences and 1 for similarities. MS 2025 57/1/1 Q28 p.7-8: \"compare and contrast include both similarities and differences\".",
+   "qNumber": 4
+  },
+  {
+   "questionId": "C12B-PYQ-2025-57-1-1-33",
+   "studentAnswer": "(i) Parents: HbA HbS × HbA HbS\nGametes: HbA, HbS and HbA, HbS\nOffspring: HbA HbA, HbA HbS, HbA HbS, HbS HbS\nCarrier : disease free : diseased = 2 : 1 : 1\nAdenine is replaced by thymine.\n(ii) Garden pea shows the law of dominance, violet is dominant over white.\nWW (violet) × ww (white), gametes W and w, F1 Ww all violet.\nSnapdragon also shows dominance, red is dominant over white.\nRR (red) × rr (white), gametes R and r, F1 Rr all red.",
+   "expected": {
+    "marks": 3.5,
+    "range": [
+     3.5,
+     4
+    ]
+   },
+   "note": "CROSS WITH THE WRONG INHERITANCE PATTERN (B9): sickle cell and pea points earned, the snapdragon points (½ + 1) lost. MS 2025 57/1/1 Q33(A) p.11.",
+   "qNumber": 5
+  },
+  {
+   "questionId": "C12B-PYQ-2024-57-2-1-32",
+   "studentAnswer": "(i) (1) Pea F1: all violet. Snapdragon F1: all pink.\n(2) Pea (A = violet, a = white): F2 violet : white = 3 : 1, AA : Aa : aa = 1 : 2 : 1\nSnapdragon (C = red, c = white): F2 red : pink : white = 1 : 2 : 1, CC : Cc : cc = 1 : 2 : 1\n(3) In pea violet is completely dominant over white. In snapdragon red is incompletely dominant over white.\n(ii) Multiple alleles IA, IB and i. IA and IB are co-dominant.",
+   "expected": {
+    "marks": 5
+   },
+   "note": "RIGHT WITH OTHER SYMBOLS (B9). MS 2024 57/2/1 Q32 p.8-9: \"one mark each for correct phenotype and genotype\"; MS 2023 57/3/1 Q29 p.7: \"accept other symbols used for the same\".",
+   "qNumber": 6
+  },
+  {
+   "questionId": "C12B-PYQ-2024-57-3-1-22",
+   "studentAnswer": "[Drawing: L.S. of a pistil with a pollen grain on the stigma; the pollen tube grows down through the style and enters the ovule in the ovary through the micropyle. NOTHING is labelled.]",
+   "expected": {
+    "marks": 1
+   },
+   "note": "DIAGRAM WITHOUT LABELS (B6): the drawing point only. MS 2024 57/3/1 Q22 p.6: \"1 mark for correct diagram and 1 mark each for correct labelling\".",
+   "qNumber": 7
+  },
+  {
+   "questionId": "C12B-PYQ-2026-57-3-1-26",
+   "studentAnswer": "[Drawing: L.S. of a maize grain showing the endosperm, one cotyledon and the embryo axis. Labels, each on its line: endosperm (on the endosperm), scutellum (on the cotyledon), plumule (on the shoot tip), radicle (on the root tip), pollen tube (on the aleurone layer), synergid (on the coleorhiza).]",
+   "expected": {
+    "marks": 2.5
+   },
+   "note": "DIAGRAM WITH FOUR RIGHT AND TWO WRONG LABELS (B6): ½ + 4 × ½; a wrong label does not cancel a right one. MS 2026 57/3/1 Q26 p.7: \"Diagram= ½, Any correct labelling =½×5\".",
+   "qNumber": 8
+  },
+  {
+   "questionId": "C12B-PYQ-2026-57-4-1-31",
+   "studentAnswer": "GnRH from hypothalamus: stimulates the pituitary to release FSH and LH.\nFSH: causes ovulation and forms the corpus luteum.\nLH: stimulates the growth of ovarian follicles and secretion of estrogen.\nEstrogen: regenerates the endometrium.\nProgesterone: maintains the endometrium for implantation and pregnancy.",
+   "expected": {
+    "marks": 4
+   },
+   "note": "NAME + FUNCTION PAIRS, TWO FUNCTIONS SWAPPED (B5): five names 2½, three functions 1½. MS 2026 57/4/1 Q31(a) p.10: ½+½ per hormone.",
+   "qNumber": 9
+  },
+  {
+   "questionId": "C12B-SQP-2024-25-29",
+   "studentAnswer": "A. q² = 0.4, so 40% beetles are red and q = 0.63\nB. p + q = 1\np = 1 − 0.63 = 0.47\n2pq = 2 × 0.47 × 0.63 = 0.59 = 59%\nC. p² = 0.47 × 0.47 = 0.22",
+   "expected": {
+    "marks": 3,
+    "range": [
+     3,
+     3.5
+    ]
+   },
+   "note": "NUMERICAL, ONE SUBTRACTION SLIP CARRIED FORWARD (B13): only the p point is lost. MS SQP 2024-25 Q29 p.8, 1 mark per value; G.I. 10 \"penalized only once\".",
+   "qNumber": 10
+  },
+  {
+   "questionId": "C12B-SQP-2024-25-29",
+   "studentAnswer": "A. q² = 0.4 = 40%, q = 0.63\nB. p = 1 − 0.63 = 0.37\nHeterozygous = pq = 0.37 × 0.63 = 0.23 = 23%\nC. p² = 0.37 × 0.37 = 0.14",
+   "expected": {
+    "marks": 3
+   },
+   "note": "NUMERICAL, WRONG RELATION (pq for 2pq): that value point is lost, C does not depend on it. MS SQP 2024-25 Q29 p.8.",
+   "qNumber": 11
+  },
+  {
+   "questionId": "C12B-APQ-2023-24-S1-21B",
+   "studentAnswer": "(a) It has biotic components like corals and fish. It also has abiotic components like water and sunlight.\n(b) GPP − R = NPP\n4000 − R = 2000\nR = 2000",
+   "expected": {
+    "marks": 1.5
+   },
+   "note": "MISSING UNIT (B14, CLAUDE.md §13): the key prints g C/m²/year, so ½ once. MS APQ 2023-24 Set 1 Q21 p.3.",
+   "qNumber": 12
+  },
+  {
+   "questionId": "C12B-APQ-2023-24-S1-21B",
+   "studentAnswer": "(a) It has biotic components like corals and fish. It is a self-regulating system.\n(b) R = GPP + NPP = 4000 + 2000 = 6000 g C/m²/year",
+   "expected": {
+    "marks": 1
+   },
+   "note": "WRONG RELATION (owner set-up ruling, numericals): (b) earns 0, (a) keeps 1. MS APQ 2023-24 Set 1 Q21 p.3.",
+   "qNumber": 13
+  },
+  {
+   "questionId": "C12B-PYQ-2024-57-5-1-26",
+   "studentAnswer": "(a) Replication needs very high energy, so the whole length is not opened at once.\n(b) DNA polymerase adds nucleotides only in the 5′ → 3′ direction. So on the template with 3′ → 5′ polarity synthesis is continuous and on the template with 5′ → 3′ polarity it is discontinuous.\n[Drawing: replication fork with one continuous and one discontinuous new strand. No 5′ or 3′ is marked on any strand.]",
+   "expected": {
+    "marks": 2.5
+   },
+   "note": "REPLICATION FORK WITHOUT POLARITY (B12): the diagram point is lost, the explanation is earned. MS 2024 57/5/1 Q26 p.7-8: \"No marks will be awarded if polarity is not correctly shown\".",
+   "qNumber": 14
+  },
+  {
+   "questionId": "C12B-PYQ-2023-57-5-1-25",
+   "studentAnswer": "The steps are emasculation and bagging.",
+   "expected": {
+    "marks": 1
+   },
+   "note": "NAMES ONLY (B5). MS 2023 57/5/1 Q25 p.5: \"Half mark each if only name of process Emasculation and Bagging is mentioned\".",
+   "qNumber": 15
+  },
+  {
+   "questionId": "C12B-APQ-2022-23-32",
+   "studentAnswer": "(a) AUG UAC GGC AUG ACA UGG\n(b) Yes, it will be translated.\n(c) Met-Tyr-Gly-Met-Thr-Trp. First tRNA is UAC.\n(d) Only methionine will be present.\n(e) Point mutation. One base, guanine, is replaced by thymine.",
+   "expected": {
+    "marks": 3
+   },
+   "note": "REASON AND KEY TERM WITHHELD BY THE SCHEME (B4, B11): (b) and (d) earn 0. MS APQ 2022-23 Q32 p.7: \"No marks are to be awarded if the reason is not mentioned\"; \"No marks to be awarded if stop codon is not mentioned\".",
+   "qNumber": 16
+  },
+  {
+   "questionId": "C12B-PYQ-2025-57-1-1-05",
+   "studentAnswer": "(d) Cell mediated immune response, because B cells make antibodies against the graft.",
+   "expected": {
+    "marks": 1
+   },
+   "note": "MCQ RIGHT, WRONG REASON: full on the option alone. MS 2025 57/1/1 Q5 p.3.",
+   "qNumber": 17
+  },
+  {
+   "questionId": "C12B-PYQ-2025-57-1-1-13",
+   "studentAnswer": "(b) Both A and R are true but R is not the correct explanation. Saheli is non-steroidal and is taken once a week.",
+   "expected": {
+    "marks": 0
+   },
+   "note": "ASSERTION-REASON WRONG OPTION, TRUE WORKING: 0 on the option alone. MS 2025 57/1/1 Q13 p.3.",
+   "qNumber": 18
+  },
+  {
+   "questionId": "C12B-PYQ-2025-57-1-1-17",
+   "studentAnswer": "Heroin is made by asetylation of morphene. Both are opiods.\nMorphene is a sedetive and pain killer. Heroin is a depresant and slows down the body funtions.",
+   "expected": {
+    "marks": 2
+   },
+   "note": "MISSPELT BUT RECOGNISABLE TERMS (B4): no 044 scheme read marks spelling. MS 2025 57/1/1 Q17(A) p.4.",
+   "qNumber": 19
+  },
+  {
+   "questionId": "C12B-PYQ-2026-57-3-1-27",
+   "studentAnswer": "(a) I do not agree. Yeast must be added, because cow dung has no microbes.\n(b) Aerobic bacteria use oxygen and turn the waste into sugar.\n(c) Oxygen, used for breathing.",
+   "expected": {
+    "marks": 0
+   },
+   "note": "WRONG THROUGHOUT. MS 2026 57/3/1 Q27 p.7.",
+   "qNumber": 20
+  }
+ ]
+}

@@ -44,6 +44,10 @@ const PACK_PRODUCTS = Object.freeze({
   // Chemistry: Rs 1,499 + GST, packId `test_series_c12_phys:all`, valid till 31 Mar 2027. Never covered by (and never covering) another
   // series or any Class 10 SKU. NOT on sale until TS_C12_ENABLED=1 AND TS_C12_PHYS_ENABLED=1 AND a Physics paper is pinned.
   test_series_c12_phys: Object.freeze({ priceInr: 1499, needsTarget: null }),
+  // BIO-PRODUCT-1 (26 Dec 2026): Class 12 Biology Test Series (044), its own Class 12 product, exactly as Physics: Rs 1,499 + GST, packId
+  // `test_series_c12_bio:all`, valid till 31 Mar 2027. Never covered by (and never covering) another series, the PCM combos or any Class 10
+  // SKU. NOT on sale until TS_C12_ENABLED=1 AND TS_C12_BIO_ENABLED=1 AND a Biology paper is pinned.
+  test_series_c12_bio: Object.freeze({ priceInr: 1499, needsTarget: null }),
   // C12-PCM-1 (owner ruling 25 Dec 2026): the PCM combo - Physics + Chemistry + ONE Maths paper (Standard or Applied) for Rs 2,500 + GST.
   // One order, one payment; packGrant opens the three component series (their own `<sku>:all`), so every reader of a single series is
   // unchanged. On sale only while ALL three components are on sale (c12SeriesOnSale); TS_C12_PCM_DISABLED=1 stops new orders.
@@ -57,6 +61,7 @@ const C12_SERIES = Object.freeze({
   test_series_c12_app: Object.freeze({ family: 'c12-app', label: 'Class 12 Maths Test Series \u2014 Applied' }),
   test_series_c12_chem: Object.freeze({ family: 'c12-chem', label: 'Class 12 Chemistry Test Series (043)' }), // CHEM-PRODUCT-1
   test_series_c12_phys: Object.freeze({ family: 'c12-phys', label: 'Class 12 Physics Test Series (042)' }), // PHYS-PRODUCT-1
+  test_series_c12_bio: Object.freeze({ family: 'c12-bio', label: 'Class 12 Biology Test Series (044)' }), // BIO-PRODUCT-1
   // C12-PCM-1: a combo has `components` and no paper family of its own.
   test_series_c12_pcm_std: Object.freeze({ family: null, label: 'Class 12 PCM Test Series \u2014 Physics, Chemistry and Maths Standard', components: Object.freeze(['test_series_c12_phys', 'test_series_c12_chem', 'test_series_c12_std']) }),
   test_series_c12_pcm_app: Object.freeze({ family: null, label: 'Class 12 PCM Test Series \u2014 Physics, Chemistry and Applied Maths', components: Object.freeze(['test_series_c12_phys', 'test_series_c12_chem', 'test_series_c12_app']) }),
@@ -171,8 +176,15 @@ function c12SeriesOnSale(sku, env = process.env, opts = {}) {
     const pinned = typeof opts.physPinned === 'number' ? opts.physPinned : c12PhysPapersPinned();
     if (!(pinned > 0)) return false;
   }
+  // BIO-PRODUCT-1: Biology (044), the same three locks as Physics: TS_C12_BIO_ENABLED=1 (default OFF) and at least one Biology paper
+  // pinned in server/data/testSeriesPapersC12Bio.json (`opts.bioPinned` in tests). Until the papers lane lands that file, never on sale.
+  if (sku === 'test_series_c12_bio') {
+    if (String((env && env.TS_C12_BIO_ENABLED) || '').trim() !== '1') return false;
+    const pinned = typeof opts.bioPinned === 'number' ? opts.bioPinned : c12BioPapersPinned();
+    if (!(pinned > 0)) return false;
+  }
   const sw = sku === 'test_series_c12_std' ? 'TS_C12_STD_DISABLED' : sku === 'test_series_c12_app' ? 'TS_C12_APP_DISABLED'
-    : sku === 'test_series_c12_phys' ? 'TS_C12_PHYS_DISABLED' : 'TS_C12_CHEM_DISABLED';
+    : sku === 'test_series_c12_phys' ? 'TS_C12_PHYS_DISABLED' : sku === 'test_series_c12_bio' ? 'TS_C12_BIO_DISABLED' : 'TS_C12_CHEM_DISABLED';
   return !/^(1|true|on|yes)$/i.test(String((env && env[sw]) || '').trim());
 }
 
@@ -200,6 +212,19 @@ function c12PhysPapersPinned() {
     physPinnedCache = 0;
   }
   return physPinnedCache;
+}
+
+/** BIO-PRODUCT-1: how many Class 12 Biology papers the server manifest pins (family c12-bio). Absent / unreadable file = 0. Read once. */
+let bioPinnedCache = null;
+function c12BioPapersPinned() {
+  if (bioPinnedCache !== null) return bioPinnedCache;
+  try {
+    const raw = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data', 'testSeriesPapersC12Bio.json'), 'utf8'));
+    bioPinnedCache = Array.isArray(raw) ? raw.filter((p) => p && p.family === 'c12-bio' && Array.isArray(p.questionIds) && p.questionIds.length > 0).length : 0;
+  } catch {
+    bioPinnedCache = 0;
+  }
+  return bioPinnedCache;
 }
 
 /**
@@ -351,4 +376,5 @@ module.exports = {
   c12SeriesOnSale,
   c12ChemPapersPinned,
   c12PhysPapersPinned,
+  c12BioPapersPinned,
 };

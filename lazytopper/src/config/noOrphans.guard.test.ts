@@ -97,9 +97,7 @@ export const ALLOWED_ORPHANS: Record<string, string> = {
   "src/curriculum/class12ChemistryBanned.ts": "Class 12 Chemistry banned list (CHEM-INFRA-1); live with class12Chemistry.ts via the CHEM-PRODUCT catalogue",
   // PHYS-INFRA-1 (20 Dec 2026): class12Physics.ts / class12PhysicsBanned.ts were allow-listed here until PHYS-PRODUCT-1's catalogue
   // imported them (c12Catalogue.ts reads the 042 unit marks and chapters); they are live now, so their entries are gone.
-  // BIO-INFRA-1 (26 Dec 2026): Class 12 Biology (044) registry entry, reached today only through index.ts (allow-listed above).
-  "src/curriculum/class12Biology.ts": "Class 12 Biology curriculum (BIO-INFRA-1); live once the Biology product's catalogue imports it, as c12Catalogue.ts does class12Physics.ts",
-  "src/curriculum/class12BiologyBanned.ts": "Class 12 Biology banned list (BIO-INFRA-1); live with class12Biology.ts via the Biology product's catalogue",
+  // BIO-INFRA-1's class12Biology.ts / class12BiologyBanned.ts were allow-listed here until BIO-PRODUCT-1's catalogue imported them.
 };
 
 const SKIP_DIRS = new Set(["node_modules", "dist", ".git"]);

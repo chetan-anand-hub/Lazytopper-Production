@@ -458,9 +458,9 @@ export interface ScorecardVariant {
 }
 
 /** SALE-MOMENT-2 - marks a Full Mock variant with its subject so the buying line offers that subject's Mock Pack. */
-export function withSaleMock<V extends ScorecardVariant>(variant: V, subject: "maths" | "science" | "chemistry" | "physics"): V {
-  // CHEM-PRODUCT-1: a Class 12 Chemistry paper has no Class 10 Mock Pack to offer - the variant is returned unchanged. PHYS-PRODUCT-1: Physics too.
-  if (subject === "chemistry" || subject === "physics") return variant;
+export function withSaleMock<V extends ScorecardVariant>(variant: V, subject: "maths" | "science" | "chemistry" | "physics" | "biology"): V {
+  // CHEM-PRODUCT-1: a Class 12 Chemistry paper has no Class 10 Mock Pack to offer - the variant is returned unchanged. PHYS-PRODUCT-1: Physics too; BIO-PRODUCT-1: Biology too.
+  if (subject === "chemistry" || subject === "physics" || subject === "biology") return variant;
   return { ...variant, saleMockSubject: subject };
 }
 

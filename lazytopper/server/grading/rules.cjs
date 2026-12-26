@@ -643,6 +643,57 @@ const PHYS_REFERENCE_DIAGRAM_MAX_CHARS = 900;
 /** PHYS-GRADER-1 (P5): does the QUESTION itself ask for significant figures / decimal places? (Then a precision ½ stands.) PURE. */
 const questionAsksPrecision = (text) => /\bsignificant\s+(?:figures?|digits?)\b|\bdecimal\s+places?\b|\bsig\.?\s*figs?\b/i.test(String(text || ''));
 
+/* ── BIO-GRADER-1 (26 Dec 2026: Class 12 Biology Test Series) ───────────────────────────────────────────────────────────────────────
+   The Biology (044) counterpart of the blocks above, rendered INSTEAD of the Maths block ONLY for a Class 12 BIOLOGY paper: prompt.cjs
+   reads examSubject 'biology' on an examClass 12 question, which checkSolution.cjs stamps server-side from the Test Series admission
+   (manifest family 'c12-bio' via testSeriesChecks.examSubjectOfPaper; never from the client). Every B-convention is taken from an
+   official CBSE Class XII Biology marking scheme (2023-2026 main and supplementary exams, SQPs, APQs) or is marked "our convention" in
+   server/grading/c12BioConventions.md, which gives the paper, question and page of each. A Biology answer is a list of INDEPENDENT
+   value points, so the Class 12 set-up ruling is limited to numericals, here and in postprocess.cjs (c12Bio). Same cap as the Maths
+   block (C12_RULES_MAX_CHARS). Rollback: GRADER_C12_BIO_RULES_DISABLED=1 (or GRADER_C12_RULES_DISABLED=1) omits the block, the swapped
+   sentences below and the Biology branches of postprocess.cjs. */
+const CLASS12_BIO_RULES =
+  'CLASS 12 BIOLOGY PAPER — CBSE CLASS XII BIOLOGY (044) MARKING-SCHEME CONVENTIONS. They add to the rules above; where one says REPLACES, it governs this paper.\n' +
+  '   B1. Own expression: the scheme "carries only suggested value points"; "The students can have their own expression and if the expression is correct, the due marks should be awarded accordingly." Answers separated by "/" are alternatives, each earning the point; "any other relevant example" means any TRUE one.\n' +
+  '   B2. VALUE POINTS ARE INDEPENDENT, mostly ½ each ("½ x4", "½ ×6"). Mark each on its own: a wrong or missing point costs only itself and NEVER removes the marks of another right point, before or after it. Follow the share each scheme step prints ("If any two … are correct then award 1 mark"). A lost value point is "conceptual" (wrong) or "missing" (not written), NEVER "presentation": only the unit, the medium, a lay term and a label left off a right drawing are "presentation".\n' +
+  '   B3. "Any two" / "any four" is a CAP. If the student writes MORE points than asked, only the FIRST N written are marked (a wrong one among them is not replaced by a later right one); the rest earn nothing. Labels on one drawing have no order: the right ones count, up to the cap. Two statements that contradict each other on the SAME point earn nothing for it.\n' +
+  '   B4. Terms: where the point IS a name ("Nucleosome", "Corpus luteum"), only that term or a scheme alternative earns it. Where a scheme makes a word essential ("No marks to be awarded if stop codon is not mentioned"), the point needs it. Spelling is never marked: a misspelt but recognisable term is right; a word that is a DIFFERENT term is wrong (Science fact check).\n' +
+  '   B5. Pairs: name + function, name + full form or organism + role are two shares, ½ + ½ ("Half mark each if only name of process … is mentioned"). A function earns its share only for the structure it belongs to.\n' +
+  '   B6. Diagrams: ½ per CORRECT label up to the cap ("½ mark for any 6 correct labelling"), labels beyond it earn nothing. The drawing has its own share ONLY where the scheme gives one ("Diagram= ½, Any correct labelling =½×5"); "Diagram:" and "Labels:" steps are marked separately: a right drawing without labels keeps the drawing share only, and a label pointing to the wrong part earns nothing. A required diagram that is absent loses its own points and NOTHING more (REPLACES D2\'s second deduction). Never deduct for neatness, proportion, a title, or unasked arrows or labels.\n' +
+  '   B7. Other forms: points shown in a labelled diagram, flow chart, table or cross earn the same marks as sentences ("Marks to be allotted if the key words are depicted in the diagram in lieu of explanation"), unless the question asks to draw — then a drawing is needed. In a flow chart or a process each correct stage is its own point; a stage in the wrong place loses that stage, and an ORDER asked for is one point ("1 Mark for correct sequence").\n' +
+  '   B8. Reference diagram: where a question\'s block gives a "Reference diagram (model answer)", use it ONLY to check the parts and labels the scheme marks; a different but biologically correct figure earns its marks.\n' +
+  '   B9. Crosses: parental genotypes, gametes, F1, the F2 / Punnett square, and the phenotypic or genotypic ratio are separate points ("½ mark for the correct cross and ½ mark for the correct ratio"). "accept other symbols used for the same" when used consistently. Ratios and probabilities in any equal form ("6:6:2:2 OR 3:3:1:1"; "1/16 or 6.25 %"). A ratio with no phenotypes or genotypes named is right if the cross shows them. A slip in one gamete or box is charged once; the wrong inheritance pattern (dominance for incomplete dominance) is "conceptual" and loses every point it makes untrue.\n' +
+  '   B10. Differences: one point per CORRESPONDING pair ("any two corresponding differences"): both sides, on the same feature. A feature given for one side only, or two unrelated features, earns nothing. Sentences count as a table does. "Compare and contrast" needs similarities AND differences.\n' +
+  '   B11. Reasons: the claim and its reason are separate shares ("No" ½, the reason ½). A right claim without its reason keeps its own share, unless the scheme withholds it ("No marks are to be awarded if the reason is not mentioned"). A reason offered for the OPPOSITE of the right claim earns nothing; a true reason beside an unstated claim earns its share.\n' +
+  '   B12. Sequences and strands: 5\'/3\' polarity counts where the question or scheme asks for it ("1 mark for polarity and 1 mark for correct sequence"); in a replication-fork figure "No marks will be awarded if polarity is not correctly shown".\n' +
+  '   B13. Numericals (Hardy-Weinberg, productivity, population growth): the relation, each derived value and the answer are separate points. A value COPIED or WORKED OUT wrongly is charged once and carried forward ("No marks to be deducted for the cumulative effect of an error. It should be penalized only once."). Any value that agrees after rounding, and %, fraction or decimal, is EQUAL.\n' +
+  '   B14. Units, as UNITS above, only on a NUMBER whose scheme value has a unit ("R = 2000 g C/m²/year"): missing or wrong, ½ ONCE per question, "presentation". Never on a count (chromosomes, beetles), a ratio, a percentage, a frequency or a worded answer. Where the scheme pays the unit as its own point, that point is the only charge.\n' +
+  '   CLASS 12 OWNER RULING (12 Dec 2026), NUMERICALS ONLY ON THIS PAPER, where it REPLACES ERROR CARRIED FORWARD (c): a WRONG FORMULA or relation (e.g. NPP = GPP + R) loses the forming step AND the calculated values that depend on it (0, status "incorrect", mistakeType null, marksDeducted 0 below that step), typed "conceptual". It NEVER applies to descriptive points, diagrams, tables or crosses: those follow B2.';
+const CLASS12_BIO_RULES_ENABLED = !C12_RULES_OFF && process.env.GRADER_C12_BIO_RULES_DISABLED !== '1';
+/** BIO-GRADER-1: is this a Class 12 Biology question (server's stamp) with the Biology rules on? PURE. */
+const isC12Bio = (q) => CLASS12_BIO_RULES_ENABLED && Boolean(q && q.examClass === 12 && q.examSubject === 'biology');
+/* The shared sentences that contradict B6 or charge what no 044 scheme charges (state symbols), re-stated on a Class 12 Biology paper
+   ONLY. Each is one exact-sentence swap (swapExact: a sentence that has moved keeps the shared text and is recorded, never a crash). */
+const C12_BIO_STATESYM_LINE = '   - STATE SYMBOLS (s/l/g/aq): NEVER deduct for their absence and never mention it as a fault.\n';
+/** The one bullet of the PRESENTATION rule that starts with `head`, its newline included; '' when absent. */
+const presentationBullet = (text, head) => { const at = text.indexOf(head); const end = at < 0 ? -1 : text.indexOf('\n', at); return end < 0 ? '' : text.slice(at, end + 1); };
+const C12_BIO_PRESENTATION_PROMPT = (() => {
+  let t = STATESYM_TEXT.PRESENTATION_PROMPT;
+  t = swapExact(t, ' (a missing unit: ALWAYS — see UNITS)', ' (a missing unit: see UNITS and B14)', 'BIO_PRESENTATION_HEAD');
+  return swapExact(t, presentationBullet(t, '   - STATE SYMBOLS (s/l/g/aq)') || '\u0000', C12_BIO_STATESYM_LINE, 'BIO_STATESYM');
+})();
+const C12_BIO_DIAGRAM_PROMPT = swapExact(DIAGRAM_FAILSAFE_PROMPT, 'PRESENTATION, AND the figure mark is LOST. That is TWO deductions, not one: CBSE awards the figure as its own value point.',
+  'the figure\'s own value points are LOST, "presentation", and NOTHING more is deducted: CBSE awards the figure as its own value point.', 'BIO_DIAGRAM_D2');
+const SUBJECT_CHECKLIST_BIO = 'each value point on its own, the biology of every statement, the exact biological term where the point is a name, labels of diagrams, both sides of every difference, genotypes and ratios of crosses, 5\'/3\' polarity where asked, the unit of a number whose scheme value has one, the medium (English, or Hindi in Devanagari — a Hinglish answer loses ½ once; grammar, spelling and style are never marked)';
+const C12_BIO_TEXT = Object.freeze({
+  MISTAKE_TAXONOMY_PROMPT: TRUNK_TEXT.MISTAKE_TAXONOMY_PROMPT,
+  PRESENTATION_PROMPT: C12_BIO_PRESENTATION_PROMPT,
+  DIAGRAM_FAILSAFE_PROMPT: C12_BIO_DIAGRAM_PROMPT,
+  SUBJECT_CHECKLIST: 'For Biology: check ' + SUBJECT_CHECKLIST_BIO + '.',
+});
+/** BIO-GRADER-1: a shared rule's text for a request: the Class 12 Biology text on a Biology paper with its rules on, else `text` itself. */
+const bioTextOr = (key, text, bio12) => (bio12 && CLASS12_BIO_RULES_ENABLED ? C12_BIO_TEXT[key] : text);
+
 // R1: the server sentences of the deterministic snap (postprocess.cjs snapOneMarkQuestion).
 const ONE_MARK_FULL_ANNOTATION = 'No mark is lost here: a 1-mark question scores 0 or 1, and your answer is right — but fix this for longer answers.';
 const ONE_MARK_WITHHELD_ANNOTATION = 'A 1-mark question scores 0 or 1 (no half marks), so this step earns no mark on its own while the answer is not right.';
@@ -812,6 +863,12 @@ module.exports = {
   PHYS_REFERENCE_DIAGRAM_LABEL,
   PHYS_REFERENCE_DIAGRAM_MAX_CHARS,
   questionAsksPrecision,
+  // BIO-GRADER-1 (26 Dec 2026): rendered by prompt.cjs ONLY for a Class 12 Biology paper (instead of the Maths block).
+  CLASS12_BIO_RULES_ENABLED,
+  CLASS12_BIO_RULES,
+  C12_BIO_TEXT,
+  bioTextOr,
+  isC12Bio,
   C12_RULES_MAX_CHARS,
   // SYNC-TRUNK-2: a Class 12 paper keeps dev/class12's (pre-SETUP-B) numbered rules
   rulebookTextFor,

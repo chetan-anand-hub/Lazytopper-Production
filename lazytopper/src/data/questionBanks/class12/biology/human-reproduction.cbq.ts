@@ -108,7 +108,7 @@ export const C12B_HUMAN_REPRODUCTION_CBQ: C12BRow[] = [
     "questionText": "A couple is trying to conceive and start a family.\n(a) If the woman's period, which is regular, is scheduled to start on July 19, what was the estimated date of ovulation for the previous cycle?\n(b) Name the four important reproductive hormones and state whether their levels will be high or low on the date identified in (a).",
     "solutionSteps": [
       "[1 mark] (a) 5th July",
-      "[½ mark] (b) Estrogen: high (the highest level)",
+      "[½ mark] (b) Estrogen: high (the highest level). For each of the four hormones: no mark if the level is not mentioned",
       "[½ mark] Progesterone: low",
       "[½ mark] FSH: high",
       "[½ mark] LH: high (the highest level)"

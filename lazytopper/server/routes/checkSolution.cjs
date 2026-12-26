@@ -1439,6 +1439,8 @@ function createCheckSolutionRoute(deps) {
     const examSubjectChem = examClass12 && req.lazytopperTestSeriesCheck.examSubject === 'chemistry';
     // PHYS-GRADER-1: likewise Physics (manifest family 'c12-phys'); never from the request body.
     const examSubjectPhys = examClass12 && !examSubjectChem && req.lazytopperTestSeriesCheck.examSubject === 'physics';
+    // BIO-PRODUCT-1: likewise Biology (manifest family 'c12-bio'); never from the request body. No grading rule reads this stamp yet.
+    const examSubjectBio = examClass12 && req.lazytopperTestSeriesCheck.examSubject === 'biology';
     const questions = (Array.isArray(payload.questions) ? payload.questions : [])
       .map((q) => ({
         qNumber: Number(q && q.qNumber) || 0,
@@ -1484,7 +1486,7 @@ function createCheckSolutionRoute(deps) {
       // GRADE-MARKS-1 · §13: an MCQ sent with marks > 1 is graded as its 1 mark (see guardedObjectiveMarks).
       .map((q) => { const m = guardedObjectiveMarks(q, q.marks); return m === q.marks ? q : { ...q, marks: m }; })
       // C12-TS-SERVER-1: a Class 12 series paper grades as Class 12 (wording + LaTeX-aware key comparison); Class 10 questions are untouched.
-      .map((q) => (examClass12 ? { ...q, examClass: 12, ...(examSubjectChem ? { examSubject: 'chemistry' } : examSubjectPhys ? { examSubject: 'physics' } : {}) } : q))
+      .map((q) => (examClass12 ? { ...q, examClass: 12, ...(examSubjectChem ? { examSubject: 'chemistry' } : examSubjectPhys ? { examSubject: 'physics' } : examSubjectBio ? { examSubject: 'biology' } : {}) } : q))
       .filter((q) => q.qNumber > 0 && q.questionText);
     // C12-GRADER-CONSENSUS-1 (owner ruling 12 Dec 2026 ~17:15 IST): the photo-quality check's flagged pages ([{ page, small, blurry }]),
     // read ONLY on a Class 12 series paper (examClass12 comes from the manifest, never the body). Class 10: ignored, byte-identical.

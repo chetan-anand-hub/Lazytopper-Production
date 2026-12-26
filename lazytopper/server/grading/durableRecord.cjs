@@ -30,7 +30,7 @@ const RECORDS = 'sessionRecords';
  * Every other worksheetId: `sessionRecords`, exactly as before.
  */
 const C12_RECORDS = 'sessionRecordsC12';
-const C12_WORKSHEET = /^(ct|fm)-c12[sacp]-/; // CHEM-PRODUCT-1: + c (Chemistry 043); PHYS-PRODUCT-1: + p (Physics 042)
+const C12_WORKSHEET = /^(ct|fm)-c12[sacpb]-/; // CHEM-PRODUCT-1: + c (Chemistry 043); PHYS-PRODUCT-1: + p (Physics 042); BIO-PRODUCT-1: + b (Biology 044)
 function isC12WorksheetId(worksheetId) {
   return C12_WORKSHEET.test(String(worksheetId || ''));
 }

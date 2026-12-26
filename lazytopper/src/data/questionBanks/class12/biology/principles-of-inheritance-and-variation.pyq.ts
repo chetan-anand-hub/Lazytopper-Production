@@ -455,10 +455,10 @@ export const C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_PYQ: C12BRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A tall pea plant bearing violet flowers with unknown genotype is given. Find the genotype by working out different crosses only by selfing the plants. Write the genotypic and phenotypic ratios of each cross shown by you.",
     "solutionSteps": [
-      "[½ mark] Possible genotypes: TTVV, TtVV, TTVv, TtVv.",
-      "[1½ marks] Case I, TTVV selfed: gametes TV only; all offspring TTVV, all tall violet.",
-      "[1½ marks] Case II, TtVV selfed (gametes TV, tV). Punnett rows: TV → TTVV, TtVV; tV → TtVV, ttVV. Phenotypes tall violet : dwarf violet = 3 : 1; genotypes TTVV : TtVV : ttVV = 1 : 2 : 1.",
-      "[1½ marks] Case III, TtVv selfed (gametes TV, Tv, tV, tv). Punnett rows: TV → TTVV, TTVv, TtVV, TtVv; Tv → TTVv, TTvv, TtVv, Ttvv; tV → TtVV, TtVv, ttVV, ttVv; tv → TtVv, Ttvv, ttVv, ttvv. Phenotypes tall violet : dwarf violet : tall white : dwarf white = 9 : 3 : 3 : 1; genotypes TTVV : TTVv : TtVV : TtVv : TTvv : ttVV : ttVv : Ttvv : ttvv = 1 : 2 : 2 : 4 : 1 : 1 : 2 : 2 : 1. Case IV, TTVv selfed: TTVV : TTVv : TTvv = 1 : 2 : 1, tall violet : tall white = 3 : 1."
+      "[2 marks] Four possible genotypes: TTVV, TtVV, TTVv, TtVv (½ each).",
+      "[1 mark] Any three of the four selfings (½ genotypic ratio, ½ phenotypic ratio each). Case I, TTVV selfed: gametes TV only; all offspring TTVV, all tall violet.",
+      "[1 mark] Case II, TtVV selfed (gametes TV, tV). Punnett rows: TV → TTVV, TtVV; tV → TtVV, ttVV. Phenotypes tall violet : dwarf violet = 3 : 1; genotypes TTVV : TtVV : ttVV = 1 : 2 : 1.",
+      "[1 mark] Case III, TtVv selfed (gametes TV, Tv, tV, tv). Punnett rows: TV → TTVV, TTVv, TtVV, TtVv; Tv → TTVv, TTvv, TtVv, Ttvv; tV → TtVV, TtVv, ttVV, ttVv; tv → TtVv, Ttvv, ttVv, ttvv. Phenotypes tall violet : dwarf violet : tall white : dwarf white = 9 : 3 : 3 : 1; genotypes TTVV : TTVv : TtVV : TtVv : TTvv : ttVV : ttVv : Ttvv : ttvv = 1 : 2 : 2 : 4 : 1 : 1 : 2 : 2 : 1. Case IV, TTVv selfed: TTVV : TTVv : TTvv = 1 : 2 : 1, tall violet : tall white = 3 : 1."
     ],
     "finalAnswer": "The selfing result tells the genotype: all tall violet TTVV; 3 tall violet : 1 dwarf violet TtVV; 3 : 1 violet : white TTVv; 9 : 3 : 3 : 1 TtVv",
     "isCompetencyBased": true,
@@ -1040,7 +1040,7 @@ export const C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_PYQ: C12BRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Given below is the pedigree chart up to 3 generations (Generation I, Generation II, Generation III) of a family with respect to their blood groups.\n(a) Mention the blood group along with the genotype of the offspring numbered ‘1’ in Generation II.\n(b) Write the possible blood groups along with their genotypes of the offsprings numbered ‘2’ and ‘3’ in Generation III.",
     "solutionSteps": [
-      "[½ mark] (a) Parents ii × IᴬIᴮ. Offspring 1 may be blood group A, genotype Iᴬi.",
+      "[½ mark] (a) Parents ii × IᴬIᴮ. Offspring 1 may be blood group A, genotype Iᴬi. (Each ½ needs the blood group together with its genotype.)",
       "[½ mark] (a) Or blood group B, genotype Iᴮi.",
       "[½ mark] (b) Offspring 2 (O mother ii × A father Iᴬi): blood group A, genotype Iᴬi.",
       "[½ mark] (b) Or blood group O, genotype ii.",

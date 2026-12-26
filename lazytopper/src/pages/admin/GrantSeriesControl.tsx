@@ -7,7 +7,7 @@
 import { useRef, useState } from "react";
 import { newRequestId } from "./adminExtendModel";
 import {
-  GRANT_SERIES_OPTIONS,
+  grantSeriesOptions,
   grantConfirmLine,
   grantDoneLine,
   postGrantSeries,
@@ -58,7 +58,7 @@ export default function GrantSeriesControl({
               Series
               <select className="sa-extend-input" value={sku} onChange={(e) => setSku(e.target.value as GrantSeriesSku | "")}>
                 <option value="">Choose a series</option>
-                {GRANT_SERIES_OPTIONS.map((o) => (
+                {grantSeriesOptions().map((o) => (
                   <option key={o.sku} value={o.sku}>
                     {o.name}
                   </option>

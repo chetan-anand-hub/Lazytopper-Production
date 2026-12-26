@@ -25,6 +25,10 @@ const { FIRESTORE_COLLECTION: SUBSCRIPTIONS, toMillis } = require('./passGrant.c
 
 /** The ONLY products this can give. Written out, not derived: a new SKU is never grantable by accident. */
 const GRANTABLE_SERIES_SKUS = Object.freeze(['test_series', 'test_series_c12_std', 'test_series_c12_app', 'test_series_c12_chem', 'test_series_c12_phys']);
+/** BIO-PRODUCT-1: Biology (044) can be given only once TS_C12_BIO_ENABLED=1; until then the route answers exactly as before. */
+const BIO_SERIES_SKU = 'test_series_c12_bio';
+const isGrantableSku = (sku, env = process.env) =>
+  GRANTABLE_SERIES_SKUS.includes(sku) || (sku === BIO_SERIES_SKU && String((env && env.TS_C12_BIO_ENABLED) || '').trim() === '1');
 const GRANT_SOURCE = 'admin_grant';
 const GRANT_AUDIT_ACTION = 'grant_test_series';
 const REQUEST_ID_PATTERN = /^[A-Za-z0-9_-]{8,128}$/;
@@ -49,7 +53,7 @@ class SeriesGrantRefusedError extends Error {
 function validateGrantInput(input) {
   const i = input && typeof input === 'object' ? input : {};
   if (typeof i.uid !== 'string' || !UID_PATTERN.test(i.uid)) throw new SeriesGrantInputError('uid must be a student uid');
-  if (typeof i.sku !== 'string' || !GRANTABLE_SERIES_SKUS.includes(i.sku)) throw new SeriesGrantInputError('sku must be one of the Test Series');
+  if (typeof i.sku !== 'string' || !isGrantableSku(i.sku)) throw new SeriesGrantInputError('sku must be one of the Test Series');
   if (typeof i.requestId !== 'string' || !REQUEST_ID_PATTERN.test(i.requestId)) {
     throw new SeriesGrantInputError('requestId must be 8-128 letters, digits, "-" or "_"');
   }
@@ -128,4 +132,4 @@ async function grantSeriesFree(input, { firestore, auth } = {}) {
   return result;
 }
 
-module.exports = { grantSeriesFree, validateGrantInput, SeriesGrantInputError, SeriesGrantRefusedError, GRANTABLE_SERIES_SKUS, GRANT_SOURCE, GRANT_AUDIT_ACTION };
+module.exports = { grantSeriesFree, validateGrantInput, SeriesGrantInputError, SeriesGrantRefusedError, GRANTABLE_SERIES_SKUS, BIO_SERIES_SKU, isGrantableSku, GRANT_SOURCE, GRANT_AUDIT_ACTION };

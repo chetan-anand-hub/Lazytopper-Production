@@ -9,9 +9,9 @@ import { readMathsPaper, rememberTsSubject } from "./paperPref";
  * C12-TS-SUBJECT-TABS-1 (owner ruling 19 Dec 2026): ONE Class 12 Test Series page with SUBJECT TABS, as Class 10's Test Series has
  * Maths | Science. Each live tab IS its product's existing URL (/class-12/maths/<paper>/test-series, /class-12/chemistry/test-series):
  * a tap navigates there client-side, so ads, SEO pages, canonicals and the sitemap are unchanged. The Maths tab keeps the picker's own
- * Standard (041) | Applied (241) segment. Biology is not built: it shows as "Coming soon", disabled, with no link. A product whose
- * build flag is off is never live (Chemistry before VITE_C12_CHEM=1, PHYS-PRODUCT-1 Physics before VITE_C12_PHYS=1, show "Coming soon"
- * too). Bank-free on purpose.
+ * Standard (041) | Applied (241) segment. A product whose build flag is off is never live: Chemistry before VITE_C12_CHEM=1, Physics
+ * before VITE_C12_PHYS=1 and Biology (BIO-PRODUCT-1) before VITE_C12_BIO=1 show "Coming soon", disabled, with no link. Bank-free on
+ * purpose.
  */
 export type C12TsTabId = "maths" | "chemistry" | "physics" | "biology";
 
@@ -37,12 +37,13 @@ export function c12TsTabs(current: C12Product): C12TsTab[] {
   const chemLive = c12ProductEnabled("chemistry");
   // PHYS-PRODUCT-1: Physics is live only on a build with VITE_C12_PHYS=1 (and VITE_TS_C12_ENABLED=1); else "Coming soon", as before.
   const physLive = c12ProductEnabled("physics");
+  const bioLive = c12ProductEnabled("biology"); // BIO-PRODUCT-1: likewise, VITE_C12_BIO=1
   const isMaths = C12_PRODUCT_INFO[current].subjectSlug === "maths";
   return [
     { id: "maths", label: "Maths", live: mathsLive, selected: isMaths, to: mathsLive ? mathsTarget(current) : null },
     { id: "chemistry", label: "Chemistry", live: chemLive, selected: current === "chemistry", to: chemLive ? c12SeriesPath("chemistry") : null },
     { id: "physics", label: "Physics", live: physLive, selected: current === "physics", to: physLive ? c12SeriesPath("physics") : null },
-    { id: "biology", label: "Biology", live: false, selected: false, to: null },
+    { id: "biology", label: "Biology", live: bioLive, selected: current === "biology", to: bioLive ? c12SeriesPath("biology") : null },
   ];
 }
 
@@ -55,7 +56,7 @@ export default function C12SubjectTabs({ product }: { product: C12Product }) {
   const open = (t: C12TsTab) => {
     if (!t.live || t.selected || !t.to) return;
     // C12-TS-NAV-CURRENT-1: remember the subject BEFORE navigating, so the shell's "Test Series" link is right on the very next render.
-    if (t.id === "maths" || t.id === "chemistry" || t.id === "physics") rememberTsSubject(t.id);
+    rememberTsSubject(t.id);
     navigate(t.to);
   };
   // Arrow keys move focus between the LIVE tabs (Home / End to the first / last); Enter or Space opens one (manual activation:

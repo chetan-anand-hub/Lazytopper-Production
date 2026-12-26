@@ -81,10 +81,10 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
 | A (1 mark) | 930 | 175 | 175 | 151 |
-| B (2 marks) | 494 | 159 | 318 | 12 |
+| B (2 marks) | 494 | 159 | 318 | 13 |
 | C (3 marks) | 530 | 140 | 420 | 20 |
 | D (4 marks) | 68 | 62 | 248 | 12 |
-| E (5 marks) | 340 | 95 | 475 | 11 |
+| E (5 marks) | 340 | 95 | 475 | 12 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
@@ -121,5 +121,5 @@ Necessary conditions only: the papers lane's assembler must still find them (boa
 
 ## Diagram questions
 
-Pinnable question groups that show a figure or ask for a drawing: 298 (99 ask for a drawing).
+Pinnable question groups that show a figure or ask for a drawing: 297 (98 ask for a drawing).
 Upper bound on full papers with 2 diagram questions each (a row on at most 12 papers): **50 of 50**.

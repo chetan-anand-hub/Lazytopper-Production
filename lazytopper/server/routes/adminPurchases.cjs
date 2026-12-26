@@ -23,7 +23,7 @@
  *     maskEmail); there is no profile lookup for them and no raw phone / email ever leaves the store.
  *   - `totals.lastN.guestUnclaimed` counts guest money RECEIVED but not (yet) on an account: status paid_unclaimed,
  *     erased_unclaimed, or claimed-but-not-yet-granted. Each order has exactly one status at a time, and once its grant
- *     completes it is status 'paid' with a uid and counts in premium / packs instead - so it is counted ONCE. A claimed
+ *     completes it is status 'paid' with a uid and counts in premium / packs / series instead - so it is counted ONCE. A claimed
  *     guest order is dated by `guestPaidAt` (when the money arrived), not by the later grant time, so the claim never
  *     moves it between windows. duplicate_purchase orders are NOT counted (they are flagged under guestAttention).
  * WHATSAPP-OPTIN-1 (owner 13 Nov 2026): the ONE exception to "no raw phone leaves the store" - a WhatsApp number the visitor
@@ -102,6 +102,9 @@ function kindOf(passType) {
   if (PREMIUM_TYPES.includes(passType)) return 'premium';
   if (typeof passType === 'string' && passType.startsWith('pack_')) return 'pack';
   if (typeof passType === 'string' && passType.startsWith('topup_')) return 'topup';
+  // ADMIN-SERIES-TOTALS-1: every Test Series SKU (Class 10 'test_series', Class 12 'test_series_c12_*' incl. the PCM combos). Until then these were
+  // 'other', which left them out of the totals, the guest money and the Google Ads click export.
+  if (typeof passType === 'string' && (passType === 'test_series' || passType.startsWith('test_series_'))) return 'series';
   return 'other';
 }
 
@@ -114,7 +117,7 @@ function testEmailSet() {
   return new Set(String(process.env.TEST_ACCOUNT_EMAILS || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean));
 }
 
-const emptyTotals = () => ({ premium: { count: 0, inr: 0 }, packs: { count: 0, inr: 0 }, topups: { count: 0, inr: 0 }, guestUnclaimed: { count: 0, inr: 0 } });
+const emptyTotals = () => ({ premium: { count: 0, inr: 0 }, packs: { count: 0, inr: 0 }, series: { count: 0, inr: 0 }, topups: { count: 0, inr: 0 }, guestUnclaimed: { count: 0, inr: 0 } });
 
 /**
  * GUEST-ABANDON-1 - the recipient of ANY guest order, MASKED (a phone order has only guestPhone; a "Who will use it?"
@@ -477,7 +480,7 @@ function createAdminPurchasesRoutes(deps = {}) {
       const totals = { last7: emptyTotals(), last30: emptyTotals(), excludesAdminAccounts: true };
       for (const p of paid) {
         if (p.isAdminAccount || p.kind === 'other' || p.amountInr === null) continue;
-        const bucket = p.kind === 'premium' ? 'premium' : p.kind === 'pack' ? 'packs' : 'topups';
+        const bucket = p.kind === 'premium' ? 'premium' : p.kind === 'pack' ? 'packs' : p.kind === 'series' ? 'series' : 'topups';
         for (const [key, from] of [['last7', start7], ['last30', start30]]) {
           if ((p.guestPaidAtMs ?? p.paidAtMs) >= from) {
             totals[key][bucket].count += 1;

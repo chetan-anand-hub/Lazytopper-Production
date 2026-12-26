@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import type { C12Product } from "../../lib/testSeriesC12/c12Catalogue";
 import { useC12Ownership } from "../../lib/testSeriesC12/c12Ownership";
-import { C12_PRODUCT_INFO, C12_SERIES_VALID_TILL, c12ChemEnabled, c12PhysEnabled, c12SeriesPath, c12TestSeriesEnabled } from "../../lib/testSeriesC12/c12Products";
+import { C12_PRODUCT_INFO, C12_SERIES_VALID_TILL, c12BioEnabled, c12ChemEnabled, c12PhysEnabled, c12SeriesPath, c12TestSeriesEnabled } from "../../lib/testSeriesC12/c12Products";
 import { c12ReadyCount } from "../../lib/testSeriesC12/c12Paper";
 import { c12SeriesItems } from "../../lib/testSeriesC12/c12SeriesModel";
 import { c12ComboEnabled } from "../../lib/testSeriesC12/c12Flag";
@@ -33,11 +33,14 @@ export function c12PricingProducts(): readonly C12Product[] {
   const out: C12Product[] = [...MATHS_PRODUCTS];
   if (c12ChemEnabled()) out.push("chemistry");
   if (c12PhysEnabled()) out.push("physics");
+  if (c12BioEnabled()) out.push("biology"); // BIO-PRODUCT-1: likewise, once VITE_C12_BIO=1
   return out.length === MATHS_PRODUCTS.length ? MATHS_PRODUCTS : out;
 }
 export const C12_PRICING_HELPER_CHEM = "Chemistry (043) is its own Test Series: buy it on its own or with your Maths paper.";
 /** PHYS-PRODUCT-1: the helper line when Physics is on sale too (Chemistry's line above is unchanged when only Chemistry is). */
 export const C12_PRICING_HELPER_PHYS = "Physics (042) is its own Test Series: buy it on its own or with any other paper.";
+/** BIO-PRODUCT-1: the helper line when Biology is on sale too. */
+export const C12_PRICING_HELPER_BIO = "Biology (044) is its own Test Series: buy it on its own or with any other paper.";
 
 /** C12-PAYFIRST-1: the analytics surface of a Buy on this page. */
 export const C12_PRICING_SURFACE = "c12_pricing";
@@ -77,8 +80,9 @@ function PricingBody() {
   const [bought, setBought] = useState(0);
   const chem = products.includes("chemistry");
   const phys = products.includes("physics");
+  const bio = products.includes("biology");
   // PHYS-PRODUCT-1: "science" = a non-Maths card is on the page (the copy then names the Test Series, not the Maths paper).
-  const science = chem || phys;
+  const science = chem || phys || bio;
   return (
     <main
       className="lt-sp lt-ts lt-c12-ts lt-c12p"
@@ -91,9 +95,10 @@ function PricingBody() {
         <p className="lt-c12p-help" data-testid="c12-pricing-helper">{C12_PRICING_HELPER}</p>
         {chem && <p className="lt-c12p-help" data-testid="c12-pricing-helper-chem">{C12_PRICING_HELPER_CHEM}</p>}
         {phys && <p className="lt-c12p-help" data-testid="c12-pricing-helper-phys">{C12_PRICING_HELPER_PHYS}</p>}
+        {bio && <p className="lt-c12p-help" data-testid="c12-pricing-helper-bio">{C12_PRICING_HELPER_BIO}</p>}
       </header>
       {c12ComboEnabled() && <C12ComboCard uid={uid} authLoading={authLoading} onBought={() => setBought((n) => n + 1)} />}
-      <div className={products.length === 4 ? "lt-c12p-grid lt-c12p-grid--4" : products.length === 3 ? "lt-c12p-grid lt-c12p-grid--3" : "lt-c12p-grid"}>
+      <div className={products.length === 4 ? "lt-c12p-grid lt-c12p-grid--4" : products.length === 3 || products.length === 5 ? "lt-c12p-grid lt-c12p-grid--3" : "lt-c12p-grid"}>
         {products.map((p) => (
           <PlanCard key={`${p}-${bought}`} product={p} uid={uid} authLoading={authLoading} />
         ))}

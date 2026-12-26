@@ -49,9 +49,9 @@ function roleSentence(transport, documentMime, autoDetect, examClass = 10) {
     'Respond ONLY with valid JSON, no markdown fences.';
 }
 
-/** PHYS-GRADER-1: the reference figure spec of a Class 12 Physics question, one line and capped; '' for every other question. */
+/** PHYS-GRADER-1 / BIO-GRADER-1: the reference figure spec of a Class 12 Physics or Biology question, one line and capped; '' for every other question. */
 function physReferenceDiagram(q) {
-  if (!(q && q.examClass === 12 && q.examSubject === 'physics' && R.CLASS12_PHYS_RULES_ENABLED)) return '';
+  if (!(q && q.examClass === 12 && q.examSubject === 'physics' && R.CLASS12_PHYS_RULES_ENABLED) && !R.isC12Bio(q)) return '';
   const spec = String(q.solutionFigureSpec || '').replace(/\s+/g, ' ').trim();
   return spec.length > R.PHYS_REFERENCE_DIAGRAM_MAX_CHARS ? spec.slice(0, R.PHYS_REFERENCE_DIAGRAM_MAX_CHARS - 1) + '…' : spec;
 }
@@ -155,6 +155,8 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
   const chem12 = examClass === 12 && examSubject === 'chemistry';
   // PHYS-GRADER-1: a Class 12 PHYSICS paper (examSubject 'physics', stamped server-side from the manifest family 'c12-phys').
   const phys12 = examClass === 12 && examSubject === 'physics';
+  // BIO-GRADER-1: a Class 12 BIOLOGY paper (examSubject 'biology', stamped server-side from the manifest family 'c12-bio').
+  const bio12 = examClass === 12 && examSubject === 'biology';
   const rules = [
     rule1,
     'MARKS: marksAwarded (per question) = the sum of that question\'s annotatedSteps[].marksAwarded, never more than the question\'s stated marks.',
@@ -162,7 +164,7 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
     // Maths-only request keeps trunk's; Science and mixed ('auto') requests get the ruling (rules.cjs stateSymbolsText).
     // GRADER_STATESYM_DISABLED=1 renders trunk's everywhere. ONE rulebook: both entry points, every transport.
     // CHEM-GRADER-1 (owner ruling 19 Dec 2026): Class 12 Chemistry charges state symbols only where the question asks (rules.cjs).
-    R.mistakeTaxonomyPhys(R.stateSymbolsTextChem('MISTAKE_TAXONOMY_PROMPT', subjectMode, chem12), phys12),
+    R.bioTextOr('MISTAKE_TAXONOMY_PROMPT', R.mistakeTaxonomyPhys(R.stateSymbolsTextChem('MISTAKE_TAXONOMY_PROMPT', subjectMode, chem12), phys12), bio12),
     R.READING_FIDELITY_PROMPT,
     // GRADER-SCIFACT-1: the fact check for SCIENCE descriptive value points, beside the numeric re-derivation it extends.
     // In the ONE rulebook: every transport, both entry points, on Science and mixed ('auto') requests; a Maths-only request
@@ -178,10 +180,10 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
     honestHead + ' NEVER guess a mark, and NEVER record an unreadable/absent answer as 0. Only grade answers you can actually read. A legible non-attempt phrase ("Don\'t know") or an answer crossed out completely with nothing in its place is READ — it is unattempted, never couldNotRead.',
     R.ANSWER_MISMATCH_PROMPT,
     R.NO_WORKING_PROMPT,
-    R.stateSymbolsTextChem('PRESENTATION_PROMPT', subjectMode, chem12),
+    R.bioTextOr('PRESENTATION_PROMPT', R.stateSymbolsTextChem('PRESENTATION_PROMPT', subjectMode, chem12), bio12),
     R.stateSymbolsTextFor('SCIENCE_EQUATIONS_PROMPT', subjectMode, examClass),
     R.stateSymbolsTextFor('SCIENCE_CASE_LAW_PROMPT', subjectMode, examClass),
-    R.DIAGRAM_FAILSAFE_PROMPT,
+    R.bioTextOr('DIAGRAM_FAILSAFE_PROMPT', R.DIAGRAM_FAILSAFE_PROMPT, bio12),
     R.WORD_PROBLEM_FINAL_ANSWER_PROMPT,
     R.OBJECTIVE_PROMPT,
     // GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026): a whole 1-mark question is 0 or 1 — every subject; the mark itself is
@@ -194,7 +196,7 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
     R.SCHEME_CORROBORATION_PROMPT,
     ...(anyScheme ? [R.SCHEME_ASSESSMENT_DIRECTIVES] : []),
     R.CBSE_GENERAL_INSTRUCTIONS_PROMPT,
-    R.subjectChecklistBodyChem(subjectMode, chem12),
+    R.bioTextOr('SUBJECT_CHECKLIST', R.subjectChecklistBodyChem(subjectMode, chem12), bio12),
     R.COMMENTS_TRUTH_PROMPT,
     'teacherNote per question: 1–3 short plain-English sentences — what was done well and the single most important thing to fix, true of the page and of the marks. "summary": 2–3 encouraging, exam-useful sentences about the whole set (answer-writing tips where relevant).' +
       (transport === 'typedOnly' ? ' The student TYPED these answers, so the summary must NEVER mention handwriting, legibility, clarity of writing, scanning, photographing or re-uploading — advise on the MATHS/SCIENCE and on answer structure only.' : ''),
@@ -209,10 +211,13 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
   // CHEM-GRADER-1 (19 Dec 2026): a Class 12 CHEMISTRY paper (examSubject 'chemistry', stamped server-side from the manifest family
   // 'c12-chem') carries the Chemistry conventions INSTEAD of the Maths ones. Every other Class 12 paper renders exactly as before.
   // PHYS-GRADER-1 (20 Dec 2026): a Class 12 PHYSICS paper carries the Physics conventions INSTEAD of the Maths ones, likewise.
+  // BIO-GRADER-1 (26 Dec 2026): a Class 12 BIOLOGY paper carries the Biology conventions INSTEAD of the Maths ones, likewise.
   const class12 = chem12
     ? (R.CLASS12_CHEM_RULES_ENABLED ? '\n\n' + R.CLASS12_CHEM_RULES : '')
     : phys12
       ? (R.CLASS12_PHYS_RULES_ENABLED ? '\n\n' + R.CLASS12_PHYS_RULES : '')
+      : bio12
+      ? (R.CLASS12_BIO_RULES_ENABLED ? '\n\n' + R.CLASS12_BIO_RULES : '')
       : (examClass === 12 && R.CLASS12_RULES_ENABLED ? '\n\n' + R.CLASS12_MATHS_RULES : '');
   return 'GRADING RULES:\n' + rules.map((r, i) => (i + 1) + '. ' + r).join('\n') + class12;
 }
@@ -326,10 +331,12 @@ function buildGradingContents(input) {
   // CHEM-GRADER-1: the Class 12 subject, ONLY from the server's stamp (checkSolution.cjs, manifest family 'c12-chem'); else null.
   // PHYS-GRADER-1: likewise 'physics' (manifest family 'c12-phys'). A paper is one family, so its questions carry one subject.
   const examSubject = examClass === 12 && questions.some((q) => q && q.examClass === 12 && q.examSubject === 'chemistry') ? 'chemistry'
-    : examClass === 12 && questions.some((q) => q && q.examClass === 12 && q.examSubject === 'physics') ? 'physics' : null;
+    : examClass === 12 && questions.some((q) => q && q.examClass === 12 && q.examSubject === 'physics') ? 'physics'
+    : examClass === 12 && questions.some((q) => q && q.examClass === 12 && q.examSubject === 'biology') ? 'biology' : null; // BIO-GRADER-1
   // PHYS-GRADER-1: a Class 12 Physics paper is SCIENCE whatever subject string the request carries (the Science fact check and
   // checklist always apply — P13), so a client that labels it "Maths" cannot drop them. Every other request keeps its mode.
-  const subjectMode = examSubject === 'physics' && requestMode === 'maths' ? 'science' : requestMode;
+  // BIO-GRADER-1: a Class 12 Biology paper likewise, and an empty subject too (never the mixed Maths / Science checklist).
+  const subjectMode = (examSubject === 'physics' && requestMode === 'maths') || (examSubject === 'biology' && R.CLASS12_BIO_RULES_ENABLED) ? 'science' : requestMode;
   const rulebook =
     roleSentence(transport, docMime, Boolean(autoDetect), examClass) + '\n\n' +
     R.DERIVE_RUBRIC_FIRST_PROMPT + '\n\n' +

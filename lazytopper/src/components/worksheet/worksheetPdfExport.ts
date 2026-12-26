@@ -1327,8 +1327,8 @@ export async function exportWorksheetPdf(
       // C12-TS-RUNNER-1: a Class 12 paper's matrices are drawn as browser-made images (katexPrintImages).
       ...(ws.grade === "12" ? { mathImages: true } : {}),
       // CHEM-PAPERS-1: a Chemistry paper never prints a page holding only a question's writing lines.
-      // PHYS-PRODUCT-1: a Physics paper likewise (the same 70-mark D / E paper).
-      ...(ws.subject === "Chemistry" || ws.subject === "Physics" ? { dropRulesOnlyTail: true } : {}),
+      // PHYS-PRODUCT-1: a Physics paper likewise (the same 70-mark D / E paper); BIO-PRODUCT-1: a Biology paper too.
+      ...(ws.subject === "Chemistry" || ws.subject === "Physics" || ws.subject === "Biology" ? { dropRulesOnlyTail: true } : {}),
     },
   );
 }

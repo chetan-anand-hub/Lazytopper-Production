@@ -29,7 +29,7 @@ export interface ChapterTestPaperSnapshot {
   code: string;
   name: string;
   /** CHEM-PRODUCT-1: + "Chemistry" (a Class 12 Chemistry sitting; Class 10 snapshots are Maths / Science as before). */
-  subject: "Maths" | "Science" | "Chemistry" | "Physics"; // PHYS-PRODUCT-1: + Physics
+  subject: "Maths" | "Science" | "Chemistry" | "Physics" | "Biology"; // PHYS-PRODUCT-1: + Physics; BIO-PRODUCT-1: + Biology
   topicKey: string;
   /** The drawn paper, whole: the SAME questions the student sat. */
   paper: PersistedWorksheet;

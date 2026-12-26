@@ -42,10 +42,22 @@ export function c12PhysEnabled(): boolean {
   }
 }
 
+/** BIO-PRODUCT-1: the Class 12 Biology Test Series (044) launch flag, exactly as Physics's. Dark until VITE_C12_BIO is exactly "1" (the
+ *  server's own switch is TS_C12_BIO_ENABLED); default OFF. */
+export function c12BioEnabled(): boolean {
+  if (!c12TestSeriesEnabled()) return false;
+  try {
+    const raw: unknown = import.meta.env.VITE_C12_BIO;
+    return typeof raw === "string" && raw.trim() === "1";
+  } catch {
+    return false;
+  }
+}
+
 /** CHEM-PRODUCT-1: is this Class 12 product's Test Series open on this build? Maths: VITE_TS_C12_ENABLED; Chemistry: that AND VITE_C12_CHEM;
- *  Physics (PHYS-PRODUCT-1): that AND VITE_C12_PHYS. */
-export function c12ProductEnabled(product: "standard" | "applied" | "chemistry" | "physics"): boolean {
-  return product === "chemistry" ? c12ChemEnabled() : product === "physics" ? c12PhysEnabled() : c12TestSeriesEnabled();
+ *  Physics (PHYS-PRODUCT-1): that AND VITE_C12_PHYS; Biology (BIO-PRODUCT-1): that AND VITE_C12_BIO. */
+export function c12ProductEnabled(product: "standard" | "applied" | "chemistry" | "physics" | "biology"): boolean {
+  return product === "chemistry" ? c12ChemEnabled() : product === "physics" ? c12PhysEnabled() : product === "biology" ? c12BioEnabled() : c12TestSeriesEnabled();
 }
 
 /** C12-PCM-1: the PCM combo is offered only while all three subjects are open on this build. Kill switch: VITE_C12_PCM_DISABLED=1. */

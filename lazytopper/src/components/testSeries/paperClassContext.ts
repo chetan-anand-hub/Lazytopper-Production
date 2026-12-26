@@ -11,7 +11,7 @@ export interface C12PaperClass {
   classLevel: "12";
   product: C12Product;
   /** "S" (Standard 041) / "A" (Applied 241) / "C" (Chemistry 043) - the record-code tag. */
-  tag: "S" | "A" | "C" | "P"; // PHYS-PRODUCT-1: + P (Physics 042)
+  tag: "S" | "A" | "C" | "P" | "B"; // PHYS-PRODUCT-1: + P (Physics 042); BIO-PRODUCT-1: + B (Biology 044)
   kind: "chapter" | "mock";
   /** 1-based paper number in its product's catalogue. */
   number: number;
@@ -30,7 +30,7 @@ export interface C12PaperClass {
   /** CHEM-PRODUCT-1: the product's full-paper marks (Maths 80, Chemistry 70) and its subject name ("Maths" | "Chemistry") and its
    *  series name in copy ("Class 12 Maths Test Series · Standard (041)" / "Class 12 Chemistry Test Series (043)"). */
   fullMarks: number;
-  subjectLabel: "Maths" | "Chemistry" | "Physics";
+  subjectLabel: "Maths" | "Chemistry" | "Physics" | "Biology";
   seriesName: string;
 }
 
