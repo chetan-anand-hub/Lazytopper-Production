@@ -302,6 +302,18 @@ test('a wrong relation written the other way round, and an unnamed answer after 
   }
   assert.equal(grade([wrong('GPP + NPP = R', 1, '× Wrong.'), right('4000 + 2000 = 6000', 1), right('Ans: 6000', 1)], key).marksAwarded, 0);
 });
+test('an unnamed answer is kept when the key prints its number anywhere (review of 9756301b)', () => {
+  const maize = { marks: 3, questionText: 'If the cells in the leaves of a maize plant contain 10 chromosomes each, write the number of chromosomes in its endosperm and zygote.', solutionSteps: ['[½ mark] Endosperm: 15 chromosomes.', '[½ mark] Zygote: 10 chromosomes.', '[½ mark] Endosperm is formed by triple fusion.', '[½ mark] Triple fusion: two polar nuclei fuse with one male gamete.', '[½ mark] The zygote is formed by syngamy.', '[½ mark] Syngamy: the egg cell fuses with a male gamete.'], finalAnswer: 'Endosperm 15 (triple fusion), zygote 10 (syngamy)' };
+  const r = grade([wrong('Endosperm = 5 + 5 = 10', 0.5, '× Triploid: 15.', { description: 'Endosperm: 15 chromosomes' }), right('10', 0.5, { description: 'Zygote: 10 chromosomes' }), right('Triple fusion'), right('Syngamy')], maize, { finalAnswerCorrect: false });
+  assert.equal(r.marksAwarded, 1.5);
+  const weeks = { marks: 3, questionText: 'GPP is 8 and NPP is 4. Find R. Up to how many weeks is MTP safe?', solutionSteps: ['[1 mark] GPP − R = NPP', '[1 mark] R = 4', '[1 mark] MTP is safe up to 12 weeks'], finalAnswer: 'R = 4; 12 weeks' };
+  assert.equal(grade([wrong('R = GPP + NPP', 1, '× Wrong relation.'), right('12 weeks', 1), right('First trimester', 1)], weeks, { finalAnswerCorrect: false }).marksAwarded, 2);
+});
+test('after a cut, a later worded point is not told it was "worked correctly from your own earlier value"', () => {
+  const r = grade([wrong('R = GPP + NPP', 1, '× Wrong relation.'), right('R = 4000 + 2000 = 6000', 1), right('Producers trap sunlight', 1, { teacherAnnotation: '✓ Right.' })], { ...NPP, marks: 3 }, { finalAnswerCorrect: false });
+  assert.equal(r.marksAwarded, 1);
+  assert.equal(r.annotatedSteps[2].teacherAnnotation, '✓ Right.');
+});
 test('units: "per cent", "per cell" and a rate per head are none; "million bp" is one', () => {
   const B = require('./c12Bio.cjs');
   const unit = (line) => B.keyUnits({ solutionSteps: ['[1 mark] ' + line] }).map((k) => k.unit).join();

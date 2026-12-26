@@ -2542,6 +2542,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       for (let j = i + 1; j < steps.length; j += 1) {
         const t = steps[j];
         if (partKey(t.part) !== k || zeroedBy.has(j) || t._flagged || t.status !== 'correct' || !(t.marksAwarded > 0)) continue;
+        if (R.isC12Bio(q) && (s._c12SetUpOf != null || !c12Bio.isValueLine(t.studentWork))) continue; // BIO-GRADER-2: nothing is carried into a worded or independent point (text only)
         t.teacherAnnotation = '✓ ' + ECF_AFTER_FLAG_ANNOTATION;
       }
     });

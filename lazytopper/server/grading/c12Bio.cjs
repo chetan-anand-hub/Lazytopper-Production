@@ -113,6 +113,8 @@ function inKey(q, names, v) {
   }
   return false;
 }
+/** Does the key print this number at all? For an answer that names no quantity ("10" for the zygote). PURE. */
+const printedInKey = (q, v) => [...(Array.isArray(q && q.solutionSteps) ? q.solutionSteps : []), (q && q.finalAnswer) || ''].some((l) => numbersOf(String(l).replace(/^\s*\[[^\]]*\]/, '')).some((n) => near(n, v)));
 /** "Ans: 6000", "So 6000 g": a value given as the answer without naming it. Null for anything else. PURE. */
 function bareAnswer(work) {
   const m = new RegExp('^\\s*(?:(?:final\\s+)?ans(?:wer)?|result|so|hence|therefore|thus|∴)?[\\s:.=≈-]*(' + NUM + ')(?:\\s*[A-Za-zµ°][^=+*×÷;,]{0,25})?\\s*\\.?\\s*$', 'i').exec(String(work || '').replace(DASH, '-'));
@@ -200,9 +202,9 @@ function builtOnWrong(steps, q, { skip, isWrong }) {
     const answer = bareAnswer(String(s.studentWork || '').replace(/^\s*(?:final\s+)?ans(?:wer)?\s*=/i, 'Ans:'));
     if (skip(s, i)) return;
     if (answer !== null) {
-      // an unnamed answer in the same part: the wrong relation's own value, unless the key gives that quantity this value
+      // an unnamed answer in the same part: the wrong relation's own value, unless the key prints that number anywhere (it names no quantity to compare)
       const src = sources.find((x) => x.made.part === part && (x.made.values.some((v) => near(v, answer)) || x.made.relations.some((rel) => givesFrom(rel.shape, numbersOf((q && q.questionText) || ''), answer))));
-      if (src && !inKey(q, src.names, answer)) out.set(i, src.index);
+      if (src && !printedInKey(q, answer)) out.set(i, src.index);
       return;
     }
     if (!(isValueLine(s.studentWork) || bareSum)) return;
